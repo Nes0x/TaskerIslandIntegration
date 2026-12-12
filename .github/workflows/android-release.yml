@@ -1,0 +1,335 @@
+name: TaskerIslandIntegration · Release APK
+run-name: Release APK · build ${{ github.run_number }} · ${{ github.ref_name }}
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'gradle/**'
+      - '.github/workflows/android-release.yml'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - 'gradlew'
+      - 'gradlew.bat'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      initial: ${{ steps.version.outputs.initial }}
+    steps:
+      - name: Check out TaskerIslandIntegration
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: TaskerIslandIntegration
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check Tasker contract and prepare release notes
+        working-directory: TaskerIslandIntegration
+        run: |
+          python3 scripts/check_project.py
+          python3 scripts/release_notes.py > changes.md
+
+      - name: Read app version
+        id: version
+        working-directory: TaskerIslandIntegration
+        shell: bash
+        run: |
+          version=$(awk -F'"' '/^[[:space:]]*versionName = "/ {print $2}' app/build.gradle.kts)
+          [[ "$version" =~ ^[0-9][0-9A-Za-z.-]*$ ]]
+          if ! git rev-parse --verify "refs/tags/v$version" >/dev/null 2>&1; then
+            echo "initial=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "initial=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Check out Essentials SDK
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: Nes0x/essentials
+          ref: 96c3ede281758291ae8643021f9a0df7106b1e42
+          path: essentials
+          persist-credentials: false
+
+      - name: Set up Java 21
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Verify the Gradle wrapper
+        uses: gradle/actions/wrapper-validation@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+
+      - name: Cache Gradle dependencies
+        uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+
+      - name: Install Android SDK Platform 37.1
+        shell: bash
+        run: |
+          cli=$(mktemp -d)
+          trap 'rm -rf "$cli"' EXIT
+          archive="$cli/command-line-tools.zip"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip \
+            --output "$archive"
+          printf '%s  %s\n' 004febf4fc1c08a429c3a8bb9811ce5b48c69652 "$archive" | sha1sum --check
+          unzip -q "$archive" -d "$cli"
+          printf 'y\n' | "$cli/cmdline-tools/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
+            'platforms;android-37.1' 'build-tools;36.0.0' 'platform-tools'
+
+      - name: Run unit tests
+        working-directory: TaskerIslandIntegration
+        run: bash ./gradlew --no-daemon -PessentialsDir=../essentials :app:testDebugUnitTest
+
+      - name: Summarize tests
+        if: always()
+        working-directory: TaskerIslandIntegration
+        run: |
+          python3 - <<'PYTHON'
+          import glob, xml.etree.ElementTree as ET
+          suites = [ET.parse(p).getroot() for p in glob.glob('app/build/test-results/testDebugUnitTest/*.xml')]
+          print({k:sum(int(s.get(k, 0)) for s in suites) for k in ('tests', 'errors', 'failures', 'skipped')})
+          for suite in suites:
+              for failure in suite.iter('failure'):
+                  print(failure.text[:1800])
+          PYTHON
+
+      - name: Upload unit test reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: taskerislandintegration-unit-test-reports
+          path: TaskerIslandIntegration/app/build/test-results/testDebugUnitTest/*.xml
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Build emulator APK
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        working-directory: TaskerIslandIntegration
+        run: ./gradlew --no-daemon -PessentialsDir=../essentials :app:assembleDebug
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        with:
+          name: emulator-apk
+          path: TaskerIslandIntegration/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: Build unsigned release APK
+        working-directory: TaskerIslandIntegration
+        env:
+          VERSION_CODE: ${{ steps.version.outputs.initial == 'true' && '1' || vars.VERSION_CODE || '1' }}
+        run: ./gradlew --no-daemon -PessentialsDir=../essentials :app:assembleRelease
+
+      - name: Stage unsigned release artifact
+        run: |
+          mkdir -p release-artifact
+          mapfile -t apks < <(find TaskerIslandIntegration/app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk')
+          [[ "${#apks[@]}" == 1 ]] || {
+            printf 'Expected one release APK, found %d:\n' "${#apks[@]}" >&2
+            printf '%s\n' "${apks[@]}" >&2
+            exit 1
+          }
+          cp "${apks[0]}" release-artifact/app-release.apk
+          cp TaskerIslandIntegration/changes.md release-artifact/changes.md
+
+      - name: Upload release APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: TaskerIslandIntegration-release-unsigned
+          path: release-artifact/*
+          retention-days: 7
+          if-no-files-found: error
+
+  sign:
+    needs: release
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: android-release
+    outputs:
+      signed: ${{ steps.signing.outputs.signed }}
+    steps:
+      - name: Download unsigned release APK
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: TaskerIslandIntegration-release-unsigned
+          path: dist
+
+      - name: Set up Java 21
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Android build tools
+        shell: bash
+        run: |
+          cli=$(mktemp -d)
+          trap 'rm -rf "$cli"' EXIT
+          archive="$cli/command-line-tools.zip"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip \
+            --output "$archive"
+          printf '%s  %s\n' 004febf4fc1c08a429c3a8bb9811ce5b48c69652 "$archive" | sha1sum --check
+          unzip -q "$archive" -d "$cli"
+          printf 'y\n' | "$cli/cmdline-tools/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
+            'build-tools;36.0.0'
+
+      - name: Sign and verify APK
+        id: signing
+        shell: bash
+        env:
+          KS_BASE64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
+          EXPECTED_CERT_SHA256: ${{ vars.ANDROID_RELEASE_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$KS_BASE64" && -z "$KS_PASS" && -z "$EXPECTED_CERT_SHA256" ]]; then
+            echo '::warning::Configure the protected Android release environment and signing variables.'
+            echo 'signed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ -z "$KS_BASE64" || -z "$KS_PASS" || -z "$EXPECTED_CERT_SHA256" ]]; then
+            echo 'Configure the keystore, password and expected SHA-256 certificate fingerprint.' >&2
+            exit 1
+          fi
+          expected=$(printf '%s' "$EXPECTED_CERT_SHA256" | tr -d ':' | tr '[:upper:]' '[:lower:]')
+          [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
+          umask 077
+          KS_PATH=$(mktemp "$RUNNER_TEMP/taskerislandintegration-keystore.XXXXXX")
+          trap 'rm -f "$KS_PATH"' EXIT
+          printf '%s' "$KS_BASE64" | base64 --decode > "$KS_PATH"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign \
+            --ks "$KS_PATH" --ks-key-alias key \
+            --ks-pass env:KS_PASS --key-pass env:KS_PASS \
+            --out dist/app-release-signed.apk dist/app-release.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs \
+            dist/app-release-signed.apk > dist/certificate.txt
+          actual=$(awk '/Signer #1 certificate SHA-256 digest:/ {print tolower($NF); exit}' dist/certificate.txt | tr -d ':')
+          [[ "$actual" == "$expected" ]] || {
+            echo 'APK signing certificate does not match the protected fingerprint.' >&2
+            exit 1
+          }
+          mv dist/app-release-signed.apk dist/app-release.apk
+          rm dist/certificate.txt
+          echo 'signed=true' >> "$GITHUB_OUTPUT"
+
+      - name: Upload signed release APK
+        if: steps.signing.outputs.signed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: TaskerIslandIntegration-release
+          path: |
+            dist/app-release.apk
+            dist/changes.md
+          retention-days: 7
+          if-no-files-found: error
+
+  emulator:
+    needs: release
+    if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: emulator-apk
+          path: dist
+      - name: Smoke test installed plugin on Android 14
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          sudo chown "$(id -un)" /dev/kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          image='system-images;android-34;google_apis;x86_64'
+          sdkmanager 'emulator' "$image"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          avdmanager create avd --force -n integration -k "$image" --device pixel_5 --path "$ANDROID_AVD_HOME/integration.avd"
+          sed -i "/^disk.dataPartition.size/d" "$ANDROID_AVD_HOME/integration.avd/config.ini"
+          echo "disk.dataPartition.size=2048M" >> "$ANDROID_AVD_HOME/integration.avd/config.ini"
+          emulator -list-avds | grep -Fx integration
+          emulator -avd integration -partition-size 2048 -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader_indirect > /tmp/emulator.log 2>&1 &
+          emulator_pid=$!
+          trap 'adb emu kill || true; tail -30 /tmp/emulator.log' EXIT
+          for attempt in {1..80}; do
+            kill -0 "$emulator_pid" || exit 1
+            if adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; then break; fi
+            sleep 3
+          done
+          adb shell getprop sys.boot_completed | grep -q 1
+          adb install dist/app-debug.apk
+          bash -x scripts/test_emulator.sh
+
+  publish:
+    needs: [release, sign]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.sign.outputs.signed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download verified release APK
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: TaskerIslandIntegration-release
+          path: dist
+
+      - name: Publish APK in GitHub Releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.release.outputs.version }}
+          INITIAL: ${{ needs.release.outputs.initial }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION-build.$GITHUB_RUN_NUMBER"
+          file="TaskerIslandIntegration-$VERSION-build.$GITHUB_RUN_NUMBER.apk"
+          title="TaskerIslandIntegration $VERSION · Nes0x · Build $GITHUB_RUN_NUMBER"
+          flags=(--prerelease)
+          if [[ "$INITIAL" == true ]]; then
+            tag="v$VERSION"
+            file="TaskerIslandIntegration-$VERSION.apk"
+            title="TaskerIslandIntegration $VERSION"
+            flags=(--latest)
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release delete "$tag" --cleanup-tag --yes
+            fi
+          fi
+          mv dist/app-release.apk "dist/$file"
+          digest=$(sha256sum "dist/$file" | cut -d' ' -f1)
+          printf 'TaskerIslandIntegration · Signed APK / Podpisany APK\n\nCommit / Rewizja: %s\n\nSHA-256: %s' "$GITHUB_SHA" "$digest" > notes.md
+          printf "\n\n" >> notes.md
+          cat dist/changes.md >> notes.md
+          if assets=$(gh release view "$tag" --json assets --jq '.assets[].name'); then
+            if ! grep -Fxq "$file" <<< "$assets"; then
+              gh release upload "$tag" "dist/$file"
+            fi
+          else
+            gh release create "$tag" "dist/$file" --target "$GITHUB_SHA" "${flags[@]}" \
+              --title "$title" --notes-file notes.md
+          fi
+          gh release download "$tag" -p "$file" -D verify
+          cmp "dist/$file" "verify/$file"

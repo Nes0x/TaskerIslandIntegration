@@ -1,0 +1,76 @@
+package pl.nes0x.taskerislandintergration
+
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "en")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class BuilderUiTest {
+    @get:Rule val ui = createAndroidComposeRule<EditBrief>()
+
+    private fun click(label: String) = ui.onNodeWithText(label).performScrollTo().performClick()
+
+    @Test fun pageOffDisablesInteractionsAndCancellingJsonPreservesValues() {
+        click("Import JSON")
+        ui.onNodeWithText("JSON / json:").performTextReplacement("""{"kind":"brief","title":"Report","page":false}""")
+        ui.onNodeWithText("Import").performClick()
+        ui.onNodeWithText("Report").assertExists()
+        ui.onNodeWithText("On card tap").assertDoesNotExist()
+        click("Import JSON")
+        ui.onNodeWithText("JSON / json:").performTextReplacement("""{"kind":"option"}""")
+        ui.onNodeWithText("Import").performClick()
+        ui.onNodeWithText("JSON does not match this Tasker block.").assertExists()
+        ui.onNodeWithText("Cancel").performClick()
+        ui.onNodeWithText("Report").assertExists()
+        ui.onNodeWithText("Next: options").performClick()
+        ui.onNodeWithText("Buttons").assertDoesNotExist()
+    }
+
+    @Test fun libraryReopensAfterSavingAndRecreatingEditor() {
+        click("Library")
+        ui.onNodeWithText("Project name").performTextInput("Morning")
+        ui.onNodeWithText("Save as new").performClick()
+        ui.onNodeWithText("Close").performClick()
+        ui.activityRule.scenario.recreate()
+        click("Library")
+        ui.onNodeWithText("Morning ·", substring = true).assertExists()
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "en-w320dp-h568dp-night")
+    fun pagesCanBeAddedMovedAndRemovedOnSmallScreens() {
+        ui.onNodeWithText("Next: options").performClick()
+        click("View content")
+        click("Add page")
+        click("Add page")
+        ui.onNodeWithText("#2 ·", substring = true).performScrollTo().performClick()
+        click("Move up")
+        click("Remove")
+        ui.onNodeWithText("#2 ·", substring = true).assertDoesNotExist()
+        ui.onNodeWithText("#1 ·", substring = true).assertExists()
+    }
+
+    @Test fun clipboardRoundTrip() {
+        val clip = ui.activity.getSystemService(android.content.ClipboardManager::class.java)
+        ui.runOnIdle {
+            clip.setPrimaryClip(android.content.ClipData.newPlainText("test", """json:{"kind":"brief","title":"Café ☕"}"""))
+        }
+        click("Import JSON")
+        ui.onNodeWithText("Paste").performClick()
+        ui.onNodeWithText("Import").performClick()
+        ui.onNodeWithText("Café ☕").assertExists()
+        click("Import JSON")
+        ui.onNodeWithText("Send Intent").performClick()
+        ui.runOnIdle {
+            val text = clip.primaryClip!!.getItemAt(0).text.toString()
+            org.junit.Assert.assertEquals("Café ☕", BuilderJson.parse(text).getString("title"))
+        }
+    }
+}

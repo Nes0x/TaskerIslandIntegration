@@ -1,0 +1,80 @@
+# Utrzymanie Tasker Island Integration
+
+[English](DEVELOPMENT_GUIDE.md) · **Polski**
+
+[Instalacja SDK i kompilacja](../README.pl.md#kompilacja) · [Format poleceń](../DOCS.pl.md)
+
+## Mapa zmian
+
+Źródła i testy są w pakiecie `pl.nes0x.taskerislandintergration` w katalogach `app/src/main/java` i `app/src/test/java`.
+
+| Obszar | Pliki Kotlin | Kontrola |
+|---|---|---|
+| Tasker | PluginBlocks, PluginEditor, PluginProtocol | PluginProtocolTest, PluginEditorTest |
+| Intencje i JSON | SendReceiver, Payloads, Spec, TaskerEvents | BriefConfigurationTest, porównanie pól z DOCS.pl.md |
+| Stan, wygasanie i gesty | IslandEntries, Store, Gestures | IslandEntriesTest, BriefInteractionTest |
+| Kreator i wygląd | Builder, BuilderSchema, BuilderState, SurfaceButton | MaterialUiTest, EnglishUiTest, ButtonContrastTest |
+| Integracja z hostem | EssentialsHost, IslandBridge, TaskerIslandIntegrationService, HostLaunchActivity | EssentialsHostTest, test na urządzeniu z Essentials i Taskerem |
+
+Na urządzeniu zatwierdź dostęp w Essentials. Wyślij z kreatora szablon Brief z przyciskami.
+Sprawdź odbiór TAPPED w Taskerze, w tym identyfikator przycisku i wartość. Powtórz po aktualizacji
+bez odinstalowania aplikacji. Sprawdź też cofnięcie dostępu i zachowanie po wygaśnięciu wpisu.
+
+## Aktualizacja SDK
+
+Porównaj moduły island-sdk i island-sdk-compose ze wskazaną w README rewizją.
+Sprawdź Compose BOM, AGP i Kotlin po synchronizacji. Zmień przypięty SHA w obu plikach README i workflow
+w jednym commicie. Przetestuj istniejący profil Taskera na poprzednim i nowym hoście.
+
+## Automatyzacja
+
+Kontrola projektu sprawdza manifest, akcje i dokumentację. Na PR workflow wykonuje testy debug i buduje niepodpisany release. Na main podpisywanie
+uruchamia się w chronionym środowisku `android-release`. Ustaw wymaganych recenzentów,
+ogranicz gałęzie wdrożeniowe do `main` i dodaj zmienną środowiska
+`ANDROID_RELEASE_CERT_SHA256` z odciskiem SHA-256 istniejącego certyfikatu podpisującego.
+Workflow podpisuje i publikuje APK tylko przy dostępności klucza, hasła i zgodnego odcisku.
+Opis wydania zawiera do 12 ostatnich zmian oraz porównanie z poprzednim tagiem wersji.
+
+Przed ręczną publikacją sprawdź przebiegi dla commitu.
+
+```sh
+gh run list --commit "$(git rev-parse HEAD)"
+```
+
+Ponów błędne zadanie zamiast tworzyć drugie wydanie. Przy aktualizacji zachowaj klucz
+i zwiększ versionCode. Nazwę wersji ustawia versionName w app/build.gradle.kts.
+
+## Reguły i weryfikacja kreatora
+
+BuilderSchema określa typy i grupy. BuilderState przechowuje stan roboczy. BuilderRules.active
+steruje widocznością i obecnością pola w wyniku. BuilderRules.errors blokuje zapis.
+BuilderState.warnings podaje uwagi. BuilderJson sprawdza kopię przed importem. BuilderLibrary
+używa oddzielnego prywatnego pliku preferencji. BuilderRecovery przechowuje obrazy poza pakietem
+stanu aktywności. TaskerFields oddziela zmienne od struktury JSON w wersjonowanych pakietach.
+PluginProtocol sprawdza wynik po podstawieniu. Rozszerzając schemat, zachowaj testy starych pakietów.
+
+Porównaj w Essentials oryginał c7e06c93b z SDK 96c3ede28 w RemoteItemMapper, PayloadValidator
+i IslandPayload. Uruchom kontrolę projektu, testy debug, kompilację i lint. BuilderRulesTest
+sprawdza zależności, a BuilderMatrixTest pary rodzaju i pola dla różnych hostów.
+BuilderIntegrationTest sprawdza zapis i Taskera. BuilderUiTest obejmuje edytor z ustalonym
+rodzajem, schowek i obsługę stron na małym ekranie. BriefInteractionTest używa obu dróg
+wysyłania, testowego hosta Binder i sprawdza zmienne profilu. Robolectric używa API 34.
+
+### Macierz testów na urządzeniu
+
+Powtórz dla aplikacji i odpowiadających bloków. Sprawdź oryginał, rozpoznany fork Nes0x
+z kodem 76+, nieznany podpis i brak połączenia. Do poleceń i wygasania używaj środowiska testowego.
+
+| Zakres | Procedura i oczekiwany wynik |
+|---|---|
+| Wszystkie pola | Przejdź GROUPS dla każdego rodzaju. Sprawdź brak, wartość jawną, pustą, dynamiczną, błędną i graniczną. Porównaj aktywne pola z JSON i obiektem SDK. |
+| Pigułka | Połącz ikonę, dwa teksty, własne komórki, ukrytą linię, peek, rozwinięcie i zerowy timer. Sprawdź dwie komórki i kolejność zdarzeń. |
+| Brief | Przełącz stronę i nagłówek, przestaw strony i przyciski, wyślij tekst i sprawdź ID, dane oraz wartość zdarzenia. |
+| Audio i opcja | Zmień utwór, obsługę hosta i stan opcji. Sprawdź pojedynczy dodatek i zdarzenie przełącznika. |
+| Polecenia | Sprawdź każdą akcję, pusty cel clear, odrzucenie błędnego pakietu, merge i wygasanie. |
+| Wymiana danych | Kopiuj, wklejaj i otwieraj pliki w obu kierunkach. Sprawdź Unicode, cudzysłowy, duże obrazy, obce pola, błędny blok, anulowanie i ponowny zapis. |
+| UI | Powtórz po polsku i angielsku, w obu motywach, na małym ekranie, z klawiaturą i TalkBack, po obrocie i odtworzeniu procesu. |
+| Aktualizacja | Zainstaluj na poprzedniej wersji z tym samym podpisem. Uruchom stare profile, zmień kopię i potwierdź niezależność starej akcji. |
+
+Uruchamiaj scripts/test_emulator.sh tylko na jednorazowym emulatorze z APK debug.
+Sprawdź TAPPED i profile wtyczki na urządzeniu z Taskerem. Opisz wyniki osobno od testów JVM.

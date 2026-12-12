@@ -1,0 +1,31 @@
+package pl.nes0x.taskerislandintergration
+
+import android.app.Activity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "en")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class PluginEditorTest {
+    @get:Rule val ui = createAndroidComposeRule<EditBrief>()
+
+    @Test fun saveReturnsBriefToHost() {
+        val editor = shadowOf(ui.activity)
+        ui.onNodeWithText("Next: options").performClick()
+        ui.onNodeWithText("Next: export").performClick()
+        ui.onNodeWithText("Save in Tasker").performClick()
+        ui.waitForIdle()
+        assertEquals(Activity.RESULT_OK, editor.resultCode)
+        assertEquals(Block.Brief, PluginProtocol.read(editor.resultIntent!!)!!.first)
+    }
+}

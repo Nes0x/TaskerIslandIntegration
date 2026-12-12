@@ -1,0 +1,23 @@
+name: TaskerIslandIntegration · Documentation / Dokumentacja
+on:
+  push:
+    branches: [main, 'private/**']
+    paths:
+      - '**/*.md'
+      - 'scripts/check_project.py'
+      - 'scripts/release_notes.py'
+      - '.github/workflows/documentation.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check both languages / Sprawdź obie wersje językowe
+        run: python3 scripts/check_project.py
+      - name: Preview release notes / Podgląd opisu wydania
+        run: python3 scripts/release_notes.py >> "$GITHUB_STEP_SUMMARY"

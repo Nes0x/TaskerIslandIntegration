@@ -1,0 +1,116 @@
+# Security audit
+
+## Executive summary
+
+The review and hardening focused on the exported Intent API, Tasker plugin IPC,
+callback broadcasts, input validation, saved data, the Essentials SDK boundary,
+and release signing. Four medium-severity findings from the initial review were
+addressed. The legacy public `TAPPED` broadcast remains spoofable by design;
+secure mode limits disclosure by sending authentic callbacks only to Tasker.
+
+**Release readiness: not ready for public release.** Source-level checks pass,
+225 Android unit tests pass in GitHub CI, and CI produced the unsigned 1.2
+release APK. The protected signing environment is missing release configuration
+and version 1.2 was not published. Device/instrumented/load tests and APK
+signing analysis remain incomplete. The repository includes an MIT license;
+dependency license compatibility remains to be verified.
+
+## Findings
+
+| # | Severity | Finding | Evidence and remediation | Status |
+|---|---|---|---|---|
+| 1 | Medium | Exported `SEND` receiver accepted commands without authentication. | `SendReceiver.kt:8-38`; generated 256-bit API token, constant-time comparison, and explicit opt-in for unauthenticated access in `Store.kt:18-49`. | Fixed; dynamic verification not run. |
+| 2 | Medium | Exported Tasker plugin receiver accepted commands and queries without authentication. | `PluginProtocol.kt:137-163`; token is checked before execution and attached to new Tasker configurations in `PluginProtocol.kt:30-34`. Token is excluded from Tasker variable substitution in `TaskerFields.kt:12-24`. | Fixed; dynamic verification not run. |
+| 3 | Medium | Global `TAPPED` broadcasts disclosed callback data and could be spoofed. | `TaskerEvents.kt:11-25`; in secure mode authentic callbacks are package-scoped to Tasker. Open mode deliberately restores global broadcasts. Any app can still forge the public action, as documented in `DOCS.md:18-21`. | Disclosure mitigated by default; spoofing remains. |
+| 4 | Medium | APK signing and publication lacked an explicit approval and certificate boundary. | `.github/workflows/android-release.yml:158-228,281`; signing uses the `android-release` environment, requires configured secrets and an expected certificate SHA-256, verifies the signed APK, and gates publication on successful signing. | Workflow hardened; repository environment and reviewers not verified/configured here. |
+
+No high- or critical-severity vulnerability was confirmed in the performed
+source review. This is not a certification: runtime and adversarial device
+testing remain outstanding.
+
+## Security changes
+
+- Generate and persist a random 32-byte API token by default. Compare presented
+  tokens with `MessageDigest.isEqual`, reject overlong values, and require an
+  explicit setting to allow unauthenticated requests.
+- Authenticate both the general Intent API and Tasker plugin actions,
+  conditions and queries. New plugin configurations receive the current token;
+  previously saved configurations must be edited and saved again.
+- Restrict authentic callback broadcasts to Tasker by default. Open mode
+  intentionally shares callback data with all apps. `TAPPED` remains a public,
+  spoofable Android action for compatibility; use the nonce-validated Tasker
+  plugin event path when event authenticity is required.
+- Centralize request validation and enforce limits on request size, field
+  count, schema fields, batch entries and expanded rows. Reject invalid nested
+  JSON and preserve existing builder/import/export behavior.
+- Disable Android application backup and separate release signing from the
+  unsigned build. Pin GitHub Actions to immutable commit SHAs and verify the
+  APK certificate against the protected environment's configured fingerprint.
+
+## Review scope and limitations
+
+The review covered the application manifest and exported components, Intent
+and plugin entry points, callback handling, builder JSON import/export and
+validation, persistence, the pinned Essentials SDK integration, Git history,
+dependency declarations, and GitHub Actions. A pattern-based scan of the
+available Git history found no credential-like matches; it cannot prove that
+the history contains no secrets. An MIT `LICENSE` was added with the repository
+owner as the named copyright holder. Dependency license compatibility, including
+the Tasker plugin library, could not be fully verified because dependency
+repositories were unreachable.
+
+The public broadcast contract means another app can still send a forged
+`pl.nes0x.taskerislandintergration.TAPPED` intent to Tasker. Package-scoping the
+authentic outbound broadcast prevents other packages from receiving its data,
+but cannot authenticate the sender of a separately forged broadcast to Tasker.
+The optional unauthenticated mode intentionally removes API access control and
+exposes authentic callback extras to other apps.
+
+The workflow's `android-release` environment only provides an approval boundary
+when repository administrators configure required reviewers, restrict allowed
+deployment branches to `main`, and set the existing signing certificate's
+`ANDROID_RELEASE_CERT_SHA256`. Those repository settings and secrets were not
+inspected or changed. No signing key, repository visibility, Git history,
+Essentials repository or release was changed.
+
+## Verification results
+
+| Command or check | Result |
+|---|---|
+| `python3 scripts/check_project.py` | **Passed** — Tasker contract, SDK revision, resources, template variants, editor routes and bilingual labels verified. |
+| `git diff --check` | **Passed**. |
+| Ruby YAML parsing of both workflow files | **Passed**. |
+| GitHub Actions reference pin check | **Passed** — references use immutable commit SHAs; this does not establish that each upstream action is safe. |
+| `./gradlew --no-daemon --max-workers=2 -PessentialsDir=/tmp/taskerisland-essentials :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease` | **Blocked before task execution** — Gradle could not resolve `com.android.application:9.3.1` from the configured plugin repositories. Unit tests and APK builds did not run. |
+| GitHub PR CI unit tests | **Passed** — 225 tests, 0 failures, 0 errors, 0 skipped. The rerun compiled the application and SDK and built the unsigned release APK. |
+| GitHub main CI release build | **Passed** — unit tests, unsigned release build and artifact staging passed. |
+| Signing and publication of 1.2 | **Blocked** — `ANDROID_RELEASE_KEYSTORE_BASE64` and password were present, but `ANDROID_RELEASE_CERT_SHA256` was empty. Signing stopped before publication. The active GitHub token could not create or update the `android-release` environment or secrets. |
+| Instrumented, integration, untrusted-app and load tests | **Not run** — no emulator/device matrix was dispatched for this release. |
+| Final APK analysis | **Partial** — unsigned APK was downloaded; size 23,829,623 bytes, SHA-256 `def683cc8f695c40a11496a7800316261e06a830b40a1e9bf020b11d007202b0`, 2 DEX files. It contains no signature metadata. Signed APK analysis and device verification remain incomplete. |
+| GitHub CI / protected release environment | **Build verified** — protected environment provisioning and signing variables require repository-owner permission. |
+
+The added regression tests cover token authorization, explicit open-mode
+behavior, callback scoping, plugin token propagation, and request validation,
+but remain unexecuted because Gradle dependency resolution failed.
+
+## Release blockers and residual risks
+
+1. Restore access to the Android Gradle Plugin repository, then run unit tests,
+   debug/release builds, lint and the documented emulator/device matrix. Record
+   the results and analyze the final release APK before calling the release
+   ready.
+2. Test the exported receivers from a separate untrusted application, including
+   invalid and oversized inputs, unauthorized commands/queries, callback
+   visibility and forged `TAPPED` broadcasts. Run bounded load tests on a
+   disposable device.
+3. Configure and verify the protected `android-release` environment, reviewers,
+   `main` deployment restriction and the new signing certificate fingerprint.
+   Provision `ANDROID_RELEASE_KEYSTORE_BASE64`,
+   `ANDROID_RELEASE_KEYSTORE_PASSWORD` and
+   `ANDROID_RELEASE_CERT_SHA256`. The active automation token cannot create or
+   update environment secrets.
+4. Confirm the MIT copyright attribution and complete dependency license review
+   before public distribution.
+5. Treat legacy `TAPPED` events as unauthenticated. Integrations requiring
+   authenticity should use the Tasker plugin event mechanism; do not enable
+   open mode on a device with untrusted apps.

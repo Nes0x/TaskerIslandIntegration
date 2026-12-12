@@ -1,0 +1,260 @@
+# Tasker Island Integration reference
+
+**English** · [Polski](DOCS.pl.md) · [Quick start](README.md)
+
+[Tasker plugin blocks and variables](README.md#tasker-plugin)
+
+## Send and receive
+
+Use **System → Send Intent** with action `pl.nes0x.taskerislandintergration.SEND`, package
+`pl.nes0x.taskerislandintergration`, class `pl.nes0x.taskerislandintergration.SendReceiver`
+and target **Broadcast Receiver**. Supply individual `name:value` extras or one `json:{…}` Extra.
+JSON accepts numbers, booleans and arrays and overrides individual extras. Use `true`, `1`,
+`yes` or `tak` to enable flags and `false` to disable defaults.
+The app generates an API token on first use; examples omit it for readability. Include it as a
+separate `token` extra or top-level JSON field. Plugin actions save the current token
+automatically, but actions saved before token authentication must be edited and saved again.
+
+Listen for `pl.nes0x.taskerislandintergration.TAPPED` in **Event → System → Intent Received**.
+In secure mode, callback broadcasts are explicitly scoped to Tasker, but another app can still
+spoof the public `TAPPED` action. Enabling **Allow unauthenticated API intents** restores the
+legacy global broadcast, so any app can also read authentic callback extras including `data`.
+
+| Variable | Meaning |
+|---|---|
+| `%kind` | `item`, `brief`, `attach` or `option` |
+| `%key` | Entry identifier |
+| `%gesture` | `tap`, `long`, `expanded_tap`, `open`, `button`, `input`, `shown`, `hidden`, `timeout`, `dismiss`, `expire`, `page` or `option` |
+| `%id` | Button or switch ID |
+| `%value` | Button value, submitted text, page number starting at 1 or a switch state (`true` or `false`) |
+| `%data` | Custom data from the entry |
+
+## Brief cards
+
+| Field | Behavior |
+|---|---|
+| `title`, `text`, `subtitle` | Title up to 32 characters, falling back to text. Subtitle up to 120 characters |
+| `emoji`, `icon_b64`, `tone` | Left icon. Base64 overrides emoji. Tint with `accent`, `alert` or `none` |
+| `trailing_text`, `trailing_emoji`, `trailing_icon_b64`, `trailing_tone` | Right text up to 16 characters, optional icon and tint |
+| `page` | Defaults to true. False makes the card informational and disables provider tap actions |
+| `brief_tap` | Actions on page creation. Defaults to `default`. Alias `tap`. Use `callback` for `%kind=brief` and `%gesture=tap`, or `callback+collapse` to close Brief afterward |
+| `page_header` | Defaults to true. Fills blank `exp_title` and `exp_body` with the card title and subtitle |
+| `page_height` | Initial height 80–640 dp. Falls back to `exp_height`, then 240 dp with custom content or 96 dp without |
+| `on_shown`, `on_hidden` | Actions on view creation and disposal. Callbacks send separate `shown` and `hidden` events |
+
+Essentials draws the card row. The provider draws controls after the page opens, so automatic
+collapse can briefly animate. Updating content does not count as another tap. Recreating the
+surface can repeat tap and shown events. Existing cards using on_shown retain their default behavior.
+
+The host normally associates collapse with a provider item. To close Brief, the integration
+uses the host launch route with a windowless entry point. The app screen opens only for an
+explicit `open_app` action allowed in Settings. This behavior depends on the host.
+
+**Toggle a light and collapse**
+
+```text
+json:{"kind":"brief","key":"light","title":"Light","subtitle":"Tap to toggle","emoji":"💡","brief_tap":"callback+collapse","data":"toggle-light"}
+```
+
+**Open a page with buttons**
+
+```text
+json:{"kind":"brief","key":"tasks","title":"Tasks","exp_buttons":"Refresh=refresh;Done=done@collapse;Close=@collapse"}
+```
+
+Done sends `%gesture=button` and `%id=done` before collapsing. Close only collapses.
+Set `brief_tap:callback` to receive an event when the page opens.
+
+## Common fields
+
+| Field | Behavior |
+|---|---|
+| `kind` | `item` by default, or `brief`, `attach`, `option` |
+| `key` | Up to 40 characters, defaults to `default`. Reuse within a kind to update. Pill keys cannot start with `brief.` or `attach.`. Option keys cannot contain `=` |
+| `data` | Included in events as `%data` |
+| `merge` | True updates supplied fields only. An explicit empty JSON value can clear a field |
+| `expire_s` | Seconds until removal. With merge, omit to keep the deadline or send 0 to cancel it. `on_expire` runs during processing or after restart |
+| `token` | Required for exported API intents. Use the generated Settings token as a separate Intent extra or a top-level JSON field. Open mode deliberately permits requests without it |
+| `action` | Blank adds or updates an entry. Otherwise selects a command |
+
+Store up to six items, four cards, one attachment and twelve options. Newest entries come first.
+
+## Tasker commands
+
+| Action | Behavior |
+|---|---|
+| `remove` | Delete the specified kind and key |
+| `clear` | Delete all entries of the specified kind. Leave kind blank to clear everything |
+| `expand` | Expand an item with a view by key. One request per 30 seconds |
+| `peek` | Show the item line by key. One request per 10 seconds. `peek_ms` accepts 1000–8000 ms, defaults to 5000 and uses the Essentials setting for 0 |
+| `collapse`, `dismiss` | Close the item or current Brief page by key. Attachments can send callbacks and disappear via remove |
+| `keep_alive` | Postpone automatic collapse |
+| `batch` | Store and publish the `entries` array together |
+| `republish` | Resend saved state to Essentials |
+| `open_app` | Open TaskerIslandIntegration when allowed in Settings |
+
+A batch accepts 1–23 configurations with individual kind, key, merge, expiry and content.
+An invalid kind or key rejects the entire batch. Keep the token outside the list and send
+remove, open and preview requests separately.
+
+```text
+json:{"action":"batch","entries":[{"key":"status","text":"Ready","merge":true},{"kind":"brief","key":"plan","title":"Daily plan","subtitle":"2 tasks"}]}
+```
+
+## Gestures and actions
+
+Essentials delegates `tap`, `long_press` and `on_open` on items. A tap expands an item with a view
+or sends a callback without one. A host long-press assignment takes precedence. Background
+taps (`expanded_tap`) and text submissions (`input_action`) default to callback. Buttons run their own actions.
+
+On supported forks, `on_timeout` runs when the expanded timer ends and can send `%gesture=timeout`.
+With `dismissible:true`, swiping can run `on_dismiss` and send `%gesture=dismiss`.
+Without `remove` the saved entry can reappear. Essentials owns swipe handling and forwards
+taps as DOWN/UP pairs. The builder ignores `swipe` and `swipe_*` on import.
+Use `exp_pages` for long content because the tested host ignores `scrollable` and `sticky`.
+
+| Action token | Behavior |
+|---|---|
+| `callback`, `tasker` | Send the current event |
+| `ignore`, `none` | Skip the provider action. Host navigation still works |
+| `default` | Use the default behavior, such as opening a Brief page |
+| `expand`, `expand:key` | Expand this or another item. A standalone `expand:brief` on a pill can open the enabled Brief overview |
+| `collapse`, `dismiss`, `remove`, `peek`, `keep_alive`, `clear` | As above. Remove targets this entry and clear targets all kinds |
+| `open_app`, `open` | Open the app when allowed, otherwise send a callback |
+
+Join tokens with `+` in execution order, for example `callback+collapse`. A standalone native
+pill action such as expand can bypass provider request limits.
+
+## Pills, lines and priority (`kind:item`)
+
+| Field | Behavior |
+|---|---|
+| `text`, `text2`, `emoji`, `icon_b64` | Two slots, in order of icon, text, text2. Up to 32 characters per text. Empty pills show a dot |
+| `compact_cells` | JSON array of 1–2 cells with unique keys. Each supports `key`, `text`, `emoji`, `icon_b64`, `tone`, `solo_only`. A cell can combine icon and text. A valid list replaces the standard layout |
+| `tone`, `text_tone`, `text2_tone`, `icon_tone`, `line_tone` | Choose accent, alert or none. None preserves icon colors. Line tint affects the line icon. Essentials uses its own text colors despite SDK text tint fields |
+| `solo_only`, `text2_solo_only`, `icon_solo_only` | Show the corresponding field only when alone |
+| `compact_visible` | False hides the pill while keeping line and expanded view available |
+| `placement`, `priority`, `priority_override` | Dynamic or pinned. Lower numbers rank higher, default 30. User ordering overrides priority. An override can temporarily take precedence |
+| `line_visible`, `line_start`, `line_end`, `line_emoji`, `line_icon_b64` | False disables custom line text. Defaults to the pill text and icon. Up to 120 characters per side |
+| `peek`, `peek_ms`, `expand` | Request after sending. Expansion requires a view and takes precedence over peek |
+| `dismissible` | Allow swipe dismissal. On compatible forks `on_dismiss` can run actions such as `callback+remove` |
+| `expanded` | True enables an empty view. Providing content through exp_* fields also enables it |
+| `expanded_timeout_s`, `on_timeout` | Expanded duration in seconds (1–86400) and timeout action. Blank uses the host setting, 0 disables the timer. A blank action collapses the view |
+
+Combine a music icon and label in the first cell and show a count in the second.
+
+```text
+json:{"key":"music","compact_cells":[{"key":"track","emoji":"🎵","text":"Music","tone":"none"},{"key":"count","text":"2/3"}]}
+```
+
+## Content and buttons for items, Brief pages and attachments
+
+| Field | Behavior |
+|---|---|
+| `exp_title`, `exp_body`, `exp_emoji`, `exp_image_b64` | Title, description, large emoji and Base64 image |
+| `exp_progress`, `exp_progress_label` | Progress from 0 to 100 and optional caption |
+| `exp_rows` | Up to 64 rows using `Label=Value;…` or an array such as `[{"label":"Wind","value":"12 km/h; gusts"}]` |
+| `exp_input`, `exp_input_button`, `input_action`, `input_clear` | Hint, button label (default OK), actions and clearing behavior. False keeps the text. The button and keyboard Done both send input with the typed `%value` on callback |
+| `exp_pages`, `on_page` | 1–8 pages. Navigation with `on_page:callback` sends page and a one-based page number |
+| `exp_buttons`, `exp_button_columns` | Up to four buttons. Defaults to two per row in Brief and up to four elsewhere |
+| `exp_height` | Initial height 80–640 dp or 40–240 dp for attachments |
+| `exp_bg`, `exp_text_color`, `accent` | Colors such as `#101820`. Background also accepts `transparent` or `host` to show Essentials behind the content. Text defaults to a contrasting color. Buttons use the accent with automatic contrast. Connected previews use the host accent |
+
+The short form `Label=id@action1@action2` adds a callback automatically when an ID is present.
+Use `@collapse` alone for just that action. The full form sets ID, value and actions independently.
+
+```text
+json:{"kind":"brief","key":"mode","title":"Mode","exp_buttons":[{"label":"Enable","id":"mode","value":"on","actions":"callback+collapse"},{"label":"Close","actions":"collapse"}]}
+```
+
+Each page can override exp_title, exp_body, exp_emoji, exp_image_b64, exp_progress,
+exp_progress_label and exp_rows. Buttons, input and colors are shared.
+
+```text
+json:{"kind":"brief","key":"plan","title":"Daily plan","exp_pages":[{"exp_title":"Morning","exp_body":"Prepare tasks"},{"exp_title":"Afternoon","exp_body":"Check progress"}],"on_page":"callback"}
+```
+
+## Attachments and options
+
+`kind:attach` appears below the expanded player when attachments are enabled.
+`match_title` matches the track title. Leave it blank for a fallback when no app matches.
+Height defaults to 72 dp. Use `beat_ms` for the glow period (250–2000 ms),
+`beat_offset_ms` for the offset and `moving_lights:false` to stop movement.
+A new attachment replaces the previous one.
+
+`kind:option` creates a switch in Essentials provider settings. Title accepts 48 characters
+and falls back to text or key. `checked` defaults to false. Changes persist and send
+`%gesture=option`, the key in `%id` and the state in `%value`.
+
+## Island SDK compatibility
+
+The [original](https://github.com/sameerasw/essentials/releases/tag/v22.1-beta.3) and
+[Nes0x](https://github.com/Nes0x/essentials/releases/tag/fork-v22.1-beta.3-build.22)
+GitHub builds both report version code 76. The app checks package and signing certificate.
+The schema alone cannot identify extensions.
+
+| Feature | Requirement |
+|---|---|
+| Pills, Brief and switches | Approved connection to a host supporting those features |
+| Audio attachment | The active host reports `supportsAttachments` |
+| `expanded_timeout_s`, `on_timeout`, `on_dismiss` | Nes0x certificate and version code 76 or newer. Future compatibility is assumed because the SDK lacks individual capability flags |
+| `dismissible`, `expire_s`, `on_expire` | Independent of the three fork extensions |
+
+Older or unrecognized builds use the basic feature set. The builder hides the three extensions.
+Host publication filters them even for direct intents and batch entries. Saved Tasker profiles
+remain unchanged. Approve access again after changing host signatures.
+
+The pinned SDK revision is `96c3ede`. Manifest metadata provides the label, description,
+priority and settings screen. The SDK verifies the saved host certificate. Settings shows
+its fingerprint and lets you revoke access. Reconnection republishes stored entries.
+
+The provider handles sizing, animation snapshots, accent, padding, camera clearance, input focus,
+touch keep-alive and host requests. Essentials controls rate limits, swipes, pill text, user
+priority and attachments. Audio attachments lack a dedicated keyboard and keep-alive scope.
+The tested host does not propagate light and dark mode changes in HostInfo.
+
+[SDK documentation](https://github.com/Nes0x/essentials/blob/96c3ede281758291ae8643021f9a0df7106b1e42/docs/ISLAND_PROVIDERS.md) · [Host implementation](https://github.com/Nes0x/essentials/tree/96c3ede281758291ae8643021f9a0df7106b1e42/app/src/main/java/com/sameerasw/essentials/island/remote)
+
+## Interactive builder
+
+In **Basics**, select a component, enter a unique key and fill in the primary content.
+Plugin editors lock the component or command to the selected block. **Options** groups appearance,
+interactions and lifetime. Commands go straight to **Export**. Select **Live preview** to inspect
+a simulation. The phone's layout, host ordering, timers and media state can differ.
+The send button publishes a real change after confirmation, including replacement, eviction or
+deletion. Use disposable keys for testing. Run variable-based tests in Tasker.
+
+**Library** stores independent local copies of the active configuration. Enter a name, then
+choose **Save as new**. To revise one, open it, edit it and choose **Update**. The name field
+also supplies the new name for **Rename**. Search and filter by kind, duplicate a record or
+confirm deletion. **Saved island entries** reads the provider's local feed, excluding the internal
+expiry timestamp. Set a new lifetime before sending. Library operations never publish.
+Saving an action in Tasker takes a separate snapshot.
+
+**Import JSON** opens the current configuration as editable text. Paste, open a UTF-8 file,
+copy JSON or a Send Intent Extra, or save a document. Import applies the text. Review unknown
+fields and either cancel, edit the original text or confirm skipping them. Tokens are omitted
+from builder exports and the library. Send Intent supplies the token separately; plugin actions
+attach the current token automatically.
+
+* The pill has two cells. A Base64 icon takes precedence over emoji. Custom cells replace
+  standard ones. The line can inherit the standard text and icon. A hidden line disables peek.
+  Expansion wins over peek. Priority is clamped to 11–100, with override before user order.
+* On an item, content can imply expansion. Explicitly disabling it excludes surface fields.
+  A merge with explicit shutdown also removes previous surface fields. Missing patch fields
+  normally retain their values. Use the text editor for explicit empty strings.
+* A Brief page defaults to enabled. Disabling it removes page interactions. To keep buttons
+  usable avoid collapse, dismissal or removal in the card tap action. Input actions require
+  an input. Page actions require multiple pages except for conditional or partial updates.
+* Original and unrecognized hosts omit fork timer and dismissal fields by default. Choose
+  **Target Nes0x fork** to prepare a portable configuration. Publication still checks the
+  actual host. Audio tests require advertised support. A switch has no expanded view.
+
+Use the % chip for variable flags and choices. Type variables directly into text and numeric
+fields. A variable defers validation until execution in new plugin actions. A variable representing
+an entire list must resolve to valid JSON. Existing actions retain their original bundle encoding.
+
+```text
+json:{"key":"job","text":"%BATT%","expanded":true,"exp_progress":"%progress","exp_body":"%text","expanded_timeout_s":0}
+json:{"kind":"brief","key":"plan","title":"%TIME%","page":true,"exp_buttons":[{"label":"OK","id":"ok","actions":"callback+collapse"}]}
+```

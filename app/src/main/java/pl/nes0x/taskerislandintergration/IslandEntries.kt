@@ -1,0 +1,99 @@
+package pl.nes0x.taskerislandintergration
+
+import com.sameerasw.island.sdk.IslandSurfaceKey
+import org.json.JSONArray
+
+internal object IslandEntries {
+    const val MAX_REQUEST_CHARS = 400_000
+    private const val MAX_REQUEST_FIELDS = 64
+    private val limits = mapOf("item" to 6, "brief" to 4, "attach" to 1, "option" to 12)
+    private val commandFields = setOf("action", "token", "json", "peek", "peek_ms", "expand", "merge", "expire_s", "_exp", "entries")
+
+    val kinds: Set<String> get() = limits.keys
+
+    fun validateInput(raw: Spec): Spec {
+        require(raw.size <= MAX_REQUEST_FIELDS) { tr("Za dużo pól wejściowych.", "Too many input fields.") }
+        require(raw.entries.sumOf { it.key.length.toLong() + it.value.length } <= MAX_REQUEST_CHARS) {
+            tr("Za duże dane dla IPC.", "Payload too large for IPC.")
+        }
+        require(raw.s("token").length <= 256) { tr("Nieprawidłowy token.", "Invalid token.") }
+
+        val normalized = raw.toMutableMap()
+        val action = normalized.s("action").trim().lowercase()
+        normalized["action"]?.let { normalized["action"] = action }
+        if (action.isBlank() && targetKind(normalized) == "brief" && "tap" in normalized) {
+            normalized.putIfAbsent("brief_tap", normalized.getValue("tap"))
+            normalized.remove("tap")
+        }
+        val mode = if (action.isNotBlank()) "action" else targetKind(normalized)
+        val rules = BuilderRules(mode, normalized)
+        val allowed = rules.fields.keys + "kind" + (if (action.isBlank()) setOf("action") else emptySet())
+        val unknown = normalized.keys - allowed
+        require(unknown.isEmpty()) {
+            tr("Nieobsługiwane pola: ${unknown.sorted().joinToString()}", "Unsupported fields: ${unknown.sorted().joinToString()}")
+        }
+        val errors = rules.errors(runtime = true)
+        require(errors.isEmpty()) { errors.joinToString() }
+        return normalized
+    }
+
+    fun targetKind(raw: Spec): String = raw.s("kind").trim().lowercase().ifEmpty { "item" }.also {
+        require(it in kinds) { tr("Nieznany rodzaj: $it", "Unknown type: $it") }
+    }
+
+    fun targetKey(raw: Spec): String = raw.s("key").ifBlank { "default" }.take(40)
+
+    fun validateKey(kind: String, key: String) {
+        require(kind != "item" || (!IslandSurfaceKey.isBrief(key) && !IslandSurfaceKey.isAttachment(key))) {
+            tr("Klucze pigułki nie mogą zaczynać się od brief. ani attach.", "Pill keys cannot start with brief. or attach.")
+        }
+        require(kind != "option" || '=' !in key) { tr("Klucz przełącznika nie może zawierać znaku =.", "Switch keys cannot contain =.") }
+    }
+
+    fun batch(raw: Spec, now: Long, load: (String) -> List<Spec>): Map<String, List<Spec>> {
+        val array = JSONArray(raw.s("entries"))
+        require(array.length() in 1..23) { tr("Podaj od 1 do 23 wpisów w entries.", "Provide 1 to 23 items in entries.") }
+        val updated = linkedMapOf<String, List<Spec>>()
+        for (index in 0 until array.length()) {
+            val entry = jsonToSpec(array.getJSONObject(index))
+            require(entry.s("action").isBlank() && !entry.b("peek") && !entry.b("expand")) {
+                tr("Pakiet aktualizuje wpisy. Polecenia i żądania otwarcia wyślij osobno.", "A batch updates items. Send commands and open requests separately.")
+            }
+            val kind = targetKind(entry)
+            val key = targetKey(entry)
+            validateKey(kind, key)
+            updated[kind] = upsert(updated[kind] ?: load(kind), kind, key, entry, now)
+        }
+        return updated
+    }
+
+    fun expiry(spec: Spec): Long = spec["_exp"]?.toLongOrNull() ?: Long.MAX_VALUE
+
+    fun isLive(spec: Spec, now: Long): Boolean = expiry(spec) > now
+
+    fun upsert(entries: List<Spec>, kind: String, key: String, input: Spec, now: Long): List<Spec> {
+        val remaining = entries.filterNot { it["key"] == key }
+        val previous = if (input.b("merge")) {
+            entries.firstOrNull { it["key"] == key && isLive(it, now) }.orEmpty()
+        } else {
+            emptyMap()
+        }
+        val updated = LinkedHashMap(previous)
+        // Explicit feature shutdown must clear inherited triggers before applying the patch.
+        if (kind == "item" && input.s("expanded").equals("false", true)) updated.keys.removeAll(::surfaceField)
+        if (kind == "brief" && input.s("page").equals("false", true)) {
+            updated.keys.removeAll(::surfaceField)
+            updated.remove("tap")
+        }
+        updated.putAll(input)
+        updated.keys.removeAll(commandFields)
+        updated["key"] = key
+        val seconds = input.s("expire_s").trim().toLongOrNull()
+        if (seconds == null) previous["_exp"]?.let { updated["_exp"] = it }
+        if (seconds != null && seconds > 0) {
+            val maxSeconds = (Long.MAX_VALUE - now) / 1000
+            updated["_exp"] = (now + seconds.coerceAtMost(maxSeconds) * 1000).toString()
+        }
+        return (listOf<Spec>(updated) + remaining).take(limits.getValue(kind))
+    }
+}

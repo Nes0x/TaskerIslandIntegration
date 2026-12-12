@@ -1,0 +1,78 @@
+# Maintaining Tasker Island Integration
+
+**English** · [Polski](DEVELOPMENT_GUIDE.pl.md)
+
+[SDK setup and build](../README.md#build) · [Intent reference](../DOCS.md)
+
+## Code and tests
+
+The package is `pl.nes0x.taskerislandintergration` under `app/src/main/java` and `app/src/test/java`.
+
+| Area | Kotlin files | Checks |
+|---|---|---|
+| Tasker | PluginBlocks, PluginEditor, PluginProtocol | PluginProtocolTest, PluginEditorTest |
+| Intents and JSON | SendReceiver, Payloads, Spec, TaskerEvents | BriefConfigurationTest and both field references |
+| State, expiry and gestures | IslandEntries, Store, Gestures | IslandEntriesTest, BriefInteractionTest |
+| Builder and appearance | Builder, BuilderSchema, BuilderState, SurfaceButton | MaterialUiTest, EnglishUiTest, ButtonContrastTest |
+| Host integration | EssentialsHost, IslandBridge, TaskerIslandIntegrationService, HostLaunchActivity | EssentialsHostTest and device tests with Essentials and Tasker |
+
+Approve access on a device and send the Brief buttons template. Check TAPPED in Tasker,
+including the button ID and value. Repeat after an in-place update. Test revocation and expiry.
+
+## SDK updates
+
+Compare island-sdk and island-sdk-compose with the pinned revision. Review Compose BOM, AGP
+and Kotlin after syncing. Update the SHA in both README files and CI in one commit.
+Test an existing profile against the previous and new host.
+
+## Automation
+
+Project checks cover the manifest, actions, templates and documentation. Pull requests run debug
+tests and build unsigned releases. On main, signing runs in the protected `android-release`
+environment. Configure required reviewers, restrict deployment branches to `main`, and set the
+`ANDROID_RELEASE_CERT_SHA256` environment variable to the existing signing certificate fingerprint.
+The workflow signs and publishes only when the keystore, password and matching fingerprint are
+present. Release notes show up to 12 changes and a comparison with the previous version tag.
+Check runs for the commit before dispatching manually.
+
+```sh
+gh run list --commit "$(git rev-parse HEAD)"
+```
+
+Retry failed jobs to avoid duplicate releases. Retain the signing key and increment versionCode.
+Set versionName in app/build.gradle.kts.
+
+## Builder rules and verification
+
+BuilderSchema supplies field types and groups. BuilderState retains edits. BuilderRules.active
+controls field visibility and payload inclusion. BuilderRules.errors blocks submission.
+BuilderState.warnings provides context. BuilderJson validates a temporary copy before import.
+BuilderLibrary uses a separate private preference file. BuilderRecovery keeps images outside the
+saved-state bundle. TaskerFields splits dynamic strings from JSON structure for versioned bundles.
+PluginProtocol revalidates after replacement. Keep legacy bundle tests when extending the schema.
+
+Compare upstream c7e06c93b with SDK 96c3ede28 in Essentials, especially RemoteItemMapper,
+PayloadValidator and IslandPayload. Run the project checker and debug unit tests, assemble and lint.
+BuilderRulesTest covers dependencies. BuilderMatrixTest iterates kind and field pairs across
+host identities. BuilderIntegrationTest covers persistence and Tasker. BuilderUiTest checks the
+locked editor, clipboard and small-screen page controls. BriefInteractionTest sends both transports
+through a test Binder host and checks the resulting profile variables. Robolectric uses API 34.
+
+### Device test matrix
+
+Repeat for the app and matching plugin blocks. Test original Essentials, verified Nes0x code 76+,
+unknown signature and disconnected host. Use a disposable device for commands and expiry.
+
+| Coverage | Procedure and expected result |
+|---|---|
+| All fields | Iterate GROUPS per kind with absent, explicit, empty, dynamic, invalid and boundary values. Compare active fields with JSON and the published SDK object. |
+| Pill | Combine icon, two texts, custom cells, line off, peek, expansion and timer zero. Check two cells and callback order. |
+| Brief | Toggle page and header, move pages and buttons, submit input and check callback ID, data and value. |
+| Attachment and switch | Change tracks, host support and checked state. Verify one attachment and switch event. |
+| Commands | Check each action, blank clear target, invalid batch rollback, merge and expiry. |
+| Interchange | Copy, paste and open files in both directions. Check Unicode, quotes, large images, unknown fields, wrong block, cancel and repeat saves. |
+| UI | Repeat with Polish and English, light and dark, small display, keyboard, TalkBack, rotation and process recreation. |
+| Upgrade | Install over a build signed with the same key. Run existing profiles, edit a copy and verify the old action remains independent. |
+
+Run scripts/test_emulator.sh only on a disposable emulator with the debug APK installed.
+Verify both TAPPED and plugin profiles on a device with Tasker. Record these separately from JVM results.

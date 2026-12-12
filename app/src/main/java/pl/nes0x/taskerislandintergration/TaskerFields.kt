@@ -1,0 +1,67 @@
+package pl.nes0x.taskerislandintergration
+
+import android.os.Bundle
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** Tasker replaces bundle strings verbatim. Keep JSON punctuation outside substitution. */
+internal object TaskerFields {
+    const val VERSION = "ti_builder_version"
+    private const val PREFIX = "ti_field_"
+
+    fun write(bundle: Bundle, spec: Spec): Array<String> {
+        bundle.putInt(VERSION, 1)
+        val replacements = mutableListOf<String>()
+        spec.forEach { (key, value) ->
+            bundle.putString(PREFIX + key, value)
+            if (key == "token") return@forEach
+            val tree = tree(key, value)
+            if (tree == null) replacements += PREFIX + key
+            else visit(tree, "ti_part_$key") { path, leaf ->
+                bundle.putString(path, leaf)
+                replacements += path
+                leaf
+            }
+        }
+        return replacements.toTypedArray()
+    }
+
+    fun read(bundle: Bundle): Spec = bundle.keySet().filter { it.startsWith(PREFIX) }.associate {
+        val key = it.removePrefix(PREFIX)
+        val value = bundle.getString(it).orEmpty()
+        val tree = if (bundle.getInt(VERSION) == 1) tree(key, value) else null
+        var changed = false
+        if (tree != null) visit(tree, "ti_part_$key") { path, leaf ->
+            val replacement = bundle.getString(path) ?: leaf
+            if (replacement != leaf) changed = true
+            replacement
+        }
+        key to if (changed) tree.toString() else value
+    }
+
+    private fun tree(key: String, value: String): Any? {
+        if (!value.dynamic()) return null
+        return runCatching {
+            when (key) {
+                "json" -> JSONObject(value.trim().removePrefix("json:"))
+                in BuilderJson.lists -> JSONArray(value)
+                else -> null
+            }
+        }.getOrNull()
+    }
+
+    private fun visit(node: Any, path: String, replace: (String, String) -> String) {
+        fun child(value: Any, index: Int): Any {
+            val name = "${path}_$index"
+            if (value is String && value.dynamic()) return replace(name, value)
+            visit(value, name, replace)
+            return value
+        }
+        when (node) {
+            is JSONObject -> node.keys().asSequence().toList().sorted().forEachIndexed { index, key ->
+                node.put(key, child(node.get(key), index))
+            }
+            is JSONArray -> for (i in 0 until node.length()) node.put(i, child(node.get(i), i))
+        }
+    }
+}
