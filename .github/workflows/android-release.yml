@@ -344,34 +344,40 @@ jobs:
             title="TaskerIslandIntegration $VERSION"
             flags=(--latest)
             if [[ "$REPLACE_PRIVATE_V1" == true ]]; then
-              [[ "$VERSION" == 1.0 && "$(gh repo view --json isPrivate --jq .isPrivate)" == true ]]
-              if gh release view "$tag" >/dev/null 2>&1; then
-                gh release delete "$tag" --cleanup-tag --yes
-              fi
+              [[ "$VERSION" == 1.0 && "$(gh api "repos/$GH_REPO" --jq .private)" == true ]]
             fi
           fi
           mv dist/app-release.apk "dist/$file"
           digest=$(sha256sum "dist/$file" | cut -d' ' -f1)
           source_file="${file%.apk}-source.zip"
-          mv dist/TaskerIslandIntegration-source.zip "dist/$source_file"
+          if [[ "$source_file" != TaskerIslandIntegration-source.zip ]]; then
+            mv dist/TaskerIslandIntegration-source.zip "dist/$source_file"
+          fi
           source_digest=$(sha256sum "dist/$source_file" | cut -d' ' -f1)
           printf 'TaskerIslandIntegration · Signed APK / Podpisany APK\n\nCommit / Rewizja: %s\n\nSHA-256: %s' "$GITHUB_SHA" "$digest" > notes.md
           printf "\n\n" >> notes.md
           cat dist/changes.md >> notes.md
           printf '\n\nLicense: GPL-3.0-only. Source / Kod źródłowy: https://github.com/%s/tree/%s\nThird-party sources and notices: https://github.com/%s/blob/%s/THIRD_PARTY_NOTICES.md\n' "$GH_REPO" "$GITHUB_SHA" "$GH_REPO" "$GITHUB_SHA" >> notes.md
           printf '\nSource bundle / Pakiet źródeł: %s\nSHA-256: %s\n' "$source_file" "$source_digest" >> notes.md
-          if assets=$(gh release view "$tag" --json assets --jq '.assets[].name'); then
+          # Only replace the old private test release after both new files are ready.
+          if [[ "$INITIAL" == true && "$REPLACE_PRIVATE_V1" == true ]]; then
+            [[ "$(gh api "repos/$GH_REPO" --jq .private)" == true ]]
+            if gh release view "$tag" --repo "$GH_REPO" >/dev/null 2>&1; then
+              gh release delete "$tag" --repo "$GH_REPO" --cleanup-tag --yes
+            fi
+          fi
+          if assets=$(gh release view "$tag" --repo "$GH_REPO" --json assets --jq '.assets[].name'); then
             if ! grep -Fxq "$file" <<< "$assets"; then
-              gh release upload "$tag" "dist/$file"
+              gh release upload "$tag" --repo "$GH_REPO" "dist/$file"
             fi
             if ! grep -Fxq "$source_file" <<< "$assets"; then
-              gh release upload "$tag" "dist/$source_file"
+              gh release upload "$tag" --repo "$GH_REPO" "dist/$source_file"
             fi
           else
-            gh release create "$tag" "dist/$file" "dist/$source_file" --target "$GITHUB_SHA" "${flags[@]}" \
+            gh release create "$tag" --repo "$GH_REPO" "dist/$file" "dist/$source_file" --target "$GITHUB_SHA" "${flags[@]}" \
               --title "$title" --notes-file notes.md
           fi
-          gh release download "$tag" -p "$file" -D verify
+          gh release download "$tag" --repo "$GH_REPO" -p "$file" -D verify
           cmp "dist/$file" "verify/$file"
-          gh release download "$tag" -p "$source_file" -D verify
+          gh release download "$tag" --repo "$GH_REPO" -p "$source_file" -D verify
           cmp "dist/$source_file" "verify/$source_file"
