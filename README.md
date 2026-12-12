@@ -1,134 +1,180 @@
 # Tasker Island Integration
 
-**English** · [Polski](README.pl.md) · [Field reference](DOCS.md)
+**English** · [Polski](README.pl.md)
 
-[Developer guide](docs/DEVELOPMENT_GUIDE.md) · [Agent instructions](AGENTS.md) · [GPL-3.0 license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Security](SECURITY.md)
+**Bring your Android automations to the Essentials Island.** Create dynamic indicators, interactive cards and controls using Tasker or another app that can send Android broadcast intents.
 
-Use Tasker to show a pill, a Brief card, a player attachment or a settings switch in
-Essentials on Android 11 or later. The interface follows Android's language. Select English
-or Polish in Android's per-app language settings on Android 13 and later.
+Tasker Island Integration is a bridge, not a standalone Dynamic Island replacement. [Essentials](https://github.com/Nes0x/essentials) displays the Island and Brief; this app supplies the content and can send interactions back to Tasker.
 
-[Interactive builder, library and JSON](DOCS.md#interactive-builder)
+[Download APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Full documentation](DOCS.md) · [Report an issue](https://github.com/Nes0x/TaskerIslandIntegration/issues)
 
-## Connect
+## Screenshots
 
-Enable TaskerIslandIntegration in Essentials under **Island → Island apps** and approve access.
+*Screenshots will be added here.*
+
+<!--
+Add screenshots here: app home / Island status, interactive builder, Tasker plugin, pill and expanded view, Brief card.
+Use HTML img tags or Markdown image links after uploading the actual files.
+-->
+
+## What can you do with it?
+
+| Component | What it does | Example use |
+| --- | --- | --- |
+| Island pill | Compact text and icons, a line and optional expanded content | Battery level, automation status or progress |
+| Brief card | A card with an optional interactive page | Daily plan or quick-action buttons |
+| Audio attachment | Extra content below the media player on a compatible host | Media-related controls |
+| Settings switch | A toggle in Essentials that can report changes | Turn an automation on or off |
+
+These are examples of what you can configure, not built-in automations.
+
+- Build configurations in a graphical editor, with fields and actions that adapt to the selected component and its settings.
+- Add supported buttons, text input, progress indicators, images or multiple pages to expanded content.
+- Use Tasker variables to update content dynamically. React to supported gestures, buttons and other events with Tasker profiles.
+- Update or remove entries by key, set expiry times and publish several entries in a batch.
+- Save and reuse configurations in a local library, or import and export JSON.
+- Use English or Polish and choose a system, light or dark app theme.
+
+## Requirements and installation
+
+- Android 11 or later.
+- Essentials with Island provider support. The original host and the [Nes0x fork](https://github.com/Nes0x/essentials) have different capabilities; see [Essentials compatibility](#essentials-compatibility).
+- Tasker for the native plugin and its events/states. Tasker is not required for sending API commands from another compatible Android app.
+
+1. Download the APK from [Releases](https://github.com/Nes0x/TaskerIslandIntegration/releases) and install it. Android may ask you to allow installation from that source.
+2. In Essentials, open **Island → Island apps**, enable **TaskerIslandIntegration** and approve access. Enable Brief if you intend to use cards.
+3. Open TaskerIslandIntegration. The **Island** screen shows the detected Essentials version. Check **Settings → Essentials island access** if the connection needs attention.
+
+The app follows the Android language, with English as fallback. On Android 13 and later, you can select English or Polish in Android's per-app language settings.
 
 ## Tasker plugin
 
-In Tasker choose **Task → Add action → Plugin → TaskerIslandIntegration**. Pick a block and tap
-the configuration pencil. For a pill, set the key to `battery` and the text to `%BATT%`.
-Choose **Next: options**, set **tap** to `callback`, then **Next: export → Save in Tasker**.
-Run the task. Reopen its configuration to edit the same entry. You do not need a Send Intent
-action. The test button uses the text as typed. Tasker replaces variables when it runs the action.
+### Quick start: show your battery level
 
-| Menu | Available blocks |
-|---|---|
-| Action | Create or update a pill, Brief card, audio attachment or switch. Expand, collapse, show line, remove, clear, batch update, custom JSON |
-| Query actions | Is Essentials installed, is connected, get Essentials version, is Nes0x fork, is item active, get active items |
-| Profile → Event → Plugin | Pill tap or long press, button, text input, expanded, collapsed, dismissed, expired, page change, switch change, timeout or any island event |
-| Profile → State → Plugin | Essentials installed, connected, Nes0x fork installed, item active |
+1. In Tasker, create a task and choose **Add action → Plugin → TaskerIslandIntegration**.
+2. Select the pill block and open its configuration (pencil icon).
+3. Set the key to `battery` and text to `%BATT%`.
+4. Choose **Next: options**, set **tap** to `callback`, then choose **Next: export → Save in Tasker**.
+5. Run the task. The pill displays the battery value supplied by Tasker. Run it again to update the same entry.
 
-For the battery example, create a **Pill tapped** event with key `battery`. Link a task with
-**Alert → Flash** showing `%ti_key %ti_gesture`. Leave filters empty to accept all matching events.
-The event variables are `%ti_kind`, `%ti_key`, `%ti_gesture`, `%ti_id`, `%ti_value` and `%ti_data`.
-Each event can match multiple profiles. Events are short-lived and require Tasker to be running.
+No separate Send Intent action is needed. The test button uses the text as typed; Tasker resolves variables when the task runs.
 
-| Variable | Meaning |
-|---|---|
-| `%ti_kind` | Island item type: `item`, `brief`, `attach` or `option` |
-| `%ti_key` | Key identifying the item |
-| `%ti_gesture` | Action or gesture that triggered the event |
+**Make the pill interactive:** create a profile using **Event → Plugin → TaskerIslandIntegration → Pill tapped** and set its key to `battery`. Link a task with **Alert → Flash** containing `%ti_key %ti_gesture`. Tap the pill to trigger the configured task when the host forwards the gesture.
+
+### Available Tasker blocks
+
+| Tasker menu | Available functionality |
+| --- | --- |
+| Action | Create/update a pill, Brief card, audio attachment or switch; expand, collapse, show line, remove, clear, batch, custom JSON |
+| Query actions | Check Essentials installation, connection, version, fork, active entry or list of active entries |
+| Profile → Event → Plugin | Pill tap/long press, button, text input, expanded, collapsed, dismissed, expired, page change, switch change, timeout or any Island event |
+| Profile → State → Plugin | Essentials installed, connected, Nes0x fork installed, entry active |
+
+<details>
+<summary>Tasker event and query variables</summary>
+
+| Event variable | Meaning |
+| --- | --- |
+| `%ti_kind` | Entry type: `item`, `brief`, `attach` or `option` |
+| `%ti_key` | Entry key |
+| `%ti_gesture` | Event or gesture |
 | `%ti_id` | Button or switch identifier |
 | `%ti_value` | Button value, submitted text, page number or switch state |
-| `%ti_data` | Custom data attached to the item |
+| `%ti_data` | Custom data attached to the entry |
 
 | Query variable | Meaning |
-|---|---|
-| `%ti_installed` | Whether Essentials is installed |
-| `%ti_connected` | Whether the app is connected to Essentials |
-| `%ti_version` | Version of Essentials |
-| `%ti_isfork` | Whether the installed Essentials version is the Nes0x fork |
-| `%ti_active` | Whether the specified item is saved and has not expired |
-| `%ti_items()` | Keys of saved island items that have not expired |
+| --- | --- |
+| `%ti_installed` | Essentials is installed |
+| `%ti_connected` | Connected to Essentials |
+| `%ti_version` | Essentials version |
+| `%ti_isfork` | Installed Essentials is the Nes0x fork |
+| `%ti_active` | Entry is saved and has not expired |
+| `%ti_items()` | Keys of saved, unexpired entries |
 
-Boolean results are `true` or `false`. An active item is not necessarily visible on screen.
-Choose a kind to restrict the list or identify an entry with a duplicate key.
-A blank kind on Clear removes every kind. Batch takes a JSON array, Custom JSON takes an object.
-New plugin configurations substitute nested JSON strings separately. Escape quotes yourself when constructing raw Send Intent text.
+Boolean results are `true` or `false`. An active entry is not necessarily visible. Choose a kind to restrict a query or distinguish identical keys. Empty event filters match every event of the selected type; multiple profiles may match. Events are short-lived and require Tasker to be running.
 
-The host can consume taps and long presses. Select callback to forward a supported gesture.
-Expanded and collapsed events track view creation and disposal. A host recreation can repeat them.
-Swipe dismissal and timeout callbacks depend on fork support. Use `callback` in `on_timeout`
-to receive the timeout event. Use **Page changed** for navigation within a provider page.
-An API token is generated automatically and is required for actions, queries and states.
-Tasker plugin configurations include it automatically. For Send Intent, include it as a
-`token` extra or top-level JSON field. Remove secrets before sharing a Tasker project.
-Enable **Allow unauthenticated API intents** in Settings only for clients that cannot send a
-token; this also makes `TAPPED` broadcasts visible to all apps. Existing plugin actions saved
-before this change must be edited and saved once to receive the token, or use open mode as a
-deliberate compatibility choice.
+Clear without a kind removes every kind. Batch accepts a JSON array; Custom JSON accepts an object. New plugin configurations substitute nested JSON strings separately.
 
-## Optional Send Intent setup
+</details>
 
-1. Open **Island → Island apps** in Essentials. Enable **TaskerIslandIntegration** and approve
-   the connection. Enable Brief if you want to use cards.
-2. Open **Island** in TaskerIslandIntegration to see the detected Essentials version.
-   **Settings → Essentials island access** shows the stored certificate and lets you revoke access.
-3. In **Builder → Choose a template**, choose **Brief · buttons**. Review the fields, select
-   **Next: options** and **Next: export**, then try **Send test to island**.
-4. Choose **Copy for Tasker** and add **System → Send Intent** in Tasker.
+## Interactive builder and configuration library
 
-| Tasker field | Value |
-|---|---|
+The standalone app and the graphical Tasker plugin editor share the builder. The plugin locks the component or command to the selected block; the standalone builder lets you choose it.
+
+- **Basics:** choose a component or template, enter its key and main content.
+- **Options:** configure relevant appearance, interactions and lifetime. Commands go directly to Export.
+- **Export:** inspect the simulated preview, send a real test after confirmation, copy JSON or a Send Intent Extra, or save the action in Tasker when editing the plugin.
+- **Library:** save named local copies, load, update, rename, duplicate or delete them. You can also load saved Island entries. Library operations do not publish anything; Tasker saves a separate configuration snapshot.
+- **JSON:** paste or open a UTF-8 file, review/import it, copy or save the resulting configuration. Unsupported fields are reported during import. Tokens are omitted from builder exports and the library.
+
+Try templates such as **Brief · buttons**, **Brief · pages** or **Batch · pill and Brief**. Preview is a simulation; host layout, timing and media state can differ. Tests publish real changes, so use disposable keys and run variable-based tests in Tasker.
+
+[Detailed builder guide and field rules](DOCS.md#interactive-builder)
+
+## Send Intent API (optional)
+
+You can also control the integration from Tasker without the plugin, or from another Android app capable of sending broadcast intents. Configure **System → Send Intent** in Tasker as follows:
+
+| Field | Value |
+| --- | --- |
 | Action | `pl.nes0x.taskerislandintergration.SEND` |
 | Package | `pl.nes0x.taskerislandintergration` |
 | Class | `pl.nes0x.taskerislandintergration.SendReceiver` |
 | Target | Broadcast Receiver |
-| Extra | Paste the copied line including `json:` |
+| Extra | A `json:` Extra and a separate `token:` Extra |
 
-For a simple pill, try the following Extra.
+Example: display a status pill for 60 seconds.
 
 ```text
 json:{"key":"status","text":"Ready","tap":"callback","expire_s":60}
 ```
 
-Reuse the same key to replace an item. Send the following Extra to remove it early.
+Add the actual API token from Settings as a separate Extra (`token:YOUR_TOKEN`, replacing the placeholder), or as the top-level JSON field `token`. Reuse the same key to replace the entry, or remove it early:
 
 ```text
 json:{"action":"remove","key":"status"}
 ```
 
-Include the generated `token` from Settings. Keep tokens out of shared profiles. The new
-package installs separately from earlier builds. Update all
-intent fields and approve the connection again after migrating.
+Include the token in both requests. For manually constructed JSON, escape quotes correctly.
 
-Use **Brief · pages** to try navigation and **Batch · pill and Brief** to update multiple entries at once.
-Under **Settings → App theme**, choose System, Light or Dark.
+To receive callbacks in Tasker using intents, create **Event → System → Intent Received** with action `pl.nes0x.taskerislandintergration.TAPPED`. Its variables are `%kind`, `%key`, `%gesture`, `%id`, `%value` and `%data` (without the `ti_` prefix).
 
-## Receive events
-
-Create an **Event → System → Intent Received** profile with action
-`pl.nes0x.taskerislandintergration.TAPPED`. Use `%kind` and `%key` to identify the item,
-`%gesture` for the event, `%id` for a button or switch, `%value` for its value, page number
-or text input, and `%data` for your custom data. Keep JSON keys and action names unchanged
-when switching languages. Existing user content stays in its original language.
+[Full Intent API, JSON fields, commands and examples](DOCS.md)
 
 ## Essentials compatibility
 
-The original GitHub release and the Nes0x fork can have identical version names and codes.
-The app checks the package and signing certificate. Unknown signatures, including local builds,
-use the basic feature set. Approval is still required.
+The original Essentials and the Nes0x fork can have identical version names and codes. The app identifies the host using its package and signing certificate. Unknown signatures, including local builds, use the basic feature set.
 
-- The connected host reports whether it supports audio attachments.
-- The Nes0x GitHub signature and version code 76 or newer enable `expanded_timeout_s`,
-  `on_timeout` and `on_dismiss`. This assumes later fork versions keep these extensions.
-  The SDK has no separate flags for them. Other hosts receive items without these fields.
-- `dismissible` enables swipe dismissal independently of the callback.
-  `expire_s` removes the saved entry independently of the expansion timer.
-- If the island is disconnected, enable the provider in Essentials and check the access panel.
-  Stored items are republished when the connection resumes.
+| Capability | Requirement |
+| --- | --- |
+| Basic Island integration | Compatible Essentials host and approved access |
+| Audio attachments | Host advertises audio attachment support |
+| Expanded timer and timeout action (`expanded_timeout_s`, `on_timeout`) | Recognized Nes0x fork, version code 76 or newer (starting with 22.1-beta.3) |
+| Swipe dismissal callback (`on_dismiss`) | Same fork requirement |
 
+Later fork versions are assumed to retain these extensions; the SDK provides no separate flags for them. Unsupported fields are omitted on other hosts. Swipe dismissal itself (`dismissible`) and saved-entry expiry (`expire_s`) are separate features.
+
+The host can consume taps and long presses. Select `callback` to forward supported gestures. Expanded/collapsed events track view creation/disposal and may repeat on recreation. Use `on_timeout:callback` for timeout events and Page changed for navigation within a provider page.
+
+## Security and troubleshooting
+
+- The app generates an API token automatically. Actions, queries and states require it by default. Tasker plugin configurations include it automatically; older configurations saved before authentication need to be opened and saved again.
+- Do not share the token, private Tasker profiles or other secrets. Secure-mode callbacks are scoped to Tasker, but another app can spoof the public `TAPPED` action. Do not treat callbacks alone as proof of authenticity.
+- Enable **Allow unauthenticated API intents** only as a deliberate compatibility choice. It permits tokenless requests and makes authentic callback broadcasts readable by other apps.
+- If the Island is disconnected, check that the provider is enabled and approved in Essentials. Stored entries are republished when the connection resumes. Access can be revoked in the app's Settings.
+- If migrating from an older package, update the Intent Action, Package, Class and callback action and approve access again. The new package installs separately.
+
+[Security policy](SECURITY.md) · [Security review and limitations](SECURITY_AUDIT.md)
+
+## About this project
+
+I originally created Tasker Island Integration for my own use. I built it with the help of AI because I wanted to learn how AI coding agents work, how to collaborate with them and how to develop an Android app using them. What started as a private learning project became something I thought other people might find useful, so I decided to make it public.
+
+Feedback, bug reports and suggestions are welcome through [GitHub Issues](https://github.com/Nes0x/TaskerIslandIntegration/issues). Please report security issues privately as described in the security policy.
+
+## Documentation for developers
+
+[Developer guide](docs/DEVELOPMENT_GUIDE.md) · [Agent instructions](AGENTS.md) · [Pre-release checklist](docs/PRE_RELEASE_CHECKLIST.md)
 
 ## Build
 

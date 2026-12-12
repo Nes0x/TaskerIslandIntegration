@@ -1,106 +1,180 @@
 # Tasker Island Integration
 
-[English](README.md) · **Polski** · [Dokumentacja](DOCS.pl.md)
+[English](README.md) · **Polski**
 
-[Przewodnik programisty](docs/DEVELOPMENT_GUIDE.pl.md) · [Instrukcje dla agentów](AGENTS.md#polski) · [Licencja GPL-3.0](LICENSE) · [Licencje zależności](THIRD_PARTY_NOTICES.md) · [Bezpieczeństwo](SECURITY.md)
+**Przenieś swoje automatyzacje na wyspę Essentials.** Twórz dynamiczne wskaźniki, interaktywne karty i elementy sterujące za pomocą Taskera lub innej aplikacji obsługującej wysyłanie broadcast Intentów w Androidzie.
 
-Połącz Taskera z wyspą Essentials na Androidzie 11 lub nowszym. Tasker wysyła intencje do aplikacji, a aplikacja publikuje pigułki, karty Brief, dodatki pod odtwarzaczem i przełączniki w ustawieniach Essentials. Interakcje można odesłać do Taskera.
+Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a nie samodzielnym zamiennikiem Dynamic Island. To [Essentials](https://github.com/Nes0x/essentials) wyświetla wyspę i widok Brief, a integracja dostarcza treść i może przekazywać interakcje z powrotem do Taskera.
 
-## Język i zgodność
+[Pobierz APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Pełna dokumentacja](DOCS.pl.md) · [Zgłoś problem](https://github.com/Nes0x/TaskerIslandIntegration/issues)
 
-Interfejs i szablony korzystają z języka Androida. Na Androidzie 13 i nowszym w ustawieniach
-języka aplikacji można wybrać polski lub angielski. Dla innych języków domyślny jest angielski.
+## Zrzuty ekranu
 
-Na ekranie Wyspa sprawdzisz wersję i rozpoznany podpis Essentials. Oryginał i fork Nes0x mają
-ten sam identyfikator pakietu. Aplikacja rozpoznaje podpisy wydań z GitHub. Inne podpisy, w tym
-własne kompilacje, korzystają z podstawowego zestawu funkcji. [Szczegóły zgodności](DOCS.pl.md#zgodność-z-island-sdk-provider).
+*Zrzuty ekranu zostaną dodane w tym miejscu.*
 
-Nowy pakiet jest osobną aplikacją. W istniejących profilach zmień Action, Package i Class
-oraz akcję odbiorczą zgodnie z instrukcją poniżej. Ponownie zatwierdź dostęp w Essentials.
+<!--
+Dodaj tutaj zrzuty: ekran aplikacji / stan wyspy, interaktywny kreator, plugin Taskera, pigułka i widok rozwinięty, karta Brief.
+Użyj znaczników HTML img lub odnośników Markdown po dodaniu rzeczywistych plików.
+-->
 
-W Essentials otwórz **Island → Island apps**, włącz TaskerIslandIntegration i zatwierdź dostęp.
+## Co można z tym zrobić?
 
-[Interaktywny kreator, biblioteka i JSON](DOCS.pl.md#interaktywny-kreator)
+| Komponent | Do czego służy | Przykład zastosowania |
+| --- | --- | --- |
+| Pigułka wyspy | Kompaktowy tekst i ikony, linia oraz opcjonalny widok rozwinięty | Poziom baterii, status automatyzacji lub postęp |
+| Karta Brief | Karta z opcjonalną interaktywną stroną | Plan dnia lub przyciski szybkich akcji |
+| Dodatek audio | Dodatkowa treść pod odtwarzaczem na zgodnym hoście | Elementy sterowania związane z multimediami |
+| Przełącznik | Przełącznik w Essentials, który może zgłaszać zmiany | Włączanie i wyłączanie automatyzacji |
+
+Są to przykłady własnych konfiguracji, a nie gotowe automatyzacje wbudowane w aplikację.
+
+- Twórz konfiguracje w graficznym kreatorze, który dopasowuje dostępne pola i akcje do komponentu oraz jego ustawień.
+- Dodawaj obsługiwane przyciski, pola tekstowe, wskaźniki postępu, obrazy i wiele stron w treści rozwiniętej.
+- Używaj zmiennych Taskera do dynamicznej aktualizacji treści. Reaguj na obsługiwane gesty, przyciski i inne zdarzenia za pomocą profili Taskera.
+- Aktualizuj lub usuwaj wpisy według klucza, ustawiaj czas wygaśnięcia i publikuj kilka elementów w jednym pakiecie.
+- Zapisuj i ponownie wykorzystuj konfiguracje w lokalnej bibliotece albo importuj i eksportuj JSON.
+- Korzystaj z polskiego lub angielskiego interfejsu oraz motywu systemowego, jasnego lub ciemnego.
+
+## Wymagania i instalacja
+
+- Android 11 lub nowszy.
+- Essentials z obsługą providerów wyspy. Oryginał oraz [fork Nes0x](https://github.com/Nes0x/essentials) różnią się możliwościami; zobacz [zgodność z Essentials](#zgodność-z-essentials).
+- Tasker, jeśli chcesz używać natywnej wtyczki oraz jej zdarzeń i stanów. Tasker nie jest wymagany do wysyłania poleceń API z innej zgodnej aplikacji Androida.
+
+1. Pobierz APK z sekcji [Releases](https://github.com/Nes0x/TaskerIslandIntegration/releases) i zainstaluj. Android może poprosić o zgodę na instalację z tego źródła.
+2. W Essentials otwórz **Island → Island apps**, włącz **TaskerIslandIntegration** i zatwierdź dostęp. Włącz też Brief, jeśli chcesz korzystać z kart.
+3. Otwórz TaskerIslandIntegration. Na ekranie **Wyspa** znajdziesz wykrytą wersję Essentials. W razie problemów sprawdź **Ustawienia → Dostęp Essentials do Wyspy**.
+
+Aplikacja korzysta z języka Androida, a dla pozostałych języków domyślny jest angielski. Od Androida 13 możesz wybrać polski lub angielski w systemowych ustawieniach języka aplikacji.
 
 ## Wtyczka Taskera
 
-W Taskerze wybierz **Zadanie → Dodaj akcję → Plugin → TaskerIslandIntegration**. Wybierz blok
-i dotknij ołówka konfiguracji. Dla pigułki wpisz klucz `battery` i tekst `%BATT%`.
-Wybierz **Dalej: opcje**, ustaw **tap** na `callback`, a następnie wybierz **Dalej: eksport → Zapisz w Taskerze**.
-Uruchom zadanie. Aby edytować wpis, otwórz ponownie konfigurację akcji. Nie musisz dodawać
-Send Intent. Przycisk testowy używa wpisanego tekstu. Tasker podstawia zmienne przy wykonaniu akcji.
+### Szybki start: wyświetl poziom baterii
 
-| Menu | Dostępne bloki |
-|---|---|
-| Akcja | Utworzenie lub zmiana pigułki, karty Brief, dodatku audio albo przełącznika. Rozwinięcie, zwinięcie, pokazanie linii, usunięcie, czyszczenie, pakiet, własny JSON |
-| Zapytania w akcjach | Instalacja Essentials, połączenie, wersja Essentials, fork Nes0x, aktywność wpisu, lista aktywnych wpisów |
-| Profil → Zdarzenie → Plugin | Dotknięcie lub przytrzymanie pigułki, przycisk, wysłanie tekstu, rozwinięcie, zwinięcie, zamknięcie gestem, wygaśnięcie, zmiana strony lub przełącznika, upływ czasu albo dowolne zdarzenie wyspy |
+1. W Taskerze utwórz zadanie i wybierz **Dodaj akcję → Plugin → TaskerIslandIntegration**.
+2. Wybierz blok pigułki i otwórz jego konfigurację (ikona ołówka).
+3. Ustaw klucz `battery` i tekst `%BATT%`.
+4. Wybierz **Dalej: opcje**, ustaw **tap** na `callback`, następnie wybierz **Dalej: eksport → Zapisz w Taskerze**.
+5. Uruchom zadanie. Pigułka wyświetli wartość baterii przekazaną przez Taskera. Uruchom zadanie ponownie, aby zaktualizować ten sam wpis.
+
+Nie potrzebujesz osobnej akcji Send Intent. Przycisk testowy używa wpisanego tekstu; Tasker podstawia zmienne podczas wykonywania zadania.
+
+**Dodaj interakcję:** utwórz profil **Zdarzenie → Plugin → TaskerIslandIntegration → Dotknięcie pigułki** i ustaw klucz `battery`. Powiąż zadanie z akcją **Alert → Flash** z tekstem `%ti_key %ti_gesture`. Dotknij pigułki, aby wywołać zadanie, gdy host przekaże gest.
+
+### Dostępne bloki Taskera
+
+| Menu Taskera | Dostępne funkcje |
+| --- | --- |
+| Akcja | Utworzenie/aktualizacja pigułki, karty Brief, dodatku audio lub przełącznika; rozwinięcie, zwinięcie, pokazanie linii, usuwanie, czyszczenie, pakiet, własny JSON |
+| Zapytania w akcjach | Instalacja, połączenie, wersja Essentials, fork, aktywny wpis lub lista aktywnych wpisów |
+| Profil → Zdarzenie → Plugin | Dotknięcie/przytrzymanie pigułki, przycisk, wysłanie tekstu, rozwinięcie, zwinięcie, zamknięcie gestem, wygaśnięcie, zmiana strony lub przełącznika, upływ czasu albo dowolne zdarzenie wyspy |
 | Profil → Stan → Plugin | Zainstalowane Essentials, połączenie, zainstalowany fork Nes0x, aktywny wpis |
 
-Dla przykładu z baterią utwórz zdarzenie **Dotknięcie pigułki** z kluczem `battery`. Powiąż
-zadanie z akcją **Alert → Flash** i treścią `%ti_key %ti_gesture`. Puste filtry pasują do każdego
-zdarzenia danego typu. Zmienne zdarzeń to `%ti_kind`, `%ti_key`, `%ti_gesture`, `%ti_id`,
-`%ti_value` i `%ti_data`. Jedno zdarzenie może uruchomić kilka profili. Zdarzenia są krótkotrwałe
-i wymagają działającego Taskera.
+<details>
+<summary>Zmienne zdarzeń i zapytań Taskera</summary>
 
-| Zmienna | Znaczenie |
-|---|---|
-| `%ti_kind` | Rodzaj elementu wyspy: `item`, `brief`, `attach` lub `option` |
-| `%ti_key` | Klucz identyfikujący wpis |
-| `%ti_gesture` | Działanie lub gest, który wywołał zdarzenie |
+| Zmienna zdarzenia | Znaczenie |
+| --- | --- |
+| `%ti_kind` | Rodzaj wpisu: `item`, `brief`, `attach` lub `option` |
+| `%ti_key` | Klucz wpisu |
+| `%ti_gesture` | Zdarzenie lub gest |
 | `%ti_id` | Identyfikator przycisku lub przełącznika |
 | `%ti_value` | Wartość przycisku, wysłany tekst, numer strony lub stan przełącznika |
 | `%ti_data` | Własne dane przypisane do wpisu |
 
 | Zmienna zapytania | Znaczenie |
-|---|---|
-| `%ti_installed` | Czy aplikacja Essentials jest zainstalowana |
-| `%ti_connected` | Czy aplikacja jest połączona z Essentials |
+| --- | --- |
+| `%ti_installed` | Czy Essentials jest zainstalowane |
+| `%ti_connected` | Czy nawiązano połączenie z Essentials |
 | `%ti_version` | Wersja Essentials |
-| `%ti_isfork` | Czy zainstalowana wersja Essentials to fork Nes0x |
-| `%ti_active` | Czy wskazany wpis jest zapisany i nie wygasł |
-| `%ti_items()` | Klucze zapisanych i niewygasłych elementów wyspy |
+| `%ti_isfork` | Czy zainstalowano fork Nes0x |
+| `%ti_active` | Czy wpis jest zapisany i nie wygasł |
+| `%ti_items()` | Klucze zapisanych i niewygasłych wpisów |
 
-Wyniki logiczne mają wartość `true` lub `false`. Aktywny wpis nie musi być widoczny.
-Wybierz rodzaj, aby ograniczyć listę lub rozróżnić wpisy z tym samym kluczem.
-Czyszczenie bez rodzaju usuwa wszystkie wpisy. Pakiet przyjmuje tablicę JSON, a własny JSON
-przyjmuje obiekt. Nowe akcje podstawiają osobno teksty zagnieżdżone w JSON. Przy ręcznym tworzeniu Send Intent zadbaj o kodowanie cudzysłowów.
+Wyniki logiczne mają wartość `true` lub `false`. Aktywny wpis nie musi być widoczny. Wybierz rodzaj, aby ograniczyć zapytanie lub rozróżnić identyczne klucze. Puste filtry zdarzeń pasują do każdego zdarzenia wybranego typu; może pasować kilka profili. Zdarzenia są krótkotrwałe i wymagają działającego Taskera.
 
-Host może przejąć dotknięcie lub przytrzymanie. Wybierz callback, żeby przekazać obsługiwany gest.
-Rozwinięcie i zwinięcie odpowiadają utworzeniu i zwolnieniu widoku. Ponowne utworzenie widoku
-może powtórzyć te zdarzenia. Zamknięcie gestem i upływ czasu wymagają obsługi przez fork.
-Wpisz `callback` w `on_timeout`, żeby odebrać zdarzenie upływu czasu. Zmiana strony dotyczy
-nawigacji w treści providera. Token API jest generowany automatycznie i wymagany w akcjach,
-zapytaniach oraz stanach. Konfiguracje wtyczki Taskera otrzymują go automatycznie. Dla Send Intent
-dołącz go jako Extra `token` albo pole głównego obiektu JSON. Usuń sekrety przed udostępnieniem
-projektu Taskera. **Zezwalaj na niezaufane intencje bez tokenu** włącz tylko dla aplikacji,
-które nie mogą przesłać tokenu; opcja udostępnia też zdarzenia `TAPPED` wszystkim aplikacjom.
-Zapisane wcześniej akcje wtyczki trzeba raz edytować i zapisać, aby otrzymały token, albo
-świadomie wybrać tryb otwarty dla zgodności.
+Czyszczenie bez rodzaju usuwa wszystkie wpisy. Pakiet przyjmuje tablicę JSON, a własny JSON przyjmuje obiekt. Nowe konfiguracje wtyczki podstawiają osobno teksty zagnieżdżone w JSON.
 
-## Szybki start z opcjonalnym Send Intent
+</details>
 
-1. W Essentials otwórz **Island → Island apps**, włącz **TaskerIslandIntegration** i zatwierdź dostęp. Włącz też widok Brief, jeśli korzystasz z kart.
-2. W TaskerIslandIntegration przejdź do **Kreator → Wybierz szablon** i wybierz **Brief · kliknij i zwiń** lub **Brief · przyciski**. Możesz wysłać konfigurację testową z kreatora.
-3. W Taskerze dodaj **System → Send Intent**. Ustaw Action `pl.nes0x.taskerislandintergration.SEND`, Package `pl.nes0x.taskerislandintergration`, Class `pl.nes0x.taskerislandintergration.SendReceiver`, Target **Broadcast Receiver**. Wklej skopiowane `json:{…}` w pole **Extra**.
-4. Aby odebrać akcję, utwórz profil **Event → System → Intent Received** z Action `pl.nes0x.taskerislandintergration.TAPPED`. Dostępne zmienne to `%kind`, `%key`, `%gesture`, `%id`, `%value` i `%data`.
+## Interaktywny kreator i biblioteka konfiguracji
 
-[Dokumentacja pól, akcji i zgodności z Island SDK](DOCS.pl.md)
+Samodzielna aplikacja oraz graficzny edytor wtyczki Taskera korzystają ze wspólnego kreatora. We wtyczce rodzaj komponentu lub polecenia wynika z wybranego bloku; w aplikacji możesz go wybrać.
 
-Kreator prowadzi przez **Podstawy**, **Opcje** i **Eksport**. Szablony i import JSON są dostępne w pierwszym kroku. W ostatnim kroku możesz sprawdzić podgląd, wysłać test i skopiować gotowe Extra do Taskera.
+- **Podstawy:** wybierz komponent lub szablon, wpisz jego klucz i główną treść.
+- **Opcje:** ustaw odpowiednie parametry wyglądu, interakcji i czasu działania. Polecenia przechodzą od razu do eksportu.
+- **Eksport:** sprawdź symulowany podgląd, wyślij rzeczywisty test po potwierdzeniu, skopiuj JSON lub Extra do Send Intent, albo zapisz akcję w Taskerze podczas edycji wtyczki.
+- **Biblioteka:** zapisuj nazwane lokalne kopie, wczytuj, aktualizuj, zmieniaj nazwy, duplikuj lub usuwaj konfiguracje. Możesz również wczytać zapisane wpisy wyspy. Operacje biblioteki niczego nie publikują; Tasker zapisuje osobną kopię konfiguracji.
+- **JSON:** wklej lub otwórz plik UTF-8, sprawdź i zaimportuj konfigurację, skopiuj ją lub zapisz do pliku. Podczas importu kreator informuje o nieobsługiwanych polach. Eksport i biblioteka pomijają tokeny.
 
-Szablon **Brief · strony** pokazuje, jak podzielić treść na kilka ekranów. **Pakiet · pigułka i Brief** aktualizuje kilka wpisów jednym poleceniem. Dostęp Essentials można sprawdzić i cofnąć w **Ustawienia → Dostęp Essentials do Wyspy**.
+Wypróbuj szablony **Brief · przyciski**, **Brief · strony** lub **Pakiet · pigułka i Brief**. Podgląd jest symulacją; układ hosta, czas działania i stan odtwarzacza mogą się różnić. Test rzeczywiście publikuje zmiany, więc używaj kluczy testowych, a konfiguracje ze zmiennymi sprawdzaj w Taskerze.
 
-W **Ustawienia → Motyw aplikacji** wybierz tryb systemowy, jasny albo ciemny.
+[Szczegółowy opis kreatora i reguł pól](DOCS.pl.md#interaktywny-kreator)
 
-Przykładowe Extra wyświetla pigułkę na minutę. Drugie usuwa ją wcześniej.
+## API Send Intent (opcjonalnie)
+
+Integracją możesz sterować także z Taskera bez wtyczki lub z innej aplikacji Androida, która potrafi wysłać broadcast Intent. W Taskerze skonfiguruj **System → Send Intent**:
+
+| Pole | Wartość |
+| --- | --- |
+| Action | `pl.nes0x.taskerislandintergration.SEND` |
+| Package | `pl.nes0x.taskerislandintergration` |
+| Class | `pl.nes0x.taskerislandintergration.SendReceiver` |
+| Target | Broadcast Receiver |
+| Extra | Extra `json:` oraz osobne Extra `token:` |
+
+Przykład: wyświetl pigułkę ze statusem przez 60 sekund.
 
 ```text
 json:{"key":"status","text":"Gotowe","tap":"callback","expire_s":60}
+```
+
+Dodaj rzeczywisty token API z ustawień jako osobne Extra (`token:TWOJ_TOKEN`, zastępując przykładową wartość) lub jako pole `token` głównego obiektu JSON. Użyj tego samego klucza, aby zastąpić wpis, albo usuń go wcześniej:
+
+```text
 json:{"action":"remove","key":"status"}
 ```
 
-Dołącz wygenerowany w ustawieniach token do intencji. Nie udostępniaj go w profilach Taskera.
+Dołącz token do obu poleceń. Przy ręcznym tworzeniu JSON zadbaj o prawidłowe kodowanie cudzysłowów.
+
+Aby odbierać callbacki w Taskerze przez Intent, utwórz profil **Event → System → Intent Received** z akcją `pl.nes0x.taskerislandintergration.TAPPED`. Dostępne zmienne to `%kind`, `%key`, `%gesture`, `%id`, `%value` i `%data` (bez prefiksu `ti_`).
+
+[Pełne API Intent, pola JSON, polecenia i przykłady](DOCS.pl.md)
+
+## Zgodność z Essentials
+
+Oryginalny Essentials i fork Nes0x mogą mieć takie same nazwy i kody wersji. Aplikacja rozpoznaje hosta po identyfikatorze pakietu i certyfikacie podpisu. Nierozpoznane podpisy, w tym własne kompilacje, korzystają z podstawowego zestawu funkcji.
+
+| Funkcja | Wymaganie |
+| --- | --- |
+| Podstawowa integracja z wyspą | Zgodny host Essentials i zatwierdzony dostęp |
+| Dodatki audio | Host zgłasza obsługę dodatków audio |
+| Czas rozwinięcia i akcja po upływie czasu (`expanded_timeout_s`, `on_timeout`) | Rozpoznany fork Nes0x z kodem wersji 76 lub nowszym (od 22.1-beta.3) |
+| Callback zamknięcia gestem (`on_dismiss`) | To samo wymaganie dotyczące forka |
+
+Zakłada się, że późniejsze wersje forka zachowują te rozszerzenia; SDK nie udostępnia dla nich osobnych flag. Inne hosty otrzymują wpisy bez nieobsługiwanych pól. Samo zamknięcie gestem (`dismissible`) i wygaśnięcie zapisanego wpisu (`expire_s`) to niezależne funkcje.
+
+Host może przejąć dotknięcie lub przytrzymanie. Wybierz `callback`, aby przekazać obsługiwany gest. Zdarzenia rozwinięcia i zwinięcia śledzą tworzenie i zwalnianie widoku i mogą się powtarzać przy jego odtworzeniu. Użyj `on_timeout:callback` dla upływu czasu oraz zdarzenia zmiany strony do nawigacji w stronie providera.
+
+## Bezpieczeństwo i rozwiązywanie problemów
+
+- Aplikacja automatycznie generuje token API. Domyślnie wymagają go akcje, zapytania i stany. Wtyczka Taskera dodaje go automatycznie; starsze konfiguracje zapisane przed wprowadzeniem uwierzytelniania należy ponownie otworzyć i zapisać.
+- Nie udostępniaj tokenu, prywatnych profili Taskera ani innych sekretów. W trybie zabezpieczonym callbacki są kierowane do Taskera, lecz inna aplikacja może podszyć się pod publiczną akcję `TAPPED`. Nie traktuj samych callbacków jako dowodu autentyczności.
+- Opcję **Zezwalaj na niezaufane intencje bez tokenu** włączaj tylko świadomie dla zgodności. Pozwala wysyłać polecenia bez tokenu i umożliwia innym aplikacjom odczyt autentycznych callbacków.
+- Jeśli wyspa jest rozłączona, sprawdź, czy provider jest włączony i zatwierdzony w Essentials. Zapisane wpisy są ponownie publikowane po wznowieniu połączenia. Dostęp można cofnąć w ustawieniach aplikacji.
+- Przy migracji ze starszego pakietu zaktualizuj Action, Package, Class i akcję odbiorczą oraz ponownie zatwierdź dostęp. Nowy pakiet instaluje się jako osobna aplikacja.
+
+[Polityka bezpieczeństwa](SECURITY.md) · [Przegląd bezpieczeństwa i ograniczenia](SECURITY_AUDIT.md)
+
+## O projekcie
+
+Tasker Island Integration stworzyłem początkowo na własne potrzeby. Projekt powstawał z pomocą AI, ponieważ chciałem nauczyć się, jak działają agenci AI, jak z nimi współpracować i jak przy ich pomocy rozwijać aplikację na Androida. Z czasem uznałem, że to, co zaczęło się jako prywatny projekt do nauki, może przydać się również innym, dlatego zdecydowałem się udostępnić go publicznie.
+
+Zachęcam do przesyłania opinii, zgłoszeń błędów i propozycji w [GitHub Issues](https://github.com/Nes0x/TaskerIslandIntegration/issues). Problemy dotyczące bezpieczeństwa zgłaszaj prywatnie, zgodnie z polityką bezpieczeństwa.
+
+## Dokumentacja dla programistów
+
+[Przewodnik programisty](docs/DEVELOPMENT_GUIDE.pl.md) · [Instrukcje dla agentów](AGENTS.md#polski) · [Lista kontrolna przed wydaniem](docs/PRE_RELEASE_CHECKLIST.md)
 
 ## Kompilacja
 
