@@ -10,12 +10,59 @@ Tasker Island Integration is a bridge, not a standalone Dynamic Island replaceme
 
 ## Screenshots
 
-*Screenshots will be added here.*
+### Island in action
 
-<!--
-Add screenshots here: app home / Island status, interactive builder, Tasker plugin, pill and expanded view, Brief card.
-Use HTML img tags or Markdown image links after uploading the actual files.
--->
+<table>
+  <tr>
+    <th>Compact pill</th>
+    <th>Expanded view with buttons</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002340.Tasker%20Island%20Integration~2.jpg" alt="Compact pill" width="160"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002326.Tasker%20Island%20Integration~2.jpg" alt="Expanded view with buttons" width="380"></td>
+  </tr>
+</table>
+
+### App interface
+
+<table>
+  <tr>
+    <th>Island status</th>
+    <th>Settings</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002116.Tasker%20Island%20Integration.png" alt="Island status" width="240"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002139.Tasker%20Island%20Integration.png" alt="Settings" width="240"></td>
+  </tr>
+</table>
+
+### Interactive builder
+
+<table>
+  <tr>
+    <th>Builder — Basics</th>
+    <th>Builder — Options</th>
+    <th>Builder — Export and preview</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002127.Tasker%20Island%20Integration.png" alt="Builder — Basics" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002147.Tasker%20Island%20Integration.png" alt="Builder — Options" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002156.Tasker%20Island%20Integration.png" alt="Builder — Export and preview" width="220"></td>
+  </tr>
+</table>
+
+### Tasker plugin
+
+<table>
+  <tr>
+    <th>Tasker plugin — Actions</th>
+    <th>Tasker plugin — Events</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002254.Tasker.png" alt="Tasker plugin — Actions" width="240"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002230.Tasker.png" alt="Tasker plugin — Events" width="240"></td>
+  </tr>
+</table>
 
 ## What can you do with it?
 
