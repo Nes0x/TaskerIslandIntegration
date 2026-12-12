@@ -135,12 +135,13 @@ internal object PluginProtocol {
     }
 
     fun execute(ctx: Context, intent: Intent): Bundle? {
+        val bundle = requireNotNull(intent.getBundleExtra(LocaleApi.EXTRA_BUNDLE))
+        require(Store.isAuthorized(ctx, TaskerFields.token(bundle)?.takeIf(String::isNotBlank))) {
+            tr("Nieprawidłowy token Taskera.", "Invalid Tasker token.")
+        }
         val (block, spec) = requireNotNull(read(intent))
         val condition = block.type == BlockType.EVENT || block.type == BlockType.STATE
         require(intent.action == if (condition) LocaleApi.ACTION_QUERY_CONDITION else LocaleApi.ACTION_FIRE_SETTING)
-        require(Store.isAuthorized(ctx, spec["token"]?.takeIf(String::isNotBlank))) {
-            tr("Nieprawidłowy token Taskera.", "Invalid Tasker token.")
-        }
         val input = when {
             block == Block.Json -> jsonToSpec(spec.s("json").trim().removePrefix("json:"))
             block.type == BlockType.CREATE -> (spec - "action") + ("kind" to block.operation)

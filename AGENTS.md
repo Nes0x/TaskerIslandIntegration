@@ -16,7 +16,7 @@ Read the [developer guide](docs/DEVELOPMENT_GUIDE.md) and [Tasker contract](DOCS
 
 - Preserve the application ID, public actions, extras and saved configurations. Update both language versions of the documentation and UI together.
 - Run `python3 scripts/check_project.py`, `./gradlew :app:testDebugUnitTest` and `git diff --check`. Review new and staged files. Report CI and device tests separately.
-- A push to main can publish a signed APK. Check existing runs for the SHA before manual dispatch. Keep keys, passwords and private Tasker profiles out of Git.
+- A push to main builds without publishing. Only manual dispatch on main can publish a signed APK after emulator verification. Check existing runs for the SHA before dispatch. Keep keys, passwords and private Tasker profiles out of Git.
 
 ## Polski
 
@@ -32,4 +32,4 @@ Przeczytaj [przewodnik programisty](docs/DEVELOPMENT_GUIDE.pl.md) i [kontrakt Ta
 
 - Zachowaj identyfikator aplikacji, publiczne akcje, nazwy extras i zgodność zapisanych konfiguracji. Aktualizuj obie wersje językowe dokumentacji i interfejsu razem.
 - Uruchom `python3 scripts/check_project.py`, `./gradlew :app:testDebugUnitTest` oraz `git diff --check`. Sprawdź również nowe pliki i indeks. Opisz osobno wyniki CI i testów na urządzeniu.
-- Push kodu na main może opublikować podpisany APK. Przed ręcznym uruchomieniem sprawdź istniejące przebiegi dla SHA. Nie zapisuj kluczy, haseł ani prywatnych profili Taskera w repozytorium.
+- Push na main kompiluje bez publikacji. Tylko ręczne uruchomienie na main może wydać podpisany APK po teście emulatora. Przed uruchomieniem sprawdź istniejące przebiegi dla SHA. Nie zapisuj kluczy, haseł ani prywatnych profili Taskera w repozytorium.

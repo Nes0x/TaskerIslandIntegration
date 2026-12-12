@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Run only on a disposable Android emulator with the debug build installed.
 set -euo pipefail
+# Do not trace the disposable emulator's API token, even when invoked with bash -x.
+set +x
 pkg=pl.nes0x.taskerislandintergration
 [[ "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" == 1 ]]
 assert_screen() {
@@ -30,9 +32,16 @@ adb shell wm dismiss-keyguard
 start_editor Pill com.twofortyfouram.locale.intent.action.EDIT_SETTING 'Next: options'
 start_editor Button net.dinglisch.android.tasker.ACTION_EDIT_EVENT '%ti_gesture'
 start_editor ActiveState com.twofortyfouram.locale.intent.action.EDIT_CONDITION '%ti_active'
-adb shell am broadcast -n "$pkg/.SendReceiver" -a "$pkg.SEND" --es key emulator --es text SmokeTest
+adb shell am broadcast -n "$pkg/.SendReceiver" -a "$pkg.SEND" --es key emulator --es text UnauthorizedSmokeTest
+adb shell am start -W -n "$pkg/.MainActivity"
+assert_screen 'Saved items (0)'
+# The rejected request initializes the token. run-as is available only in the debug APK.
+token=$(adb exec-out run-as "$pkg" cat shared_prefs/island.xml | python3 -c 'import sys, xml.etree.ElementTree as ET; print(ET.parse(sys.stdin).find("./string[@name=\"token\"]").text)')
+[[ "$token" =~ ^[A-Za-z0-9_-]{43}$ ]]
+adb shell am broadcast -n "$pkg/.SendReceiver" -a "$pkg.SEND" --es token "$token" --es key emulator --es text SmokeTest
 adb shell am start -W -n "$pkg/.MainActivity"
 assert_screen SmokeTest
-adb shell am broadcast -n "$pkg/.SendReceiver" -a "$pkg.SEND" --es key emulator --es action remove
+adb shell am broadcast -n "$pkg/.SendReceiver" -a "$pkg.SEND" --es token "$token" --es key emulator --es action remove
+unset token
 adb shell am start -W -n "$pkg/.MainActivity"
 assert_screen 'Saved items (0)'
