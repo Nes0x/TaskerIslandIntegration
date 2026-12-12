@@ -12,6 +12,8 @@ on:
       - 'gradle.properties'
       - 'gradlew'
       - 'gradlew.bat'
+      - 'scripts/check_release_hygiene.py'
+      - 'scripts/test_emulator.sh'
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -47,6 +49,7 @@ jobs:
         working-directory: TaskerIslandIntegration
         run: |
           python3 scripts/check_project.py
+          python3 scripts/check_release_hygiene.py
           python3 scripts/release_notes.py > changes.md
 
       - name: Read app version
@@ -144,6 +147,22 @@ jobs:
         env:
           VERSION_CODE: ${{ steps.version.outputs.initial == 'true' && '1' || vars.VERSION_CODE || '1' }}
         run: ./gradlew --no-daemon -PessentialsDir=../essentials :app:assembleRelease
+
+      - name: Prepare corresponding source bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p source-bundle release-artifact
+          git -C TaskerIslandIntegration archive --format=zip --prefix=TaskerIslandIntegration/ HEAD > source-bundle/TaskerIslandIntegration-source.zip
+          git -C essentials archive --format=zip --prefix=essentials/ HEAD > source-bundle/Essentials-source.zip
+          base=https://repo.maven.apache.org/maven2/com/joaomgcd/taskerpluginlibrary/0.4.10
+          curl --fail --silent --show-error --location --retry 3 "$base/taskerpluginlibrary-0.4.10-sources.jar" -o source-bundle/taskerpluginlibrary-0.4.10-sources.jar
+          curl --fail --silent --show-error --location --retry 3 "$base/taskerpluginlibrary-0.4.10.pom" -o source-bundle/taskerpluginlibrary-0.4.10.pom
+          unzip -tq source-bundle/taskerpluginlibrary-0.4.10-sources.jar
+          (cd TaskerIslandIntegration && ./gradlew --no-daemon -PessentialsDir=../essentials :app:dependencies --configuration releaseRuntimeClasspath) > source-bundle/runtime-dependencies.txt
+          cp TaskerIslandIntegration/LICENSE TaskerIslandIntegration/THIRD_PARTY_NOTICES.md source-bundle/
+          (cd source-bundle && zip -q ../release-artifact/TaskerIslandIntegration-source.zip *)
+          unzip -tq release-artifact/TaskerIslandIntegration-source.zip
 
       - name: Stage unsigned release artifact
         run: |
@@ -248,6 +267,7 @@ jobs:
           path: |
             dist/app-release.apk
             dist/changes.md
+            dist/TaskerIslandIntegration-source.zip
           retention-days: 7
           if-no-files-found: error
 
@@ -332,17 +352,26 @@ jobs:
           fi
           mv dist/app-release.apk "dist/$file"
           digest=$(sha256sum "dist/$file" | cut -d' ' -f1)
+          source_file="${file%.apk}-source.zip"
+          mv dist/TaskerIslandIntegration-source.zip "dist/$source_file"
+          source_digest=$(sha256sum "dist/$source_file" | cut -d' ' -f1)
           printf 'TaskerIslandIntegration · Signed APK / Podpisany APK\n\nCommit / Rewizja: %s\n\nSHA-256: %s' "$GITHUB_SHA" "$digest" > notes.md
           printf "\n\n" >> notes.md
           cat dist/changes.md >> notes.md
           printf '\n\nLicense: GPL-3.0-only. Source / Kod źródłowy: https://github.com/%s/tree/%s\nThird-party sources and notices: https://github.com/%s/blob/%s/THIRD_PARTY_NOTICES.md\n' "$GH_REPO" "$GITHUB_SHA" "$GH_REPO" "$GITHUB_SHA" >> notes.md
+          printf '\nSource bundle / Pakiet źródeł: %s\nSHA-256: %s\n' "$source_file" "$source_digest" >> notes.md
           if assets=$(gh release view "$tag" --json assets --jq '.assets[].name'); then
             if ! grep -Fxq "$file" <<< "$assets"; then
               gh release upload "$tag" "dist/$file"
             fi
+            if ! grep -Fxq "$source_file" <<< "$assets"; then
+              gh release upload "$tag" "dist/$source_file"
+            fi
           else
-            gh release create "$tag" "dist/$file" --target "$GITHUB_SHA" "${flags[@]}" \
+            gh release create "$tag" "dist/$file" "dist/$source_file" --target "$GITHUB_SHA" "${flags[@]}" \
               --title "$title" --notes-file notes.md
           fi
           gh release download "$tag" -p "$file" -D verify
           cmp "dist/$file" "verify/$file"
+          gh release download "$tag" -p "$source_file" -D verify
+          cmp "dist/$source_file" "verify/$source_file"
