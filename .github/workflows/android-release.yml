@@ -15,6 +15,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      replace_private_v1:
+        description: Replace existing private v1.0 test release after verification
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -51,7 +56,10 @@ jobs:
         run: |
           version=$(awk -F'"' '/^[[:space:]]*versionName = "/ {print $2}' app/build.gradle.kts)
           [[ "$version" =~ ^[0-9][0-9A-Za-z.-]*$ ]]
-          if ! git rev-parse --verify "refs/tags/v$version" >/dev/null 2>&1; then
+          if [[ "${{ inputs.replace_private_v1 == true }}" == true ]]; then
+            [[ "${{ github.event.repository.private }}" == true && "$version" == 1.0 && "$GITHUB_REF" == refs/heads/main ]]
+            echo "initial=true" >> "$GITHUB_OUTPUT"
+          elif ! git rev-parse --verify "refs/tags/v$version" >/dev/null 2>&1; then
             echo "initial=true" >> "$GITHUB_OUTPUT"
           else
             echo "initial=false" >> "$GITHUB_OUTPUT"
@@ -119,12 +127,12 @@ jobs:
           if-no-files-found: warn
 
       - name: Build emulator APK
-        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         working-directory: TaskerIslandIntegration
         run: ./gradlew --no-daemon -PessentialsDir=../essentials :app:assembleDebug
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         with:
           name: emulator-apk
           path: TaskerIslandIntegration/app/build/outputs/apk/debug/app-debug.apk
@@ -159,7 +167,7 @@ jobs:
 
   sign:
     needs: release
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
@@ -245,7 +253,7 @@ jobs:
 
   emulator:
     needs: release
-    if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -283,8 +291,8 @@ jobs:
           bash -x scripts/test_emulator.sh
 
   publish:
-    needs: [release, sign]
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.sign.outputs.signed == 'true'
+    needs: [release, sign, emulator]
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.sign.outputs.signed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -303,6 +311,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           VERSION: ${{ needs.release.outputs.version }}
           INITIAL: ${{ needs.release.outputs.initial }}
+          REPLACE_PRIVATE_V1: ${{ inputs.replace_private_v1 }}
         run: |
           set -euo pipefail
           tag="v$VERSION-build.$GITHUB_RUN_NUMBER"
@@ -314,8 +323,11 @@ jobs:
             file="TaskerIslandIntegration-$VERSION.apk"
             title="TaskerIslandIntegration $VERSION"
             flags=(--latest)
-            if gh release view "$tag" >/dev/null 2>&1; then
-              gh release delete "$tag" --cleanup-tag --yes
+            if [[ "$REPLACE_PRIVATE_V1" == true ]]; then
+              [[ "$VERSION" == 1.0 && "$(gh repo view --json isPrivate --jq .isPrivate)" == true ]]
+              if gh release view "$tag" >/dev/null 2>&1; then
+                gh release delete "$tag" --cleanup-tag --yes
+              fi
             fi
           fi
           mv dist/app-release.apk "dist/$file"
@@ -323,6 +335,7 @@ jobs:
           printf 'TaskerIslandIntegration · Signed APK / Podpisany APK\n\nCommit / Rewizja: %s\n\nSHA-256: %s' "$GITHUB_SHA" "$digest" > notes.md
           printf "\n\n" >> notes.md
           cat dist/changes.md >> notes.md
+          printf '\n\nLicense: GPL-3.0-only. Source / Kod źródłowy: https://github.com/%s/tree/%s\nThird-party sources and notices: https://github.com/%s/blob/%s/THIRD_PARTY_NOTICES.md\n' "$GH_REPO" "$GITHUB_SHA" "$GH_REPO" "$GITHUB_SHA" >> notes.md
           if assets=$(gh release view "$tag" --json assets --jq '.assets[].name'); then
             if ! grep -Fxq "$file" <<< "$assets"; then
               gh release upload "$tag" "dist/$file"

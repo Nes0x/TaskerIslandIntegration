@@ -2,7 +2,7 @@
 
 **English** · [Polski](README.pl.md) · [Field reference](DOCS.md)
 
-[Developer guide](docs/DEVELOPMENT_GUIDE.md) · [Agent instructions](AGENTS.md) · [License](LICENSE)
+[Developer guide](docs/DEVELOPMENT_GUIDE.md) · [Agent instructions](AGENTS.md) · [GPL-3.0 license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Security](SECURITY.md)
 
 Use Tasker to show a pill, a Brief card, a player attachment or a settings switch in
 Essentials on Android 11 or later. The interface follows Android's language. Select English
@@ -154,7 +154,7 @@ before changing keys and approve access again after reinstalling.
 ### GitHub Actions releases
 
 **TaskerIslandIntegration · Release APK** runs debug unit tests before building. App and Gradle
-changes on main publish a stable release for a new version and prereleases for later builds when signing is configured. Documentation changes alone do not trigger it.
+changes on main build and test without publishing. To sign and publish, manually run the workflow on main after verifying the review and emulator results. The optional replacement input is only for an existing private v1.0 test release; never use it for an already public release. Documentation changes alone do not trigger this workflow.
 Version 1.0 uses tag `v1.0`, file `TaskerIslandIntegration-1.0.apk` and a minimum version code of 1.
 For later prereleases, build 42 of version 1.0 uses tag `v1.0-build.42` and file
 `TaskerIslandIntegration-1.0-build.42.apk`. The notes include the commit and SHA-256.
@@ -167,3 +167,7 @@ and `ANDROID_RELEASE_CERT_SHA256` there (the expected SHA-256 certificate finger
 Keep the previous key for updates. Pull requests always build unsigned APKs. Main also builds
 unsigned APKs when all signing values are absent; partial configuration or a fingerprint mismatch
 fails. You can set the `VERSION_CODE` variable and run the workflow manually on main.
+
+## License and source
+
+Copyright (c) 2026 Nes0x. TaskerIslandIntegration is distributed under GNU GPL version 3 only, without warranty. See [LICENSE](LICENSE) and [third-party notices and corresponding source information](THIRD_PARTY_NOTICES.md). Essentials SDK retains its upstream MIT license. Source for each APK is identified by its release commit; do not distribute an APK without the corresponding source and required notices.

@@ -13,8 +13,8 @@ carried forward from the pre-release security review. Historical CI passed 225
 Android unit tests and produced an unsigned APK before the repository reset.
 These are not test results for the new v1.0 release. A fresh build, signing and
 certificate verification, device/instrumented/load tests, and final APK analysis
-remain to be confirmed. The repository includes an MIT license; dependency
-license compatibility remains to be verified.
+remain to be confirmed. The project is licensed under GPLv3; dependency
+license notices and corresponding source remain to be verified.
 
 ## Verification of the first v1.0 build (2026-12-12)
 
@@ -22,7 +22,7 @@ The private [release workflow](https://github.com/Nes0x/TaskerIslandIntegration/
 
 The follow-up source review identified that exported Tasker editors returned the generated API token to any activity caller after saving. The proposed changes restrict credential-bearing results to the OS-reported Tasker package, check receiver authorization before parsing Tasker field trees, bound recursive field traversal, and handle malformed extras. The package check is not independent publisher certificate verification; test compatibility with the actual Tasker app. The emulator script now tests rejection and authenticated operation instead of assuming open mode. All proposed changes require fresh CI and device verification.
 
-The [dependency review](THIRD_PARTY_NOTICES.md) identifies a potential GPLv3 distribution obligation for TaskerPluginLibrary. Resolve licensing before making the APK public. The signing key used for the private build was generated in a hosted assistant environment; replace it under the owner's exclusive control before first public distribution if compatibility with earlier private installations is not required.
+The [dependency review](THIRD_PARTY_NOTICES.md) identifies GPLv3 distribution obligations for TaskerPluginLibrary. The owner selected GPL-3.0-only for the application; corresponding source and transitive notices still require verification. The owner explicitly chose to retain the existing signing key for compatibility. It was generated in a hosted assistant environment, so exclusive owner custody cannot be guaranteed; keep an encrypted offline backup and monitor for unauthorized use.
 
 ## Findings
 
@@ -63,8 +63,8 @@ and plugin entry points, callback handling, builder JSON import/export and
 validation, persistence, the pinned Essentials SDK integration, Git history,
 dependency declarations, and GitHub Actions. A pattern-based scan of the
 available Git history found no credential-like matches; it cannot prove that
-the history contains no secrets. An MIT `LICENSE` was added with the repository
-owner as the named copyright holder. Dependency license compatibility, including
+the history contains no secrets. The repository owner selected GPL-3.0-only for the application.
+Dependency license compatibility and corresponding source, including
 the Tasker plugin library, could not be fully verified because dependency
 repositories were unreachable.
 
@@ -122,7 +122,7 @@ GitHub CI passed the unit tests. Run them again for v1.0.
    `ANDROID_RELEASE_KEYSTORE_PASSWORD` and
    `ANDROID_RELEASE_CERT_SHA256`. Verify signing in the new repository without
    exposing secret values.
-4. Confirm the MIT copyright attribution and complete dependency license review
+4. Confirm third-party copyright attribution and complete dependency license and corresponding source review
    before public distribution.
 5. Treat legacy `TAPPED` events as unauthenticated. Integrations requiring
    authenticity should use the Tasker plugin event mechanism; do not enable

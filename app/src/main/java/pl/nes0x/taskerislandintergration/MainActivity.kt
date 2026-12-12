@@ -261,6 +261,15 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
         }
         val version = remember { runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() }
         version?.let { Text("Tasker Island Integration $it", style = MaterialTheme.typography.bodySmall) }
+        ExpandablePanel(tr("Licencje i kod źródłowy", "Licenses and source")) {
+            Text("Copyright (c) 2026 Nes0x · GNU GPL v3")
+            Text(tr("Bez gwarancji. Możesz rozpowszechniać i modyfikować program na warunkach GPLv3.", "No warranty. You may redistribute and modify this program under GPLv3."))
+            Text("https://github.com/Nes0x/TaskerIslandIntegration")
+            val license = remember(ctx) { ctx.assets.open("licenses/GPL-3.0.txt").bufferedReader().use { it.readText() } }
+            val thirdParty = remember(ctx) { ctx.assets.open("licenses/THIRD_PARTY_NOTICES.md").bufferedReader().use { it.readText() } }
+            Text(license, style = MaterialTheme.typography.bodySmall)
+            Text(thirdParty, style = MaterialTheme.typography.bodySmall)
+        }
     }
 }
 

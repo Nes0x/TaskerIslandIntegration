@@ -2,7 +2,7 @@
 
 [English](README.md) · **Polski** · [Dokumentacja](DOCS.pl.md)
 
-[Przewodnik programisty](docs/DEVELOPMENT_GUIDE.pl.md) · [Instrukcje dla agentów](AGENTS.md#polski) · [Licencja](LICENSE)
+[Przewodnik programisty](docs/DEVELOPMENT_GUIDE.pl.md) · [Instrukcje dla agentów](AGENTS.md#polski) · [Licencja GPL-3.0](LICENSE) · [Licencje zależności](THIRD_PARTY_NOTICES.md) · [Bezpieczeństwo](SECURITY.md)
 
 Połącz Taskera z wyspą Essentials na Androidzie 11 lub nowszym. Tasker wysyła intencje do aplikacji, a aplikacja publikuje pigułki, karty Brief, dodatki pod odtwarzaczem i przełączniki w ustawieniach Essentials. Interakcje można odesłać do Taskera.
 
@@ -126,7 +126,7 @@ Aktualizacja istniejącej instalacji wymaga tego samego identyfikatora pakietu i
 
 ### APK Release z GitHub Actions
 
-Workflow **TaskerIslandIntegration · Release APK** uruchamia testy jednostkowe przed kompilacją. Po zmianach aplikacji lub konfiguracji Gradle na `main` publikuje podpisany APK jako wydanie stabilne dla nowej wersji, a dla kolejnych kompilacji jako wydanie wstępne. Zmiany samej dokumentacji na `main` nie tworzą wydania.
+Workflow **TaskerIslandIntegration · Release APK** uruchamia testy jednostkowe przed kompilacją. Po zmianach aplikacji lub konfiguracji Gradle na `main` kompiluje i testuje bez publikacji. Podpisanie i publikację uruchamia się ręcznie na main po weryfikacji wyników przeglądu i emulatora. Opcja zastąpienia wydania służy wyłącznie do podmiany prywatnego wydania testowego v1.0. Nie używaj jej dla wydania już publicznego. Zmiany samej dokumentacji nie uruchamiają tego workflow.
 
 Wersja 1.0 ma tag `v1.0`, plik `TaskerIslandIntegration-1.0.apk` i minimalny kod wersji 1.
 
@@ -140,3 +140,7 @@ Klucz musi mieć alias `key` i to samo hasło co magazyn. Pull requesty zawsze b
 bez podpisu. Na `main` brak wszystkich danych podpisu daje niepodpisany artefakt; częściowa
 konfiguracja lub niezgodny odcisk przerywa workflow. Zmienna `VERSION_CODE` pozwala nadać
 kolejny kod wersji.
+
+## Licencja i kod źródłowy
+
+Copyright (c) 2026 Nes0x. TaskerIslandIntegration jest udostępniany na warunkach GNU GPL wyłącznie w wersji 3, bez gwarancji. Zobacz [LICENSE](LICENSE) oraz [licencje zależności i informacje o kodzie źródłowym](THIRD_PARTY_NOTICES.md). Essentials SDK zachowuje licencję MIT autora. Każdy APK ma wskazaną rewizję kodu źródłowego w opisie wydania; nie rozpowszechniaj APK bez odpowiadającego mu źródła i wymaganych informacji licencyjnych.
