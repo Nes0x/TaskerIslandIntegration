@@ -8,12 +8,13 @@ and release signing. Four medium-severity findings from the initial review were
 addressed. The legacy public `TAPPED` broadcast remains spoofable by design;
 secure mode limits disclosure by sending authentic callbacks only to Tasker.
 
-**Release readiness: not ready for public release.** Source-level checks pass,
-225 Android unit tests pass in GitHub CI, and CI produced the unsigned 1.2
-release APK. The protected signing environment is missing release configuration
-and version 1.2 was not published. Device/instrumented/load tests and APK
-signing analysis remain incomplete. The repository includes an MIT license;
-dependency license compatibility remains to be verified.
+**Release readiness (v1.0): pending verification.** The findings below are
+carried forward from the pre-release security review. Historical CI passed 225
+Android unit tests and produced an unsigned APK before the repository reset.
+These are not test results for the new v1.0 release. A fresh build, signing and
+certificate verification, device/instrumented/load tests, and final APK analysis
+remain to be confirmed. The repository includes an MIT license; dependency
+license compatibility remains to be verified.
 
 ## Findings
 
@@ -67,15 +68,18 @@ The optional unauthenticated mode intentionally removes API access control and
 exposes authentic callback extras to other apps.
 
 The workflow's `android-release` environment only provides an approval boundary
-when repository administrators configure required reviewers, restrict allowed
-deployment branches to `main`, and set the existing signing certificate's
-`ANDROID_RELEASE_CERT_SHA256`. Those repository settings and secrets were not
-inspected or changed. No signing key, repository visibility, Git history,
-Essentials repository or release was changed.
+when repository administrators configure required reviewers (where supported by
+the GitHub plan), restrict allowed deployment branches to `main`, and set the
+expected signing certificate's `ANDROID_RELEASE_CERT_SHA256`. The current
+repository's environment settings and secret values have not been independently
+verified in this review.
 
-## Verification results
+## Historical verification results (pre-release)
 
-| Command or check | Result |
+These results describe checks performed before the repository reset. They do
+not establish that v1.0 has passed CI or that its signed APK is safe to publish.
+
+| Command or check | Historical result |
 |---|---|
 | `python3 scripts/check_project.py` | **Passed** — Tasker contract, SDK revision, resources, template variants, editor routes and bilingual labels verified. |
 | `git diff --check` | **Passed**. |
@@ -84,18 +88,19 @@ Essentials repository or release was changed.
 | `./gradlew --no-daemon --max-workers=2 -PessentialsDir=/tmp/taskerisland-essentials :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease` | **Blocked before task execution** — Gradle could not resolve `com.android.application:9.3.1` from the configured plugin repositories. Unit tests and APK builds did not run. |
 | GitHub PR CI unit tests | **Passed** — 225 tests, 0 failures, 0 errors, 0 skipped. The rerun compiled the application and SDK and built the unsigned release APK. |
 | GitHub main CI release build | **Passed** — unit tests, unsigned release build and artifact staging passed. |
-| Signing and publication of 1.2 | **Blocked** — `ANDROID_RELEASE_KEYSTORE_BASE64` and password were present, but `ANDROID_RELEASE_CERT_SHA256` was empty. Signing stopped before publication. The active GitHub token could not create or update the `android-release` environment or secrets. |
+| Release signing and publication | **Not verified** — historical signing stopped before publication because the expected certificate fingerprint was not configured. Repeat signing and certificate verification for v1.0. |
 | Instrumented, integration, untrusted-app and load tests | **Not run** — no emulator/device matrix was dispatched for this release. |
-| Final APK analysis | **Partial** — unsigned APK was downloaded; size 23,829,623 bytes, SHA-256 `def683cc8f695c40a11496a7800316261e06a830b40a1e9bf020b11d007202b0`, 2 DEX files. It contains no signature metadata. Signed APK analysis and device verification remain incomplete. |
+| Final APK analysis | **Partial** — a historical unsigned APK was examined. Signed APK analysis and device verification for v1.0 remain outstanding. |
 | GitHub CI / protected release environment | **Build verified** — protected environment provisioning and signing variables require repository-owner permission. |
 
-The added regression tests cover token authorization, explicit open-mode
-behavior, callback scoping, plugin token propagation, and request validation,
-but remain unexecuted because Gradle dependency resolution failed.
+The regression tests cover token authorization, explicit open-mode behavior,
+callback scoping, plugin token propagation, and request validation. Historical
+local Gradle execution was blocked by dependency resolution, although historical
+GitHub CI passed the unit tests. Run them again for v1.0.
 
 ## Release blockers and residual risks
 
-1. Restore access to the Android Gradle Plugin repository, then run unit tests,
+1. Run unit tests,
    debug/release builds, lint and the documented emulator/device matrix. Record
    the results and analyze the final release APK before calling the release
    ready.
@@ -107,8 +112,8 @@ but remain unexecuted because Gradle dependency resolution failed.
    `main` deployment restriction and the new signing certificate fingerprint.
    Provision `ANDROID_RELEASE_KEYSTORE_BASE64`,
    `ANDROID_RELEASE_KEYSTORE_PASSWORD` and
-   `ANDROID_RELEASE_CERT_SHA256`. The active automation token cannot create or
-   update environment secrets.
+   `ANDROID_RELEASE_CERT_SHA256`. Verify signing in the new repository without
+   exposing secret values.
 4. Confirm the MIT copyright attribution and complete dependency license review
    before public distribution.
 5. Treat legacy `TAPPED` events as unauthenticated. Integrations requiring

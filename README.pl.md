@@ -128,7 +128,7 @@ Aktualizacja istniejącej instalacji wymaga tego samego identyfikatora pakietu i
 
 Workflow **TaskerIslandIntegration · Release APK** uruchamia testy jednostkowe przed kompilacją. Po zmianach aplikacji lub konfiguracji Gradle na `main` publikuje podpisany APK jako wydanie stabilne dla nowej wersji, a dla kolejnych kompilacji jako wydanie wstępne. Zmiany samej dokumentacji na `main` nie tworzą wydania.
 
-Wersja 1.2 ma tag `v1.2`, plik `TaskerIslandIntegration-1.2.apk` i minimalny kod wersji 3.
+Wersja 1.0 ma tag `v1.0`, plik `TaskerIslandIntegration-1.0.apk` i minimalny kod wersji 1.
 
 Dla kolejnych wydań wstępnych, przykładowo dla wersji 1.0 i kompilacji 42 tag to `v1.0-build.42`, a plik to `TaskerIslandIntegration-1.0-build.42.apk`. Opis zawiera identyfikator commitu i sumę SHA-256. Po publikacji workflow pobiera APK i porównuje go bajt po bajcie z podpisanym plikiem. Numer kompilacji GitHub Actions jest niezależny od `VERSION_CODE`.
 

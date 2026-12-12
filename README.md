@@ -155,7 +155,7 @@ before changing keys and approve access again after reinstalling.
 
 **TaskerIslandIntegration · Release APK** runs debug unit tests before building. App and Gradle
 changes on main publish a stable release for a new version and prereleases for later builds when signing is configured. Documentation changes alone do not trigger it.
-Version 1.2 uses tag `v1.2`, file `TaskerIslandIntegration-1.2.apk` and a minimum version code of 3.
+Version 1.0 uses tag `v1.0`, file `TaskerIslandIntegration-1.0.apk` and a minimum version code of 1.
 For later prereleases, build 42 of version 1.0 uses tag `v1.0-build.42` and file
 `TaskerIslandIntegration-1.0-build.42.apk`. The notes include the commit and SHA-256.
 CI downloads the published APK and compares it byte for byte with the signed file.
