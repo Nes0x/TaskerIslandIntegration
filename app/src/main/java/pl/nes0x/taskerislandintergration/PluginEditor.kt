@@ -25,7 +25,9 @@ abstract class PluginEditor internal constructor(private val block: Block) : Com
         IslandBridge.refreshHost(this)
         val state = draft.state
         if (!draft.initialized) {
-            val previous = PluginProtocol.read(intent)?.takeIf { it.first == block }?.second.orEmpty()
+            val previous = if (callingPackage == "net.dinglisch.android.taskerm") {
+                runCatching { PluginProtocol.read(intent) }.getOrNull()?.takeIf { it.first == block }?.second.orEmpty()
+            } else emptyMap()
             if (!draft.restore(this, savedInstanceState)) {
                 when {
                     block.type == BlockType.CREATE -> state.openExisting(block.operation, previous)
@@ -91,6 +93,12 @@ abstract class PluginEditor internal constructor(private val block: Block) : Com
     }
 
     private fun save(spec: Spec) {
+        // Only the OS-reported Tasker activity caller may receive the API token.
+        if (callingPackage != "net.dinglisch.android.taskerm") {
+            setResult(RESULT_CANCELED)
+            finish()
+            return
+        }
         setResult(RESULT_OK, PluginProtocol.configuration(this, block, spec + ("token" to Store.token(this))))
         finish()
     }

@@ -26,6 +26,8 @@ internal object TaskerFields {
         return replacements.toTypedArray()
     }
 
+    fun token(bundle: Bundle): String? = bundle.getString(PREFIX + "token")
+
     fun read(bundle: Bundle): Spec = bundle.keySet().filter { it.startsWith(PREFIX) }.associate {
         val key = it.removePrefix(PREFIX)
         val value = bundle.getString(it).orEmpty()
@@ -50,11 +52,12 @@ internal object TaskerFields {
         }.getOrNull()
     }
 
-    private fun visit(node: Any, path: String, replace: (String, String) -> String) {
+    private fun visit(node: Any, path: String, depth: Int = 0, replace: (String, String) -> String) {
+        require(depth <= 32) { "Tasker JSON nesting limit exceeded" }
         fun child(value: Any, index: Int): Any {
             val name = "${path}_$index"
             if (value is String && value.dynamic()) return replace(name, value)
-            visit(value, name, replace)
+            visit(value, name, depth + 1, replace)
             return value
         }
         when (node) {

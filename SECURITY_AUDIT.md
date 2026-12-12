@@ -16,6 +16,14 @@ certificate verification, device/instrumented/load tests, and final APK analysis
 remain to be confirmed. The repository includes an MIT license; dependency
 license compatibility remains to be verified.
 
+## Verification of the first v1.0 build (2026-12-12)
+
+The private [release workflow](https://github.com/Nes0x/TaskerIslandIntegration/actions/runs/49032976286) on commit `e18ca0fc520f08a9f12015c17aa7a9bf41f93118` completed successfully: 225 unit tests, no errors, failures or skipped unit tests; 22 template variants and 33 Tasker editor routes verified. Release build, signing, configured certificate comparison and release asset byte comparison passed. The emulator job was skipped. These results apply to that commit, not the changes proposed in this review. A real device and separate untrusted-app tests remain outstanding.
+
+The follow-up source review identified that exported Tasker editors returned the generated API token to any activity caller after saving. The proposed changes restrict credential-bearing results to the OS-reported Tasker package, check receiver authorization before parsing Tasker field trees, bound recursive field traversal, and handle malformed extras. The package check is not independent publisher certificate verification; test compatibility with the actual Tasker app. The emulator script now tests rejection and authenticated operation instead of assuming open mode. All proposed changes require fresh CI and device verification.
+
+The [dependency review](THIRD_PARTY_NOTICES.md) identifies a potential GPLv3 distribution obligation for TaskerPluginLibrary. Resolve licensing before making the APK public. The signing key used for the private build was generated in a hosted assistant environment; replace it under the owner's exclusive control before first public distribution if compatibility with earlier private installations is not required.
+
 ## Findings
 
 | # | Severity | Finding | Evidence and remediation | Status |

@@ -5,6 +5,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -21,11 +22,23 @@ class PluginEditorTest {
 
     @Test fun saveReturnsBriefToHost() {
         val editor = shadowOf(ui.activity)
+        editor.setCallingPackage("net.dinglisch.android.taskerm")
         ui.onNodeWithText("Next: options").performClick()
         ui.onNodeWithText("Next: export").performClick()
         ui.onNodeWithText("Save in Tasker").performClick()
         ui.waitForIdle()
         assertEquals(Activity.RESULT_OK, editor.resultCode)
         assertEquals(Block.Brief, PluginProtocol.read(editor.resultIntent!!)!!.first)
+    }
+
+    @Test fun nonTaskerCallerCannotReceiveToken() {
+        val editor = shadowOf(ui.activity)
+        editor.setCallingPackage("example.untrusted")
+        ui.onNodeWithText("Next: options").performClick()
+        ui.onNodeWithText("Next: export").performClick()
+        ui.onNodeWithText("Save in Tasker").performClick()
+        ui.waitForIdle()
+        assertEquals(Activity.RESULT_CANCELED, editor.resultCode)
+        assertNull(editor.resultIntent)
     }
 }
