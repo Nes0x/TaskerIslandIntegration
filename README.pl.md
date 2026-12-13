@@ -247,7 +247,7 @@ Aktualizacja istniejącej instalacji wymaga tego samego identyfikatora pakietu i
 
 ### APK Release z GitHub Actions
 
-Workflow **TaskerIslandIntegration · Release APK** uruchamia testy jednostkowe przed kompilacją. Po zmianach aplikacji lub konfiguracji Gradle na `main` kompiluje i testuje bez publikacji. Podpisanie i publikację uruchamia się ręcznie na main po weryfikacji wyników przeglądu i emulatora. Opcja zastąpienia wydania służy wyłącznie do podmiany prywatnego wydania testowego v1.0. Nie używaj jej dla wydania już publicznego. Zmiany samej dokumentacji nie uruchamiają tego workflow.
+Workflow **TaskerIslandIntegration · Android CI & Release APK** uruchamia testy jednostkowe przed kompilacją. Po zmianach aplikacji lub konfiguracji Gradle na `main` kompiluje i testuje bez publikacji. Podpisanie i publikację uruchamia się ręcznie na main po weryfikacji wyników przeglądu i emulatora. Opcja zastąpienia wydania służy wyłącznie do podmiany prywatnego wydania testowego v1.0. Nie używaj jej dla wydania już publicznego. Zmiany samej dokumentacji nie uruchamiają tego workflow.
 
 Wersja 1.0 ma tag `v1.0`, plik `TaskerIslandIntegration-1.0.apk` i minimalny kod wersji 1.
 

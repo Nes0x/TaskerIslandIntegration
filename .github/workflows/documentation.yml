@@ -1,5 +1,12 @@
-name: TaskerIslandIntegration · Documentation / Dokumentacja
+name: TaskerIslandIntegration · Documentation & Validation
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '**/*.md'
+      - 'scripts/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
   push:
     branches: [main, 'private/**']
     paths:
@@ -7,6 +14,8 @@ on:
       - 'scripts/check_project.py'
       - 'scripts/release_notes.py'
       - '.github/workflows/documentation.yml'
+permissions:
+  contents: read
 permissions:
   contents: read
 jobs:
@@ -17,7 +26,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Check both languages / Sprawdź obie wersje językowe
+      - name: Check both documentation languages
         run: python3 scripts/check_project.py
-      - name: Preview release notes / Podgląd opisu wydania
+      - name: Preview release notes
         run: python3 scripts/release_notes.py >> "$GITHUB_STEP_SUMMARY"
