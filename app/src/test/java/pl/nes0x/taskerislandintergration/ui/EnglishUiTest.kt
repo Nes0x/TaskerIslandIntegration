@@ -15,17 +15,17 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [34], qualifiers = "en")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class EnglishUiTest {
-    @get:Rule val app = createAndroidComposeRule<MainActivity>()
+    @get:Rule val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Test
     fun englishBriefTemplate() {
-        app.onNodeWithText("Open builder").performClick()
-        app.onNodeWithText("Choose a template").performScrollTo().performClick()
-        app.onNodeWithText("Brief · buttons").performScrollTo().performClick()
-        app.onNodeWithText("Today").assertExists()
-        app.onNodeWithText("Next: options").performClick()
-        app.onNodeWithText("Buttons").assertExists()
-        app.onNodeWithText("Next: export").performClick()
-        app.onNodeWithText("Refresh").assertExists()
+        composeRule.onNodeWithText("Open builder").performClick()
+        composeRule.onNodeWithText("Choose a template").performScrollTo().performClick()
+        composeRule.onNodeWithText("Brief · buttons").performScrollTo().performClick()
+        composeRule.onNodeWithText("Today").assertExists()
+        composeRule.onNodeWithText("Next: options").performClick()
+        composeRule.onNodeWithText("Buttons").assertExists()
+        composeRule.onNodeWithText("Next: export").performClick()
+        composeRule.onNodeWithText("Refresh").assertExists()
     }
 }

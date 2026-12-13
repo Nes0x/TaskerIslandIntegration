@@ -88,3 +88,11 @@ Keep entry transitions in IslandEntries. Pass the clock value and a loader to pu
 IslandBridge persists all changed kinds together, schedules the next expiry, publishes to the host
 and then emits callbacks in order. Preserve live entry identity for delayed peek and expand.
 When changing this path, test exact expiry boundaries, repeated publication and mixed kinds.
+
+## Naming
+
+Use Kotlin conventions and spell out the purpose of each name. Use nouns for types
+(`IslandConfiguration`, `BuilderRow`), verbs for operations (`setField`, `buildConfiguration`)
+and meaningful parameter names (`fieldName`, `fieldValue`, `builderState`). Include units
+in durations and dimensions. Keep established format names such as JSON. Preserve Android
+component names, SDK overrides, Tasker variables, JSON keys and persisted preference keys.

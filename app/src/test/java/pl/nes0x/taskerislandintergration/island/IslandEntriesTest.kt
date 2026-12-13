@@ -39,19 +39,19 @@ class IslandEntriesTest {
         assertEquals(101L, plan.nextExpiry)
 
         val repeated = IslandEntries.publication(100) { plan.live.getValue(it) }
-        assertEquals(emptyMap<String, List<Spec>>(), repeated.changes)
-        assertEquals(emptyList<Pair<String, Spec>>(), repeated.expired)
+        assertEquals(emptyMap<String, List<IslandConfiguration>>(), repeated.changes)
+        assertEquals(emptyList<Pair<String, IslandConfiguration>>(), repeated.expired)
         val finalPlan = IslandEntries.publication(105) { repeated.live.getValue(it) }
         assertEquals(null, finalPlan.nextExpiry)
     }
 
     @Test
     fun upsertRemovesDuplicatesAndHonorsSingleAttachmentLimit() {
-        val a = mapOf("key" to "a")
-        val b = mapOf("key" to "b")
-        val entries = listOf(a, b, a)
-        assertEquals(listOf(a, b), IslandEntries.upsert(entries, "brief", "a", emptyMap(), 0))
-        assertEquals(listOf(b), IslandEntries.upsert(entries, "attach", "b", emptyMap(), 0))
+        val firstEntry = mapOf("key" to "a")
+        val secondEntry = mapOf("key" to "b")
+        val entries = listOf(firstEntry, secondEntry, firstEntry)
+        assertEquals(listOf(firstEntry, secondEntry), IslandEntries.upsert(entries, "brief", "a", emptyMap(), 0))
+        assertEquals(listOf(secondEntry), IslandEntries.upsert(entries, "attach", "b", emptyMap(), 0))
     }
 
     @Test
@@ -94,18 +94,18 @@ class IslandEntriesTest {
     @Test
     fun builderExportsTimeoutAndDismissActionsForItems() {
         val builder = BuilderState()
-        builder.set("key", "timer")
-        builder.set("expanded", "true")
-        builder.set("expanded_timeout_s", "5")
-        builder.set("on_timeout", "callback+remove")
-        builder.set("dismissible", "true")
-        builder.set("on_dismiss", "callback+remove")
-        builder.set("tap", "ignore")
-        builder.set("long_press", "ignore")
-        builder.set("expanded_tap", "ignore")
-        builder.set("on_open", "ignore")
+        builder.setField("key", "timer")
+        builder.setField("expanded", "true")
+        builder.setField("expanded_timeout_s", "5")
+        builder.setField("on_timeout", "callback+remove")
+        builder.setField("dismissible", "true")
+        builder.setField("on_dismiss", "callback+remove")
+        builder.setField("tap", "ignore")
+        builder.setField("long_press", "ignore")
+        builder.setField("expanded_tap", "ignore")
+        builder.setField("on_open", "ignore")
 
-        val exported = builder.spec()
+        val exported = builder.buildConfiguration()
 
         assertEquals("5", exported["expanded_timeout_s"])
         assertEquals("callback+remove", exported["on_timeout"])
@@ -116,12 +116,12 @@ class IslandEntriesTest {
     @Test
     fun timeoutCallbackUsesTheHostTimerWhenNoCustomDurationIsSet() {
         val builder = BuilderState()
-        builder.set("key", "timer")
-        builder.set("expanded", "true")
-        builder.set("on_timeout", "callback")
-        builder.set("long_press", "ignore")
-        builder.set("expanded_tap", "ignore")
-        builder.set("on_open", "ignore")
+        builder.setField("key", "timer")
+        builder.setField("expanded", "true")
+        builder.setField("on_timeout", "callback")
+        builder.setField("long_press", "ignore")
+        builder.setField("expanded_tap", "ignore")
+        builder.setField("on_open", "ignore")
 
         assertEquals(listOf("timeout"), builder.events(allowOpen = false))
     }

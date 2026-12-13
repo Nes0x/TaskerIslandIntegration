@@ -16,7 +16,7 @@ enum class Gesture(val field: String, val wire: String) {
     TIMEOUT("on_timeout", "timeout");
 
     companion object {
-        fun fromWire(w: String): Gesture? = values().firstOrNull { it.wire == w }
+        fun fromWire(wireName: String): Gesture? = values().firstOrNull { it.wire == wireName }
     }
 }
 
@@ -40,8 +40,8 @@ object Gestures {
      * Rozbija listę na tokeny. Dopóki bezpiecznik "allow_open" jest wyłączony (domyślnie),
      * open_app/open zamieniają się w callback: Tasker dostaje zdarzenie, aplikacja się nie otwiera.
      */
-    fun tokens(list: String, allowOpen: Boolean): List<String> =
-        list.split("+", ",").map { it.trim() }.filter { it.isNotEmpty() }.map {
+    fun tokens(actionList: String, allowOpen: Boolean): List<String> =
+        actionList.split("+", ",").map { it.trim() }.filter { it.isNotEmpty() }.map {
             val name = it.substringBefore(':')
             when (val lower = name.lowercase()) {
                 "tasker" -> "callback"
@@ -51,32 +51,32 @@ object Gestures {
             }
         }.distinct()
 
-    private fun isSwallow(t: List<String>) =
-        t.isEmpty() || t.all { it.equals("ignore", true) || it.equals("none", true) }
+    private fun shouldIgnore(actionTokens: List<String>) =
+        actionTokens.isEmpty() || actionTokens.all { it.equals("ignore", true) || it.equals("none", true) }
 
     /** Domyślne akcje: wszystko do Taskera; wyjątek: tap w elemencie z widokiem rozwiniętym zostaje po stronie hosta. */
-    fun default(g: Gesture, expandable: Boolean): String =
-        if (g == Gesture.TAP && expandable) "default" else "callback"
+    fun default(gesture: Gesture, expandable: Boolean): String =
+        if (gesture == Gesture.TAP && expandable) "default" else "callback"
 
     /** Akcja wykonywana przez samego hosta, bez udziału naszego kodu (niezawodna, bez limitów). */
-    private fun native(tok: String, key: String): IslandAction? {
-        val v = tok.lowercase()
+    private fun nativeAction(token: String, key: String): IslandAction? {
+        val normalizedToken = token.lowercase()
         return when {
-            v == "default" -> IslandAction(IslandActionType.NONE)
-            v == "collapse" -> IslandAction(IslandActionType.COLLAPSE)
-            v == "expand" -> IslandAction(IslandActionType.EXPAND_ITEM, key)
-            v.startsWith("expand:") -> IslandAction(IslandActionType.EXPAND_ITEM, tok.substringAfter(":"))
+            normalizedToken == "default" -> IslandAction(IslandActionType.NONE)
+            normalizedToken == "collapse" -> IslandAction(IslandActionType.COLLAPSE)
+            normalizedToken == "expand" -> IslandAction(IslandActionType.EXPAND_ITEM, key)
+            normalizedToken.startsWith("expand:") -> IslandAction(IslandActionType.EXPAND_ITEM, token.substringAfter(":"))
             else -> null
         }
     }
 
-    private fun swallow(key: String) = IslandAction(IslandActionType.CALLBACK, "ignore:$key")
+    private fun ignoredAction(key: String) = IslandAction(IslandActionType.CALLBACK, "ignore:$key")
 
     /** Akcja, którą oddajemy hostowi dla pigułki/linii. */
-    fun hostAction(list: String, key: String, g: Gesture, allowOpen: Boolean = false): IslandAction {
-        val t = tokens(list, allowOpen)
-        if (isSwallow(t)) return swallow(key)
-        if (t.size == 1) native(t[0], key)?.let { return it }
-        return IslandAction(IslandActionType.CALLBACK, "${g.wire}:$key")
+    fun hostAction(actionList: String, key: String, gesture: Gesture, allowOpen: Boolean = false): IslandAction {
+        val actionTokens = tokens(actionList, allowOpen)
+        if (shouldIgnore(actionTokens)) return ignoredAction(key)
+        if (actionTokens.size == 1) nativeAction(actionTokens[0], key)?.let { return it }
+        return IslandAction(IslandActionType.CALLBACK, "${gesture.wire}:$key")
     }
 }

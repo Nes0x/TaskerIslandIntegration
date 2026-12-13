@@ -8,8 +8,8 @@ import java.io.File
 import java.util.UUID
 
 /** Keep potentially large images out of the activity saved-state Binder transaction. */
-internal fun BuilderViewModel.snapshot(ctx: Context, bundle: Bundle) {
-    val file = recovery ?: File(ctx.cacheDir, "builder-${UUID.randomUUID()}").also { recovery = it }
+internal fun BuilderViewModel.snapshot(context: Context, bundle: Bundle) {
+    val file = recovery ?: File(context.cacheDir, "builder-${UUID.randomUUID()}").also { recovery = it }
     val values = (state.values.toMap() - "token").toMutableMap()
     values["json"]?.let { raw ->
         if (raw.trim().startsWith("{") || raw.trim().startsWith("json:")) {
@@ -19,11 +19,11 @@ internal fun BuilderViewModel.snapshot(ctx: Context, bundle: Bundle) {
     }
     val data = JSONObject().put("mode", state.mode).put("step", state.step)
         .put("graphical", state.graphicalJson)
-        .put("project", state.projectId).put("portable", state.portable)
+        .put("project", state.projectIdentifier).put("portable", state.portable)
         .put("unknown", JSONArray(state.unsupported)).put("rejected", state.rejectedSource)
         .put("values", state.json(values))
         .put("buttons", JSONArray().apply {
-            state.buttons.forEach { put(JSONArray(listOf(it.label, it.id, it.actions, it.value))) }
+            state.buttons.forEach { put(JSONArray(listOf(it.label, it.identifier, it.actions, it.value))) }
         }).put("rows", JSONArray().apply { state.rows.forEach { put(JSONArray(listOf(it.label, it.value))) } })
     runCatching {
         val target = android.util.AtomicFile(file)
@@ -38,10 +38,10 @@ internal fun BuilderViewModel.snapshot(ctx: Context, bundle: Bundle) {
     }.onSuccess { bundle.putString("builder_file", file.name) }
 }
 
-internal fun BuilderViewModel.restore(ctx: Context, bundle: Bundle?): Boolean {
+internal fun BuilderViewModel.restore(context: Context, bundle: Bundle?): Boolean {
     val name = bundle?.getString("builder_file") ?: return false
     if (!name.matches(Regex("builder-[a-f0-9-]{36}"))) return false
-    val file = File(ctx.cacheDir, name)
+    val file = File(context.cacheDir, name)
     return runCatching {
         val data = JSONObject(android.util.AtomicFile(file).readFully().decodeToString())
         val buttons = data.getJSONArray("buttons")
@@ -52,15 +52,15 @@ internal fun BuilderViewModel.restore(ctx: Context, bundle: Bundle?): Boolean {
         state.restoreValues(values, List(unknown.length()) { unknown.getString(it) }, data.optString("rejected").ifBlank { null })
         state.graphicalJson = data.optBoolean("graphical")
         state.step = data.getInt("step")
-        state.projectId = data.optString("project").ifBlank { null }
+        state.projectIdentifier = data.optString("project").ifBlank { null }
         state.portable = data.optBoolean("portable")
-        for (i in 0 until buttons.length()) {
-            val b = buttons.getJSONArray(i)
-            state.buttons.add(SurfaceButton(b.getString(0), b.getString(1), b.getString(2), b.getString(3)))
+        for (index in 0 until buttons.length()) {
+            val buttonValues = buttons.getJSONArray(index)
+            state.buttons.add(SurfaceButton(buttonValues.getString(0), buttonValues.getString(1), buttonValues.getString(2), buttonValues.getString(3)))
         }
-        for (i in 0 until rows.length()) {
-            val row = rows.getJSONArray(i)
-            state.rows.add(Kv(row.getString(0), row.getString(1)))
+        for (index in 0 until rows.length()) {
+            val row = rows.getJSONArray(index)
+            state.rows.add(BuilderRow(row.getString(0), row.getString(1)))
         }
         recovery = file
         true

@@ -1,0 +1,87 @@
+package pl.nes0x.taskerislandintergration
+
+import android.content.Context
+import android.util.Base64
+import org.json.JSONArray
+import org.json.JSONObject
+import java.nio.charset.StandardCharsets
+import java.security.MessageDigest
+import java.security.SecureRandom
+
+/** Zapis konfiguracji i wpisów Wyspy. */
+object IslandStore {
+    private val cache = HashMap<String, List<IslandConfiguration>>()
+    private val random = SecureRandom()
+    private fun preferencesFor(context: Context) = context.getSharedPreferences("island", Context.MODE_PRIVATE)
+
+    @Synchronized
+    fun token(context: Context): String {
+        val preferences = preferencesFor(context)
+        preferences.getString("token", null)?.takeIf(String::isNotBlank)?.let { return it }
+        val generated = newToken()
+        check(preferences.edit().putString("token", generated).commit()) { "Could not persist API token" }
+        return generated
+    }
+
+    fun setToken(context: Context, token: String) {
+        require(token.isNotBlank() && token.length <= 256) { "API token must contain 1 to 256 characters" }
+        preferencesFor(context).edit().putString("token", token).apply()
+    }
+
+    fun rotateToken(context: Context): String = newToken().also { setToken(context, it) }
+
+    private fun newToken(): String = Base64.encodeToString(
+        ByteArray(32).also(random::nextBytes),
+        Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING,
+    )
+
+    fun isAuthorized(context: Context, presented: String?): Boolean {
+        if (presented != null && presented.length > 256) return false
+        val expected = token(context).toByteArray(StandardCharsets.UTF_8)
+        val actual = presented.orEmpty().toByteArray(StandardCharsets.UTF_8)
+        val matches = MessageDigest.isEqual(expected, actual)
+        return matches || (allowUnauthenticatedAccess(context) && presented.isNullOrEmpty())
+    }
+
+    fun allowUnauthenticatedAccess(context: Context): Boolean = preferencesFor(context).getBoolean("allow_unauthenticated", false)
+    fun setAllowUnauthenticatedAccess(context: Context, enabled: Boolean) =
+        preferencesFor(context).edit().putBoolean("allow_unauthenticated", enabled).apply()
+
+    fun theme(context: Context): AppTheme {
+        val saved = preferencesFor(context).getString("theme", null)
+        return AppTheme.entries.firstOrNull { it.name == saved } ?: AppTheme.SYSTEM
+    }
+
+    fun setTheme(context: Context, theme: AppTheme) = preferencesFor(context).edit().putString("theme", theme.name).apply()
+
+    /** Bezpiecznik: dopóki false, NIC w tym kodzie nie otwiera aplikacji (open_app zamienia się w callback). */
+    fun allowOpen(context: Context): Boolean = preferencesFor(context).getBoolean("allow_open", false)
+    fun setAllowOpen(context: Context, enabled: Boolean) = preferencesFor(context).edit().putBoolean("allow_open", enabled).apply()
+
+    @Synchronized
+    fun load(context: Context, kind: String): List<IslandConfiguration> = cache.getOrPut(kind) {
+        try {
+            val entriesArray = JSONArray(preferencesFor(context).getString("list_$kind", "[]"))
+            (0 until entriesArray.length()).map { index ->
+                val entryObject = entriesArray.getJSONObject(index)
+                val entryValues = LinkedHashMap<String, String>()
+                entryObject.keys().forEach { fieldName -> entryValues[fieldName] = entryObject.optString(fieldName) }
+                entryValues as IslandConfiguration
+            }
+        } catch (exception: Exception) { emptyList() }
+    }
+
+    fun save(context: Context, kind: String, list: List<IslandConfiguration>) = save(context, mapOf(kind to list))
+
+    @Synchronized
+    fun save(context: Context, lists: Map<String, List<IslandConfiguration>>) {
+        val edit = preferencesFor(context).edit()
+        lists.forEach { (kind, list) ->
+            val array = JSONArray()
+            list.forEach { configuration -> array.put(JSONObject(configuration)) }
+            edit.putString("list_$kind", array.toString())
+        }
+        edit.apply()
+        cache.putAll(lists)
+    }
+}

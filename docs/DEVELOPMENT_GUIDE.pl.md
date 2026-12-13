@@ -94,3 +94,12 @@ odczytu. IslandBridge zapisuje zmienione grupy razem, planuje następne wygaśni
 publikuje stan w hoście i wysyła zdarzenia w ustalonej kolejności. Zachowuj tożsamość
 aktywnych wpisów dla opóźnionych żądań peek i expand. Testuj dokładny moment wygaśnięcia,
 ponowną publikację i jednoczesne zmiany w różnych grupach.
+
+## Nazewnictwo
+
+Stosuj konwencje Kotlina i pełne nazwy opisujące przeznaczenie kodu. Typom nadawaj
+nazwy rzeczownikowe (`IslandConfiguration`, `BuilderRow`), operacjom czasownikowe
+(`setField`, `buildConfiguration`), a parametrom nazwy opisujące ich rolę
+(`fieldName`, `fieldValue`, `builderState`). W nazwach czasu trwania i wymiarów podawaj
+jednostki. Zachowuj standardowe nazwy formatów, takie jak JSON. Nie zmieniaj nazw
+komponentów Androida, metod wymaganych przez SDK, zmiennych Taskera, kluczy JSON ani kluczy ustawień.

@@ -16,10 +16,10 @@ import com.sameerasw.island.sdk.IslandSurfaceKey
 /** Facade for Tasker, Compose and the provider service. */
 object IslandBridge {
     private val main = Handler(Looper.getMainLooper())
-    private var appCtx: Context? = null
-    private val expiryTask = Runnable { appCtx?.let(::republish) }
+    private var applicationContext: Context? = null
+    private val expiryTask = Runnable { applicationContext?.let(::republish) }
     val log = mutableStateListOf<String>()
-    private val session = HostSession(main, { appCtx }, ::republish, ::note) { log.firstOrNull() }
+    private val session = HostSession(main, { applicationContext }, ::republish, ::note) { log.firstOrNull() }
 
     internal val essentials get() = session.essentials
     val connected get() = session.connected
@@ -35,89 +35,89 @@ object IslandBridge {
     }
 
     internal fun attach(
-        ctx: Context, handle: IslandHostHandle, info: HostInfo,
-        identify: (Context, String) -> EssentialsHost = { context, pkg -> EssentialsHost.detect(context, pkg) },
+        context: Context, handle: IslandHostHandle, info: HostInfo,
+        identify: (Context, String) -> EssentialsHost = { context, packageName -> EssentialsHost.detect(context, packageName) },
         stillAuthorized: () -> Boolean = { true },
-    ) = session.attach(ctx, handle, info, identify, stillAuthorized)
+    ) = session.attach(context, handle, info, identify, stillAuthorized)
 
-    internal fun refreshHost(ctx: Context) = session.refreshHost(ctx)
+    internal fun refreshHost(context: Context) = session.refreshHost(context)
     fun updateHostInfo(info: HostInfo) = session.updateHostInfo(info)
     fun detach() = session.detach()
-    fun revokeHost(ctx: Context, packageName: String) = session.revokeHost(ctx, packageName)
+    fun revokeHost(context: Context, packageName: String) = session.revokeHost(context, packageName)
     fun briefPageShown(surfaceKey: String) = session.briefPageShown(surfaceKey)
     fun briefPageHidden(surfaceKey: String) = session.briefPageHidden(surfaceKey)
     fun keepAlive(surfaceKey: String) = session.keepAlive(surfaceKey)
     fun setTextInput(surfaceKey: String, active: Boolean) = session.setTextInput(surfaceKey, active)
-    fun resize(surfaceKey: String, px: Int) = session.resize(surfaceKey, px)
+    fun resize(surfaceKey: String, heightPixels: Int) = session.resize(surfaceKey, heightPixels)
     fun snapshot(surfaceKey: String, bitmap: Bitmap) = session.snapshot(surfaceKey, bitmap)
 
-    fun handle(ctx: Context, input: Spec) {
+    fun handle(context: Context, input: IslandConfiguration) {
         val command = IslandCommand.parse(input)
         val target = command.target
         val key = command.key
-        appCtx = ctx.applicationContext
-        allowOpen = Store.allowOpen(ctx)
+        applicationContext = context.applicationContext
+        allowOpen = IslandStore.allowOpen(context)
         note("→ ${command.action.wire.ifEmpty { "set" }} $target/$key")
         when (command.action) {
             Action.CLEAR -> {
                 val kinds = command.clearTargets
                 if ("brief" in kinds) session.closeActiveBrief()
-                Store.save(ctx, kinds.associateWith { emptyList() })
-                republish(ctx)
+                IslandStore.save(context, kinds.associateWith { emptyList() })
+                republish(context)
             }
             Action.REMOVE -> {
                 if (target == "brief") session.closeSurface(target, command.surfaceKey)
-                Store.save(ctx, target, Store.load(ctx, target).filterNot { it["key"] == key })
-                republish(ctx)
+                IslandStore.save(context, target, IslandStore.load(context, target).filterNot { it["key"] == key })
+                republish(context)
             }
             Action.EXPAND -> if (target == "item") session.expand(key)
             Action.COLLAPSE, Action.DISMISS ->
                 session.closeSurface(target, command.surfaceKey, command.action == Action.DISMISS)
             Action.OPEN_APP -> if (allowOpen) session.openSurface(command.surfaceKey)
-                else note(tr("✕ open_app zablokowane", "✕ open_app blocked"))
+                else note(localizedText("✕ open_app zablokowane", "✕ open_app blocked"))
             Action.KEEP_ALIVE -> keepAlive(command.surfaceKey)
             Action.PEEK -> if (target == "item") peek(key, command.input)
-            Action.REPUBLISH -> republish(ctx)
+            Action.REPUBLISH -> republish(context)
             Action.BATCH -> {
-                val updates = IslandEntries.batch(command.input, System.currentTimeMillis()) { Store.load(ctx, it) }
-                Store.save(ctx, updates)
-                republish(ctx)
+                val updates = IslandEntries.batch(command.input, System.currentTimeMillis()) { IslandStore.load(context, it) }
+                IslandStore.save(context, updates)
+                republish(context)
             }
             Action.SET -> {
                 IslandEntries.validateKey(target, key)
-                upsert(ctx, target, key, command.input)
+                upsert(context, target, key, command.input)
             }
         }
     }
 
-    private fun peek(key: String, raw: Spec, isCurrent: () -> Boolean = { true }) {
-        val duration = raw.s("peek_ms").trim().toLongOrNull() ?: 5000L
-        val ms = if (duration == 0L) 0L else duration.coerceIn(1000L, 8000L)
-        session.afterPublication(isCurrent) { peek(key, ms) }
+    private fun peek(key: String, raw: IslandConfiguration, isCurrent: () -> Boolean = { true }) {
+        val duration = raw.stringValue("peek_ms").trim().toLongOrNull() ?: 5000L
+        val durationMilliseconds = if (duration == 0L) 0L else duration.coerceIn(1000L, 8000L)
+        session.afterPublication(isCurrent) { peek(key, durationMilliseconds) }
     }
 
-    private fun upsert(ctx: Context, kind: String, key: String, raw: Spec) {
-        val entries = IslandEntries.upsert(Store.load(ctx, kind), kind, key, raw, System.currentTimeMillis())
+    private fun upsert(context: Context, kind: String, key: String, raw: IslandConfiguration) {
+        val entries = IslandEntries.upsert(IslandStore.load(context, kind), kind, key, raw, System.currentTimeMillis())
         val updated = entries.first()
-        Store.save(ctx, kind, entries)
-        republish(ctx)
+        IslandStore.save(context, kind, entries)
+        republish(context)
         if (kind == "item") {
-            val stillCurrent = { Store.load(ctx, kind).any { it === updated && IslandEntries.isLive(it, System.currentTimeMillis()) } }
-            if (raw.b("expand") && updated.hasExpanded()) {
+            val stillCurrent = { IslandStore.load(context, kind).any { it === updated && IslandEntries.isLive(it, System.currentTimeMillis()) } }
+            if (raw.booleanValue("expand") && updated.hasExpanded()) {
                 session.afterPublication(stillCurrent) { expand(key) }
-            } else if (raw.b("peek") && !raw.b("expand")) {
+            } else if (raw.booleanValue("peek") && !raw.booleanValue("expand")) {
                 peek(key, raw, stillCurrent)
             }
         }
     }
 
-    fun republish(ctx: Context) {
-        appCtx = ctx.applicationContext
-        allowOpen = Store.allowOpen(ctx)
+    fun republish(context: Context) {
+        applicationContext = context.applicationContext
+        allowOpen = IslandStore.allowOpen(context)
         val now = System.currentTimeMillis()
-        val publication = IslandEntries.publication(now) { Store.load(ctx, it) }
+        val publication = IslandEntries.publication(now) { IslandStore.load(context, it) }
         val live = publication.live
-        if (publication.changes.isNotEmpty()) Store.save(ctx, publication.changes)
+        if (publication.changes.isNotEmpty()) IslandStore.save(context, publication.changes)
         main.removeCallbacks(expiryTask)
         publication.nextExpiry?.let {
             main.postDelayed(expiryTask, (it - now).coerceAtMost(86_400_000))
@@ -125,72 +125,72 @@ object IslandBridge {
         version++
 
         session.publishEntries(live, allowOpen)
-        PluginProtocol.refreshStates(ctx)
-        publication.expired.forEach { (kind, spec) ->
-            act(ctx, spec.surfaceKey(kind), kind, spec.s("key"), "expire", spec.s("on_expire"), data = spec.s("data"))
+        PluginProtocol.refreshStates(context)
+        publication.expired.forEach { (kind, configuration) ->
+            performGestureActions(context, configuration.surfaceKey(kind), kind, configuration.stringValue("key"), "expire", configuration.stringValue("on_expire"), data = configuration.stringValue("data"))
         }
     }
 
-    fun surfaceSpec(surfaceKey: String): Pair<String, Spec>? {
-        val ctx = appCtx ?: return null
+    fun surfaceConfiguration(surfaceKey: String): Pair<String, IslandConfiguration>? {
+        val context = applicationContext ?: return null
         val now = System.currentTimeMillis()
         if (IslandSurfaceKey.isAttachment(surfaceKey)) {
             val key = IslandSurfaceKey.attachmentKey(surfaceKey)
-            Store.load(ctx, "attach").firstOrNull { it["key"] == key && IslandEntries.isLive(it, now) }?.let { return "attach" to it }
+            IslandStore.load(context, "attach").firstOrNull { it["key"] == key && IslandEntries.isLive(it, now) }?.let { return "attach" to it }
         }
         if (IslandSurfaceKey.isBrief(surfaceKey)) {
             val key = IslandSurfaceKey.briefCard(surfaceKey)
-            Store.load(ctx, "brief").firstOrNull { it["key"] == key && it.hasBriefPage() && IslandEntries.isLive(it, now) }?.let { return "brief" to it }
+            IslandStore.load(context, "brief").firstOrNull { it["key"] == key && it.hasBriefPage() && IslandEntries.isLive(it, now) }?.let { return "brief" to it }
         }
-        return Store.load(ctx, "item").firstOrNull { it["key"] == surfaceKey && it.hasExpanded() && IslandEntries.isLive(it, now) }?.let { "item" to it }
+        return IslandStore.load(context, "item").firstOrNull { it["key"] == surfaceKey && it.hasExpanded() && IslandEntries.isLive(it, now) }?.let { "item" to it }
     }
 
-    fun act(ctx: Context, surfaceKey: String, kind: String, key: String, gesture: String, list: String,
-            id: String = "", value: String = "", data: String? = null) {
-        val echo = data ?: Store.load(ctx, kind).firstOrNull { it["key"] == key }?.s("data").orEmpty()
-        PluginProtocol.emit(ctx, kind, key, gesture, id, value, echo)
-        for (token in Gestures.tokens(list, allowOpen)) {
+    fun performGestureActions(context: Context, surfaceKey: String, kind: String, key: String, gesture: String, actionList: String,
+            identifier: String = "", value: String = "", data: String? = null) {
+        val echo = data ?: IslandStore.load(context, kind).firstOrNull { it["key"] == key }?.stringValue("data").orEmpty()
+        PluginProtocol.emit(context, kind, key, gesture, identifier, value, echo)
+        for (token in Gestures.tokens(actionList, allowOpen)) {
             when {
-                token == "callback" -> TaskerEvents.send(ctx, kind, key, gesture, id, value, echo)
+                token == "callback" -> TaskerEvents.send(context, kind, key, gesture, identifier, value, echo)
                 token == "open_app" -> session.openSurface(surfaceKey)
                 token == "collapse" || token == "dismiss" -> session.closeSurface(kind, surfaceKey, token == "dismiss")
                 token == "expand" && kind == "item" -> session.expand(key)
                 token.startsWith("expand:") -> session.expand(token.substringAfter(":"))
                 token == "remove" -> {
                     if (kind == "item") session.closeSurface(kind, surfaceKey)
-                    handle(ctx, mapOf("action" to "remove", "kind" to kind, "key" to key))
+                    handle(context, mapOf("action" to "remove", "kind" to kind, "key" to key))
                 }
                 token == "peek" && kind == "item" -> peek(key, emptyMap())
                 token == "keep_alive" -> keepAlive(surfaceKey)
-                token == "clear" -> handle(ctx, mapOf("action" to "clear"))
+                token == "clear" -> handle(context, mapOf("action" to "clear"))
                 token == "default" && kind == "item" && gesture == "expanded_tap" -> session.closeSurface(kind, surfaceKey)
             }
         }
     }
 
-    fun dispatch(ctx: Context, wire: String, key: String) {
+    fun dispatch(context: Context, wire: String, key: String) {
         val gesture = Gesture.fromWire(wire) ?: return
         main.post {
             if (!connected) return@post
             val now = System.currentTimeMillis()
-            val spec = Store.load(ctx, "item").firstOrNull { it["key"] == key && IslandEntries.isLive(it, now) }
+            val configuration = IslandStore.load(context, "item").firstOrNull { it["key"] == key && IslandEntries.isLive(it, now) }
                 ?: return@post
-            val actions = spec[gesture.field] ?: if (gesture == Gesture.DISMISS) "" else Gestures.default(gesture, spec.hasExpanded())
-            act(ctx, key, "item", key, wire, actions, data = spec.s("data"))
+            val actions = configuration[gesture.field] ?: if (gesture == Gesture.DISMISS) "" else Gestures.default(gesture, configuration.hasExpanded())
+            performGestureActions(context, key, "item", key, wire, actions, data = configuration.stringValue("data"))
         }
     }
 
-    fun optionChanged(ctx: Context, key: String, checked: Boolean) {
+    fun optionChanged(context: Context, key: String, checked: Boolean) {
         main.post {
             if (!connected) return@post
-            val options = Store.load(ctx, "option")
+            val options = IslandStore.load(context, "option")
             val now = System.currentTimeMillis()
             if (options.none { it["key"] == key && IslandEntries.isLive(it, now) }) return@post
             val updated = options.map { if (it["key"] == key) it + ("checked" to checked.toString()) else it }
-            Store.save(ctx, "option", updated)
-            PluginProtocol.emit(ctx, "option", key, "option", key, checked.toString(), updated.first { it["key"] == key }.s("data"))
-            TaskerEvents.send(ctx, "option", key, "option", id = key, value = checked.toString())
-            republish(ctx)
+            IslandStore.save(context, "option", updated)
+            PluginProtocol.emit(context, "option", key, "option", key, checked.toString(), updated.first { it["key"] == key }.stringValue("data"))
+            TaskerEvents.send(context, "option", key, "option", identifier = key, value = checked.toString())
+            republish(context)
         }
     }
 

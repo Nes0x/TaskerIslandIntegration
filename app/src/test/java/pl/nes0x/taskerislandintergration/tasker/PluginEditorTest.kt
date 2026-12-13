@@ -28,7 +28,7 @@ class PluginEditorTest {
         ui.onNodeWithText("Save in Tasker").performClick()
         ui.waitForIdle()
         assertEquals(Activity.RESULT_OK, editor.resultCode)
-        assertEquals(Block.Brief, PluginProtocol.read(editor.resultIntent!!)!!.first)
+        assertEquals(TaskerBlock.Brief, PluginProtocol.read(editor.resultIntent!!)!!.first)
     }
 
     @Test fun nonTaskerCallerCannotReceiveToken() {

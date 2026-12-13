@@ -17,7 +17,7 @@ import kotlin.math.sqrt
 /** Owns the current Binder connection and all requests tied to its lifetime. */
 internal class HostSession(
     private val main: Handler,
-    private val context: () -> Context?,
+    private val currentContext: () -> Context?,
     private val republish: (Context) -> Unit,
     private val note: (String) -> Unit,
     private val lastMessage: () -> String?,
@@ -32,35 +32,35 @@ internal class HostSession(
     internal var essentials by mutableStateOf(EssentialsHost(Publisher.ABSENT, "", 0))
         private set
 
-    internal fun refreshHost(ctx: Context) {
-        essentials = EssentialsHost.detect(ctx, previewHostInfo?.hostPackage ?: ESSENTIALS)
+    internal fun refreshHost(context: Context) {
+        essentials = EssentialsHost.detect(context, previewHostInfo?.hostPackage ?: ESSENTIALS)
     }
 
     fun attach(
-        ctx: Context, handle: IslandHostHandle, info: HostInfo,
+        context: Context, handle: IslandHostHandle, hostInformation: HostInfo,
         identify: (Context, String) -> EssentialsHost,
         stillAuthorized: () -> Boolean,
     ) {
         main.post {
             if (!stillAuthorized()) return@post
             host = handle
-            previewHostInfo = info
-            essentials = identify(ctx, info.hostPackage)
+            previewHostInfo = hostInformation
+            essentials = identify(context, hostInformation.hostPackage)
             connected = true
-            PluginProtocol.refreshStates(ctx, hostChanged = true)
-            note(tr("Host połączony", "Host connected"))
-            republish(ctx.applicationContext)
+            PluginProtocol.refreshStates(context, hostChanged = true)
+            note(localizedText("Host połączony", "Host connected"))
+            republish(context.applicationContext)
         }
     }
 
-    fun updateHostInfo(info: HostInfo) {
+    fun updateHostInfo(hostInformation: HostInfo) {
         main.post {
             if (host == null) return@post
-            val attachmentsChanged = previewHostInfo?.supportsAttachments != info.supportsAttachments
-            previewHostInfo = info
+            val attachmentsChanged = previewHostInfo?.supportsAttachments != hostInformation.supportsAttachments
+            previewHostInfo = hostInformation
             val previous = essentials
-            context()?.let(::refreshHost)
-            if (attachmentsChanged || previous != essentials) context()?.let(republish)
+            currentContext()?.let(::refreshHost)
+            if (attachmentsChanged || previous != essentials) currentContext()?.let(republish)
         }
     }
 
@@ -71,21 +71,21 @@ internal class HostSession(
     private fun clearConnection() {
         host = null
         previewHostInfo = null
-        context()?.let(::refreshHost)
+        currentContext()?.let(::refreshHost)
         activeBriefPage = null
         HostLaunchActivity.cancelOpen()
-        if (connected) note(tr("Host rozłączony", "Host disconnected"))
+        if (connected) note(localizedText("Host rozłączony", "Host disconnected"))
         connected = false
-        context()?.let { PluginProtocol.refreshStates(it, hostChanged = true) }
+        currentContext()?.let { PluginProtocol.refreshStates(it, hostChanged = true) }
     }
 
-    fun revokeHost(ctx: Context, packageName: String) {
-        HostGrantStore(ctx).revoke(packageName)
+    fun revokeHost(context: Context, packageName: String) {
+        HostGrantStore(context).revoke(packageName)
         if (previewHostInfo?.hostPackage == packageName) {
             sendToHost { publish(IslandPayload()) }
             clearConnection()
         }
-        note(tr("Cofnięto dostęp: $packageName", "Access revoked: $packageName"))
+        note(localizedText("Cofnięto dostęp: $packageName", "Access revoked: $packageName"))
     }
 
     private inline fun sendToHost(action: IslandHostHandle.() -> Unit) {
@@ -95,7 +95,7 @@ internal class HostSession(
         } catch (_: DeadObjectException) {
             clearConnection()
         } catch (_: RemoteException) {
-            val message = tr("Essentials nie odebrało aktualizacji.", "Essentials did not receive the update.")
+            val message = localizedText("Essentials nie odebrało aktualizacji.", "Essentials did not receive the update.")
             if (lastMessage() != message) note(message)
         }
     }
@@ -137,17 +137,17 @@ internal class HostSession(
         }, 300)
     }
 
-    fun publishEntries(live: Map<String, List<Spec>>, allowOpen: Boolean) {
+    fun publishEntries(live: Map<String, List<IslandConfiguration>>, allowOpen: Boolean) {
         sendToHost {
             val assets = HashMap<String, Bitmap>()
             publish(
                 IslandPayload(
-                    items = live.getValue("item").map { Payloads.item(essentials.compatible(it), assets, allowOpen, essentials.extended) },
-                    briefCards = live.getValue("brief").map { Payloads.brief(it, assets) },
+                    items = live.getValue("item").map { HostPayloadFactory.item(essentials.compatible(it), assets, allowOpen, essentials.extended) },
+                    briefCards = live.getValue("brief").map { HostPayloadFactory.brief(it, assets) },
                     attachments = if (previewHostInfo?.supportsAttachments == true) {
-                        live.getValue("attach").map(Payloads::attachment)
+                        live.getValue("attach").map(HostPayloadFactory::attachment)
                     } else emptyList(),
-                    options = live.getValue("option").map(Payloads::option),
+                    options = live.getValue("option").map(HostPayloadFactory::option),
                 ),
                 assets,
             )
@@ -156,7 +156,7 @@ internal class HostSession(
 
     fun keepAlive(surfaceKey: String) = sendToHost { keepAlive(surfaceKey) }
     fun setTextInput(surfaceKey: String, active: Boolean) = sendToHost { setTextInput(surfaceKey, active) }
-    fun resize(surfaceKey: String, px: Int) = sendToHost { resize(surfaceKey, px) }
+    fun resize(surfaceKey: String, heightPixels: Int) = sendToHost { resize(surfaceKey, heightPixels) }
     fun snapshot(surfaceKey: String, bitmap: Bitmap) = sendToHost {
         // Only the transition uses this image. Keep even tall surfaces below the Binder budget.
         val pixels = bitmap.width.toLong() * bitmap.height

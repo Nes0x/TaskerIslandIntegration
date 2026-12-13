@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.Looper
-import com.joaomgcd.taskerpluginlibrary.TaskerPluginConstants as Api
+import com.joaomgcd.taskerpluginlibrary.TaskerPluginConstants
 import net.dinglisch.android.tasker.TaskerPlugin
 import org.junit.Assert.*
 import org.junit.Before
@@ -21,87 +21,87 @@ import java.time.Duration
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class PluginProtocolTest {
-    private val app get() = RuntimeEnvironment.getApplication()
-    private fun config(block: Block, vararg fields: Pair<String, String>) =
-        PluginProtocol.configuration(app, block, mapOf(*fields)).setAction(
-            if (block.type in setOf(BlockType.STATE, BlockType.EVENT)) Api.ACTION_QUERY_CONDITION
-            else Api.ACTION_FIRE_SETTING
+    private val application get() = RuntimeEnvironment.getApplication()
+    private fun config(block: TaskerBlock, vararg fields: Pair<String, String>) =
+        PluginProtocol.createConfigurationIntent(application, block, mapOf(*fields)).setAction(
+            if (block.type in setOf(TaskerBlockType.STATE, TaskerBlockType.EVENT)) TaskerPluginConstants.ACTION_QUERY_CONDITION
+            else TaskerPluginConstants.ACTION_FIRE_SETTING
         )
 
-    private fun runBlock(block: Block, vararg fields: Pair<String, String>) =
-        PluginProtocol.execute(app, config(block, *fields))
+    private fun runBlock(block: TaskerBlock, vararg fields: Pair<String, String>) =
+        PluginProtocol.execute(application, config(block, *fields))
 
     @Before fun clear() {
-        Store.rotateToken(app)
-        Store.setAllowUnauthenticatedAccess(app, false)
-        runBlock(Block.Clear)
+        IslandStore.rotateToken(application)
+        IslandStore.setAllowUnauthenticatedAccess(application, false)
+        runBlock(TaskerBlock.Clear)
     }
 
     @Test fun allBlocksRoundTripAndHaveAnEditor() {
-        for (block in Block.entries) {
+        for (block in TaskerBlock.entries) {
             assertTrue(PluginEditor::class.java.isAssignableFrom(Class.forName(block.activity)))
             val intent = config(block, "key" to "%example", "token" to "private")
             assertEquals(block to mapOf("key" to "%example", "token" to "private"), PluginProtocol.read(intent))
-            assertFalse(intent.getStringExtra(Api.EXTRA_STRING_BLURB)!!.contains("private"))
+            assertFalse(intent.getStringExtra(TaskerPluginConstants.EXTRA_STRING_BLURB)!!.contains("private"))
         }
     }
 
     @Test fun newlySavedPluginConfigurationsCaptureTheCurrentApiToken() {
-        val configured = PluginProtocol.configuration(app, Block.Pill, mapOf("key" to "battery"))
-        assertEquals(Store.token(app), PluginProtocol.read(configured)?.second?.get("token"))
+        val configured = PluginProtocol.createConfigurationIntent(application, TaskerBlock.Pill, mapOf("key" to "battery"))
+        assertEquals(IslandStore.token(application), PluginProtocol.read(configured)?.second?.get("token"))
     }
 
     @Test fun taskerVariablesHaveSpecificDescriptions() {
         val descriptions = PluginProtocol.relevantVariables(
-            app, listOf("kind", "key", "gesture", "id", "value", "data", "installed", "connected", "version", "isfork", "active", "items()")
+            application, listOf("kind", "key", "gesture", "id", "value", "data", "installed", "connected", "version", "isfork", "active", "items()")
         ).map { it.substringAfterLast('\n') }
         assertEquals(12, descriptions.distinct().size)
         assertTrue(descriptions.all { it.isNotBlank() })
-        assertFalse(descriptions.any { it == app.getString(Block.Button.label) })
+        assertFalse(descriptions.any { it == application.getString(TaskerBlock.Button.label) })
     }
 
     @Test fun substitutionDoesNotBreakPlainTextOrJsonQuotes() {
-        val intent = config(Block.Pill, "key" to "battery", "text" to "%BATT%")
-        val bundle = intent.getBundleExtra(Api.EXTRA_BUNDLE)!!
+        val intent = config(TaskerBlock.Pill, "key" to "battery", "text" to "%BATT%")
+        val bundle = intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE)!!
         val replacements = TaskerPlugin.Host.getSettingVariableReplaceKeys(bundle)
         assertTrue("ti_field_text" in replacements)
         assertFalse("ti_field_token" in replacements)
         assertFalse("ti_block" in replacements)
         bundle.putString("ti_field_text", "85% \"ready\"")
-        PluginProtocol.execute(app, intent)
-        assertEquals("85% \"ready\"", Store.load(app, "item").single()["text"])
+        PluginProtocol.execute(application, intent)
+        assertEquals("85% \"ready\"", IslandStore.load(application, "item").single()["text"])
     }
 
     @Test fun creationQueriesAndCommands() {
-        for (block in Block.entries.filter { it.type == BlockType.CREATE }) {
+        for (block in TaskerBlock.entries.filter { it.type == TaskerBlockType.CREATE }) {
             runBlock(block, "key" to block.operation, "text" to "x")
-            assertEquals("true", runBlock(Block.Active, "key" to block.operation)?.getString("%ti_active"))
-            assertNotNull(runBlock(Block.ActiveState, "key" to block.operation))
-            assertEquals(block.operation, runBlock(Block.Items, "kind" to block.operation)?.getString("%ti_items1"))
+            assertEquals("true", runBlock(TaskerBlock.Active, "key" to block.operation)?.getString("%ti_active"))
+            assertNotNull(runBlock(TaskerBlock.ActiveState, "key" to block.operation))
+            assertEquals(block.operation, runBlock(TaskerBlock.Items, "kind" to block.operation)?.getString("%ti_items1"))
         }
-        runBlock(Block.Expand, "key" to "item")
-        runBlock(Block.Peek, "key" to "item")
-        runBlock(Block.Collapse, "key" to "item")
-        runBlock(Block.Remove, "key" to "item")
-        assertNull(runBlock(Block.ActiveState, "key" to "item"))
-        runBlock(Block.Clear)
-        assertTrue(runBlock(Block.Items)!!.isEmpty)
-        runBlock(Block.Batch, "entries" to """[{"key":"a"},{"key":"b"}]""")
-        runBlock(Block.Json, "json" to """json:{"key":"c","text":"ok"}""")
-        assertEquals(3, runBlock(Block.Items)!!.size())
-        for (b in listOf(Block.Version, Block.Installed, Block.Connected, Block.Fork)) {
-            assertTrue(runBlock(b)!!.containsKey("%ti_${b.operation}"))
+        runBlock(TaskerBlock.Expand, "key" to "item")
+        runBlock(TaskerBlock.Peek, "key" to "item")
+        runBlock(TaskerBlock.Collapse, "key" to "item")
+        runBlock(TaskerBlock.Remove, "key" to "item")
+        assertNull(runBlock(TaskerBlock.ActiveState, "key" to "item"))
+        runBlock(TaskerBlock.Clear)
+        assertTrue(runBlock(TaskerBlock.Items)!!.isEmpty)
+        runBlock(TaskerBlock.Batch, "entries" to """[{"key":"a"},{"key":"b"}]""")
+        runBlock(TaskerBlock.Json, "json" to """json:{"key":"c","text":"ok"}""")
+        assertEquals(3, runBlock(TaskerBlock.Items)!!.size())
+        for (queryBlock in listOf(TaskerBlock.Version, TaskerBlock.Installed, TaskerBlock.Connected, TaskerBlock.Fork)) {
+            assertTrue(runBlock(queryBlock)!!.containsKey("%ti_${queryBlock.operation}"))
         }
     }
 
     @Test fun filteredEventsAreCorrelatedAcrossProfiles() {
-        for (block in Block.entries.filter { it.type == BlockType.EVENT }) {
-            val gesture = if (block == Block.AnyEvent) "open" else block.operation
-            PluginProtocol.emit(app, "item", "a", gesture, "ok", "1", "payload")
-            val request = shadowOf(app).broadcastIntents.last { it.getStringExtra(Api.EXTRA_ACTIVITY) == block.activity }
+        for (block in TaskerBlock.entries.filter { it.type == TaskerBlockType.EVENT }) {
+            val gesture = if (block == TaskerBlock.AnyEvent) "open" else block.operation
+            PluginProtocol.emit(application, "item", "a", gesture, "ok", "1", "payload")
+            val request = shadowOf(application).broadcastIntents.last { it.getStringExtra(TaskerPluginConstants.EXTRA_ACTIVITY) == block.activity }
             assertEquals("net.dinglisch.android.taskerm", request.`package`)
-            fun query(key: String, id: String) = PluginProtocol.execute(app,
-                config(block, "key" to key, "id" to id).putExtras(request))
+            fun query(key: String, identifier: String) = PluginProtocol.execute(application,
+                config(block, "key" to key, "id" to identifier).putExtras(request))
             assertNull(query("other", "ok"))
             assertNull(query("a", "wrong"))
             assertEquals("payload", query("a", "ok")?.getString("%ti_data"))
@@ -111,42 +111,42 @@ class PluginProtocolTest {
     }
 
     @Test fun expiredRequestsAndInvalidConfigurationAreRejected() {
-        PluginProtocol.emit(app, "item", "a", "tap", "", "", "")
-        val request = shadowOf(app).broadcastIntents.last()
+        PluginProtocol.emit(application, "item", "a", "tap", "", "", "")
+        val request = shadowOf(application).broadcastIntents.last()
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(61))
-        assertNull(PluginProtocol.execute(app, config(Block.AnyEvent).putExtras(request)))
-        assertTrue(runCatching { runBlock(Block.Json, "json" to "{") }.isFailure)
-        Store.setToken(app, "test-secret")
+        assertNull(PluginProtocol.execute(application, config(TaskerBlock.AnyEvent).putExtras(request)))
+        assertTrue(runCatching { runBlock(TaskerBlock.Json, "json" to "{") }.isFailure)
+        IslandStore.setToken(application, "test-secret")
         try {
-            assertTrue(runCatching { runBlock(Block.Pill, "token" to "wrong-secret") }.isFailure)
-            runBlock(Block.Pill, "token" to "test-secret")
-            assertFalse(Store.load(app, "item").single().containsKey("token"))
-        } finally { Store.rotateToken(app) }
+            assertTrue(runCatching { runBlock(TaskerBlock.Pill, "token" to "wrong-secret") }.isFailure)
+            runBlock(TaskerBlock.Pill, "token" to "test-secret")
+            assertFalse(IslandStore.load(application, "item").single().containsKey("token"))
+        } finally { IslandStore.rotateToken(application) }
     }
 
     @Test fun tokenIsGeneratedAndOpenAccessRequiresAnExplicitOptIn() {
-        val generated = Store.rotateToken(app)
+        val generated = IslandStore.rotateToken(application)
         assertTrue(generated.length >= 40)
-        assertTrue(Store.isAuthorized(app, generated))
-        assertFalse(Store.isAuthorized(app, null))
-        assertFalse(Store.isAuthorized(app, "wrong-token"))
+        assertTrue(IslandStore.isAuthorized(application, generated))
+        assertFalse(IslandStore.isAuthorized(application, null))
+        assertFalse(IslandStore.isAuthorized(application, "wrong-token"))
 
-        Store.setAllowUnauthenticatedAccess(app, true)
-        assertTrue(Store.isAuthorized(app, null))
-        assertFalse(Store.isAuthorized(app, "wrong-token"))
-        Store.setAllowUnauthenticatedAccess(app, false)
+        IslandStore.setAllowUnauthenticatedAccess(application, true)
+        assertTrue(IslandStore.isAuthorized(application, null))
+        assertFalse(IslandStore.isAuthorized(application, "wrong-token"))
+        IslandStore.setAllowUnauthenticatedAccess(application, false)
     }
 
     @Test fun unauthenticatedPluginCommandsAndQueriesAreRejected() {
-        Store.setToken(app, "test-secret")
-        val command = config(Block.Pill, "key" to "spoofed", "token" to "wrong-secret")
-        val query = config(Block.Items, "token" to "wrong-secret")
-        assertTrue(runCatching { PluginProtocol.execute(app, command) }.isFailure)
-        assertTrue(runCatching { PluginProtocol.execute(app, query) }.isFailure)
+        IslandStore.setToken(application, "test-secret")
+        val command = config(TaskerBlock.Pill, "key" to "spoofed", "token" to "wrong-secret")
+        val query = config(TaskerBlock.Items, "token" to "wrong-secret")
+        assertTrue(runCatching { PluginProtocol.execute(application, command) }.isFailure)
+        assertTrue(runCatching { PluginProtocol.execute(application, query) }.isFailure)
     }
 
     @Test fun orderedBroadcastReturnsTaskerVariables() {
-        runBlock(Block.Pill, "key" to "alarm")
+        runBlock(TaskerBlock.Pill, "key" to "alarm")
         var result: Bundle? = null
         var code = 0
         val listener = object : BroadcastReceiver() {
@@ -155,7 +155,7 @@ class PluginProtocolTest {
                 result = TaskerPlugin.Host.getVariablesBundle(getResultExtras(true))
             }
         }
-        app.sendOrderedBroadcast(config(Block.Active, "key" to "alarm").setClass(app, PluginReceiver::class.java),
+        application.sendOrderedBroadcast(config(TaskerBlock.Active, "key" to "alarm").setClass(application, PluginReceiver::class.java),
             null, listener, null, 0, null, null)
         shadowOf(Looper.getMainLooper()).idle()
         assertEquals(Activity.RESULT_OK, code)

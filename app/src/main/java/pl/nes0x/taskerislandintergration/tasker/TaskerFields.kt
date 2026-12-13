@@ -9,15 +9,15 @@ internal object TaskerFields {
     const val VERSION = "ti_builder_version"
     private const val PREFIX = "ti_field_"
 
-    fun write(bundle: Bundle, spec: Spec): Array<String> {
+    fun write(bundle: Bundle, configuration: IslandConfiguration): Array<String> {
         bundle.putInt(VERSION, 1)
         val replacements = mutableListOf<String>()
-        spec.forEach { (key, value) ->
+        configuration.forEach { (key, value) ->
             bundle.putString(PREFIX + key, value)
             if (key == "token") return@forEach
-            val tree = tree(key, value)
-            if (tree == null) replacements += PREFIX + key
-            else visit(tree, "ti_part_$key") { path, leaf ->
+            val structuredValue = parseStructuredValue(key, value)
+            if (structuredValue == null) replacements += PREFIX + key
+            else visit(structuredValue, "ti_part_$key") { path, leaf ->
                 bundle.putString(path, leaf)
                 replacements += path
                 leaf
@@ -28,20 +28,20 @@ internal object TaskerFields {
 
     fun token(bundle: Bundle): String? = bundle.getString(PREFIX + "token")
 
-    fun read(bundle: Bundle): Spec = bundle.keySet().filter { it.startsWith(PREFIX) }.associate {
+    fun read(bundle: Bundle): IslandConfiguration = bundle.keySet().filter { it.startsWith(PREFIX) }.associate {
         val key = it.removePrefix(PREFIX)
         val value = bundle.getString(it).orEmpty()
-        val tree = if (bundle.getInt(VERSION) == 1) tree(key, value) else null
+        val structuredValue = if (bundle.getInt(VERSION) == 1) parseStructuredValue(key, value) else null
         var changed = false
-        if (tree != null) visit(tree, "ti_part_$key") { path, leaf ->
+        if (structuredValue != null) visit(structuredValue, "ti_part_$key") { path, leaf ->
             val replacement = bundle.getString(path) ?: leaf
             if (replacement != leaf) changed = true
             replacement
         }
-        key to if (changed) tree.toString() else value
+        key to if (changed) structuredValue.toString() else value
     }
 
-    private fun tree(key: String, value: String): Any? {
+    private fun parseStructuredValue(key: String, value: String): Any? {
         if (!value.dynamic()) return null
         return runCatching {
             when (key) {
@@ -64,7 +64,7 @@ internal object TaskerFields {
             is JSONObject -> node.keys().asSequence().toList().sorted().forEachIndexed { index, key ->
                 node.put(key, child(node.get(key), index))
             }
-            is JSONArray -> for (i in 0 until node.length()) node.put(i, child(node.get(i), i))
+            is JSONArray -> for (index in 0 until node.length()) node.put(index, child(node.get(index), index))
         }
     }
 }

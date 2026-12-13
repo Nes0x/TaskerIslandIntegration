@@ -5,28 +5,28 @@ import androidx.core.content.edit
 import org.json.JSONObject
 import java.util.UUID
 
-internal data class Project(val id: String, val name: String, val mode: String, val json: String)
+internal data class Project(val identifier: String, val name: String, val mode: String, val json: String)
 
 internal class BuilderLibrary(context: Context) {
-    private val prefs = context.getSharedPreferences("builder_projects", Context.MODE_PRIVATE)
+    private val preferences = context.getSharedPreferences("builder_projects", Context.MODE_PRIVATE)
 
-    fun list(): List<Project> = prefs.all.mapNotNull { (id, value) ->
+    fun list(): List<Project> = preferences.all.mapNotNull { (identifier, value) ->
         runCatching {
-            val obj = JSONObject(value as String)
-            Project(id, obj.getString("name"), obj.getString("mode"), obj.getString("json"))
+            val jsonObject = JSONObject(value as String)
+            Project(identifier, jsonObject.getString("name"), jsonObject.getString("mode"), jsonObject.getString("json"))
         }.getOrNull()
     }.sortedBy { it.name.lowercase() }
 
-    fun save(name: String, mode: String, json: String, id: String = UUID.randomUUID().toString()): String {
+    fun save(name: String, mode: String, json: String, identifier: String = UUID.randomUUID().toString()): String {
         require(name.isNotBlank())
-        val spec = jsonToSpec(json)
-        require(BuilderJson.mode(spec) == mode)
-        BuilderJson.checkLists(spec)
+        val configuration = parseConfiguration(json)
+        require(BuilderJson.mode(configuration) == mode)
+        BuilderJson.checkLists(configuration)
         val record = JSONObject().put("name", name.trim()).put("mode", mode)
             .put("json", JSONObject(json).apply { remove("token") }.toString())
-        prefs.edit { putString(id, record.toString()) }
-        return id
+        preferences.edit { putString(identifier, record.toString()) }
+        return identifier
     }
 
-    fun delete(id: String) = prefs.edit { remove(id) }
+    fun delete(identifier: String) = preferences.edit { remove(identifier) }
 }

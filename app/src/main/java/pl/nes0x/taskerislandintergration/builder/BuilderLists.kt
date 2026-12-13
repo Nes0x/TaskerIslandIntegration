@@ -13,8 +13,8 @@ import org.json.JSONObject
 @Composable
 internal fun MoveControls(index: Int, size: Int, move: (Int) -> Unit) {
     if (size > 1) Row {
-        TextButton(enabled = index > 0, onClick = { move(index - 1) }) { Text(tr("W górę", "Move up")) }
-        TextButton(enabled = index + 1 < size, onClick = { move(index + 1) }) { Text(tr("W dół", "Move down")) }
+        TextButton(enabled = index > 0, onClick = { move(index - 1) }) { Text(localizedText("W górę", "Move up")) }
+        TextButton(enabled = index + 1 < size, onClick = { move(index + 1) }) { Text(localizedText("W dół", "Move down")) }
     }
 }
 
@@ -22,8 +22,8 @@ internal fun MoveControls(index: Int, size: Int, move: (Int) -> Unit) {
 internal fun ObjectListEditor(field: String, raw: String, change: (String) -> Unit) {
     val items = remember(raw) {
         runCatching {
-            val a = JSONArray(raw.ifBlank { "[]" })
-            List(a.length()) { a.getJSONObject(it) }
+            val entriesArray = JSONArray(raw.ifBlank { "[]" })
+            List(entriesArray.length()) { entriesArray.getJSONObject(it) }
         }.getOrNull()
     } ?: return
     val limit = when (field) {
@@ -37,23 +37,23 @@ internal fun ObjectListEditor(field: String, raw: String, change: (String) -> Un
         val list = items.toMutableList().apply(block)
         change(if (list.isEmpty()) "" else JSONArray(list).toString())
     }
-    items.forEachIndexed { index, obj ->
-        val kind = obj.optString("kind", "item")
-        ExpandablePanel("#${index + 1} · " + obj.optString("key", obj.optString("exp_title", obj.optString("text")))) {
+    items.forEachIndexed { index, jsonObject ->
+        val kind = jsonObject.optString("kind", "item")
+        ExpandablePanel("#${index + 1} · " + jsonObject.optString("key", jsonObject.optString("exp_title", jsonObject.optString("text")))) {
             if (field == "entries") {
                 Row(Modifier.horizontalScroll(rememberScrollState())) {
-                    IslandEntries.kinds.forEach { id ->
-                        FilterChip(kind == id, {
-                            if (id != kind) update {
-                                val current = jsonToSpec(obj)
-                                val common = current.filterKeys { it in modeSchema(id).fields }
-                                this[index] = BuilderJson.encode(common, obj).put("kind", id)
+                    IslandEntries.kinds.forEach { identifier ->
+                        FilterChip(kind == identifier, {
+                            if (identifier != kind) update {
+                                val current = parseConfiguration(jsonObject)
+                                val common = current.filterKeys { it in modeSchema(identifier).fields }
+                                this[index] = BuilderJson.encode(common, jsonObject).put("kind", identifier)
                             }
-                        }, { Text(modeLabel(id)) })
+                        }, { Text(modeLabel(identifier)) })
                     }
                 }
             }
-            val rules = BuilderRules(kind, jsonToSpec(obj))
+            val rules = BuilderRules(kind, parseConfiguration(jsonObject))
             val keys = when (field) {
                 "compact_cells" -> listOf("key", "text", "emoji", "icon_b64", "tone", "solo_only")
                 "exp_pages" -> pageFields.toList()
@@ -62,51 +62,51 @@ internal fun ObjectListEditor(field: String, raw: String, change: (String) -> Un
                 else -> rules.fields.keys.filter { rules.active(it) && it !in setOf("token","peek","peek_ms","expand","entries") }
             }
             keys.forEach { key ->
-                val value = obj.optString(key)
-                fun set(text: String) = update {
-                    this[index] = JSONObject(obj.toString()).apply {
+                val value = jsonObject.optString(key)
+                fun updateField(text: String) = update {
+                    this[index] = JSONObject(jsonObject.toString()).apply {
                         if (text.isEmpty()) remove(key) else put(key, text)
                     }
                 }
-                val f = rules.fields[key]
+                val field = rules.fields[key]
                 val label = when (key) {
-                    "label" -> tr("Etykieta", "Label")
-                    "value" -> tr("Wartość", "Value")
-                    "key", "id" -> tr("Identyfikator", "Identifier")
-                    "text" -> tr("Tekst", "Text")
-                    else -> f?.label ?: key
+                    "label" -> localizedText("Etykieta", "Label")
+                    "value" -> localizedText("Wartość", "Value")
+                    "key", "id" -> localizedText("Identyfikator", "Identifier")
+                    "text" -> localizedText("Tekst", "Text")
+                    else -> field?.label ?: key
                 }
                 when {
                     key in BuilderJson.lists -> {
-                        ObjectListEditor(key, value, ::set)
+                        ObjectListEditor(key, value, ::updateField)
                         ExpandablePanel("$label · JSON / %") {
-                            OutlinedTextField(value, ::set, modifier = Modifier.fillMaxWidth())
+                            OutlinedTextField(value, ::updateField, modifier = Modifier.fillMaxWidth())
                         }
                     }
-                    key == "actions" || f?.type == BuilderFieldType.GESTURE -> {
+                    key == "actions" || field?.type == BuilderFieldType.GESTURE -> {
                         Text(label)
-                        ActionEditor(value, rules.actions(key), ::set)
+                        ActionEditor(value, rules.actions(key), ::updateField)
                     }
-                    f != null && f.type in setOf(BuilderFieldType.BOOL, BuilderFieldType.CHOICE) -> {
-                        val options = if (f.type == BuilderFieldType.BOOL) listOf("true","false") else f.options
-                        ChipsField(f, value, listOf("") + options, { it.ifBlank { tr("domyślnie", "default") } }, ::set)
+                    field != null && field.type in setOf(BuilderFieldType.BOOL, BuilderFieldType.CHOICE) -> {
+                        val options = if (field.type == BuilderFieldType.BOOL) listOf("true","false") else field.options
+                        ChipsField(field, value, listOf("") + options, { it.ifBlank { localizedText("domyślnie", "default") } }, ::updateField)
                     }
-                    else -> OutlinedTextField(value, ::set, label = { Text(label) }, modifier = Modifier.fillMaxWidth())
+                    else -> OutlinedTextField(value, ::updateField, label = { Text(label) }, modifier = Modifier.fillMaxWidth())
                 }
             }
             MoveControls(index, items.size) { target -> update { add(target, removeAt(index)) } }
-            TextButton(onClick = { update { removeAt(index) } }) { Text(tr("Usuń", "Remove")) }
+            TextButton(onClick = { update { removeAt(index) } }) { Text(localizedText("Usuń", "Remove")) }
         }
     }
     OutlinedButton(enabled = items.size < limit, onClick = {
         update { add(if (field == "exp_buttons") JSONObject().put("actions", "callback") else JSONObject()) }
     }) {
         Text(when (field) {
-            "compact_cells" -> tr("Dodaj komórkę", "Add cell")
-            "entries" -> tr("Dodaj wpis", "Add entry")
-            "exp_pages" -> tr("Dodaj stronę", "Add page")
-            "exp_buttons" -> tr("Dodaj przycisk", "Add button")
-            else -> tr("Dodaj wiersz", "Add row")
+            "compact_cells" -> localizedText("Dodaj komórkę", "Add cell")
+            "entries" -> localizedText("Dodaj wpis", "Add entry")
+            "exp_pages" -> localizedText("Dodaj stronę", "Add page")
+            "exp_buttons" -> localizedText("Dodaj przycisk", "Add button")
+            else -> localizedText("Dodaj wiersz", "Add row")
         })
     }
 }

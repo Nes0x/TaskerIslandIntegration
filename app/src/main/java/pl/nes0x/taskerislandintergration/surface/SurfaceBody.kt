@@ -35,34 +35,34 @@ import com.sameerasw.island.sdk.compose.islandSnapshot
 fun SurfaceBody(
     surfaceKey: String,
     kind: String,
-    spec: Spec,
+    configuration: IslandConfiguration,
     info: HostInfo?,
-    preview: ((gesture: String, actions: String, id: String, value: String) -> Unit)? = null,
+    preview: ((gesture: String, actions: String, identifier: String, value: String) -> Unit)? = null,
 ) {
-    val ctx = LocalContext.current
+    val context = LocalContext.current
     val density = LocalDensity.current
     val corner = with(density) { (info?.cornerPx ?: 0).toDp() }
     val top = if (kind == "attach" || preview != null) 0.dp else with(density) { (info?.cameraClearancePx ?: 0).toDp() }
     val hostBackground = if (info?.darkTheme == false) Color.White else Color.Black
-    val transparent = kind == "attach" || spec.s("exp_bg").equals("host", true)
-    val bg = colorOf(spec["exp_bg"]) ?: if (transparent) Color.Transparent else Color.Black
-    val fg = colorOf(spec["exp_text_color"]) ?: contrastingButtonText(bg, hostBackground)
-    val accent = colorOf(spec["accent"]) ?: info?.let { Color(it.accent) } ?: Color(0xFF80CBC4)
-    val buttonText = contrastingButtonText(accent, bg.compositeOver(hostBackground))
-    val latestSpec by rememberUpdatedState(spec)
+    val transparent = kind == "attach" || configuration.stringValue("exp_bg").equals("host", true)
+    val backgroundColor = colorOf(configuration["exp_bg"]) ?: if (transparent) Color.Transparent else Color.Black
+    val foregroundColor = colorOf(configuration["exp_text_color"]) ?: contrastingButtonText(backgroundColor, hostBackground)
+    val accent = colorOf(configuration["accent"]) ?: info?.let { Color(it.accent) } ?: Color(0xFF80CBC4)
+    val buttonText = contrastingButtonText(accent, backgroundColor.compositeOver(hostBackground))
+    val latestConfiguration by rememberUpdatedState(configuration)
     val noRipple = remember { MutableInteractionSource() }
-    val key = spec.s("key")
-    val pages = remember(spec["exp_pages"]) { spec.expandedPages().orEmpty() }
+    val key = configuration.stringValue("key")
+    val pages = remember(configuration["exp_pages"]) { configuration.expandedPages().orEmpty() }
     var pageIndex by remember(surfaceKey) { mutableIntStateOf(0) }
     val currentPage = pageIndex.coerceIn(0, pages.lastIndex.coerceAtLeast(0))
-    val details = pages.getOrNull(currentPage)?.let { spec + it } ?: spec
+    val details = pages.getOrNull(currentPage)?.let { configuration + it } ?: configuration
     val horizontalPadding = with(density) {
         info?.expandedPaddingPx?.takeIf { it > 0 }?.toDp()?.coerceIn(8.dp, 32.dp) ?: 16.dp
     }
 
-    fun act(gesture: String, actions: String, id: String = "", value: String = "") {
-        if (preview != null) preview(gesture, actions, id, value)
-        else IslandBridge.act(ctx, surfaceKey, kind, key, gesture, actions, id, value, latestSpec.s("data"))
+    fun performGestureActions(gesture: String, actions: String, identifier: String = "", value: String = "") {
+        if (preview != null) preview(gesture, actions, identifier, value)
+        else IslandBridge.performGestureActions(context, surfaceKey, kind, key, gesture, actions, identifier, value, latestConfiguration.stringValue("data"))
     }
 
     if (preview == null) {
@@ -70,12 +70,12 @@ fun SurfaceBody(
             if (kind == "brief") IslandBridge.briefPageShown(surfaceKey)
             onDispose {
                 if (kind == "brief") IslandBridge.briefPageHidden(surfaceKey)
-                act("hidden", latestSpec.s("on_hidden"))
+                performGestureActions("hidden", latestConfiguration.stringValue("on_hidden"))
             }
         }
         LaunchedEffect(surfaceKey) {
-            if (kind == "brief") act("tap", latestSpec.briefTap())
-            act("shown", latestSpec.s("on_shown"))
+            if (kind == "brief") performGestureActions("tap", latestConfiguration.briefTap())
+            performGestureActions("shown", latestConfiguration.stringValue("on_shown"))
         }
     }
 
@@ -89,9 +89,9 @@ fun SurfaceBody(
             .wrapContentHeight(align = Alignment.Top, unbounded = true)
             .then(hostEffects)
             .clip(RoundedCornerShape(corner))
-            .background(bg)
+            .background(backgroundColor)
             .clickable(interactionSource = noRipple, indication = null) {
-                act("expanded_tap", latestSpec["expanded_tap"] ?: "callback")
+                performGestureActions("expanded_tap", latestConfiguration["expanded_tap"] ?: "callback")
             }
             .padding(horizontal = horizontalPadding, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -100,7 +100,7 @@ fun SurfaceBody(
         if (pages.size > 1) {
             fun changePage(index: Int) {
                 pageIndex = index
-                if (preview == null || "on_page" in latestSpec) act("page", latestSpec.s("on_page"), value = (index + 1).toString())
+                if (preview == null || "on_page" in latestConfiguration) performGestureActions("page", latestConfiguration.stringValue("on_page"), value = (index + 1).toString())
             }
             Row(
                 Modifier.fillMaxWidth(),
@@ -112,7 +112,7 @@ fun SurfaceBody(
                     enabled = currentPage > 0,
                     colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = buttonText),
                 ) { Text(stringResource(R.string.page_previous)) }
-                Text("${currentPage + 1} / ${pages.size}", color = fg)
+                Text("${currentPage + 1} / ${pages.size}", color = foregroundColor)
                 Button(
                     onClick = { changePage(currentPage + 1) },
                     enabled = currentPage < pages.lastIndex,
@@ -121,14 +121,14 @@ fun SurfaceBody(
             }
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            SurfaceDetails(kind, details, fg, accent)
+            SurfaceDetails(kind, details, foregroundColor, accent)
         }
 
-        spec["exp_input"]?.let { hint ->
+        configuration["exp_input"]?.let { hint ->
             var value by remember(surfaceKey) { mutableStateOf("") }
             fun submit() {
-                act("input", latestSpec["input_action"] ?: "callback", value = value)
-                if (!latestSpec.s("input_clear").equals("false", true)) value = ""
+                performGestureActions("input", latestConfiguration["input_action"] ?: "callback", value = value)
+                if (!latestConfiguration.stringValue("input_clear").equals("false", true)) value = ""
             }
             if (preview == null) {
                 DisposableEffect(surfaceKey) {
@@ -138,24 +138,24 @@ fun SurfaceBody(
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = value, onValueChange = { value = it },
-                    placeholder = { Text(hint, color = fg.copy(alpha = 0.65f)) }, singleLine = true,
+                    placeholder = { Text(hint, color = foregroundColor.copy(alpha = 0.65f)) }, singleLine = true,
                     modifier = Modifier.weight(1f).onFocusChanged {
                         if (preview == null) IslandBridge.setTextInput(surfaceKey, it.isFocused)
                     },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { submit() }),
-                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = fg, unfocusedTextColor = fg, cursorColor = accent),
+                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = foregroundColor, unfocusedTextColor = foregroundColor, cursorColor = accent),
                 )
                 Button(
                     onClick = ::submit,
                     colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = buttonText),
-                ) { Text(spec["exp_input_button"] ?: "OK") }
+                ) { Text(configuration["exp_input_button"] ?: "OK") }
             }
         }
 
-        val buttons = remember(spec["exp_buttons"]) { SurfaceButton.parse(spec.s("exp_buttons")) }
+        val buttons = remember(configuration["exp_buttons"]) { SurfaceButton.parse(configuration.stringValue("exp_buttons")) }
         if (buttons.isNotEmpty()) {
-            val columns = (spec.i("exp_button_columns") ?: if (kind == "brief") 2 else 4).coerceIn(1, 4)
+            val columns = (configuration.integerOrNull("exp_button_columns") ?: if (kind == "brief") 2 else 4).coerceIn(1, 4)
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 maxItemsInEachRow = columns,
@@ -163,7 +163,7 @@ fun SurfaceBody(
             ) {
                 buttons.forEach { button ->
                     Button(
-                        onClick = { act("button", button.actions, button.id, button.value) },
+                        onClick = { performGestureActions("button", button.actions, button.identifier, button.value) },
                         modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = buttonText),
@@ -182,15 +182,15 @@ internal fun contrastingButtonText(fill: Color, backdrop: Color): Color {
 }
 
 @Composable
-private fun SurfaceDetails(kind: String, spec: Spec, fg: Color, accent: Color) {
-    val showHeader = kind == "brief" && !spec.s("page_header").equals("false", true)
-    val title = spec.s("exp_title").ifBlank { if (showHeader) spec.s("title").ifBlank { spec.s("text") } else "" }
-    val body = spec.s("exp_body").ifBlank { if (showHeader) spec.s("subtitle") else "" }
-    spec["exp_emoji"]?.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 40.sp) }
-    if (title.isNotBlank()) Text(title, color = fg, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-    if (body.isNotBlank()) Text(body, color = fg.copy(alpha = 0.8f), fontSize = 15.sp)
+private fun SurfaceDetails(kind: String, configuration: IslandConfiguration, foregroundColor: Color, accent: Color) {
+    val showHeader = kind == "brief" && !configuration.stringValue("page_header").equals("false", true)
+    val title = configuration.stringValue("exp_title").ifBlank { if (showHeader) configuration.stringValue("title").ifBlank { configuration.stringValue("text") } else "" }
+    val body = configuration.stringValue("exp_body").ifBlank { if (showHeader) configuration.stringValue("subtitle") else "" }
+    configuration["exp_emoji"]?.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 40.sp) }
+    if (title.isNotBlank()) Text(title, color = foregroundColor, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+    if (body.isNotBlank()) Text(body, color = foregroundColor.copy(alpha = 0.8f), fontSize = 15.sp)
 
-    val image = spec.s("exp_image_b64")
+    val image = configuration.stringValue("exp_image_b64")
     if (image.isNotBlank()) {
         val bitmap = remember(image) { decodeEmbeddedImage(image, 1024) }
         bitmap?.let {
@@ -198,21 +198,21 @@ private fun SurfaceDetails(kind: String, spec: Spec, fg: Color, accent: Color) {
         }
     }
 
-    spec.i("exp_progress")?.let { progress ->
-        spec["exp_progress_label"]?.takeIf { it.isNotBlank() }?.let { Text(it, color = fg.copy(alpha = 0.8f), fontSize = 13.sp) }
+    configuration.integerOrNull("exp_progress")?.let { progress ->
+        configuration["exp_progress_label"]?.takeIf { it.isNotBlank() }?.let { Text(it, color = foregroundColor.copy(alpha = 0.8f), fontSize = 13.sp) }
         LinearProgressIndicator(
             progress = { progress.coerceIn(0, 100) / 100f },
             modifier = Modifier.fillMaxWidth(),
             color = accent,
-            trackColor = fg.copy(alpha = 0.15f),
+            trackColor = foregroundColor.copy(alpha = 0.15f),
         )
     }
 
-    val rows = remember(spec["exp_rows"]) { pairs(spec.s("exp_rows"), "label", "value") }
+    val rows = remember(configuration["exp_rows"]) { pairs(configuration.stringValue("exp_rows"), "label", "value") }
     rows.forEach { (label, value) ->
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(label, Modifier.weight(1f), color = fg.copy(alpha = 0.7f), fontSize = 14.sp)
-            Text(value, color = fg, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+            Text(label, Modifier.weight(1f), color = foregroundColor.copy(alpha = 0.7f), fontSize = 14.sp)
+            Text(value, color = foregroundColor, fontSize = 14.sp, fontWeight = FontWeight.Medium)
         }
     }
 }

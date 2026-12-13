@@ -75,7 +75,7 @@ routes = {
     "STATE": "com.twofortyfouram.locale.intent.action.EDIT_CONDITION",
     "EVENT": "net.dinglisch.android.tasker.ACTION_EDIT_EVENT",
 }
-declared = re.findall(r'    (\w+)\(BlockType\.(\w+), "\w+", R.string.(\w+)\)', blocks)
+declared = re.findall(r'    (\w+)\(TaskerBlockType\.(\w+), "\w+", R.string.(\w+)\)', blocks)
 if not declared:
     sys.exit("Missing Tasker plugin blocks")
 for name, kind, label in declared:
@@ -83,6 +83,6 @@ for name, kind, label in declared:
     if (node is None or node.get(android + "exported") != "true"
             or node.get(android + "label") != "@string/" + label or label not in default_keys
             or node.find(f"./intent-filter/action[@{android}name='{routes[kind]}']") is None
-            or f"class Edit{name} : PluginEditor(Block.{name})" not in blocks):
+            or f"class Edit{name} : PluginEditor(TaskerBlock.{name})" not in blocks):
         sys.exit(f"Invalid editor for {name}")
 print(f"Verified {len(declared)} Tasker editor routes and bilingual labels")

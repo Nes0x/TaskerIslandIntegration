@@ -27,14 +27,14 @@ class TaskerIslandIntegrationService : ComposeIslandProviderService() {
         super.onDestroy()
     }
 
-    override fun hasExpandedContent(itemKey: String) = IslandBridge.connected && IslandBridge.surfaceSpec(itemKey) != null
+    override fun hasExpandedContent(itemKey: String) = IslandBridge.connected && IslandBridge.surfaceConfiguration(itemKey) != null
 
     @Composable
     override fun ExpandedContent(itemKey: String) {
         if (!IslandBridge.connected) return
         IslandBridge.version // subskrypcja: odśwież widok po każdej zmianie danych
-        val (kind, spec) = IslandBridge.surfaceSpec(itemKey) ?: return
-        SurfaceBody(itemKey, kind, spec, hostInfoState.value)
+        val (kind, configuration) = IslandBridge.surfaceConfiguration(itemKey) ?: return
+        SurfaceBody(itemKey, kind, configuration, hostInfoState.value)
     }
 
     /**
@@ -45,8 +45,8 @@ class TaskerIslandIntegrationService : ComposeIslandProviderService() {
      * `done` albo tap w tło otwierał TaskerIslandIntegration. keep_alive jest niegroźny: tylko odkłada auto-zwinięcie.
      */
     override fun onSurfaceTouch(itemKey: String, event: MotionEvent) {
-        val down = event.actionMasked == MotionEvent.ACTION_DOWN
-        if (down) mainExecutor.execute { IslandBridge.keepAlive(itemKey) }
+        val isPointerDown = event.actionMasked == MotionEvent.ACTION_DOWN
+        if (isPointerDown) mainExecutor.execute { IslandBridge.keepAlive(itemKey) }
         super.onSurfaceTouch(itemKey, event)
     }
 

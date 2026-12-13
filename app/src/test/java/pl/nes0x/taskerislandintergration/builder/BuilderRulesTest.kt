@@ -10,7 +10,7 @@ class BuilderRulesTest {
         for ((mode, _) in MODES) {
             val rules = BuilderRules(mode, emptyMap())
             for (key in fields) {
-                val supported = GROUPS.any { mode in it.kinds && it.fields.any { f -> f.key == key } }
+                val supported = GROUPS.any { mode in it.kinds && it.fields.any { field -> field.key == key } }
                 assertEquals("$mode/$key", supported, key in rules.fields)
                 if (!supported) assertFalse(rules.active(key))
             }
@@ -34,13 +34,13 @@ class BuilderRulesTest {
 
     @Test fun editsCreateNewDraftsWithoutChangingPreviousPayloads() {
         val state = BuilderState()
-        state.set("text", "first")
+        state.setField("text", "first")
         val first = state.rules()
         val payload = first.payload()
-        state.set("text", "second")
+        state.setField("text", "second")
         assertSame(payload, first.payload())
         assertEquals("first", payload["text"])
-        assertEquals("second", state.spec()["text"])
+        assertEquals("second", state.buildConfiguration()["text"])
     }
 
     @Test fun commandsHaveSeparateArguments() {
@@ -54,39 +54,39 @@ class BuilderRulesTest {
     }
 
     @Test fun pillBudgetLineInheritanceAndImagePrecedence() {
-        val st = BuilderState()
-        st.values.putAll(mapOf("emoji" to "🙂", "icon_b64" to "image", "text" to "A", "text2" to "B"))
-        assertEquals(setOf("icon_b64","text"), st.spec().keys)
-        st.set("compact_cells", """[{"text":"custom"}]""")
-        assertEquals(setOf("compact_cells","line_start","line_icon_b64"), st.spec().keys)
-        st.set("line_visible", "false")
-        assertEquals(setOf("compact_cells","line_visible"), st.spec().keys)
-        st.set("compact_cells","")
-        st.set("emoji","")
-        st.set("icon_b64","")
-        assertEquals("B", st.spec()["text2"])
+        val builderState = BuilderState()
+        builderState.values.putAll(mapOf("emoji" to "🙂", "icon_b64" to "image", "text" to "A", "text2" to "B"))
+        assertEquals(setOf("icon_b64","text"), builderState.buildConfiguration().keys)
+        builderState.setField("compact_cells", """[{"text":"custom"}]""")
+        assertEquals(setOf("compact_cells","line_start","line_icon_b64"), builderState.buildConfiguration().keys)
+        builderState.setField("line_visible", "false")
+        assertEquals(setOf("compact_cells","line_visible"), builderState.buildConfiguration().keys)
+        builderState.setField("compact_cells","")
+        builderState.setField("emoji","")
+        builderState.setField("icon_b64","")
+        assertEquals("B", builderState.buildConfiguration()["text2"])
     }
 
     @Test fun surfaceGatesAndMergeClear() {
-        val st = BuilderState()
-        st.importJson("""{"key":"a","exp_title":"hi","input_action":"callback","on_page":"callback","expanded_timeout_s":0,"on_timeout":"remove"}""")
-        assertEquals(setOf("key","exp_title","expanded_timeout_s"), st.spec().keys)
-        val old = st.spec()
-        st.set("expanded","false")
-        st.set("merge","true")
-        assertFalse(st.spec().hasExpanded())
-        val result = IslandEntries.upsert(listOf(old), "item","a",st.spec(),0).single()
+        val builderState = BuilderState()
+        builderState.importJson("""{"key":"a","exp_title":"hi","input_action":"callback","on_page":"callback","expanded_timeout_s":0,"on_timeout":"remove"}""")
+        assertEquals(setOf("key","exp_title","expanded_timeout_s"), builderState.buildConfiguration().keys)
+        val old = builderState.buildConfiguration()
+        builderState.setField("expanded","false")
+        builderState.setField("merge","true")
+        assertFalse(builderState.buildConfiguration().hasExpanded())
+        val result = IslandEntries.upsert(listOf(old), "item","a",builderState.buildConfiguration(),0).single()
         assertFalse(result.hasExpanded())
-        st.set("expanded","true")
-        assertEquals("hi", st.spec()["exp_title"])
-        st.set("exp_input","note")
-        assertTrue("input_action" in st.spec())
+        builderState.setField("expanded","true")
+        assertEquals("hi", builderState.buildConfiguration()["exp_title"])
+        builderState.setField("exp_input","note")
+        assertTrue("input_action" in builderState.buildConfiguration())
     }
 
     @Test fun roundTripAndAtomicImport() {
-        val st = BuilderState()
-        st.importJson("""json:{"kind":"brief","merge":true,"title":"","page":false,"tap":"callback","exp_title":"hidden","expire_s":0,"token":"secret","data":{"emoji":"🪴"}}""")
-        val json = st.json()
+        val builderState = BuilderState()
+        builderState.importJson("""json:{"kind":"brief","merge":true,"title":"","page":false,"tap":"callback","exp_title":"hidden","expire_s":0,"token":"secret","data":{"emoji":"🪴"}}""")
+        val json = builderState.json()
         assertEquals(false,json.get("page"))
         assertEquals(0,json.get("expire_s"))
         assertEquals("",json.get("title"))
@@ -94,13 +94,13 @@ class BuilderRulesTest {
         assertFalse(json.has("token"))
         assertFalse(json.has("brief_tap"))
         assertFalse(json.has("exp_title"))
-        val before = st.spec()
+        val before = builderState.buildConfiguration()
         for (text in listOf("{", "{} trailing", """{"kind":"option"}""", """{"kind":"brief","unknown":true}""")) {
-            assertTrue(runCatching { st.importJson(text, "brief") }.isFailure)
-            assertEquals(before,st.spec())
+            assertTrue(runCatching { builderState.importJson(text, "brief") }.isFailure)
+            assertEquals(before,builderState.buildConfiguration())
         }
-        st.importJson(json.toString())
-        assertEquals(before, st.spec() + ("token" to "secret"))
+        builderState.importJson(json.toString())
+        assertEquals(before, builderState.buildConfiguration() + ("token" to "secret"))
     }
 
     @Test fun variablesConditionalAndRuntime() {
@@ -110,37 +110,37 @@ class BuilderRulesTest {
         assertTrue(rules.errors().isEmpty())
         assertFalse(rules.errors(runtime = true).isEmpty())
         assertEquals(setOf("expanded"), BuilderRules("item", raw + ("expanded" to "false")).payload().keys)
-        for (v in listOf("-1", "101", "NaN", "1.5")) assertTrue(BuilderRules("item",mapOf("exp_progress" to v)).errors().isNotEmpty())
+        for (invalidProgress in listOf("-1", "101", "NaN", "1.5")) assertTrue(BuilderRules("item",mapOf("exp_progress" to invalidProgress)).errors().isNotEmpty())
     }
 
     @Test fun templatesSurviveRepeatedImports() {
         for ((name,json) in PRESETS) {
-            val st = BuilderState()
-            st.importJson(json)
-            assertTrue(name + st.rules().errors(), st.rules().errors().isEmpty())
-            val before = st.spec()
-            repeat(3) { st.importJson(st.json().toString()) }
-            assertEquals(name,before,st.spec())
+            val builderState = BuilderState()
+            builderState.importJson(json)
+            assertTrue(name + builderState.rules().errors(), builderState.rules().errors().isEmpty())
+            val before = builderState.buildConfiguration()
+            repeat(3) { builderState.importJson(builderState.json().toString()) }
+            assertEquals(name,before,builderState.buildConfiguration())
         }
     }
 
     @Test fun pluginEventsIncludeLocalActionsAndDoNotInventIntentCallbacks() {
-        val st = BuilderState()
-        st.importJson("""{"kind":"brief","exp_buttons":[{"label":"Close","actions":"collapse"}]}""")
-        assertTrue(st.rules().pluginEvents(false,false).any { it.startsWith("button") })
-        assertFalse(st.events(false).any { it.startsWith("button") })
-        st.set("page","false")
-        assertTrue(st.rules().pluginEvents(false,false).isEmpty())
+        val builderState = BuilderState()
+        builderState.importJson("""{"kind":"brief","exp_buttons":[{"label":"Close","actions":"collapse"}]}""")
+        assertTrue(builderState.rules().pluginEvents(false,false).any { it.startsWith("button") })
+        assertFalse(builderState.events(false).any { it.startsWith("button") })
+        builderState.setField("page","false")
+        assertTrue(builderState.rules().pluginEvents(false,false).isEmpty())
     }
 
     @Test fun nestedUnknownFieldsRequireConsentAndBatchDoesNotLeakDisabledSettings() {
-        val st = BuilderState()
+        val builderState = BuilderState()
         val text = """{"kind":"brief","exp_buttons":[{"label":"OK","future":"a"}]}"""
-        assertTrue(runCatching { st.importJson(text) }.exceptionOrNull()!!.message!!.contains("exp_buttons[0].future"))
-        st.importJson("""{"action":"batch","entries":[{"expanded":false,"exp_title":"old","text":"ok"}]}""")
-        assertFalse(st.spec().s("entries").contains("old"))
-        st.set("entries","""[{"exp_progress":101}]""")
-        assertFalse(st.errors().isEmpty())
+        assertTrue(runCatching { builderState.importJson(text) }.exceptionOrNull()!!.message!!.contains("exp_buttons[0].future"))
+        builderState.importJson("""{"action":"batch","entries":[{"expanded":false,"exp_title":"old","text":"ok"}]}""")
+        assertFalse(builderState.buildConfiguration().stringValue("entries").contains("old"))
+        builderState.setField("entries","""[{"exp_progress":101}]""")
+        assertFalse(builderState.errors().isEmpty())
     }
 
     @Test fun centralIntentValidationRejectsUnknownFieldsOversizedRowsAndDeepJson() {
@@ -155,7 +155,7 @@ class BuilderRulesTest {
         }.isFailure)
 
         val nested = """{"value":${"[".repeat(300)}0${"]".repeat(300)}}"""
-        assertTrue(runCatching { jsonToSpec(nested) }.isFailure)
+        assertTrue(runCatching { parseConfiguration(nested) }.isFailure)
     }
 
     @Test fun unsupportedLegacyActionStaysEditableWithoutLeakingItsToken() {
@@ -166,7 +166,7 @@ class BuilderRulesTest {
         assertFalse(source.contains("auth"))
         assertEquals("auth", state.values["token"])
         state.importJson(source, "brief", acceptUnknown = true)
-        assertEquals("Day", state.spec()["title"])
+        assertEquals("Day", state.buildConfiguration()["title"])
         assertNull(state.rejectedSource)
     }
 }

@@ -19,25 +19,25 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 @Composable
-internal fun JsonDialog(st: BuilderState, locked: Boolean, command: String?, close: () -> Unit) {
+internal fun JsonDialog(builderState: BuilderState, locked: Boolean, command: String?, close: () -> Unit) {
     val context = LocalContext.current
-    val clip = context.getSystemService(ClipboardManager::class.java)
+    val clipboard = context.getSystemService(ClipboardManager::class.java)
     val scope = rememberCoroutineScope()
-    val input = st.editingJson ?: st.rejectedSource ?: remember { st.json().toString(2) }
+    val input = builderState.editingJson ?: builderState.rejectedSource ?: remember { builderState.json().toString(2) }
     var error by remember { mutableStateOf("") }
     var discard by remember { mutableStateOf(false) }
     fun edit(value: String) {
-        st.editingJson = value
+        builderState.editingJson = value
         error = ""
         discard = false
     }
     fun export(): String {
-        val obj = BuilderJson.parse(input)
-        BuilderJson.checkLists(jsonToSpec(obj))
-        obj.remove("token")
-        return obj.toString()
+        val jsonObject = BuilderJson.parse(input)
+        BuilderJson.checkLists(parseConfiguration(jsonObject))
+        jsonObject.remove("token")
+        return jsonObject.toString()
     }
-    var pending by st::pendingFile
+    var pending by builderState::pendingFile
     val write = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) scope.launch {
             runCatching {
@@ -59,7 +59,7 @@ internal fun JsonDialog(st: BuilderState, locked: Boolean, command: String?, clo
                             if (count < 0) break
                             size += count
                         }
-                        require(size < buffer.size) { tr("Plik jest za duży", "File too large") }
+                        require(size < buffer.size) { localizedText("Plik jest za duży", "File too large") }
                         String(buffer, 0, size)
                     }
                 }
@@ -68,20 +68,20 @@ internal fun JsonDialog(st: BuilderState, locked: Boolean, command: String?, clo
     }
     AlertDialog(onDismissRequest = close, title = { Text("JSON") }, text = {
         Column(Modifier.verticalScroll(rememberScrollState())) {
-            Text(tr("Eksport pomija token. Zmiany zatwierdzasz przy imporcie.", "Export excludes the token. Import applies your edits."))
+            Text(localizedText("Eksport pomija token. Zmiany zatwierdzasz przy imporcie.", "Export excludes the token. Import applies your edits."))
             OutlinedTextField(input, ::edit, maxLines = 8, label = { Text("JSON / json:") })
             Row(Modifier.horizontalScroll(rememberScrollState())) {
-                TextButton(onClick = { clip.primaryClip?.getItemAt(0)?.text?.let { edit(it.toString()) } }) { Text(tr("Wklej", "Paste")) }
+                TextButton(onClick = { clipboard.primaryClip?.getItemAt(0)?.text?.let { edit(it.toString()) } }) { Text(localizedText("Wklej", "Paste")) }
                 for (prefix in listOf("", "json:")) TextButton(onClick = {
-                    runCatching { clip.setPrimaryClip(ClipData.newPlainText("JSON", prefix + export())) }
+                    runCatching { clipboard.setPrimaryClip(ClipData.newPlainText("JSON", prefix + export())) }
                         .onFailure { error = it.message.orEmpty() }
-                }) { Text(if (prefix.isEmpty()) tr("Kopiuj", "Copy") else "Send Intent") }
+                }) { Text(if (prefix.isEmpty()) localizedText("Kopiuj", "Copy") else "Send Intent") }
             }
             Row {
-                TextButton(onClick = { read.launch(arrayOf("*/*")) }) { Text(tr("Otwórz plik", "Open file")) }
+                TextButton(onClick = { read.launch(arrayOf("*/*")) }) { Text(localizedText("Otwórz plik", "Open file")) }
                 TextButton(onClick = {
                     runCatching { pending = export(); write.launch("island.json") }.onFailure { error = it.message.orEmpty() }
-                }) { Text(tr("Zapisz plik", "Save file")) }
+                }) { Text(localizedText("Zapisz plik", "Save file")) }
             }
             if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
         }
@@ -89,101 +89,101 @@ internal fun JsonDialog(st: BuilderState, locked: Boolean, command: String?, clo
         Button(onClick = {
             runCatching {
                 val next = BuilderState()
-                next.importJson(input, st.mode.takeIf { locked }, command, discard)
+                next.importJson(input, builderState.mode.takeIf { locked }, command, discard)
                 val errors = next.rules().errors()
                 require(errors.isEmpty()) { errors.joinToString() }
-                val id = st.projectId.takeIf { next.mode == st.mode }
-                val token = st.values["token"]
-                st.importJson(input, acceptUnknown = discard)
-                st.acknowledgeUnknown()
-                st.values.remove("token")
-                if (token != null) st.values["token"] = token
-                st.projectId = id
+                val identifier = builderState.projectIdentifier.takeIf { next.mode == builderState.mode }
+                val token = builderState.values["token"]
+                builderState.importJson(input, acceptUnknown = discard)
+                builderState.acknowledgeUnknown()
+                builderState.values.remove("token")
+                if (token != null) builderState.values["token"] = token
+                builderState.projectIdentifier = identifier
                 close()
             }.onFailure {
                 error = it.message.orEmpty()
-                discard = error.startsWith(tr("Nieobsługiwane pola", "Unsupported fields"))
+                discard = error.startsWith(localizedText("Nieobsługiwane pola", "Unsupported fields"))
             }
-        }) { Text(if (discard) tr("Pomiń te pola", "Skip these fields") else tr("Importuj", "Import")) }
-    }, dismissButton = { TextButton(onClick = close) { Text(tr("Anuluj", "Cancel")) } })
+        }) { Text(if (discard) localizedText("Pomiń te pola", "Skip these fields") else localizedText("Importuj", "Import")) }
+    }, dismissButton = { TextButton(onClick = close) { Text(localizedText("Anuluj", "Cancel")) } })
 }
 
 @Composable
-internal fun LibraryDialog(st: BuilderState, locked: Boolean, command: String?, close: () -> Unit) {
-    val ctx = LocalContext.current
-    val library = remember { BuilderLibrary(ctx) }
+internal fun LibraryDialog(builderState: BuilderState, locked: Boolean, command: String?, close: () -> Unit) {
+    val context = LocalContext.current
+    val library = remember { BuilderLibrary(context) }
     var projects by remember { mutableStateOf(library.list()) }
-    var name by remember { mutableStateOf(projects.find { it.id == st.projectId }?.name.orEmpty()) }
+    var name by remember { mutableStateOf(projects.find { it.identifier == builderState.projectIdentifier }?.name.orEmpty()) }
     var query by remember { mutableStateOf("") }
-    var mode by remember { mutableStateOf(if (locked) st.mode else "") }
+    var mode by remember { mutableStateOf(if (locked) builderState.mode else "") }
     var deleting by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf("") }
     fun change(action: () -> Unit) {
         runCatching { action(); projects = library.list(); error = "" }.onFailure { error = it.message.orEmpty() }
     }
-    fun load(json: String, id: String?) = change {
-        val token = st.values["token"]
+    fun load(json: String, identifier: String?) = change {
+        val token = builderState.values["token"]
         try {
-            st.importJson(json, st.mode.takeIf { locked }, command)
+            builderState.importJson(json, builderState.mode.takeIf { locked }, command)
         } catch (_: IllegalArgumentException) {
-            st.editingJson = json
-            st.dialog = "import"
+            builderState.editingJson = json
+            builderState.dialog = "import"
             return@change
         }
-        if (token != null) st.values["token"] = token
-        st.projectId = id
-        st.step = 0
+        if (token != null) builderState.values["token"] = token
+        builderState.projectIdentifier = identifier
+        builderState.step = 0
         close()
     }
-    val valid = name.isNotBlank() && st.unsupported.isEmpty() && st.errors().isEmpty()
-    AlertDialog(onDismissRequest = close, title = { Text(tr("Biblioteka", "Library")) }, text = {
+    val valid = name.isNotBlank() && builderState.unsupported.isEmpty() && builderState.errors().isEmpty()
+    AlertDialog(onDismissRequest = close, title = { Text(localizedText("Biblioteka", "Library")) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(tr("Zapis lokalny bez tokenu i publikacji.", "Saved locally without token or publication."))
-            OutlinedTextField(name, { name = it }, label = { Text(tr("Nazwa projektu", "Project name")) })
+            Text(localizedText("Zapis lokalny bez tokenu i publikacji.", "Saved locally without token or publication."))
+            OutlinedTextField(name, { name = it }, label = { Text(localizedText("Nazwa projektu", "Project name")) })
             Row {
                 TextButton(enabled = valid, onClick = { change {
-                    st.projectId = library.save(name, st.mode, st.json().toString())
-                } }) { Text(tr("Zapisz jako nowy", "Save as new")) }
-                st.projectId?.let { id ->
-                    TextButton(enabled = valid, onClick = { change { library.save(name, st.mode, st.json().toString(), id) } }) {
-                        Text(tr("Aktualizuj", "Update"))
+                    builderState.projectIdentifier = library.save(name, builderState.mode, builderState.json().toString())
+                } }) { Text(localizedText("Zapisz jako nowy", "Save as new")) }
+                builderState.projectIdentifier?.let { identifier ->
+                    TextButton(enabled = valid, onClick = { change { library.save(name, builderState.mode, builderState.json().toString(), identifier) } }) {
+                        Text(localizedText("Aktualizuj", "Update"))
                     }
                 }
             }
             if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
-            OutlinedTextField(query, { query = it }, label = { Text(tr("Szukaj", "Search")) })
+            OutlinedTextField(query, { query = it }, label = { Text(localizedText("Szukaj", "Search")) })
             if (!locked) Row(Modifier.horizontalScroll(rememberScrollState())) {
-                (listOf("" to tr("Wszystkie", "All")) + MODES).forEach { (id, label) ->
-                    FilterChip(mode == id, { mode = id }, { Text(label) })
+                (listOf("" to localizedText("Wszystkie", "All")) + MODES).forEach { (identifier, label) ->
+                    FilterChip(mode == identifier, { mode = identifier }, { Text(label) })
                 }
             }
             projects.filter { (mode.isBlank() || it.mode == mode) && it.name.contains(query, true) &&
                 (command == null || JSONObject(it.json).optString("action") == command) }.forEach { project ->
                 HorizontalDivider()
-                TextButton(onClick = { load(project.json, project.id) }) { Text(project.name + " · " + modeLabel(project.mode)) }
+                TextButton(onClick = { load(project.json, project.identifier) }) { Text(project.name + " · " + modeLabel(project.mode)) }
                 Row(Modifier.horizontalScroll(rememberScrollState())) {
                     TextButton(enabled = name.isNotBlank(), onClick = { change {
-                        library.save(name, project.mode, project.json, project.id)
-                    } }) { Text(tr("Zmień nazwę", "Rename")) }
+                        library.save(name, project.mode, project.json, project.identifier)
+                    } }) { Text(localizedText("Zmień nazwę", "Rename")) }
                     TextButton(onClick = { change {
                         library.save(project.name + " (2)", project.mode, project.json)
-                    } }) { Text(tr("Duplikuj", "Duplicate")) }
+                    } }) { Text(localizedText("Duplikuj", "Duplicate")) }
                     TextButton(onClick = {
-                        if (deleting != project.id) deleting = project.id else change {
-                            library.delete(project.id)
-                            if (st.projectId == project.id) st.projectId = null
+                        if (deleting != project.identifier) deleting = project.identifier else change {
+                            library.delete(project.identifier)
+                            if (builderState.projectIdentifier == project.identifier) builderState.projectIdentifier = null
                         }
-                    }) { Text(if (deleting == project.id) tr("Potwierdź usunięcie", "Confirm deletion") else tr("Usuń", "Delete")) }
+                    }) { Text(if (deleting == project.identifier) localizedText("Potwierdź usunięcie", "Confirm deletion") else localizedText("Usuń", "Delete")) }
                 }
             }
-            Text(tr("Zapisane na wyspie", "Saved island entries"))
+            Text(localizedText("Zapisane na wyspie", "Saved island entries"))
             IslandEntries.kinds.filter { mode.isEmpty() || mode == it }.forEach { kind ->
-                Store.load(ctx, kind).filter { it.s("key").contains(query, true) }.forEach { item ->
+                IslandStore.load(context, kind).filter { it.stringValue("key").contains(query, true) }.forEach { item ->
                     TextButton(onClick = { load(BuilderJson.encode(item + ("kind" to kind)).toString(), null) }) {
-                        Text(modeLabel(kind) + " · " + item.s("key"))
+                        Text(modeLabel(kind) + " · " + item.stringValue("key"))
                     }
                 }
             }
         }
-    }, confirmButton = { TextButton(onClick = close) { Text(tr("Zamknij", "Close")) } })
+    }, confirmButton = { TextButton(onClick = close) { Text(localizedText("Zamknij", "Close")) } })
 }

@@ -11,59 +11,59 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.dp
 
 @Composable
-private fun PreviewIcon(spec: Spec, prefix: String = "") {
-    val encoded = spec.s(prefix + "icon_b64")
+private fun PreviewIcon(configuration: IslandConfiguration, prefix: String = "") {
+    val encoded = configuration.stringValue(prefix + "icon_b64")
     val image = remember(encoded) { decodeEmbeddedImage(encoded, 64)?.asImageBitmap() }
     if (image != null) Image(image, null, Modifier.size(24.dp))
-    else if (spec.s(prefix + "emoji").isNotEmpty()) Text(spec.s(prefix + "emoji"))
+    else if (configuration.stringValue(prefix + "emoji").isNotEmpty()) Text(configuration.stringValue(prefix + "emoji"))
 }
 
 @Composable
-internal fun ComponentPreview(mode: String, spec: Spec, includeSurface: Boolean) {
+internal fun ComponentPreview(mode: String, configuration: IslandConfiguration, includeSurface: Boolean) {
     if (mode == "action") {
-        Text(spec.s("action") + " · " + spec.s("key"))
+        Text(configuration.stringValue("action") + " · " + configuration.stringValue("key"))
         return
     }
-    Text(tr("Symulacja przybliżona", "Approximate simulation"), style = MaterialTheme.typography.labelSmall)
-    val title = spec.s("title").ifBlank { spec.s("text") }
+    Text(localizedText("Symulacja przybliżona", "Approximate simulation"), style = MaterialTheme.typography.labelSmall)
+    val title = configuration.stringValue("title").ifBlank { configuration.stringValue("text") }
     Card {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when (mode) {
                 "item" -> {
-                    if (!spec.s("compact_visible").equals("false", true)) {
+                    if (!configuration.stringValue("compact_visible").equals("false", true)) {
                         Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.inverseSurface) {
                             Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                val cells = spec.compactCellSpecs()
+                                val cells = configuration.compactCellConfigurations()
                                 if (cells == null) {
-                                    PreviewIcon(spec)
-                                    Text(listOf(spec.s("text"), spec.s("text2")).filter { it.isNotBlank() }.joinToString(" ").ifBlank {
-                                        if (spec.s("emoji").isBlank() && spec.s("icon_b64").isBlank()) "•" else ""
+                                    PreviewIcon(configuration)
+                                    Text(listOf(configuration.stringValue("text"), configuration.stringValue("text2")).filter { it.isNotBlank() }.joinToString(" ").ifBlank {
+                                        if (configuration.stringValue("emoji").isBlank() && configuration.stringValue("icon_b64").isBlank()) "•" else ""
                                     })
-                                } else cells.forEach { PreviewIcon(it); Text(it.s("text")) }
+                                } else cells.forEach { PreviewIcon(it); Text(it.stringValue("text")) }
                             }
                         }
                     }
-                    if (!spec.s("line_visible").equals("false", true)) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (spec.s("line_emoji").isBlank() && spec.s("line_icon_b64").isBlank()) PreviewIcon(spec)
-                        else PreviewIcon(spec, "line_")
-                        Text(spec.s("line_start").ifBlank { spec.s("text") }, Modifier.weight(1f))
-                        Text(spec.s("line_end"))
+                    if (!configuration.stringValue("line_visible").equals("false", true)) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (configuration.stringValue("line_emoji").isBlank() && configuration.stringValue("line_icon_b64").isBlank()) PreviewIcon(configuration)
+                        else PreviewIcon(configuration, "line_")
+                        Text(configuration.stringValue("line_start").ifBlank { configuration.stringValue("text") }, Modifier.weight(1f))
+                        Text(configuration.stringValue("line_end"))
                     }
                 }
                 "option" -> Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(title.ifBlank { IslandEntries.targetKey(spec) }, Modifier.weight(1f))
-                    Switch(spec.b("checked"), null)
+                    Text(title.ifBlank { IslandEntries.targetKey(configuration) }, Modifier.weight(1f))
+                    Switch(configuration.booleanValue("checked"), null)
                 }
                 "brief" -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PreviewIcon(spec)
-                    Column(Modifier.weight(1f)) { Text(title); Text(spec.s("subtitle")) }
-                    PreviewIcon(spec, "trailing_")
-                    Text(spec.s("trailing_text"))
+                    PreviewIcon(configuration)
+                    Column(Modifier.weight(1f)) { Text(title); Text(configuration.stringValue("subtitle")) }
+                    PreviewIcon(configuration, "trailing_")
+                    Text(configuration.stringValue("trailing_text"))
                 }
-                "attach" -> Text("♫ " + spec.s("match_title"))
+                "attach" -> Text("♫ " + configuration.stringValue("match_title"))
             }
-            if (includeSurface && BuilderRules(mode, spec).surface) {
-                SurfaceBody(spec.surfaceKey(mode), mode, spec, IslandBridge.previewHostInfo) { _, _, _, _ -> }
+            if (includeSurface && BuilderRules(mode, configuration).surface) {
+                SurfaceBody(configuration.surfaceKey(mode), mode, configuration, IslandBridge.previewHostInfo) { _, _, _, _ -> }
             }
         }
     }

@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.0.1
+- Use descriptive Kotlin names for configuration values, Tasker blocks and host payloads.
 - Separate Binder sessions from command handling and organize source and tests by feature.
 - Share one draft across field editors, validation and preview during composition.
 - Reuse localized builder field indexes across edits and Tasker requests.

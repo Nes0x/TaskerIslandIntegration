@@ -42,7 +42,7 @@ class BriefConfigurationTest {
             SurfaceButton("Pomiń", actions = ""),
         )
         assertEquals(buttons, SurfaceButton.parse(SurfaceButton.encode(buttons + buttons)))
-        assertEquals(buttons.first().copy(id = "a"), SurfaceButton.parse(
+        assertEquals(buttons.first().copy(identifier = "a"), SurfaceButton.parse(
             """[false,{"label":"Tryb A; B","id":"a","actions":"callback+collapse","value":"a=b"}]"""
         ).single())
     }
@@ -50,11 +50,11 @@ class BriefConfigurationTest {
     @Test
     fun creatorImportsAndCopiesBriefWithoutLosingActions() {
         val state = BuilderState()
-        assertEquals(tr("Wczytano.", "Loaded."), state.load("""json:{"kind":"brief","key":"desk","tap":"callback+collapse","title":"Biurko","exp_buttons":[{"label":"Tak","id":"yes","actions":"callback+remove","value":"true"}]}"""))
-        val spec = state.spec()
-        assertEquals("brief", spec["kind"])
-        assertEquals("callback+collapse", spec["brief_tap"])
-        assertEquals(SurfaceButton("Tak", "yes", "callback+remove", "true"), SurfaceButton.parse(spec.s("exp_buttons")).single())
+        assertEquals(localizedText("Wczytano.", "Loaded."), state.load("""json:{"kind":"brief","key":"desk","tap":"callback+collapse","title":"Biurko","exp_buttons":[{"label":"Tak","id":"yes","actions":"callback+remove","value":"true"}]}"""))
+        val configuration = state.buildConfiguration()
+        assertEquals("brief", configuration["kind"])
+        assertEquals("callback+collapse", configuration["brief_tap"])
+        assertEquals(SurfaceButton("Tak", "yes", "callback+remove", "true"), SurfaceButton.parse(configuration.stringValue("exp_buttons")).single())
     }
 
     @Test
@@ -66,7 +66,7 @@ class BriefConfigurationTest {
 
     @Test
     fun optionalLayoutAndPillFieldsReachTheSdk() {
-        val item = Payloads.item(mapOf(
+        val item = HostPayloadFactory.item(mapOf(
             "key" to "timer", "text" to "5", "text2" to "min", "text2_solo_only" to "true", "text2_tone" to "alert",
             "line_visible" to "false", "exp_height" to "720", "exp_scrollable" to "true",
         ), mutableMapOf())
@@ -75,7 +75,7 @@ class BriefConfigurationTest {
         assertEquals("alert", item.compact.last().tone)
         assertEquals(640, item.expanded?.heightDp)
         assertEquals(true, item.expanded?.scrollable)
-        assertNull(Payloads.brief(mapOf("key" to "task", "page" to "false"), mutableMapOf()).pageHeightDp)
+        assertNull(HostPayloadFactory.brief(mapOf("key" to "task", "page" to "false"), mutableMapOf()).pageHeightDp)
     }
 
     @Test
@@ -83,19 +83,19 @@ class BriefConfigurationTest {
         val builder = BuilderState()
         val result = builder.load("""{"kind":"brief","key":"desk","swipe_left":"callback","swipe":true,"exp_scrollable":true,"expanded_tap":"callback"}""")
         assertTrue(result.contains("swipe_left"))
-        assertEquals(mapOf("kind" to "brief", "key" to "desk", "expanded_tap" to "callback"), builder.spec())
+        assertEquals(mapOf("kind" to "brief", "key" to "desk", "expanded_tap" to "callback"), builder.buildConfiguration())
     }
 
     @Test
     fun compactCellConfigurationOverridesLegacyLayoutAndKeepsSdkFields() {
-        val spec = mapOf("key" to "music", "text" to "legacy", "compact_cells" to
+        val configuration = mapOf("key" to "music", "text" to "legacy", "compact_cells" to
             """[{"key":"name","text":"Track","tone":"alert","solo_only":true},{"text":"2/3"}]""")
-        val cells = Payloads.item(spec, mutableMapOf()).compact
+        val cells = HostPayloadFactory.item(configuration, mutableMapOf()).compact
         assertEquals(listOf("Track", "2/3"), cells.map { it.text })
         assertEquals("music.key.name", cells.first().key)
         assertEquals("alert", cells.first().tone)
         assertTrue(cells.first().soloOnly)
-        assertEquals("legacy", Payloads.item(spec + ("compact_cells" to "[]"), mutableMapOf()).compact.single().text)
+        assertEquals("legacy", HostPayloadFactory.item(configuration + ("compact_cells" to "[]"), mutableMapOf()).compact.single().text)
     }
 
 }

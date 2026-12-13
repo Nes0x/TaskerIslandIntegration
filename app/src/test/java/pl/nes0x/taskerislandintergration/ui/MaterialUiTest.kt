@@ -20,72 +20,72 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class MaterialUiTest {
     @get:Rule
-    val app = createAndroidComposeRule<MainActivity>()
+    val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Test
     fun builderDraftSurvivesActivityRecreation() {
-        app.onNodeWithText("Otwórz kreator").performClick()
-        app.onNodeWithText("Wybierz szablon").performScrollTo().performClick()
-        app.onNodeWithText("Szablony").assertExists()
-        app.onNodeWithText("Brief · przyciski").performScrollTo().performClick()
-        app.onNodeWithText("Dalej: opcje").performClick()
+        composeRule.onNodeWithText("Otwórz kreator").performClick()
+        composeRule.onNodeWithText("Wybierz szablon").performScrollTo().performClick()
+        composeRule.onNodeWithText("Szablony").assertExists()
+        composeRule.onNodeWithText("Brief · przyciski").performScrollTo().performClick()
+        composeRule.onNodeWithText("Dalej: opcje").performClick()
 
-        app.activityRule.scenario.recreate()
+        composeRule.activityRule.scenario.recreate()
 
-        app.onNodeWithText("Przyciski").assertExists()
-        app.onNodeWithText("Dalej: eksport").performClick()
-        app.onNodeWithText("Odśwież").assertExists()
+        composeRule.onNodeWithText("Przyciski").assertExists()
+        composeRule.onNodeWithText("Dalej: eksport").performClick()
+        composeRule.onNodeWithText("Odśwież").assertExists()
     }
 
     @Test
     fun sendToIslandButtonStaysAvailableAcrossBuilderSteps() {
-        app.onNodeWithText("Otwórz kreator").performClick()
-        app.onNodeWithText("Wyślij aktualny element na wyspę").assertExists()
-        app.onNodeWithText("Dalej: opcje").performClick()
-        app.onNodeWithText("Wyślij aktualny element na wyspę").assertExists()
-        app.onNodeWithText("Dalej: eksport").performClick()
-        app.onNodeWithText("Wyślij aktualny element na wyspę").assertExists()
+        composeRule.onNodeWithText("Otwórz kreator").performClick()
+        composeRule.onNodeWithText("Wyślij aktualny element na wyspę").assertExists()
+        composeRule.onNodeWithText("Dalej: opcje").performClick()
+        composeRule.onNodeWithText("Wyślij aktualny element na wyspę").assertExists()
+        composeRule.onNodeWithText("Dalej: eksport").performClick()
+        composeRule.onNodeWithText("Wyślij aktualny element na wyspę").assertExists()
     }
 
     @Test
     fun briefTemplateFlowsFromBasicsToOptionsAndExport() {
-        app.onNodeWithText("Otwórz kreator").performClick()
-        app.onNodeWithText("Wybierz szablon").performScrollTo().performClick()
-        app.onNodeWithText("Szablony").assertExists()
-        app.onNodeWithText("Brief · przyciski").performScrollTo().performClick()
-        app.onNodeWithText("Dzisiaj").assertExists()
-        app.onNodeWithText("Dalej: opcje").performClick()
-        app.onNodeWithText("Przyciski").assertExists()
-        app.onNodeWithText("Dalej: eksport").performClick()
-        app.onNodeWithText("Odśwież").assertExists()
-        app.onNodeWithText("Kopiuj do Taskera").performClick()
-        app.runOnIdle {
-            val clipboard = app.activity.getSystemService(ClipboardManager::class.java)
+        composeRule.onNodeWithText("Otwórz kreator").performClick()
+        composeRule.onNodeWithText("Wybierz szablon").performScrollTo().performClick()
+        composeRule.onNodeWithText("Szablony").assertExists()
+        composeRule.onNodeWithText("Brief · przyciski").performScrollTo().performClick()
+        composeRule.onNodeWithText("Dzisiaj").assertExists()
+        composeRule.onNodeWithText("Dalej: opcje").performClick()
+        composeRule.onNodeWithText("Przyciski").assertExists()
+        composeRule.onNodeWithText("Dalej: eksport").performClick()
+        composeRule.onNodeWithText("Odśwież").assertExists()
+        composeRule.onNodeWithText("Kopiuj do Taskera").performClick()
+        composeRule.runOnIdle {
+            val clipboard = composeRule.activity.getSystemService(ClipboardManager::class.java)
             val extra = clipboard.primaryClip!!.getItemAt(0).text.toString()
             assertTrue(extra.startsWith("json:"))
-            val exported = jsonToSpec(extra.removePrefix("json:"))
+            val exported = parseConfiguration(extra.removePrefix("json:"))
             assertEquals("brief", exported["kind"])
             assertEquals("Dzisiaj", exported["title"])
-            assertEquals(listOf("refresh", "done"), SurfaceButton.parse(exported.s("exp_buttons")).map { it.id })
+            assertEquals(listOf("refresh", "done"), SurfaceButton.parse(exported.stringValue("exp_buttons")).map { it.identifier })
         }
     }
 
     @Test
     fun briefPageNavigationChangesOnlyTheCurrentPageInThePreview() {
-        app.onNodeWithText("Otwórz kreator").performClick()
-        app.onNodeWithText("Wybierz szablon").performScrollTo().performClick()
-        app.onNodeWithText("Szablony").assertExists()
-        app.onNodeWithText("Brief · strony").performScrollTo().performClick()
-        app.onNodeWithText("Dalej: opcje").performClick()
-        app.onNodeWithText("Dalej: eksport").performClick()
+        composeRule.onNodeWithText("Otwórz kreator").performClick()
+        composeRule.onNodeWithText("Wybierz szablon").performScrollTo().performClick()
+        composeRule.onNodeWithText("Szablony").assertExists()
+        composeRule.onNodeWithText("Brief · strony").performScrollTo().performClick()
+        composeRule.onNodeWithText("Dalej: opcje").performClick()
+        composeRule.onNodeWithText("Dalej: eksport").performClick()
 
-        app.onNodeWithText("Rano").assertExists()
-        app.onNodeWithText("Poprzednia").assertIsNotEnabled()
-        app.onNodeWithText("Następna").performScrollTo().performClick()
-        app.onNodeWithText("Po południu").assertExists()
-        app.onNodeWithText("Następna").assertIsNotEnabled()
-        app.onNodeWithText("page · callback · %value = 2").assertExists()
-        app.onNodeWithText("Poprzednia").performScrollTo().performClick()
-        app.onNodeWithText("Rano").assertExists()
+        composeRule.onNodeWithText("Rano").assertExists()
+        composeRule.onNodeWithText("Poprzednia").assertIsNotEnabled()
+        composeRule.onNodeWithText("Następna").performScrollTo().performClick()
+        composeRule.onNodeWithText("Po południu").assertExists()
+        composeRule.onNodeWithText("Następna").assertIsNotEnabled()
+        composeRule.onNodeWithText("page · callback · %value = 2").assertExists()
+        composeRule.onNodeWithText("Poprzednia").performScrollTo().performClick()
+        composeRule.onNodeWithText("Rano").assertExists()
     }
 }

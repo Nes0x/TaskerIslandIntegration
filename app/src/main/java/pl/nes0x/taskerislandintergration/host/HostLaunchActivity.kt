@@ -12,7 +12,7 @@ import android.os.SystemClock
 class HostLaunchActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (consumeOpen() && Store.allowOpen(this)) {
+        if (consumeOpen() && IslandStore.allowOpen(this)) {
             startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
         finish()
