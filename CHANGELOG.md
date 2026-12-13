@@ -1,6 +1,8 @@
 # Changelog
 
 ## 1.0.1
+- Separate Binder sessions from command handling and organize source and tests by feature.
+- Share one draft across field editors, validation and preview during composition.
 - Reuse localized builder field indexes across edits and Tasker requests.
 - Process expiry in one pass and persist all affected groups together.
 - Reduce temporary lists when updating entries.

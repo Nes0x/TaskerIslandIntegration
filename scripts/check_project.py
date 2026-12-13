@@ -10,7 +10,8 @@ main = root / "app/src/main"
 manifest = ET.parse(main / "AndroidManifest.xml")
 android = "{http://schemas.android.com/apk/res/android}"
 package = "pl.nes0x.taskerislandintergration"
-events = (main / "java" / package.replace(".", "/") / "TaskerEvents.kt").read_text()
+sources = main / "java" / package.replace(".", "/")
+events = (sources / "tasker/TaskerEvents.kt").read_text()
 gradle = (root / "app/build.gradle.kts").read_text()
 if f'applicationId = "{package}"' not in gradle or f'const val ACTION = "{package}.TAPPED"' not in events:
     sys.exit("Tasker package or callback changed")
@@ -56,7 +57,7 @@ for folder in ("values", "values-pl"):
         default_keys = keys
     elif keys != default_keys:
         sys.exit("English and Polish resources differ")
-schema = (main / "java" / package.replace(".", "/") / "BuilderSchema.kt").read_text()
+schema = (sources / "builder/BuilderSchema.kt").read_text()
 templates = re.findall(r'"""(.*?)"""', schema, re.S)
 if not templates:
     sys.exit("No builder templates")
@@ -65,7 +66,7 @@ for template in templates:
         sys.exit("Invalid builder template")
 print(f"Tasker contract, SDK revision, resources and {len(templates)} template variants OK")
 
-plugin = main / "java" / package.replace(".", "/")
+plugin = sources / "tasker"
 blocks = (plugin / "PluginBlocks.kt").read_text()
 routes = {
     "CREATE": "com.twofortyfouram.locale.intent.action.EDIT_SETTING",

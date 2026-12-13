@@ -8,13 +8,17 @@
 
 Źródła i testy są w pakiecie `pl.nes0x.taskerislandintergration` w katalogach `app/src/main/java` i `app/src/test/java`.
 
-| Obszar | Pliki Kotlin | Kontrola |
+Katalogi grupują kod według funkcji. Zachowaj nazwy klas z manifestu i profili Taskera. Testy umieszczaj w odpowiadającym katalogu pod `src/test`.
+
+| Katalog | Odpowiedzialność | Testy |
 |---|---|---|
-| Tasker | PluginBlocks, PluginEditor, PluginProtocol | PluginProtocolTest, PluginEditorTest |
-| Intencje i JSON | SendReceiver, Payloads, Spec, TaskerEvents | BriefConfigurationTest, porównanie pól z DOCS.pl.md |
-| Stan, wygasanie i gesty | IslandEntries, Store, Gestures | IslandEntriesTest, BriefInteractionTest |
-| Kreator i wygląd | Builder, BuilderSchema, BuilderState, SurfaceButton | MaterialUiTest, EnglishUiTest, ButtonContrastTest |
-| Integracja z hostem | EssentialsHost, IslandBridge, TaskerIslandIntegrationService, HostLaunchActivity | EssentialsHostTest, test na urządzeniu z Essentials i Taskerem |
+| `tasker/` | Protokół wtyczki, edytory, SEND i TAPPED | PluginProtocolTest, PluginEditorTest |
+| `island/` | Polecenia, stan, gesty i koordynacja przez IslandBridge | IslandEntriesTest, BriefConfigurationTest |
+| `host/` | Sesja Binder, usługa Essentials i format SDK | EssentialsHostTest, BriefInteractionTest |
+| `builder/` | Formularz, reguły, edytory pól i podgląd | BuilderRulesTest, BuilderMatrixTest, BuilderUiTest |
+| `storage/` | Ustawienia, biblioteka i odtwarzanie formularza | BuilderIntegrationTest, BriefInteractionTest |
+| `surface/` | Widoki zdalne, przyciski i obrazy | ButtonContrastTest, BriefInteractionTest |
+| `ui/` | Ekran główny i język | MaterialUiTest, EnglishUiTest |
 
 Na urządzeniu zatwierdź dostęp w Essentials. Wyślij z kreatora szablon Brief z przyciskami.
 Sprawdź odbiór TAPPED w Taskerze, w tym identyfikator przycisku i wartość. Powtórz po aktualizacji

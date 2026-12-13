@@ -8,13 +8,17 @@
 
 The package is `pl.nes0x.taskerislandintergration` under `app/src/main/java` and `app/src/test/java`.
 
-| Area | Kotlin files | Checks |
+Folders group code by feature. Preserve component names referenced by the manifest and Tasker profiles. Mirror feature folders under `src/test`.
+
+| Folder | Responsibility | Tests |
 |---|---|---|
-| Tasker | PluginBlocks, PluginEditor, PluginProtocol | PluginProtocolTest, PluginEditorTest |
-| Intents and JSON | SendReceiver, Payloads, Spec, TaskerEvents | BriefConfigurationTest and both field references |
-| State, expiry and gestures | IslandEntries, Store, Gestures | IslandEntriesTest, BriefInteractionTest |
-| Builder and appearance | Builder, BuilderSchema, BuilderState, SurfaceButton | MaterialUiTest, EnglishUiTest, ButtonContrastTest |
-| Host integration | EssentialsHost, IslandBridge, TaskerIslandIntegrationService, HostLaunchActivity | EssentialsHostTest and device tests with Essentials and Tasker |
+| `tasker/` | Plugin protocol, editors, SEND and TAPPED | PluginProtocolTest, PluginEditorTest |
+| `island/` | Commands, state, gestures and orchestration through IslandBridge | IslandEntriesTest, BriefConfigurationTest |
+| `host/` | Binder session, Essentials service and SDK payloads | EssentialsHostTest, BriefInteractionTest |
+| `builder/` | Form, rules, field editors and preview | BuilderRulesTest, BuilderMatrixTest, BuilderUiTest |
+| `storage/` | Preferences, library and draft recovery | BuilderIntegrationTest, BriefInteractionTest |
+| `surface/` | Remote views, buttons and images | ButtonContrastTest, BriefInteractionTest |
+| `ui/` | Main screen and language | MaterialUiTest, EnglishUiTest |
 
 Approve access on a device and send the Brief buttons template. Check TAPPED in Tasker,
 including the button ID and value. Repeat after an in-place update. Test revocation and expiry.
