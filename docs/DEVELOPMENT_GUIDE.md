@@ -31,8 +31,7 @@ Project checks cover the manifest, actions, templates and documentation. Pull re
 tests, build unsigned releases and run an emulator smoke test. Only a manual dispatch on main signs in the protected `android-release`
 environment. Configure required reviewers, restrict deployment branches to `main`, and set the
 `ANDROID_RELEASE_CERT_SHA256` environment variable to the existing signing certificate fingerprint.
-The workflow signs and publishes only when the keystore, password and matching fingerprint are
-present and emulator verification passes. The release includes an APK, source bundle and links to matching source and notices. Release notes show up to 12 changes and a comparison with the previous version tag.
+The workflow signs only after emulator verification and when the existing keystore, password and matching fingerprint are present. Build mode never publishes; explicit release modes create and verify a draft first. See [release policy](RELEASING.md). The release includes an APK, source bundle and links to matching source and notices. Release notes show up to 12 changes and a comparison with the previous version tag.
 Check runs for the commit before dispatching manually.
 
 ```sh

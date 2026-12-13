@@ -247,11 +247,11 @@ Aktualizacja istniejącej instalacji wymaga tego samego identyfikatora pakietu i
 
 ### APK Release z GitHub Actions
 
-Workflow **TaskerIslandIntegration · Android CI & Release APK** uruchamia testy jednostkowe przed kompilacją. Po zmianach aplikacji lub konfiguracji Gradle na `main` kompiluje i testuje bez publikacji. Podpisanie i publikację uruchamia się ręcznie na main po weryfikacji wyników przeglądu i emulatora. Opcja zastąpienia wydania służy wyłącznie do podmiany prywatnego wydania testowego v1.0. Nie używaj jej dla wydania już publicznego. Zmiany samej dokumentacji nie uruchamiają tego workflow.
+Workflow **TaskerIslandIntegration · Android CI & Release APK** uruchamia testy jednostkowe przed kompilacją. Po zmianach aplikacji lub konfiguracji Gradle na `main` kompiluje i testuje bez publikacji. Ręczne uruchomienie na main domyślnie buduje i podpisuje APK bez publikacji (build). Po przeglądzie wybierz draft, prerelease lub stable. Opublikowane wydania nie są zastępowane. Zobacz [zasady wydawania](docs/RELEASING.md). Zmiany samej dokumentacji nie uruchamiają tego workflow.
 
 Wersja 1.0 ma tag `v1.0`, plik `TaskerIslandIntegration-1.0.apk` i minimalny kod wersji 1.
 
-Dla kolejnych wydań wstępnych, przykładowo dla wersji 1.0 i kompilacji 42 tag to `v1.0-build.42`, a plik to `TaskerIslandIntegration-1.0-build.42.apk`. Opis zawiera identyfikator commitu i sumę SHA-256. Po publikacji workflow pobiera APK i porównuje go bajt po bajcie z podpisanym plikiem. Numer kompilacji GitHub Actions jest niezależny od `VERSION_CODE`.
+Dla kolejnych wydań wstępnych, przykładowo dla wersji 1.0 i kompilacji 42 tag to `v1.0-build.42`, a plik to `TaskerIslandIntegration-1.0-build.42.apk`. Opis zawiera identyfikator commitu i sumę SHA-256. Przed publikacją workflow weryfikuje bajt po bajcie pliki szkicu wydania. Numer kompilacji GitHub Actions jest niezależny od `VERSION_CODE`.
 
 Skonfiguruj środowisko `android-release`, wymagaj recenzentów i ogranicz jego gałęzie
 wdrożeniowe do `main`. Ustaw w nim `ANDROID_RELEASE_KEYSTORE_BASE64`,

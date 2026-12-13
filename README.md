@@ -257,7 +257,7 @@ The Actions run number is independent of `VERSION_CODE`.
 Configure the `android-release` environment with required reviewers and restrict its deployment
 branches to `main`. Set `ANDROID_RELEASE_KEYSTORE_BASE64`, `ANDROID_RELEASE_KEYSTORE_PASSWORD`
 and `ANDROID_RELEASE_CERT_SHA256` there (the expected SHA-256 certificate fingerprint).
-Keep the previous key for updates. Pull requests always build unsigned APKs. Main also builds
+Keep the previous key for updates. Pull requests with code changes build unsigned APKs. Documentation-only changes use the separate documentation workflow. Main also builds
 unsigned APKs when all signing values are absent; partial configuration or a fingerprint mismatch
 fails. You can set the `VERSION_CODE` variable and run the workflow manually on main.
 

@@ -1,5 +1,5 @@
 name: TaskerIslandIntegration · Android CI & Release APK
-run-name: Release APK · build ${{ github.run_number }} · ${{ github.ref_name }}
+run-name: Android CI / Release APK · build ${{ github.run_number }} · ${{ github.ref_name }}
 
 on:
   push:
@@ -16,6 +16,15 @@ on:
       - 'scripts/test_emulator.sh'
   pull_request:
     branches: [main]
+    paths:
+      - 'app/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - 'gradlew'
+      - 'gradlew.bat'
+      - 'scripts/**'
+      - '.github/workflows/**'
   workflow_dispatch:
     inputs:
       release_mode:
@@ -346,7 +355,7 @@ jobs:
 
   publish:
     needs: [release, sign, emulator]
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_mode != 'build' && needs.sign.outputs.signed == 'true'
+    if: github.repository == 'Nes0x/TaskerIslandIntegration' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_mode != 'build' && needs.sign.outputs.signed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -364,7 +373,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           VERSION: ${{ needs.release.outputs.version }}
-          INITIAL: ${{ needs.release.outputs.initial }}
           MODE: ${{ inputs.release_mode }}
         run: |
           set -euo pipefail
