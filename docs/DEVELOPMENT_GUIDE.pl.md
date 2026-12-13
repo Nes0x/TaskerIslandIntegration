@@ -18,6 +18,7 @@ Katalogi grupują kod według funkcji. Zachowaj nazwy klas z manifestu i profili
 | `builder/` | Formularz, reguły, edytory pól i podgląd | BuilderRulesTest, BuilderMatrixTest, BuilderUiTest |
 | `storage/` | Ustawienia, biblioteka i odtwarzanie formularza | BuilderIntegrationTest, BriefInteractionTest |
 | `surface/` | Widoki zdalne, przyciski i obrazy | ButtonContrastTest, BriefInteractionTest |
+| `updates/` | Stabilne wydania GitHub, ustawienia i powiadomienia | StableReleaseTest, UpdateNotificationsTest |
 | `ui/` | Ekran główny i język | MaterialUiTest, EnglishUiTest |
 
 Na urządzeniu zatwierdź dostęp w Essentials. Wyślij z kreatora szablon Brief z przyciskami.

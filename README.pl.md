@@ -265,3 +265,11 @@ kolejny kod wersji.
 ## Licencja i kod źródłowy
 
 Copyright (c) 2026 Nes0x. TaskerIslandIntegration jest udostępniany na warunkach GNU GPL wyłącznie w wersji 3, bez gwarancji. Zobacz [LICENSE](LICENSE) oraz [licencje zależności i informacje o kodzie źródłowym](THIRD_PARTY_NOTICES.md). Essentials SDK zachowuje licencję MIT autora. Każdy APK ma wskazaną rewizję kodu źródłowego w opisie wydania; nie rozpowszechniaj APK bez odpowiadającego mu źródła i wymaganych informacji licencyjnych.
+
+## Aktualizacje aplikacji
+
+Wybierz **Ustawienia → Aktualizacje**, aby sprawdzić najnowsze stabilne wydanie na GitHubie lub włączyć
+codzienne powiadomienia. Domyślnie sprawdzanie w tle jest wyłączone. Od Androida 13 zezwól na
+powiadomienia. Android może odłożyć sprawdzanie do czasu połączenia z siecią. Każda nowa wersja
+wywołuje jedno powiadomienie. Dotknij go, przejrzyj zmiany, pobierz APK i potwierdź instalację na
+obecnej wersji. Aplikacja nie wysyła do GitHuba profili Taskera, tokenów API ani danych wyspy.

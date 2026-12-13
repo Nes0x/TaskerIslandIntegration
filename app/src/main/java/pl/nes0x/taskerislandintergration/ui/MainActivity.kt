@@ -259,8 +259,7 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
             if (IslandBridge.log.isEmpty()) Text(localizedText("Brak zdarzeń.", "No events."), style = MaterialTheme.typography.bodySmall)
             IslandBridge.log.take(15).forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
         }
-        val version = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() }
-        version?.let { Text("Tasker Island Integration $it", style = MaterialTheme.typography.bodySmall) }
+        UpdatePanel()
         ExpandablePanel(localizedText("Licencje i kod źródłowy", "Licenses and source")) {
             Text("Copyright (c) 2026 Nes0x · GNU GPL v3")
             Text(localizedText("Bez gwarancji. Możesz rozpowszechniać i modyfikować program na warunkach GPLv3.", "No warranty. You may redistribute and modify this program under GPLv3."))

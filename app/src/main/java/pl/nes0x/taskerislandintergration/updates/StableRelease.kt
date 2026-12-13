@@ -1,0 +1,59 @@
+package pl.nes0x.taskerislandintergration
+
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import org.json.JSONObject
+import java.net.URL
+import javax.net.ssl.HttpsURLConnection
+
+private const val REPOSITORY = "Nes0x/TaskerIslandIntegration"
+private val versionPattern = Regex("[0-9]+([.][0-9]+)*")
+
+internal fun Context.installedVersion(): String =
+    requireNotNull(packageManager.getPackageInfo(packageName, 0).versionName)
+
+internal fun releaseIntent(version: String): Intent {
+    require(versionPattern.matches(version))
+    return Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/$REPOSITORY/releases/tag/v$version"))
+}
+
+private fun versionParts(version: String): List<Int> {
+    require(versionPattern.matches(version))
+    return version.split('.').map(String::toInt)
+}
+
+// Missing or malformed release metadata is a failed check, never an "up to date" result.
+internal fun newerVersion(installed: String, release: JSONObject): String? {
+    require(!release.getBoolean("draft") && !release.getBoolean("prerelease"))
+    val tag = release.getString("tag_name")
+    require(tag.startsWith("v"))
+    val version = tag.drop(1)
+    val current = versionParts(installed)
+    val candidate = versionParts(version)
+    val assets = release.getJSONArray("assets")
+    require((0 until assets.length()).any {
+        assets.getJSONObject(it).getString("name") == "TaskerIslandIntegration-$version.apk"
+    })
+    for (index in 0 until maxOf(current.size, candidate.size)) {
+        val comparison = candidate.getOrElse(index) { 0 }.compareTo(current.getOrElse(index) { 0 })
+        if (comparison != 0) return version.takeIf { comparison > 0 }
+    }
+    return null
+}
+
+internal fun checkForUpdate(installed: String): Result<String?> = runCatching {
+    val connection = URL("https://api.github.com/repos/$REPOSITORY/releases/latest")
+        .openConnection() as HttpsURLConnection
+    try {
+        connection.instanceFollowRedirects = false
+        connection.connectTimeout = 10_000
+        connection.readTimeout = 10_000
+        connection.setRequestProperty("User-Agent", "TaskerIslandIntegration")
+        check(connection.responseCode == 200)
+        val metadata = connection.inputStream.bufferedReader().use { it.readText() }
+        newerVersion(installed, JSONObject(metadata))
+    } finally {
+        connection.disconnect()
+    }
+}

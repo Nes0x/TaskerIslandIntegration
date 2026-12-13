@@ -264,3 +264,11 @@ fails. You can set the `VERSION_CODE` variable and run the workflow manually on 
 ## License and source
 
 Copyright (c) 2026 Nes0x. TaskerIslandIntegration is distributed under GNU GPL version 3 only, without warranty. See [LICENSE](LICENSE) and [third-party notices and corresponding source information](THIRD_PARTY_NOTICES.md). Essentials SDK retains its upstream MIT license. Source for each APK is identified by its release commit; do not distribute an APK without the corresponding source and required notices.
+
+## App updates
+
+Open **Settings → Updates** to check the latest stable GitHub release or enable daily notifications.
+Background checks are off by default. Allow notifications on Android 13 and later. Android may defer
+checks until a network is available. Each new version triggers one notification. Tap it to review
+the release, download the APK and confirm installation over the existing app. Checks send no Tasker
+profiles, API tokens or Island data to GitHub.

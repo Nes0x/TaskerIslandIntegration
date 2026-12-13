@@ -18,6 +18,7 @@ Folders group code by feature. Preserve component names referenced by the manife
 | `builder/` | Form, rules, field editors and preview | BuilderRulesTest, BuilderMatrixTest, BuilderUiTest |
 | `storage/` | Preferences, library and draft recovery | BuilderIntegrationTest, BriefInteractionTest |
 | `surface/` | Remote views, buttons and images | ButtonContrastTest, BriefInteractionTest |
+| `updates/` | Stable GitHub releases, settings and scheduled notifications | StableReleaseTest, UpdateNotificationsTest |
 | `ui/` | Main screen and language | MaterialUiTest, EnglishUiTest |
 
 Approve access on a device and send the Brief buttons template. Check TAPPED in Tasker,
