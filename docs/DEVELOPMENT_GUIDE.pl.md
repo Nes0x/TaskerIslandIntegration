@@ -28,7 +28,7 @@ w jednym commicie. Przetestuj istniejący profil Taskera na poprzednim i nowym h
 
 ## Automatyzacja
 
-Kontrola projektu sprawdza manifest, akcje i dokumentację. Na PR workflow wykonuje testy debug, buduje niepodpisany release i testuje emulator. Podpisywanie tylko po ręcznym uruchomieniu na main
+Kontrola projektu sprawdza manifest, akcje i dokumentację. Testy Debug działają równolegle z kompilacją niepodpisanego wariantu Release. Na PR i przy ręcznym uruchomieniu zadanie Debug buduje także APK dla emulatora. Podpisanie wymaga sukcesu kompilacji Release oraz testu na emulatorze. Podpisywanie tylko po ręcznym uruchomieniu na main
 uruchamia się w chronionym środowisku `android-release`. Ustaw wymaganych recenzentów,
 ogranicz gałęzie wdrożeniowe do `main` i dodaj zmienną środowiska
 `ANDROID_RELEASE_CERT_SHA256` z odciskiem SHA-256 istniejącego certyfikatu podpisującego.

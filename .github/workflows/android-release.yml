@@ -52,7 +52,8 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       initial: ${{ steps.version.outputs.initial }}
     steps:
-      - name: Check out TaskerIslandIntegration
+      - &checkout-plugin
+        name: Check out TaskerIslandIntegration
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           path: TaskerIslandIntegration
@@ -80,7 +81,8 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - name: Check out Essentials SDK
+      - &checkout-sdk
+        name: Check out Essentials SDK
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Nes0x/essentials
@@ -88,19 +90,23 @@ jobs:
           path: essentials
           persist-credentials: false
 
-      - name: Set up Java 21
+      - &java
+        name: Set up Java 21
         uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
           java-version: '21'
 
-      - name: Verify the Gradle wrapper
+      - &wrapper
+        name: Verify the Gradle wrapper
         uses: gradle/actions/wrapper-validation@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
 
-      - name: Cache Gradle dependencies
+      - &gradle
+        name: Cache Gradle dependencies
         uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
 
-      - name: Install Android SDK Platform 37.1
+      - &android
+        name: Install Android SDK Platform 37.1
         shell: bash
         run: |
           cli=$(mktemp -d)
@@ -113,73 +119,6 @@ jobs:
           unzip -q "$archive" -d "$cli"
           printf 'y\n' | "$cli/cmdline-tools/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
             'platforms;android-37.1' 'build-tools;36.0.0' 'platform-tools'
-
-      - name: Run unit tests
-        working-directory: TaskerIslandIntegration
-        env:
-          # Robolectric resolves Android runtime artifacts separately from Gradle.
-          JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2
-        shell: bash
-        run: |
-          set -euo pipefail
-          if bash ./gradlew --no-daemon -PessentialsDir=../essentials :app:testDebugUnitTest; then
-            exit 0
-          fi
-          # Retry only when every reported failure was a Robolectric download error.
-          python3 - <<'PY'
-          import glob
-          import sys
-          import xml.etree.ElementTree as ET
-          failures = [
-              node
-              for path in glob.glob('app/build/test-results/testDebugUnitTest/*.xml')
-              for node in ET.parse(path).getroot().iter()
-              if node.tag in ('failure', 'error')
-          ]
-          sys.exit(0 if failures and all(
-              'Failed to fetch maven artifact org.robolectric:' in (
-                  node.get('message', '') + ' ' + (node.text or '')
-              ) for node in failures
-          ) else 1)
-          PY
-          echo '::warning::Robolectric dependency download failed; retrying once.'
-          sleep 5
-          bash ./gradlew --no-daemon -PessentialsDir=../essentials :app:testDebugUnitTest
-
-      - name: Summarize tests
-        if: always()
-        working-directory: TaskerIslandIntegration
-        run: |
-          python3 - <<'PYTHON'
-          import glob, xml.etree.ElementTree as ET
-          suites = [ET.parse(p).getroot() for p in glob.glob('app/build/test-results/testDebugUnitTest/*.xml')]
-          print({k:sum(int(s.get(k, 0)) for s in suites) for k in ('tests', 'errors', 'failures', 'skipped')})
-          for suite in suites:
-              for failure in suite.iter('failure'):
-                  print(failure.text[:1800])
-          PYTHON
-
-      - name: Upload unit test reports
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: taskerislandintegration-unit-test-reports
-          path: TaskerIslandIntegration/app/build/test-results/testDebugUnitTest/*.xml
-          retention-days: 7
-          if-no-files-found: warn
-
-      - name: Build emulator APK
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-        working-directory: TaskerIslandIntegration
-        run: ./gradlew --no-daemon -PessentialsDir=../essentials :app:assembleDebug
-
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-        with:
-          name: emulator-apk
-          path: TaskerIslandIntegration/app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 1
-          if-no-files-found: error
 
       - name: Build unsigned release APK
         working-directory: TaskerIslandIntegration
@@ -224,6 +163,83 @@ jobs:
           name: TaskerIslandIntegration-release-unsigned
           path: release-artifact/*
           retention-days: 7
+          if-no-files-found: error
+
+  debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - *checkout-plugin
+      - *checkout-sdk
+      - *java
+      - *wrapper
+      - *gradle
+      - *android
+
+      - name: Run unit tests and build Debug for emulator checks
+        working-directory: TaskerIslandIntegration
+        env:
+          # Robolectric resolves Android runtime artifacts separately from Gradle.
+          JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2
+        shell: bash
+        run: |
+          set -euo pipefail
+          tasks=(:app:testDebugUnitTest)
+          if [[ "$GITHUB_EVENT_NAME" == pull_request || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            tasks+=(:app:assembleDebug)
+          fi
+          if bash ./gradlew --no-daemon -PessentialsDir=../essentials "${tasks[@]}"; then
+            exit 0
+          fi
+          # Retry only when every reported failure was a Robolectric download error.
+          python3 - <<'PY'
+          import glob
+          import sys
+          import xml.etree.ElementTree as ET
+          failures = [
+              node
+              for path in glob.glob('app/build/test-results/testDebugUnitTest/*.xml')
+              for node in ET.parse(path).getroot().iter()
+              if node.tag in ('failure', 'error')
+          ]
+          sys.exit(0 if failures and all(
+              'Failed to fetch maven artifact org.robolectric:' in (
+                  node.get('message', '') + ' ' + (node.text or '')
+              ) for node in failures
+          ) else 1)
+          PY
+          echo '::warning::Robolectric dependency download failed; retrying once.'
+          sleep 5
+          bash ./gradlew --no-daemon -PessentialsDir=../essentials "${tasks[@]}"
+
+      - name: Summarize tests
+        if: always()
+        working-directory: TaskerIslandIntegration
+        run: |
+          python3 - <<'PYTHON'
+          import glob, xml.etree.ElementTree as ET
+          suites = [ET.parse(p).getroot() for p in glob.glob('app/build/test-results/testDebugUnitTest/*.xml')]
+          print({k:sum(int(s.get(k, 0)) for s in suites) for k in ('tests', 'errors', 'failures', 'skipped')})
+          for suite in suites:
+              for failure in suite.iter('failure'):
+                  print(failure.text[:1800])
+          PYTHON
+
+      - name: Upload unit test reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: taskerislandintegration-unit-test-reports
+          path: TaskerIslandIntegration/app/build/test-results/testDebugUnitTest/*.xml
+          retention-days: 7
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        with:
+          name: emulator-apk
+          path: TaskerIslandIntegration/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 1
           if-no-files-found: error
 
   sign:
@@ -315,7 +331,7 @@ jobs:
           if-no-files-found: error
 
   emulator:
-    needs: release
+    needs: debug
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
