@@ -6,7 +6,7 @@
 
 Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a nie samodzielnym zamiennikiem Dynamic Island. To [Essentials](https://github.com/Nes0x/essentials) wyświetla wyspę i widok Brief, a integracja dostarcza treść i może przekazywać interakcje z powrotem do Taskera.
 
-[Strona projektu](https://nes0x.github.io/EssentialsProjects/?lang=pl#projects) · [Interaktywne demo](https://nes0x.github.io/EssentialsProjects/?lang=pl#demo) · [Pobierz APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Pełna dokumentacja](DOCS.pl.md) · [Zgłoś problem](https://github.com/Nes0x/TaskerIslandIntegration/issues)
+[Strona projektu](https://nes0x.github.io/EssentialsProjects/?lang=pl#projects) · [Przykładowe zastosowania](https://nes0x.github.io/EssentialsProjects/?lang=pl#demo) · [Pobierz APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Pełna dokumentacja](DOCS.pl.md) · [Zgłoś problem](https://github.com/Nes0x/TaskerIslandIntegration/issues)
 
 ## Zrzuty ekranu
 
