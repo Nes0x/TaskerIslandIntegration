@@ -32,7 +32,7 @@ Kontrola projektu sprawdza manifest, akcje i dokumentację. Na PR workflow wykon
 uruchamia się w chronionym środowisku `android-release`. Ustaw wymaganych recenzentów,
 ogranicz gałęzie wdrożeniowe do `main` i dodaj zmienną środowiska
 `ANDROID_RELEASE_CERT_SHA256` z odciskiem SHA-256 istniejącego certyfikatu podpisującego.
-Workflow publikuje APK tylko przy dostępności klucza, hasła, zgodnego odcisku i po zaliczeniu emulatora. Wydanie zawiera pakiet źródeł oraz odnośniki do kodu i informacji licencyjnych.
+Workflow podpisuje APK przy dostępności dotychczasowego klucza, hasła, zgodnego odcisku i po zaliczeniu emulatora. Domyślny tryb build nie publikuje; jawne tryby wydania najpierw tworzą i weryfikują szkic. Zobacz [zasady wydawania](RELEASING.md). Wydanie zawiera pakiet źródeł oraz odnośniki do kodu i informacji licencyjnych.
 Opis wydania zawiera do 12 ostatnich zmian oraz porównanie z poprzednim tagiem wersji.
 
 Przed ręczną publikacją sprawdź przebiegi dla commitu.

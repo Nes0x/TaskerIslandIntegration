@@ -11,6 +11,6 @@
 - [ ] Confirm encrypted offline key backup and accept residual hosted-generation custody risk. Never commit key material.
 - [ ] Verify main-only deployment restrictions, branch protection, review settings where supported, and enable private vulnerability reporting.
 - [ ] Rebuild and verify the exact final APK, install it, update the audit, and ensure the published tag matches that source.
-- [ ] Owner explicitly chooses to make the repository public.
+- [ ] Owner explicitly approves the next release.
 
-The current private v1.0 APK is not the final verified public artifact. Do not merge or publish solely on the basis of the earlier green build.
+The initial v1.0 checks are historical. Re-run checks for every candidate revision and never merge or publish solely on the basis of an earlier green build.

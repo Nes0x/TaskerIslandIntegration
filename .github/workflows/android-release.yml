@@ -1,5 +1,5 @@
-name: TaskerIslandIntegration · Release APK
-run-name: Release APK · build ${{ github.run_number }} · ${{ github.ref_name }}
+name: TaskerIslandIntegration · Android CI & Release APK
+run-name: Android CI / Release APK · build ${{ github.run_number }} · ${{ github.ref_name }}
 
 on:
   push:
@@ -16,12 +16,26 @@ on:
       - 'scripts/test_emulator.sh'
   pull_request:
     branches: [main]
+    paths:
+      - 'app/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - 'gradlew'
+      - 'gradlew.bat'
+      - 'scripts/**'
+      - '.github/workflows/**'
   workflow_dispatch:
     inputs:
-      replace_private_v1:
-        description: Replace existing private v1.0 test release after verification
-        type: boolean
-        default: false
+      release_mode:
+        description: Build only, prepare a draft, or publish explicitly
+        type: choice
+        default: build
+        options:
+          - build
+          - draft
+          - prerelease
+          - stable
 
 permissions:
   contents: read
@@ -59,10 +73,7 @@ jobs:
         run: |
           version=$(awk -F'"' '/^[[:space:]]*versionName = "/ {print $2}' app/build.gradle.kts)
           [[ "$version" =~ ^[0-9][0-9A-Za-z.-]*$ ]]
-          if [[ "${{ inputs.replace_private_v1 == true }}" == true ]]; then
-            [[ "${{ github.event.repository.private }}" == true && "$version" == 1.0 && "$GITHUB_REF" == refs/heads/main ]]
-            echo "initial=true" >> "$GITHUB_OUTPUT"
-          elif ! git rev-parse --verify "refs/tags/v$version" >/dev/null 2>&1; then
+          if ! git rev-parse --verify "refs/tags/v$version" >/dev/null 2>&1; then
             echo "initial=true" >> "$GITHUB_OUTPUT"
           else
             echo "initial=false" >> "$GITHUB_OUTPUT"
@@ -177,6 +188,7 @@ jobs:
         run: ./gradlew --no-daemon -PessentialsDir=../essentials :app:assembleRelease
 
       - name: Prepare corresponding source bundle
+        if: github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
           set -euo pipefail
@@ -193,6 +205,7 @@ jobs:
           unzip -tq release-artifact/TaskerIslandIntegration-source.zip
 
       - name: Stage unsigned release artifact
+        if: github.event_name == 'workflow_dispatch'
         run: |
           mkdir -p release-artifact
           mapfile -t apks < <(find TaskerIslandIntegration/app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk')
@@ -205,6 +218,7 @@ jobs:
           cp TaskerIslandIntegration/changes.md release-artifact/changes.md
 
       - name: Upload release APK
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: TaskerIslandIntegration-release-unsigned
@@ -213,8 +227,8 @@ jobs:
           if-no-files-found: error
 
   sign:
-    needs: release
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: [release, emulator]
+    if: github.repository == 'Nes0x/TaskerIslandIntegration' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
@@ -258,9 +272,8 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -z "$KS_BASE64" && -z "$KS_PASS" && -z "$EXPECTED_CERT_SHA256" ]]; then
-            echo '::warning::Configure the protected Android release environment and signing variables.'
-            echo 'signed=false' >> "$GITHUB_OUTPUT"
-            exit 0
+            echo 'Configure the existing protected Android signing environment.' >&2
+            exit 1
           fi
           if [[ -z "$KS_BASE64" || -z "$KS_PASS" || -z "$EXPECTED_CERT_SHA256" ]]; then
             echo 'Configure the keystore, password and expected SHA-256 certificate fingerprint.' >&2
@@ -285,6 +298,7 @@ jobs:
           }
           mv dist/app-release-signed.apk dist/app-release.apk
           rm dist/certificate.txt
+          (cd dist && sha256sum app-release.apk TaskerIslandIntegration-source.zip > SHA256SUMS.txt)
           echo 'signed=true' >> "$GITHUB_OUTPUT"
 
       - name: Upload signed release APK
@@ -296,6 +310,7 @@ jobs:
             dist/app-release.apk
             dist/changes.md
             dist/TaskerIslandIntegration-source.zip
+            dist/SHA256SUMS.txt
           retention-days: 7
           if-no-files-found: error
 
@@ -340,7 +355,7 @@ jobs:
 
   publish:
     needs: [release, sign, emulator]
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.sign.outputs.signed == 'true'
+    if: github.repository == 'Nes0x/TaskerIslandIntegration' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_mode != 'build' && needs.sign.outputs.signed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -358,22 +373,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           VERSION: ${{ needs.release.outputs.version }}
-          INITIAL: ${{ needs.release.outputs.initial }}
-          REPLACE_PRIVATE_V1: ${{ inputs.replace_private_v1 }}
+          MODE: ${{ inputs.release_mode }}
         run: |
           set -euo pipefail
           tag="v$VERSION-build.$GITHUB_RUN_NUMBER"
           file="TaskerIslandIntegration-$VERSION-build.$GITHUB_RUN_NUMBER.apk"
           title="TaskerIslandIntegration $VERSION · Nes0x · Build $GITHUB_RUN_NUMBER"
-          flags=(--prerelease)
-          if [[ "$INITIAL" == true ]]; then
+          flags=()
+          if [[ "$MODE" == stable ]]; then
+            [[ "$VERSION" =~ ^[0-9]+([.][0-9]+)*$ ]]
             tag="v$VERSION"
             file="TaskerIslandIntegration-$VERSION.apk"
             title="TaskerIslandIntegration $VERSION"
-            flags=(--latest)
-            if [[ "$REPLACE_PRIVATE_V1" == true ]]; then
-              [[ "$VERSION" == 1.0 && "$(gh api "repos/$GH_REPO" --jq .private)" == true ]]
-            fi
+          else
+            flags+=(--prerelease)
+          fi
+          if gh release view "$tag" --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo 'Release already exists; inspect it rather than replacing assets.' >&2
+            exit 1
           fi
           mv dist/app-release.apk "dist/$file"
           digest=$(sha256sum "dist/$file" | cut -d' ' -f1)
@@ -382,30 +399,18 @@ jobs:
             mv dist/TaskerIslandIntegration-source.zip "dist/$source_file"
           fi
           source_digest=$(sha256sum "dist/$source_file" | cut -d' ' -f1)
-          printf 'TaskerIslandIntegration · Signed APK / Podpisany APK\n\nCommit / Rewizja: %s\n\nSHA-256: %s' "$GITHUB_SHA" "$digest" > notes.md
+          printf 'TaskerIslandIntegration · Signed APK\n\nCommit: %s\n\nSHA-256: %s' "$GITHUB_SHA" "$digest" > notes.md
           printf "\n\n" >> notes.md
           cat dist/changes.md >> notes.md
-          printf '\n\nLicense: GPL-3.0-only. Source / Kod źródłowy: https://github.com/%s/tree/%s\nThird-party sources and notices: https://github.com/%s/blob/%s/THIRD_PARTY_NOTICES.md\n' "$GH_REPO" "$GITHUB_SHA" "$GH_REPO" "$GITHUB_SHA" >> notes.md
-          printf '\nSource bundle / Pakiet źródeł: %s\nSHA-256: %s\n' "$source_file" "$source_digest" >> notes.md
-          # Only replace the old private test release after both new files are ready.
-          if [[ "$INITIAL" == true && "$REPLACE_PRIVATE_V1" == true ]]; then
-            [[ "$(gh api "repos/$GH_REPO" --jq .private)" == true ]]
-            if gh release view "$tag" --repo "$GH_REPO" >/dev/null 2>&1; then
-              gh release delete "$tag" --repo "$GH_REPO" --cleanup-tag --yes
-            fi
+          printf '\n\nLicense: GPL-3.0-only. Source: https://github.com/%s/tree/%s\nThird-party sources and notices: https://github.com/%s/blob/%s/THIRD_PARTY_NOTICES.md\n' "$GH_REPO" "$GITHUB_SHA" "$GH_REPO" "$GITHUB_SHA" >> notes.md
+          printf '\nSource bundle: %s\nSHA-256: %s\n' "$source_file" "$source_digest" >> notes.md
+          (cd dist && sha256sum "$file" "$source_file" > SHA256SUMS.txt)
+          gh release create "$tag" --repo "$GH_REPO" "dist/$file" "dist/$source_file" dist/SHA256SUMS.txt --draft --target "$GITHUB_SHA" "${flags[@]}" --title "$title" --notes-file notes.md
+          mkdir -p verify
+          for asset in "$file" "$source_file" SHA256SUMS.txt; do
+            gh release download "$tag" --repo "$GH_REPO" -p "$asset" -D verify
+            cmp "dist/$asset" "verify/$asset"
+          done
+          if [[ "$MODE" != draft ]]; then
+            gh release edit "$tag" --repo "$GH_REPO" --draft=false
           fi
-          if assets=$(gh release view "$tag" --repo "$GH_REPO" --json assets --jq '.assets[].name'); then
-            if ! grep -Fxq "$file" <<< "$assets"; then
-              gh release upload "$tag" --repo "$GH_REPO" "dist/$file"
-            fi
-            if ! grep -Fxq "$source_file" <<< "$assets"; then
-              gh release upload "$tag" --repo "$GH_REPO" "dist/$source_file"
-            fi
-          else
-            gh release create "$tag" --repo "$GH_REPO" "dist/$file" "dist/$source_file" --target "$GITHUB_SHA" "${flags[@]}" \
-              --title "$title" --notes-file notes.md
-          fi
-          gh release download "$tag" --repo "$GH_REPO" -p "$file" -D verify
-          cmp "dist/$file" "verify/$file"
-          gh release download "$tag" --repo "$GH_REPO" -p "$source_file" -D verify
-          cmp "dist/$source_file" "verify/$source_file"
