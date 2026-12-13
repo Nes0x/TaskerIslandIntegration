@@ -7,6 +7,20 @@ import org.junit.Test
 
 class IslandEntriesTest {
     @Test
+    fun commandsKeepClearScopeAndSurfaceKeyDefaults() {
+        val clear = IslandCommand.parse(mapOf("action" to " CLEAR "))
+        assertEquals(IslandCommand.Action.CLEAR, clear.action)
+        assertEquals(IslandEntries.kinds, clear.clearTargets)
+        assertEquals(setOf("brief"), IslandCommand.parse(mapOf("action" to "clear", "kind" to "brief")).clearTargets)
+        val remove = IslandCommand.parse(mapOf("action" to "remove", "kind" to "brief", "key" to "desk"))
+        assertEquals("brief.desk", remove.surfaceKey)
+        val set = IslandCommand.parse(mapOf("text" to "Ready"))
+        assertEquals(IslandCommand.Action.SET, set.action)
+        assertEquals("item", set.target)
+        assertEquals("default", set.surfaceKey)
+    }
+
+    @Test
     fun publicationPreservesOrderAndOnlyRewritesChangedKinds() {
         val first = mapOf("key" to "a", "_exp" to "105")
         val due = mapOf("key" to "b", "_exp" to "100")

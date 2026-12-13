@@ -46,7 +46,7 @@ internal fun ObjectListEditor(field: String, raw: String, change: (String) -> Un
                         FilterChip(kind == id, {
                             if (id != kind) update {
                                 val current = jsonToSpec(obj)
-                                val common = current.filterKeys { it in BuilderRules(id, current).fields }
+                                val common = current.filterKeys { it in modeSchema(id).fields }
                                 this[index] = BuilderJson.encode(common, obj).put("kind", id)
                             }
                         }, { Text(modeLabel(id)) })

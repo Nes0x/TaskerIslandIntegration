@@ -341,6 +341,20 @@ class BriefInteractionTest {
     }
 
     @Test
+    fun replacingHostCancelsPendingRequestsButKeepsEntries() {
+        send("""{"key":"timer","text":"Ready","peek":true}""")
+        val replacement = IslandHostHandle::class.java.getConstructor(IIslandHost::class.java).newInstance(host)
+        IslandBridge.attach(app, replacement, HostInfo(ESSENTIALS),
+            identify = { _, _ -> EssentialsHost(Publisher.NES0X, "22.1-beta.3", 76) })
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(350))
+        assertTrue(requests.isEmpty())
+        assertEquals("timer", published?.items?.single()?.key)
+        send("""{"action":"peek","key":"timer"}""")
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(350))
+        assertEquals(listOf("timer" to HostRequestType.PEEK), requests)
+    }
+
+    @Test
     fun bitmapIconsRespectBinderBudgetAndKeepTheirAspectRatio() {
         val image = Bitmap.createBitmap(256, 128, Bitmap.Config.ARGB_8888)
         val bytes = ByteArrayOutputStream().also { image.compress(Bitmap.CompressFormat.PNG, 100, it) }

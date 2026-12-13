@@ -40,10 +40,12 @@ fun Spec.hasBriefPage(): Boolean = !s("page").trim().equals("false", ignoreCase 
 
 fun Spec.briefTap(): String = this["brief_tap"] ?: this["tap"] ?: "default"
 
-fun Spec.surfaceKey(kind: String): String = when (kind) {
-    "brief" -> com.sameerasw.island.sdk.IslandSurfaceKey.brief(s("key"))
-    "attach" -> com.sameerasw.island.sdk.IslandSurfaceKey.attachment(s("key"))
-    else -> s("key")
+fun Spec.surfaceKey(kind: String): String = surfaceKeyFor(kind, s("key"))
+
+internal fun surfaceKeyFor(kind: String, key: String): String = when (kind) {
+    "brief" -> com.sameerasw.island.sdk.IslandSurfaceKey.brief(key)
+    "attach" -> com.sameerasw.island.sdk.IslandSurfaceKey.attachment(key)
+    else -> key
 }
 
 fun colorInt(s: String?): Int? =

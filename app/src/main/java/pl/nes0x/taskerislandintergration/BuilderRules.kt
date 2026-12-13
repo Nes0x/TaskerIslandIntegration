@@ -87,7 +87,13 @@ internal class BuilderRules(val mode: String, private val raw: Spec) {
         }
     }
 
-    fun payload(): Spec {
+    val inputKeys get() = raw.keys
+
+    // A rules instance belongs to one draft. Validation, preview and export share its JSON.
+    private val normalized by lazy(LazyThreadSafetyMode.NONE) { buildPayload() }
+    fun payload(): Spec = normalized
+
+    private fun buildPayload(): Spec {
         val result = raw.filterKeys(::active).toMutableMap()
         if (mode !in setOf("action", "item")) result["kind"] = mode
         // The line inherits legacy compact content even when the pill is custom.

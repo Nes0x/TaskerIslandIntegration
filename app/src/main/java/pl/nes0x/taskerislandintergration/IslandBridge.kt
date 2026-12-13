@@ -1,42 +1,32 @@
 package pl.nes0x.taskerislandintergration
 
+import pl.nes0x.taskerislandintergration.IslandCommand.Action
 import android.content.Context
 import android.graphics.Bitmap
-import android.os.DeadObjectException
 import android.os.Handler
 import android.os.Looper
-import android.os.RemoteException
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import com.sameerasw.island.sdk.HostGrantStore
 import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IslandHostHandle
-import com.sameerasw.island.sdk.IslandPayload
 import com.sameerasw.island.sdk.IslandSurfaceKey
-import kotlin.math.sqrt
 
+/** Facade for Tasker, Compose and the provider service. */
 object IslandBridge {
     private val main = Handler(Looper.getMainLooper())
-    private var host: IslandHostHandle? = null
     private var appCtx: Context? = null
-    private var activeBriefPage: String? = null
     private val expiryTask = Runnable { appCtx?.let(::republish) }
-
-    internal var essentials by mutableStateOf(EssentialsHost(Publisher.ABSENT, "", 0))
-        private set
-
-    internal fun refreshHost(ctx: Context) {
-        essentials = EssentialsHost.detect(ctx, previewHostInfo?.hostPackage ?: ESSENTIALS)
-    }
-
-    var allowOpen = false; private set
-    var connected by mutableStateOf(false); private set
-    var version by mutableIntStateOf(0); private set
     val log = mutableStateListOf<String>()
-    var previewHostInfo by mutableStateOf<HostInfo?>(null)
+    private val session = HostSession(main, { appCtx }, ::republish, ::note) { log.firstOrNull() }
+
+    internal val essentials get() = session.essentials
+    val connected get() = session.connected
+    val previewHostInfo get() = session.previewHostInfo
+    var allowOpen = false
+        private set
+    var version by mutableIntStateOf(0)
         private set
 
     fun note(message: String) {
@@ -48,135 +38,62 @@ object IslandBridge {
         ctx: Context, handle: IslandHostHandle, info: HostInfo,
         identify: (Context, String) -> EssentialsHost = { context, pkg -> EssentialsHost.detect(context, pkg) },
         stillAuthorized: () -> Boolean = { true },
-    ) {
-        main.post {
-            if (!stillAuthorized()) return@post
-            host = handle
-            previewHostInfo = info
-            essentials = identify(ctx, info.hostPackage)
-            connected = true
-            PluginProtocol.refreshStates(ctx, hostChanged = true)
-            note(tr("Host połączony", "Host connected"))
-            republish(ctx.applicationContext)
-        }
-    }
+    ) = session.attach(ctx, handle, info, identify, stillAuthorized)
 
-    fun updateHostInfo(info: HostInfo) {
-        main.post {
-            if (host == null) return@post
-            val attachmentsChanged = previewHostInfo?.supportsAttachments != info.supportsAttachments
-            previewHostInfo = info
-            val previous = essentials
-            appCtx?.let(::refreshHost)
-            if (attachmentsChanged || previous != essentials) appCtx?.let(::republish)
-        }
-    }
-
-    fun detach() {
-        main.post(::clearConnection)
-    }
-
-    private fun clearConnection() {
-        host = null
-        previewHostInfo = null
-        appCtx?.let(::refreshHost)
-        activeBriefPage = null
-        HostLaunchActivity.cancelOpen()
-        if (connected) note(tr("Host rozłączony", "Host disconnected"))
-        connected = false
-        appCtx?.let { PluginProtocol.refreshStates(it, hostChanged = true) }
-    }
-
-    fun revokeHost(ctx: Context, packageName: String) {
-        HostGrantStore(ctx).revoke(packageName)
-        if (previewHostInfo?.hostPackage == packageName) {
-            sendToHost { publish(IslandPayload()) }
-            clearConnection()
-        }
-        note(tr("Cofnięto dostęp: $packageName", "Access revoked: $packageName"))
-    }
-
-    private inline fun sendToHost(action: IslandHostHandle.() -> Unit) {
-        val handle = host ?: return
-        try {
-            handle.action()
-        } catch (_: DeadObjectException) {
-            clearConnection()
-        } catch (_: RemoteException) {
-            val message = tr("Essentials nie odebrało aktualizacji.", "Essentials did not receive the update.")
-            if (log.firstOrNull() != message) note(message)
-        }
-    }
-
-    fun briefPageShown(surfaceKey: String) { activeBriefPage = surfaceKey }
-
-    fun briefPageHidden(surfaceKey: String) {
-        if (activeBriefPage == surfaceKey) activeBriefPage = null
-    }
-
-    private fun closeSurface(kind: String, surfaceKey: String, dismiss: Boolean = false) {
-        sendToHost {
-            when (kind) {
-                // OPEN_APP also closes built-in Brief. HostLaunchActivity consumes this
-                // without showing the app unless openSurface explicitly enabled a launch.
-                "brief" -> if (activeBriefPage == surfaceKey) openApp(surfaceKey)
-                "item" -> if (dismiss) dismiss(surfaceKey) else collapse(surfaceKey)
-            }
-        }
-    }
-
-    private fun openSurface(surfaceKey: String) {
-        sendToHost {
-            HostLaunchActivity.allowNextOpen()
-            openApp(surfaceKey)
-        }
-    }
+    internal fun refreshHost(ctx: Context) = session.refreshHost(ctx)
+    fun updateHostInfo(info: HostInfo) = session.updateHostInfo(info)
+    fun detach() = session.detach()
+    fun revokeHost(ctx: Context, packageName: String) = session.revokeHost(ctx, packageName)
+    fun briefPageShown(surfaceKey: String) = session.briefPageShown(surfaceKey)
+    fun briefPageHidden(surfaceKey: String) = session.briefPageHidden(surfaceKey)
+    fun keepAlive(surfaceKey: String) = session.keepAlive(surfaceKey)
+    fun setTextInput(surfaceKey: String, active: Boolean) = session.setTextInput(surfaceKey, active)
+    fun resize(surfaceKey: String, px: Int) = session.resize(surfaceKey, px)
+    fun snapshot(surfaceKey: String, bitmap: Bitmap) = session.snapshot(surfaceKey, bitmap)
 
     fun handle(ctx: Context, input: Spec) {
-        val raw = IslandEntries.validateInput(input)
-        val kind = raw.s("kind").trim().lowercase()
-        val target = IslandEntries.targetKind(raw)
-        val key = IslandEntries.targetKey(raw)
-        val action = raw.s("action").trim().lowercase()
-        val surfaceKey = mapOf("key" to key).surfaceKey(target)
+        val command = IslandCommand.parse(input)
+        val target = command.target
+        val key = command.key
         appCtx = ctx.applicationContext
         allowOpen = Store.allowOpen(ctx)
-        note("→ ${action.ifEmpty { "set" }} $target/$key")
-        when (action) {
-            "clear" -> {
-                if (kind.isEmpty() || kind == "brief") activeBriefPage?.let { closeSurface("brief", it) }
-                Store.save(ctx, (if (kind.isEmpty()) IslandEntries.kinds else listOf(kind)).associateWith { emptyList() })
+        note("→ ${command.action.wire.ifEmpty { "set" }} $target/$key")
+        when (command.action) {
+            Action.CLEAR -> {
+                val kinds = command.clearTargets
+                if ("brief" in kinds) session.closeActiveBrief()
+                Store.save(ctx, kinds.associateWith { emptyList() })
                 republish(ctx)
             }
-            "remove" -> {
-                if (target == "brief") closeSurface(target, surfaceKey)
+            Action.REMOVE -> {
+                if (target == "brief") session.closeSurface(target, command.surfaceKey)
                 Store.save(ctx, target, Store.load(ctx, target).filterNot { it["key"] == key })
                 republish(ctx)
             }
-            "expand" -> if (target == "item") sendToHost { expand(key) }
-            "collapse", "dismiss" -> closeSurface(target, surfaceKey, action == "dismiss")
-            "open_app" -> if (allowOpen) openSurface(surfaceKey) else note(tr("✕ open_app zablokowane", "✕ open_app blocked"))
-            "keep_alive" -> keepAlive(surfaceKey)
-            "peek" -> if (target == "item") peek(key, raw)
-            "republish" -> republish(ctx)
-            "batch" -> {
-                val updates = IslandEntries.batch(raw, System.currentTimeMillis()) { Store.load(ctx, it) }
+            Action.EXPAND -> if (target == "item") session.expand(key)
+            Action.COLLAPSE, Action.DISMISS ->
+                session.closeSurface(target, command.surfaceKey, command.action == Action.DISMISS)
+            Action.OPEN_APP -> if (allowOpen) session.openSurface(command.surfaceKey)
+                else note(tr("✕ open_app zablokowane", "✕ open_app blocked"))
+            Action.KEEP_ALIVE -> keepAlive(command.surfaceKey)
+            Action.PEEK -> if (target == "item") peek(key, command.input)
+            Action.REPUBLISH -> republish(ctx)
+            Action.BATCH -> {
+                val updates = IslandEntries.batch(command.input, System.currentTimeMillis()) { Store.load(ctx, it) }
                 Store.save(ctx, updates)
                 republish(ctx)
             }
-            "" -> {
+            Action.SET -> {
                 IslandEntries.validateKey(target, key)
-                upsert(ctx, target, key, raw)
+                upsert(ctx, target, key, command.input)
             }
-            else -> error(tr("Nieznana akcja: $action", "Unknown action: $action"))
         }
     }
 
     private fun peek(key: String, raw: Spec, isCurrent: () -> Boolean = { true }) {
         val duration = raw.s("peek_ms").trim().toLongOrNull() ?: 5000L
         val ms = if (duration == 0L) 0L else duration.coerceIn(1000L, 8000L)
-        val handle = host ?: return
-        main.postDelayed({ if (host === handle && isCurrent()) sendToHost { peek(key, ms) } }, 300)
+        session.afterPublication(isCurrent) { peek(key, ms) }
     }
 
     private fun upsert(ctx: Context, kind: String, key: String, raw: Spec) {
@@ -184,13 +101,10 @@ object IslandBridge {
         val updated = entries.first()
         Store.save(ctx, kind, entries)
         republish(ctx)
-        val handle = host ?: return
         if (kind == "item") {
             val stillCurrent = { Store.load(ctx, kind).any { it === updated && IslandEntries.isLive(it, System.currentTimeMillis()) } }
             if (raw.b("expand") && updated.hasExpanded()) {
-                main.postDelayed({
-                    if (host === handle && stillCurrent()) sendToHost { expand(key) }
-                }, 300)
+                session.afterPublication(stillCurrent) { expand(key) }
             } else if (raw.b("peek") && !raw.b("expand")) {
                 peek(key, raw, stillCurrent)
             }
@@ -210,20 +124,7 @@ object IslandBridge {
         }
         version++
 
-        sendToHost {
-            val assets = HashMap<String, Bitmap>()
-            publish(
-                IslandPayload(
-                    items = live.getValue("item").map { Payloads.item(essentials.compatible(it), assets, allowOpen, essentials.extended) },
-                    briefCards = live.getValue("brief").map { Payloads.brief(it, assets) },
-                    attachments = if (previewHostInfo?.supportsAttachments == true) {
-                        live.getValue("attach").map(Payloads::attachment)
-                    } else emptyList(),
-                    options = live.getValue("option").map(Payloads::option),
-                ),
-                assets,
-            )
-        }
+        session.publishEntries(live, allowOpen)
         PluginProtocol.refreshStates(ctx)
         publication.expired.forEach { (kind, spec) ->
             act(ctx, spec.surfaceKey(kind), kind, spec.s("key"), "expire", spec.s("on_expire"), data = spec.s("data"))
@@ -251,18 +152,18 @@ object IslandBridge {
         for (token in Gestures.tokens(list, allowOpen)) {
             when {
                 token == "callback" -> TaskerEvents.send(ctx, kind, key, gesture, id, value, echo)
-                token == "open_app" -> openSurface(surfaceKey)
-                token == "collapse" || token == "dismiss" -> closeSurface(kind, surfaceKey, token == "dismiss")
-                token == "expand" && kind == "item" -> sendToHost { expand(key) }
-                token.startsWith("expand:") -> sendToHost { expand(token.substringAfter(":")) }
+                token == "open_app" -> session.openSurface(surfaceKey)
+                token == "collapse" || token == "dismiss" -> session.closeSurface(kind, surfaceKey, token == "dismiss")
+                token == "expand" && kind == "item" -> session.expand(key)
+                token.startsWith("expand:") -> session.expand(token.substringAfter(":"))
                 token == "remove" -> {
-                    if (kind == "item") closeSurface(kind, surfaceKey)
+                    if (kind == "item") session.closeSurface(kind, surfaceKey)
                     handle(ctx, mapOf("action" to "remove", "kind" to kind, "key" to key))
                 }
                 token == "peek" && kind == "item" -> peek(key, emptyMap())
                 token == "keep_alive" -> keepAlive(surfaceKey)
                 token == "clear" -> handle(ctx, mapOf("action" to "clear"))
-                token == "default" && kind == "item" && gesture == "expanded_tap" -> closeSurface(kind, surfaceKey)
+                token == "default" && kind == "item" && gesture == "expanded_tap" -> session.closeSurface(kind, surfaceKey)
             }
         }
     }
@@ -293,22 +194,4 @@ object IslandBridge {
         }
     }
 
-    fun keepAlive(surfaceKey: String) = sendToHost { keepAlive(surfaceKey) }
-    fun setTextInput(surfaceKey: String, active: Boolean) = sendToHost { setTextInput(surfaceKey, active) }
-    fun resize(surfaceKey: String, px: Int) = sendToHost { resize(surfaceKey, px) }
-    fun snapshot(surfaceKey: String, bitmap: Bitmap) = sendToHost {
-        // Only the transition uses this image. Keep even tall surfaces below the Binder budget.
-        val pixels = bitmap.width.toLong() * bitmap.height
-        val maxPixels = 128 * 1024
-        val image = if (pixels <= maxPixels) bitmap else {
-            val scale = sqrt(maxPixels.toDouble() / pixels)
-            Bitmap.createScaledBitmap(
-                bitmap,
-                (bitmap.width * scale).toInt().coerceAtLeast(1),
-                (bitmap.height * scale).toInt().coerceAtLeast(1),
-                true,
-            )
-        }
-        snapshot(surfaceKey, image)
-    }
 }

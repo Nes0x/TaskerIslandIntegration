@@ -88,8 +88,7 @@ class BuilderState {
 
     internal fun rules() = BuilderRules(mode, draft())
     fun spec(): Spec = rules().payload()
-    internal fun errors(): List<String> = buildList {
-        val rules = rules()
+    internal fun errors(rules: BuilderRules = rules()): List<String> = buildList {
         addAll(rules.errors())
         if (rules.surface && buttons.any { it.label.isBlank() }) add(tr("Uzupełnij etykiety przycisków", "Enter button labels"))
         if (rules.surface && rows.any { it.label.isBlank() }) add(tr("Uzupełnij etykiety wierszy", "Enter row labels"))
@@ -143,13 +142,13 @@ class BuilderState {
 
 }
 
-internal fun BuilderState.events(allowOpen: Boolean): List<String> {
+internal fun BuilderState.events(allowOpen: Boolean, rules: BuilderRules = rules()): List<String> {
     if (mode == "action") return emptyList()
     if (mode == "option") return buildList {
         add(tr("option · %id = klucz opcji, %value = true/false", "option · %id = option key, %value = true/false"))
-        if ("callback" in Gestures.tokens(spec().s("on_expire"), allowOpen)) add("expire")
+        if ("callback" in Gestures.tokens(rules.payload().s("on_expire"), allowOpen)) add("expire")
     }
-    val m = spec()
+    val m = rules.payload()
     val expandable = m.hasExpanded()
     fun callback(actions: String) = "callback" in Gestures.tokens(actions, allowOpen)
     fun fires(field: String, default: String = "") = callback(m[field] ?: default)
@@ -183,10 +182,10 @@ internal fun BuilderState.events(allowOpen: Boolean): List<String> {
     return out
 }
 
-internal fun BuilderState.warnings(allowOpen: Boolean): List<String> {
-    val m = spec()
+internal fun BuilderState.warnings(allowOpen: Boolean, rules: BuilderRules = rules()): List<String> {
+    val m = rules.payload()
     val w = mutableListOf<String>()
-    val inactive = draft().keys - m.keys
+    val inactive = rules.inputKeys - m.keys
     if (inactive.isNotEmpty()) w += tr("Nieaktywne", "Inactive") + " · " + inactive.joinToString()
     val dynamic = m.filterValues { it.dynamic() }.keys
     if (dynamic.isNotEmpty()) w += tr("Zależne od zmiennych Taskera", "Conditional on Tasker variables") + " · " + dynamic.joinToString()
@@ -196,7 +195,6 @@ internal fun BuilderState.warnings(allowOpen: Boolean): List<String> {
     fun num(k: String) = m[k]?.trim()?.toIntOrNull()
     fun tooLong(k: String, max: Int) { if ((m[k] ?: "").length > max) w += tr("$k: max $max znaków, host przytnie resztę.", "$k: maximum $max characters. The host truncates longer text.") }
 
-    val rules = rules()
     fun checkActions(key: String, value: String) {
         val tokens = Gestures.tokens(value, true)
         val ignored = tokens.filter { it !in rules.actions(key) && !it.startsWith("expand:") && !it.dynamic() }

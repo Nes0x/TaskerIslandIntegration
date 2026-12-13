@@ -32,6 +32,17 @@ class BuilderRulesTest {
         assertTrue(modeSchema("unknown").fields.isEmpty())
     }
 
+    @Test fun editsCreateNewDraftsWithoutChangingPreviousPayloads() {
+        val state = BuilderState()
+        state.set("text", "first")
+        val first = state.rules()
+        val payload = first.payload()
+        state.set("text", "second")
+        assertSame(payload, first.payload())
+        assertEquals("first", payload["text"])
+        assertEquals("second", state.spec()["text"])
+    }
+
     @Test fun commandsHaveSeparateArguments() {
         val raw = mapOf("kind" to "item", "key" to "a", "peek_ms" to "1500", "entries" to "[{}]")
         val cases = mapOf("clear" to setOf("kind"), "batch" to setOf("entries"), "republish" to emptySet(),
