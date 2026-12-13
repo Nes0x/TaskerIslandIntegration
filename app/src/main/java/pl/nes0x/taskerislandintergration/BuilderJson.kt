@@ -73,7 +73,7 @@ internal object BuilderJson {
                     require(path.isEmpty() && !entry.has("entries") && !entry.has("action")) { location }
                     val kind = entry.optString("kind", "item")
                     if (kind.dynamic()) continue
-                    BuilderRules(kind, emptyMap()).fields.keys + "kind" + (if (kind == "brief") setOf("tap") else emptySet())
+                    modeSchema(kind).fields.keys + "kind" + (if (kind == "brief") setOf("tap") else emptySet())
                 } else members.getValue(key)
                 (entry.keys().asSequence().toList() - allowed).forEach {
                     unknown += location + it

@@ -238,10 +238,9 @@ private fun BuilderBasics(st: BuilderState, command: String?, locked: Boolean, o
     if (command != null) Text(command, style = MaterialTheme.typography.titleMedium)
     OutlinedCard(Modifier.fillMaxWidth()) {
         val rules = st.rules()
-        val fields = builderFields(st.mode, advanced = false)
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(modeLabel(st.mode), style = MaterialTheme.typography.titleMedium)
-            GROUPS.filter { st.mode in it.kinds }.flatMap { it.fields }.filter { it.key in fields && (command == null || it.key != "action") && rules.active(it.key) }.forEach { field ->
+            rules.schema.basic.filter { (command == null || it.key != "action") && rules.active(it.key) }.forEach { field ->
                 key(st.mode, field.key) { FieldEditor(field, st, quick = true) }
             }
         }
@@ -254,7 +253,6 @@ private fun BuilderBasics(st: BuilderState, command: String?, locked: Boolean, o
 @Composable
 private fun BuilderOptions(st: BuilderState) {
     Text(tr("Dostosuj konfigurację", "Customize"), style = MaterialTheme.typography.titleLarge)
-    val advancedFields = builderFields(st.mode, advanced = true)
     Text(IslandBridge.essentials.description(), style = MaterialTheme.typography.bodySmall)
     if (st.mode == "item" && !IslandBridge.essentials.extended) {
         FilterChip(st.portable, { st.portable = !st.portable }, { Text(tr("Projekt dla Nes0x", "Target Nes0x fork")) })
@@ -266,8 +264,8 @@ private fun BuilderOptions(st: BuilderState) {
         else -> emptyList()
     }
     switches.forEach { field -> key(field) { FieldEditor(rules.fields.getValue(field), st) } }
-    GROUPS.filter { st.mode in it.kinds }.forEach { group ->
-        val fields = group.fields.filter { it.key !in switches && it.key in advancedFields && rules.active(it.key) && (st.portable || IslandBridge.essentials.extended || it.key !in extendedFields) }
+    rules.schema.groups.forEach { group ->
+        val fields = group.fields.filter { it.key !in switches && it.key in rules.schema.advanced && rules.active(it.key) && (st.portable || IslandBridge.essentials.extended || it.key !in extendedFields) }
         if (fields.isNotEmpty()) {
             key(st.mode, group.title) {
                 ExpandablePanel(

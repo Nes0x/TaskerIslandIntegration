@@ -201,15 +201,11 @@ object IslandBridge {
         appCtx = ctx.applicationContext
         allowOpen = Store.allowOpen(ctx)
         val now = System.currentTimeMillis()
-        val expired = mutableListOf<Pair<String, Spec>>()
-        val live = IslandEntries.kinds.associateWith { kind ->
-            val (keep, drop) = Store.load(ctx, kind).partition { IslandEntries.isLive(it, now) }
-            if (drop.isNotEmpty()) Store.save(ctx, kind, keep)
-            expired += drop.map { kind to it }
-            keep
-        }
+        val publication = IslandEntries.publication(now) { Store.load(ctx, it) }
+        val live = publication.live
+        if (publication.changes.isNotEmpty()) Store.save(ctx, publication.changes)
         main.removeCallbacks(expiryTask)
-        live.values.flatten().map(IslandEntries::expiry).filter { it != Long.MAX_VALUE }.minOrNull()?.let {
+        publication.nextExpiry?.let {
             main.postDelayed(expiryTask, (it - now).coerceAtMost(86_400_000))
         }
         version++
@@ -229,7 +225,7 @@ object IslandBridge {
             )
         }
         PluginProtocol.refreshStates(ctx)
-        expired.forEach { (kind, spec) ->
+        publication.expired.forEach { (kind, spec) ->
             act(ctx, spec.surfaceKey(kind), kind, spec.s("key"), "expire", spec.s("on_expire"), data = spec.s("data"))
         }
     }

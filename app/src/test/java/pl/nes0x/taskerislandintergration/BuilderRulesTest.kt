@@ -17,6 +17,21 @@ class BuilderRulesTest {
         }
     }
 
+    @Test fun schemaPreservesFieldOrderAndSharesOnlyMetadata() {
+        for ((mode, _) in MODES) {
+            val expected = GROUPS.filter { mode in it.kinds }.flatMap { it.fields }
+            val schema = modeSchema(mode)
+            assertEquals(expected.associateBy { it.key }, schema.fields)
+            assertEquals(expected.filter { it.key !in schema.advanced }, schema.basic)
+        }
+        val visible = BuilderRules("item", mapOf("expanded" to "true"))
+        val hidden = BuilderRules("item", mapOf("expanded" to "false"))
+        assertSame(visible.fields, hidden.fields)
+        assertTrue(visible.active("exp_title"))
+        assertFalse(hidden.active("exp_title"))
+        assertTrue(modeSchema("unknown").fields.isEmpty())
+    }
+
     @Test fun commandsHaveSeparateArguments() {
         val raw = mapOf("kind" to "item", "key" to "a", "peek_ms" to "1500", "entries" to "[{}]")
         val cases = mapOf("clear" to setOf("kind"), "batch" to setOf("entries"), "republish" to emptySet(),

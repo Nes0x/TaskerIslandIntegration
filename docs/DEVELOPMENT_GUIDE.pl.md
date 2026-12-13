@@ -78,3 +78,15 @@ z kodem 76+, nieznany podpis i brak połączenia. Do poleceń i wygasania używa
 
 Uruchamiaj scripts/test_emulator.sh tylko na jednorazowym emulatorze z APK debug.
 Sprawdź TAPPED i profile wtyczki na urządzeniu z Taskerem. Opisz wyniki osobno od testów JVM.
+
+## Stan i wydajność
+
+Przechowuj indeksy pól tylko do odczytu w ModeSchema osobno dla każdego języka.
+Widoczność i poprawność pól ustalaj w BuilderRules na podstawie bieżącego formularza.
+Nie przechowuj w schemacie formularzy roboczych, tokenów ani obrazów użytkownika.
+
+Logikę zmian wpisów trzymaj w IslandEntries. Do funkcji publication przekaż czas i funkcję
+odczytu. IslandBridge zapisuje zmienione grupy razem, planuje następne wygaśnięcie,
+publikuje stan w hoście i wysyła zdarzenia w ustalonej kolejności. Zachowuj tożsamość
+aktywnych wpisów dla opóźnionych żądań peek i expand. Testuj dokładny moment wygaśnięcia,
+ponowną publikację i jednoczesne zmiany w różnych grupach.

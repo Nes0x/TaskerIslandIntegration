@@ -2,9 +2,44 @@ package pl.nes0x.taskerislandintergration
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertSame
 import org.junit.Test
 
 class IslandEntriesTest {
+    @Test
+    fun publicationPreservesOrderAndOnlyRewritesChangedKinds() {
+        val first = mapOf("key" to "a", "_exp" to "105")
+        val due = mapOf("key" to "b", "_exp" to "100")
+        val last = mapOf("key" to "c", "_exp" to "101")
+        val overdue = mapOf("key" to "d", "_exp" to "99")
+        val options = listOf(mapOf("key" to "e", "_exp" to "invalid"))
+        val stored = mapOf("item" to listOf(first, due, last, overdue), "brief" to listOf(due), "option" to options)
+        val reads = mutableListOf<String>()
+        val plan = IslandEntries.publication(100) { reads.add(it); stored[it].orEmpty() }
+
+        assertEquals(IslandEntries.kinds.toList(), reads)
+        assertEquals(listOf("item" to due, "item" to overdue, "brief" to due), plan.expired)
+        assertEquals(mapOf("item" to listOf(first, last), "brief" to emptyList()), plan.changes)
+        assertSame(last, plan.live.getValue("item").last())
+        assertSame(options, plan.live["option"])
+        assertEquals(101L, plan.nextExpiry)
+
+        val repeated = IslandEntries.publication(100) { plan.live.getValue(it) }
+        assertEquals(emptyMap<String, List<Spec>>(), repeated.changes)
+        assertEquals(emptyList<Pair<String, Spec>>(), repeated.expired)
+        val finalPlan = IslandEntries.publication(105) { repeated.live.getValue(it) }
+        assertEquals(null, finalPlan.nextExpiry)
+    }
+
+    @Test
+    fun upsertRemovesDuplicatesAndHonorsSingleAttachmentLimit() {
+        val a = mapOf("key" to "a")
+        val b = mapOf("key" to "b")
+        val entries = listOf(a, b, a)
+        assertEquals(listOf(a, b), IslandEntries.upsert(entries, "brief", "a", emptyMap(), 0))
+        assertEquals(listOf(b), IslandEntries.upsert(entries, "attach", "b", emptyMap(), 0))
+    }
+
     @Test
     fun mergeKeepsLiveFieldsAndExpiryButDiscardsCommandFields() {
         val existing = mapOf("key" to "timer", "title" to "Timer", "_exp" to "11000")

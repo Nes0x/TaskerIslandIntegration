@@ -71,8 +71,37 @@ internal object IslandEntries {
 
     fun isLive(spec: Spec, now: Long): Boolean = expiry(spec) > now
 
+    class Publication(
+        val live: Map<String, List<Spec>>,
+        val changes: Map<String, List<Spec>>,
+        val expired: List<Pair<String, Spec>>,
+        val nextExpiry: Long?,
+    )
+
+    // Preserve entry identity for pending peek/expand requests and callback order across kinds.
+    fun publication(now: Long, load: (String) -> List<Spec>): Publication {
+        val changes = mutableMapOf<String, List<Spec>>()
+        val expired = mutableListOf<Pair<String, Spec>>()
+        var next = Long.MAX_VALUE
+        val live = kinds.associateWith { kind ->
+            val entries = load(kind)
+            var retained: MutableList<Spec>? = null
+            entries.forEachIndexed { index, entry ->
+                val deadline = expiry(entry)
+                if (deadline <= now) {
+                    if (retained == null) retained = entries.subList(0, index).toMutableList()
+                    expired.add(kind to entry)
+                } else {
+                    retained?.add(entry)
+                    next = minOf(next, deadline)
+                }
+            }
+            retained?.also { changes[kind] = it } ?: entries
+        }
+        return Publication(live, changes, expired, next.takeUnless { it == Long.MAX_VALUE })
+    }
+
     fun upsert(entries: List<Spec>, kind: String, key: String, input: Spec, now: Long): List<Spec> {
-        val remaining = entries.filterNot { it["key"] == key }
         val previous = if (input.b("merge")) {
             entries.firstOrNull { it["key"] == key && isLive(it, now) }.orEmpty()
         } else {
@@ -94,6 +123,13 @@ internal object IslandEntries {
             val maxSeconds = (Long.MAX_VALUE - now) / 1000
             updated["_exp"] = (now + seconds.coerceAtMost(maxSeconds) * 1000).toString()
         }
-        return (listOf<Spec>(updated) + remaining).take(limits.getValue(kind))
+        val limit = limits.getValue(kind)
+        return buildList(limit) {
+            add(updated)
+            for (entry in entries) {
+                if (size == limit) break
+                if (entry["key"] != key) add(entry)
+            }
+        }
     }
 }

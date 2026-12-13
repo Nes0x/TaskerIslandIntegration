@@ -12,7 +12,8 @@ internal val surfaceFields = setOf("expanded_tap", "input_action", "input_clear"
 internal fun surfaceField(key: String) = key.startsWith("exp_") || key in surfaceFields
 
 internal class BuilderRules(val mode: String, private val raw: Spec) {
-    val fields = GROUPS.filter { mode in it.kinds }.flatMap { it.fields }.associateBy { it.key }
+    val schema = modeSchema(mode)
+    val fields = schema.fields
     private fun has(key: String) = raw.s(key).isNotBlank()
     private fun off(key: String) = raw.s(key).trim().equals("false", true)
     private fun possible(key: String) = raw.b(key) || raw.s(key).dynamic()

@@ -209,8 +209,16 @@ private val BASIC_FIELDS = mapOf(
     "action" to setOf("action", "kind", "key", "peek_ms", "entries", "token"),
 )
 
-internal fun builderFields(mode: String, advanced: Boolean): List<String> = GROUPS
-    .filter { mode in it.kinds }
-    .flatMap { it.fields }
-    .map { it.key }
-    .filter { key -> (key in BASIC_FIELDS[mode].orEmpty()) != advanced }
+// Index only static metadata. Draft values and visibility belong to each BuilderRules instance.
+internal class ModeSchema(mode: String) {
+    val groups = GROUPS.filter { mode in it.kinds }
+    private val ordered = groups.flatMap { it.fields }
+    val fields = ordered.associateBy { it.key }
+    private val basicKeys = BASIC_FIELDS[mode].orEmpty()
+    val basic = ordered.filter { it.key in basicKeys }
+    val advanced = fields.keys - basicKeys
+}
+
+private val schemas by localized { MODES.associate { (mode, _) -> mode to ModeSchema(mode) } }
+
+internal fun modeSchema(mode: String): ModeSchema = schemas[mode] ?: ModeSchema(mode)

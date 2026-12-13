@@ -74,3 +74,13 @@ unknown signature and disconnected host. Use a disposable device for commands an
 
 Run scripts/test_emulator.sh only on a disposable emulator with the debug APK installed.
 Verify both TAPPED and plugin profiles on a device with Tasker. Record these separately from JVM results.
+
+## State and performance
+
+Keep localized, read-only field indexes in ModeSchema. Compute visibility and validation
+from the current draft in BuilderRules. Never cache drafts, tokens or user images in the schema.
+
+Keep entry transitions in IslandEntries. Pass the clock value and a loader to publication.
+IslandBridge persists all changed kinds together, schedules the next expiry, publishes to the host
+and then emits callbacks in order. Preserve live entry identity for delayed peek and expand.
+When changing this path, test exact expiry boundaries, repeated publication and mixed kinds.
