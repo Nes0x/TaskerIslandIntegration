@@ -24,6 +24,12 @@ Folders group code by feature. Preserve component names referenced by the manife
 Approve access on a device and send the Brief buttons template. Check TAPPED in Tasker,
 including the button ID and value. Repeat after an in-place update. Test revocation and expiry.
 
+## Tasker and builder contracts in 1.3.0
+
+TaskerBlock defines the stable editor activities; IslandAction is a free-mode builder and IslandQuery uses IslandQueryType. AnyEvent retains its activity identity and adds the optional event_filter. PluginProtocol matches that filter only for AnyEvent, then applies kind/key/ID filters. Preserve the legacy pill-only tap and long-press semantics and unfiltered AnyEvent configurations. PluginIcons and BuilderPresentation provide display-only icons and localized labels; do not write display labels into persisted JSON or bundles. AppAppearance supplies the shared app and plugin palette, independent of configured Island content.
+
+When editing these areas, cover unified and legacy configurations in PluginProtocolTest and step navigation and labels in BuilderUiTest, MaterialUiTest and EnglishUiTest. Keep the public contract and manifest routes intact.
+
 ## SDK updates
 
 Compare island-sdk and island-sdk-compose with the pinned revision. Review Compose BOM, AGP
@@ -55,8 +61,7 @@ BuilderLibrary uses a separate private preference file. BuilderRecovery keeps im
 saved-state bundle. TaskerFields splits dynamic strings from JSON structure for versioned bundles.
 PluginProtocol revalidates after replacement. Keep legacy bundle tests when extending the schema.
 
-Compare upstream c7e06c93b with SDK 96c3ede28 in Essentials, especially RemoteItemMapper,
-PayloadValidator and IslandPayload. Run the lightweight project checker locally. Follow [AGENTS.md](../AGENTS.md) for targeted tests and final PR CI. Ensure debug tests, assembly and relevant lint coverage before merging; use a targeted local check or build-only CI for missing coverage rather than duplicating existing checks.
+Compare the current and proposed SDK revisions using config/essentials-sdk.toml as the canonical pin, especially RemoteItemMapper, PayloadValidator and IslandPayload. Run the lightweight project checker locally. Follow [AGENTS.md](../AGENTS.md) for targeted tests and final PR CI. Ensure debug tests, assembly and relevant lint coverage before merging; use a targeted local check or build-only CI for missing coverage rather than duplicating existing checks.
 BuilderRulesTest covers dependencies. BuilderMatrixTest iterates kind and field pairs across
 host identities. BuilderIntegrationTest covers persistence and Tasker. BuilderUiTest checks the
 locked editor, clipboard and small-screen page controls. BriefInteractionTest sends both transports

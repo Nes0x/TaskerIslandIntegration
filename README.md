@@ -8,61 +8,19 @@ Tasker Island Integration is a bridge, not a standalone Dynamic Island replaceme
 
 [Project showcase](https://nes0x.github.io/EssentialsProjects/?lang=en#projects) · [Example use cases](https://nes0x.github.io/EssentialsProjects/?lang=en#demo) · [Download APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Full documentation](DOCS.md) · [Report an issue](https://github.com/Nes0x/TaskerIslandIntegration/issues)
 
-## Screenshots
+## What's new in 1.3.0
 
-### Island in action
+- **Island action** replaces the need to select a separate block for each component or command.
+- **Get information** combines six status and entry queries into one action.
+- **Island event** lets you select a specific event or listen to all events, with optional kind, key and ID filters.
+- Older actions and events are marked **(legacy)** and remain available for existing Tasker profiles. No migration is required.
+- The builder has clearer labels, component descriptions, icons, clickable steps and step-by-step Back navigation. The app and plugin share the new green theme.
 
-<table>
-  <tr>
-    <th>Compact pill</th>
-    <th>Expanded view with buttons</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002340.Tasker%20Island%20Integration~2.jpg" alt="Compact pill" width="160"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002326.Tasker%20Island%20Integration~2.jpg" alt="Expanded view with buttons" width="380"></td>
-  </tr>
-</table>
+[Full changelog](CHANGELOG.md) · [Tasker event reference and migration guide](DOCS.md#tasker-plugin-13)
 
-### App interface
+## Island in action
 
-<table>
-  <tr>
-    <th>Island status</th>
-    <th>Settings</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002116.Tasker%20Island%20Integration.png" alt="Island status" width="240"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002139.Tasker%20Island%20Integration.png" alt="Settings" width="240"></td>
-  </tr>
-</table>
-
-### Interactive builder
-
-<table>
-  <tr>
-    <th>Builder — Basics</th>
-    <th>Builder — Options</th>
-    <th>Builder — Export and preview</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002127.Tasker%20Island%20Integration.png" alt="Builder — Basics" width="220"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002147.Tasker%20Island%20Integration.png" alt="Builder — Options" width="220"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002156.Tasker%20Island%20Integration.png" alt="Builder — Export and preview" width="220"></td>
-  </tr>
-</table>
-
-### Tasker plugin
-
-<table>
-  <tr>
-    <th>Tasker plugin — Actions</th>
-    <th>Tasker plugin — Events</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002254.Tasker.png" alt="Tasker plugin — Actions" width="240"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002230.Tasker.png" alt="Tasker plugin — Events" width="240"></td>
-  </tr>
-</table>
+<img src="screenshots/Screenshot_20261213-002340.Tasker%20Island%20Integration~2.jpg" alt="Compact Island pill" width="160">
 
 ## What can you do with it?
 
@@ -80,7 +38,7 @@ These are examples of what you can configure, not built-in automations.
 - Use Tasker variables to update content dynamically. React to supported gestures, buttons and other events with Tasker profiles.
 - Update or remove entries by key, set expiry times and publish several entries in a batch.
 - Save and reuse configurations in a local library, or import and export JSON.
-- Use English or Polish and choose a forest-green dark (default), light or system theme. The bottom navigation separates Island, Builder and Settings; settings open in focused categories.
+- Use English or Polish and choose a forest-green dark (default), light or system theme shared with the Tasker editor. Island, Builder and Settings have separate destinations; the navigation bar is hidden while building. Settings open in focused categories. The app theme does not change the colors of your configured Island content.
 
 ## Requirements and installation
 
@@ -101,7 +59,7 @@ The app follows the Android language, with English as fallback. On Android 13 an
 1. In Tasker, create a task and choose **Add action → Plugin → TaskerIslandIntegration**.
 2. Select **Island action (recommended)**, open its configuration (pencil icon) and choose Pill.
 3. Set the key to `battery` and text to `%BATT%`.
-4. Choose **Next: options**, set **tap** to `callback`, then choose **Next: export → Save in Tasker**.
+4. Choose **Next: options**, set the tap action to **Send event** (`callback` in JSON), then choose **Next: export → Save in Tasker**.
 5. Run the task. The pill displays the battery value supplied by Tasker. Run it again to update the same entry.
 
 No separate Send Intent action is needed. The test button uses the text as typed; Tasker resolves variables when the task runs.
@@ -148,13 +106,15 @@ Clear without a kind removes every kind. Batch accepts a JSON array; Custom JSON
 
 ## Interactive builder and configuration library
 
-The standalone app and the graphical Tasker plugin editor share the builder. The plugin locks the component or command to the selected block; the standalone builder lets you choose it.
+The standalone app and the graphical Tasker plugin editor share the builder. The standalone builder and recommended Island action let you choose the component or command in Basics. Older dedicated blocks keep their original selection.
 
 - **Basics:** choose a component or template, enter its key and main content.
 - **Options:** configure relevant appearance, interactions and lifetime. Commands go directly to Export.
 - **Export:** inspect the simulated preview, send a real test after confirmation, copy JSON or a Send Intent Extra, or save the action in Tasker when editing the plugin.
 - **Library:** save named local copies, load, update, rename, duplicate or delete them. You can also load saved Island entries. Library operations do not publish anything; Tasker saves a separate configuration snapshot.
 - **JSON:** paste or open a UTF-8 file, review/import it, copy or save the resulting configuration. Unsupported fields are reported during import. Tokens are omitted from builder exports and the library.
+
+Tap a step in the step bar to jump to it. Android Back returns to the previous applicable step; from Basics it returns to Island or exits the Tasker editor. Commands skip Options. The draft stays intact while navigating; export and testing still require valid fields.
 
 Try templates such as **Brief · buttons**, **Brief · pages** or **Batch · pill and Brief**. Preview is a simulation; host layout, timing and media state can differ. Tests publish real changes, so use disposable keys and run variable-based tests in Tasker.
 
