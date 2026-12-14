@@ -209,7 +209,7 @@ W **Podstawach** zacznij od szablonu, wybierz rodzaj, wpisz unikalny klucz i gł
 **Więcej sposobów rozpoczęcia** zawiera bibliotekę i import JSON. Wtyczka blokuje rodzaj
 lub polecenie zgodnie z wybranym blokiem. **Opcje** grupują wygląd, interakcje i czas życia.
 Polecenia prowadzą od razu do **Eksportu**. Dotknij dowolnego etapu na pasku kroków,
-aby od razu do niego przejść, lub użyj przycisków **Wstecz** i **Dalej**. Dane formularza
+aby od razu do niego przejść, lub użyj przycisków **Wstecz** i **Dalej**. Systemowy przycisk lub gest Wstecz także wraca do poprzedniego etapu (polecenia pomijają Opcje). Dopiero w Podstawach wraca do wyspy albo opuszcza edytor Taskera. Dane formularza
 pozostają zapisane, a eksport i test nadal wymagają poprawnych pól. Wybór rodzaju pokazuje
 ikonę i objaśnienie. Nazwy pól i wartości są tłumaczone; oryginalne klucze i wartości API
 pozostają w JSON. Przybliżony podgląd jest dostępny pod

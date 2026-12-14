@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import android.content.ClipData
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
@@ -37,6 +38,7 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
     val compact = configurationJson.toString().replace("\\/", "/")
     val canExport = errors.isEmpty() && builderState.unsupported.isEmpty()
     val steps = if (builderState.mode == "action") listOf(0, 2) else listOf(0, 1, 2)
+    val previousStep = steps.getOrNull(steps.indexOf(builderState.step) - 1)
     val nextStep = steps.getOrNull(steps.indexOf(builderState.step) + 1)
     val stepPosition = steps.indexOf(builderState.step).coerceAtLeast(0)
     val nextLabel = when (nextStep) {
@@ -54,6 +56,12 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
     fun goTo(step: Int) {
         builderState.step = step
         scope.launch { scroll.scrollTo(0) }
+    }
+
+    // The same step history applies to the standalone builder and Tasker plugin.
+    // On the first step, leave Back to the surrounding activity/screen.
+    BackHandler(enabled = previousStep != null && dialog.isEmpty()) {
+        previousStep?.let(::goTo)
     }
 
     fun copy(extra: Boolean) {
@@ -84,7 +92,7 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    if (builderState.step > 0) TextButton(onClick = { goTo(if (builderState.mode == "action") 0 else builderState.step - 1) }) { Text(localizedText("Wstecz", "Back")) }
+                    if (previousStep != null) TextButton(onClick = { goTo(previousStep) }) { Text(localizedText("Wstecz", "Back")) }
                     Button(
                         modifier = Modifier.weight(1f).heightIn(min = 52.dp),
                         enabled = builderState.step != 2 || canExport,
@@ -130,10 +138,10 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                 verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 12.dp else 20.dp),
             ) {
                 if (builderState.mode == "attach" && IslandBridge.previewHostInfo?.supportsAttachments != true) {
-                    Text(localizedText("Brak potwierdzenia obsługi dodatków audio.", "Audio attachment support is unconfirmed."))
+                    Text(localizedText("Nie udało się potwierdzić, czy Twoja wersja Essentials obsługuje dodatki audio.", "Audio attachment support is unconfirmed."))
                 }
                 if (!builderState.portable && !host.extended && builderState.mode == "item" && draft.keys.any { it in extendedFields }) {
-                    Text(localizedText("Eksport i test pominą pola niedostępne w tym hoście. Oryginał pozostaje w formularzu.",
+                    Text(localizedText("Twoja wersja Essentials nie obsługuje części ustawień. Pominiemy je podczas testu i eksportu, ale zachowamy w kreatorze.",
                         "Export and test skip unsupported fields. The original values remain in the form."))
                 }
                 if (builderState.unsupported.isNotEmpty()) {
@@ -144,7 +152,11 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                         TextButton(onClick = builderState::acknowledgeUnknown) { Text(localizedText("Pomiń te pola", "Skip these fields")) }
                     }
                 }
-                errors.forEach { Text(it, color = MaterialTheme.colorScheme.error) }
+                errors.forEach { error ->
+                    val prefix = localizedText("Sprawdź pole ", "Check field ")
+                    val label = if (error.startsWith(prefix)) rules.fields[error.removePrefix(prefix)]?.label else null
+                    Text(if (label != null) prefix + label else error, color = MaterialTheme.colorScheme.error)
+                }
                 when (builderState.step) {
                     0 -> BuilderBasics(builderState, rules, command, locked = locked, onSelect = { dialog = it })
                     1 -> BuilderOptions(builderState, rules)
@@ -153,7 +165,7 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                     }
                 }
                 if (builderState.step != 2) {
-                    ExpandablePanel(localizedText("Podgląd na żywo · przybliżony", "Live preview · approximate")) {
+                    ExpandablePanel(localizedText("Podgląd elementu", "Live preview · approximate")) {
                         ComponentPreview(builderState.mode, configuration, true)
                     }
                 }
@@ -163,7 +175,7 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
 
     if (dialog.startsWith("mode/")) AlertDialog(
         onDismissRequest = { dialog = "" },
-        title = { Text(localizedText("Zmienić rodzaj?", "Change type?")) },
+        title = { Text(localizedText("Zmienić rodzaj elementu?", "Change type?")) },
         text = { Text(localizedText("Niezapisane zmiany zostaną utracone.", "Unsaved changes will be lost.")) },
         confirmButton = { Button(onClick = { builderState.reset(dialog.substringAfter("/")); dialog = "" }) {
             Text(localizedText("Zmień", "Change"))
@@ -185,7 +197,7 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
         "reset", "confirm" -> AlertDialog(
             onDismissRequest = { dialog = "" },
             title = { Text(if (dialog == "reset") localizedText("Wyczyścić formularz?", "Clear the form?") else localizedText("Wykonać w Essentials?", "Run in Essentials?")) },
-            text = { Text(if (dialog == "reset") localizedText("Wpisane dane w kreatorze zostaną usunięte.", "This will discard the values entered in the builder.") else localizedText("To rzeczywisty test. Może zastąpić lub usunąć zapisane wpisy i wywołać akcje. clear bez rodzaju usuwa wszystko.", "This live test can replace or delete saved entries and trigger actions. clear without a type deletes everything.") + "\n" + compact.take(350)) },
+            text = { Text(if (dialog == "reset") localizedText("Wpisane dane w kreatorze zostaną usunięte.", "This will discard the values entered in the builder.") else localizedText("Test wykona konfigurację w Essentials. Może zmienić lub usunąć zapisane elementy i wywołać akcje. Polecenie usunięcia wszystkich elementów bez wybranego rodzaju obejmuje całą wyspę.", "This live test can replace or delete saved entries and trigger actions. clear without a type deletes everything.") + "\n" + compact.take(350)) },
             dismissButton = { TextButton(onClick = { dialog = "" }) { Text(localizedText("Anuluj", "Cancel")) } },
             confirmButton = {
                 Button(onClick = {
@@ -232,7 +244,7 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, comma
         }
     }
     Text(modeDescription(builderState.mode), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    if (locked) Text(localizedText("Pola przyjmują zmienne Taskera, np. %BATT.", "Fields accept Tasker variables such as %BATT."), style = MaterialTheme.typography.bodySmall)
+    if (locked) Text(localizedText("Możesz używać zmiennych Taskera, np. %BATT, aby pokazywać aktualny poziom baterii.", "Fields accept Tasker variables such as %BATT."), style = MaterialTheme.typography.bodySmall)
     if (!locked) {
         OutlinedButton(onClick = { onSelect("templates") }, modifier = Modifier.fillMaxWidth()) {
             Text(localizedText("Zacznij od szablonu", "Start with a template"))
@@ -262,7 +274,7 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, comma
 @Composable
 private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
     Text(localizedText("Dostosuj konfigurację", "Customize"), style = MaterialTheme.typography.titleLarge)
-    Text(localizedText("Rozwiń tylko te sekcje, których potrzebujesz.", "Open only the sections you need."), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(localizedText("Wybierz ustawienia wyglądu i zachowania elementu. Pozostałe możesz zostawić domyślne.", "Open only the sections you need."), color = MaterialTheme.colorScheme.onSurfaceVariant)
     if (builderState.mode == "item" && !IslandBridge.essentials.extended) {
         FilterChip(builderState.portable, { builderState.portable = !builderState.portable }, { Text(localizedText("Projekt dla Nes0x", "Target Nes0x fork")) })
     }
@@ -287,7 +299,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
         }
     }
     if (builderState.mode == "brief" && rules.surface) {
-        ExpandablePanel(localizedText("Zaawansowane akcje kliknięcia karty", "Advanced card tap actions"), icon = "gesture") {
+        ExpandablePanel(localizedText("Dodatkowe akcje po dotknięciu karty", "Advanced card tap actions"), icon = "gesture") {
             ActionEditor(builderState.values["brief_tap"].orEmpty(), rules.actions("brief_tap")) { builderState.setField("brief_tap", it) }
         }
     }

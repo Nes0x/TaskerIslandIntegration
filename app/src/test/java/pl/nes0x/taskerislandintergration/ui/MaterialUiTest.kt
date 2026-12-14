@@ -51,6 +51,30 @@ class MaterialUiTest {
     }
 
     @Test
+    fun systemBackReturnsThroughStepsBeforeLeavingBuilder() {
+        composeRule.onNodeWithText("Otwórz kreator").performClick()
+        composeRule.onNodeWithText("Eksport").performClick()
+        composeRule.onNodeWithText("Krok 3 z 3 · Eksport").assertExists()
+        composeRule.runOnIdle { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.onNodeWithText("Krok 2 z 3 · Opcje").assertExists()
+        composeRule.runOnIdle { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.onNodeWithText("Krok 1 z 3 · Podstawy").assertExists()
+        composeRule.runOnIdle { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.onNodeWithText("Otwórz kreator").assertExists()
+    }
+
+    @Test
+    fun commandBackSkipsOptions() {
+        composeRule.onNodeWithText("Otwórz kreator").performClick()
+        composeRule.onNodeWithText("Pigułka").performClick()
+        composeRule.onNodeWithText("Polecenie").performClick()
+        composeRule.onNodeWithText("Eksport").performClick()
+        composeRule.onNodeWithText("Krok 2 z 2 · Eksport").assertExists()
+        composeRule.runOnIdle { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.onNodeWithText("Krok 1 z 2 · Podstawy").assertExists()
+    }
+
+    @Test
     fun builderDraftSurvivesActivityRecreation() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
         composeRule.onNodeWithText("Zacznij od szablonu").performScrollTo().performClick()
