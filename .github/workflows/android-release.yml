@@ -185,11 +185,19 @@ jobs:
       - *gradle
       - *android
 
+      - name: Restore Robolectric Android runtime cache
+        id: robolectric-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/robolectric-maven/org/robolectric
+          key: robolectric-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('TaskerIslandIntegration/gradle/libs.versions.toml', 'TaskerIslandIntegration/app/build.gradle.kts', 'TaskerIslandIntegration/app/src/test/**') }}
+          restore-keys: |
+            robolectric-v1-${{ runner.os }}-${{ runner.arch }}-
+
       - name: Run unit tests and build Debug for emulator checks
         working-directory: TaskerIslandIntegration
         env:
-          # Robolectric resolves Android runtime artifacts separately from Gradle.
-          JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2
+          JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2 -Dmaven.repo.local=${{ runner.temp }}/robolectric-maven
         shell: bash
         run: |
           set -euo pipefail
@@ -197,29 +205,14 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == pull_request || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             tasks+=(:app:assembleDebug)
           fi
-          if bash ./gradlew --no-daemon --build-cache -PessentialsDir=../essentials "${tasks[@]}"; then
-            exit 0
-          fi
-          # Retry only when every reported failure was a Robolectric download error.
-          python3 - <<'PY'
-          import glob
-          import sys
-          import xml.etree.ElementTree as ET
-          failures = [
-              node
-              for path in glob.glob('app/build/test-results/testDebugUnitTest/*.xml')
-              for node in ET.parse(path).getroot().iter()
-              if node.tag in ('failure', 'error')
-          ]
-          sys.exit(0 if failures and all(
-              'Failed to fetch maven artifact org.robolectric:' in (
-                  node.get('message', '') + ' ' + (node.text or '')
-              ) for node in failures
-          ) else 1)
-          PY
-          echo '::warning::Robolectric dependency download failed; retrying once.'
-          sleep 5
-          bash ./gradlew --no-daemon --build-cache -PessentialsDir=../essentials "${tasks[@]}"
+          python3 scripts/ci_gradle.py bash ./gradlew --no-daemon --build-cache -PessentialsDir=../essentials "${tasks[@]}"
+
+      - name: Save Robolectric Android runtime cache
+        if: success() && github.ref == 'refs/heads/main' && steps.robolectric-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/robolectric-maven/org/robolectric
+          key: ${{ steps.robolectric-cache.outputs.cache-primary-key }}
 
       - name: Summarize unit tests
         if: always()
