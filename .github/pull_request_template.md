@@ -1,10 +1,19 @@
-## Purpose and related issue / Cel i powiązane zgłoszenie
+## Purpose / Cel
 
-## Tasker profile and SDK compatibility / Zgodność z profilami Taskera i SDK Essentials
+<!-- Describe the change and link the relevant issue. -->
+
+## Compatibility / Kompatybilność
+
+<!-- Existing users, settings, SDK clients, Tasker profiles; upstream impact if applicable. -->
 
 ## Verification / Weryfikacja
 
-- [ ] Project checks and unit tests / Kontrola projektu i testy jednostkowe
-- [ ] Device test result or reason for skipping / Wynik testu na urządzeniu lub powód pominięcia
-- [ ] English and Polish UI and docs / Interfejs i dokumentacja w obu językach
-- [ ] Release impact reviewed / Sprawdzono wpływ na wydanie
+- [ ] Static checks pass; exact PR head CI checked.
+- [ ] Unit tests and release compilation verified for code changes.
+- [ ] Relevant SDK compatibility checks pass.
+- [ ] Device/emulator results or reason not tested are recorded; screenshots attached for UI changes.
+- [ ] English and Polish documentation/resources updated as needed.
+- [ ] Release impact, package identity and signing compatibility reviewed.
+- [ ] No secrets or personal data included; untested scenarios listed.
+
+<!-- Keep PRs focused. Do not publish without explicit owner approval. -->
