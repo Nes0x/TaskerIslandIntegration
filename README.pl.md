@@ -8,7 +8,19 @@ Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a 
 
 [Strona projektu](https://nes0x.github.io/EssentialsProjects/?lang=pl#projects) · [Przykładowe zastosowania](https://nes0x.github.io/EssentialsProjects/?lang=pl#demo) · [Pobierz APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Pełna dokumentacja](DOCS.pl.md) · [Zgłoś problem](https://github.com/Nes0x/TaskerIslandIntegration/issues)
 
+## Co nowego w 1.3.0?
+
+- **Akcja wyspy** pozwala tworzyć elementy i wydawać polecenia z jednego bloku.
+- **Pobierz informacje** łączy sześć zapytań o stan połączenia, Essentials i elementy.
+- **Zdarzenie wyspy** pozwala wybrać konkretne zdarzenie lub wszystkie zdarzenia oraz opcjonalne filtry rodzaju, klucza i identyfikatora.
+- Starsze akcje i zdarzenia mają odpowiedni dopisek i pozostają dostępne. Nie trzeba przebudowywać działających profili Taskera.
+- Kreator ma czytelniejsze nazwy, opisy elementów, ikony, klikalne etapy i cofanie krok po kroku. Aplikacja i wtyczka korzystają ze wspólnego zielonego motywu.
+
+[Pełna lista zmian](CHANGELOG.pl.md) · [Zdarzenia Taskera i przewodnik aktualizacji](DOCS.pl.md#wtyczka-taskera-13)
+
 ## Zrzuty ekranu
+
+Galerie poniżej przedstawiają interfejs sprzed wersji 1.3.0; obecne menu i wygląd się różnią.
 
 ### Wyspa w praktyce
 
@@ -80,7 +92,7 @@ Są to przykłady własnych konfiguracji, a nie gotowe automatyzacje wbudowane w
 - Używaj zmiennych Taskera do dynamicznej aktualizacji treści. Reaguj na obsługiwane gesty, przyciski i inne zdarzenia za pomocą profili Taskera.
 - Aktualizuj lub usuwaj wpisy według klucza, ustawiaj czas wygaśnięcia i publikuj kilka elementów w jednym pakiecie.
 - Zapisuj i ponownie wykorzystuj konfiguracje w lokalnej bibliotece albo importuj i eksportuj JSON.
-- Korzystaj z polskiego lub angielskiego interfejsu oraz ciemnozielonego motywu (domyślnie), jasnego lub systemowego. Dolna nawigacja oddziela Wyspę, Kreator i Ustawienia, które otwierają się w osobnych kategoriach.
+- Korzystaj z polskiego lub angielskiego interfejsu oraz ciemnozielonego motywu (domyślnie), jasnego lub systemowego, wspólnego z edytorem Taskera. Wyspa, Kreator i Ustawienia mają osobne ekrany; w kreatorze dolna nawigacja jest ukryta. Ustawienia otwierają się w osobnych kategoriach. Motyw aplikacji nie zmienia kolorów skonfigurowanej treści wyspy.
 
 ## Wymagania i instalacja
 
@@ -101,7 +113,7 @@ Aplikacja korzysta z języka Androida, a dla pozostałych języków domyślny je
 1. W Taskerze utwórz zadanie i wybierz **Dodaj akcję → Plugin → TaskerIslandIntegration**.
 2. Wybierz **Akcja wyspy (zalecana)**, otwórz konfigurację (ikona ołówka) i wybierz Pigułka.
 3. Ustaw klucz `battery` i tekst `%BATT%`.
-4. Wybierz **Dalej: opcje**, ustaw **tap** na `callback`, następnie wybierz **Dalej: eksport → Zapisz w Taskerze**.
+4. Wybierz **Dalej: opcje**, ustaw akcję dotknięcia na **Wyślij zdarzenie** (`callback` w JSON), następnie wybierz **Dalej: eksport → Zapisz w Taskerze**.
 5. Uruchom zadanie. Pigułka wyświetli wartość baterii przekazaną przez Taskera. Uruchom zadanie ponownie, aby zaktualizować ten sam wpis.
 
 Nie potrzebujesz osobnej akcji Send Intent. Przycisk testowy używa wpisanego tekstu; Tasker podstawia zmienne podczas wykonywania zadania.
@@ -148,13 +160,15 @@ Czyszczenie bez rodzaju usuwa wszystkie wpisy. Pakiet przyjmuje tablicę JSON, a
 
 ## Interaktywny kreator i biblioteka konfiguracji
 
-Samodzielna aplikacja oraz graficzny edytor wtyczki Taskera korzystają ze wspólnego kreatora. We wtyczce rodzaj komponentu lub polecenia wynika z wybranego bloku; w aplikacji możesz go wybrać.
+Samodzielna aplikacja oraz graficzny edytor wtyczki Taskera korzystają ze wspólnego kreatora. W aplikacji oraz zalecanej Akcji wyspy wybierasz element lub polecenie w Podstawach. Starsze bloki zachowują swój ustalony rodzaj lub polecenie.
 
 - **Podstawy:** wybierz komponent lub szablon, wpisz jego klucz i główną treść.
 - **Opcje:** ustaw odpowiednie parametry wyglądu, interakcji i czasu działania. Polecenia przechodzą od razu do eksportu.
 - **Eksport:** sprawdź symulowany podgląd, wyślij rzeczywisty test po potwierdzeniu, skopiuj JSON lub Extra do Send Intent, albo zapisz akcję w Taskerze podczas edycji wtyczki.
 - **Biblioteka:** zapisuj nazwane lokalne kopie, wczytuj, aktualizuj, zmieniaj nazwy, duplikuj lub usuwaj konfiguracje. Możesz również wczytać zapisane wpisy wyspy. Operacje biblioteki niczego nie publikują; Tasker zapisuje osobną kopię konfiguracji.
 - **JSON:** wklej lub otwórz plik UTF-8, sprawdź i zaimportuj konfigurację, skopiuj ją lub zapisz do pliku. Podczas importu kreator informuje o nieobsługiwanych polach. Eksport i biblioteka pomijają tokeny.
+
+Dotknij etapu na pasku kroków, aby do niego przejść. Systemowe Wstecz cofa do poprzedniego dostępnego etapu; z Podstaw wraca do Wyspy lub opuszcza edytor Taskera. Polecenia pomijają Opcje. Przechodzenie między etapami zachowuje formularz, a eksport i test nadal wymagają poprawnych pól.
 
 Wypróbuj szablony **Brief · przyciski**, **Brief · strony** lub **Pakiet · pigułka i Brief**. Podgląd jest symulacją; układ hosta, czas działania i stan odtwarzacza mogą się różnić. Test rzeczywiście publikuje zmiany, więc używaj kluczy testowych, a konfiguracje ze zmiennymi sprawdzaj w Taskerze.
 

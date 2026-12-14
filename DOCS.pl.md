@@ -203,11 +203,43 @@ Porównanie dotyczy kontraktu SDK i implementacji hosta z Essentials `96c3ede`, 
 
 [Dokumentacja SDK](https://github.com/Nes0x/essentials/blob/96c3ede281758291ae8643021f9a0df7106b1e42/docs/ISLAND_PROVIDERS.md) · [Implementacja hosta](https://github.com/Nes0x/essentials/tree/96c3ede281758291ae8643021f9a0df7106b1e42/app/src/main/java/com/sameerasw/essentials/island/remote)
 
+## Wtyczka Taskera 1.3
+
+Użyj **Akcja wyspy (zalecana)**, aby utworzyć lub zmienić pigułkę, kartę Brief, dodatek audio lub przełącznik albo wybrać Polecenie i sterować istniejącymi wpisami. **Pobierz informacje (zalecane)** umożliwia sprawdzenie instalacji, połączenia, wersji, forka, aktywności wpisu lub listy aktywnych kluczy. **Własny JSON** i cztery stany profili pozostają osobno.
+
+W **Profil → Zdarzenie → Plugin → TaskerIslandIntegration → Zdarzenie wyspy (zalecane)** wybierz rodzaj zdarzenia. Rodzaj elementu, klucz i identyfikator to opcjonalne filtry dokładnego dopasowania; puste pole pasuje do każdej wartości. Możesz nasłuchiwać jednego rodzaju zdarzenia lub wszystkich przekazanych zdarzeń. Dostarczenie zdarzenia zależy od konfiguracji akcji i możliwości Essentials.
+
+| Zdarzenie w Taskerze | Wartość gestu | Znaczenie |
+| --- | --- | --- |
+| Dowolne zdarzenie | — | Każde przekazane zdarzenie pasujące do filtrów. |
+| Dotknięcie elementu | `tap` | Przekazane dotknięcie; ustaw wysłanie zdarzenia. |
+| Przytrzymanie elementu | `long` | Przekazane przytrzymanie; reakcja hosta może mieć pierwszeństwo. |
+| Dotknięcie tła widoku | `expanded_tap` | Dotknięcie tła własnej treści. |
+| Polecenie otwarcia z Essentials | `open` | Przekazane polecenie otwarcia, nie pojawienie się widoku. |
+| Naciśnięcie przycisku | `button` | Przycisk przekazuje identyfikator i ustawioną wartość. |
+| Zatwierdzenie tekstu | `input` | Zatwierdzony tekst trafia do wartości zdarzenia. |
+| Zmiana strony | `page` | Przejście na stronę; wartość to numer strony od 1. |
+| Zmiana przełącznika | `option` | Zmienił się stan przełącznika. |
+| Pojawienie się widoku | `shown` | Utworzono widok; zdarzenie może się powtórzyć. |
+| Zniknięcie widoku | `hidden` | Zamknięto widok; wpis nie musi zostać usunięty. |
+| Zamknięcie gestem | `dismiss` | Zamknięcie gestem na zgodnym forku; wpis może pozostać zapisany. |
+| Upłynął czas wyświetlania | `timeout` | Upłynął timer rozwinięcia na zgodnym forku; wpis może pozostać zapisany. |
+| Upłynął czas ważności elementu | `expire` | Upłynął czas ważności wpisu i został on usunięty. |
+
+### Aktualizacja istniejących profili
+
+1. Wykonaj kopię profili Taskera przed instalacją aktualizacji na istniejącej aplikacji.
+2. Zachowaj działające akcje, zapytania i zdarzenia. Nazwy komponentów Androida, zapisane konfiguracje i zmienne wynikowe zostały zachowane. Starsze bloki mają dopiski i wskazują zalecane odpowiedniki.
+3. Jeśli chcesz przejść na nowe bloki, zrób kopię zadania lub profilu, przenieś ustawienia elementu albo filtry i przetestuj przed wyłączeniem starego bloku. Nie pozostawiaj obu pasujących profili aktywnych, chyba że oba zadania mają się uruchamiać.
+4. Istniejący profil Dowolne zdarzenie wyspy staje się Zdarzeniem wyspy bez filtra rodzaju zdarzenia, dopóki sam go nie wybierzesz. Starsze bloki Dotknięcie pigułki i Przytrzymanie pigułki pasują wyłącznie do pigułek; aby odtworzyć to zachowanie w nowym bloku, ustaw rodzaj Pigułka.
+5. W nowej akcji zapytania wybierz typ zapytania przed użyciem zmiennej wynikowej. Zdarzenie wyspy zwraca te same sześć zmiennych: %ti_kind, %ti_key, %ti_gesture, %ti_id, %ti_value i %ti_data. Zobacz [zmienne Taskera](README.pl.md#wtyczka-taskera).
+
+Przetłumaczone nazwy akcji i zdarzeń nie zmieniają kluczy i wartości JSON ani kontraktu Send Intent i callbacków. W kreatorze Wyślij zdarzenie odpowiada wartości callback; widoczny widok nie jest tym samym co zapisany aktywny wpis.
+
 ## Interaktywny kreator
 
 W **Podstawach** zacznij od szablonu, wybierz rodzaj, wpisz unikalny klucz i główną treść.
-**Więcej sposobów rozpoczęcia** zawiera bibliotekę i import JSON. Wtyczka blokuje rodzaj
-lub polecenie zgodnie z wybranym blokiem. **Opcje** grupują wygląd, interakcje i czas życia.
+**Więcej sposobów rozpoczęcia** zawiera bibliotekę i import JSON. Zalecana **Akcja wyspy** i samodzielny kreator pozwalają wybrać rodzaj lub polecenie. Starsze dedykowane bloki zachowują swój ustalony wybór. **Opcje** grupują wygląd, interakcje i czas życia.
 Polecenia prowadzą od razu do **Eksportu**. Dotknij dowolnego etapu na pasku kroków,
 aby od razu do niego przejść, lub użyj przycisków **Wstecz** i **Dalej**. Systemowy przycisk lub gest Wstecz także wraca do poprzedniego etapu (polecenia pomijają Opcje). Dopiero w Podstawach wraca do wyspy albo opuszcza edytor Taskera. Dane formularza
 pozostają zapisane, a eksport i test nadal wymagają poprawnych pól. Wybór rodzaju pokazuje

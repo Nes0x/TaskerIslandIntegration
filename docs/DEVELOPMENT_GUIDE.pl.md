@@ -25,6 +25,12 @@ Na urządzeniu zatwierdź dostęp w Essentials. Wyślij z kreatora szablon Brief
 Sprawdź odbiór TAPPED w Taskerze, w tym identyfikator przycisku i wartość. Powtórz po aktualizacji
 bez odinstalowania aplikacji. Sprawdź też cofnięcie dostępu i zachowanie po wygaśnięciu wpisu.
 
+## Kontrakty Taskera i kreatora w 1.3.0
+
+TaskerBlock definiuje stabilne aktywności edytorów; IslandAction korzysta z kreatora ze swobodnym wyborem rodzaju, a IslandQuery używa IslandQueryType. AnyEvent zachowuje tożsamość aktywności i dodaje opcjonalny event_filter. PluginProtocol stosuje ten filtr wyłącznie w AnyEvent, a następnie filtry rodzaju, klucza i identyfikatora. Zachowaj ograniczenie starszych zdarzeń dotknięcia i przytrzymania do pigułek oraz konfiguracje AnyEvent bez filtra. PluginIcons i BuilderPresentation udostępniają ikony i tłumaczenia wyłącznie do prezentacji; nie zapisuj etykiet w JSON ani pakietach. AppAppearance dostarcza wspólną kolorystykę aplikacji i wtyczki, niezależną od treści wyspy.
+
+Przy zmianach sprawdzaj nowe i starsze konfiguracje w PluginProtocolTest oraz nawigację etapów i etykiety w BuilderUiTest, MaterialUiTest i EnglishUiTest. Zachowaj publiczny kontrakt i ścieżki manifestu.
+
 ## Aktualizacja SDK
 
 Porównaj moduły island-sdk i island-sdk-compose ze wskazaną w README rewizją.
@@ -60,8 +66,7 @@ używa oddzielnego prywatnego pliku preferencji. BuilderRecovery przechowuje obr
 stanu aktywności. TaskerFields oddziela zmienne od struktury JSON w wersjonowanych pakietach.
 PluginProtocol sprawdza wynik po podstawieniu. Rozszerzając schemat, zachowaj testy starych pakietów.
 
-Porównaj w Essentials oryginał c7e06c93b z SDK 96c3ede28 w RemoteItemMapper, PayloadValidator
-i IslandPayload. Uruchom lokalnie lekki walidator projektu. Stosuj [AGENTS.md](../AGENTS.md) dla testów ukierunkowanych i końcowego CI PR. Przed scaleniem zapewnij pokrycie testami debug, kompilacją i właściwym lint; brakujące kontrole wykonaj lokalnie lub w CI build-only, bez dublowania. BuilderRulesTest
+Porównaj bieżącą i proponowaną rewizję SDK według config/essentials-sdk.toml, zwłaszcza RemoteItemMapper, PayloadValidator i IslandPayload. Uruchom lokalnie lekki walidator projektu. Stosuj [AGENTS.md](../AGENTS.md) dla testów ukierunkowanych i końcowego CI PR. Przed scaleniem zapewnij pokrycie testami debug, kompilacją i właściwym lint; brakujące kontrole wykonaj lokalnie lub w CI build-only, bez dublowania. BuilderRulesTest
 sprawdza zależności, a BuilderMatrixTest pary rodzaju i pola dla różnych hostów.
 BuilderIntegrationTest sprawdza zapis i Taskera. BuilderUiTest obejmuje edytor z ustalonym
 rodzajem, schowek i obsługę stron na małym ekranie. BriefInteractionTest używa obu dróg

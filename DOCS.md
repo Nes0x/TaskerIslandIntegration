@@ -215,11 +215,44 @@ The tested host does not propagate light and dark mode changes in HostInfo.
 
 [SDK documentation](https://github.com/Nes0x/essentials/blob/96c3ede281758291ae8643021f9a0df7106b1e42/docs/ISLAND_PROVIDERS.md) · [Host implementation](https://github.com/Nes0x/essentials/tree/96c3ede281758291ae8643021f9a0df7106b1e42/app/src/main/java/com/sameerasw/essentials/island/remote)
 
+## Tasker plugin 1.3
+
+Use **Island action (recommended)** to create or update a pill, Brief card, audio attachment or switch, or choose Command to control existing entries. Use **Get information (recommended)** to query installation, connection, version, fork identity, active entry or active entry keys. **Custom JSON** and the four profile states remain separate.
+
+In **Profile → Event → Plugin → TaskerIslandIntegration → Island event (recommended)** choose an event type. Kind, key and ID are optional exact-match filters; blank matches any value. The event type selector matches one event, or all forwarded events if Any event is selected. Event delivery depends on the configured actions and host support.
+
+| Event in Tasker | Gesture value | Meaning |
+| --- | --- | --- |
+| Any event | — | Every forwarded event matching the filters. |
+| Tap | `tap` | Forwarded tap; configure the tap action to send an event. |
+| Long press | `long` | Forwarded long press; host behavior can take precedence. |
+| Tap on view background | `expanded_tap` | Tap on custom content background. |
+| Open request from Essentials | `open` | Delegated open action, not appearance of a view. |
+| Button pressed | `button` | Button sends its ID and configured value. |
+| Text submitted | `input` | Submitted text is returned as the event value. |
+| Page changed | `page` | Page navigation; value is the one-based page number. |
+| Switch changed | `option` | Switch state changed. |
+| View appeared | `shown` | View created; may recur on recreation. |
+| View disappeared | `hidden` | View disposed; not necessarily entry removal. |
+| Dismissed by gesture | `dismiss` | Gesture dismissal on a compatible fork; entry may remain saved. |
+| View timed out | `timeout` | Expanded timer elapsed on a compatible fork; entry may remain saved. |
+| Entry expired | `expire` | Saved entry expired and was removed. |
+
+### Updating existing profiles
+
+1. Back up your Tasker profiles before installing the update over the existing app.
+2. Keep existing working actions, queries and events. Their Android component names, stored configurations and result variables are preserved. Legacy blocks are labelled and recommend the new alternatives.
+3. For an optional migration, create a replacement in a copy of the task or profile, transfer component settings or filters, and test it before disabling the old block. Do not leave both matching event profiles enabled unless both tasks should run.
+4. An existing Any island event profile becomes Island event with no event-type filter unless you explicitly select one. The legacy Pill tapped and Pill long pressed blocks only match pills; set kind to Pill when reproducing that behavior in the unified event.
+5. For new query actions, select the query before using its result variable. The unified event returns the same six variables as before: %ti_kind, %ti_key, %ti_gesture, %ti_id, %ti_value and %ti_data. See the [Tasker variable reference](README.md#tasker-plugin).
+
+The localized action and event labels do not change the Send Intent JSON keys, values or callback broadcast contract. In the builder, Send event corresponds to callback; a visible view is not the same thing as a saved active entry.
+
 ## Interactive builder
 
 In **Basics**, choose a template to get started, then select a component, enter a unique key and
 fill in the primary content. **More ways to start** contains the library and JSON import.
-Plugin editors lock the component or command to the selected block. **Options** groups appearance,
+The recommended **Island action** and standalone builder let you choose the component or command. Legacy dedicated blocks retain their original selection. **Options** groups appearance,
 interactions and lifetime. Commands go straight to **Export**. Tap any step in the step bar
 to jump directly to it, or use **Back** and **Next**. Android system Back also returns to the previous applicable step (commands skip Options); on Basics, Back returns to the island or leaves the Tasker editor. Your draft is retained and export and live
 testing still require valid fields. The component picker explains each type and displays an icon.
