@@ -2,6 +2,8 @@
 
 ## English
 
+For Codex Cloud, use a dedicated environment with this repository only. From its actual checkout directory run `bash scripts/codex-install.sh`. The installer uses the same verified-download bootstrap as Essentials (Corretto 21 and Android CLI), sets workspace-local paths, prepares a separate checkout of the exact SDK pin, and warms Gradle with two workers, Kotlin in-process and --build-cache. Before direct Gradle calls source scripts/codex-env.sh; it exports the SDK directory via ORG_GRADLE_PROJECT_essentialsDir. Keep the standard package domains enabled, including dl.google.com and Maven Central; allow corretto.aws and github.com if required for the pinned SDK checkout. Review Android SDK terms before accepting licenses. Test offline once in a new session, not on every startup; Robolectric may require extra cached artifacts. Do not publish until verification succeeds.
+
 Create a private reusable Codex Cloud environment for this repository. Provide JDK 21, Python 3, Git and Android command-line tools; set JAVA_HOME, PATH and ANDROID_HOME consistently. Review required Android SDK licenses before accepting them. Run the install script from the repository root:
 
 ```bash
@@ -20,6 +22,8 @@ bash scripts/verify.sh full --offline
 Use the static mode for documentation-only work only when allowed by AGENTS.md; retain all mandatory checks. Use tests for code changes and full for build verification; offline is a cache diagnostic, not a guarantee of build success. Evaluate --build-cache with repeated builds before enabling it by default. Configuration cache remains opt-in until validated. Report real results separately from device and CI checks. No signing secrets or releases are needed. Publish the tested environment in Codex Cloud and republish after changes to required tools or dependencies. The repository alone cannot publish the environment.
 
 ## Polski
+
+Dla Codex Cloud użyj osobnego środowiska zawierającego wyłącznie to repozytorium. Z rzeczywistego katalogu repozytorium uruchom `bash scripts/codex-install.sh`. Instalator wykorzystuje mechanizm pobierania z kontrolą sum z Essentials (Corretto 21 i Android CLI), ustawia ścieżki w workspace, przygotowuje osobny klon dokładnej rewizji SDK i rozgrzewa Gradle z dwoma workerami, Kotlinem w procesie Gradle i --build-cache. Przed bezpośrednim Gradle wczytaj scripts/codex-env.sh; eksportuje ścieżkę SDK przez ORG_GRADLE_PROJECT_essentialsDir. Zachowaj domeny pakietów, m.in. dl.google.com i Maven Central; zezwól na corretto.aws i github.com, jeśli wymagane do pobrania SDK. Przejrzyj warunki Android SDK przed akceptacją. Test offline wykonaj kontrolnie raz w nowej sesji, nie przy każdym starcie; Robolectric może wymagać dodatkowych artefaktów w cache. Nie publikuj środowiska przed weryfikacją.
 
 Utwórz prywatne środowisko Codex Cloud dla tego repozytorium. Zapewnij JDK 21, Python 3, Git i narzędzia wiersza poleceń Android SDK; ustaw JAVA_HOME, PATH oraz ANDROID_HOME. Przejrzyj wymagane licencje SDK przed ich akceptacją. W katalogu głównym uruchom:
 
