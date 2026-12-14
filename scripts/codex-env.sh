@@ -2,8 +2,7 @@
 codex_repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 if [[ "$codex_repo_root" == /workspace/* && -w /workspace ]]; then
     # Keep a dedicated, revision-specific checkout; do not reset another repository.
-    sdk_pin=$(sed -nE 's/^git -C \.\.\/essentials checkout --detach ([0-9a-f]{40})[[:space:]]*$/\1/p' "$codex_repo_root/README.md")
-    [[ "$sdk_pin" =~ ^[0-9a-f]{40}$ ]] || { echo "Invalid SDK pin in README.md" >&2; return 1; }
+    sdk_pin=$(python3 "$codex_repo_root/scripts/sdk_revision.py") || return 1
     export ESSENTIALS_DIR="${ESSENTIALS_DIR:-/workspace/tasker-essentials-$sdk_pin}"
     export ORG_GRADLE_PROJECT_essentialsDir="$ESSENTIALS_DIR"
     export GRADLE_USER_HOME="${GRADLE_USER_HOME:-/workspace/.gradle}"

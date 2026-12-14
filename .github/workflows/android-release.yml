@@ -2,20 +2,8 @@ name: TaskerIslandIntegration · Android CI & Release APK
 run-name: Android CI / Release APK · build ${{ github.run_number }} · ${{ github.ref_name }}
 
 on:
-  push:
-    branches: [develop]
-    paths:
-      - 'app/**'
-      - 'gradle/**'
-      - '.github/workflows/android-release.yml'
-      - '*.gradle.kts'
-      - 'gradle.properties'
-      - 'gradlew'
-      - 'gradlew.bat'
-      - 'scripts/check_release_hygiene.py'
-      - 'scripts/test_emulator.sh'
   pull_request:
-    branches: [main, develop]
+    branches: [main]
     paths:
       - 'app/**'
       - 'gradle/**'
@@ -24,7 +12,8 @@ on:
       - 'gradlew'
       - 'gradlew.bat'
       - 'scripts/**'
-      - '.github/workflows/**'
+      - '.github/workflows/android-release.yml'
+      - 'config/**'
   workflow_dispatch:
     inputs:
       release_mode:
@@ -81,12 +70,18 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
+      - &read-sdk-pin
+        name: Read pinned Essentials SDK revision
+        id: sdk-pin
+        working-directory: TaskerIslandIntegration
+        run: echo "revision=$(python3 scripts/sdk_revision.py)" >> "$GITHUB_OUTPUT"
+
       - &checkout-sdk
         name: Check out Essentials SDK
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Nes0x/essentials
-          ref: 96c3ede281758291ae8643021f9a0df7106b1e42
+          ref: ${{ steps.sdk-pin.outputs.revision }}
           path: essentials
           persist-credentials: false
 
@@ -170,6 +165,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - *checkout-plugin
+      - *read-sdk-pin
       - *checkout-sdk
       - *java
       - *wrapper
