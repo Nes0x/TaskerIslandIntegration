@@ -3,7 +3,7 @@ run-name: Android CI / Release APK · build ${{ github.run_number }} · ${{ gith
 
 on:
   push:
-    branches: [main]
+    branches: [develop]
     paths:
       - 'app/**'
       - 'gradle/**'
@@ -15,7 +15,7 @@ on:
       - 'scripts/check_release_hygiene.py'
       - 'scripts/test_emulator.sh'
   pull_request:
-    branches: [main]
+    branches: [main, develop]
     paths:
       - 'app/**'
       - 'gradle/**'

@@ -247,7 +247,7 @@ Aktualizacja istniejącej instalacji wymaga tego samego identyfikatora pakietu i
 
 ### APK Release z GitHub Actions
 
-Workflow **TaskerIslandIntegration · Android CI & Release APK** uruchamia testy jednostkowe przed kompilacją. Po zmianach aplikacji lub konfiguracji Gradle na `main` kompiluje i testuje bez publikacji. Ręczne uruchomienie na main domyślnie buduje i podpisuje APK bez publikacji (build). Po przeglądzie wybierz draft, prerelease lub stable. Opublikowane wydania nie są zastępowane. Zobacz [zasady wydawania](docs/RELEASING.md). Zmiany samej dokumentacji nie uruchamiają tego workflow.
+Workflow **TaskerIslandIntegration · Android CI & Release APK** uruchamia testy jednostkowe i kompiluje release. PR z kodem i push na `develop` kompilują i testują bez publikacji; push na `main` nie uruchamia kompilacji Androida. Ręczne uruchomienie na main domyślnie buduje i podpisuje APK bez publikacji (build). Po przeglądzie wybierz draft, prerelease lub stable. Opublikowane wydania nie są zastępowane. Zobacz [zasady wydawania](docs/RELEASING.md). Zmiany samej dokumentacji nie uruchamiają tego workflow.
 
 Wersja 1.0 ma tag `v1.0`, plik `TaskerIslandIntegration-1.0.apk` i minimalny kod wersji 1.
 
@@ -258,8 +258,7 @@ wdrożeniowe do `main`. Ustaw w nim `ANDROID_RELEASE_KEYSTORE_BASE64`,
 `ANDROID_RELEASE_KEYSTORE_PASSWORD` oraz `ANDROID_RELEASE_CERT_SHA256` (oczekiwany odcisk
 SHA-256 certyfikatu). Zachowaj poprzedni klucz, jeśli APK ma aktualizować istniejącą instalację.
 Klucz musi mieć alias `key` i to samo hasło co magazyn. Pull requesty zawsze budują wariant
-bez podpisu. Na `main` brak wszystkich danych podpisu daje niepodpisany artefakt; częściowa
-konfiguracja lub niezgodny odcisk przerywa workflow. Zmienna `VERSION_CODE` pozwala nadać
+bez podpisu. Ręczne wydanie na `main` wymaga danych podpisu; ich brak lub niezgodny odcisk przerywa workflow. Zmienna `VERSION_CODE` pozwala nadać
 kolejny kod wersji.
 
 ## Licencja i kod źródłowy

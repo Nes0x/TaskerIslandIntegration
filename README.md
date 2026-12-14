@@ -246,8 +246,7 @@ before changing keys and approve access again after reinstalling.
 
 ### GitHub Actions releases
 
-**TaskerIslandIntegration · Android CI & Release APK** runs debug unit tests before building. App and Gradle
-changes on main build and test without publishing. Manually run the workflow on main in build mode (default) to sign without publishing, or explicitly select draft, prerelease or stable after review. Published releases are never replaced. See [release policy](docs/RELEASING.md). Documentation changes alone do not trigger this workflow.
+**TaskerIslandIntegration · Android CI & Release APK** runs debug unit tests and release compilation. Code pull requests and develop pushes build and test without publishing; main pushes do not start an Android build. Manually run the workflow on main in build mode (default) to sign without publishing, or explicitly select draft, prerelease or stable after review. Published releases are never replaced. See [release policy](docs/RELEASING.md). Documentation changes alone do not trigger this workflow.
 Version 1.0 uses tag `v1.0`, file `TaskerIslandIntegration-1.0.apk` and a minimum version code of 1.
 For later prereleases, build 42 of version 1.0 uses tag `v1.0-build.42` and file
 `TaskerIslandIntegration-1.0-build.42.apk`. The notes include the commit and SHA-256.
@@ -257,9 +256,7 @@ The Actions run number is independent of `VERSION_CODE`.
 Configure the `android-release` environment with required reviewers and restrict its deployment
 branches to `main`. Set `ANDROID_RELEASE_KEYSTORE_BASE64`, `ANDROID_RELEASE_KEYSTORE_PASSWORD`
 and `ANDROID_RELEASE_CERT_SHA256` there (the expected SHA-256 certificate fingerprint).
-Keep the previous key for updates. Pull requests with code changes build unsigned APKs. Documentation-only changes use the separate documentation workflow. Main also builds
-unsigned APKs when all signing values are absent; partial configuration or a fingerprint mismatch
-fails. You can set the `VERSION_CODE` variable and run the workflow manually on main.
+Keep the previous key for updates. Pull requests with code changes build unsigned APKs. Documentation-only changes use the separate documentation workflow. Manual release builds on main require the existing signing configuration; missing values or a fingerprint mismatch fail. You can set the `VERSION_CODE` variable and run the workflow manually on main.
 
 ## License and source
 
