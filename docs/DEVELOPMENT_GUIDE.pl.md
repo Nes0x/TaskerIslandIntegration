@@ -106,3 +106,5 @@ nazwy rzeczownikowe (`IslandConfiguration`, `BuilderRow`), operacjom czasownikow
 (`fieldName`, `fieldValue`, `builderState`). W nazwach czasu trwania i wymiarów podawaj
 jednostki. Zachowuj standardowe nazwy formatów, takie jak JSON. Nie zmieniaj nazw
 komponentów Androida, metod wymaganych przez SDK, zmiennych Taskera, kluczy JSON ani kluczy ustawień.
+
+CI najpierw używa standardowego adresu Maven Central, aby zachować tożsamość cache Gradle. Przy rozpoznanym przejściowym błędzie zależności `scripts/ci_gradle.py` przełącza na udokumentowane lustro Maven Central w Google Cloud, także dla pobrań Robolectric, a potem wykonuje ostatnią próbę pod pierwotnym adresem. Kompilacje Release i Debug korzystają z tej samej polityki. Cache wewnętrznych PR jest ograniczony do ich gałęzi scalania; zewnętrzne forki mają tylko odczyt. Rzeczywiste błędy kompilacji i testów nie są ponawiane. Zaplanowana kontrola kompatybilności uzupełnia cache głównej gałęzi bez publikowania.

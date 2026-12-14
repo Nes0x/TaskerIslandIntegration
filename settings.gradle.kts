@@ -1,8 +1,19 @@
 pluginManagement {
-    repositories { google(); mavenCentral(); gradlePluginPortal() }
+    repositories {
+        google()
+        maven {
+            url = uri(if (System.getenv("CI_MAVEN_MIRROR") == "1") "https://maven-central.storage-download.googleapis.com/maven2/" else "https://repo.maven.apache.org/maven2/")
+        }
+        gradlePluginPortal()
+    }
 }
 dependencyResolutionManagement {
-    repositories { google(); mavenCentral() }
+    repositories {
+        google()
+        maven {
+            url = uri(if (System.getenv("CI_MAVEN_MIRROR") == "1") "https://maven-central.storage-download.googleapis.com/maven2/" else "https://repo.maven.apache.org/maven2/")
+        }
+    }
 }
 rootProject.name = "TaskerIslandIntegration"
 include(":app")
