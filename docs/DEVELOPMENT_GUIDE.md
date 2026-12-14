@@ -98,3 +98,5 @@ Use Kotlin conventions and spell out the purpose of each name. Use nouns for typ
 and meaningful parameter names (`fieldName`, `fieldValue`, `builderState`). Include units
 in durations and dimensions. Keep established format names such as JSON. Preserve Android
 component names, SDK overrides, Tasker variables, JSON keys and persisted preference keys.
+
+CI uses the normal Maven Central endpoint first to retain Gradle's cache identity. For recognized transient dependency failures, `scripts/ci_gradle.py` switches to the documented Google Cloud Maven Central mirror, including Robolectric downloads, then makes one final attempt at the original endpoint. Release and debug builds share this policy. Internal PR cache writes are scoped to their merge refs; external forks are read-only. Actual compile/test failures are not retried. The scheduled compatibility run populates the default-branch cache without publishing.
