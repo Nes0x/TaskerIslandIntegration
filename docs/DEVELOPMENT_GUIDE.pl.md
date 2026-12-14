@@ -59,7 +59,7 @@ stanu aktywności. TaskerFields oddziela zmienne od struktury JSON w wersjonowan
 PluginProtocol sprawdza wynik po podstawieniu. Rozszerzając schemat, zachowaj testy starych pakietów.
 
 Porównaj w Essentials oryginał c7e06c93b z SDK 96c3ede28 w RemoteItemMapper, PayloadValidator
-i IslandPayload. Uruchom kontrolę projektu, testy debug, kompilację i lint. BuilderRulesTest
+i IslandPayload. Uruchom lokalnie lekki walidator projektu. Stosuj [AGENTS.md](../AGENTS.md) dla testów ukierunkowanych i końcowego CI PR. Przed scaleniem zapewnij pokrycie testami debug, kompilacją i właściwym lint; brakujące kontrole wykonaj lokalnie lub w CI build-only, bez dublowania. BuilderRulesTest
 sprawdza zależności, a BuilderMatrixTest pary rodzaju i pola dla różnych hostów.
 BuilderIntegrationTest sprawdza zapis i Taskera. BuilderUiTest obejmuje edytor z ustalonym
 rodzajem, schowek i obsługę stron na małym ekranie. BriefInteractionTest używa obu dróg
