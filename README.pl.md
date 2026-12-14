@@ -229,7 +229,7 @@ Wymagane są JDK 21, Android SDK Platform 37.1 i Build-Tools 36.0.0. Umieść re
 
 ```sh
 git clone https://github.com/Nes0x/essentials.git ../essentials
-git -C ../essentials checkout --detach 96c3ede281758291ae8643021f9a0df7106b1e42
+git -C ../essentials checkout --detach f36b8da97bd64a51fd5eada2ac8f703ecb0eebc6
 ./gradlew :app:testDebugUnitTest :app:assembleDebug
 ```
 
