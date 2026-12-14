@@ -17,9 +17,9 @@ android {
         applicationId = "pl.nes0x.taskerislandintergration"
         minSdk = 30
         targetSdk = 35
-        val releaseCode = 3
+        val releaseCode = 4
         versionCode = (System.getenv("VERSION_CODE")?.toInt() ?: releaseCode).coerceAtLeast(releaseCode)
-        versionName = "1.1.0"
+        versionName = "1.2.0"
     }
     if (releaseKeystore != null) {
         signingConfigs.create("release") {

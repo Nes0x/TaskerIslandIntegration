@@ -205,12 +205,14 @@ Porównanie dotyczy kontraktu SDK i implementacji hosta z Essentials `96c3ede`, 
 
 ## Interaktywny kreator
 
-W **Podstawach** wybierz rodzaj, wpisz unikalny klucz i główną treść. Wtyczka blokuje rodzaj
-lub polecenie zgodnie z wybranym blokiem. W **Opcjach** ustaw wygląd, interakcje i czas życia.
-Polecenia prowadzą od razu do **Eksportu**. **Podgląd na żywo** to symulacja. Układ telefonu,
-kolejność hosta, zegary i stan odtwarzacza mogą dać inny wynik.
-Wysłanie po potwierdzeniu naprawdę zmienia wpisy, także przez zastąpienie, wyparcie lub
-usunięcie. Do testów używaj osobnych kluczy. Testy ze zmiennymi uruchamiaj w Taskerze.
+W **Podstawach** zacznij od szablonu, wybierz rodzaj, wpisz unikalny klucz i główną treść.
+**Więcej sposobów rozpoczęcia** zawiera bibliotekę i import JSON. Wtyczka blokuje rodzaj
+lub polecenie zgodnie z wybranym blokiem. **Opcje** grupują wygląd, interakcje i czas życia.
+Polecenia prowadzą od razu do **Eksportu**. Wskaźnik pokazuje bieżący krok, a przycisk
+**Wstecz** pozwala poprawić wcześniejsze ustawienia. Przybliżony podgląd jest dostępny pod
+formularzem. Ekran eksportu pokazuje końcowy podgląd, uwagi, zdarzenia Taskera i JSON.
+Wysłanie testu po potwierdzeniu naprawdę zmienia wpisy, także przez zastąpienie, wyparcie
+lub usunięcie. Do testów używaj osobnych kluczy. Testy ze zmiennymi uruchamiaj w Taskerze.
 
 **Biblioteka** przechowuje niezależne lokalne kopie aktywnej konfiguracji. Wpisz nazwę i wybierz
 **Zapisz jako nowy**. Aby zmienić projekt, otwórz go, wprowadź zmiany i wybierz **Aktualizuj**.

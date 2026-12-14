@@ -18,6 +18,7 @@ class BuilderUiTest {
     private fun click(label: String) = ui.onNodeWithText(label).performScrollTo().performClick()
 
     @Test fun pageOffDisablesInteractionsAndCancellingJsonPreservesValues() {
+        click("More ways to start")
         click("Import JSON")
         ui.onNodeWithText("JSON / json:").performTextReplacement("""{"kind":"brief","title":"Report","page":false}""")
         ui.onNodeWithText("Import").performClick()
@@ -34,6 +35,7 @@ class BuilderUiTest {
     }
 
     @Test fun libraryReopensAfterSavingAndRecreatingEditor() {
+        click("More ways to start")
         click("Library")
         ui.onNodeWithText("Project name").performTextInput("Morning")
         ui.onNodeWithText("Save as new").performClick()
@@ -57,11 +59,23 @@ class BuilderUiTest {
         ui.onNodeWithText("#1 ·", substring = true).assertExists()
     }
 
+    @Test fun wizardShowsProgressAndKeepsLiveTestInReview() {
+        ui.onNodeWithText("Step 1 of 3 · Basics").assertExists()
+        ui.onNodeWithText("Send current item to the island").assertDoesNotExist()
+        ui.onNodeWithText("Next: options").performClick()
+        ui.onNodeWithText("Step 2 of 3 · Options").assertExists()
+        ui.onNodeWithText("Send current item to the island").assertDoesNotExist()
+        ui.onNodeWithText("Next: export").performClick()
+        ui.onNodeWithText("Step 3 of 3 · Export").assertExists()
+        ui.onNodeWithText("Send test to island").assertExists()
+    }
+
     @Test fun clipboardRoundTrip() {
         val clip = ui.activity.getSystemService(android.content.ClipboardManager::class.java)
         ui.runOnIdle {
             clip.setPrimaryClip(android.content.ClipData.newPlainText("test", """json:{"kind":"brief","title":"Café ☕"}"""))
         }
+        click("More ways to start")
         click("Import JSON")
         ui.onNodeWithText("Paste").performClick()
         ui.onNodeWithText("Import").performClick()

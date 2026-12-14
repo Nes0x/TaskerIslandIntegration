@@ -38,6 +38,8 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
     val canExport = errors.isEmpty() && builderState.unsupported.isEmpty()
     val steps = if (builderState.mode == "action") listOf(0, 2) else listOf(0, 1, 2)
     val nextStep = steps.getOrNull(steps.indexOf(builderState.step) + 1)
+    val stepPosition = steps.indexOf(builderState.step).coerceAtLeast(0)
+    val stepProgress = (stepPosition + 1).toFloat() / steps.size
     val nextLabel = when (nextStep) {
         1 -> localizedText("Dalej: opcje", "Next: options")
         2 -> localizedText("Dalej: eksport", "Next: export")
@@ -100,23 +102,15 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
         },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
-            Button(
-                enabled = canTest,
-                onClick = { dialog = "confirm" },
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Text(localizedText("Wyślij aktualny element na wyspę", "Send current item to the island"))
-            }
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
-                steps.forEachIndexed { position, index ->
-                    val label = builderSteps[index]
-                    SegmentedButton(
-                        selected = builderState.step == index,
-                        onClick = { goTo(index) },
-                        shape = SegmentedButtonDefaults.itemShape(position, steps.size),
-                        icon = {},
-                    ) { Text(label, maxLines = 1) }
-                }
+                Text(
+                    localizedText("Krok ${stepPosition + 1} z ${steps.size} · ${builderSteps[builderState.step]}", "Step ${stepPosition + 1} of ${steps.size} · ${builderSteps[builderState.step]}"),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                LinearProgressIndicator(progress = { stepProgress }, modifier = Modifier.fillMaxWidth())
             }
             Column(
                 Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(16.dp),
@@ -129,9 +123,6 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                     Text(localizedText("Eksport i test pominą pola niedostępne w tym hoście. Oryginał pozostaje w formularzu.",
                         "Export and test skip unsupported fields. The original values remain in the form."))
                 }
-                if (configuration.values.any { it.dynamic() }) {
-                    Text(localizedText("Test ze zmiennymi uruchom w Taskerze.", "Run tests with variables in Tasker."))
-                }
                 if (builderState.unsupported.isNotEmpty()) {
                     Text(localizedText("Nieobsługiwane pola", "Unsupported fields") + " · " + builderState.unsupported.joinToString())
                     if (builderState.rejectedSource != null) {
@@ -141,20 +132,16 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                     }
                 }
                 errors.forEach { Text(it, color = MaterialTheme.colorScheme.error) }
-                if (builderState.step != 2) {
-                    ExpandablePanel(localizedText("Podgląd na żywo · przybliżony", "Live preview · approximate")) {
-                        ComponentPreview(builderState.mode, configuration, true)
-                    }
-                    val notes = builderState.warnings(IslandStore.allowOpen(context))
-                    if (notes.isNotEmpty()) ExpandablePanel(localizedText("Uwagi", "Warnings") + " (${notes.size})") {
-                        notes.forEach { Text(it) }
-                    }
-                }
                 when (builderState.step) {
                     0 -> BuilderBasics(builderState, rules, command, locked = locked, onSelect = { dialog = it })
                     1 -> BuilderOptions(builderState, rules)
                     2 -> BuilderExport(builderState, rules, configuration, configurationJson.toString(2), canExport, canTest, onSave != null, onJsonCopy = { copy(extra = false) }) {
                         dialog = "confirm"
+                    }
+                }
+                if (builderState.step != 2) {
+                    ExpandablePanel(localizedText("Podgląd na żywo · przybliżony", "Live preview · approximate")) {
+                        ComponentPreview(builderState.mode, configuration, true)
                     }
                 }
             }
@@ -214,10 +201,18 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, comma
     } else {
         Text(localizedText("Pola przyjmują zmienne Taskera, np. %BATT.", "Fields accept Tasker variables such as %BATT."))
     }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (!locked) OutlinedButton(onClick = { onSelect("templates") }) { Text(localizedText("Wybierz szablon", "Choose a template")) }
-        OutlinedButton(onClick = { onSelect("library") }) { Text(localizedText("Biblioteka", "Library")) }
-        OutlinedButton(onClick = { onSelect("import") }) { Text(localizedText("Importuj JSON", "Import JSON")) }
+    if (!locked) {
+        Button(onClick = { onSelect("templates") }, modifier = Modifier.fillMaxWidth()) {
+            Text(localizedText("Zacznij od szablonu", "Start with a template"))
+        }
+    }
+    ExpandablePanel(localizedText("Więcej sposobów rozpoczęcia", "More ways to start")) {
+        OutlinedButton(onClick = { onSelect("library") }, modifier = Modifier.fillMaxWidth()) {
+            Text(localizedText("Biblioteka", "Library"))
+        }
+        OutlinedButton(onClick = { onSelect("import") }, modifier = Modifier.fillMaxWidth()) {
+            Text(localizedText("Importuj JSON", "Import JSON"))
+        }
     }
     if (command != null) Text(command, style = MaterialTheme.typography.titleMedium)
     OutlinedCard(Modifier.fillMaxWidth()) {
