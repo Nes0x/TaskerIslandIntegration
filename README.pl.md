@@ -106,7 +106,7 @@ Aplikacja korzysta z języka Androida, a dla pozostałych języków domyślny je
 
 Nie potrzebujesz osobnej akcji Send Intent. Przycisk testowy używa wpisanego tekstu; Tasker podstawia zmienne podczas wykonywania zadania.
 
-**Dodaj interakcję:** utwórz profil **Zdarzenie → Plugin → TaskerIslandIntegration → Dotknięcie pigułki** i ustaw klucz `battery`. Powiąż zadanie z akcją **Alert → Flash** z tekstem `%ti_key %ti_gesture`. Dotknij pigułki, aby wywołać zadanie, gdy host przekaże gest.
+**Dodaj interakcję:** utwórz profil **Zdarzenie → Plugin → TaskerIslandIntegration → Zdarzenie wyspy (zalecane)**, wybierz **Dotknięcie elementu**, rodzaj Pigułka i klucz `battery`. Powiąż zadanie z akcją **Alert → Flash** z tekstem `%ti_key %ti_gesture`. Dotknij pigułki, aby wywołać zadanie, gdy host przekaże gest.
 
 ### Dostępne bloki Taskera
 
@@ -114,7 +114,7 @@ Nie potrzebujesz osobnej akcji Send Intent. Przycisk testowy używa wpisanego te
 | --- | --- |
 | Akcja | Utworzenie/aktualizacja pigułki, karty Brief, dodatku audio lub przełącznika; rozwinięcie, zwinięcie, pokazanie linii, usuwanie, czyszczenie, pakiet, własny JSON |
 | Zapytania w akcjach | Instalacja, połączenie, wersja Essentials, fork, aktywny wpis lub lista aktywnych wpisów |
-| Profil → Zdarzenie → Plugin | Dotknięcie/przytrzymanie pigułki, przycisk, wysłanie tekstu, rozwinięcie, zwinięcie, zamknięcie gestem, wygaśnięcie, zmiana strony lub przełącznika, upływ czasu albo dowolne zdarzenie wyspy |
+| Profil → Zdarzenie → Plugin | Zdarzenie wyspy (zalecane): wybierz rodzaj zdarzenia i opcjonalne filtry elementu |
 | Profil → Stan → Plugin | Zainstalowane Essentials, połączenie, zainstalowany fork Nes0x, aktywny wpis |
 
 <details>
@@ -138,7 +138,7 @@ Nie potrzebujesz osobnej akcji Send Intent. Przycisk testowy używa wpisanego te
 | `%ti_active` | Czy wpis jest zapisany i nie wygasł |
 | `%ti_items()` | Klucze zapisanych i niewygasłych wpisów |
 
-Wyniki logiczne mają wartość `true` lub `false`. Aktywny wpis nie musi być widoczny. Wybierz rodzaj, aby ograniczyć zapytanie lub rozróżnić identyczne klucze. Puste filtry zdarzeń pasują do każdego zdarzenia wybranego typu; może pasować kilka profili. Zdarzenia są krótkotrwałe i wymagają działającego Taskera.
+Wyniki logiczne mają wartość `true` lub `false`. Aktywny wpis nie musi być widoczny. Wybierz rodzaj, aby ograniczyć zapytanie lub rozróżnić identyczne klucze. W Zdarzeniu wyspy wybierz rodzaj zdarzenia lub pozostaw Dowolne zdarzenie. Puste filtry elementu pasują do dowolnego elementu; może pasować kilka profili. Starsze bloki są oznaczone dopiskiem (starsze) i nadal działają, także zapisane profile Dowolne zdarzenie wyspy. Nie duplikuj istniejącego profilu, chyba że chcesz uruchamiać oba zadania. Zdarzenia są krótkotrwałe i wymagają działającego Taskera.
 
 Czyszczenie bez rodzaju usuwa wszystkie wpisy. Pakiet przyjmuje tablicę JSON, a własny JSON przyjmuje obiekt. Nowe konfiguracje wtyczki podstawiają osobno teksty zagnieżdżone w JSON.
 

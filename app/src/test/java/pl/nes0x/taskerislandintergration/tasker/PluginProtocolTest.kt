@@ -110,6 +110,35 @@ class PluginProtocolTest {
         }
     }
 
+    @Test fun unifiedEventFiltersPreserveLegacyProfilesAndOutputs() {
+        for (filter in IslandEventFilter.entries.filter { it != IslandEventFilter.Any }) {
+            PluginProtocol.emit(application, "brief", "a", filter.gesture, "ok", "1", "payload")
+            val request = shadowOf(application).broadcastIntents.last {
+                it.getStringExtra(TaskerPluginConstants.EXTRA_ACTIVITY) == TaskerBlock.AnyEvent.activity
+            }
+            fun query(block: TaskerBlock, vararg fields: Pair<String, String>) =
+                PluginProtocol.execute(application, config(block, *fields).putExtras(request))
+            val old = query(TaskerBlock.AnyEvent)
+            assertNotNull(old)
+            val selected = query(TaskerBlock.AnyEvent, IslandEventFilter.FIELD to filter.gesture,
+                "kind" to "brief", "key" to "a", "id" to "ok")
+            assertEquals(old!!.keySet(), selected?.keySet())
+            assertEquals(filter.gesture, selected?.getString("%ti_gesture"))
+            assertEquals("payload", selected?.getString("%ti_data"))
+            assertNull(query(TaskerBlock.AnyEvent, IslandEventFilter.FIELD to "unknown"))
+            assertNull(query(TaskerBlock.AnyEvent, IslandEventFilter.FIELD to filter.gesture, "kind" to "item"))
+            assertNull(query(TaskerBlock.AnyEvent, IslandEventFilter.FIELD to filter.gesture, "key" to "other"))
+            assertNull(query(TaskerBlock.AnyEvent, IslandEventFilter.FIELD to filter.gesture, "id" to "other"))
+            if (filter == IslandEventFilter.Tap) assertNull(query(TaskerBlock.Tap))
+        }
+        PluginProtocol.emit(application, "item", "a", "tap", "", "", "")
+        val legacyRequest = shadowOf(application).broadcastIntents.last {
+            it.getStringExtra(TaskerPluginConstants.EXTRA_ACTIVITY) == TaskerBlock.Tap.activity
+        }
+        assertEquals("tap", PluginProtocol.execute(application,
+            config(TaskerBlock.Tap).putExtras(legacyRequest))?.getString("%ti_gesture"))
+    }
+
     @Test fun expiredRequestsAndInvalidConfigurationAreRejected() {
         PluginProtocol.emit(application, "item", "a", "tap", "", "", "")
         val request = shadowOf(application).broadcastIntents.last()

@@ -40,7 +40,12 @@ internal object PluginProtocol {
             else -> emptyList()
         }
         val title = context.getString(block.label)
-        val summary = listOf(title, configuration.stringValue("kind"), configuration.stringValue("key"), configuration.stringValue("id")).filter { it.isNotBlank() }
+        val eventFilter = if (block == TaskerBlock.AnyEvent) {
+            configuration.stringValue(IslandEventFilter.FIELD).takeIf { it.isNotBlank() }?.let { gesture ->
+                IslandEventFilter.fromGesture(gesture)?.let { context.getString(it.label) } ?: gesture
+            }.orEmpty()
+        } else ""
+        val summary = listOf(title, eventFilter, configuration.stringValue("kind"), configuration.stringValue("key"), configuration.stringValue("id")).filter { it.isNotBlank() }
         return Intent().apply {
             putExtra(TaskerPluginConstants.EXTRA_BUNDLE, fields)
             putExtra(TaskerPluginConstants.EXTRA_STRING_BLURB, summary.joinToString(" · ").take(120))
@@ -105,6 +110,11 @@ internal object PluginProtocol {
         val nonce = TaskerPlugin.Event.retrievePassThroughData(intent)?.getString("ti_nonce") ?: return null
         val entry = pending[nonce] ?: return null
         if (SystemClock.elapsedRealtime() - entry.time > 60_000 || !matches(block, entry.fields)) return null
+        // Only the unified block reads this new optional field.
+        if (block == TaskerBlock.AnyEvent) {
+            val filter = configuration.stringValue(IslandEventFilter.FIELD)
+            if (filter.isNotBlank() && filter != entry.fields["gesture"]) return null
+        }
         if (listOf("kind", "key", "id").any { configuration.stringValue(it).isNotBlank() && configuration[it] != entry.fields[it] }) return null
         return Bundle().apply { entry.fields.forEach { (variableName, variableValue) -> putString("%ti_$variableName", variableValue) } }
     }

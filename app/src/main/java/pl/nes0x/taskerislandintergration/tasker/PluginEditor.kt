@@ -11,6 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
@@ -102,13 +103,25 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
     ) {
         Text(androidx.compose.ui.res.stringResource(block.label), style = MaterialTheme.typography.headlineSmall)
         if (event) {
-            Text(localizedText("Puste filtry pasują do każdego zdarzenia tego typu.", "Empty filters match every event of this type."))
-            Text("%ti_kind · %ti_key · %ti_gesture · %ti_id · %ti_value · %ti_data")
+            if (block == TaskerBlock.AnyEvent) {
+                Text(localizedText("Wybierz, kiedy Tasker ma uruchomić zadanie. Możesz odbierać wszystkie zdarzenia albo tylko wybrany rodzaj.",
+                    "Choose when Tasker should run the task. Listen to all events or just one event type."))
+            } else {
+                Text(localizedText("Starszy blok — działa nadal w istniejących profilach. Do nowych profili wybierz Zdarzenie wyspy.",
+                    "Legacy block — existing profiles still work. Use Island event for new profiles."),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Text(localizedText("Zdarzenia zależą od ustawień elementu i obsługi w Essentials. Aby przekazać zdarzenie, wybierz odpowiednią akcję w kreatorze.",
+                "Events depend on the item's configuration and Essentials support. Choose the appropriate callback action in the builder."),
+                style = MaterialTheme.typography.bodySmall)
         } else if (block.type == TaskerBlockType.QUERY || block.type == TaskerBlockType.STATE) {
             Text(if (block == TaskerBlock.Items) "%ti_items()" else "%ti_${block.operation}")
         }
         HorizontalDivider()
         Text(localizedText("Ustawienia", "Configuration"), style = MaterialTheme.typography.titleMedium)
+        if (block == TaskerBlock.AnyEvent) EventFilterPicker(state)
+        if (event) Text(localizedText("Opcjonalne filtry: pozostaw puste, aby dopasować dowolny element lub identyfikator.",
+            "Optional filters: leave blank to match any entry or ID."), style = MaterialTheme.typography.bodySmall)
         if (event || block in setOf(TaskerBlock.Active, TaskerBlock.ActiveState, TaskerBlock.Items)) {
             Text(localizedText("Rodzaj", "Kind"))
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -118,7 +131,10 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
                 }
             }
         }
-        if (block == TaskerBlock.Dismiss || block == TaskerBlock.Timeout) Text(IslandBridge.essentials.description())
+        if (block == TaskerBlock.Dismiss || block == TaskerBlock.Timeout ||
+            (block == TaskerBlock.AnyEvent && values[IslandEventFilter.FIELD] in setOf("dismiss", "timeout"))) {
+            Text(IslandBridge.essentials.description())
+        }
         val fields = buildList {
             if (event || block in setOf(TaskerBlock.Active, TaskerBlock.ActiveState))
                 add("key" to localizedText("Klucz", "Key"))
@@ -140,8 +156,47 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
                 }.onFailure { error = it.message.orEmpty() }
             }) { Text(localizedText("Otwórz kreator", "Open builder")) }
         }
+        if (event) {
+            HorizontalDivider()
+            Text(localizedText("Zmienne dostępne w zadaniu", "Variables available in the task"), style = MaterialTheme.typography.titleMedium)
+            Text("%ti_kind · %ti_key · %ti_gesture · %ti_id · %ti_value · %ti_data", style = MaterialTheme.typography.bodyMedium)
+        }
         Button(onClick = { save(values.toMap()) }, enabled = rawKey == null || !values[rawKey].isNullOrBlank(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text(localizedText("Zapisz w Taskerze", "Save in Tasker"))
         }
     }
+}
+
+@Composable
+private fun EventFilterPicker(state: BuilderState) {
+    var expanded by remember { mutableStateOf(false) }
+    val gesture = state.values[IslandEventFilter.FIELD].orEmpty()
+    val selected = IslandEventFilter.fromGesture(gesture)
+    Text(localizedText("Rodzaj zdarzenia", "Event type"), style = MaterialTheme.typography.titleMedium)
+    Box(Modifier.fillMaxWidth()) {
+        OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text(if (selected != null) stringResource(selected.label) else gesture)
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            IslandEventFilter.entries.forEach { option ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(option.label)) },
+                    onClick = {
+                        state.setField(IslandEventFilter.FIELD, option.gesture)
+                        expanded = false
+                    }
+                )
+            }
+        }
+    }
+    val explanation = when (selected) {
+        IslandEventFilter.Open -> localizedText("Essentials przekazało akcję otwarcia. To nie to samo co pojawienie się widoku.", "Essentials delegated an open action. This differs from a view appearing.")
+        IslandEventFilter.Shown, IslandEventFilter.Hidden -> localizedText("Dotyczy pojawienia się lub zniknięcia widoku, nie zapisania lub usunięcia elementu. Może się powtórzyć przy odtworzeniu widoku.", "Tracks view creation or disposal, not saving or removing an entry. Can repeat on recreation.")
+        IslandEventFilter.Dismiss -> localizedText("Widok zamknięto gestem. Element może pozostać zapisany.", "A gesture dismissed the view. The entry may remain saved.")
+        IslandEventFilter.Timeout -> localizedText("Upłynął czas wyświetlania widoku. Element może pozostać zapisany.", "The view timer elapsed. The entry may remain saved.")
+        IslandEventFilter.Expire -> localizedText("Upłynął czas ważności zapisanego elementu i został on usunięty.", "The saved entry reached its expiry and was removed.")
+        IslandEventFilter.Any -> localizedText("Uruchamia zadanie dla każdego przekazanego zdarzenia pasującego do filtrów.", "Runs the task for every forwarded event matching the filters.")
+        else -> ""
+    }
+    if (explanation.isNotBlank()) Text(explanation, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
