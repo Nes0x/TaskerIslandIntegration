@@ -217,12 +217,14 @@ The tested host does not propagate light and dark mode changes in HostInfo.
 
 ## Interactive builder
 
-In **Basics**, select a component, enter a unique key and fill in the primary content.
+In **Basics**, choose a template to get started, then select a component, enter a unique key and
+fill in the primary content. **More ways to start** contains the library and JSON import.
 Plugin editors lock the component or command to the selected block. **Options** groups appearance,
-interactions and lifetime. Commands go straight to **Export**. Select **Live preview** to inspect
-a simulation. The phone's layout, host ordering, timers and media state can differ.
-The send button publishes a real change after confirmation, including replacement, eviction or
-deletion. Use disposable keys for testing. Run variable-based tests in Tasker.
+interactions and lifetime. Commands go straight to **Export**. The step indicator shows your
+place in the wizard; use **Back** to revise an earlier step. The approximate live preview is
+available below the form. The review step shows the final preview, warnings, Tasker events and
+JSON. Sending a test there publishes a real change after confirmation, including replacement,
+eviction or deletion. Use disposable keys for testing. Run variable-based tests in Tasker.
 
 **Library** stores independent local copies of the active configuration. Enter a name, then
 choose **Save as new**. To revise one, open it, edit it and choose **Update**. The name field

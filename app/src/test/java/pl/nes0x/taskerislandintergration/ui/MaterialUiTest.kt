@@ -25,7 +25,7 @@ class MaterialUiTest {
     @Test
     fun builderDraftSurvivesActivityRecreation() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
-        composeRule.onNodeWithText("Wybierz szablon").performScrollTo().performClick()
+        composeRule.onNodeWithText("Zacznij od szablonu").performScrollTo().performClick()
         composeRule.onNodeWithText("Szablony").assertExists()
         composeRule.onNodeWithText("Brief · przyciski").performScrollTo().performClick()
         composeRule.onNodeWithText("Dalej: opcje").performClick()
@@ -38,19 +38,22 @@ class MaterialUiTest {
     }
 
     @Test
-    fun sendToIslandButtonStaysAvailableAcrossBuilderSteps() {
+    fun reviewStepProvidesLiveTestAfterGuidedSetup() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
-        composeRule.onNodeWithText("Wyślij aktualny element na wyspę").assertExists()
+        composeRule.onNodeWithText("Krok 1 z 3 · Podstawy").assertExists()
+        composeRule.onNodeWithText("Wyślij aktualny element na wyspę").assertDoesNotExist()
         composeRule.onNodeWithText("Dalej: opcje").performClick()
-        composeRule.onNodeWithText("Wyślij aktualny element na wyspę").assertExists()
+        composeRule.onNodeWithText("Krok 2 z 3 · Opcje").assertExists()
+        composeRule.onNodeWithText("Wyślij aktualny element na wyspę").assertDoesNotExist()
         composeRule.onNodeWithText("Dalej: eksport").performClick()
-        composeRule.onNodeWithText("Wyślij aktualny element na wyspę").assertExists()
+        composeRule.onNodeWithText("Krok 3 z 3 · Eksport").assertExists()
+        composeRule.onNodeWithText("Wyślij test na wyspę").assertExists()
     }
 
     @Test
     fun briefTemplateFlowsFromBasicsToOptionsAndExport() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
-        composeRule.onNodeWithText("Wybierz szablon").performScrollTo().performClick()
+        composeRule.onNodeWithText("Zacznij od szablonu").performScrollTo().performClick()
         composeRule.onNodeWithText("Szablony").assertExists()
         composeRule.onNodeWithText("Brief · przyciski").performScrollTo().performClick()
         composeRule.onNodeWithText("Dzisiaj").assertExists()
@@ -73,7 +76,7 @@ class MaterialUiTest {
     @Test
     fun briefPageNavigationChangesOnlyTheCurrentPageInThePreview() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
-        composeRule.onNodeWithText("Wybierz szablon").performScrollTo().performClick()
+        composeRule.onNodeWithText("Zacznij od szablonu").performScrollTo().performClick()
         composeRule.onNodeWithText("Szablony").assertExists()
         composeRule.onNodeWithText("Brief · strony").performScrollTo().performClick()
         composeRule.onNodeWithText("Dalej: opcje").performClick()
