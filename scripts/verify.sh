@@ -25,6 +25,7 @@ prepare_sdk() {
     sdk_dir=$(cd "$sdk_dir" && pwd -P)
 }
 if [[ "$mode" == "--prepare-sdk" ]]; then
+    source scripts/codex-env.sh
     prepare_sdk
     exit 0
 fi
@@ -32,9 +33,8 @@ git diff --check
 git diff --cached --check
 python3 scripts/check_project.py
 [[ "$mode" != "static" ]] || exit 0
+source scripts/codex-env.sh
 prepare_sdk
-export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}}"
-export ANDROID_SDK_ROOT="$ANDROID_HOME"
 tasks=(:app:testDebugUnitTest)
 [[ "$mode" != "full" ]] || tasks+=(:app:assembleDebug)
 bash gradlew --no-daemon "-PessentialsDir=$sdk_dir" "${tasks[@]}" "$@"
