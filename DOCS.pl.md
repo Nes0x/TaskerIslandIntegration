@@ -208,8 +208,11 @@ Porównanie dotyczy kontraktu SDK i implementacji hosta z Essentials `96c3ede`, 
 W **Podstawach** zacznij od szablonu, wybierz rodzaj, wpisz unikalny klucz i główną treść.
 **Więcej sposobów rozpoczęcia** zawiera bibliotekę i import JSON. Wtyczka blokuje rodzaj
 lub polecenie zgodnie z wybranym blokiem. **Opcje** grupują wygląd, interakcje i czas życia.
-Polecenia prowadzą od razu do **Eksportu**. Wskaźnik pokazuje bieżący krok, a przycisk
-**Wstecz** pozwala poprawić wcześniejsze ustawienia. Przybliżony podgląd jest dostępny pod
+Polecenia prowadzą od razu do **Eksportu**. Dotknij dowolnego etapu na pasku kroków,
+aby od razu do niego przejść, lub użyj przycisków **Wstecz** i **Dalej**. Dane formularza
+pozostają zapisane, a eksport i test nadal wymagają poprawnych pól. Wybór rodzaju pokazuje
+ikonę i objaśnienie. Nazwy pól i wartości są tłumaczone; oryginalne klucze i wartości API
+pozostają w JSON. Przybliżony podgląd jest dostępny pod
 formularzem. Ekran eksportu pokazuje końcowy podgląd, uwagi, zdarzenia Taskera i JSON.
 Wysłanie testu po potwierdzeniu naprawdę zmienia wpisy, także przez zastąpienie, wyparcie
 lub usunięcie. Do testów używaj osobnych kluczy. Testy ze zmiennymi uruchamiaj w Taskerze.

@@ -59,6 +59,18 @@ class BuilderUiTest {
         ui.onNodeWithText("#1 ·", substring = true).assertExists()
     }
 
+    @Test fun tappingStepsPreservesDraftAndShowsReview() {
+        ui.onNodeWithText("Card title").performScrollTo().performTextInput("My card")
+        ui.onNodeWithText("Export").performClick()
+        ui.onNodeWithText("Step 3 of 3 · Export").assertExists()
+        ui.onNodeWithText("Basics").performClick()
+        ui.onNodeWithText("My card").assertExists()
+        ui.onNodeWithText("Options").performClick()
+        ui.onNodeWithText("Step 2 of 3 · Options").assertExists()
+        ui.onNodeWithText("Basics").performClick()
+        ui.onNodeWithText("My card").assertExists()
+    }
+
     @Test fun wizardShowsProgressAndKeepsLiveTestInReview() {
         ui.onNodeWithText("Step 1 of 3 · Basics").assertExists()
         ui.onNodeWithText("Send current item to the island").assertDoesNotExist()
