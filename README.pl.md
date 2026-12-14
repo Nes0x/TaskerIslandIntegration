@@ -138,7 +138,7 @@ Nie potrzebujesz osobnej akcji Send Intent. Przycisk testowy używa wpisanego te
 | `%ti_active` | Czy wpis jest zapisany i nie wygasł |
 | `%ti_items()` | Klucze zapisanych i niewygasłych wpisów |
 
-Starsze pojedyncze akcje tworzenia, sterowania i zapytań mają dopisek (starsza). Zapisane zadania zachowują swoje bloki i zmienne wynikowe. W nowych zadaniach wybieraj zalecane akcje; Własny JSON i stany profili pozostają osobno.
+Starsze pojedyncze akcje tworzenia, sterowania i zapytań mają dopisek (starsza). Zapisane zadania zachowują swoje bloki i zmienne wynikowe. W nowych zadaniach wybieraj zalecane akcje; Własny JSON i stany profili pozostają osobno. Ikony pomagają rozpoznać elementy, polecenia, zdarzenia i zapytania w Taskerze oraz edytorach.
 
 Wyniki logiczne mają wartość `true` lub `false`. Aktywny wpis nie musi być widoczny. Wybierz rodzaj, aby ograniczyć zapytanie lub rozróżnić identyczne klucze. W Zdarzeniu wyspy wybierz rodzaj zdarzenia lub pozostaw Dowolne zdarzenie. Puste filtry elementu pasują do dowolnego elementu; może pasować kilka profili. Starsze bloki są oznaczone dopiskiem (starsze) i nadal działają, także zapisane profile Dowolne zdarzenie wyspy. Nie duplikuj istniejącego profilu, chyba że chcesz uruchamiać oba zadania. Zdarzenia są krótkotrwałe i wymagają działającego Taskera.
 

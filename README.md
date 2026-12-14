@@ -138,7 +138,7 @@ No separate Send Intent action is needed. The test button uses the text as typed
 | `%ti_active` | Entry is saved and has not expired |
 | `%ti_items()` | Keys of saved, unexpired entries |
 
-Older individual creation, command and query actions are marked (legacy). Existing tasks keep their original blocks and result variables. Use the recommended actions for new tasks; Custom JSON and profile states remain separate.
+Older individual creation, command and query actions are marked (legacy). Existing tasks keep their original blocks and result variables. Use the recommended actions for new tasks; Custom JSON and profile states remain separate. Icons identify components, commands, events and queries in Tasker and the editors.
 
 Boolean results are `true` or `false`. An active entry is not necessarily visible. Choose a kind to restrict a query or distinguish identical keys. Choose an event type in Island event, or leave it at Any event. Empty entry filters match any entry; multiple profiles may match. Older event blocks are marked (legacy) and continue to work, including existing Any island event profiles. Do not duplicate an existing profile unless you want both tasks to run. Events are short-lived and require Tasker to be running.
 

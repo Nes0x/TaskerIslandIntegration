@@ -73,245 +73,245 @@
             </intent-filter>
         </receiver>
 
-        <activity android:name=".EditIslandAction" android:exported="true" android:label="@string/plugin_island_action">
+        <activity android:name=".EditIslandAction" android:exported="true" android:icon="@drawable/ic_plugin_action" android:label="@string/plugin_island_action">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditIslandQuery" android:exported="true" android:label="@string/plugin_island_query">
+        <activity android:name=".EditIslandQuery" android:exported="true" android:icon="@drawable/ic_plugin_query" android:label="@string/plugin_island_query">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditPill" android:exported="true" android:label="@string/plugin_pill">
+        <activity android:name=".EditPill" android:exported="true" android:icon="@drawable/ic_plugin_item" android:label="@string/plugin_pill">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditBrief" android:exported="true" android:label="@string/plugin_brief">
+        <activity android:name=".EditBrief" android:exported="true" android:icon="@drawable/ic_plugin_brief" android:label="@string/plugin_brief">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditAttachment" android:exported="true" android:label="@string/plugin_attachment">
+        <activity android:name=".EditAttachment" android:exported="true" android:icon="@drawable/ic_plugin_attach" android:label="@string/plugin_attachment">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditOption" android:exported="true" android:label="@string/plugin_option">
+        <activity android:name=".EditOption" android:exported="true" android:icon="@drawable/ic_plugin_option" android:label="@string/plugin_option">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditExpand" android:exported="true" android:label="@string/plugin_expand">
+        <activity android:name=".EditExpand" android:exported="true" android:icon="@drawable/ic_plugin_expand" android:label="@string/plugin_expand">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditCollapse" android:exported="true" android:label="@string/plugin_collapse">
+        <activity android:name=".EditCollapse" android:exported="true" android:icon="@drawable/ic_plugin_collapse" android:label="@string/plugin_collapse">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditPeek" android:exported="true" android:label="@string/plugin_peek">
+        <activity android:name=".EditPeek" android:exported="true" android:icon="@drawable/ic_plugin_peek" android:label="@string/plugin_peek">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditRemove" android:exported="true" android:label="@string/plugin_remove">
+        <activity android:name=".EditRemove" android:exported="true" android:icon="@drawable/ic_plugin_remove" android:label="@string/plugin_remove">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditClear" android:exported="true" android:label="@string/plugin_clear">
+        <activity android:name=".EditClear" android:exported="true" android:icon="@drawable/ic_plugin_clear" android:label="@string/plugin_clear">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditBatch" android:exported="true" android:label="@string/plugin_batch">
+        <activity android:name=".EditBatch" android:exported="true" android:icon="@drawable/ic_plugin_batch" android:label="@string/plugin_batch">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditJson" android:exported="true" android:label="@string/plugin_json">
+        <activity android:name=".EditJson" android:exported="true" android:icon="@drawable/ic_plugin_json" android:label="@string/plugin_json">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditInstalled" android:exported="true" android:label="@string/plugin_installed">
+        <activity android:name=".EditInstalled" android:exported="true" android:icon="@drawable/ic_plugin_installed" android:label="@string/plugin_installed">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditConnected" android:exported="true" android:label="@string/plugin_connected">
+        <activity android:name=".EditConnected" android:exported="true" android:icon="@drawable/ic_plugin_connected" android:label="@string/plugin_connected">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditVersion" android:exported="true" android:label="@string/plugin_version">
+        <activity android:name=".EditVersion" android:exported="true" android:icon="@drawable/ic_plugin_version" android:label="@string/plugin_version">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditFork" android:exported="true" android:label="@string/plugin_fork">
+        <activity android:name=".EditFork" android:exported="true" android:icon="@drawable/ic_plugin_fork" android:label="@string/plugin_fork">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditActive" android:exported="true" android:label="@string/plugin_active">
+        <activity android:name=".EditActive" android:exported="true" android:icon="@drawable/ic_plugin_active" android:label="@string/plugin_active">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditItems" android:exported="true" android:label="@string/plugin_items">
+        <activity android:name=".EditItems" android:exported="true" android:icon="@drawable/ic_plugin_items" android:label="@string/plugin_items">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditTap" android:exported="true" android:label="@string/plugin_tap">
+        <activity android:name=".EditTap" android:exported="true" android:icon="@drawable/ic_plugin_tap" android:label="@string/plugin_tap">
             <intent-filter>
                 <action android:name="net.dinglisch.android.tasker.ACTION_EDIT_EVENT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditLongPress" android:exported="true" android:label="@string/plugin_longpress">
+        <activity android:name=".EditLongPress" android:exported="true" android:icon="@drawable/ic_plugin_long" android:label="@string/plugin_longpress">
             <intent-filter>
                 <action android:name="net.dinglisch.android.tasker.ACTION_EDIT_EVENT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditButton" android:exported="true" android:label="@string/plugin_button">
+        <activity android:name=".EditButton" android:exported="true" android:icon="@drawable/ic_plugin_button" android:label="@string/plugin_button">
             <intent-filter>
                 <action android:name="net.dinglisch.android.tasker.ACTION_EDIT_EVENT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditInput" android:exported="true" android:label="@string/plugin_input">
+        <activity android:name=".EditInput" android:exported="true" android:icon="@drawable/ic_plugin_input" android:label="@string/plugin_input">
             <intent-filter>
                 <action android:name="net.dinglisch.android.tasker.ACTION_EDIT_EVENT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditShown" android:exported="true" android:label="@string/plugin_shown">
+        <activity android:name=".EditShown" android:exported="true" android:icon="@drawable/ic_plugin_expand" android:label="@string/plugin_shown">
             <intent-filter>
                 <action android:name="net.dinglisch.android.tasker.ACTION_EDIT_EVENT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditHidden" android:exported="true" android:label="@string/plugin_hidden">
+        <activity android:name=".EditHidden" android:exported="true" android:icon="@drawable/ic_plugin_collapse" android:label="@string/plugin_hidden">
             <intent-filter>
                 <action android:name="net.dinglisch.android.tasker.ACTION_EDIT_EVENT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditDismiss" android:exported="true" android:label="@string/plugin_dismiss">
+        <activity android:name=".EditDismiss" android:exported="true" android:icon="@drawable/ic_plugin_dismiss" android:label="@string/plugin_dismiss">
             <intent-filter>
                 <action android:name="net.dinglisch.android.tasker.ACTION_EDIT_EVENT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditExpire" android:exported="true" android:label="@string/plugin_expire">
+        <activity android:name=".EditExpire" android:exported="true" android:icon="@drawable/ic_plugin_expire" android:label="@string/plugin_expire">
             <intent-filter>
                 <action android:name="net.dinglisch.android.tasker.ACTION_EDIT_EVENT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditPage" android:exported="true" android:label="@string/plugin_page">
+        <activity android:name=".EditPage" android:exported="true" android:icon="@drawable/ic_plugin_page" android:label="@string/plugin_page">
             <intent-filter>
                 <action android:name="net.dinglisch.android.tasker.ACTION_EDIT_EVENT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditSwitch" android:exported="true" android:label="@string/plugin_switch">
+        <activity android:name=".EditSwitch" android:exported="true" android:icon="@drawable/ic_plugin_option" android:label="@string/plugin_switch">
             <intent-filter>
                 <action android:name="net.dinglisch.android.tasker.ACTION_EDIT_EVENT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditTimeout" android:exported="true" android:label="@string/plugin_timeout">
+        <activity android:name=".EditTimeout" android:exported="true" android:icon="@drawable/ic_plugin_time" android:label="@string/plugin_timeout">
             <intent-filter>
                 <action android:name="net.dinglisch.android.tasker.ACTION_EDIT_EVENT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditAnyEvent" android:exported="true" android:label="@string/plugin_anyevent">
+        <activity android:name=".EditAnyEvent" android:exported="true" android:icon="@drawable/ic_plugin_event" android:label="@string/plugin_anyevent">
             <intent-filter>
                 <action android:name="net.dinglisch.android.tasker.ACTION_EDIT_EVENT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditInstalledState" android:exported="true" android:label="@string/plugin_installedstate">
+        <activity android:name=".EditInstalledState" android:exported="true" android:icon="@drawable/ic_plugin_installed" android:label="@string/plugin_installedstate">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_CONDITION" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditConnectedState" android:exported="true" android:label="@string/plugin_connectedstate">
+        <activity android:name=".EditConnectedState" android:exported="true" android:icon="@drawable/ic_plugin_connected" android:label="@string/plugin_connectedstate">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_CONDITION" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditForkState" android:exported="true" android:label="@string/plugin_forkstate">
+        <activity android:name=".EditForkState" android:exported="true" android:icon="@drawable/ic_plugin_fork" android:label="@string/plugin_forkstate">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_CONDITION" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".EditActiveState" android:exported="true" android:label="@string/plugin_activestate">
+        <activity android:name=".EditActiveState" android:exported="true" android:icon="@drawable/ic_plugin_active" android:label="@string/plugin_activestate">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_CONDITION" />
                 <category android:name="android.intent.category.DEFAULT" />

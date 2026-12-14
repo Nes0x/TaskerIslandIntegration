@@ -134,7 +134,14 @@ internal fun ChipsField(field: BuilderField, value: String, options: List<String
         if (field.help.isNotEmpty()) Text(field.help, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             options.forEach { option ->
-                FilterChip(selected = value == option, onClick = { onPick(option) }, label = { Text(label(option)) })
+                val icon = when {
+                    field.key == "action" && option.isNotBlank() -> commandIcon(option)
+                    field.key == "kind" && option.isNotBlank() -> option
+                    else -> null
+                }
+                FilterChip(selected = value == option, onClick = { onPick(option) },
+                    leadingIcon = if (icon != null) { { PluginIcon(icon, Modifier.size(18.dp)) } } else null,
+                    label = { Text(label(option)) })
             }
             if (field.key != "action") FilterChip(value.dynamic(), { onPick("%") }, { Text("%") })
         }
@@ -151,7 +158,8 @@ internal fun ActionEditor(actions: String, allowed: List<String>, onChange: (Str
     val tokens = tokensOf(actions)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf("callback" to localizedText("Wyślij zdarzenie", "Send event"), "collapse" to localizedText("Zwiń", "Collapse"), "ignore" to localizedText("Pomiń", "Ignore")).filter { it.first in allowed }.forEach { (token, label) ->
-            FilterChip(selected = token in tokens, onClick = { onChange(toggleToken(actions, token)) }, label = { Text(label) })
+            FilterChip(selected = token in tokens, onClick = { onChange(toggleToken(actions, token)) },
+                leadingIcon = { PluginIcon(commandIcon(token), Modifier.size(18.dp)) }, label = { Text(label) })
         }
     }
     TextButton(onClick = { advanced = !advanced }) { Text(if (advanced) localizedText("Ukryj opcje akcji", "Hide action options") else localizedText("Wszystkie akcje i kolejność", "All actions and order")) }
@@ -166,7 +174,8 @@ internal fun ActionEditor(actions: String, allowed: List<String>, onChange: (Str
         )
         ACTION_HELP.filterKeys { it in allowed }.forEach { (token, help) ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                FilterChip(selected = token in tokens, onClick = { onChange(toggleToken(actions, token)) }, label = { Text(actionLabel(token)) })
+                FilterChip(selected = token in tokens, onClick = { onChange(toggleToken(actions, token)) },
+                    leadingIcon = { PluginIcon(commandIcon(token), Modifier.size(18.dp)) }, label = { Text(actionLabel(token)) })
                 Text(help, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
             }
         }

@@ -13,6 +13,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 
@@ -127,7 +128,10 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
         Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(androidx.compose.ui.res.stringResource(block.label), style = MaterialTheme.typography.headlineSmall)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            PluginIcon(blockIcon(block))
+            Text(stringResource(block.label), style = MaterialTheme.typography.headlineSmall)
+        }
         if (event) {
             if (block == TaskerBlock.AnyEvent) {
                 Text(localizedText("Wybierz, kiedy Tasker ma uruchomić zadanie. Możesz odbierać wszystkie zdarzenia albo tylko wybrany rodzaj.",
@@ -158,7 +162,9 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 (listOf("") + IslandEntries.kinds).forEach { kind ->
                     FilterChip(selected = values["kind"].orEmpty() == kind,
-                        onClick = { state.setField("kind", kind) }, label = { Text(if (kind.isBlank()) localizedText("Wszystkie", "All") else modeLabel(kind)) })
+                        onClick = { state.setField("kind", kind) },
+                        leadingIcon = { PluginIcon(kind.ifBlank { "items" }, Modifier.size(18.dp)) },
+                        label = { Text(if (kind.isBlank()) localizedText("Wszystkie", "All") else modeLabel(kind)) })
                 }
             }
         }
@@ -174,6 +180,7 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
         }
         fields.forEach { (key, label) ->
             OutlinedTextField(values[key].orEmpty(), { state.setField(key, it) }, label = { Text(label) },
+                leadingIcon = { PluginIcon(if (key == rawKey) "json" else "key") },
                 minLines = if (key == rawKey) 5 else 1, singleLine = key != rawKey, modifier = Modifier.fillMaxWidth())
         }
         if (rawKey != null) {
@@ -193,6 +200,8 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
             Text("%ti_kind · %ti_key · %ti_gesture · %ti_id · %ti_value · %ti_data", style = MaterialTheme.typography.bodyMedium)
         }
         Button(onClick = { save(values.toMap()) }, enabled = (rawKey == null || !values[rawKey].isNullOrBlank()) && (block != TaskerBlock.IslandQuery || selectedQuery != null), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            PluginIcon("save", tint = LocalContentColor.current)
+            Spacer(Modifier.width(8.dp))
             Text(localizedText("Zapisz w Taskerze", "Save in Tasker"))
         }
     }
@@ -206,12 +215,16 @@ private fun EventFilterPicker(state: BuilderState) {
     Text(localizedText("Rodzaj zdarzenia", "Event type"), style = MaterialTheme.typography.titleMedium)
     Box(Modifier.fillMaxWidth()) {
         OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text(if (selected != null) stringResource(selected.label) else gesture)
+            PluginIcon(eventIcon(gesture))
+            Spacer(Modifier.width(8.dp))
+            Text(if (selected != null) stringResource(selected.label) else gesture, Modifier.weight(1f))
+            Text("⌄")
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             IslandEventFilter.entries.forEach { option ->
                 DropdownMenuItem(
                     text = { Text(stringResource(option.label)) },
+                    leadingIcon = { PluginIcon(eventIcon(option.gesture)) },
                     onClick = {
                         state.setField(IslandEventFilter.FIELD, option.gesture)
                         expanded = false
@@ -239,11 +252,15 @@ private fun QueryTypePicker(state: BuilderState) {
     Text(localizedText("Co chcesz sprawdzić?", "What would you like to check?"), style = MaterialTheme.typography.titleMedium)
     Box(Modifier.fillMaxWidth()) {
         OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text(if (selected != null) stringResource(selected.label) else localizedText("Wybierz zapytanie", "Choose a query"))
+            PluginIcon(selected?.let { blockIcon(it.block) } ?: "query")
+            Spacer(Modifier.width(8.dp))
+            Text(if (selected != null) stringResource(selected.label) else localizedText("Wybierz zapytanie", "Choose a query"), Modifier.weight(1f))
+            Text("⌄")
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             IslandQueryType.entries.forEach { option ->
-                DropdownMenuItem(text = { Text(stringResource(option.label)) }, onClick = {
+                DropdownMenuItem(text = { Text(stringResource(option.label)) },
+                    leadingIcon = { PluginIcon(blockIcon(option.block)) }, onClick = {
                     state.setField(IslandQueryType.FIELD, option.name)
                     if (option.block !in setOf(TaskerBlock.Active, TaskerBlock.Items)) state.setField("kind", "")
                     if (option.block != TaskerBlock.Active) state.setField("key", "")
