@@ -2,8 +2,7 @@
 
 ## English
 
-Use `bash scripts/codex-install.sh` as the saved installation command on
-`chore/codex-environment` until PR #4 merges. For startup use
+Use `bash scripts/codex-install.sh` as the saved installation command on main. For startup use
 [tasker-cloud](../.agents/skills/tasker-cloud/SKILL.md). Keep the checkout,
 `/workspace/.gradle`, `~/.m2/repository` (Robolectric), Android tools, Corretto and the pinned SDK between sessions.
 Sourcing the environment sets defaults of two Gradle workers and in-process Kotlin.
@@ -16,7 +15,7 @@ Create a private reusable Codex Cloud environment for this repository. Provide J
 bash scripts/setup.sh
 ```
 
-This installs missing Android SDK packages (compile platform is read from the build file; Build Tools default to 36.0.0), runs the documented checks and warms Gradle caches using real unit tests and a debug APK. Use the Gradle wrapper; do not clean caches or install a separate Gradle version unnecessarily. Tasker requires the exact Essentials revision from README.md. The script creates ../essentials only if absent; if it already exists at a different revision or has edited SDK modules, use a separate checkout with ESSENTIALS_DIR. Never reset an existing checkout. If using a custom path, keep ESSENTIALS_DIR available to verify.sh and use -PessentialsDir for direct Gradle calls.
+This installs missing Android SDK packages (compile platform is read from the build file; Build Tools default to 36.0.0), runs the documented checks and warms Gradle caches using real unit tests and a debug APK. Use the Gradle wrapper; do not clean caches or install a separate Gradle version unnecessarily. Tasker requires the exact Essentials revision from config/essentials-sdk.toml. The script creates ../essentials only if absent; if it already exists at a different revision or has edited SDK modules, use a separate checkout with ESSENTIALS_DIR. Never reset an existing checkout. If using a custom path, keep ESSENTIALS_DIR available to verify.sh and use -PessentialsDir for direct Gradle calls.
 
 ```bash
 bash scripts/verify.sh static
@@ -29,8 +28,7 @@ Follow AGENTS.md: static checks are the local baseline, focused local Gradle che
 
 ## Polski
 
-Do czasu scalenia PR #4 ustaw gałąź `chore/codex-environment` i zapisz
-`bash scripts/codex-install.sh` jako polecenie instalacyjne. Na starcie używaj
+Na gałęzi main zapisz `bash scripts/codex-install.sh` jako polecenie instalacyjne. Na starcie używaj
 [tasker-cloud](../.agents/skills/tasker-cloud/SKILL.md). Zachowaj między sesjami
 repozytorium, `/workspace/.gradle`, `~/.m2/repository` (Robolectric), narzędzia Androida, Corretto i przypięty SDK.
 Wczytanie środowiska domyślnie ustawia dwa workery Gradle i Kotlin w procesie Gradle.
@@ -43,7 +41,7 @@ Utwórz prywatne środowisko Codex Cloud dla tego repozytorium. Zapewnij JDK 21,
 bash scripts/setup.sh
 ```
 
-Skrypt instaluje brakujące pakiety SDK (platforma z konfiguracji kompilacji, domyślne Build Tools 36.0.0), uruchamia kontrole, testy i buduje APK debug, przygotowując cache Gradle. Używaj Gradle Wrapper, nie czyść cache bez potrzeby. Tasker wymaga dokładnej rewizji Essentials z README.md. Skrypt tworzy ../essentials wyłącznie, gdy katalog nie istnieje. Przy innej rewizji lub lokalnych zmianach SDK użyj osobnego klonu wskazanego przez ESSENTIALS_DIR. Nie resetuj istniejącego klonu. Przy własnej ścieżce zachowaj ESSENTIALS_DIR dla verify.sh, a przy bezpośrednim Gradle używaj -PessentialsDir.
+Skrypt instaluje brakujące pakiety SDK (platforma z konfiguracji kompilacji, domyślne Build Tools 36.0.0), uruchamia kontrole, testy i buduje APK debug, przygotowując cache Gradle. Używaj Gradle Wrapper, nie czyść cache bez potrzeby. Tasker wymaga dokładnej rewizji Essentials z config/essentials-sdk.toml. Skrypt tworzy ../essentials wyłącznie, gdy katalog nie istnieje. Przy innej rewizji lub lokalnych zmianach SDK użyj osobnego klonu wskazanego przez ESSENTIALS_DIR. Nie resetuj istniejącego klonu. Przy własnej ścieżce zachowaj ESSENTIALS_DIR dla verify.sh, a przy bezpośrednim Gradle używaj -PessentialsDir.
 
 ```bash
 bash scripts/verify.sh static

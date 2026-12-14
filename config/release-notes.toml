@@ -1,0 +1,4 @@
+repository = "Nes0x/TaskerIslandIntegration"
+tag_pattern = "v*"
+tag_regex = 'v[0-9][0-9A-Za-z.-]*'
+overview = "Build components in the app or Tasker with live validation and an approximate preview. Save reusable projects in the shared library, edit lists and exchange JSON files. Live tests ask for confirmation. Back up your Tasker profiles before updating."

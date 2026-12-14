@@ -48,17 +48,17 @@ android {
 // Wersje Compose MUSZĄ być takie same jak w modułach SDK z Essentials (island-sdk-compose używa BOM 2026.06.01).
 // Inna wersja = kompilacja pod stare API, a uruchomienie na nowym (NoSuchMethodError przy pierwszym użyciu komponentu).
 dependencies {
-    implementation("com.joaomgcd:taskerpluginlibrary:0.4.10")
+    implementation(libs.tasker.plugin)
     implementation(project(":island-sdk"))
     implementation(libs.gson)
     implementation(project(":island-sdk-compose"))
-    implementation(platform("androidx.compose:compose-bom:2026.06.01"))
-    implementation("androidx.compose.ui:ui")
-    implementation("androidx.compose.material3:material3")
-    implementation("androidx.activity:activity-compose:1.13.0")
-    testImplementation("junit:junit:4.13.2")
-    testImplementation("org.json:json:20250517")
-    testImplementation("org.robolectric:robolectric:4.16.1")
-    testImplementation(platform("androidx.compose:compose-bom:2026.06.01"))
-    testImplementation("androidx.compose.ui:ui-test-junit4")
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.activity.compose)
+    testImplementation(libs.junit)
+    testImplementation(libs.json)
+    testImplementation(libs.robolectric)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.compose.test.junit4)
 }

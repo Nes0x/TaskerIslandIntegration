@@ -23,7 +23,8 @@ for name in filter(None, paths):
     if not path.is_file():
         continue
     if path.suffix.lower() in blocked or path.name in {
-        "ANDROID_RELEASE_KEYSTORE_BASE64.txt", "ANDROID_RELEASE_KEYSTORE_PASSWORD.txt", ".env"
+        "ANDROID_RELEASE_KEYSTORE_BASE64.txt", "ANDROID_RELEASE_KEYSTORE_PASSWORD.txt",
+        "ESSENTIALS_RELEASE_KEYSTORE_BASE64.txt", "ESSENTIALS_RELEASE_KEYSTORE_PASSWORD.txt", ".env"
     }:
         errors.append((name, "private credential file"))
         continue

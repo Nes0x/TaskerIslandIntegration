@@ -1,0 +1,29 @@
+name: Bug report / Błąd
+description: Report a problem with the integration
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Actual and expected behavior / Obecne i oczekiwane działanie
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Kroki odtworzenia
+      description: Include an anonymized example. Remove tokens and personal data.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Android, device, Tasker, Essentials and integration versions
+      description: Include the Essentials edition shown on the Island screen.
+    validations:
+      required: true
+  - type: textarea
+    id: additional
+    attributes:
+      label: Screenshots or additional context / Zrzuty ekranu lub dodatkowe informacje

@@ -31,10 +31,12 @@ for filename in ("README.md", "README.pl.md", "DOCS.md", "DOCS.pl.md"):
     for suffix in ("SEND", "SendReceiver", "TAPPED"):
         if package + "." + suffix not in doc:
             sys.exit(f"Missing {suffix} in {filename}")
+from sdk_revision import read_revision
+pin = read_revision()
 workflow = (root / ".github/workflows/android-release.yml").read_text()
-pin = re.search(r"repository: Nes0x/essentials\s+ref: ([a-f0-9]{40})\b", workflow)
-if not pin or any("checkout --detach " + pin[1] not in (root / name).read_text()
-                  for name in ("README.md", "README.pl.md")):
+if "ref: ${{ steps.sdk-pin.outputs.revision }}" not in workflow or any(
+        "checkout --detach " + pin not in (root / name).read_text()
+        for name in ("README.md", "README.pl.md")):
     sys.exit("Check Essentials SDK revision in README and CI")
 def reference_fields(name):
     rows = (root / name).read_text().splitlines()

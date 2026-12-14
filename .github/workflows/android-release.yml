@@ -2,20 +2,8 @@ name: TaskerIslandIntegration · Android CI & Release APK
 run-name: Android CI / Release APK · build ${{ github.run_number }} · ${{ github.ref_name }}
 
 on:
-  push:
-    branches: [develop]
-    paths:
-      - 'app/**'
-      - 'gradle/**'
-      - '.github/workflows/android-release.yml'
-      - '*.gradle.kts'
-      - 'gradle.properties'
-      - 'gradlew'
-      - 'gradlew.bat'
-      - 'scripts/check_release_hygiene.py'
-      - 'scripts/test_emulator.sh'
   pull_request:
-    branches: [main, develop]
+    branches: [main]
     paths:
       - 'app/**'
       - 'gradle/**'
@@ -24,7 +12,8 @@ on:
       - 'gradlew'
       - 'gradlew.bat'
       - 'scripts/**'
-      - '.github/workflows/**'
+      - '.github/workflows/android-release.yml'
+      - 'config/**'
   workflow_dispatch:
     inputs:
       release_mode:
@@ -65,6 +54,7 @@ jobs:
         run: |
           python3 scripts/check_project.py
           python3 scripts/check_release_hygiene.py
+          python3 scripts/check_ecosystem.py
           python3 scripts/release_notes.py > changes.md
 
       - name: Read app version
@@ -81,12 +71,18 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
+      - &read-sdk-pin
+        name: Read pinned Essentials SDK revision
+        id: sdk-pin
+        working-directory: TaskerIslandIntegration
+        run: echo "revision=$(python3 scripts/sdk_revision.py)" >> "$GITHUB_OUTPUT"
+
       - &checkout-sdk
         name: Check out Essentials SDK
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Nes0x/essentials
-          ref: 96c3ede281758291ae8643021f9a0df7106b1e42
+          ref: ${{ steps.sdk-pin.outputs.revision }}
           path: essentials
           persist-credentials: false
 
@@ -119,6 +115,10 @@ jobs:
           unzip -q "$archive" -d "$cli"
           printf 'y\n' | "$cli/cmdline-tools/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
             'platforms;android-37.1' 'build-tools;36.0.0' 'platform-tools'
+
+      - name: Verify pinned SDK toolchain
+        working-directory: TaskerIslandIntegration
+        run: python3 scripts/sync_essentials.py
 
       - name: Build unsigned release APK
         working-directory: TaskerIslandIntegration
@@ -170,6 +170,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - *checkout-plugin
+      - *read-sdk-pin
       - *checkout-sdk
       - *java
       - *wrapper
@@ -212,18 +213,10 @@ jobs:
           sleep 5
           bash ./gradlew --no-daemon -PessentialsDir=../essentials "${tasks[@]}"
 
-      - name: Summarize tests
+      - name: Summarize unit tests
         if: always()
         working-directory: TaskerIslandIntegration
-        run: |
-          python3 - <<'PYTHON'
-          import glob, xml.etree.ElementTree as ET
-          suites = [ET.parse(p).getroot() for p in glob.glob('app/build/test-results/testDebugUnitTest/*.xml')]
-          print({k:sum(int(s.get(k, 0)) for s in suites) for k in ('tests', 'errors', 'failures', 'skipped')})
-          for suite in suites:
-              for failure in suite.iter('failure'):
-                  print(failure.text[:1800])
-          PYTHON
+        run: python3 scripts/summarize_tests.py
 
       - name: Upload unit test reports
         if: always()

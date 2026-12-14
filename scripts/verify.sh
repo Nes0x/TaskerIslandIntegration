@@ -7,9 +7,8 @@ mode="${1:-full}"
 if (( $# > 0 )); then shift; fi
 case "$mode" in static|tests|full|--prepare-sdk) ;; *) fail "Usage: bash scripts/verify.sh [static|tests|full] [Gradle options]";; esac
 prepare_sdk() {
-    # Read the same pinned revision as the documented build; never change a user's checkout.
-    pin=$(sed -nE 's/^git -C \.\.\/essentials checkout --detach ([0-9a-f]{40})[[:space:]]*$/\1/p' README.md)
-    [[ "$pin" =~ ^[0-9a-f]{40}$ ]] || fail "Could not read one SDK commit from README.md."
+    # Use the canonical SDK revision; never change a user's checkout.
+    pin=$(python3 scripts/sdk_revision.py)
     sdk_dir="${ESSENTIALS_DIR:-../essentials}"
     if [[ ! -e "$sdk_dir" ]] && [[ "$mode" == "--prepare-sdk" ]]; then
         git clone --no-checkout https://github.com/Nes0x/essentials.git "$sdk_dir"
@@ -32,9 +31,12 @@ fi
 git diff --check
 git diff --cached --check
 python3 scripts/check_project.py
+python3 scripts/check_release_hygiene.py
+python3 scripts/check_ecosystem.py
 [[ "$mode" != "static" ]] || exit 0
 source scripts/codex-env.sh
 prepare_sdk
+ESSENTIALS_DIR="$sdk_dir" python3 scripts/sync_essentials.py
 tasks=(:app:testDebugUnitTest)
 [[ "$mode" != "full" ]] || tasks+=(:app:assembleDebug)
 # Robolectric downloads Android artifacts in a separate JVM during tests.
