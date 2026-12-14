@@ -37,4 +37,8 @@ source scripts/codex-env.sh
 prepare_sdk
 tasks=(:app:testDebugUnitTest)
 [[ "$mode" != "full" ]] || tasks+=(:app:assembleDebug)
+# Robolectric downloads Android artifacts in a separate JVM during tests.
+if [[ -n "${CODEX_TEST_JAVA_OPTS:-}" && "${JAVA_TOOL_OPTIONS:-}" != *https.proxyHost=* ]]; then
+    export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} $CODEX_TEST_JAVA_OPTS"
+fi
 bash gradlew --no-daemon "-PessentialsDir=$sdk_dir" "${tasks[@]}" "$@"

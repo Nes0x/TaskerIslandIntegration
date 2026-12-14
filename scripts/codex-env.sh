@@ -13,6 +13,13 @@ if [[ "$codex_repo_root" == /workspace/* && -w /workspace ]]; then
         export JAVA_HOME=/workspace/corretto21
         export PATH="$JAVA_HOME/bin:$PATH"
     fi
+    # Apply Cloud defaults to direct wrapper calls and every verification mode.
+    if [[ "${GRADLE_OPTS:-}" != *-Dorg.gradle.workers.max=* ]]; then
+        export GRADLE_OPTS="${GRADLE_OPTS:-} -Dorg.gradle.workers.max=2"
+    fi
+    if [[ "$GRADLE_OPTS" != *-Dorg.gradle.project.kotlin.compiler.execution.strategy=* ]]; then
+        export GRADLE_OPTS="$GRADLE_OPTS -Dorg.gradle.project.kotlin.compiler.execution.strategy=in-process"
+    fi
     # Java does not automatically use HTTPS_PROXY or the system CA store.
     if [[ -n "${HTTPS_PROXY:-}" && "${GRADLE_OPTS:-}" != *https.proxyHost=* ]]; then
         proxy_args=$(python3 - <<'PY'
@@ -23,8 +30,10 @@ if proxy.hostname and proxy.scheme == "http":
     print(f"-Dhttps.proxyHost={proxy.hostname} -Dhttps.proxyPort={proxy.port or 80}")
 PY
 )
+        export CODEX_TEST_JAVA_OPTS="$proxy_args"
         export GRADLE_OPTS="${GRADLE_OPTS:-} $proxy_args"
         if [[ -r /etc/ssl/certs/java/cacerts && "$GRADLE_OPTS" != *javax.net.ssl.trustStore=* ]]; then
+            export CODEX_TEST_JAVA_OPTS="$CODEX_TEST_JAVA_OPTS -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts"
             export GRADLE_OPTS="$GRADLE_OPTS -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts"
         fi
     fi
