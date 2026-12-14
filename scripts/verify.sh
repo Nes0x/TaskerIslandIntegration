@@ -36,6 +36,7 @@ python3 scripts/check_ecosystem.py
 [[ "$mode" != "static" ]] || exit 0
 source scripts/codex-env.sh
 prepare_sdk
+ESSENTIALS_DIR="$sdk_dir" python3 scripts/sync_essentials.py
 tasks=(:app:testDebugUnitTest)
 [[ "$mode" != "full" ]] || tasks+=(:app:assembleDebug)
 # Robolectric downloads Android artifacts in a separate JVM during tests.
