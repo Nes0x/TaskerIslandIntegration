@@ -94,7 +94,8 @@ jobs:
           python3 scripts/ci_gradle.py bash ./gradlew --no-daemon --build-cache -PessentialsDir=../essentials :app:testDebugUnitTest :app:assembleRelease
 
       - name: Save Robolectric Android runtime cache
-        if: success() && github.ref == 'refs/heads/main' && steps.robolectric-cache.outputs.cache-hit != 'true'
+        # Internal PR caches are isolated by GitHub to the pull request merge ref.
+        if: success() && (github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) && steps.robolectric-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/robolectric-maven/org/robolectric
