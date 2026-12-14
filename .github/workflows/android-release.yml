@@ -12,7 +12,6 @@ on:
       - 'gradlew'
       - 'gradlew.bat'
       - 'scripts/**'
-      - '.github/workflows/android-release.yml'
       - 'config/**'
   workflow_dispatch:
     inputs:
@@ -34,7 +33,41 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  plan:
+    if: github.repository == 'Nes0x/TaskerIslandIntegration'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      number: ${{ steps.candidate.outputs.number || github.run_number }}
+      artifact: ${{ steps.candidate.outputs.artifact }}
+      digest: ${{ steps.candidate.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Find a tested APK for this merge
+        id: candidate
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ vars.VERSION_CODE || '1' }}
+        run: |
+          version=$(awk -F'"' '/^[[:space:]]*versionName = "/ {print $2}' app/build.gradle.kts)
+          if ! git rev-parse --verify "refs/tags/v$version" >/dev/null 2>&1; then
+            export CODE=1
+          fi
+          python3 .github/scripts/release_candidate.py
+      - run: echo "APK build ${{ steps.candidate.outputs.number || github.run_number }}" >> "$GITHUB_STEP_SUMMARY"
+
   release:
+    needs: plan
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
@@ -121,10 +154,40 @@ jobs:
             'platforms;android-37.1' 'build-tools;36.0.0' 'platform-tools'
 
       - name: Build unsigned release APK
+        if: needs.plan.outputs.artifact == ''
         working-directory: TaskerIslandIntegration
         env:
           VERSION_CODE: ${{ steps.version.outputs.initial == 'true' && '1' || vars.VERSION_CODE || '1' }}
         run: ./gradlew --no-daemon --build-cache -PessentialsDir=../essentials :app:assembleRelease
+
+      - name: Identify the source tree tested by the PR
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        id: tree
+        run: echo "sha=$(git -C TaskerIslandIntegration rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.tree.outputs.sha != ''
+        with:
+          name: verified-apk-${{ steps.tree.outputs.sha }}-${{ steps.version.outputs.initial == 'true' && '1' || vars.VERSION_CODE || '1' }}
+          path: TaskerIslandIntegration/app/build/outputs/apk/release/app-release-unsigned.apk
+          retention-days: 7
+          overwrite: true
+          if-no-files-found: error
+
+      - name: Verify the selected artifact and extract only the APK
+        if: needs.plan.outputs.artifact != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ needs.plan.outputs.artifact }}
+          DIGEST: ${{ needs.plan.outputs.digest }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT/zip" > candidate.zip
+          echo "$DIGEST  candidate.zip" | sha256sum -c -
+          apk=TaskerIslandIntegration/app/build/outputs/apk/release/app-release-unsigned.apk
+          mkdir -p "$(dirname "$apk")"
+          unzip -p candidate.zip app-release-unsigned.apk > "$apk"
+          test -s "$apk"
 
       - name: Prepare corresponding source bundle
         if: github.event_name == 'workflow_dispatch'
@@ -166,6 +229,8 @@ jobs:
           if-no-files-found: error
 
   debug:
+    needs: plan
+    if: needs.plan.outputs.artifact == ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -238,8 +303,13 @@ jobs:
           if-no-files-found: error
 
   sign:
-    needs: [release, emulator]
-    if: github.repository == 'Nes0x/TaskerIslandIntegration' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: [plan, release, emulator]
+    if: >-
+      !cancelled() && github.repository == 'Nes0x/TaskerIslandIntegration' &&
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      needs.plan.result == 'success' && needs.release.result == 'success' &&
+      (needs.emulator.result == 'success' ||
+       (needs.plan.outputs.artifact != '' && needs.emulator.result == 'skipped'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
@@ -366,8 +436,11 @@ jobs:
           bash -x scripts/test_emulator.sh
 
   publish:
-    needs: [release, sign, emulator]
-    if: github.repository == 'Nes0x/TaskerIslandIntegration' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_mode != 'build' && needs.sign.outputs.signed == 'true'
+    needs: [plan, release, sign]
+    if: >-
+      !cancelled() && github.repository == 'Nes0x/TaskerIslandIntegration' &&
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      inputs.release_mode != 'build' && needs.sign.result == 'success' && needs.sign.outputs.signed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -386,11 +459,12 @@ jobs:
           GH_REPO: ${{ github.repository }}
           VERSION: ${{ needs.release.outputs.version }}
           MODE: ${{ inputs.release_mode }}
+          BUILD: ${{ needs.plan.outputs.number }}
         run: |
           set -euo pipefail
-          tag="v$VERSION-build.$GITHUB_RUN_NUMBER"
-          file="TaskerIslandIntegration-$VERSION-build.$GITHUB_RUN_NUMBER.apk"
-          title="TaskerIslandIntegration $VERSION · Nes0x · Build $GITHUB_RUN_NUMBER"
+          tag="v$VERSION-build.$BUILD"
+          file="TaskerIslandIntegration-$VERSION-build.$BUILD.apk"
+          title="TaskerIslandIntegration $VERSION · Nes0x · Build $BUILD"
           flags=()
           if [[ "$MODE" == stable ]]; then
             [[ "$VERSION" =~ ^[0-9]+([.][0-9]+)*$ ]]
