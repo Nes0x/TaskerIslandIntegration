@@ -12,7 +12,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 
@@ -46,29 +45,7 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
                 AppTheme.LIGHT -> false
                 AppTheme.DARK -> true
             }
-            val colors = if (dark) darkColorScheme(
-                primary = Color(0xFF90D6C9),
-                onPrimary = Color(0xFF003731),
-                primaryContainer = Color(0xFF075049),
-                onPrimaryContainer = Color(0xFFAAEFE2),
-                secondaryContainer = Color(0xFF324B46),
-                onSecondaryContainer = Color(0xFFD3E8E3),
-                surface = Color(0xFF101715),
-                onSurface = Color(0xFFE0ECE8),
-                surfaceVariant = Color(0xFF34413E),
-                onSurfaceVariant = Color(0xFFBECBC7),
-            ) else lightColorScheme(
-                primary = Color(0xFF005D56),
-                onPrimary = Color.White,
-                primaryContainer = Color(0xFFACEFE2),
-                onPrimaryContainer = Color(0xFF00201C),
-                secondaryContainer = Color(0xFFDCEBE8),
-                onSecondaryContainer = Color(0xFF152D29),
-                surface = Color(0xFFF7FAF9),
-                onSurface = Color(0xFF172120),
-                surfaceVariant = Color(0xFFDEE8E5),
-                onSurfaceVariant = Color(0xFF3D4946),
-            )
+            val colors = islandColors(dark)
             SideEffect {
                 WindowCompat.getInsetsController(window, window.decorView).apply {
                     isAppearanceLightStatusBars = !dark
@@ -130,7 +107,8 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
         } else if (block.type == TaskerBlockType.QUERY || block.type == TaskerBlockType.STATE) {
             Text(if (block == TaskerBlock.Items) "%ti_items()" else "%ti_${block.operation}")
         }
-        Text(localizedText("Token dostępu jest automatycznie zapisywany w konfiguracji Taskera.", "The access token is added automatically to this Tasker configuration."))
+        HorizontalDivider()
+        Text(localizedText("Ustawienia", "Configuration"), style = MaterialTheme.typography.titleMedium)
         if (event || block in setOf(TaskerBlock.Active, TaskerBlock.ActiveState, TaskerBlock.Items)) {
             Text(localizedText("Rodzaj", "Kind"))
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -162,7 +140,7 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
                 }.onFailure { error = it.message.orEmpty() }
             }) { Text(localizedText("Otwórz kreator", "Open builder")) }
         }
-        Button(onClick = { save(values.toMap()) }, enabled = rawKey == null || !values[rawKey].isNullOrBlank()) {
+        Button(onClick = { save(values.toMap()) }, enabled = rawKey == null || !values[rawKey].isNullOrBlank(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text(localizedText("Zapisz w Taskerze", "Save in Tasker"))
         }
     }

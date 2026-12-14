@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable
-internal fun UpdatePanel() {
+internal fun UpdatePanel(initiallyExpanded: Boolean = false) {
     val context = LocalContext.current
     val installed = remember { context.installedVersion() }
     val scope = rememberCoroutineScope()
@@ -45,7 +45,7 @@ internal fun UpdatePanel() {
         if (granted) enableChecks() else denied = true
     }
 
-    ExpandablePanel(localizedText("Aktualizacje", "Updates") + " · $installed") {
+    ExpandablePanel(localizedText("Aktualizacje", "Updates") + " · $installed", initiallyExpanded = initiallyExpanded) {
         Text(localizedText("Raz dziennie sprawdzaj GitHub i powiadamiaj o nowych stabilnych wersjach.",
             "Check GitHub daily and notify me about new stable releases."))
         val label = localizedText("Powiadomienia o aktualizacjach", "Update notifications")

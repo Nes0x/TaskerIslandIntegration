@@ -3,6 +3,12 @@ package pl.nes0x.taskerislandintergration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -14,7 +20,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
@@ -63,7 +68,7 @@ class MainActivity : ComponentActivity() {
                     isAppearanceLightNavigationBars = !dark
                 }
             }
-            MaterialTheme(colorScheme = if (dark) islandDarkColors else islandLightColors) {
+            MaterialTheme(colorScheme = islandColors(dark)) {
                 Surface {
                     ApplicationScreen(theme, builder.state) {
                         theme = it
@@ -75,32 +80,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private val islandLightColors = lightColorScheme(
-    primary = Color(0xFF005D56),
-    onPrimary = Color.White,
-    primaryContainer = Color(0xFFACEFE2),
-    onPrimaryContainer = Color(0xFF00201C),
-    secondaryContainer = Color(0xFFDCEBE8),
-    onSecondaryContainer = Color(0xFF152D29),
-    surface = Color(0xFFF7FAF9),
-    onSurface = Color(0xFF172120),
-    surfaceVariant = Color(0xFFDEE8E5),
-    onSurfaceVariant = Color(0xFF3D4946),
-)
-
-private val islandDarkColors = darkColorScheme(
-    primary = Color(0xFF90D6C9),
-    onPrimary = Color(0xFF003731),
-    primaryContainer = Color(0xFF075049),
-    onPrimaryContainer = Color(0xFFAAEFE2),
-    secondaryContainer = Color(0xFF324B46),
-    onSecondaryContainer = Color(0xFFD3E8E3),
-    surface = Color(0xFF101715),
-    onSurface = Color(0xFFE0ECE8),
-    surfaceVariant = Color(0xFF34413E),
-    onSurfaceVariant = Color(0xFFBECBC7),
-)
-
 private val destinations get() = listOf(localizedText("Wyspa", "Island"), localizedText("Kreator", "Builder"), localizedText("Ustawienia", "Settings"))
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -109,12 +88,19 @@ private fun ApplicationScreen(theme: AppTheme, builder: BuilderState, onThemeCha
     var tab by rememberSaveable { mutableIntStateOf(0) }
     Scaffold(
         topBar = {
-            Column {
-                TopAppBar(title = { Text("Tasker Island Integration") })
-                PrimaryTabRow(selectedTabIndex = tab) {
-                    destinations.forEachIndexed { index, label ->
-                        Tab(selected = tab == index, onClick = { tab = index }, text = { Text(label) })
-                    }
+            if (tab != 1) TopAppBar(
+                title = { Text(if (tab == 0) "Tasker Island" else localizedText("Preferencje", "Preferences")) },
+            )
+        },
+        bottomBar = {
+            NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+                destinations.forEachIndexed { index, label ->
+                    NavigationBarItem(
+                        selected = tab == index,
+                        onClick = { tab = index },
+                        icon = { DestinationIcon(index) },
+                        label = { Text(label) },
+                    )
                 }
             }
         },
@@ -124,6 +110,38 @@ private fun ApplicationScreen(theme: AppTheme, builder: BuilderState, onThemeCha
                 0 -> IslandScreen(onCreate = { tab = 1 })
                 1 -> BuilderScreen(builder)
                 2 -> SettingsScreen(theme, onThemeChange)
+            }
+        }
+    }
+}
+
+@Composable
+private fun DestinationIcon(index: Int) {
+    val tint = LocalContentColor.current
+    Canvas(Modifier.size(24.dp)) {
+        val unit = size.width / 24f
+        val stroke = Stroke(width = 1.8f * unit)
+        fun point(x: Float, y: Float) = Offset(x * unit, y * unit)
+        when (index) {
+            0 -> {
+                drawRoundRect(tint, topLeft = point(2f, 7f),
+                    size = androidx.compose.ui.geometry.Size(20f * unit, 10f * unit),
+                    cornerRadius = CornerRadius(5f * unit), style = stroke)
+                drawCircle(tint, radius = 1.5f * unit, center = point(7f, 12f))
+                drawLine(tint, point(11f, 12f), point(17f, 12f), stroke.width)
+            }
+            1 -> {
+                drawRoundRect(tint, topLeft = point(4f, 4f),
+                    size = androidx.compose.ui.geometry.Size(16f * unit, 16f * unit),
+                    cornerRadius = CornerRadius(3f * unit), style = stroke)
+                drawLine(tint, point(8f, 12f), point(16f, 12f), stroke.width)
+                drawLine(tint, point(12f, 8f), point(12f, 16f), stroke.width)
+            }
+            else -> {
+                for ((y, x) in listOf(6f to 9f, 12f to 15f, 18f to 10f)) {
+                    drawLine(tint, point(3f, y), point(21f, y), stroke.width)
+                    drawCircle(tint, radius = 2.4f * unit, center = point(x, y))
+                }
             }
         }
     }
@@ -143,7 +161,7 @@ private fun IslandScreen(onCreate: () -> Unit) {
     ) {
         Card(
             Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         ) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
@@ -154,9 +172,12 @@ private fun IslandScreen(onCreate: () -> Unit) {
                 if (!IslandBridge.connected) {
                     Text(localizedText("W Essentials otwórz Island → Island apps, włącz Tasker Island Integration i zatwierdź dostęp.", "In Essentials, open Island → Island apps, enable Tasker Island Integration and approve access."))
                 }
-                Button(onClick = onCreate) { Text(localizedText("Otwórz kreator", "Open builder")) }
             }
         }
+        Button(onClick = onCreate, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text(localizedText("Otwórz kreator", "Open builder"))
+        }
+        HorizontalDivider()
         Text(localizedText("Zapisane elementy (${items.size})", "Saved items (${items.size})"), style = MaterialTheme.typography.titleMedium)
         if (items.isEmpty()) {
             Text(localizedText("Element pojawi się tutaj, gdy wyślesz go z kreatora lub Taskera.", "Items appear here when you send them from the builder or Tasker."), color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -164,8 +185,9 @@ private fun IslandScreen(onCreate: () -> Unit) {
         items.forEach { (kind, item) ->
             key(kind, item.stringValue("key")) {
                 val title = item.stringValue("title").ifBlank { item.stringValue("text") }.ifBlank { item.stringValue("key") }
-                OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.fillMaxWidth()) {
                     ListItem(
+                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
                         headlineContent = { Text(title) },
                         supportingContent = { Text("${modeLabel(kind)} · ${item.stringValue("key")}") },
                         trailingContent = {
@@ -174,6 +196,7 @@ private fun IslandScreen(onCreate: () -> Unit) {
                             }) { Text(localizedText("Usuń", "Remove")) }
                         },
                     )
+                    HorizontalDivider()
                 }
             }
         }
@@ -203,13 +226,38 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
     var allowOpen by remember { mutableStateOf(IslandStore.allowOpen(context)) }
     var allowUnauthenticated by remember { mutableStateOf(IslandStore.allowUnauthenticatedAccess(context)) }
     var json by rememberSaveable { mutableStateOf("") }
-    var status by remember { mutableStateOf("") }
+    var status by rememberSaveable { mutableStateOf("") }
+    var section by rememberSaveable { mutableStateOf<String?>(null) }
+    BackHandler(enabled = section != null) { section = null }
+    val sections = listOf(
+        Triple("appearance", localizedText("Wygląd", "Appearance"), localizedText("Motyw i kolory aplikacji", "Theme and app colors")),
+        Triple("host", localizedText("Połączenie z Essentials", "Essentials connection"), localizedText("Stan połączenia i uprawnienia", "Connection status and permissions")),
+        Triple("api", localizedText("Dostęp i integracja", "Access and integration"), localizedText("Token API i bezpieczeństwo", "API token and security")),
+        Triple("diagnostics", localizedText("Diagnostyka", "Diagnostics"), localizedText("Test JSON i dziennik zdarzeń", "JSON test and event log")),
+        Triple("updates", localizedText("Aktualizacje", "Updates"), localizedText("Wersja i powiadomienia", "Version and notifications")),
+        Triple("about", localizedText("O aplikacji", "About"), localizedText("Licencje i kod źródłowy", "Licenses and source")),
+    )
     Column(
         Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        OutlinedCard(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (section == null) {
+            sections.forEach { (id, title, description) ->
+                ListItem(
+                    headlineContent = { Text(title) },
+                    supportingContent = { Text(description) },
+                    trailingContent = { Text("›", style = MaterialTheme.typography.headlineSmall) },
+                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
+                    modifier = Modifier.clickable { section = id },
+                )
+                HorizontalDivider()
+            }
+        } else {
+            TextButton(onClick = { section = null }) { Text(localizedText("Wstecz do ustawień", "Back to settings")) }
+            Text(sections.first { it.first == section }.second, style = MaterialTheme.typography.headlineSmall)
+        }
+        if (section == "appearance") {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(localizedText("Motyw aplikacji", "App theme"), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AppTheme.entries.forEach { option ->
@@ -218,7 +266,7 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
                 }
             }
         }
-        ExpandablePanel(localizedText("Dostęp i integracja", "Access and integration")) {
+        if (section == "api") Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedTextField(token, {
                 if (it.length <= 256) {
                     token = it
@@ -244,8 +292,8 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
             }
             Text(localizedText("Dotyczy akcji open_app.", "Applies to open_app."), style = MaterialTheme.typography.bodySmall)
         }
-        HostAccessPanel()
-        ExpandablePanel(localizedText("Ręczny test JSON", "Manual JSON test")) {
+        if (section == "host") HostAccessPanel(initiallyExpanded = true)
+        if (section == "diagnostics") ExpandablePanel(localizedText("Ręczny test JSON", "Manual JSON test"), initiallyExpanded = true) {
             OutlinedTextField(json, { json = it }, label = { Text(localizedText("Wklej konfigurację", "Paste configuration")) }, minLines = 3, maxLines = 8, modifier = Modifier.fillMaxWidth())
             Button(enabled = json.isNotBlank(), onClick = {
                 status = runCatching {
@@ -255,12 +303,12 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
             }) { Text(localizedText("Wyślij test", "Send test")) }
             if (status.isNotEmpty()) Text(status, style = MaterialTheme.typography.bodySmall)
         }
-        ExpandablePanel(localizedText("Dziennik zdarzeń", "Event log")) {
+        if (section == "diagnostics") ExpandablePanel(localizedText("Dziennik zdarzeń", "Event log")) {
             if (IslandBridge.log.isEmpty()) Text(localizedText("Brak zdarzeń.", "No events."), style = MaterialTheme.typography.bodySmall)
             IslandBridge.log.take(15).forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
         }
-        UpdatePanel()
-        ExpandablePanel(localizedText("Licencje i kod źródłowy", "Licenses and source")) {
+        if (section == "updates") UpdatePanel(initiallyExpanded = true)
+        if (section == "about") ExpandablePanel(localizedText("Licencje i kod źródłowy", "Licenses and source")) {
             Text("Copyright (c) 2026 Nes0x · GNU GPL v3")
             Text(localizedText("Bez gwarancji. Możesz rozpowszechniać i modyfikować program na warunkach GPLv3.", "No warranty. You may redistribute and modify this program under GPLv3."))
             Text("https://github.com/Nes0x/TaskerIslandIntegration")
@@ -273,7 +321,7 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
 }
 
 @Composable
-private fun HostAccessPanel() {
+private fun HostAccessPanel(initiallyExpanded: Boolean = false) {
     val context = LocalContext.current
     val grantStore = remember(context) { HostGrantStore(context) }
     val info = IslandBridge.previewHostInfo
@@ -284,7 +332,7 @@ private fun HostAccessPanel() {
         onPauseOrDispose {}
     }
 
-    ExpandablePanel(localizedText("Dostęp Essentials do Wyspy", "Essentials island access")) {
+    ExpandablePanel(localizedText("Dostęp Essentials do Wyspy", "Essentials island access"), initiallyExpanded = initiallyExpanded) {
         Text(IslandBridge.essentials.description())
         Text(if (info == null) localizedText("Brak aktywnego połączenia.", "No active connection.") else localizedText("Połączono z Essentials · SDK ${info.hostSchema}", "Connected to Essentials · SDK ${info.hostSchema}"))
         if (info != null) {

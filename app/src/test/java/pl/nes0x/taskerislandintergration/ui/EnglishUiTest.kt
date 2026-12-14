@@ -18,6 +18,16 @@ class EnglishUiTest {
     @get:Rule val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Test
+    fun settingsCategoriesAreLocalized() {
+        composeRule.onNodeWithText("Settings").performClick()
+        composeRule.onNodeWithText("Appearance").performClick()
+        composeRule.onNodeWithText("App theme").assertExists()
+        composeRule.onNodeWithText("Back to settings").performClick()
+        composeRule.onNodeWithText("Access and integration").performClick()
+        composeRule.onNodeWithText("API token").assertExists()
+    }
+
+    @Test
     fun englishBriefTemplate() {
         composeRule.onNodeWithText("Open builder").performClick()
         composeRule.onNodeWithText("Start with a template").performScrollTo().performClick()
