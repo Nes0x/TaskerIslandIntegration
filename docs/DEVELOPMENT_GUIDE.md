@@ -55,7 +55,7 @@ saved-state bundle. TaskerFields splits dynamic strings from JSON structure for 
 PluginProtocol revalidates after replacement. Keep legacy bundle tests when extending the schema.
 
 Compare upstream c7e06c93b with SDK 96c3ede28 in Essentials, especially RemoteItemMapper,
-PayloadValidator and IslandPayload. Run the project checker and debug unit tests, assemble and lint.
+PayloadValidator and IslandPayload. Run the lightweight project checker locally. Follow [AGENTS.md](../AGENTS.md) for targeted tests and final PR CI. Ensure debug tests, assembly and relevant lint coverage before merging; use a targeted local check or build-only CI for missing coverage rather than duplicating existing checks.
 BuilderRulesTest covers dependencies. BuilderMatrixTest iterates kind and field pairs across
 host identities. BuilderIntegrationTest covers persistence and Tasker. BuilderUiTest checks the
 locked editor, clipboard and small-screen page controls. BriefInteractionTest sends both transports
