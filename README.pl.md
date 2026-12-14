@@ -18,9 +18,63 @@ Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a 
 
 [Pełna lista zmian](CHANGELOG.pl.md) · [Zdarzenia Taskera i przewodnik aktualizacji](DOCS.pl.md#wtyczka-taskera-13)
 
-## Wyspa w praktyce
+## Zrzuty ekranu
 
-<img src="screenshots/Screenshot_20261213-002340.Tasker%20Island%20Integration~2.jpg" alt="Kompaktowa pigułka wyspy" width="160">
+### Wyspa w praktyce
+
+<table>
+  <tr>
+    <th>Kompaktowa pigułka</th>
+    <th>Widok rozwinięty</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002340.Tasker%20Island%20Integration~2.jpg" alt="Kompaktowa pigułka" width="160"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002326.Tasker%20Island%20Integration~2.jpg" alt="Widok rozwinięty" width="380"></td>
+  </tr>
+</table>
+
+### Interfejs aplikacji
+
+<table>
+  <tr>
+    <th>Wyspa</th>
+    <th>Ustawienia</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183111.Tasker%20Island%20Integration.png" alt="Wyspa" width="240"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183243.Tasker%20Island%20Integration~2.jpg" alt="Ustawienia" width="240"></td>
+  </tr>
+</table>
+
+### Interaktywny kreator
+
+<table>
+  <tr>
+    <th>Podstawy</th>
+    <th>Opcje</th>
+    <th>Eksport i podgląd</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183219.Tasker%20Island%20Integration.png" alt="Podstawy" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183227.Tasker%20Island%20Integration.png" alt="Opcje" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183233.Tasker%20Island%20Integration.png" alt="Eksport i podgląd" width="220"></td>
+  </tr>
+</table>
+
+### Wtyczka Taskera
+
+<table>
+  <tr>
+    <th>Akcje</th>
+    <th>Zdarzenia</th>
+    <th>Stany</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183411.Tasker.png" alt="Akcje" width="240"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183314.Tasker.png" alt="Zdarzenia" width="240"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183338.Tasker.png" alt="Stany" width="240"></td>
+  </tr>
+</table>
 
 ## Co można z tym zrobić?
 

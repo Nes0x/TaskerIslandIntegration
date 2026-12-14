@@ -18,9 +18,63 @@ Tasker Island Integration is a bridge, not a standalone Dynamic Island replaceme
 
 [Full changelog](CHANGELOG.md) · [Tasker event reference and migration guide](DOCS.md#tasker-plugin-13)
 
-## Island in action
+## Screenshots
 
-<img src="screenshots/Screenshot_20261213-002340.Tasker%20Island%20Integration~2.jpg" alt="Compact Island pill" width="160">
+### Island in action
+
+<table>
+  <tr>
+    <th>Compact pill</th>
+    <th>Expanded view</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002340.Tasker%20Island%20Integration~2.jpg" alt="Compact pill" width="160"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002326.Tasker%20Island%20Integration~2.jpg" alt="Expanded view" width="380"></td>
+  </tr>
+</table>
+
+### App interface
+
+<table>
+  <tr>
+    <th>Island</th>
+    <th>Settings</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183111.Tasker%20Island%20Integration.png" alt="Island" width="240"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183243.Tasker%20Island%20Integration~2.jpg" alt="Settings" width="240"></td>
+  </tr>
+</table>
+
+### Interactive builder
+
+<table>
+  <tr>
+    <th>Basics</th>
+    <th>Options</th>
+    <th>Export and preview</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183219.Tasker%20Island%20Integration.png" alt="Basics" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183227.Tasker%20Island%20Integration.png" alt="Options" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183233.Tasker%20Island%20Integration.png" alt="Export and preview" width="220"></td>
+  </tr>
+</table>
+
+### Tasker plugin
+
+<table>
+  <tr>
+    <th>Actions</th>
+    <th>Events</th>
+    <th>States</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183411.Tasker.png" alt="Actions" width="240"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183314.Tasker.png" alt="Events" width="240"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183338.Tasker.png" alt="States" width="240"></td>
+  </tr>
+</table>
 
 ## What can you do with it?
 
