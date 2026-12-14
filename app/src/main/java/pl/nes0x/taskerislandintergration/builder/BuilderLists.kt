@@ -74,6 +74,7 @@ internal fun ObjectListEditor(field: String, raw: String, change: (String) -> Un
                     "value" -> localizedText("Wartość", "Value")
                     "key", "id" -> localizedText("Identyfikator", "Identifier")
                     "text" -> localizedText("Tekst", "Text")
+                    "actions" -> localizedText("Akcje", "Actions")
                     else -> field?.label ?: key
                 }
                 when {
@@ -89,7 +90,7 @@ internal fun ObjectListEditor(field: String, raw: String, change: (String) -> Un
                     }
                     field != null && field.type in setOf(BuilderFieldType.BOOL, BuilderFieldType.CHOICE) -> {
                         val options = if (field.type == BuilderFieldType.BOOL) listOf("true","false") else field.options
-                        ChipsField(field, value, listOf("") + options, { it.ifBlank { localizedText("domyślnie", "default") } }, ::updateField)
+                        ChipsField(field, value, listOf("") + options, { choiceLabel(field, it) }, ::updateField)
                     }
                     else -> OutlinedTextField(value, ::updateField, label = { Text(label) }, modifier = Modifier.fillMaxWidth())
                 }

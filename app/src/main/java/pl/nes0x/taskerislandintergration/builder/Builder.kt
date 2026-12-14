@@ -39,7 +39,6 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
     val steps = if (builderState.mode == "action") listOf(0, 2) else listOf(0, 1, 2)
     val nextStep = steps.getOrNull(steps.indexOf(builderState.step) + 1)
     val stepPosition = steps.indexOf(builderState.step).coerceAtLeast(0)
-    val stepProgress = (stepPosition + 1).toFloat() / steps.size
     val nextLabel = when (nextStep) {
         1 -> localizedText("Dalej: opcje", "Next: options")
         2 -> localizedText("Dalej: eksport", "Next: export")
@@ -110,7 +109,21 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                     localizedText("Krok ${stepPosition + 1} z ${steps.size} · ${builderSteps[builderState.step]}", "Step ${stepPosition + 1} of ${steps.size} · ${builderSteps[builderState.step]}"),
                     style = MaterialTheme.typography.titleMedium,
                 )
-                LinearProgressIndicator(progress = { stepProgress }, modifier = Modifier.fillMaxWidth())
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    steps.forEach { step ->
+                        val selected = builderState.step == step
+                        if (selected) FilledTonalButton(
+                            onClick = { goTo(step) },
+                            modifier = Modifier.weight(1f),
+                            contentPadding = PaddingValues(horizontal = 4.dp),
+                        ) { Text(builderSteps[step], style = MaterialTheme.typography.labelMedium) }
+                        else TextButton(
+                            onClick = { goTo(step) },
+                            modifier = Modifier.weight(1f),
+                            contentPadding = PaddingValues(horizontal = 4.dp),
+                        ) { Text(builderSteps[step], style = MaterialTheme.typography.labelMedium) }
+                    }
+                }
             }
             Column(
                 Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(16.dp),
@@ -192,6 +205,8 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, comma
         var showModes by remember { mutableStateOf(false) }
         Box(Modifier.fillMaxWidth()) {
             OutlinedButton(onClick = { showModes = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                BuilderIcon(builderState.mode)
+                Spacer(Modifier.width(12.dp))
                 Text(modeLabel(builderState.mode), Modifier.weight(1f))
                 Text("⌄")
             }
@@ -199,6 +214,7 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, comma
                 MODES.forEach { (identifier, name) ->
                     DropdownMenuItem(
                         text = { Text(name) },
+                        leadingIcon = { BuilderIcon(identifier) },
                         onClick = {
                             showModes = false
                             if (identifier != builderState.mode) {
@@ -210,8 +226,13 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, comma
             }
         }
     } else {
-        Text(localizedText("Pola przyjmują zmienne Taskera, np. %BATT.", "Fields accept Tasker variables such as %BATT."))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            BuilderIcon(builderState.mode)
+            Text(modeLabel(builderState.mode), style = MaterialTheme.typography.titleMedium)
+        }
     }
+    Text(modeDescription(builderState.mode), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (locked) Text(localizedText("Pola przyjmują zmienne Taskera, np. %BATT.", "Fields accept Tasker variables such as %BATT."), style = MaterialTheme.typography.bodySmall)
     if (!locked) {
         OutlinedButton(onClick = { onSelect("templates") }, modifier = Modifier.fillMaxWidth()) {
             Text(localizedText("Zacznij od szablonu", "Start with a template"))
@@ -225,7 +246,7 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, comma
             Text(localizedText("Importuj JSON", "Import JSON"))
         }
     }
-    if (command != null) Text(command, style = MaterialTheme.typography.titleMedium)
+    if (command != null) Text(actionLabel(command), style = MaterialTheme.typography.titleMedium)
     HorizontalDivider()
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(localizedText("Treść i identyfikator", "Content and identifier"), style = MaterialTheme.typography.titleMedium)
@@ -258,6 +279,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
                 ExpandablePanel(
                     group.title,
                     initiallyExpanded = group.startOpen && builderState.mode == "action",
+                    icon = groupIcon(group),
                 ) {
                     fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules) } }
                 }
@@ -265,7 +287,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
         }
     }
     if (builderState.mode == "brief" && rules.surface) {
-        ExpandablePanel(localizedText("Zaawansowane akcje kliknięcia karty", "Advanced card tap actions")) {
+        ExpandablePanel(localizedText("Zaawansowane akcje kliknięcia karty", "Advanced card tap actions"), icon = "gesture") {
             ActionEditor(builderState.values["brief_tap"].orEmpty(), rules.actions("brief_tap")) { builderState.setField("brief_tap", it) }
         }
     }

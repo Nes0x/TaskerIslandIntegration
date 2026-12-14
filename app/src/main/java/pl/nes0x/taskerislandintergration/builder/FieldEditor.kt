@@ -27,6 +27,7 @@ private fun toggleToken(currentActions: String, token: String): String {
 internal fun ExpandablePanel(
     title: String,
     initiallyExpanded: Boolean = false,
+    icon: String? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     var open by rememberSaveable { mutableStateOf(initiallyExpanded) }
@@ -36,6 +37,10 @@ internal fun ExpandablePanel(
                 .semantics { stateDescription = if (open) localizedText("Rozwinięte", "Expanded") else localizedText("Zwinięte", "Collapsed") }.heightIn(min = 56.dp).padding(horizontal = 4.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (icon != null) {
+                BuilderIcon(icon)
+                Spacer(Modifier.width(10.dp))
+            }
             Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
             Text(if (open) "−" else "+", Modifier.clearAndSetSemantics {}, color = MaterialTheme.colorScheme.primary)
         }
@@ -49,19 +54,7 @@ internal fun ExpandablePanel(
 internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules: BuilderRules, quick: Boolean = false) {
 
     val fieldValue = builderState.values[field.key] ?: ""
-    val label = when (field.label) {
-        "key" -> localizedText("Identyfikator", "Identifier")
-        "text" -> localizedText("Tekst pigułki", "Pill text")
-        "text2" -> localizedText("Drugi tekst", "Second text")
-        "emoji" -> localizedText("Ikona emoji", "Emoji icon")
-        "match_title" -> localizedText("Tytuł utworu", "Track title")
-        "title" -> localizedText("Nazwa przełącznika", "Switch label")
-        "exp_title" -> localizedText("Tytuł widoku", "View title")
-        "exp_body" -> localizedText("Opis widoku", "View description")
-        "peek_ms" -> localizedText("Czas podglądu (ms)", "Preview duration (ms)")
-        localizedText("Po kliknięciu karty (brief_tap)", "On card tap (brief_tap)") -> localizedText("Po dotknięciu karty", "On card tap")
-        else -> field.label
-    }
+    val label = field.label
     if (field.key == "token") return
     if (field.key in setOf("entries", "compact_cells", "exp_pages")) {
         Text(field.help, style = MaterialTheme.typography.bodySmall)
@@ -91,9 +84,9 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
             } else null,
             modifier = Modifier.fillMaxWidth(),
         )
-        BuilderFieldType.BOOL -> ChipsField(field, fieldValue, listOf("", "true", "false"), { when (it) { "" -> localizedText("domyślnie", "default"); "true" -> localizedText("tak", "yes"); else -> localizedText("nie", "no") } }) { builderState.setField(field.key, it) }
+        BuilderFieldType.BOOL -> ChipsField(field, fieldValue, listOf("", "true", "false"), { choiceLabel(field, it) }) { builderState.setField(field.key, it) }
         BuilderFieldType.CHOICE -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            ChipsField(field, fieldValue, listOf("") + field.options, { if (it.isEmpty()) localizedText("domyślnie", "default") else it }) { builderState.setField(field.key, it) }
+            ChipsField(field, fieldValue, listOf("") + field.options, { choiceLabel(field, it) }) { builderState.setField(field.key, it) }
             val detail = when {
                 field.key == "action" -> when (fieldValue) {
                     "remove" -> localizedText("Usuwa wskazany klucz w wybranym rodzaju.", "Removes the specified key from the selected type.")
@@ -115,7 +108,7 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
         }
         BuilderFieldType.GESTURE -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(label, style = MaterialTheme.typography.labelLarge)
-            Text(field.help, style = MaterialTheme.typography.bodySmall)
+            Text(field.help, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (field.key == "brief_tap") {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("default" to localizedText("Pokaż stronę", "Show page"), "callback" to localizedText("Wyślij i pokaż", "Send and show"), "callback+collapse" to localizedText("Wyślij i zwiń", "Send and collapse")).forEach { (actions, label) ->
@@ -125,7 +118,7 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
             }
             if (!quick || field.key != "brief_tap") ActionEditor(fieldValue, rules.actions(field.key)) { builderState.setField(field.key, it) }
             else if (fieldValue.isNotBlank() && fieldValue !in listOf("default", "callback", "callback+collapse")) {
-                Text(localizedText("Własna akcja: $fieldValue", "Custom action: $fieldValue"), style = MaterialTheme.typography.bodySmall)
+                Text(localizedText("Własna akcja: ", "Custom action: ") + actionSummary(fieldValue), style = MaterialTheme.typography.bodySmall)
             }
         }
         BuilderFieldType.BUTTONS -> if (!fieldValue.dynamic()) ButtonsEditor(builderState, rules)
@@ -138,7 +131,7 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
 internal fun ChipsField(field: BuilderField, value: String, options: List<String>, label: (String) -> String, onPick: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(field.label, style = MaterialTheme.typography.labelLarge)
-        if (field.help.isNotEmpty()) Text(field.help, style = MaterialTheme.typography.bodySmall)
+        if (field.help.isNotEmpty()) Text(field.help, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             options.forEach { option ->
                 FilterChip(selected = value == option, onClick = { onPick(option) }, label = { Text(label(option)) })
@@ -173,12 +166,12 @@ internal fun ActionEditor(actions: String, allowed: List<String>, onChange: (Str
         )
         ACTION_HELP.filterKeys { it in allowed }.forEach { (token, help) ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                FilterChip(selected = token in tokens, onClick = { onChange(toggleToken(actions, token)) }, label = { Text(token) })
+                FilterChip(selected = token in tokens, onClick = { onChange(toggleToken(actions, token)) }, label = { Text(actionLabel(token)) })
                 Text(help, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
             }
         }
     } else if (actions.isNotBlank()) {
-        Text(actions, style = MaterialTheme.typography.bodySmall)
+        Text(actionSummary(actions), style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -209,7 +202,7 @@ private fun ButtonsEditor(builderState: BuilderState, rules: BuilderRules) {
 @Composable
 private fun RowsEditor(builderState: BuilderState) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("exp_rows", style = MaterialTheme.typography.labelLarge)
+        Text(localizedText("Wiersze informacji", "Information rows"), style = MaterialTheme.typography.labelLarge)
         Text(localizedText("Wiersze etykieta/wartość. Znaki ; i = kreator obsłuży sam (przełączy na zapis JSON).", "Label and value rows. The builder switches to JSON for labels or values containing ; or =."), style = MaterialTheme.typography.bodySmall)
         builderState.rows.forEachIndexed { index, row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
