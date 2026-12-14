@@ -11,6 +11,8 @@ import java.security.SecureRandom
 /** Zapis konfiguracji i wpisów Wyspy. */
 object IslandStore {
     private val cache = HashMap<String, List<IslandConfiguration>>()
+    // A failed read must not turn a later explicit clear into a no-op.
+    private val validKinds = HashSet<String>()
     private val random = SecureRandom()
     private fun preferencesFor(context: Context) = context.getSharedPreferences("island", Context.MODE_PRIVATE)
 
@@ -67,21 +69,30 @@ object IslandStore {
                 val entryValues = LinkedHashMap<String, String>()
                 entryObject.keys().forEach { fieldName -> entryValues[fieldName] = entryObject.optString(fieldName) }
                 entryValues as IslandConfiguration
-            }
-        } catch (exception: Exception) { emptyList() }
+            }.also { validKinds.add(kind) }
+        } catch (exception: Exception) {
+            validKinds.remove(kind)
+            emptyList()
+        }
     }
 
     fun save(context: Context, kind: String, list: List<IslandConfiguration>) = save(context, mapOf(kind to list))
 
     @Synchronized
     fun save(context: Context, lists: Map<String, List<IslandConfiguration>>) {
-        val edit = preferencesFor(context).edit()
-        lists.forEach { (kind, list) ->
-            val array = JSONArray()
-            list.forEach { configuration -> array.put(JSONObject(configuration)) }
-            edit.putString("list_$kind", array.toString())
+        val changed = lists.filter { (kind, list) -> kind !in validKinds || cache[kind] != list }
+        if (changed.isNotEmpty()) {
+            val edit = preferencesFor(context).edit()
+            changed.forEach { (kind, list) ->
+                val array = JSONArray()
+                list.forEach { configuration -> array.put(JSONObject(configuration)) }
+                edit.putString("list_$kind", array.toString())
+            }
+            edit.apply()
+            validKinds.addAll(changed.keys)
         }
-        edit.apply()
+        // Keep the new entry identities even when persistence is unchanged: pending
+        // peek/expand requests are invalidated by replacement, not value equality.
         cache.putAll(lists)
     }
 }
