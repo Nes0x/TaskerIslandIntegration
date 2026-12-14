@@ -51,7 +51,7 @@ object IslandStore {
 
     fun theme(context: Context): AppTheme {
         val saved = preferencesFor(context).getString("theme", null)
-        return AppTheme.entries.firstOrNull { it.name == saved } ?: AppTheme.SYSTEM
+        return AppTheme.entries.firstOrNull { it.name == saved } ?: AppTheme.DARK
     }
 
     fun setTheme(context: Context, theme: AppTheme) = preferencesFor(context).edit().putString("theme", theme.name).apply()

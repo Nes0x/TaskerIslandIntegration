@@ -23,6 +23,20 @@ class MaterialUiTest {
     val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Test
+    fun settingsShowOnlyTheSelectedCategory() {
+        composeRule.onNodeWithText("Ustawienia").performClick()
+        composeRule.onNodeWithText("Wygląd").assertExists()
+        composeRule.onNodeWithText("Token API").assertDoesNotExist()
+        composeRule.onNodeWithText("Dostęp i integracja").performClick()
+        composeRule.onNodeWithText("Token API").assertExists()
+        composeRule.onNodeWithText("Motyw aplikacji").assertDoesNotExist()
+        composeRule.onNodeWithText("Wstecz do ustawień").performClick()
+        composeRule.onNodeWithText("Wygląd").performClick()
+        composeRule.onNodeWithText("Motyw aplikacji").assertExists()
+        composeRule.onNodeWithText("Token API").assertDoesNotExist()
+    }
+
+    @Test
     fun builderDraftSurvivesActivityRecreation() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
         composeRule.onNodeWithText("Zacznij od szablonu").performScrollTo().performClick()

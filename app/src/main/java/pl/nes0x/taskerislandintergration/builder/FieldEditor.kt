@@ -30,16 +30,17 @@ internal fun ExpandablePanel(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     var open by rememberSaveable { mutableStateOf(initiallyExpanded) }
-    OutlinedCard(Modifier.fillMaxWidth()) {
+    Column(Modifier.fillMaxWidth()) {
         Row(
             Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = if (open) localizedText("Zwiń", "Collapse") else localizedText("Rozwiń", "Expand")) { open = !open }
-                .semantics { stateDescription = if (open) localizedText("Rozwinięte", "Expanded") else localizedText("Zwinięte", "Collapsed") }.padding(16.dp),
+                .semantics { stateDescription = if (open) localizedText("Rozwinięte", "Expanded") else localizedText("Zwinięte", "Collapsed") }.heightIn(min = 56.dp).padding(horizontal = 4.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
             Text(if (open) "−" else "+", Modifier.clearAndSetSemantics {}, color = MaterialTheme.colorScheme.primary)
         }
-        if (open) Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+        if (open) Column(Modifier.padding(start = 4.dp, end = 4.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+        HorizontalDivider()
     }
 }
 

@@ -79,7 +79,7 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         snackbarHost = { SnackbarHost(snackbars) },
         bottomBar = {
-            Surface(tonalElevation = 3.dp) {
+            Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -87,7 +87,7 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                 ) {
                     if (builderState.step > 0) TextButton(onClick = { goTo(if (builderState.mode == "action") 0 else builderState.step - 1) }) { Text(localizedText("Wstecz", "Back")) }
                     Button(
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).heightIn(min = 52.dp),
                         enabled = builderState.step != 2 || canExport,
                         onClick = {
                             when {
@@ -104,17 +104,17 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
         Column(Modifier.fillMaxSize().padding(padding)) {
             Column(
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
                     localizedText("Krok ${stepPosition + 1} z ${steps.size} · ${builderSteps[builderState.step]}", "Step ${stepPosition + 1} of ${steps.size} · ${builderSteps[builderState.step]}"),
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.titleMedium,
                 )
                 LinearProgressIndicator(progress = { stepProgress }, modifier = Modifier.fillMaxWidth())
             }
             Column(
                 Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 12.dp else 20.dp),
             ) {
                 if (builderState.mode == "attach" && IslandBridge.previewHostInfo?.supportsAttachments != true) {
                     Text(localizedText("Brak potwierdzenia obsługi dodatków audio.", "Audio attachment support is unconfirmed."))
@@ -189,20 +189,31 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
 private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, command: String?, locked: Boolean, onSelect: (String) -> Unit) {
     if (!locked) {
         Text(localizedText("Co chcesz utworzyć?", "What would you like to create?"), style = MaterialTheme.typography.titleLarge)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MODES.forEach { (identifier, name) ->
-                FilterChip(selected = builderState.mode == identifier, onClick = {
-                    if (identifier != builderState.mode) {
-                        if (builderState.draft().isEmpty()) builderState.reset(identifier) else onSelect("mode/$identifier")
-                    }
-                }, label = { Text(name) })
+        var showModes by remember { mutableStateOf(false) }
+        Box(Modifier.fillMaxWidth()) {
+            OutlinedButton(onClick = { showModes = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                Text(modeLabel(builderState.mode), Modifier.weight(1f))
+                Text("⌄")
+            }
+            DropdownMenu(expanded = showModes, onDismissRequest = { showModes = false }) {
+                MODES.forEach { (identifier, name) ->
+                    DropdownMenuItem(
+                        text = { Text(name) },
+                        onClick = {
+                            showModes = false
+                            if (identifier != builderState.mode) {
+                                if (builderState.draft().isEmpty()) builderState.reset(identifier) else onSelect("mode/$identifier")
+                            }
+                        },
+                    )
+                }
             }
         }
     } else {
         Text(localizedText("Pola przyjmują zmienne Taskera, np. %BATT.", "Fields accept Tasker variables such as %BATT."))
     }
     if (!locked) {
-        Button(onClick = { onSelect("templates") }, modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(onClick = { onSelect("templates") }, modifier = Modifier.fillMaxWidth()) {
             Text(localizedText("Zacznij od szablonu", "Start with a template"))
         }
     }
@@ -215,12 +226,11 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, comma
         }
     }
     if (command != null) Text(command, style = MaterialTheme.typography.titleMedium)
-    OutlinedCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(modeLabel(builderState.mode), style = MaterialTheme.typography.titleMedium)
-            rules.schema.basic.filter { (command == null || it.key != "action") && rules.active(it.key) }.forEach { field ->
-                key(builderState.mode, field.key) { FieldEditor(field, builderState, rules, quick = true) }
-            }
+    HorizontalDivider()
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(localizedText("Treść i identyfikator", "Content and identifier"), style = MaterialTheme.typography.titleMedium)
+        rules.schema.basic.filter { (command == null || it.key != "action") && rules.active(it.key) }.forEach { field ->
+            key(builderState.mode, field.key) { FieldEditor(field, builderState, rules, quick = true) }
         }
     }
     if (command == null && rules.payload().keys.any { it != "kind" }) {
@@ -231,7 +241,7 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, comma
 @Composable
 private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
     Text(localizedText("Dostosuj konfigurację", "Customize"), style = MaterialTheme.typography.titleLarge)
-    Text(IslandBridge.essentials.description(), style = MaterialTheme.typography.bodySmall)
+    Text(localizedText("Rozwiń tylko te sekcje, których potrzebujesz.", "Open only the sections you need."), color = MaterialTheme.colorScheme.onSurfaceVariant)
     if (builderState.mode == "item" && !IslandBridge.essentials.extended) {
         FilterChip(builderState.portable, { builderState.portable = !builderState.portable }, { Text(localizedText("Projekt dla Nes0x", "Target Nes0x fork")) })
     }
@@ -247,7 +257,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
             key(builderState.mode, group.title) {
                 ExpandablePanel(
                     group.title,
-                    initiallyExpanded = (group.title == localizedText("Przyciski", "Buttons") && builderState.mode == "brief") || (group.startOpen && builderState.mode == "action"),
+                    initiallyExpanded = group.startOpen && builderState.mode == "action",
                 ) {
                     fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules) } }
                 }
@@ -271,9 +281,6 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
     var previewEvent by remember(builderState.mode) { mutableStateOf("") }
     Text(localizedText("Sprawdź i wyślij", "Review and send"), style = MaterialTheme.typography.titleLarge)
     Text("${modeLabel(builderState.mode)} · ${configuration.stringValue("key").ifBlank { "default" }}", color = MaterialTheme.colorScheme.onSurfaceVariant)
-    Text(IslandBridge.essentials.description())
-    Text(localizedText("Aktywne pola", "Active fields") + " · " + (configuration.keys - "token").joinToString())
-    ComponentPreview(builderState.mode, configuration, false)
     if (builderState.mode in VIEW && rules.surface) {
         ExpandablePanel(localizedText("Podgląd widoku", "View preview"), initiallyExpanded = true) {
             SurfaceBody(configuration.surfaceKey(builderState.mode), builderState.mode, configuration, info = IslandBridge.previewHostInfo) { gesture, actions, identifier, value ->
@@ -286,6 +293,7 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
             if (previewEvent.isNotBlank()) Text(previewEvent, style = MaterialTheme.typography.bodySmall)
         }
     }
+    ComponentPreview(builderState.mode, configuration, false)
     OutlinedButton(onClick = onTest, enabled = canTest, modifier = Modifier.fillMaxWidth()) { Text(localizedText("Wyślij test na wyspę", "Send test to island")) }
     if (warnings.isNotEmpty()) {
         ExpandablePanel(localizedText("Uwagi (${warnings.size})", "Warnings (${warnings.size})"), initiallyExpanded = true) {
@@ -305,6 +313,10 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
                 events.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
             }
         }
+    }
+    ExpandablePanel(localizedText("Szczegóły konfiguracji", "Configuration details")) {
+        Text(IslandBridge.essentials.description(), style = MaterialTheme.typography.bodySmall)
+        Text(localizedText("Aktywne pola", "Active fields") + " · " + (configuration.keys - "token").joinToString(), style = MaterialTheme.typography.bodySmall)
     }
     ExpandablePanel(localizedText("Pokaż JSON", "Show JSON")) {
         SelectionContainer { Text(pretty, style = MaterialTheme.typography.bodySmall) }

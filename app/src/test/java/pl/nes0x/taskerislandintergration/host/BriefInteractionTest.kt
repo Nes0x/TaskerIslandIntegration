@@ -248,10 +248,12 @@ class BriefInteractionTest {
     }
 
     @Test
-    fun appThemeDefaultsToSystemAndPersistsExplicitChoice() {
-        assertEquals(AppTheme.SYSTEM, IslandStore.theme(application))
+    fun appThemeDefaultsToDarkAndPersistsExplicitChoice() {
+        assertEquals(AppTheme.DARK, IslandStore.theme(application))
+        IslandStore.setTheme(application, AppTheme.SYSTEM)
+        assertEquals(AppTheme.SYSTEM, IslandStore.theme(application.applicationContext))
         IslandStore.setTheme(application, AppTheme.DARK)
-        assertEquals(AppTheme.DARK, IslandStore.theme(application.applicationContext))
+        assertEquals(AppTheme.DARK, IslandStore.theme(application))
         IslandStore.setTheme(application, AppTheme.LIGHT)
         assertEquals(AppTheme.LIGHT, IslandStore.theme(application))
     }

@@ -80,7 +80,7 @@ These are examples of what you can configure, not built-in automations.
 - Use Tasker variables to update content dynamically. React to supported gestures, buttons and other events with Tasker profiles.
 - Update or remove entries by key, set expiry times and publish several entries in a batch.
 - Save and reuse configurations in a local library, or import and export JSON.
-- Use English or Polish and choose a system, light or dark app theme.
+- Use English or Polish and choose a forest-green dark (default), light or system theme. The bottom navigation separates Island, Builder and Settings; settings open in focused categories.
 
 ## Requirements and installation
 
@@ -90,7 +90,7 @@ These are examples of what you can configure, not built-in automations.
 
 1. Download the APK from [Releases](https://github.com/Nes0x/TaskerIslandIntegration/releases) and install it. Android may ask you to allow installation from that source.
 2. In Essentials, open **Island → Island apps**, enable **TaskerIslandIntegration** and approve access. Enable Brief if you intend to use cards.
-3. Open TaskerIslandIntegration. The **Island** screen shows the detected Essentials version. Check **Settings → Essentials island access** if the connection needs attention.
+3. Open TaskerIslandIntegration. The **Island** screen shows the detected Essentials version. Check **Settings → Essentials connection** if the connection needs attention.
 
 The app follows the Android language, with English as fallback. On Android 13 and later, you can select English or Polish in Android's per-app language settings.
 

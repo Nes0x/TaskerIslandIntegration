@@ -80,7 +80,7 @@ Są to przykłady własnych konfiguracji, a nie gotowe automatyzacje wbudowane w
 - Używaj zmiennych Taskera do dynamicznej aktualizacji treści. Reaguj na obsługiwane gesty, przyciski i inne zdarzenia za pomocą profili Taskera.
 - Aktualizuj lub usuwaj wpisy według klucza, ustawiaj czas wygaśnięcia i publikuj kilka elementów w jednym pakiecie.
 - Zapisuj i ponownie wykorzystuj konfiguracje w lokalnej bibliotece albo importuj i eksportuj JSON.
-- Korzystaj z polskiego lub angielskiego interfejsu oraz motywu systemowego, jasnego lub ciemnego.
+- Korzystaj z polskiego lub angielskiego interfejsu oraz ciemnozielonego motywu (domyślnie), jasnego lub systemowego. Dolna nawigacja oddziela Wyspę, Kreator i Ustawienia, które otwierają się w osobnych kategoriach.
 
 ## Wymagania i instalacja
 
@@ -90,7 +90,7 @@ Są to przykłady własnych konfiguracji, a nie gotowe automatyzacje wbudowane w
 
 1. Pobierz APK z sekcji [Releases](https://github.com/Nes0x/TaskerIslandIntegration/releases) i zainstaluj. Android może poprosić o zgodę na instalację z tego źródła.
 2. W Essentials otwórz **Island → Island apps**, włącz **TaskerIslandIntegration** i zatwierdź dostęp. Włącz też Brief, jeśli chcesz korzystać z kart.
-3. Otwórz TaskerIslandIntegration. Na ekranie **Wyspa** znajdziesz wykrytą wersję Essentials. W razie problemów sprawdź **Ustawienia → Dostęp Essentials do Wyspy**.
+3. Otwórz TaskerIslandIntegration. Na ekranie **Wyspa** znajdziesz wykrytą wersję Essentials. W razie problemów sprawdź **Ustawienia → Połączenie z Essentials**.
 
 Aplikacja korzysta z języka Androida, a dla pozostałych języków domyślny jest angielski. Od Androida 13 możesz wybrać polski lub angielski w systemowych ustawieniach języka aplikacji.
 
