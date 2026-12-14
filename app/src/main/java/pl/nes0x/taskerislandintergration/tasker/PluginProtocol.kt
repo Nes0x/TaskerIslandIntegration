@@ -34,9 +34,11 @@ internal object PluginProtocol {
             putString(BLOCK, block.name)
             TaskerPlugin.Setting.setVariableReplaceKeys(this, TaskerFields.write(this, configuredValues))
         }
-        val outputs = when (block.type) {
-            TaskerBlockType.EVENT -> eventKeys
-            TaskerBlockType.QUERY, TaskerBlockType.STATE -> listOf(if (block == TaskerBlock.Items) "items()" else block.operation)
+        val query = IslandQueryType.from(configuration).takeIf { block == TaskerBlock.IslandQuery }
+        val outputs = when {
+            block == TaskerBlock.IslandQuery -> query?.let { listOf(if (it.block == TaskerBlock.Items) "items()" else it.block.operation) }.orEmpty()
+            block.type == TaskerBlockType.EVENT -> eventKeys
+            block.type in setOf(TaskerBlockType.QUERY, TaskerBlockType.STATE) -> listOf(if (block == TaskerBlock.Items) "items()" else block.operation)
             else -> emptyList()
         }
         val title = context.getString(block.label)
@@ -45,7 +47,13 @@ internal object PluginProtocol {
                 IslandEventFilter.fromGesture(gesture)?.let { context.getString(it.label) } ?: gesture
             }.orEmpty()
         } else ""
-        val summary = listOf(title, eventFilter, configuration.stringValue("kind"), configuration.stringValue("key"), configuration.stringValue("id")).filter { it.isNotBlank() }
+        val operation = when (block) {
+            TaskerBlock.IslandAction -> configuration.stringValue("action").takeIf { it.isNotBlank() }?.let(::actionLabel)
+                ?: modeLabel(BuilderJson.mode(configuration))
+            TaskerBlock.IslandQuery -> query?.let { context.getString(it.label) }.orEmpty()
+            else -> eventFilter
+        }
+        val summary = listOf(title, operation, configuration.stringValue("kind"), configuration.stringValue("key"), configuration.stringValue("id")).filter { it.isNotBlank() }
         return Intent().apply {
             putExtra(TaskerPluginConstants.EXTRA_BUNDLE, fields)
             putExtra(TaskerPluginConstants.EXTRA_STRING_BLURB, summary.joinToString(" · ").take(120))
@@ -153,6 +161,7 @@ internal object PluginProtocol {
         val condition = block.type == TaskerBlockType.EVENT || block.type == TaskerBlockType.STATE
         require(intent.action == if (condition) TaskerPluginConstants.ACTION_QUERY_CONDITION else TaskerPluginConstants.ACTION_FIRE_SETTING)
         val input = when {
+            block == TaskerBlock.IslandAction -> configuration
             block == TaskerBlock.Json -> parseConfiguration(configuration.stringValue("json").trim().removePrefix("json:"))
             block.type == TaskerBlockType.CREATE -> (configuration - "action") + ("kind" to block.operation)
             block.type == TaskerBlockType.COMMAND -> configuration + ("action" to block.operation)
@@ -160,11 +169,17 @@ internal object PluginProtocol {
         }
         if (block.type == TaskerBlockType.EVENT) return eventResult(block, configuration, intent)
         if (block.type == TaskerBlockType.QUERY || condition) {
-            val result = status(context, block, configuration)
+            val target = if (block == TaskerBlock.IslandQuery) {
+                requireNotNull(IslandQueryType.from(configuration)) {
+                    localizedText("Wybierz rodzaj zapytania.", "Select a query type.")
+                }.block
+            } else block
+            val result = status(context, target, configuration)
             return result.takeIf { !condition || it.getString("%ti_${block.operation}") == "true" }
         }
         val current = intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE)?.getInt(TaskerFields.VERSION) == 1
-        val effective = if (current && block.type in setOf(TaskerBlockType.CREATE, TaskerBlockType.COMMAND)) {
+        val effective = if (block == TaskerBlock.IslandAction ||
+            (current && block.type in setOf(TaskerBlockType.CREATE, TaskerBlockType.COMMAND))) {
             val rules = BuilderRules(BuilderJson.mode(input), input)
             val errors = rules.errors(runtime = true)
             require(errors.isEmpty()) { errors.joinToString() }

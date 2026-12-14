@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 
 abstract class PluginEditor internal constructor(private val block: TaskerBlock) : ComponentActivity() {
-    private val command = block.operation.takeIf { block.type == TaskerBlockType.COMMAND && block != TaskerBlock.Json }
+    private val command = block.operation.takeIf { block.type == TaskerBlockType.COMMAND && block !in setOf(TaskerBlock.Json, TaskerBlock.IslandAction) }
     private val draft by viewModels<BuilderViewModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,6 +30,22 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
             } else emptyMap()
             if (!draft.restore(this, savedInstanceState)) {
                 when {
+                    block == TaskerBlock.IslandAction -> {
+                        if (previous.isNotEmpty()) {
+                            val source = org.json.JSONObject(previous - "token").toString()
+                            runCatching { state.importJson(source) }.onFailure {
+                                state.reset("item")
+                                state.restoreValues(org.json.JSONObject(), listOf(it.message.orEmpty()), source)
+                                state.editingJson = source
+                                state.dialog = "import"
+                            }
+                            previous["token"]?.let { state.setField("token", it) }
+                        }
+                    }
+                    block == TaskerBlock.IslandQuery -> {
+                        state.values.putAll(previous)
+                        if (previous.isEmpty()) state.setField(IslandQueryType.FIELD, IslandQueryType.Installed.name)
+                    }
                     block.type == TaskerBlockType.CREATE -> state.openExisting(block.operation, previous)
                     command != null -> {
                         state.reset("action")
@@ -55,8 +71,16 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
             }
             MaterialTheme(colorScheme = colors) {
                 Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
-                    if (block.type == TaskerBlockType.CREATE || command != null) {
-                        BuilderScreen(state, command, onSave = { save(it - "action") })
+                    if (block == TaskerBlock.IslandAction) {
+                        BuilderScreen(state, freeMode = true, onSave = ::save)
+                    } else if (block.type == TaskerBlockType.CREATE || command != null) {
+                        Column(Modifier.fillMaxSize()) {
+                            Text(stringResource(R.string.legacy_action_notice), modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Box(Modifier.weight(1f)) {
+                                BuilderScreen(state, command, onSave = { save(it - "action") })
+                            }
+                        }
                     } else {
                         PluginForm(block, state, ::save)
                     }
@@ -86,6 +110,8 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
 private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandConfiguration) -> Unit) {
     val event = block.type == TaskerBlockType.EVENT
     val values = state.values
+    val selectedQuery = IslandQueryType.from(values)
+    val effectiveBlock = if (block == TaskerBlock.IslandQuery) selectedQuery?.block else block
     val rawKey = "json".takeIf { block == TaskerBlock.Json }
     var graphical by state::graphicalJson
     var error by remember { mutableStateOf("") }
@@ -115,14 +141,19 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
                 "Events depend on the item's configuration and Essentials support. Choose the appropriate callback action in the builder."),
                 style = MaterialTheme.typography.bodySmall)
         } else if (block.type == TaskerBlockType.QUERY || block.type == TaskerBlockType.STATE) {
-            Text(if (block == TaskerBlock.Items) "%ti_items()" else "%ti_${block.operation}")
+            if (block.legacyAction) Text(stringResource(R.string.legacy_query_notice), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (block == TaskerBlock.IslandQuery) QueryTypePicker(state)
+            effectiveBlock?.let { target ->
+                Text(localizedText("Zmienna wyniku", "Result variable"), style = MaterialTheme.typography.labelLarge)
+                Text(if (target == TaskerBlock.Items) "%ti_items()" else "%ti_${target.operation}")
+            }
         }
         HorizontalDivider()
         Text(localizedText("Ustawienia", "Configuration"), style = MaterialTheme.typography.titleMedium)
         if (block == TaskerBlock.AnyEvent) EventFilterPicker(state)
         if (event) Text(localizedText("Opcjonalne filtry: pozostaw puste, aby dopasować dowolny element lub identyfikator.",
             "Optional filters: leave blank to match any entry or ID."), style = MaterialTheme.typography.bodySmall)
-        if (event || block in setOf(TaskerBlock.Active, TaskerBlock.ActiveState, TaskerBlock.Items)) {
+        if (event || effectiveBlock in setOf(TaskerBlock.Active, TaskerBlock.ActiveState, TaskerBlock.Items)) {
             Text(localizedText("Rodzaj", "Kind"))
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 (listOf("") + IslandEntries.kinds).forEach { kind ->
@@ -136,7 +167,7 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
             Text(IslandBridge.essentials.description())
         }
         val fields = buildList {
-            if (event || block in setOf(TaskerBlock.Active, TaskerBlock.ActiveState))
+            if (event || effectiveBlock in setOf(TaskerBlock.Active, TaskerBlock.ActiveState))
                 add("key" to localizedText("Klucz", "Key"))
             if (event) add("id" to localizedText("Identyfikator", "ID"))
             if (rawKey != null) add(rawKey to "JSON")
@@ -161,7 +192,7 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
             Text(localizedText("Zmienne dostępne w zadaniu", "Variables available in the task"), style = MaterialTheme.typography.titleMedium)
             Text("%ti_kind · %ti_key · %ti_gesture · %ti_id · %ti_value · %ti_data", style = MaterialTheme.typography.bodyMedium)
         }
-        Button(onClick = { save(values.toMap()) }, enabled = rawKey == null || !values[rawKey].isNullOrBlank(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+        Button(onClick = { save(values.toMap()) }, enabled = (rawKey == null || !values[rawKey].isNullOrBlank()) && (block != TaskerBlock.IslandQuery || selectedQuery != null), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text(localizedText("Zapisz w Taskerze", "Save in Tasker"))
         }
     }
@@ -199,4 +230,31 @@ private fun EventFilterPicker(state: BuilderState) {
         else -> ""
     }
     if (explanation.isNotBlank()) Text(explanation, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun QueryTypePicker(state: BuilderState) {
+    var expanded by remember { mutableStateOf(false) }
+    val selected = IslandQueryType.from(state.values)
+    Text(localizedText("Co chcesz sprawdzić?", "What would you like to check?"), style = MaterialTheme.typography.titleMedium)
+    Box(Modifier.fillMaxWidth()) {
+        OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text(if (selected != null) stringResource(selected.label) else localizedText("Wybierz zapytanie", "Choose a query"))
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            IslandQueryType.entries.forEach { option ->
+                DropdownMenuItem(text = { Text(stringResource(option.label)) }, onClick = {
+                    state.setField(IslandQueryType.FIELD, option.name)
+                    if (option.block !in setOf(TaskerBlock.Active, TaskerBlock.Items)) state.setField("kind", "")
+                    if (option.block != TaskerBlock.Active) state.setField("key", "")
+                    expanded = false
+                })
+            }
+        }
+    }
+    if (selected == IslandQueryType.Active || selected == IslandQueryType.Items) {
+        Text(localizedText("Aktywny element jest zapisany i nie wygasł. Nie musi być aktualnie widoczny.",
+            "An active entry is saved and has not expired. It does not have to be visible."),
+            style = MaterialTheme.typography.bodySmall)
+    }
 }

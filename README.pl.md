@@ -99,7 +99,7 @@ Aplikacja korzysta z języka Androida, a dla pozostałych języków domyślny je
 ### Szybki start: wyświetl poziom baterii
 
 1. W Taskerze utwórz zadanie i wybierz **Dodaj akcję → Plugin → TaskerIslandIntegration**.
-2. Wybierz blok pigułki i otwórz jego konfigurację (ikona ołówka).
+2. Wybierz **Akcja wyspy (zalecana)**, otwórz konfigurację (ikona ołówka) i wybierz Pigułka.
 3. Ustaw klucz `battery` i tekst `%BATT%`.
 4. Wybierz **Dalej: opcje**, ustaw **tap** na `callback`, następnie wybierz **Dalej: eksport → Zapisz w Taskerze**.
 5. Uruchom zadanie. Pigułka wyświetli wartość baterii przekazaną przez Taskera. Uruchom zadanie ponownie, aby zaktualizować ten sam wpis.
@@ -112,8 +112,8 @@ Nie potrzebujesz osobnej akcji Send Intent. Przycisk testowy używa wpisanego te
 
 | Menu Taskera | Dostępne funkcje |
 | --- | --- |
-| Akcja | Utworzenie/aktualizacja pigułki, karty Brief, dodatku audio lub przełącznika; rozwinięcie, zwinięcie, pokazanie linii, usuwanie, czyszczenie, pakiet, własny JSON |
-| Zapytania w akcjach | Instalacja, połączenie, wersja Essentials, fork, aktywny wpis lub lista aktywnych wpisów |
+| Akcja | Akcja wyspy (zalecana): utwórz lub zmień element albo wybierz Polecenie; Własny JSON do zaawansowanych konfiguracji |
+| Zapytania w akcjach | Pobierz informacje (zalecane): wybierz instalację, połączenie, wersję Essentials, fork, aktywny wpis lub listę aktywnych wpisów |
 | Profil → Zdarzenie → Plugin | Zdarzenie wyspy (zalecane): wybierz rodzaj zdarzenia i opcjonalne filtry elementu |
 | Profil → Stan → Plugin | Zainstalowane Essentials, połączenie, zainstalowany fork Nes0x, aktywny wpis |
 
@@ -137,6 +137,8 @@ Nie potrzebujesz osobnej akcji Send Intent. Przycisk testowy używa wpisanego te
 | `%ti_isfork` | Czy zainstalowano fork Nes0x |
 | `%ti_active` | Czy wpis jest zapisany i nie wygasł |
 | `%ti_items()` | Klucze zapisanych i niewygasłych wpisów |
+
+Starsze pojedyncze akcje tworzenia, sterowania i zapytań mają dopisek (starsza). Zapisane zadania zachowują swoje bloki i zmienne wynikowe. W nowych zadaniach wybieraj zalecane akcje; Własny JSON i stany profili pozostają osobno.
 
 Wyniki logiczne mają wartość `true` lub `false`. Aktywny wpis nie musi być widoczny. Wybierz rodzaj, aby ograniczyć zapytanie lub rozróżnić identyczne klucze. W Zdarzeniu wyspy wybierz rodzaj zdarzenia lub pozostaw Dowolne zdarzenie. Puste filtry elementu pasują do dowolnego elementu; może pasować kilka profili. Starsze bloki są oznaczone dopiskiem (starsze) i nadal działają, także zapisane profile Dowolne zdarzenie wyspy. Nie duplikuj istniejącego profilu, chyba że chcesz uruchamiać oba zadania. Zdarzenia są krótkotrwałe i wymagają działającego Taskera.
 

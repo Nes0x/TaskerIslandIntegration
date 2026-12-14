@@ -94,6 +94,33 @@ class PluginProtocolTest {
         }
     }
 
+    @Test fun unifiedActionsReuseCreationAndCommandBehavior() {
+        for (kind in IslandEntries.kinds) {
+            runBlock(TaskerBlock.IslandAction, "kind" to kind, "key" to "unified", "text" to "test")
+            assertEquals("true", runBlock(TaskerBlock.Active, "kind" to kind, "key" to "unified")?.getString("%ti_active"))
+            runBlock(TaskerBlock.IslandAction, "action" to "remove", "kind" to kind, "key" to "unified")
+            assertEquals("false", runBlock(TaskerBlock.Active, "kind" to kind, "key" to "unified")?.getString("%ti_active"))
+        }
+        runBlock(TaskerBlock.Pill, "key" to "legacy", "text" to "old")
+        runBlock(TaskerBlock.IslandAction, "key" to "legacy", "text" to "new")
+        assertEquals("new", IslandStore.load(application, "item").single()["text"])
+        runBlock(TaskerBlock.IslandAction, "action" to "clear")
+        assertTrue(runBlock(TaskerBlock.Items)!!.isEmpty)
+    }
+
+    @Test fun unifiedQueriesKeepExistingResultVariables() {
+        runBlock(TaskerBlock.Pill, "key" to "battery")
+        for (query in IslandQueryType.entries) {
+            val fields = arrayOf("kind" to "item", "key" to "battery")
+            val old = runBlock(query.block, *fields)!!
+            val actual = runBlock(TaskerBlock.IslandQuery, IslandQueryType.FIELD to query.name, *fields)!!
+            assertEquals(old.keySet(), actual.keySet())
+            old.keySet().forEach { assertEquals(old.getString(it), actual.getString(it)) }
+        }
+        assertTrue(runCatching { runBlock(TaskerBlock.IslandQuery, IslandQueryType.FIELD to "Clear") }.isFailure)
+        assertTrue(runCatching { runBlock(TaskerBlock.IslandAction, "action" to "unknown") }.isFailure)
+    }
+
     @Test fun filteredEventsAreCorrelatedAcrossProfiles() {
         for (block in TaskerBlock.entries.filter { it.type == TaskerBlockType.EVENT }) {
             val gesture = if (block == TaskerBlock.AnyEvent) "open" else block.operation

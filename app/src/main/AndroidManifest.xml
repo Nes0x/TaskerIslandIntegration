@@ -73,6 +73,20 @@
             </intent-filter>
         </receiver>
 
+        <activity android:name=".EditIslandAction" android:exported="true" android:label="@string/plugin_island_action">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".EditIslandQuery" android:exported="true" android:label="@string/plugin_island_query">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <activity android:name=".EditPill" android:exported="true" android:label="@string/plugin_pill">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
