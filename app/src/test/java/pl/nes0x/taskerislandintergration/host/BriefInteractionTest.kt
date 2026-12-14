@@ -330,6 +330,31 @@ class BriefInteractionTest {
     }
 
     @Test
+    fun identicalValuesSkipSerializationButReplaceEntryIdentity() {
+        val first = linkedMapOf("key" to "timer", "text" to "Ready")
+        IslandStore.save(application, "item", listOf(first))
+        val preferences = application.getSharedPreferences("island", android.content.Context.MODE_PRIVATE)
+        val before = preferences.getString("list_item", null)
+        assertNotNull(before)
+
+        val replacement = linkedMapOf("text" to "Ready", "key" to "timer")
+        IslandStore.save(application, "item", listOf(replacement))
+
+        assertEquals(before, preferences.getString("list_item", null))
+        assertSame(replacement, IslandStore.load(application, "item").single())
+        IslandStore.save(application, "item", listOf(replacement + ("text" to "Changed")))
+        assertNotEquals(before, preferences.getString("list_item", null))
+    }
+
+    @Test
+    fun identicalReplacementStillCancelsPendingPeek() {
+        send("""{"key":"timer","text":"Ready","peek":true}""")
+        send("""{"key":"timer","text":"Ready"}""")
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(350))
+        assertTrue(requests.isEmpty())
+    }
+
+    @Test
     fun replacingAnItemCancelsItsDelayedPeek() {
         send("""{"key":"timer","text":"Old","peek":true}""")
         send("""{"key":"timer","text":"New"}""")
