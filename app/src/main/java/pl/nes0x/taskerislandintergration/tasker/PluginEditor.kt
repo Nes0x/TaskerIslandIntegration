@@ -114,7 +114,7 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 (listOf("") + IslandEntries.kinds).forEach { kind ->
                     FilterChip(selected = values["kind"].orEmpty() == kind,
-                        onClick = { state.setField("kind", kind) }, label = { Text(kind.ifBlank { "–" }) })
+                        onClick = { state.setField("kind", kind) }, label = { Text(if (kind.isBlank()) localizedText("Wszystkie", "All") else modeLabel(kind)) })
                 }
             }
         }
