@@ -86,6 +86,7 @@ private val destinations get() = listOf(localizedText("Wyspa", "Island"), locali
 @Composable
 private fun ApplicationScreen(theme: AppTheme, builder: BuilderState, onThemeChange: (AppTheme) -> Unit) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    BackHandler(enabled = tab == 1) { tab = 0 }
     Scaffold(
         topBar = {
             if (tab != 1) TopAppBar(
@@ -93,7 +94,7 @@ private fun ApplicationScreen(theme: AppTheme, builder: BuilderState, onThemeCha
             )
         },
         bottomBar = {
-            NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+            if (tab != 1) NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
                 destinations.forEachIndexed { index, label ->
                     NavigationBarItem(
                         selected = tab == index,
@@ -108,7 +109,12 @@ private fun ApplicationScreen(theme: AppTheme, builder: BuilderState, onThemeCha
         Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
             when (tab) {
                 0 -> IslandScreen(onCreate = { tab = 1 })
-                1 -> BuilderScreen(builder)
+                1 -> Column(Modifier.fillMaxSize()) {
+                    TextButton(onClick = { tab = 0 }, modifier = Modifier.padding(horizontal = 12.dp)) {
+                        Text(localizedText("Wróć do wyspy", "Back to island"))
+                    }
+                    Box(Modifier.weight(1f)) { BuilderScreen(builder) }
+                }
                 2 -> SettingsScreen(theme, onThemeChange)
             }
         }

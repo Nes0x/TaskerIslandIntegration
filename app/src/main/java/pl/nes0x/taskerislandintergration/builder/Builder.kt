@@ -114,7 +114,7 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
             }
             Column(
                 Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(20.dp),
+                verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 12.dp else 20.dp),
             ) {
                 if (builderState.mode == "attach" && IslandBridge.previewHostInfo?.supportsAttachments != true) {
                     Text(localizedText("Brak potwierdzenia obsługi dodatków audio.", "Audio attachment support is unconfirmed."))
@@ -281,7 +281,6 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
     var previewEvent by remember(builderState.mode) { mutableStateOf("") }
     Text(localizedText("Sprawdź i wyślij", "Review and send"), style = MaterialTheme.typography.titleLarge)
     Text("${modeLabel(builderState.mode)} · ${configuration.stringValue("key").ifBlank { "default" }}", color = MaterialTheme.colorScheme.onSurfaceVariant)
-    ComponentPreview(builderState.mode, configuration, false)
     if (builderState.mode in VIEW && rules.surface) {
         ExpandablePanel(localizedText("Podgląd widoku", "View preview"), initiallyExpanded = true) {
             SurfaceBody(configuration.surfaceKey(builderState.mode), builderState.mode, configuration, info = IslandBridge.previewHostInfo) { gesture, actions, identifier, value ->
@@ -294,6 +293,7 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
             if (previewEvent.isNotBlank()) Text(previewEvent, style = MaterialTheme.typography.bodySmall)
         }
     }
+    ComponentPreview(builderState.mode, configuration, false)
     OutlinedButton(onClick = onTest, enabled = canTest, modifier = Modifier.fillMaxWidth()) { Text(localizedText("Wyślij test na wyspę", "Send test to island")) }
     if (warnings.isNotEmpty()) {
         ExpandablePanel(localizedText("Uwagi (${warnings.size})", "Warnings (${warnings.size})"), initiallyExpanded = true) {
