@@ -33,7 +33,9 @@ w jednym commicie. Przetestuj istniejący profil Taskera na poprzednim i nowym h
 
 ## Automatyzacja
 
-Kontrola projektu sprawdza manifest, akcje i dokumentację. Testy Debug działają równolegle z kompilacją niepodpisanego wariantu Release. Na PR i przy ręcznym uruchomieniu zadanie Debug buduje także APK dla emulatora. Podpisanie wymaga sukcesu kompilacji Release oraz testu na emulatorze. Podpisywanie tylko po ręcznym uruchomieniu na main
+Scalaj zmiany kodu przez commit scalający. CI przechowuje niepodpisany APK przez siedem dni. Ręczne uruchomienie na main sprawdza drugiego rodzica commitu. Wykorzystuje APK z PR w tym samym repozytorium tylko przy zgodności drzewa Git i ustawień wersji, dostępności pliku oraz po udanych testach jednostkowych i teście emulatora Androida 14. Wydanie zachowuje numer pierwotnej kompilacji. Brak pliku, jego wygaśnięcie lub bezpośrednia zmiana na main wymagają nowej kompilacji i testów. Niezgodność sumy kontrolnej zatrzymuje podpisywanie. Źródła i opis wydania zawsze pochodzą z main. PR dotyczący tylko konfiguracji procesu wydawania przechodzi kontrole konfiguracji bez kompilacji Androida.
+
+Kontrola projektu sprawdza manifest, akcje i dokumentację. Testy Debug działają równolegle z kompilacją niepodpisanego wariantu Release. Na PR ze zmianami kodu oraz przy braku zgodnego APK zadanie Debug buduje także APK dla emulatora. Podpisanie wymaga sukcesu kompilacji Release oraz testu na emulatorze. Podpisywanie tylko po ręcznym uruchomieniu na main
 uruchamia się w chronionym środowisku `android-release`. Ustaw wymaganych recenzentów,
 ogranicz gałęzie wdrożeniowe do `main` i dodaj zmienną środowiska
 `ANDROID_RELEASE_CERT_SHA256` z odciskiem SHA-256 istniejącego certyfikatu podpisującego.
@@ -47,7 +49,7 @@ gh run list --commit "$(git rev-parse HEAD)"
 ```
 
 Ponów błędne zadanie zamiast tworzyć drugie wydanie. Przy aktualizacji zachowaj klucz
-i zwiększ versionCode. Nazwę wersji ustawia versionName w app/build.gradle.kts.
+i przygotuj wyższe wartości releaseCode oraz versionName w app/build.gradle.kts w PR z funkcją. Aktualizator porównuje nazwy stabilnych wersji.
 
 ## Reguły i weryfikacja kreatora
 

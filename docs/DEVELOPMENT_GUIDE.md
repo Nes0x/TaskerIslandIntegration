@@ -32,7 +32,9 @@ Test an existing profile against the previous and new host.
 
 ## Automation
 
-Project checks cover the manifest, actions, templates and documentation. Debug tests run in parallel with unsigned Release assembly. On pull requests and manual runs, the Debug job also builds the APK for the emulator. Signing waits for Release and the emulator check. Only a manual dispatch on main signs in the protected `android-release`
+Merge code PRs with a merge commit. CI retains the unsigned APK for seven days. A manual run on main looks up the second parent and reuses a successful same-repository PR build only when the Git tree and version inputs match, unit tests and the Android 14 emulator check passed, and the artifact is available. The release keeps the original build number. Missing or expired candidates and direct main changes require a fresh build and tests. A checksum mismatch stops signing. Source archives and release notes always come from main. Workflow-only PRs run configuration checks without compiling Android.
+
+Project checks cover the manifest, actions, templates and documentation. Debug tests run in parallel with unsigned Release assembly. On code PRs and when no matching APK exists, the Debug job also builds the APK for the emulator. Signing waits for Release and the emulator check. Only a manual dispatch on main signs in the protected `android-release`
 environment. Configure required reviewers, restrict deployment branches to `main`, and set the
 `ANDROID_RELEASE_CERT_SHA256` environment variable to the existing signing certificate fingerprint.
 The workflow signs only after emulator verification and when the existing keystore, password and matching fingerprint are present. Build mode never publishes; explicit release modes create and verify a draft first. See [release policy](RELEASING.md). The release includes an APK, source bundle and links to matching source and notices. Release notes show up to 12 changes and a comparison with the previous version tag.
@@ -42,8 +44,7 @@ Check runs for the commit before dispatching manually.
 gh run list --commit "$(git rev-parse HEAD)"
 ```
 
-Retry failed jobs to avoid duplicate releases. Retain the signing key and increment versionCode.
-Set versionName in app/build.gradle.kts.
+Retry failed jobs to avoid duplicate releases. Retain the signing key and increase releaseCode and versionName in app/build.gradle.kts in the feature PR. The updater compares stable version names.
 
 ## Builder rules and verification
 
