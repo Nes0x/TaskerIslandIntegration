@@ -12,10 +12,10 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 
 internal fun modeDescription(mode: String): String = when (mode) {
-    "item" -> localizedText("Mały element obok aparatu, np. poziom baterii. Może pokazać krótką linię i większy widok po dotknięciu.", "Small item by the camera, such as battery level. It can show a short line and open a larger view on tap.")
-    "brief" -> localizedText("Karta na liście Brief w Essentials, np. plan dnia. Po dotknięciu może otworzyć treść i przyciski.", "Card in the Essentials Brief list, such as a daily agenda. Tapping can open content and buttons.")
+    "item" -> localizedText("Mały element obok aparatu, np. z poziomem baterii lub stanem zadania. Może pokazać szerszy pasek z informacją albo otworzyć większy panel.", "Small item by the camera, e.g. battery level or task status. It can show a wider information bar or open a larger panel.")
+    "brief" -> localizedText("Karta w sekcji Brief w Essentials, np. z planem dnia. Po dotknięciu może otworzyć osobną stronę z informacjami i przyciskami.", "Card in the Essentials Brief list, such as a daily agenda. Tapping can open content and buttons.")
     "attach" -> localizedText("Dodatkowy panel pod odtwarzaczem muzyki. Wymaga obsługi dodatków audio w Essentials.", "Extra panel below the music player. Requires audio attachment support in Essentials.")
-    "option" -> localizedText("Przełącznik w ustawieniach providera w Essentials, np. włączenie automatyzacji.", "Toggle in the Essentials provider settings, such as enabling an automation.")
+    "option" -> localizedText("Przełącznik w ustawieniach Tasker Island Integration w Essentials. Zmiana jego stanu wysyła zdarzenie do Taskera, np. aby włączyć automatyzację.", "Toggle in the Tasker Island Integration settings within Essentials. Changing it sends an event to Tasker, for example to enable an automation.")
     "action" -> localizedText("Polecenie sterujące istniejącymi elementami, np. rozwiń, zwiń lub usuń.", "Command controlling existing items, such as expand, collapse or remove.")
     else -> ""
 }
@@ -25,12 +25,12 @@ internal fun actionLabel(value: String): String = when (value) {
     "callback" -> localizedText("Wyślij zdarzenie", "Send event")
     "collapse" -> localizedText("Zwiń", "Collapse")
     "ignore" -> localizedText("Pomiń", "Ignore")
-    "default" -> localizedText("Zachowanie Essentials", "Essentials behavior")
+    "default" -> localizedText("Domyślna reakcja Essentials", "Essentials behavior")
     "expand" -> localizedText("Rozwiń", "Expand")
     "dismiss" -> localizedText("Zamknij", "Dismiss")
     "remove" -> localizedText("Usuń element", "Remove item")
     "peek" -> localizedText("Pokaż linię", "Show line")
-    "keep_alive" -> localizedText("Odłóż zwinięcie", "Delay collapse")
+    "keep_alive" -> localizedText("Przedłuż wyświetlanie", "Delay collapse")
     "clear" -> localizedText("Usuń wszystkie", "Remove all")
     "open_app" -> localizedText("Otwórz aplikację", "Open app")
     "republish" -> localizedText("Wyślij ponownie", "Republish")
@@ -50,7 +50,7 @@ internal fun choiceLabel(field: BuilderField, value: String): String = when {
     field.options == TONES -> when (value) {
         "accent" -> localizedText("Akcent", "Accent")
         "alert" -> localizedText("Ostrzeżenie", "Warning")
-        "none" -> localizedText("Oryginalny", "Original")
+        "none" -> localizedText("Bez zmiany koloru", "Original colors")
         else -> value
     }
     field.key == "placement" -> when (value) {

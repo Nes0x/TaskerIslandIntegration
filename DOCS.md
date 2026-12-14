@@ -221,7 +221,7 @@ In **Basics**, choose a template to get started, then select a component, enter 
 fill in the primary content. **More ways to start** contains the library and JSON import.
 Plugin editors lock the component or command to the selected block. **Options** groups appearance,
 interactions and lifetime. Commands go straight to **Export**. Tap any step in the step bar
-to jump directly to it, or use **Back** and **Next**. Your draft is retained and export and live
+to jump directly to it, or use **Back** and **Next**. Android system Back also returns to the previous applicable step (commands skip Options); on Basics, Back returns to the island or leaves the Tasker editor. Your draft is retained and export and live
 testing still require valid fields. The component picker explains each type and displays an icon.
 Field and choice labels are translated; the original API keys and values remain in JSON. The approximate live preview is
 available below the form. The review step shows the final preview, warnings, Tasker events and

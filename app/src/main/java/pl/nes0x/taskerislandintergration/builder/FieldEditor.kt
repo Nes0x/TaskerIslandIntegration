@@ -89,17 +89,17 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
             ChipsField(field, fieldValue, listOf("") + field.options, { choiceLabel(field, it) }) { builderState.setField(field.key, it) }
             val detail = when {
                 field.key == "action" -> when (fieldValue) {
-                    "remove" -> localizedText("Usuwa wskazany klucz w wybranym rodzaju.", "Removes the specified key from the selected type.")
-                    "clear" -> localizedText("Czyści cały wybrany rodzaj. Przy pustym rodzaju czyści wszystkie wpisy.", "Clears the selected type. Leave blank to clear all entries.")
-                    "republish" -> localizedText("Publikuje ponownie zapisane wpisy i opcje.", "Republishes saved entries and options.")
-                    "batch" -> localizedText("Zapisuje i publikuje razem konfiguracje z pola entries.", "Saves and publishes the configurations in entries together.")
+                    "remove" -> localizedText("Usuwa zapisany element o wybranym identyfikatorze i rodzaju.", "Removes the specified key from the selected type.")
+                    "clear" -> localizedText("Usuwa wszystkie zapisane elementy wybranego rodzaju. Bez wybranego rodzaju usuwa wszystkie elementy Tasker Island Integration.", "Clears the selected type. Leave blank to clear all entries.")
+                    "republish" -> localizedText("Wysyła ponownie wszystkie zapisane elementy i przełączniki do Essentials.", "Republishes saved entries and options.")
+                    "batch" -> localizedText("Zapisuje i wysyła razem wszystkie elementy dodane do listy.", "Saves and publishes the configurations in entries together.")
                     "open_app" -> localizedText("Otwiera Tasker Island Integration po włączeniu zezwolenia w Ustawieniach.", "Opens Tasker Island Integration if allowed in Settings.")
                     else -> ACTION_HELP[fieldValue]
                 }
                 field.options == TONES -> when (fieldValue) {
-                    "accent" -> localizedText("Używa akcentu kolorystycznego wyspy.", "Uses the island accent color.")
-                    "alert" -> localizedText("Używa koloru ostrzeżenia Essentials.", "Uses the Essentials warning color.")
-                    "none" -> localizedText("Zachowuje własne kolory ikony.", "Keeps the original icon colors.")
+                    "accent" -> localizedText("Używa koloru akcentu ustawionego dla elementu lub motywu wyspy.", "Uses the island accent color.")
+                    "alert" -> localizedText("Używa koloru ostrzegawczego z Essentials.", "Uses the Essentials warning color.")
+                    "none" -> localizedText("Nie nakłada dodatkowego koloru na ikonę.", "Keeps the original icon colors.")
                     else -> null
                 }
                 else -> null
@@ -111,7 +111,7 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
             Text(field.help, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (field.key == "brief_tap") {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("default" to localizedText("Pokaż stronę", "Show page"), "callback" to localizedText("Wyślij i pokaż", "Send and show"), "callback+collapse" to localizedText("Wyślij i zwiń", "Send and collapse")).forEach { (actions, label) ->
+                    listOf("default" to localizedText("Pokaż stronę", "Show page"), "callback" to localizedText("Powiadom Taskera i pokaż", "Send and show"), "callback+collapse" to localizedText("Powiadom Taskera i zwiń", "Send and collapse")).forEach { (actions, label) ->
                         FilterChip(selected = fieldValue.ifBlank { "default" } == actions, onClick = { builderState.setField(field.key, actions) }, label = { Text(label) })
                     }
                 }
@@ -179,7 +179,7 @@ internal fun ActionEditor(actions: String, allowed: List<String>, onChange: (Str
 private fun ButtonsEditor(builderState: BuilderState, rules: BuilderRules) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(localizedText("Przyciski (maks. 4)", "Buttons (up to 4)"), style = MaterialTheme.typography.labelLarge)
-        Text(localizedText("Na stronie Brief przyciski pojawiają się po otwarciu karty. Jeśli wybierzesz callback, Tasker otrzyma %gesture=button, %id i opcjonalnie %value.", "Brief buttons appear when the card opens. With callback, Tasker receives %gesture=button, %id and optionally %value."), style = MaterialTheme.typography.bodySmall)
+        Text(localizedText("Dodaj przyciski do widoku. Każdy może wykonać własną akcję. Jeśli wybierzesz wysłanie zdarzenia, Tasker otrzyma identyfikator przycisku (%id) i opcjonalną wartość (%value).", "Add buttons to the view. Each can run its own action. Sending an event passes the button ID (%id) and optional value (%value) to Tasker."), style = MaterialTheme.typography.bodySmall)
         builderState.buttons.forEachIndexed { index, button ->
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -203,7 +203,7 @@ private fun ButtonsEditor(builderState: BuilderState, rules: BuilderRules) {
 private fun RowsEditor(builderState: BuilderState) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(localizedText("Wiersze informacji", "Information rows"), style = MaterialTheme.typography.labelLarge)
-        Text(localizedText("Wiersze etykieta/wartość. Znaki ; i = kreator obsłuży sam (przełączy na zapis JSON).", "Label and value rows. The builder switches to JSON for labels or values containing ; or =."), style = MaterialTheme.typography.bodySmall)
+        Text(localizedText("Każdy wiersz ma nazwę i wartość, np. Temperatura — 21°C.", "Label and value rows. The builder switches to JSON for labels or values containing ; or =."), style = MaterialTheme.typography.bodySmall)
         builderState.rows.forEachIndexed { index, row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 OutlinedTextField(row.label, { builderState.rows[index] = row.copy(label = it) }, label = { Text(localizedText("Etykieta", "Label")) }, singleLine = true, modifier = Modifier.weight(1f))

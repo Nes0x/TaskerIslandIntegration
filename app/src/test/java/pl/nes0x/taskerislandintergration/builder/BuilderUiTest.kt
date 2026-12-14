@@ -71,6 +71,16 @@ class BuilderUiTest {
         ui.onNodeWithText("My card").assertExists()
     }
 
+    @Test fun systemBackInTaskerEditorPreservesDraft() {
+        ui.onNodeWithText("Card title").performScrollTo().performTextInput("Back test")
+        ui.onNodeWithText("Export").performClick()
+        ui.runOnIdle { ui.activity.onBackPressedDispatcher.onBackPressed() }
+        ui.onNodeWithText("Step 2 of 3 · Options").assertExists()
+        ui.runOnIdle { ui.activity.onBackPressedDispatcher.onBackPressed() }
+        ui.onNodeWithText("Step 1 of 3 · Basics").assertExists()
+        ui.onNodeWithText("Back test").assertExists()
+    }
+
     @Test fun wizardShowsProgressAndKeepsLiveTestInReview() {
         ui.onNodeWithText("Step 1 of 3 · Basics").assertExists()
         ui.onNodeWithText("Send current item to the island").assertDoesNotExist()
