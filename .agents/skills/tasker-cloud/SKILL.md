@@ -23,9 +23,7 @@ missing tools, a missing pin or changed build requirements. It includes setup
 and full verification. Preserve modified SDK checkouts and use a separate
 ESSENTIALS_DIR if necessary.
 
-For changes run `bash scripts/verify.sh tests --build-cache`. Use
-`bash scripts/verify.sh full --build-cache` for tests plus the debug APK.
-Check cache availability once after provisioning with
-`bash scripts/verify.sh full --offline --build-cache`.
+Follow AGENTS.md for verification scope. Run the lightweight static checks locally.
+Use targeted tests or module compilation when helpful; use `bash scripts/verify.sh tests --build-cache` or `bash scripts/verify.sh full --build-cache` only when full local diagnostics are needed. GitHub Actions is the default final verification for the exact PR head; inspect existing runs and do not duplicate them. Offline verification is for environment/cache diagnostics only, not routine work.
 Keep incremental outputs. Avoid clean, forced reruns and dependency refreshes.
 Report device and CI coverage separately. Do not publish the app.
