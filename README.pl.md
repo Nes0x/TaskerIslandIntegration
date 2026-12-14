@@ -18,63 +18,9 @@ Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a 
 
 [Pełna lista zmian](CHANGELOG.pl.md) · [Zdarzenia Taskera i przewodnik aktualizacji](DOCS.pl.md#wtyczka-taskera-13)
 
-## Zrzuty ekranu
+## Wyspa w praktyce
 
-Galerie poniżej przedstawiają interfejs sprzed wersji 1.3.0; obecne menu i wygląd się różnią.
-
-### Wyspa w praktyce
-
-<table>
-  <tr>
-    <th>Pigułka</th>
-    <th>Widok rozwinięty z przyciskami</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002340.Tasker%20Island%20Integration~2.jpg" alt="Pigułka" width="160"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002326.Tasker%20Island%20Integration~2.jpg" alt="Widok rozwinięty z przyciskami" width="380"></td>
-  </tr>
-</table>
-
-### Interfejs aplikacji
-
-<table>
-  <tr>
-    <th>Stan wyspy</th>
-    <th>Ustawienia</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002116.Tasker%20Island%20Integration.png" alt="Stan wyspy" width="240"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002139.Tasker%20Island%20Integration.png" alt="Ustawienia" width="240"></td>
-  </tr>
-</table>
-
-### Interaktywny kreator
-
-<table>
-  <tr>
-    <th>Kreator — Podstawy</th>
-    <th>Kreator — Opcje</th>
-    <th>Kreator — Eksport i podgląd</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002127.Tasker%20Island%20Integration.png" alt="Kreator — Podstawy" width="220"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002147.Tasker%20Island%20Integration.png" alt="Kreator — Opcje" width="220"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002156.Tasker%20Island%20Integration.png" alt="Kreator — Eksport i podgląd" width="220"></td>
-  </tr>
-</table>
-
-### Wtyczka Taskera
-
-<table>
-  <tr>
-    <th>Wtyczka Taskera — Akcje</th>
-    <th>Wtyczka Taskera — Zdarzenia</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002254.Tasker.png" alt="Wtyczka Taskera — Akcje" width="240"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002230.Tasker.png" alt="Wtyczka Taskera — Zdarzenia" width="240"></td>
-  </tr>
-</table>
+<img src="screenshots/Screenshot_20261213-002340.Tasker%20Island%20Integration~2.jpg" alt="Kompaktowa pigułka wyspy" width="160">
 
 ## Co można z tym zrobić?
 
