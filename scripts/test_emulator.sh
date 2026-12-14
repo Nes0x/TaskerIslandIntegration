@@ -20,15 +20,22 @@ start_editor() {
     adb shell am start -W -n "$pkg/.Edit$1" -a "$2"
     assert_screen "$3"
 }
-for pair in com.twofortyfouram.locale.intent.action.EDIT_SETTING:17 \
+for pair in com.twofortyfouram.locale.intent.action.EDIT_SETTING:19 \
             net.dinglisch.android.tasker.ACTION_EDIT_EVENT:12 \
             com.twofortyfouram.locale.intent.action.EDIT_CONDITION:4; do
     editors=$(adb shell cmd package query-activities --components -a "${pair%:*}" -p "$pkg")
     echo "$editors"
     [[ $(grep -c '/.*Edit' <<<"$editors") == "${pair#*:}" ]]
+    if [[ "${pair%:*}" == com.twofortyfouram.locale.intent.action.EDIT_SETTING ]]; then
+        grep -Fx "$pkg/.EditIslandAction" <<<"$editors"
+        grep -Fx "$pkg/.EditIslandQuery" <<<"$editors"
+    fi
 done
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
+start_editor IslandAction com.twofortyfouram.locale.intent.action.EDIT_SETTING 'Next: options'
+start_editor IslandQuery com.twofortyfouram.locale.intent.action.EDIT_SETTING 'What would you like to check?'
+start_editor AnyEvent net.dinglisch.android.tasker.ACTION_EDIT_EVENT 'Event type'
 start_editor Pill com.twofortyfouram.locale.intent.action.EDIT_SETTING 'Next: options'
 start_editor Button net.dinglisch.android.tasker.ACTION_EDIT_EVENT '%ti_gesture'
 start_editor ActiveState com.twofortyfouram.locale.intent.action.EDIT_CONDITION '%ti_active'

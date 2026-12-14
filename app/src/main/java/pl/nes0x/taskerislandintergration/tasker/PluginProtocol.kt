@@ -34,13 +34,26 @@ internal object PluginProtocol {
             putString(BLOCK, block.name)
             TaskerPlugin.Setting.setVariableReplaceKeys(this, TaskerFields.write(this, configuredValues))
         }
-        val outputs = when (block.type) {
-            TaskerBlockType.EVENT -> eventKeys
-            TaskerBlockType.QUERY, TaskerBlockType.STATE -> listOf(if (block == TaskerBlock.Items) "items()" else block.operation)
+        val query = IslandQueryType.from(configuration).takeIf { block == TaskerBlock.IslandQuery }
+        val outputs = when {
+            block == TaskerBlock.IslandQuery -> query?.let { listOf(if (it.block == TaskerBlock.Items) "items()" else it.block.operation) }.orEmpty()
+            block.type == TaskerBlockType.EVENT -> eventKeys
+            block.type in setOf(TaskerBlockType.QUERY, TaskerBlockType.STATE) -> listOf(if (block == TaskerBlock.Items) "items()" else block.operation)
             else -> emptyList()
         }
         val title = context.getString(block.label)
-        val summary = listOf(title, configuration.stringValue("kind"), configuration.stringValue("key"), configuration.stringValue("id")).filter { it.isNotBlank() }
+        val eventFilter = if (block == TaskerBlock.AnyEvent) {
+            configuration.stringValue(IslandEventFilter.FIELD).takeIf { it.isNotBlank() }?.let { gesture ->
+                IslandEventFilter.fromGesture(gesture)?.let { context.getString(it.label) } ?: gesture
+            }.orEmpty()
+        } else ""
+        val operation = when (block) {
+            TaskerBlock.IslandAction -> configuration.stringValue("action").takeIf { it.isNotBlank() }?.let(::actionLabel)
+                ?: modeLabel(BuilderJson.mode(configuration))
+            TaskerBlock.IslandQuery -> query?.let { context.getString(it.label) }.orEmpty()
+            else -> eventFilter
+        }
+        val summary = listOf(title, operation, configuration.stringValue("kind"), configuration.stringValue("key"), configuration.stringValue("id")).filter { it.isNotBlank() }
         return Intent().apply {
             putExtra(TaskerPluginConstants.EXTRA_BUNDLE, fields)
             putExtra(TaskerPluginConstants.EXTRA_STRING_BLURB, summary.joinToString(" · ").take(120))
@@ -105,6 +118,11 @@ internal object PluginProtocol {
         val nonce = TaskerPlugin.Event.retrievePassThroughData(intent)?.getString("ti_nonce") ?: return null
         val entry = pending[nonce] ?: return null
         if (SystemClock.elapsedRealtime() - entry.time > 60_000 || !matches(block, entry.fields)) return null
+        // Only the unified block reads this new optional field.
+        if (block == TaskerBlock.AnyEvent) {
+            val filter = configuration.stringValue(IslandEventFilter.FIELD)
+            if (filter.isNotBlank() && filter != entry.fields["gesture"]) return null
+        }
         if (listOf("kind", "key", "id").any { configuration.stringValue(it).isNotBlank() && configuration[it] != entry.fields[it] }) return null
         return Bundle().apply { entry.fields.forEach { (variableName, variableValue) -> putString("%ti_$variableName", variableValue) } }
     }
@@ -143,6 +161,7 @@ internal object PluginProtocol {
         val condition = block.type == TaskerBlockType.EVENT || block.type == TaskerBlockType.STATE
         require(intent.action == if (condition) TaskerPluginConstants.ACTION_QUERY_CONDITION else TaskerPluginConstants.ACTION_FIRE_SETTING)
         val input = when {
+            block == TaskerBlock.IslandAction -> configuration
             block == TaskerBlock.Json -> parseConfiguration(configuration.stringValue("json").trim().removePrefix("json:"))
             block.type == TaskerBlockType.CREATE -> (configuration - "action") + ("kind" to block.operation)
             block.type == TaskerBlockType.COMMAND -> configuration + ("action" to block.operation)
@@ -150,11 +169,17 @@ internal object PluginProtocol {
         }
         if (block.type == TaskerBlockType.EVENT) return eventResult(block, configuration, intent)
         if (block.type == TaskerBlockType.QUERY || condition) {
-            val result = status(context, block, configuration)
+            val target = if (block == TaskerBlock.IslandQuery) {
+                requireNotNull(IslandQueryType.from(configuration)) {
+                    localizedText("Wybierz rodzaj zapytania.", "Select a query type.")
+                }.block
+            } else block
+            val result = status(context, target, configuration)
             return result.takeIf { !condition || it.getString("%ti_${block.operation}") == "true" }
         }
         val current = intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE)?.getInt(TaskerFields.VERSION) == 1
-        val effective = if (current && block.type in setOf(TaskerBlockType.CREATE, TaskerBlockType.COMMAND)) {
+        val effective = if (block == TaskerBlock.IslandAction ||
+            (current && block.type in setOf(TaskerBlockType.CREATE, TaskerBlockType.COMMAND))) {
             val rules = BuilderRules(BuilderJson.mode(input), input)
             val errors = rules.errors(runtime = true)
             require(errors.isEmpty()) { errors.joinToString() }

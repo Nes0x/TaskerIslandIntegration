@@ -94,6 +94,33 @@ class PluginProtocolTest {
         }
     }
 
+    @Test fun unifiedActionsReuseCreationAndCommandBehavior() {
+        for (kind in IslandEntries.kinds) {
+            runBlock(TaskerBlock.IslandAction, "kind" to kind, "key" to "unified", "text" to "test")
+            assertEquals("true", runBlock(TaskerBlock.Active, "kind" to kind, "key" to "unified")?.getString("%ti_active"))
+            runBlock(TaskerBlock.IslandAction, "action" to "remove", "kind" to kind, "key" to "unified")
+            assertEquals("false", runBlock(TaskerBlock.Active, "kind" to kind, "key" to "unified")?.getString("%ti_active"))
+        }
+        runBlock(TaskerBlock.Pill, "key" to "legacy", "text" to "old")
+        runBlock(TaskerBlock.IslandAction, "key" to "legacy", "text" to "new")
+        assertEquals("new", IslandStore.load(application, "item").single()["text"])
+        runBlock(TaskerBlock.IslandAction, "action" to "clear")
+        assertTrue(runBlock(TaskerBlock.Items)!!.isEmpty)
+    }
+
+    @Test fun unifiedQueriesKeepExistingResultVariables() {
+        runBlock(TaskerBlock.Pill, "key" to "battery")
+        for (query in IslandQueryType.entries) {
+            val fields = arrayOf("kind" to "item", "key" to "battery")
+            val old = runBlock(query.block, *fields)!!
+            val actual = runBlock(TaskerBlock.IslandQuery, IslandQueryType.FIELD to query.name, *fields)!!
+            assertEquals(old.keySet(), actual.keySet())
+            old.keySet().forEach { assertEquals(old.getString(it), actual.getString(it)) }
+        }
+        assertTrue(runCatching { runBlock(TaskerBlock.IslandQuery, IslandQueryType.FIELD to "Clear") }.isFailure)
+        assertTrue(runCatching { runBlock(TaskerBlock.IslandAction, "action" to "unknown") }.isFailure)
+    }
+
     @Test fun filteredEventsAreCorrelatedAcrossProfiles() {
         for (block in TaskerBlock.entries.filter { it.type == TaskerBlockType.EVENT }) {
             val gesture = if (block == TaskerBlock.AnyEvent) "open" else block.operation
@@ -108,6 +135,35 @@ class PluginProtocolTest {
             assertEquals(gesture, query("", "")?.getString("%ti_gesture"))
             assertNull(runBlock(block))
         }
+    }
+
+    @Test fun unifiedEventFiltersPreserveLegacyProfilesAndOutputs() {
+        for (filter in IslandEventFilter.entries.filter { it != IslandEventFilter.Any }) {
+            PluginProtocol.emit(application, "brief", "a", filter.gesture, "ok", "1", "payload")
+            val request = shadowOf(application).broadcastIntents.last {
+                it.getStringExtra(TaskerPluginConstants.EXTRA_ACTIVITY) == TaskerBlock.AnyEvent.activity
+            }
+            fun query(block: TaskerBlock, vararg fields: Pair<String, String>) =
+                PluginProtocol.execute(application, config(block, *fields).putExtras(request))
+            val old = query(TaskerBlock.AnyEvent)
+            assertNotNull(old)
+            val selected = query(TaskerBlock.AnyEvent, IslandEventFilter.FIELD to filter.gesture,
+                "kind" to "brief", "key" to "a", "id" to "ok")
+            assertEquals(old!!.keySet(), selected?.keySet())
+            assertEquals(filter.gesture, selected?.getString("%ti_gesture"))
+            assertEquals("payload", selected?.getString("%ti_data"))
+            assertNull(query(TaskerBlock.AnyEvent, IslandEventFilter.FIELD to "unknown"))
+            assertNull(query(TaskerBlock.AnyEvent, IslandEventFilter.FIELD to filter.gesture, "kind" to "item"))
+            assertNull(query(TaskerBlock.AnyEvent, IslandEventFilter.FIELD to filter.gesture, "key" to "other"))
+            assertNull(query(TaskerBlock.AnyEvent, IslandEventFilter.FIELD to filter.gesture, "id" to "other"))
+            if (filter == IslandEventFilter.Tap) assertNull(query(TaskerBlock.Tap))
+        }
+        PluginProtocol.emit(application, "item", "a", "tap", "", "", "")
+        val legacyRequest = shadowOf(application).broadcastIntents.last {
+            it.getStringExtra(TaskerPluginConstants.EXTRA_ACTIVITY) == TaskerBlock.Tap.activity
+        }
+        assertEquals("tap", PluginProtocol.execute(application,
+            config(TaskerBlock.Tap).putExtras(legacyRequest))?.getString("%ti_gesture"))
     }
 
     @Test fun expiredRequestsAndInvalidConfigurationAreRejected() {

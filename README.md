@@ -99,22 +99,22 @@ The app follows the Android language, with English as fallback. On Android 13 an
 ### Quick start: show your battery level
 
 1. In Tasker, create a task and choose **Add action → Plugin → TaskerIslandIntegration**.
-2. Select the pill block and open its configuration (pencil icon).
+2. Select **Island action (recommended)**, open its configuration (pencil icon) and choose Pill.
 3. Set the key to `battery` and text to `%BATT%`.
 4. Choose **Next: options**, set **tap** to `callback`, then choose **Next: export → Save in Tasker**.
 5. Run the task. The pill displays the battery value supplied by Tasker. Run it again to update the same entry.
 
 No separate Send Intent action is needed. The test button uses the text as typed; Tasker resolves variables when the task runs.
 
-**Make the pill interactive:** create a profile using **Event → Plugin → TaskerIslandIntegration → Pill tapped** and set its key to `battery`. Link a task with **Alert → Flash** containing `%ti_key %ti_gesture`. Tap the pill to trigger the configured task when the host forwards the gesture.
+**Make the pill interactive:** create a profile using **Event → Plugin → TaskerIslandIntegration → Island event (recommended)**, choose **Tap**, set kind to pill and key to `battery`. Link a task with **Alert → Flash** containing `%ti_key %ti_gesture`. Tap the pill to trigger the configured task when the host forwards the gesture.
 
 ### Available Tasker blocks
 
 | Tasker menu | Available functionality |
 | --- | --- |
-| Action | Create/update a pill, Brief card, audio attachment or switch; expand, collapse, show line, remove, clear, batch, custom JSON |
-| Query actions | Check Essentials installation, connection, version, fork, active entry or list of active entries |
-| Profile → Event → Plugin | Pill tap/long press, button, text input, expanded, collapsed, dismissed, expired, page change, switch change, timeout or any Island event |
+| Action | Island action (recommended): create/update a component or choose Command; Custom JSON for advanced configurations |
+| Query actions | Get information (recommended): choose installation, connection, version, fork, active entry or list of active entries |
+| Profile → Event → Plugin | Island event (recommended): choose an event type and optional entry filters |
 | Profile → State → Plugin | Essentials installed, connected, Nes0x fork installed, entry active |
 
 <details>
@@ -138,7 +138,9 @@ No separate Send Intent action is needed. The test button uses the text as typed
 | `%ti_active` | Entry is saved and has not expired |
 | `%ti_items()` | Keys of saved, unexpired entries |
 
-Boolean results are `true` or `false`. An active entry is not necessarily visible. Choose a kind to restrict a query or distinguish identical keys. Empty event filters match every event of the selected type; multiple profiles may match. Events are short-lived and require Tasker to be running.
+Older individual creation, command and query actions are marked (legacy). Existing tasks keep their original blocks and result variables. Use the recommended actions for new tasks; Custom JSON and profile states remain separate. Icons identify components, commands, events and queries in Tasker and the editors.
+
+Boolean results are `true` or `false`. An active entry is not necessarily visible. Choose a kind to restrict a query or distinguish identical keys. Choose an event type in Island event, or leave it at Any event. Empty entry filters match any entry; multiple profiles may match. Older event blocks are marked (legacy) and continue to work, including existing Any island event profiles. Do not duplicate an existing profile unless you want both tasks to run. Events are short-lived and require Tasker to be running.
 
 Clear without a kind removes every kind. Batch accepts a JSON array; Custom JSON accepts an object. New plugin configurations substitute nested JSON strings separately.
 
