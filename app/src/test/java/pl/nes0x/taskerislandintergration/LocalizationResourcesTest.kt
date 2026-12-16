@@ -45,7 +45,7 @@ class LocalizationResourcesTest {
         formattedResources.forEach { resource ->
             val englishTokens = placeholders(english.resources.getText(resource).toString())
             val polishTokens = placeholders(polish.resources.getText(resource).toString())
-            assertEquals(english.getResourceEntryName(resource), englishTokens, polishTokens)
+            assertEquals(english.resources.getResourceEntryName(resource), englishTokens, polishTokens)
         }
     }
 
