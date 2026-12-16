@@ -295,7 +295,7 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
         }
         if (section == "updates") UpdatePanel(initiallyExpanded = true)
         if (section == "about") ExpandablePanel(stringResource(R.string.main_licenses_source)) {
-            Text("Copyright (c) 2026 Nes0x · GNU GPL v3")
+            Text(stringResource(R.string.main_copyright))
             Text(stringResource(R.string.main_gpl_notice))
             Text("https://github.com/Nes0x/TaskerIslandIntegration")
             val license = remember(context) { context.assets.open("licenses/GPL-3.0.txt").bufferedReader().use { it.readText() } }

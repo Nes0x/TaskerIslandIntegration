@@ -135,6 +135,8 @@
     <string name="builder_choice_original_colors">Original colors</string>
     <string name="builder_choice_dynamic">Dynamic</string>
     <string name="builder_choice_pinned">Pinned</string>
+    <string name="preview_approximate">Approximate simulation</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
     <plurals name="saved_items_count">
         <item quantity="one">%1$d saved item</item>
         <item quantity="other">%1$d saved items</item>

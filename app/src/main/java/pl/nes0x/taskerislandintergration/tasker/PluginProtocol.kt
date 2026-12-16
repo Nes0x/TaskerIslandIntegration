@@ -164,7 +164,7 @@ internal object PluginProtocol {
         if (block.type == TaskerBlockType.QUERY || condition) {
             val target = if (block == TaskerBlock.IslandQuery) {
                 requireNotNull(IslandQueryType.from(configuration)) {
-                    localizedText("Wybierz rodzaj zapytania.", "Select a query type.")
+                    context.getString(R.string.plugin_query_prompt)
                 }.block
             } else block
             val result = status(context, target, configuration)
