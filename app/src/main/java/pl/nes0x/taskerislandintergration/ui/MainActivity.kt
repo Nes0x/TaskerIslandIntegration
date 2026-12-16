@@ -20,6 +20,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sameerasw.island.sdk.HostGrantStore
@@ -163,7 +164,7 @@ private fun IslandScreen(onCreate: () -> Unit) {
             Text(localizedText("Otwórz kreator", "Open builder"))
         }
         HorizontalDivider()
-        Text(localizedText("Zapisane elementy (${items.size})", "Saved items (${items.size})"), style = MaterialTheme.typography.titleMedium)
+        Text(pluralStringResource(R.plurals.saved_items_count, items.size, items.size), style = MaterialTheme.typography.titleMedium)
         if (items.isEmpty()) {
             Text(localizedText("Element pojawi się tutaj, gdy wyślesz go z kreatora lub Taskera.", "Items appear here when you send them from the builder or Tasker."), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

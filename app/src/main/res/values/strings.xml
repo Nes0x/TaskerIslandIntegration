@@ -10,6 +10,10 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">Version %1$s available</string>
     <string name="update_notification_text">See changes and download the APK on GitHub</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d saved item</item>
+        <item quantity="other">%1$d saved items</item>
+    </plurals>
     <string name="invalid_tasker_token">Invalid Tasker token.</string>
     <string name="invalid_configuration">Invalid configuration</string>
     <string name="send_invalid_json">SEND rejected: invalid JSON.</string>

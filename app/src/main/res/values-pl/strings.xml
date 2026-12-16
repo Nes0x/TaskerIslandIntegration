@@ -10,6 +10,12 @@
     <string name="update_channel_name">Aktualizacje aplikacji</string>
     <string name="update_notification_title">Dostępna wersja %1$s</string>
     <string name="update_notification_text">Zobacz zmiany i pobierz APK z GitHuba</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d zapisany element</item>
+        <item quantity="few">%1$d zapisane elementy</item>
+        <item quantity="many">%1$d zapisanych elementów</item>
+        <item quantity="other">%1$d zapisanego elementu</item>
+    </plurals>
     <string name="invalid_tasker_token">Nieprawidłowy token Taskera.</string>
     <string name="invalid_configuration">Błąd konfiguracji</string>
     <string name="send_invalid_json">Odrzucono SEND: nieprawidłowy JSON.</string>
