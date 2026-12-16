@@ -47,13 +47,13 @@ internal object UpdateNotifications {
         if (!allowed(context) || preferences.getString("lastNotified", null) == version) return
         val manager = requireNotNull(context.getSystemService(NotificationManager::class.java))
         manager.createNotificationChannel(NotificationChannel(
-            CHANNEL, localizedText("Aktualizacje aplikacji", "App updates"), NotificationManager.IMPORTANCE_DEFAULT
+            CHANNEL, context.getString(R.string.update_channel_name), NotificationManager.IMPORTANCE_DEFAULT
         ))
         val openRelease = PendingIntent.getActivity(context, 0, releaseIntent(version), PendingIntent.FLAG_IMMUTABLE)
         val notification = Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_update)
-            .setContentTitle(localizedText("Dostępna wersja $version", "Version $version available"))
-            .setContentText(localizedText("Zobacz zmiany i pobierz APK z GitHuba", "See changes and download the APK on GitHub"))
+            .setContentTitle(context.getString(R.string.update_notification_title, version))
+            .setContentText(context.getString(R.string.update_notification_text))
             .setContentIntent(openRelease)
             .setAutoCancel(true)
             .build()

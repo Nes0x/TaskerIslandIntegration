@@ -7,6 +7,9 @@
     <string name="theme_system">Systemowy</string>
     <string name="theme_light">Jasny</string>
     <string name="theme_dark">Ciemny</string>
+    <string name="update_channel_name">Aktualizacje aplikacji</string>
+    <string name="update_notification_title">Dostępna wersja %1$s</string>
+    <string name="update_notification_text">Zobacz zmiany i pobierz APK z GitHuba</string>
     <string name="invalid_tasker_token">Nieprawidłowy token Taskera.</string>
     <string name="invalid_configuration">Błąd konfiguracji</string>
     <string name="send_invalid_json">Odrzucono SEND: nieprawidłowy JSON.</string>
