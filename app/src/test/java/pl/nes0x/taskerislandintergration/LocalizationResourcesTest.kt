@@ -28,6 +28,29 @@ class LocalizationResourcesTest {
         assertEquals("5 zapisanych elementów", polish.resources.getQuantityString(R.plurals.saved_items_count, 5, 5))
     }
 
+    @Test
+    fun formattedResourcePlaceholdersMatchAcrossLocales() {
+        val base = RuntimeEnvironment.getApplication()
+        val english = localizedContext(base, "en")
+        val polish = localizedContext(base, "pl")
+        val formattedResources = listOf(
+            R.string.update_notification_title,
+            R.string.host_access_revoked,
+            R.string.updates_heading,
+            R.string.updates_download,
+            R.string.main_configuration_error,
+            R.string.main_connected_schema,
+        )
+
+        formattedResources.forEach { resource ->
+            val englishTokens = placeholders(english.resources.getText(resource).toString())
+            val polishTokens = placeholders(polish.resources.getText(resource).toString())
+            assertEquals(english.getResourceEntryName(resource), englishTokens, polishTokens)
+        }
+    }
+
+    private fun placeholders(value: String) = Regex("%(?:\\d+\\$)?[a-z]").findAll(value).map { it.value }.toList()
+
     private fun localizedContext(context: android.content.Context, language: String) =
         context.createConfigurationContext(Configuration(context.resources.configuration).apply {
             setLocale(Locale(language))
