@@ -4,6 +4,9 @@
     <string name="island_description">Pokazuje na wyspie treści wysyłane z Taskera.</string>
     <string name="page_previous">Poprzednia</string>
     <string name="page_next">Następna</string>
+    <string name="theme_system">Systemowy</string>
+    <string name="theme_light">Jasny</string>
+    <string name="theme_dark">Ciemny</string>
     <string name="invalid_tasker_token">Nieprawidłowy token Taskera.</string>
     <string name="invalid_configuration">Błąd konfiguracji</string>
     <string name="send_invalid_json">Odrzucono SEND: nieprawidłowy JSON.</string>

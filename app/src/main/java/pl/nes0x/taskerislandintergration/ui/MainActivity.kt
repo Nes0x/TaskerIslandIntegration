@@ -246,7 +246,7 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
                 Text(localizedText("Motyw aplikacji", "App theme"), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AppTheme.entries.forEach { option ->
-                        FilterChip(selected = theme == option, onClick = { onThemeChange(option) }, label = { Text(option.label) })
+                        FilterChip(selected = theme == option, onClick = { onThemeChange(option) }, label = { Text(stringResource(option.label)) })
                     }
                 }
             }

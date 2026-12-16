@@ -4,6 +4,9 @@
     <string name="island_description">Displays content from Tasker on the island.</string>
     <string name="page_previous">Previous</string>
     <string name="page_next">Next</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
     <string name="invalid_tasker_token">Invalid Tasker token.</string>
     <string name="invalid_configuration">Invalid configuration</string>
     <string name="send_invalid_json">SEND rejected: invalid JSON.</string>
