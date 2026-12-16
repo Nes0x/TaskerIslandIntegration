@@ -128,7 +128,7 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun ChipsField(field: BuilderField, value: String, options: List<String>, label: (String) -> String, onPick: (String) -> Unit) {
+internal fun ChipsField(field: BuilderField, value: String, options: List<String>, label: @Composable (String) -> String, onPick: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(field.label, style = MaterialTheme.typography.labelLarge)
         if (field.help.isNotEmpty()) Text(field.help, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

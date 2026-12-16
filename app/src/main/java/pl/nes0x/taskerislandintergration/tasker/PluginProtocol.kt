@@ -45,7 +45,9 @@ internal object PluginProtocol {
             }.orEmpty()
         } else ""
         val operation = when (block) {
-            TaskerBlock.IslandAction -> configuration.stringValue("action").takeIf { it.isNotBlank() }?.let(::actionLabel)
+            TaskerBlock.IslandAction -> configuration.stringValue("action").takeIf { it.isNotBlank() }?.let { action ->
+                actionLabelResource(action)?.let(context::getString) ?: action
+            }
                 ?: modeLabel(BuilderJson.mode(configuration))
             TaskerBlock.IslandQuery -> query?.let { context.getString(it.label) }.orEmpty()
             else -> eventFilter

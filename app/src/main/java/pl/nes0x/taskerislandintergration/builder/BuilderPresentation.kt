@@ -25,20 +25,24 @@ internal fun modeDescription(mode: String): String = when (mode) {
 // Display text only. Never substitute these labels for the underlying protocol values.
 @Composable
 internal fun actionLabel(value: String): String = when (value) {
-    "callback" -> stringResource(R.string.builder_action_callback)
-    "collapse" -> stringResource(R.string.builder_action_collapse)
-    "ignore" -> stringResource(R.string.builder_action_ignore)
-    "default" -> stringResource(R.string.builder_action_default)
-    "expand" -> stringResource(R.string.builder_action_expand)
-    "dismiss" -> stringResource(R.string.builder_action_dismiss)
-    "remove" -> stringResource(R.string.builder_action_remove)
-    "peek" -> stringResource(R.string.builder_action_peek)
-    "keep_alive" -> stringResource(R.string.builder_action_keep_alive)
-    "clear" -> stringResource(R.string.builder_action_clear)
-    "open_app" -> stringResource(R.string.builder_action_open_app)
-    "republish" -> stringResource(R.string.builder_action_republish)
-    "batch" -> stringResource(R.string.builder_action_batch)
-    else -> value
+    else -> actionLabelResource(value)?.let { stringResource(it) } ?: value
+}
+
+internal fun actionLabelResource(value: String): Int? = when (value) {
+    "callback" -> R.string.builder_action_callback
+    "collapse" -> R.string.builder_action_collapse
+    "ignore" -> R.string.builder_action_ignore
+    "default" -> R.string.builder_action_default
+    "expand" -> R.string.builder_action_expand
+    "dismiss" -> R.string.builder_action_dismiss
+    "remove" -> R.string.builder_action_remove
+    "peek" -> R.string.builder_action_peek
+    "keep_alive" -> R.string.builder_action_keep_alive
+    "clear" -> R.string.builder_action_clear
+    "open_app" -> R.string.builder_action_open_app
+    "republish" -> R.string.builder_action_republish
+    "batch" -> R.string.builder_action_batch
+    else -> null
 }
 
 @Composable
