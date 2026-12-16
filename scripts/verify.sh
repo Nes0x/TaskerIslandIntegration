@@ -32,6 +32,7 @@ git diff --check
 git diff --cached --check
 python3 scripts/check_project.py
 python3 scripts/check_release_hygiene.py
+python3 -B scripts/test_release_notes.py
 [[ "$mode" != "static" ]] || exit 0
 source scripts/codex-env.sh
 prepare_sdk
