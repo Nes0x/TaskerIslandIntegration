@@ -6,7 +6,7 @@
 
 Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a nie samodzielnym zamiennikiem Dynamic Island. To [Essentials](https://github.com/Nes0x/essentials) wyświetla wyspę i widok Brief, a integracja dostarcza treść i może przekazywać interakcje z powrotem do Taskera.
 
-[Strona projektu](https://nes0x.github.io/EssentialsProjects/?lang=pl#projects) · [Przykładowe zastosowania](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=pl#demo) · [Pobierz APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Pełna dokumentacja](DOCS.pl.md) · [Zgłoś problem](https://github.com/Nes0x/TaskerIslandIntegration/issues)
+[Strona projektu](https://nes0x.github.io/EssentialsProjects/?lang=pl#projects) · [Przykładowe zastosowania](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=pl#demo) · [Pobierz APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Pełna dokumentacja (EN)](DOCS.md) · [Zgłoś problem](https://github.com/Nes0x/TaskerIslandIntegration/issues)
 
 ## Co nowego w 1.3.0?
 
@@ -16,7 +16,7 @@ Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a 
 - Starsze akcje i zdarzenia mają odpowiedni dopisek i pozostają dostępne. Nie trzeba przebudowywać działających profili Taskera.
 - Kreator ma czytelniejsze nazwy, opisy elementów, ikony, klikalne etapy i cofanie krok po kroku. Aplikacja i wtyczka korzystają ze wspólnego zielonego motywu.
 
-[Pełna lista zmian](CHANGELOG.pl.md) · [Zdarzenia Taskera i przewodnik aktualizacji](DOCS.pl.md#wtyczka-taskera-13)
+[Pełna lista zmian (EN)](CHANGELOG.md) · [Zdarzenia Taskera i przewodnik aktualizacji (EN)](DOCS.md#tasker-plugin-13)
 
 ## Zrzuty ekranu
 
@@ -172,7 +172,7 @@ Dotknij etapu na pasku kroków, aby do niego przejść. Systemowe Wstecz cofa do
 
 Wypróbuj szablony **Brief · przyciski**, **Brief · strony** lub **Pakiet · pigułka i Brief**. Podgląd jest symulacją; układ hosta, czas działania i stan odtwarzacza mogą się różnić. Test rzeczywiście publikuje zmiany, więc używaj kluczy testowych, a konfiguracje ze zmiennymi sprawdzaj w Taskerze.
 
-[Szczegółowy opis kreatora i reguł pól](DOCS.pl.md#interaktywny-kreator)
+[Szczegółowy opis kreatora i reguł pól (EN)](DOCS.md#interactive-builder)
 
 ## API Send Intent (opcjonalnie)
 
@@ -202,7 +202,7 @@ Dołącz token do obu poleceń. Przy ręcznym tworzeniu JSON zadbaj o prawidłow
 
 Aby odbierać callbacki w Taskerze przez Intent, utwórz profil **Event → System → Intent Received** z akcją `pl.nes0x.taskerislandintergration.TAPPED`. Dostępne zmienne to `%kind`, `%key`, `%gesture`, `%id`, `%value` i `%data` (bez prefiksu `ti_`).
 
-[Pełne API Intent, pola JSON, polecenia i przykłady](DOCS.pl.md)
+[Pełne API Intent, pola JSON, polecenia i przykłady (EN)](DOCS.md)
 
 ## Zgodność z Essentials
 

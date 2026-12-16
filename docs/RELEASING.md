@@ -8,7 +8,7 @@ Only manual runs on `main` can sign in the protected `android-release` environme
 
 ## Release checklist
 
-- [ ] Verify the exact commit, passing build, tests, emulator and relevant SDK compatibility checks. Review bilingual user docs, dependency licenses and English release notes.
+- [ ] Verify the exact commit, passing build, tests, emulator and relevant SDK compatibility checks. Review both root READMEs, dependency licenses and English release notes.
 - [ ] For stable updates increase numeric versionName and releaseCode in the feature PR. The updater checks stable version names. Gradle enforces releaseCode as the floor for VERSION_CODE.
 - [ ] Require reviewers and main-only deployment. Protect `ANDROID_RELEASE_KEYSTORE_BASE64` and `ANDROID_RELEASE_KEYSTORE_PASSWORD`, and verify `ANDROID_RELEASE_CERT_SHA256` independently. Retain the existing key and confirm its encrypted offline backup and [custody risk](../SECURITY_AUDIT.md).
 - [ ] Test installation, pairing, both editors, JSON exchange, gestures and reboot persistence on a device with Tasker and Essentials. Check [device scenarios](DEVELOPMENT_GUIDE.md#device-test-matrix) and [untrusted caller tests](../SECURITY_AUDIT.md#release-blockers-and-residual-risks). Update the audit for the final APK.

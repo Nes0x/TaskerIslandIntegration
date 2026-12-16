@@ -27,7 +27,7 @@ for kind, name, action in [
         f"./intent-filter/action[@{android}name='{action}']"
     ) is None:
         sys.exit(f"Missing exported {name} with action {action}")
-for filename in ("README.md", "README.pl.md", "DOCS.md", "DOCS.pl.md"):
+for filename in ("README.md", "README.pl.md", "DOCS.md"):
     doc = (root / filename).read_text()
     for example in re.findall(r"^json:(.+)$", doc, re.M):
         json.loads(example)
@@ -48,21 +48,10 @@ if f"TaskerPluginLibrary {versions['taskerPlugin']} |" not in notices:
     sys.exit("Review third-party notices for the current TaskerPluginLibrary")
 if (licenses / "GPL-3.0.txt").read_text() != (root / "LICENSE").read_text():
     sys.exit("Packaged GPL text differs from LICENSE")
-for filename in ("DOCS.md", "DOCS.pl.md"):
-    reference = (root / filename).read_text()
-    if any(f"essentials/{route}/{pin}/" not in reference for route in ("blob", "tree")):
-        sys.exit(f"Update the Essentials SDK links in {filename}")
+reference = (root / "DOCS.md").read_text()
+if any(f"essentials/{route}/{pin}/" not in reference for route in ("blob", "tree")):
+    sys.exit("Update the Essentials SDK links in DOCS.md")
 
-
-def reference_fields(name):
-    rows = (root / name).read_text().splitlines()
-    return {field for row in rows if row.startswith("| `")
-            for field in re.findall(r"`([a-z_0-9%]+)`", row.split("|")[1])}
-
-
-difference = reference_fields("DOCS.md") ^ reference_fields("DOCS.pl.md")
-if difference:
-    sys.exit(f"Reference tables differ between languages: {sorted(difference)}")
 for doc in [*root.glob("*.md"), *root.glob("docs/*.md"), *licenses.glob("*.md")]:
     for target in re.findall(r"\]\(([^)#]+)", doc.read_text()):
         if "://" not in target and not (doc.parent / target).is_file():

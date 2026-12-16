@@ -42,7 +42,7 @@ requests to the current Binder handle and recheck entry identity before automati
 
 ## SDK updates
 
-Use [config/essentials-sdk.toml](../config/essentials-sdk.toml) for normal builds. `python3 scripts/sync_essentials.py` compares the checked-out revision, catalogs, compile SDK and wrapper without writing files. Review both SDK modules, especially IslandPayload, RemoteItemMapper and PayloadValidator. Update the pin, matching source links in both Intent references and the packaged notices together. Keep the companion's own catalog, wrapper and Android support policy.
+Use [config/essentials-sdk.toml](../config/essentials-sdk.toml) for normal builds. `python3 scripts/sync_essentials.py` compares the checked-out revision, catalogs, compile SDK and wrapper without writing files. Review both SDK modules, especially IslandPayload, RemoteItemMapper and PayloadValidator. Update the pin, matching source links in the Intent reference and the packaged notices together. Keep the companion's own catalog, wrapper and Android support policy.
 
 [Compatibility Tests](../.github/workflows/compatibility.yml) checks current Essentials. For coordinated PRs select the companion branch and pass `essentials_ref`. To test a different SDK locally use separate sibling checkouts and run:
 

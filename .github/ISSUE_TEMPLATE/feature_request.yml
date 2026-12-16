@@ -1,4 +1,4 @@
-name: Feature request / Propozycja
+name: Feature request
 description: Suggest an improvement
 title: "[Feature]: "
 labels: [enhancement]
@@ -6,16 +6,16 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: Use case / Scenariusz użycia
+      label: Use case
     validations:
       required: true
   - type: textarea
     id: solution
     attributes:
-      label: Expected behavior / Oczekiwane działanie
+      label: Expected behavior
     validations:
       required: true
   - type: textarea
     id: compatibility
     attributes:
-      label: Impact on existing profiles and SDK / Wpływ na istniejące profile i SDK
+      label: Impact on existing profiles and SDK

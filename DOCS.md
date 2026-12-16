@@ -1,6 +1,6 @@
 # Tasker Island Integration reference
 
-**English** · [Polski](DOCS.pl.md) · [Quick start](README.md)
+[Quick start](README.md)
 
 [Tasker plugin blocks and variables](README.md#tasker-plugin)
 

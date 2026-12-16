@@ -1,4 +1,4 @@
-name: Bug report / Błąd
+name: Bug report
 description: Report a problem with the integration
 title: "[Bug]: "
 labels: [bug]
@@ -6,13 +6,13 @@ body:
   - type: textarea
     id: description
     attributes:
-      label: Actual and expected behavior / Obecne i oczekiwane działanie
+      label: Actual and expected behavior
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Steps to reproduce / Kroki odtworzenia
+      label: Steps to reproduce
       description: Include an anonymized example. Remove tokens and personal data.
     validations:
       required: true
@@ -26,4 +26,4 @@ body:
   - type: textarea
     id: additional
     attributes:
-      label: Screenshots or additional context / Zrzuty ekranu lub dodatkowe informacje
+      label: Screenshots or additional context
