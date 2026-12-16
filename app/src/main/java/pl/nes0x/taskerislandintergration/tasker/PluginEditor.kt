@@ -11,6 +11,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
@@ -95,6 +96,7 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
 
 @Composable
 private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandConfiguration) -> Unit) {
+    val context = LocalContext.current
     val event = block.type == TaskerBlockType.EVENT
     val values = state.values
     val selectedQuery = IslandQueryType.from(values)
@@ -156,7 +158,7 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
         }
         if (block == TaskerBlock.Dismiss || block == TaskerBlock.Timeout ||
             (block == TaskerBlock.AnyEvent && values[IslandEventFilter.FIELD] in setOf("dismiss", "timeout"))) {
-            Text(IslandBridge.essentials.description())
+            Text(IslandBridge.essentials.description(context))
         }
         val fields = buildList {
             if (event || effectiveBlock in setOf(TaskerBlock.Active, TaskerBlock.ActiveState))

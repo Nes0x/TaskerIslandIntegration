@@ -154,7 +154,7 @@ private fun IslandScreen(onCreate: () -> Unit) {
                     if (IslandBridge.connected) localizedText("Essentials połączone", "Essentials connected") else localizedText("Połącz z Essentials", "Connect to Essentials"),
                     style = MaterialTheme.typography.titleLarge,
                 )
-                Text(IslandBridge.essentials.description(), style = MaterialTheme.typography.bodySmall)
+                Text(IslandBridge.essentials.description(context), style = MaterialTheme.typography.bodySmall)
                 if (!IslandBridge.connected) {
                     Text(localizedText("W Essentials otwórz Island → Island apps, włącz Tasker Island Integration i zatwierdź dostęp.", "In Essentials, open Island → Island apps, enable Tasker Island Integration and approve access."))
                 }
@@ -319,7 +319,7 @@ private fun HostAccessPanel(initiallyExpanded: Boolean = false) {
     }
 
     ExpandablePanel(localizedText("Dostęp Essentials do Wyspy", "Essentials island access"), initiallyExpanded = initiallyExpanded) {
-        Text(IslandBridge.essentials.description())
+        Text(IslandBridge.essentials.description(context))
         Text(if (info == null) localizedText("Brak aktywnego połączenia.", "No active connection.") else localizedText("Połączono z Essentials · SDK ${info.hostSchema}", "Connected to Essentials · SDK ${info.hostSchema}"))
         if (info != null) {
             Text(if (info.supportsAttachments) localizedText("Host obsługuje dodatki audio.", "The host supports audio attachments.") else localizedText("Host nie obsługuje dodatków audio.", "The host does not support audio attachments."),

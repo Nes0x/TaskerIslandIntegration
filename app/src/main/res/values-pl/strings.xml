@@ -10,6 +10,11 @@
     <string name="update_channel_name">Aktualizacje aplikacji</string>
     <string name="update_notification_title">Dostępna wersja %1$s</string>
     <string name="update_notification_text">Zobacz zmiany i pobierz APK z GitHuba</string>
+    <string name="essentials_original">Oryginalny Essentials</string>
+    <string name="essentials_unknown_publisher">Nierozpoznany podpis hosta</string>
+    <string name="essentials_not_found">Nie znaleziono Essentials.</string>
+    <string name="essentials_extended_supported">Czas rozwinięcia i akcje po zamknięciu gestem są dostępne.</string>
+    <string name="essentials_extended_unsupported">Czas rozwinięcia i akcje po zamknięciu gestem wymagają forka Nes0x od wersji 22.1-beta.3.</string>
     <plurals name="saved_items_count">
         <item quantity="one">%1$d zapisany element</item>
         <item quantity="few">%1$d zapisane elementy</item>

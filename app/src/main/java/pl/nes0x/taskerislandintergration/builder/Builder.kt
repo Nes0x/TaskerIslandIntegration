@@ -349,7 +349,7 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
         }
     }
     ExpandablePanel(localizedText("Szczegóły konfiguracji", "Configuration details")) {
-        Text(IslandBridge.essentials.description(), style = MaterialTheme.typography.bodySmall)
+        Text(IslandBridge.essentials.description(context), style = MaterialTheme.typography.bodySmall)
         Text(localizedText("Aktywne pola", "Active fields") + " · " + (configuration.keys - "token").joinToString(), style = MaterialTheme.typography.bodySmall)
     }
     ExpandablePanel(localizedText("Pokaż JSON", "Show JSON")) {

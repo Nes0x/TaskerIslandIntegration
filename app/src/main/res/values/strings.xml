@@ -10,6 +10,11 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">Version %1$s available</string>
     <string name="update_notification_text">See changes and download the APK on GitHub</string>
+    <string name="essentials_original">Original Essentials</string>
+    <string name="essentials_unknown_publisher">Unrecognized host signature</string>
+    <string name="essentials_not_found">Essentials not found.</string>
+    <string name="essentials_extended_supported">Expansion timer and swipe dismissal actions are available.</string>
+    <string name="essentials_extended_unsupported">Expansion timer and swipe dismissal actions require the Nes0x fork starting with 22.1-beta.3.</string>
     <plurals name="saved_items_count">
         <item quantity="one">%1$d saved item</item>
         <item quantity="other">%1$d saved items</item>
