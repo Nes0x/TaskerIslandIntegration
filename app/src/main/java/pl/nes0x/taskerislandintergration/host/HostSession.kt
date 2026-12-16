@@ -8,6 +8,7 @@ import android.os.RemoteException
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.core.graphics.scale
 import com.sameerasw.island.sdk.HostGrantStore
 import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IslandHostHandle
@@ -171,8 +172,7 @@ internal class HostSession(
         val maxPixels = 128 * 1024
         val image = if (pixels <= maxPixels) bitmap else {
             val scale = sqrt(maxPixels.toDouble() / pixels)
-            Bitmap.createScaledBitmap(
-                bitmap,
+            bitmap.scale(
                 (bitmap.width * scale).toInt().coerceAtLeast(1),
                 (bitmap.height * scale).toInt().coerceAtLeast(1),
                 true,

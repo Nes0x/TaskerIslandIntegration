@@ -1,6 +1,7 @@
 package pl.nes0x.taskerislandintergration
 
 import androidx.compose.ui.graphics.Color
+import androidx.core.graphics.toColorInt
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -67,7 +68,7 @@ internal fun surfaceKeyFor(kind: String, key: String): String = when (kind) {
 
 fun parseColorValue(colorText: String?): Int? =
     colorText?.trim()?.takeIf { it.isNotEmpty() }?.let {
-        if (it.equals("transparent", true)) 0 else runCatching { android.graphics.Color.parseColor(it) }.getOrNull()
+        if (it.equals("transparent", true)) 0 else runCatching { it.toColorInt() }.getOrNull()
     }
 
 fun colorOf(colorText: String?): Color? = parseColorValue(colorText)?.let { Color(it) }

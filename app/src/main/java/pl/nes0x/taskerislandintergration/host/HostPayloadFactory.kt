@@ -3,6 +3,7 @@ package pl.nes0x.taskerislandintergration
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
+import androidx.core.graphics.createBitmap
 import com.sameerasw.island.sdk.*
 
 /** IslandConfiguration (mapa tekstów) -> payloady SDK. Czysta zamiana danych, bez efektów ubocznych. */
@@ -19,7 +20,7 @@ object HostPayloadFactory {
     private fun bitmap(emoji: String, base64Image: String): Bitmap? {
         decodeEmbeddedImage(base64Image, ICON_SIZE)?.let { return it }
         if (emoji.isBlank()) return null
-        val bitmap = Bitmap.createBitmap(ICON_SIZE, ICON_SIZE, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(ICON_SIZE, ICON_SIZE)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             textSize = 46f
             textAlign = Paint.Align.CENTER

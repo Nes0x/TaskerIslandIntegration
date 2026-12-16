@@ -75,7 +75,9 @@ Maksymalnie 6 elementów, 4 karty, 1 dodatek i 12 opcji. Najnowszy wpis trafia n
 
 W aktualizacji pojedynczej i w pakiecie `expanded:false` dla pigułki i `page:false` dla karty Brief
 usuwają pola danego widoku, również te przesłane w tej samej aktualizacji.
-Ukryta linia pomija automatyczne `peek`, nawet gdy `line_visible:false` pochodzi z poprzedniej aktualizacji.
+Kreator sprawdza limit 64 wierszy w tablicach i w zapisie skróconym. Istniejące profile
+z dłuższą listą w zapisie skróconym nadal wyświetlają pierwsze 64 wiersze.
+Przy ukrytej linii aplikacja pomija automatyczne `peek`, nawet gdy `line_visible:false` pochodzi z poprzedniej aktualizacji.
 
 ## Polecenia z Taskera (`action`)
 

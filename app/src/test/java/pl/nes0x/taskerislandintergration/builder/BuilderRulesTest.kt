@@ -164,13 +164,14 @@ class BuilderRulesTest {
         assertThrows(IllegalArgumentException::class.java) { (text + "x").reader().readDocument() }
     }
 
-    @Test fun shorthandRowsRespectTheSameLimitAsArraysIncludingInsidePages() {
+    @Test fun editingChecksShorthandRowLimitsIncludingInsidePages() {
         val rows = (1..BuilderJson.ROWS_LIMIT).joinToString(";") { "L$it=V" }
         assertTrue(BuilderRules("item", mapOf("exp_rows" to "$rows;; ")).errors().isEmpty())
         val overflow = "$rows;extra=value"
         assertTrue(BuilderRules("item", mapOf("exp_rows" to overflow)).errors().isNotEmpty())
         val pages = """[{"exp_rows":"$overflow"}]"""
         assertTrue(BuilderRules("item", mapOf("exp_pages" to pages)).errors().isNotEmpty())
+        assertTrue(BuilderRules("item", mapOf("exp_pages" to pages)).errors(runtime = true).isEmpty())
         assertEquals(BuilderJson.ROWS_LIMIT, pairs(overflow, "label", "value").size)
     }
 

@@ -199,7 +199,7 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
         }
         if (configuration.keys.any { it in BuilderJson.lists }) {
             val unknown = mutableListOf<String>()
-            runCatching { BuilderJson.cleanLists(configuration.toMutableMap(), unknown, "") }
+            runCatching { BuilderJson.cleanLists(configuration.toMutableMap(), unknown, "", runtime) }
                 .onFailure { add(localizedText("Sprawdź listy", "Check lists") + " · " + it.message.orEmpty().take(100)) }
             if (unknown.isNotEmpty()) add(localizedText("Nieobsługiwane pola", "Unsupported fields") + " · " + unknown.joinToString())
         }

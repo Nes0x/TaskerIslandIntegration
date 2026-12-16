@@ -81,6 +81,8 @@ Store up to six items, four cards, one attachment and twelve options. Newest ent
 
 In an update or a batch, `expanded:false` on a pill and `page:false` on a Brief card
 clear the corresponding view fields, including fields sent in that same update.
+The builder checks the 64-row limit for both arrays and shorthand. Existing profiles with
+longer shorthand lists still display the first 64 rows.
 A hidden line skips automatic `peek` even if `line_visible:false` came from an earlier update.
 
 ## Tasker commands

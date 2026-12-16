@@ -55,7 +55,9 @@ internal object BuilderJson {
     }
 
     /** Work on a private copy so even a failed nested import leaves the draft untouched. */
-    fun cleanLists(configuration: MutableMap<String, String>, unknown: MutableList<String>, path: String) {
+    fun cleanLists(
+        configuration: MutableMap<String, String>, unknown: MutableList<String>, path: String, runtime: Boolean = false,
+    ) {
         for (key in lists) {
             val value = configuration.stringValue(key).trim()
             if (value.isBlank() || isVariable(value)) continue
@@ -65,7 +67,10 @@ internal object BuilderJson {
                 else -> null
             }
             if (limit != null && !value.startsWith("[")) {
-                require(shorthandEntries(value).take(limit + 1).count() <= limit) { key }
+                // Older profiles accepted extra shorthand rows. The renderer still caps them at 64.
+                if (!runtime || key != "exp_rows") {
+                    require(shorthandEntries(value).take(limit + 1).count() <= limit) { key }
+                }
                 continue
             }
             val array = JSONArray(value)
@@ -87,7 +92,7 @@ internal object BuilderJson {
                 }
                 if (key == "entries" || key == "exp_pages") {
                     val child = parseConfiguration(entry).toMutableMap()
-                    cleanLists(child, unknown, location)
+                    cleanLists(child, unknown, location, runtime)
                     array.put(index, encode(child, entry))
                 }
             }

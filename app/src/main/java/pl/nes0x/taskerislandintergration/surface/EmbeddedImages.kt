@@ -3,6 +3,7 @@ package pl.nes0x.taskerislandintergration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.Base64
+import androidx.core.graphics.scale
 
 internal fun decodeEmbeddedImage(encoded: String, maxSide: Int): Bitmap? {
     if (encoded.isBlank()) return null
@@ -17,8 +18,7 @@ internal fun decodeEmbeddedImage(encoded: String, maxSide: Int): Bitmap? {
         val options = BitmapFactory.Options().apply { inSampleSize = sample }
         val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options) ?: return null
         val scale = maxSide.toFloat() / maxOf(bitmap.width, bitmap.height)
-        if (scale >= 1) bitmap else Bitmap.createScaledBitmap(
-            bitmap,
+        if (scale >= 1) bitmap else bitmap.scale(
             (bitmap.width * scale).toInt().coerceAtLeast(1),
             (bitmap.height * scale).toInt().coerceAtLeast(1),
             true,

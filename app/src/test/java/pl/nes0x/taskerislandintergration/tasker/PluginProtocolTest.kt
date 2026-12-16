@@ -104,6 +104,18 @@ class PluginProtocolTest {
         assertTrue(runBlock(TaskerBlock.Items)!!.isEmpty)
     }
 
+    @Test fun savedProfilesStillRenderTheFirst64ShorthandRows() {
+        val rows = (1..65).joinToString(";") { "L$it=V" }
+        for (versioned in listOf(false, true)) {
+            val intent = config(TaskerBlock.Pill, "key" to "legacy", "exp_rows" to rows)
+            if (!versioned) intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE)!!.remove(TaskerFields.VERSION)
+            PluginProtocol.execute(application, intent)
+            val saved = IslandStore.load(application, "item").single().getValue("exp_rows")
+            assertEquals(rows, saved)
+            assertEquals("L64" to "V", pairs(saved, "label", "value").last())
+        }
+    }
+
     @Test fun invalidBatchAfterSubstitutionDoesNotPartiallyUpdateEntries() {
         val intent = config(TaskerBlock.Batch, "entries" to """[{"key":"first"},{"key":"%name","exp_progress":"%progress"}]""")
         val fields = intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE)!!
