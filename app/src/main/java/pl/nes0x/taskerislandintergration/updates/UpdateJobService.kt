@@ -10,6 +10,7 @@ import android.app.job.JobScheduler
 import android.app.job.JobService
 import android.content.ComponentName
 import android.content.Context
+import androidx.core.content.edit
 import kotlinx.coroutines.*
 import java.util.concurrent.TimeUnit
 
@@ -58,7 +59,7 @@ internal object UpdateNotifications {
             .build()
         try {
             manager.notify(UPDATE_ID, notification)
-            preferences.edit().putString("lastNotified", version).apply()
+            preferences.edit { putString("lastNotified", version) }
         } catch (_: SecurityException) {
             // Permission may have been revoked during the check.
         }

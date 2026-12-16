@@ -94,6 +94,41 @@ class PluginProtocolTest {
         }
     }
 
+    @Test fun legacyBundleWithoutVersionKeepsRawJsonAndBlankClearScope() {
+        val intent = config(TaskerBlock.Json, "json" to """{"kind":"brief","key":"old","tap":"callback"}""")
+        intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE)!!.remove(TaskerFields.VERSION)
+        PluginProtocol.execute(application, intent)
+        assertEquals("callback", IslandStore.load(application, "brief").single().briefTap())
+        runBlock(TaskerBlock.Pill, "key" to "a")
+        runBlock(TaskerBlock.Clear, "kind" to "")
+        assertTrue(runBlock(TaskerBlock.Items)!!.isEmpty)
+    }
+
+    @Test fun savedProfilesStillRenderTheFirst64ShorthandRows() {
+        val rows = (1..65).joinToString(";") { "L$it=V" }
+        for (versioned in listOf(false, true)) {
+            val intent = config(TaskerBlock.Pill, "key" to "legacy", "exp_rows" to rows)
+            if (!versioned) intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE)!!.remove(TaskerFields.VERSION)
+            PluginProtocol.execute(application, intent)
+            val saved = IslandStore.load(application, "item").single().getValue("exp_rows")
+            assertEquals(rows, saved)
+            assertEquals("L64" to "V", pairs(saved, "label", "value").last())
+        }
+    }
+
+    @Test fun invalidBatchAfterSubstitutionDoesNotPartiallyUpdateEntries() {
+        val intent = config(TaskerBlock.Batch, "entries" to """[{"key":"first"},{"key":"%name","exp_progress":"%progress"}]""")
+        val fields = intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE)!!
+        fun replace(variable: String, value: String) {
+            val part = TaskerPlugin.Host.getSettingVariableReplaceKeys(fields).single { fields.getString(it) == variable }
+            fields.putString(part, value)
+        }
+        replace("%name", "second")
+        replace("%progress", "101")
+        assertThrows(IllegalArgumentException::class.java) { PluginProtocol.execute(application, intent) }
+        assertTrue(runBlock(TaskerBlock.Items)!!.isEmpty)
+    }
+
     @Test fun unifiedActionsReuseCreationAndCommandBehavior() {
         for (kind in IslandEntries.kinds) {
             runBlock(TaskerBlock.IslandAction, "kind" to kind, "key" to "unified", "text" to "test")
@@ -164,6 +199,22 @@ class PluginProtocolTest {
         }
         assertEquals("tap", PluginProtocol.execute(application,
             config(TaskerBlock.Tap).putExtras(legacyRequest))?.getString("%ti_gesture"))
+    }
+
+    @Test fun pendingEventsAreBoundedAndFreedWithoutAnotherBroadcast() {
+        val pending = PendingEvents()
+        val first = pending.add(mapOf("data" to "first"))
+        repeat(128) { pending.add(mapOf("data" to "next")) }
+        assertNull(pending[first])
+        assertEquals(128, pending.size)
+        val main = shadowOf(Looper.getMainLooper())
+        main.idleFor(Duration.ofSeconds(30))
+        val last = pending.add(mapOf("data" to "last"))
+        main.idleFor(Duration.ofSeconds(31))
+        assertEquals(1, pending.size)
+        repeat(2) { assertEquals("last", pending[last]?.get("data")) }
+        main.idleFor(Duration.ofSeconds(30))
+        assertEquals(0, pending.size)
     }
 
     @Test fun expiredRequestsAndInvalidConfigurationAreRejected() {

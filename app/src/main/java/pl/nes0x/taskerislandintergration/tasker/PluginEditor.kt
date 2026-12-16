@@ -4,7 +4,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -15,7 +14,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
-import androidx.core.view.WindowCompat
 
 abstract class PluginEditor internal constructor(private val block: TaskerBlock) : ComponentActivity() {
     private val command = block.operation.takeIf { block.type == TaskerBlockType.COMMAND && block !in setOf(TaskerBlock.Json, TaskerBlock.IslandAction) }
@@ -26,7 +24,7 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
         IslandBridge.refreshHost(this)
         val state = draft.state
         if (!draft.initialized) {
-            val previous = if (callingPackage == "net.dinglisch.android.taskerm") {
+            val previous = if (callingPackage == TASKER_PACKAGE) {
                 runCatching { PluginProtocol.read(intent) }.getOrNull()?.takeIf { it.first == block }?.second.orEmpty()
             } else emptyMap()
             if (!draft.restore(this, savedInstanceState)) {
@@ -58,19 +56,7 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
             draft.initialized = true
         }
         setContent {
-            val dark = when (IslandStore.theme(this)) {
-                AppTheme.SYSTEM -> isSystemInDarkTheme()
-                AppTheme.LIGHT -> false
-                AppTheme.DARK -> true
-            }
-            val colors = islandColors(dark)
-            SideEffect {
-                WindowCompat.getInsetsController(window, window.decorView).apply {
-                    isAppearanceLightStatusBars = !dark
-                    isAppearanceLightNavigationBars = !dark
-                }
-            }
-            MaterialTheme(colorScheme = colors) {
+            IslandTheme(IslandStore.theme(this)) {
                 Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
                     if (block == TaskerBlock.IslandAction) {
                         BuilderScreen(state, freeMode = true, onSave = ::save)
@@ -97,7 +83,7 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
 
     private fun save(configuration: IslandConfiguration) {
         // Only the OS-reported Tasker activity caller may receive the API token.
-        if (callingPackage != "net.dinglisch.android.taskerm") {
+        if (callingPackage != TASKER_PACKAGE) {
             setResult(RESULT_CANCELED)
             finish()
             return

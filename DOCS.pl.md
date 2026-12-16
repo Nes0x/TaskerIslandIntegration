@@ -73,6 +73,12 @@ json:{"kind":"brief","key":"zadania","title":"Zadania","exp_buttons":"Odśwież=
 
 Maksymalnie 6 elementów, 4 karty, 1 dodatek i 12 opcji. Najnowszy wpis trafia na początek swojej listy.
 
+W aktualizacji pojedynczej i w pakiecie `expanded:false` dla pigułki i `page:false` dla karty Brief
+usuwają pola danego widoku, również te przesłane w tej samej aktualizacji.
+Kreator sprawdza limit 64 wierszy w tablicach i w zapisie skróconym. Istniejące profile
+z dłuższą listą w zapisie skróconym nadal wyświetlają pierwsze 64 wiersze.
+Przy ukrytej linii aplikacja pomija automatyczne `peek`, nawet gdy `line_visible:false` pochodzi z poprzedniej aktualizacji.
+
 ## Polecenia z Taskera (`action`)
 
 | Polecenie | Działanie |
@@ -190,7 +196,7 @@ Podczas wysyłania do hosta są one pomijane także dla poleceń spoza kreatora 
 Aplikacja nie zmienia oryginalnego profilu w Taskerze. Po zmianie podpisu hosta ponownie zatwierdź dostęp.
 
 
-Porównanie dotyczy kontraktu SDK i implementacji hosta z Essentials `96c3ede`, przypiętej w kompilacji TaskerIslandIntegration.
+Porównanie dotyczy kontraktu SDK i implementacji hosta z Essentials `f36b8da`, przypiętej w kompilacji TaskerIslandIntegration.
 
 | Obszar | Obsługa w TaskerIslandIntegration |
 |---|---|
@@ -201,7 +207,7 @@ Porównanie dotyczy kontraktu SDK i implementacji hosta z Essentials `96c3ede`, 
 | Ograniczenia hosta | Essentials zachowuje gesty przesuwania, kolor tekstu pigułki, priorytet użytkownika i ustawienia dodatków. Ignoruje `sticky` i `scrollable`. Dodatek audio nie ma własnego zakresu hosta dla klawiatury i podtrzymania ekranu. Bieżący host nie przekazuje zmiany jasnego i ciemnego motywu w `HostInfo` |
 | Rozszerzenia dla Taskera | Zdarzenia gestów, stron i cyklu życia, aktualizacje częściowe i grupowe, terminy wygaśnięcia, kreator z podglądem i szablony |
 
-[Dokumentacja SDK](https://github.com/Nes0x/essentials/blob/96c3ede281758291ae8643021f9a0df7106b1e42/docs/ISLAND_PROVIDERS.md) · [Implementacja hosta](https://github.com/Nes0x/essentials/tree/96c3ede281758291ae8643021f9a0df7106b1e42/app/src/main/java/com/sameerasw/essentials/island/remote)
+[Dokumentacja SDK](https://github.com/Nes0x/essentials/blob/f36b8da97bd64a51fd5eada2ac8f703ecb0eebc6/docs/ISLAND_PROVIDERS.md) · [Implementacja hosta](https://github.com/Nes0x/essentials/tree/f36b8da97bd64a51fd5eada2ac8f703ecb0eebc6/app/src/main/java/com/sameerasw/essentials/island/remote)
 
 ## Wtyczka Taskera 1.3
 

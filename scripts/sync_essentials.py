@@ -15,7 +15,7 @@ if actual != pin:
 local = tomllib.loads((ROOT / "gradle/libs.versions.toml").read_text())["versions"]
 remote = tomllib.loads((SDK / "gradle/libs.versions.toml").read_text())["versions"]
 differences = [f"{key}: {local.get(key)} != {remote.get(key)}"
-               for key in ("agp", "kotlin", "composeBom", "activityCompose", "junit")
+               for key in ("agp", "kotlin", "composeBom", "activityCompose", "junit", "gson")
                if local.get(key) != remote.get(key)]
 for key in ("compileSdk", "compileSdkMinor"):
     values = [re.search(rf"\b{key}\s*=\s*(\d+)", path.read_text())

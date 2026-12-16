@@ -16,7 +16,7 @@ enum class Gesture(val field: String, val wire: String) {
     TIMEOUT("on_timeout", "timeout");
 
     companion object {
-        fun fromWire(wireName: String): Gesture? = values().firstOrNull { it.wire == wireName }
+        fun fromWire(wireName: String): Gesture? = entries.firstOrNull { it.wire == wireName }
     }
 }
 
@@ -52,7 +52,7 @@ object Gestures {
         }.distinct()
 
     private fun shouldIgnore(actionTokens: List<String>) =
-        actionTokens.isEmpty() || actionTokens.all { it.equals("ignore", true) || it.equals("none", true) }
+        actionTokens.all { it == "ignore" }
 
     /** Domyślne akcje: wszystko do Taskera; wyjątek: tap w elemencie z widokiem rozwiniętym zostaje po stronie hosta. */
     fun default(gesture: Gesture, expandable: Boolean): String =

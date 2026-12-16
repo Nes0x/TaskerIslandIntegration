@@ -30,6 +30,10 @@ TaskerBlock defines the stable editor activities; IslandAction is a free-mode bu
 
 When editing these areas, cover unified and legacy configurations in PluginProtocolTest and step navigation and labels in BuilderUiTest, MaterialUiTest and EnglishUiTest. Keep the public contract and manifest routes intact.
 
+PendingEvents keeps up to 128 events in memory for 60 seconds so multiple profiles can
+query the same nonce. Keep event delivery and expiry on the main thread. Bind delayed host
+requests to the current Binder handle and recheck entry identity before automatic peek or expand.
+
 ## SDK updates
 
 Compare island-sdk and island-sdk-compose with the pinned revision. Review Compose BOM, AGP

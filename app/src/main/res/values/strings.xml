@@ -1,9 +1,13 @@
 <resources>
     <string name="app_name">Tasker Island Integration</string>
-    <string name="island_label">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
     <string name="island_description">Displays content from Tasker on the island.</string>
     <string name="page_previous">Previous</string>
     <string name="page_next">Next</string>
+    <string name="invalid_tasker_token">Invalid Tasker token.</string>
+    <string name="invalid_configuration">Invalid configuration</string>
+    <string name="send_invalid_json">SEND rejected: invalid JSON.</string>
+    <string name="send_rejected">SEND rejected: %1$s</string>
     <string name="plugin_island_action">Island action (recommended)</string>
     <string name="plugin_island_query">Get information (recommended)</string>
     <string name="legacy_action_notice">Legacy action. Existing tasks still work. Use Island action for new tasks.</string>

@@ -102,10 +102,13 @@ object IslandBridge {
         IslandStore.save(context, kind, entries)
         republish(context)
         if (kind == "item") {
-            val stillCurrent = { IslandStore.load(context, kind).any { it === updated && IslandEntries.isLive(it, System.currentTimeMillis()) } }
+            val app = context.applicationContext
+            val stillCurrent = {
+                IslandEntries.isLive(updated, System.currentTimeMillis()) && IslandStore.load(app, kind).any { it === updated }
+            }
             if (raw.booleanValue("expand") && updated.hasExpanded()) {
                 session.afterPublication(stillCurrent) { expand(key) }
-            } else if (raw.booleanValue("peek") && !raw.booleanValue("expand")) {
+            } else if (raw.booleanValue("peek") && !raw.booleanValue("expand") && !updated.isDisabled("line_visible")) {
                 peek(key, raw, stillCurrent)
             }
         }
@@ -185,11 +188,11 @@ object IslandBridge {
             if (!connected) return@post
             val options = IslandStore.load(context, "option")
             val now = System.currentTimeMillis()
-            if (options.none { it["key"] == key && IslandEntries.isLive(it, now) }) return@post
-            val updated = options.map { if (it["key"] == key) it + ("checked" to checked.toString()) else it }
+            val option = options.firstOrNull { it["key"] == key && IslandEntries.isLive(it, now) } ?: return@post
+            val value = checked.toString()
+            val updated = options.map { if (it === option) it + ("checked" to value) else it }
             IslandStore.save(context, "option", updated)
-            PluginProtocol.emit(context, "option", key, "option", key, checked.toString(), updated.first { it["key"] == key }.stringValue("data"))
-            TaskerEvents.send(context, "option", key, "option", identifier = key, value = checked.toString())
+            performGestureActions(context, key, "option", key, "option", "callback", key, value, option.stringValue("data"))
             republish(context)
         }
     }

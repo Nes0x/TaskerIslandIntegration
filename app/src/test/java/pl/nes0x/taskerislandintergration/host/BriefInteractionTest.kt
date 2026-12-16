@@ -39,6 +39,7 @@ class BriefInteractionTest {
     private val requests = mutableListOf<Pair<String, String>>()
     private var published: IslandPayload? = null
     private var publications = 0
+    private var requestFailure: android.os.RemoteException? = null
     private var snapshot: Bitmap? = null
     private val host = object : IIslandHost.Stub() {
         override fun publish(schema: Int, json: String, assets: Bundle) {
@@ -51,6 +52,7 @@ class BriefInteractionTest {
         }
 
         override fun request(itemKey: String, type: String, args: Bundle) {
+            requestFailure?.let { throw it }
             requests += itemKey to type
         }
     }
@@ -115,6 +117,32 @@ class BriefInteractionTest {
     }
 
     @Test
+    fun directAndBatchedPatchesCannotReenableDisabledSurfaces() {
+        send("""{"key":"desk","exp_title":"Initial","on_hidden":"callback"}""")
+        send("""{"key":"desk","merge":true,"expanded":false,"exp_title":"Inactive","peek":true,"line_visible":false}""")
+        assertNull(published?.items?.single()?.expanded)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(301))
+        assertTrue(requests.isEmpty())
+
+        send("""{"kind":"brief","key":"desk","brief_tap":"ignore","exp_body":"old"}""")
+        send("""{"action":"batch","entries":[{"kind":"brief","key":"desk","merge":true,"tap":"callback"}]}""")
+        assertEquals("callback", IslandBridge.surfaceConfiguration(surfaceKey)?.second?.briefTap())
+        send("""{"action":"batch","entries":[{"kind":"brief","key":"desk","merge":true,"page":false,"exp_body":"inactive"}]}""")
+        send("""{"kind":"brief","key":"desk","merge":true,"page":true}""")
+        val card = requireNotNull(IslandBridge.surfaceConfiguration(surfaceKey)).second
+        assertEquals("default", card.briefTap())
+        assertFalse("exp_body" in card)
+    }
+
+    @Test
+    fun hiddenLineAlsoSuppressesAutomaticPeekOnMerge() {
+        send("""{"key":"desk","line_visible":false}""")
+        send("""{"key":"desk","merge":true,"peek":true}""")
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(301))
+        assertTrue(requests.isEmpty())
+    }
+
+    @Test
     fun originalHostDoesNotReceiveForkActionsFromTaskerBatch() {
         val handle = IslandHostHandle::class.java.getConstructor(IIslandHost::class.java).newInstance(host)
         IslandBridge.attach(application, handle, HostInfo(ESSENTIALS),
@@ -164,6 +192,33 @@ class BriefInteractionTest {
 
         assertNull(IslandBridge.surfaceConfiguration("dismiss-me"))
         assertEquals("dismiss", callbacks().single().getStringExtra("gesture"))
+    }
+
+    @Test
+    fun failedOpenDoesNotArmTheNextBriefClose() {
+        IslandStore.setAllowOpen(application, true)
+        requestFailure = android.os.RemoteException()
+        IslandBridge.handle(application, mapOf("action" to "open_app"))
+        requestFailure = null
+        IslandBridge.briefPageShown(surfaceKey)
+        IslandBridge.handle(application, mapOf("kind" to "brief", "key" to "desk", "action" to "collapse"))
+        assertEquals(listOf(surfaceKey to HostRequestType.OPEN_APP), requests)
+        val activity = Robolectric.buildActivity(HostLaunchActivity::class.java).create().get()
+        assertNull(shadowOf(activity).nextStartedActivity)
+    }
+
+    @Test
+    fun binderDeathCancelsPendingRequestsAndIgnoresRepeatedDetach() {
+        send("""{"key":"timer","text":"Ready","peek":true}""")
+        requestFailure = android.os.DeadObjectException()
+        IslandBridge.keepAlive("timer")
+        assertFalse(IslandBridge.connected)
+        val broadcasts = shadowOf(application).broadcastIntents.size
+        IslandBridge.detach()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(350))
+        assertEquals(broadcasts, shadowOf(application).broadcastIntents.size)
+        assertTrue(requests.isEmpty())
+        assertEquals("timer", IslandStore.load(application, "item").single()["key"])
     }
 
     @Test
@@ -259,6 +314,22 @@ class BriefInteractionTest {
     }
 
     @Test
+    fun customCellsOnlySendReferencedIconsAndPreserveLineFallback() {
+        val fields = mapOf("key" to "a", "emoji" to "A", "line_emoji" to "B", "compact_cells" to """[{"text":"X"}]""")
+        val assets = mutableMapOf<String, Bitmap>()
+        val custom = HostPayloadFactory.item(fields, assets)
+        assertEquals("l.a", custom.line?.iconId)
+        assertEquals(setOf("l.a"), assets.keys)
+        assets.clear()
+        val hidden = HostPayloadFactory.item(fields + ("line_visible" to "false"), assets)
+        assertNull(hidden.line)
+        assertTrue(assets.isEmpty())
+        val inherited = HostPayloadFactory.item(fields - "line_emoji", assets)
+        assertEquals("i.a", inherited.line?.iconId)
+        assertEquals(setOf("i.a"), assets.keys)
+    }
+
+    @Test
     fun compactCellCanHaveIconAndTextTogether() {
         val assets = mutableMapOf<String, Bitmap>()
         val configuration = mapOf("key" to "music", "compact_cells" to """[{"text":"Track","emoji":"🎵"}]""")
@@ -318,6 +389,20 @@ class BriefInteractionTest {
     }
 
     @Test
+    fun sendAcceptsTypedFieldsButRejectsUnsupportedExtrasAsAUnit() {
+        val intent = Intent("pl.nes0x.taskerislandintergration.SEND")
+            .putExtra("token", IslandStore.token(application))
+            .putExtra("key", "typed")
+            .putExtra("expanded", true)
+            .putExtra("exp_progress", 50)
+        SendReceiver().onReceive(application, intent)
+        assertEquals(50, IslandBridge.surfaceConfiguration("typed")?.second?.integerOrNull("exp_progress"))
+        intent.putExtra("action", "clear").putExtra("kind", Bundle())
+        SendReceiver().onReceive(application, intent)
+        assertNotNull(IslandBridge.surfaceConfiguration("typed"))
+    }
+
+    @Test
     fun sendIntentSupportsJsonTokensButSeparateWrongTokensCannotBeOverridden() {
         val token = IslandStore.token(application)
         send("""{"token":"$token","key":"json-token","text":"accepted"}""", authenticated = false)
@@ -370,12 +455,15 @@ class BriefInteractionTest {
     @Test
     fun replacingHostCancelsPendingRequestsButKeepsEntries() {
         send("""{"key":"timer","text":"Ready","peek":true}""")
+        IslandBridge.briefPageShown(surfaceKey)
         val replacement = IslandHostHandle::class.java.getConstructor(IIslandHost::class.java).newInstance(host)
         IslandBridge.attach(application, replacement, HostInfo(ESSENTIALS),
             identify = { _, _ -> EssentialsHost(Publisher.NES0X, "22.1-beta.3", 76) })
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(350))
         assertTrue(requests.isEmpty())
         assertEquals("timer", published?.items?.single()?.key)
+        IslandBridge.handle(application, mapOf("kind" to "brief", "key" to "desk", "action" to "collapse"))
+        assertTrue(requests.isEmpty())
         send("""{"action":"peek","key":"timer"}""")
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(350))
         assertEquals(listOf("timer" to HostRequestType.PEEK), requests)

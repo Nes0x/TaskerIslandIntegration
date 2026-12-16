@@ -45,17 +45,22 @@ android {
     testOptions { unitTests.isIncludeAndroidResources = true }
 }
 
-// Wersje Compose MUSZĄ być takie same jak w modułach SDK z Essentials (island-sdk-compose używa BOM 2026.06.01).
-// Inna wersja = kompilacja pod stare API, a uruchomienie na nowym (NoSuchMethodError przy pierwszym użyciu komponentu).
 dependencies {
-    implementation(libs.tasker.plugin)
     implementation(project(":island-sdk"))
-    implementation(libs.gson)
     implementation(project(":island-sdk-compose"))
+    implementation(libs.tasker.plugin)
+    implementation(libs.gson)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.activity.compose)
+
+    // Keep the Compose BOM aligned with island-sdk-compose via sync_essentials.py.
     implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.activity.compose)
+
     testImplementation(libs.junit)
     testImplementation(libs.json)
     testImplementation(libs.robolectric)

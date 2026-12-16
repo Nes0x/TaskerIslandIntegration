@@ -8,6 +8,7 @@ import android.os.RemoteException
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.core.graphics.scale
 import com.sameerasw.island.sdk.HostGrantStore
 import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IslandHostHandle
@@ -43,6 +44,7 @@ internal class HostSession(
     ) {
         main.post {
             if (!stillAuthorized()) return@post
+            if (host !== handle) resetRequests()
             host = handle
             previewHostInfo = hostInformation
             essentials = identify(context, hostInformation.hostPackage)
@@ -55,7 +57,7 @@ internal class HostSession(
 
     fun updateHostInfo(hostInformation: HostInfo) {
         main.post {
-            if (host == null) return@post
+            if (host == null || previewHostInfo?.hostPackage != hostInformation.hostPackage) return@post
             val attachmentsChanged = previewHostInfo?.supportsAttachments != hostInformation.supportsAttachments
             previewHostInfo = hostInformation
             val previous = essentials
@@ -68,13 +70,19 @@ internal class HostSession(
         main.post(::clearConnection)
     }
 
+    private fun resetRequests() {
+        host?.let { main.removeCallbacksAndMessages(it) }
+        activeBriefPage = null
+        HostLaunchActivity.cancelOpen()
+    }
+
     private fun clearConnection() {
+        if (host == null) return
+        resetRequests()
         host = null
         previewHostInfo = null
         currentContext()?.let(::refreshHost)
-        activeBriefPage = null
-        HostLaunchActivity.cancelOpen()
-        if (connected) note(localizedText("Host rozłączony", "Host disconnected"))
+        note(localizedText("Host rozłączony", "Host disconnected"))
         connected = false
         currentContext()?.let { PluginProtocol.refreshStates(it, hostChanged = true) }
     }
@@ -119,8 +127,9 @@ internal class HostSession(
 
     fun openSurface(surfaceKey: String) {
         sendToHost {
-            HostLaunchActivity.allowNextOpen()
+            // The activity runs on this same main thread. Arm it only after Binder accepts the request.
             openApp(surfaceKey)
+            HostLaunchActivity.allowNextOpen()
         }
     }
 
@@ -134,7 +143,7 @@ internal class HostSession(
         val handle = host ?: return
         main.postDelayed({
             if (host === handle && isCurrent()) sendToHost(request)
-        }, 300)
+        }, handle, 300)
     }
 
     fun publishEntries(live: Map<String, List<IslandConfiguration>>, allowOpen: Boolean) {
@@ -163,8 +172,7 @@ internal class HostSession(
         val maxPixels = 128 * 1024
         val image = if (pixels <= maxPixels) bitmap else {
             val scale = sqrt(maxPixels.toDouble() / pixels)
-            Bitmap.createScaledBitmap(
-                bitmap,
+            bitmap.scale(
                 (bitmap.width * scale).toInt().coerceAtLeast(1),
                 (bitmap.height * scale).toInt().coerceAtLeast(1),
                 true,

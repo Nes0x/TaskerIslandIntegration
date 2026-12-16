@@ -11,7 +11,6 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -22,17 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sameerasw.island.sdk.HostGrantStore
-
-enum class AppTheme(private val polishLabel: String, private val englishLabel: String) {
-    SYSTEM("Systemowy", "System"),
-    LIGHT("Jasny", "Light"),
-    DARK("Ciemny", "Dark");
-
-    val label get() = localizedText(polishLabel, englishLabel)
-}
 
 class MainActivity : ComponentActivity() {
     override fun onResume() {
@@ -57,18 +47,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             var theme by remember { mutableStateOf(IslandStore.theme(this)) }
-            val dark = when (theme) {
-                AppTheme.SYSTEM -> isSystemInDarkTheme()
-                AppTheme.LIGHT -> false
-                AppTheme.DARK -> true
-            }
-            SideEffect {
-                WindowCompat.getInsetsController(window, window.decorView).apply {
-                    isAppearanceLightStatusBars = !dark
-                    isAppearanceLightNavigationBars = !dark
-                }
-            }
-            MaterialTheme(colorScheme = islandColors(dark)) {
+            IslandTheme(theme) {
                 Surface {
                     ApplicationScreen(theme, builder.state) {
                         theme = it
@@ -158,7 +137,7 @@ private fun IslandScreen(onCreate: () -> Unit) {
     val context = LocalContext.current
     val version = IslandBridge.version
     val items = remember(version) {
-        listOf("item", "brief", "attach", "option").flatMap { kind -> IslandStore.load(context, kind).map { kind to it } }
+        IslandEntries.kinds.flatMap { kind -> IslandStore.load(context, kind).map { kind to it } }
     }
     var confirmClear by remember { mutableStateOf(false) }
     Column(

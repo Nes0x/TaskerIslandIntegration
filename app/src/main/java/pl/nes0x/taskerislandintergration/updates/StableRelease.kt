@@ -2,7 +2,7 @@ package pl.nes0x.taskerislandintergration
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
+import androidx.core.net.toUri
 import org.json.JSONObject
 import java.net.URL
 import javax.net.ssl.HttpsURLConnection
@@ -15,7 +15,7 @@ internal fun Context.installedVersion(): String =
 
 internal fun releaseIntent(version: String): Intent {
     require(versionPattern.matches(version))
-    return Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/$REPOSITORY/releases/tag/v$version"))
+    return Intent(Intent.ACTION_VIEW, "https://github.com/$REPOSITORY/releases/tag/v$version".toUri())
 }
 
 private fun versionParts(version: String): List<Int> {

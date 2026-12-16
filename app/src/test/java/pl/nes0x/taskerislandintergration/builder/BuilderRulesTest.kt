@@ -158,6 +158,23 @@ class BuilderRulesTest {
         assertTrue(runCatching { parseConfiguration(nested) }.isFailure)
     }
 
+    @Test fun documentReaderAcceptsTheExactLimitAndRejectsOverflow() {
+        val text = "ą".repeat(BuilderJson.MAX_DOCUMENT_CHARS)
+        assertEquals(text, text.reader().readDocument())
+        assertThrows(IllegalArgumentException::class.java) { (text + "x").reader().readDocument() }
+    }
+
+    @Test fun editingChecksShorthandRowLimitsIncludingInsidePages() {
+        val rows = (1..BuilderJson.ROWS_LIMIT).joinToString(";") { "L$it=V" }
+        assertTrue(BuilderRules("item", mapOf("exp_rows" to "$rows;; ")).errors().isEmpty())
+        val overflow = "$rows;extra=value"
+        assertTrue(BuilderRules("item", mapOf("exp_rows" to overflow)).errors().isNotEmpty())
+        val pages = """[{"exp_rows":"$overflow"}]"""
+        assertTrue(BuilderRules("item", mapOf("exp_pages" to pages)).errors().isNotEmpty())
+        assertTrue(BuilderRules("item", mapOf("exp_pages" to pages)).errors(runtime = true).isEmpty())
+        assertEquals(BuilderJson.ROWS_LIMIT, pairs(overflow, "label", "value").size)
+    }
+
     @Test fun unsupportedLegacyActionStaysEditableWithoutLeakingItsToken() {
         val state = BuilderState()
         state.openExisting("brief", mapOf("title" to "Day", "future" to "v2", "token" to "auth"))

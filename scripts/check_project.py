@@ -38,6 +38,18 @@ if "ref: ${{ steps.sdk-pin.outputs.revision }}" not in workflow or any(
         "checkout --detach " + pin not in (root / name).read_text()
         for name in ("README.md", "README.pl.md")):
     sys.exit("Check Essentials SDK revision in README and CI")
+
+notices = (root / "THIRD_PARTY_NOTICES.md").read_text()
+if notices != (main / "assets/licenses/THIRD_PARTY_NOTICES.md").read_text():
+    sys.exit("Packaged third-party notices differ from the repository copy")
+if f"essentials/tree/{pin}" not in notices:
+    sys.exit("Update the Essentials SDK link in third-party notices")
+for filename in ("DOCS.md", "DOCS.pl.md"):
+    reference = (root / filename).read_text()
+    if any(f"essentials/{route}/{pin}/" not in reference for route in ("blob", "tree")):
+        sys.exit(f"Update the Essentials SDK links in {filename}")
+
+
 def reference_fields(name):
     rows = (root / name).read_text().splitlines()
     return {field for row in rows if row.startswith("| `")

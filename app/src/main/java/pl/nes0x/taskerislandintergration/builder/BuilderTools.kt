@@ -13,10 +13,22 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import java.io.Reader
+
+internal fun Reader.readDocument(): String = buildString {
+    val buffer = CharArray(DEFAULT_BUFFER_SIZE)
+    while (true) {
+        val count = read(buffer)
+        if (count < 0) break
+        require(length + count <= BuilderJson.MAX_DOCUMENT_CHARS) { localizedText("Plik jest za duży", "File too large") }
+        append(buffer, 0, count)
+    }
+}
 
 @Composable
 internal fun JsonDialog(builderState: BuilderState, locked: Boolean, command: String?, close: () -> Unit) {
@@ -38,32 +50,32 @@ internal fun JsonDialog(builderState: BuilderState, locked: Boolean, command: St
         return jsonObject.toString()
     }
     var pending by builderState::pendingFile
+    fun documentOperation(block: suspend () -> Unit) {
+        scope.launch {
+            try {
+                block()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                error = failure.message.orEmpty()
+            }
+        }
+    }
     val write = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
-        if (uri != null) scope.launch {
-            runCatching {
-                withContext(Dispatchers.IO) {
-                    requireNotNull(context.contentResolver.openOutputStream(uri)).bufferedWriter().use { it.write(pending) }
-                }
-            }.onFailure { error = it.message.orEmpty() }
+        val document = pending
+        pending = ""
+        if (uri != null && document.isNotEmpty()) documentOperation {
+            withContext(Dispatchers.IO) {
+                requireNotNull(context.contentResolver.openOutputStream(uri)).bufferedWriter().use { it.write(document) }
+            }
         }
     }
     val read = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) scope.launch {
-            runCatching {
-                withContext(Dispatchers.IO) {
-                    requireNotNull(context.contentResolver.openInputStream(uri)).bufferedReader().use {
-                        val buffer = CharArray(1_000_001)
-                        var size = 0
-                        while (size < buffer.size) {
-                            val count = it.read(buffer, size, buffer.size - size)
-                            if (count < 0) break
-                            size += count
-                        }
-                        require(size < buffer.size) { localizedText("Plik jest za duży", "File too large") }
-                        String(buffer, 0, size)
-                    }
-                }
-            }.onSuccess(::edit).onFailure { error = it.message.orEmpty() }
+        if (uri != null) documentOperation {
+            val document = withContext(Dispatchers.IO) {
+                requireNotNull(context.contentResolver.openInputStream(uri)).bufferedReader().use { it.readDocument() }
+            }
+            edit(document)
         }
     }
     AlertDialog(onDismissRequest = close, title = { Text("JSON") }, text = {

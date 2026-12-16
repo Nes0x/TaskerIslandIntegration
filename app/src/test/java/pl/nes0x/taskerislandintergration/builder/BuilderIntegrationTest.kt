@@ -55,6 +55,24 @@ class BuilderIntegrationTest {
         assertEquals(text, JSONArray(saved["exp_pages"]).getJSONObject(0).getString("exp_title"))
     }
 
+    @Test fun corruptSnapshotCannotPartiallyReplaceAnExistingDraft() {
+        val bundle = Bundle()
+        val source = BuilderViewModel()
+        source.state.reset("brief")
+        source.state.setField("title", "incomplete")
+        source.snapshot(context, bundle)
+        val file = requireNotNull(source.recovery)
+        val json = org.json.JSONObject(file.readText())
+        file.writeText(json.put("rows", JSONArray("[[]]")).toString())
+
+        val current = BuilderViewModel()
+        current.state.setField("text", "keep")
+        assertFalse(current.restore(context, bundle))
+        assertEquals("item", current.state.mode)
+        assertEquals(mapOf("text" to "keep"), current.state.draft())
+        assertNull(current.recovery)
+    }
+
     @Test fun processRestorationRetainsInactiveDraftWithoutBinderImages() {
         val viewModel = BuilderViewModel()
         viewModel.state.importJson("""{"expanded":false,"expire_s":0,"data":{"status":"ok"}}""")

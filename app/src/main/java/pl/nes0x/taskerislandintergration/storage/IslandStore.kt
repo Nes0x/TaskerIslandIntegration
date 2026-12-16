@@ -2,6 +2,7 @@ package pl.nes0x.taskerislandintergration
 
 import android.content.Context
 import android.util.Base64
+import androidx.core.content.edit
 import org.json.JSONArray
 import org.json.JSONObject
 import java.nio.charset.StandardCharsets
@@ -25,9 +26,10 @@ object IslandStore {
         return generated
     }
 
+    @Synchronized
     fun setToken(context: Context, token: String) {
         require(token.isNotBlank() && token.length <= 256) { "API token must contain 1 to 256 characters" }
-        preferencesFor(context).edit().putString("token", token).apply()
+        preferencesFor(context).edit { putString("token", token) }
     }
 
     fun rotateToken(context: Context): String = newToken().also { setToken(context, it) }
@@ -47,28 +49,25 @@ object IslandStore {
 
     fun allowUnauthenticatedAccess(context: Context): Boolean = preferencesFor(context).getBoolean("allow_unauthenticated", false)
     fun setAllowUnauthenticatedAccess(context: Context, enabled: Boolean) =
-        preferencesFor(context).edit().putBoolean("allow_unauthenticated", enabled).apply()
+        preferencesFor(context).edit { putBoolean("allow_unauthenticated", enabled) }
 
     fun theme(context: Context): AppTheme {
         val saved = preferencesFor(context).getString("theme", null)
         return AppTheme.entries.firstOrNull { it.name == saved } ?: AppTheme.DARK
     }
 
-    fun setTheme(context: Context, theme: AppTheme) = preferencesFor(context).edit().putString("theme", theme.name).apply()
+    fun setTheme(context: Context, theme: AppTheme) = preferencesFor(context).edit { putString("theme", theme.name) }
 
     /** Bezpiecznik: dopóki false, NIC w tym kodzie nie otwiera aplikacji (open_app zamienia się w callback). */
     fun allowOpen(context: Context): Boolean = preferencesFor(context).getBoolean("allow_open", false)
-    fun setAllowOpen(context: Context, enabled: Boolean) = preferencesFor(context).edit().putBoolean("allow_open", enabled).apply()
+    fun setAllowOpen(context: Context, enabled: Boolean) = preferencesFor(context).edit { putBoolean("allow_open", enabled) }
 
     @Synchronized
     fun load(context: Context, kind: String): List<IslandConfiguration> = cache.getOrPut(kind) {
         try {
             val entriesArray = JSONArray(preferencesFor(context).getString("list_$kind", "[]"))
             (0 until entriesArray.length()).map { index ->
-                val entryObject = entriesArray.getJSONObject(index)
-                val entryValues = LinkedHashMap<String, String>()
-                entryObject.keys().forEach { fieldName -> entryValues[fieldName] = entryObject.optString(fieldName) }
-                entryValues as IslandConfiguration
+                parseConfiguration(entriesArray.getJSONObject(index))
             }.also { validKinds.add(kind) }
         } catch (exception: Exception) {
             validKinds.remove(kind)
@@ -82,13 +81,13 @@ object IslandStore {
     fun save(context: Context, lists: Map<String, List<IslandConfiguration>>) {
         val changed = lists.filter { (kind, list) -> kind !in validKinds || cache[kind] != list }
         if (changed.isNotEmpty()) {
-            val edit = preferencesFor(context).edit()
-            changed.forEach { (kind, list) ->
-                val array = JSONArray()
-                list.forEach { configuration -> array.put(JSONObject(configuration)) }
-                edit.putString("list_$kind", array.toString())
+            preferencesFor(context).edit {
+                changed.forEach { (kind, list) ->
+                    val array = JSONArray()
+                    list.forEach { configuration -> array.put(JSONObject(configuration)) }
+                    putString("list_$kind", array.toString())
+                }
             }
-            edit.apply()
             validKinds.addAll(changed.keys)
         }
         // Keep the new entry identities even when persistence is unchanged: pending

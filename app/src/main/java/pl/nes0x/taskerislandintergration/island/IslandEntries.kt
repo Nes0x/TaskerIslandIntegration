@@ -5,7 +5,7 @@ import org.json.JSONArray
 
 internal object IslandEntries {
     const val MAX_REQUEST_CHARS = 400_000
-    private const val MAX_REQUEST_FIELDS = 64
+    const val MAX_REQUEST_FIELDS = 64
     private val limits = mapOf("item" to 6, "brief" to 4, "attach" to 1, "option" to 12)
     private val commandFields = setOf("action", "token", "json", "peek", "peek_ms", "expand", "merge", "expire_s", "_exp", "entries")
 
@@ -21,11 +21,9 @@ internal object IslandEntries {
         val normalized = raw.toMutableMap()
         val action = normalized.stringValue("action").trim().lowercase()
         normalized["action"]?.let { normalized["action"] = action }
-        if (action.isBlank() && targetKind(normalized) == "brief" && "tap" in normalized) {
-            normalized.putIfAbsent("brief_tap", normalized.getValue("tap"))
-            normalized.remove("tap")
-        }
         val mode = if (action.isNotBlank()) "action" else targetKind(normalized)
+        if (mode == "brief") normalized.normalizeBriefTap()
+        if (action == "clear" && normalized.stringValue("kind").isBlank()) normalized.remove("kind")
         val rules = BuilderRules(mode, normalized)
         val allowed = rules.fields.keys + "kind" + (if (action.isBlank()) setOf("action") else emptySet())
         val unknown = normalized.keys - allowed
@@ -55,11 +53,12 @@ internal object IslandEntries {
         require(array.length() in 1..23) { localizedText("Podaj od 1 do 23 wpisów w entries.", "Provide 1 to 23 items in entries.") }
         val updated = linkedMapOf<String, List<IslandConfiguration>>()
         for (index in 0 until array.length()) {
-            val entry = parseConfiguration(array.getJSONObject(index))
+            val entry = parseConfiguration(array.getJSONObject(index)).toMutableMap()
             require(entry.stringValue("action").isBlank() && !entry.booleanValue("peek") && !entry.booleanValue("expand")) {
                 localizedText("Pakiet aktualizuje wpisy. Polecenia i żądania otwarcia wyślij osobno.", "A batch updates items. Send commands and open requests separately.")
             }
             val kind = targetKind(entry)
+            if (kind == "brief") entry.normalizeBriefTap()
             val key = targetKey(entry)
             validateKey(kind, key)
             updated[kind] = upsert(updated[kind] ?: load(kind), kind, key, entry, now)
@@ -108,13 +107,12 @@ internal object IslandEntries {
             emptyMap()
         }
         val updated = LinkedHashMap(previous)
-        // Explicit feature shutdown must clear inherited triggers before applying the patch.
-        if (kind == "item" && input.stringValue("expanded").equals("false", true)) updated.keys.removeAll(::surfaceField)
-        if (kind == "brief" && input.stringValue("page").equals("false", true)) {
-            updated.keys.removeAll(::surfaceField)
-            updated.remove("tap")
-        }
         updated.putAll(input)
+        // Raw SEND and legacy bundles can include inactive fields alongside an explicit shutdown.
+        if ((kind == "item" && input.isDisabled("expanded")) || (kind == "brief" && input.isDisabled("page"))) {
+            updated.keys.removeAll(::surfaceField)
+            if (kind == "brief") updated.remove("tap")
+        }
         updated.keys.removeAll(commandFields)
         updated["key"] = key
         val seconds = input.stringValue("expire_s").trim().toLongOrNull()
