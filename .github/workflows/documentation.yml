@@ -2,12 +2,6 @@ name: TaskerIslandIntegration · Documentation & Validation
 on:
   pull_request:
     branches: [main]
-    paths:
-      - '**/*.md'
-      - 'scripts/**'
-      - 'config/**'
-      - '.agents/**'
-      - '.github/workflows/**'
   workflow_dispatch:
   push:
     branches: [main, 'private/**']
@@ -26,9 +20,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Check both documentation languages
-        run: |
-          python3 scripts/check_project.py
-          python3 scripts/check_ecosystem.py
+      - name: Check Tasker contracts and documentation
+        run: python3 scripts/check_project.py
       - name: Preview release notes
         run: python3 scripts/release_notes.py >> "$GITHUB_STEP_SUMMARY"

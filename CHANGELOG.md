@@ -1,7 +1,5 @@
 # Changelog
 
-**English** · [Polski](CHANGELOG.pl.md)
-
 ## 1.3.0
 
 ### Tasker

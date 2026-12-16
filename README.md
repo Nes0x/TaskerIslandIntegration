@@ -6,7 +6,7 @@
 
 Tasker Island Integration is a bridge, not a standalone Dynamic Island replacement. [Essentials](https://github.com/Nes0x/essentials) displays the Island and Brief; this app supplies the content and can send interactions back to Tasker.
 
-[Project showcase](https://nes0x.github.io/EssentialsProjects/?lang=en#projects) · [Example use cases](https://nes0x.github.io/EssentialsProjects/?lang=en#demo) · [Download APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Full documentation](DOCS.md) · [Report an issue](https://github.com/Nes0x/TaskerIslandIntegration/issues)
+[Project showcase](https://nes0x.github.io/EssentialsProjects/?lang=en#projects) · [Example use cases](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=en#demo) · [Download APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Full documentation](DOCS.md) · [Report an issue](https://github.com/Nes0x/TaskerIslandIntegration/issues)
 
 ## What's new in 1.3.0
 
@@ -235,48 +235,13 @@ I originally created Tasker Island Integration for my own use. I built it with t
 
 Feedback, bug reports and suggestions are welcome through [GitHub Issues](https://github.com/Nes0x/TaskerIslandIntegration/issues). Please report security issues privately as described in the security policy.
 
-## Documentation for developers
-
-[Developer guide](docs/DEVELOPMENT_GUIDE.md) · [Agent instructions](AGENTS.md) · [Pre-release checklist](docs/PRE_RELEASE_CHECKLIST.md)
-
 ## Build
 
-Use JDK 21, Android SDK Platform 37.1 and Build-Tools 36.0.0. Run these commands from the
-project root to place the pinned SDK next to the project and run the same debug tests as CI.
-
-```sh
-git clone https://github.com/Nes0x/essentials.git ../essentials
-git -C ../essentials checkout --detach f36b8da97bd64a51fd5eada2ac8f703ecb0eebc6
-./gradlew :app:testDebugUnitTest :app:assembleDebug
-```
-
-Skip the Git commands if you already have a compatible checkout. Gradle looks for
-`../essentials`, then `../essentials-main`. Override with `-PessentialsDir=/path/to/essentials`.
-To update the SDK, `python3 scripts/sync_essentials.py` (Python 3.11+) overwrites the Gradle
-configuration and wrapper from `../essentials`. Review the changes and update both README files and CI.
-
-For a signed local build, set `KS_PATH` and `KS_PASS` and run `./gradlew :app:assembleRelease`.
-Use the alias `key` and the same password for the key and keystore. Updates require the same
-package and signing certificate. Increase `VERSION_CODE` for the next update. Back up profiles
-before changing keys and approve access again after reinstalling.
-
-### GitHub Actions releases
-
-**TaskerIslandIntegration · Android CI & Release APK** runs debug unit tests and release compilation. Code pull requests and develop pushes build and test without publishing; main pushes do not start an Android build. Manually run the workflow on main in build mode (default) to sign without publishing, or explicitly select draft, prerelease or stable after review. Published releases are never replaced. See [release policy](docs/RELEASING.md). Documentation changes alone do not trigger this workflow.
-Version 1.0 uses tag `v1.0`, file `TaskerIslandIntegration-1.0.apk` and a minimum version code of 1.
-For later prereleases, build 42 of version 1.0 uses tag `v1.0-build.42` and file
-`TaskerIslandIntegration-1.0-build.42.apk`. The notes include the commit and SHA-256.
-CI downloads the published APK and compares it byte for byte with the signed file.
-The Actions run number is independent of `VERSION_CODE`.
-
-Configure the `android-release` environment with required reviewers and restrict its deployment
-branches to `main`. Set `ANDROID_RELEASE_KEYSTORE_BASE64`, `ANDROID_RELEASE_KEYSTORE_PASSWORD`
-and `ANDROID_RELEASE_CERT_SHA256` there (the expected SHA-256 certificate fingerprint).
-Keep the previous key for updates. Pull requests with code changes build unsigned APKs. Documentation-only changes use the separate documentation workflow. Manual release builds on main require the existing signing configuration; missing values or a fingerprint mismatch fail. You can set the `VERSION_CODE` variable and run the workflow manually on main.
+[Build and SDK setup](docs/DEVELOPMENT_GUIDE.md#build) · [Release checklist](docs/RELEASING.md#release-checklist) · [Agent instructions](AGENTS.md)
 
 ## License and source
 
-Copyright (c) 2026 Nes0x. TaskerIslandIntegration is distributed under GNU GPL version 3 only, without warranty. See [LICENSE](LICENSE) and [third-party notices and corresponding source information](THIRD_PARTY_NOTICES.md). Essentials SDK retains its upstream MIT license. Source for each APK is identified by its release commit; do not distribute an APK without the corresponding source and required notices.
+Copyright (c) 2026 Nes0x. TaskerIslandIntegration is distributed under GNU GPL version 3 only, without warranty. See [LICENSE](LICENSE) and [third-party notices and corresponding source information](app/src/main/assets/licenses/THIRD_PARTY_NOTICES.md). Essentials SDK retains its upstream MIT license. Source for each APK is identified by its release commit; do not distribute an APK without the corresponding source and required notices.
 
 ## App updates
 

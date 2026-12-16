@@ -5,7 +5,7 @@ fail() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 
 mode="${1:-full}"
 if (( $# > 0 )); then shift; fi
-case "$mode" in static|tests|full|--prepare-sdk) ;; *) fail "Usage: bash scripts/verify.sh [static|tests|full] [Gradle options]";; esac
+case "$mode" in static|tests|full|--prepare-sdk) ;; *) fail "Usage: bash scripts/verify.sh [static|tests|full|--prepare-sdk] [Gradle options]";; esac
 prepare_sdk() {
     # Use the canonical SDK revision; never change a user's checkout.
     pin=$(python3 scripts/sdk_revision.py)
@@ -32,7 +32,6 @@ git diff --check
 git diff --cached --check
 python3 scripts/check_project.py
 python3 scripts/check_release_hygiene.py
-python3 scripts/check_ecosystem.py
 [[ "$mode" != "static" ]] || exit 0
 source scripts/codex-env.sh
 prepare_sdk

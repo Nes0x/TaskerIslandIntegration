@@ -1,8 +1,14 @@
 # Maintaining Tasker Island Integration
 
-**English** · [Polski](DEVELOPMENT_GUIDE.pl.md)
+[Intent reference](../DOCS.md) · [Verification](../AGENTS.md#verification) · [Codex Cloud](CODEX_ENVIRONMENT.md) · [Release checklist](RELEASING.md#release-checklist)
 
-[SDK setup and build](../README.md#build) · [Intent reference](../DOCS.md)
+## Build
+
+Use JDK 21, Python 3.11+, Git and Android command-line tools. From the project root run `bash scripts/setup.sh --build-cache` once. It prepares the [pinned SDK](../config/essentials-sdk.toml), installs missing SDK packages, runs tests and builds Debug. With the toolchain already installed, prepare just the SDK with `bash scripts/verify.sh --prepare-sdk`.
+
+Setup defaults to `../essentials` outside Codex Cloud. If this path already contains another revision or local SDK edits, export `ESSENTIALS_DIR` pointing to a separate checkout before setup. Never reset an existing checkout. Pass `-PessentialsDir="$ESSENTIALS_DIR"` to direct Gradle calls for custom paths.
+
+Use Material 3 and test dynamic color, dark mode, accessible labels, scalable text and errors in both languages.
 
 ## Code and tests
 
@@ -24,7 +30,7 @@ Folders group code by feature. Preserve component names referenced by the manife
 Approve access on a device and send the Brief buttons template. Check TAPPED in Tasker,
 including the button ID and value. Repeat after an in-place update. Test revocation and expiry.
 
-## Tasker and builder contracts in 1.3.0
+## Tasker and builder contracts
 
 TaskerBlock defines the stable editor activities; IslandAction is a free-mode builder and IslandQuery uses IslandQueryType. AnyEvent retains its activity identity and adds the optional event_filter. PluginProtocol matches that filter only for AnyEvent, then applies kind/key/ID filters. Preserve the legacy pill-only tap and long-press semantics and unfiltered AnyEvent configurations. PluginIcons and BuilderPresentation provide display-only icons and localized labels; do not write display labels into persisted JSON or bundles. AppAppearance supplies the shared app and plugin palette, independent of configured Island content.
 
@@ -36,25 +42,15 @@ requests to the current Binder handle and recheck entry identity before automati
 
 ## SDK updates
 
-Compare island-sdk and island-sdk-compose with the pinned revision. Review Compose BOM, AGP
-and Kotlin after syncing. Update the SHA in both README files and CI in one commit.
-Test an existing profile against the previous and new host.
+Use [config/essentials-sdk.toml](../config/essentials-sdk.toml) for normal builds. `python3 scripts/sync_essentials.py` compares the checked-out revision, catalogs, compile SDK and wrapper without writing files. Review both SDK modules, especially IslandPayload, RemoteItemMapper and PayloadValidator. Update the pin, matching source links in the Intent reference and the packaged notices together. Keep the companion's own catalog, wrapper and Android support policy.
 
-## Automation
+[Compatibility Tests](../.github/workflows/compatibility.yml) checks current Essentials. For coordinated PRs select the companion branch and pass `essentials_ref`. To test a different SDK locally use separate sibling checkouts and run:
 
-Merge code PRs with a merge commit. CI retains the unsigned APK for seven days. A manual run on main looks up the second parent and reuses a successful same-repository PR build only when the Git tree and version inputs match, unit tests and the Android 14 emulator check passed, and the artifact is available. The release keeps the original build number. Missing or expired candidates and direct main changes require a fresh build and tests. A checksum mismatch stops signing. Source archives and release notes always come from main. Workflow-only PRs run configuration checks without compiling Android.
-
-Project checks cover the manifest, actions, templates and documentation. Debug tests run in parallel with unsigned Release assembly. On code PRs and when no matching APK exists, the Debug job also builds the APK for the emulator. Signing waits for Release and the emulator check. Only a manual dispatch on main signs in the protected `android-release`
-environment. Configure required reviewers, restrict deployment branches to `main`, and set the
-`ANDROID_RELEASE_CERT_SHA256` environment variable to the existing signing certificate fingerprint.
-The workflow signs only after emulator verification and when the existing keystore, password and matching fingerprint are present. Build mode never publishes; explicit release modes create and verify a draft first. See [release policy](RELEASING.md). The release includes an APK, source bundle and links to matching source and notices. Release notes show up to 12 changes and a comparison with the previous version tag.
-Check runs for the commit before dispatching manually.
-
-```sh
-gh run list --commit "$(git rev-parse HEAD)"
+```bash
+./gradlew -PessentialsDir=../essentials :app:testDebugUnitTest :app:assembleRelease
 ```
 
-Retry failed jobs to avoid duplicate releases. Retain the signing key and increase releaseCode and versionName in app/build.gradle.kts in the feature PR. The updater compares stable version names.
+Record both SHAs and test an existing profile on the previous and new hosts. Use the clean pin for release verification.
 
 ## Builder rules and verification
 
@@ -65,7 +61,6 @@ BuilderLibrary uses a separate private preference file. BuilderRecovery keeps im
 saved-state bundle. TaskerFields splits dynamic strings from JSON structure for versioned bundles.
 PluginProtocol revalidates after replacement. Keep legacy bundle tests when extending the schema.
 
-Compare the current and proposed SDK revisions using config/essentials-sdk.toml as the canonical pin, especially RemoteItemMapper, PayloadValidator and IslandPayload. Run the lightweight project checker locally. Follow [AGENTS.md](../AGENTS.md) for targeted tests and final PR CI. Ensure debug tests, assembly and relevant lint coverage before merging; use a targeted local check or build-only CI for missing coverage rather than duplicating existing checks.
 BuilderRulesTest covers dependencies. BuilderMatrixTest iterates kind and field pairs across
 host identities. BuilderIntegrationTest covers persistence and Tasker. BuilderUiTest checks the
 locked editor, clipboard and small-screen page controls. BriefInteractionTest sends both transports
@@ -107,5 +102,7 @@ Use Kotlin conventions and spell out the purpose of each name. Use nouns for typ
 and meaningful parameter names (`fieldName`, `fieldValue`, `builderState`). Include units
 in durations and dimensions. Keep established format names such as JSON. Preserve Android
 component names, SDK overrides, Tasker variables, JSON keys and persisted preference keys.
+
+## CI dependency resolution
 
 CI uses the normal Maven Central endpoint first to retain Gradle's cache identity. For recognized transient dependency failures, `scripts/ci_gradle.py` switches to the documented Google Cloud Maven Central mirror, including Robolectric downloads, then makes one final attempt at the original endpoint. Release and debug builds share this policy. Internal PR cache writes are scoped to their merge refs; external forks are read-only. Actual compile/test failures are not retried. The scheduled compatibility run populates the default-branch cache without publishing.

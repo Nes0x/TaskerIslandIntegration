@@ -6,7 +6,7 @@
 
 Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a nie samodzielnym zamiennikiem Dynamic Island. To [Essentials](https://github.com/Nes0x/essentials) wyświetla wyspę i widok Brief, a integracja dostarcza treść i może przekazywać interakcje z powrotem do Taskera.
 
-[Strona projektu](https://nes0x.github.io/EssentialsProjects/?lang=pl#projects) · [Przykładowe zastosowania](https://nes0x.github.io/EssentialsProjects/?lang=pl#demo) · [Pobierz APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Pełna dokumentacja](DOCS.pl.md) · [Zgłoś problem](https://github.com/Nes0x/TaskerIslandIntegration/issues)
+[Strona projektu](https://nes0x.github.io/EssentialsProjects/?lang=pl#projects) · [Przykładowe zastosowania](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=pl#demo) · [Pobierz APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Pełna dokumentacja (EN)](DOCS.md) · [Zgłoś problem](https://github.com/Nes0x/TaskerIslandIntegration/issues)
 
 ## Co nowego w 1.3.0?
 
@@ -16,7 +16,7 @@ Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a 
 - Starsze akcje i zdarzenia mają odpowiedni dopisek i pozostają dostępne. Nie trzeba przebudowywać działających profili Taskera.
 - Kreator ma czytelniejsze nazwy, opisy elementów, ikony, klikalne etapy i cofanie krok po kroku. Aplikacja i wtyczka korzystają ze wspólnego zielonego motywu.
 
-[Pełna lista zmian](CHANGELOG.pl.md) · [Zdarzenia Taskera i przewodnik aktualizacji](DOCS.pl.md#wtyczka-taskera-13)
+[Pełna lista zmian (EN)](CHANGELOG.md) · [Zdarzenia Taskera i przewodnik aktualizacji (EN)](DOCS.md#tasker-plugin-13)
 
 ## Zrzuty ekranu
 
@@ -172,7 +172,7 @@ Dotknij etapu na pasku kroków, aby do niego przejść. Systemowe Wstecz cofa do
 
 Wypróbuj szablony **Brief · przyciski**, **Brief · strony** lub **Pakiet · pigułka i Brief**. Podgląd jest symulacją; układ hosta, czas działania i stan odtwarzacza mogą się różnić. Test rzeczywiście publikuje zmiany, więc używaj kluczy testowych, a konfiguracje ze zmiennymi sprawdzaj w Taskerze.
 
-[Szczegółowy opis kreatora i reguł pól](DOCS.pl.md#interaktywny-kreator)
+[Szczegółowy opis kreatora i reguł pól (EN)](DOCS.md#interactive-builder)
 
 ## API Send Intent (opcjonalnie)
 
@@ -202,7 +202,7 @@ Dołącz token do obu poleceń. Przy ręcznym tworzeniu JSON zadbaj o prawidłow
 
 Aby odbierać callbacki w Taskerze przez Intent, utwórz profil **Event → System → Intent Received** z akcją `pl.nes0x.taskerislandintergration.TAPPED`. Dostępne zmienne to `%kind`, `%key`, `%gesture`, `%id`, `%value` i `%data` (bez prefiksu `ti_`).
 
-[Pełne API Intent, pola JSON, polecenia i przykłady](DOCS.pl.md)
+[Pełne API Intent, pola JSON, polecenia i przykłady (EN)](DOCS.md)
 
 ## Zgodność z Essentials
 
@@ -235,51 +235,13 @@ Tasker Island Integration stworzyłem początkowo na własne potrzeby. Projekt p
 
 Zachęcam do przesyłania opinii, zgłoszeń błędów i propozycji w [GitHub Issues](https://github.com/Nes0x/TaskerIslandIntegration/issues). Problemy dotyczące bezpieczeństwa zgłaszaj prywatnie, zgodnie z polityką bezpieczeństwa.
 
-## Dokumentacja dla programistów
-
-[Przewodnik programisty](docs/DEVELOPMENT_GUIDE.pl.md) · [Instrukcje dla agentów](AGENTS.md#polski) · [Lista kontrolna przed wydaniem](docs/PRE_RELEASE_CHECKLIST.md)
-
 ## Kompilacja
 
-Wymagane są JDK 21, Android SDK Platform 37.1 i Build-Tools 36.0.0. Umieść repozytoria obok siebie. W katalogu TaskerIslandIntegration wykonaj poniższe polecenia, aby użyć tej samej wersji SDK co GitHub Actions w osobnym katalogu.
-
-```sh
-git clone https://github.com/Nes0x/essentials.git ../essentials
-git -C ../essentials checkout --detach f36b8da97bd64a51fd5eada2ac8f703ecb0eebc6
-./gradlew :app:testDebugUnitTest :app:assembleDebug
-```
-
-Jeśli masz już kopię Essentials, pomiń oba polecenia Git. Gradle szuka modułów w `../essentials`, a następnie w `../essentials-main`. Inny katalog wskaż przez `-PessentialsDir=/ścieżka/do/essentials`.
-
-Przy aktualizacji SDK możesz uruchomić `python3 scripts/sync_essentials.py` (Python 3.11+). Skrypt nadpisuje konfigurację Gradle i wrapper na podstawie `../essentials`. Przejrzyj zmiany i zaktualizuj rewizję SDK w workflow i powyższej instrukcji.
-
-Wydanie podpisz własnym kluczem przez `KS_PATH` i `KS_PASS` (alias `key`, to samo hasło klucza i magazynu). `VERSION_CODE` pozwala nadać kod wersji wyższy od poprzedniego.
-
-```sh
-./gradlew :app:assembleRelease
-```
-
-Aktualizacja istniejącej instalacji wymaga tego samego identyfikatora pakietu i certyfikatu podpisu oraz odpowiedniego kodu wersji. Przed zmianą klucza zabezpiecz konfiguracje Taskera i ponownie zatwierdź provider w Essentials po instalacji.
-
-### APK Release z GitHub Actions
-
-Workflow **TaskerIslandIntegration · Android CI & Release APK** uruchamia testy jednostkowe i kompiluje release. PR z kodem i push na `develop` kompilują i testują bez publikacji; push na `main` nie uruchamia kompilacji Androida. Ręczne uruchomienie na main domyślnie buduje i podpisuje APK bez publikacji (build). Po przeglądzie wybierz draft, prerelease lub stable. Opublikowane wydania nie są zastępowane. Zobacz [zasady wydawania](docs/RELEASING.md). Zmiany samej dokumentacji nie uruchamiają tego workflow.
-
-Wersja 1.0 ma tag `v1.0`, plik `TaskerIslandIntegration-1.0.apk` i minimalny kod wersji 1.
-
-Dla kolejnych wydań wstępnych, przykładowo dla wersji 1.0 i kompilacji 42 tag to `v1.0-build.42`, a plik to `TaskerIslandIntegration-1.0-build.42.apk`. Opis zawiera identyfikator commitu i sumę SHA-256. Przed publikacją workflow weryfikuje bajt po bajcie pliki szkicu wydania. Numer kompilacji GitHub Actions jest niezależny od `VERSION_CODE`.
-
-Skonfiguruj środowisko `android-release`, wymagaj recenzentów i ogranicz jego gałęzie
-wdrożeniowe do `main`. Ustaw w nim `ANDROID_RELEASE_KEYSTORE_BASE64`,
-`ANDROID_RELEASE_KEYSTORE_PASSWORD` oraz `ANDROID_RELEASE_CERT_SHA256` (oczekiwany odcisk
-SHA-256 certyfikatu). Zachowaj poprzedni klucz, jeśli APK ma aktualizować istniejącą instalację.
-Klucz musi mieć alias `key` i to samo hasło co magazyn. Pull requesty zawsze budują wariant
-bez podpisu. Ręczne wydanie na `main` wymaga danych podpisu; ich brak lub niezgodny odcisk przerywa workflow. Zmienna `VERSION_CODE` pozwala nadać
-kolejny kod wersji.
+[Konfiguracja SDK i kompilacja (EN)](docs/DEVELOPMENT_GUIDE.md#build) · [Lista kontrolna wydania (EN)](docs/RELEASING.md#release-checklist)
 
 ## Licencja i kod źródłowy
 
-Copyright (c) 2026 Nes0x. TaskerIslandIntegration jest udostępniany na warunkach GNU GPL wyłącznie w wersji 3, bez gwarancji. Zobacz [LICENSE](LICENSE) oraz [licencje zależności i informacje o kodzie źródłowym](THIRD_PARTY_NOTICES.md). Essentials SDK zachowuje licencję MIT autora. Każdy APK ma wskazaną rewizję kodu źródłowego w opisie wydania; nie rozpowszechniaj APK bez odpowiadającego mu źródła i wymaganych informacji licencyjnych.
+Copyright (c) 2026 Nes0x. TaskerIslandIntegration jest udostępniany na warunkach GNU GPL wyłącznie w wersji 3, bez gwarancji. Zobacz [LICENSE](LICENSE) oraz [licencje zależności i informacje o kodzie źródłowym](app/src/main/assets/licenses/THIRD_PARTY_NOTICES.md). Essentials SDK zachowuje licencję MIT autora. Każdy APK ma wskazaną rewizję kodu źródłowego w opisie wydania; nie rozpowszechniaj APK bez odpowiadającego mu źródła i wymaganych informacji licencyjnych.
 
 ## Aktualizacje aplikacji
 
