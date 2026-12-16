@@ -307,6 +307,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
 
 @Composable
 private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, configuration: IslandConfiguration, pretty: String, canExport: Boolean, canTest: Boolean, plugin: Boolean, onJsonCopy: () -> Unit, onTest: () -> Unit) {
+    val context = LocalContext.current
     val allowOpen = IslandStore.allowOpen(LocalContext.current)
     val warnings = builderState.warnings(allowOpen, rules)
     val extended = builderState.portable || IslandBridge.essentials.extended

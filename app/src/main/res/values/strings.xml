@@ -33,7 +33,7 @@
     <string name="updates_download">Get %1$s on GitHub</string>
     <string name="plugin_event_instructions">Choose when Tasker should run the task. Listen to all events or just one event type.</string>
     <string name="plugin_legacy_event_notice">Legacy block — existing profiles still work. Use Island event for new profiles.</string>
-    <string name="plugin_event_support">Events depend on the item&#39;s configuration and Essentials support. Choose the appropriate callback action in the builder.</string>
+    <string name="plugin_event_support">Events depend on item configuration and Essentials support. Choose the appropriate callback action in the builder.</string>
     <string name="plugin_result_variable">Result variable</string>
     <string name="plugin_configuration">Configuration</string>
     <string name="plugin_optional_filters">Optional filters: leave blank to match any entry or ID.</string>
