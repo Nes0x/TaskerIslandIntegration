@@ -66,10 +66,14 @@ internal fun choiceLabel(field: BuilderField, value: String): String = when {
 }
 
 @Composable
-internal fun actionSummary(actions: String): String = actions.split("+", ",").joinToString(" → ") { raw ->
-    val value = raw.trim()
-    val name = value.substringBefore(":")
-    if (":" in value) actionLabel(name) + ": " + value.substringAfter(":") else actionLabel(name)
+internal fun actionSummary(actions: String): String {
+    val labels = mutableListOf<String>()
+    for (raw in actions.split("+", ",")) {
+        val value = raw.trim()
+        val name = value.substringBefore(":")
+        labels += if (":" in value) actionLabel(name) + ": " + value.substringAfter(":") else actionLabel(name)
+    }
+    return labels.joinToString(" → ")
 }
 
 @Composable
