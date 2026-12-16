@@ -3,7 +3,10 @@ from pathlib import Path
 import json
 import re
 import sys
+import tomllib
 import xml.etree.ElementTree as ET
+
+from sdk_revision import read_revision
 
 root = Path(__file__).resolve().parents[1]
 main = root / "app/src/main"
@@ -31,19 +34,20 @@ for filename in ("README.md", "README.pl.md", "DOCS.md", "DOCS.pl.md"):
     for suffix in ("SEND", "SendReceiver", "TAPPED"):
         if package + "." + suffix not in doc:
             sys.exit(f"Missing {suffix} in {filename}")
-from sdk_revision import read_revision
 pin = read_revision()
 workflow = (root / ".github/workflows/android-release.yml").read_text()
-if "ref: ${{ steps.sdk-pin.outputs.revision }}" not in workflow or any(
-        "checkout --detach " + pin not in (root / name).read_text()
-        for name in ("README.md", "README.pl.md")):
-    sys.exit("Check Essentials SDK revision in README and CI")
+if "ref: ${{ steps.sdk-pin.outputs.revision }}" not in workflow:
+    sys.exit("Release CI must check out the configured Essentials SDK")
 
-notices = (root / "THIRD_PARTY_NOTICES.md").read_text()
-if notices != (main / "assets/licenses/THIRD_PARTY_NOTICES.md").read_text():
-    sys.exit("Packaged third-party notices differ from the repository copy")
+licenses = main / "assets/licenses"
+notices = (licenses / "THIRD_PARTY_NOTICES.md").read_text()
 if f"essentials/tree/{pin}" not in notices:
     sys.exit("Update the Essentials SDK link in third-party notices")
+versions = tomllib.loads((root / "gradle/libs.versions.toml").read_text())["versions"]
+if f"TaskerPluginLibrary {versions['taskerPlugin']} |" not in notices:
+    sys.exit("Review third-party notices for the current TaskerPluginLibrary")
+if (licenses / "GPL-3.0.txt").read_text() != (root / "LICENSE").read_text():
+    sys.exit("Packaged GPL text differs from LICENSE")
 for filename in ("DOCS.md", "DOCS.pl.md"):
     reference = (root / filename).read_text()
     if any(f"essentials/{route}/{pin}/" not in reference for route in ("blob", "tree")):
@@ -59,7 +63,7 @@ def reference_fields(name):
 difference = reference_fields("DOCS.md") ^ reference_fields("DOCS.pl.md")
 if difference:
     sys.exit(f"Reference tables differ between languages: {sorted(difference)}")
-for doc in [*root.glob("*.md"), *root.glob("docs/*.md")]:
+for doc in [*root.glob("*.md"), *root.glob("docs/*.md"), *licenses.glob("*.md")]:
     for target in re.findall(r"\]\(([^)#]+)", doc.read_text()):
         if "://" not in target and not (doc.parent / target).is_file():
             sys.exit(f"Missing link in {doc.name}: {target}")

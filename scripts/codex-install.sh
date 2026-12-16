@@ -18,7 +18,6 @@ if [[ ! -x /workspace/corretto21/bin/javac ]]; then
     tar -xzf "$tmp/jdk.tar.gz" --strip-components=1 -C "$tmp/jdk"
     mv -T "$tmp/jdk" /workspace/corretto21
 fi
-source scripts/codex-env.sh
 
 if [[ ! -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]]; then
     fetch https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip "$tmp/tools.zip"
@@ -28,6 +27,4 @@ if [[ ! -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]]; then
     mv -T "$tmp/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
 fi
 
-# Keep Gradle and Kotlin within one heap on 8 GiB Cloud workers.
-gradle_args=(--max-workers=2 -Pkotlin.compiler.execution.strategy=in-process --build-cache)
-bash scripts/setup.sh "${gradle_args[@]}"
+bash scripts/setup.sh --build-cache

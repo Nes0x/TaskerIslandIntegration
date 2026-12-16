@@ -18,14 +18,16 @@ differences = [f"{key}: {local.get(key)} != {remote.get(key)}"
                for key in ("agp", "kotlin", "composeBom", "activityCompose", "junit", "gson")
                if local.get(key) != remote.get(key)]
 for key in ("compileSdk", "compileSdkMinor"):
-    values = [re.search(rf"\b{key}\s*=\s*(\d+)", path.read_text())
-              for path in (ROOT / "app/build.gradle.kts", SDK / "island-sdk/build.gradle.kts")]
-    if all(values) and values[0][1] != values[1][1]:
-        differences.append(f"{key}: {values[0][1]} != {values[1][1]}")
+    values = [re.search(rf"^\s*{key}\s*=\s*(\d+)\s*$", path.read_text(), re.M)
+              for path in (ROOT / "app/build.gradle.kts", SDK / "island-sdk/build.gradle.kts",
+                           SDK / "island-sdk-compose/build.gradle.kts")]
+    if not all(values) or len({match[1] for match in values}) != 1:
+        differences.append(f"{key} missing or inconsistent across app and SDK modules")
 wrappers = [(path / "gradle/wrapper/gradle-wrapper.properties").read_text() for path in (ROOT, SDK)]
-urls = [re.search(r"^distributionUrl=(.*)$", wrapper, re.M)[1] for wrapper in wrappers]
-if urls[0] != urls[1]:
-    differences.append(f"Gradle distribution: {urls[0]} != {urls[1]}")
+for key in ("distributionUrl", "distributionSha256Sum"):
+    values = [re.search(rf"^{key}=(.+)$", wrapper, re.M) for wrapper in wrappers]
+    if not all(values) or values[0][1] != values[1][1]:
+        differences.append(f"Gradle {key} missing or inconsistent")
 if differences:
     raise SystemExit("\n".join(differences))
 print(f"Toolchain matches pinned SDK {pin}; no files changed")

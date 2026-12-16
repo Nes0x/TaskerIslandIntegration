@@ -1,27 +1,15 @@
 # TaskerIslandIntegration
 
-[English](#english) · [Polski](#polski)
+Check `git status -sb`, remotes and recent history against current `origin/main`. Preserve local edits. Target `main` on a focused branch. Use English for technical docs, Conventional Commits and release notes.
 
-[Polski](AGENTS.pl.md)
+Read the relevant [test map](docs/DEVELOPMENT_GUIDE.md#code-and-tests), tests and [Tasker contract](DOCS.md) before editing.
 
-Read the [developer guide](docs/DEVELOPMENT_GUIDE.md) and [Tasker contract](DOCS.md).
+- Preserve the application ID, manifest components, public actions, extras, saved profiles and JSON. Keep UI and user docs aligned in English and Polish. Keep private profiles and tokens out of Git.
+- Keep host changes separate. Use the [reviewed SDK pin](config/essentials-sdk.toml) and follow the [SDK update procedure](docs/DEVELOPMENT_GUIDE.md#sdk-updates).
 
-### Start of session
+## Verification
 
-1. Check `git status -sb`, `git remote -v` and `git log -3 --oneline`. Preserve local changes.
-2. Compare the working branch with current `origin/main`. Essentials supplies the SDK. Keep host changes separate.
-3. Find the affected area in the test map and read the related tests before editing.
-
-### Verification
-
-- Preserve the application ID, public actions, extras and saved configurations. Update both language versions of the documentation and UI together.
-- Always run `python3 scripts/check_project.py` and `git diff --check` (including staged changes); review new files. The validator covers bilingual resources and project contracts. Documentation-only changes do not require Gradle.
-- For code changes, use focused tests or compile the affected module locally when useful for debugging, especially for risky logic, SDK/ABI changes or regressions. Use the existing environment and cache; do not routinely run the complete test suite or assemble APKs locally just to repeat CI.
-- GitHub Actions is the default final verification: submit changes to a PR and check the existing workflows for the exact head SHA. Require successful relevant CI checks before merging; fix failures, and use build-only CI or equivalent local checks when a required check is not covered. Do not start duplicate runs. Do not claim unrun checks passed.
-- Full local builds/tests, offline benchmarks, provisioning and device/emulator tests are on demand (e.g. diagnosing failures, environment changes or explicit requests). Never skip compatibility or release gates; report local, CI and device results separately.
-- Code PRs to main run Android CI without publishing; main pushes do not start a build. Verify direct main changes with manual build-only mode if not publishing. Manual dispatch on main defaults to build only; publication requires explicit owner approval and emulator verification. Use English Conventional Commits and release notes; preserve published tags, commit history and signing keys. See docs/RELEASING.md. Check existing runs for the SHA before dispatch. Keep keys, passwords and private Tasker profiles out of Git.
-
-- For a new or outdated Codex environment, follow [environment setup](docs/CODEX_ENVIRONMENT.md). Use `bash scripts/verify.sh` with the appropriate mode, keeping all mandatory checks. Reuse prepared dependencies; do not clean Gradle caches without a reason.
-
-
-- Follow [ecosystem standards](docs/ECOSYSTEM_STANDARDS.md). Use config/essentials-sdk.toml as the canonical pin; README examples must match.
+- Run `bash scripts/verify.sh static` (includes staged and unstaged diff checks). Review new files and links. Documentation alone needs no Gradle.
+- In Codex, source `scripts/codex-env.sh` before direct wrapper calls. Reuse caches and [provision only when needed](docs/CODEX_ENVIRONMENT.md). Use focused tests or module compilation for risky changes and diagnostics.
+- Check existing PR runs for the exact head SHA. Require relevant CI before merging. Fix failures and cover missing checks locally or in build-only CI without duplicating builds. Report local, CI and device results separately.
+- Follow the [release gates](docs/RELEASING.md). Preserve keys, tags and history. Never publish without explicit owner approval.

@@ -8,13 +8,7 @@ and release signing. Four medium-severity findings from the initial review were
 addressed. The legacy public `TAPPED` broadcast remains spoofable by design;
 secure mode limits disclosure by sending authentic callbacks only to Tasker.
 
-**Release readiness (v1.0): pending verification.** The findings below are
-carried forward from the pre-release security review. Historical CI passed 225
-Android unit tests and produced an unsigned APK before the repository reset.
-These are not test results for the new v1.0 release. A fresh build, signing and
-certificate verification, device/instrumented/load tests, and final APK analysis
-remain to be confirmed. The project is licensed under GPLv3; dependency
-license notices and corresponding source remain to be verified.
+This audit covers the first v1.0 release and its follow-up review. Historical results apply only to the revisions tested. Use the [release checklist](docs/RELEASING.md#release-checklist) for each new candidate.
 
 ## Verification of the first v1.0 build (2026-12-12)
 
@@ -22,7 +16,7 @@ The private [release workflow](https://github.com/Nes0x/TaskerIslandIntegration/
 
 The follow-up source review identified that exported Tasker editors returned the generated API token to any activity caller after saving. The proposed changes restrict credential-bearing results to the OS-reported Tasker package, check receiver authorization before parsing Tasker field trees, bound recursive field traversal, and handle malformed extras. The package check is not independent publisher certificate verification; test compatibility with the actual Tasker app. The emulator script now tests rejection and authenticated operation instead of assuming open mode. All proposed changes require fresh CI and device verification.
 
-The [dependency review](THIRD_PARTY_NOTICES.md) identifies GPLv3 distribution obligations for TaskerPluginLibrary. The owner selected GPL-3.0-only for the application; corresponding source and transitive notices still require verification. The owner explicitly chose to retain the existing signing key for compatibility. It was generated in a hosted assistant environment, so exclusive owner custody cannot be guaranteed; keep an encrypted offline backup and monitor for unauthorized use.
+The [dependency review](app/src/main/assets/licenses/THIRD_PARTY_NOTICES.md) identifies GPLv3 distribution obligations for TaskerPluginLibrary. The owner selected GPL-3.0-only for the application; corresponding source and transitive notices still require verification. The owner explicitly chose to retain the existing signing key for compatibility. It was generated in a hosted assistant environment, so exclusive owner custody cannot be guaranteed; keep an encrypted offline backup and monitor for unauthorized use.
 
 ## Findings
 
@@ -104,7 +98,7 @@ not establish that v1.0 has passed CI or that its signed APK is safe to publish.
 The regression tests cover token authorization, explicit open-mode behavior,
 callback scoping, plugin token propagation, and request validation. Historical
 local Gradle execution was blocked by dependency resolution, although historical
-GitHub CI passed the unit tests. Run them again for v1.0.
+GitHub CI passed the unit tests. Repeat them for each release candidate.
 
 ## Release blockers and residual risks
 
@@ -116,12 +110,8 @@ GitHub CI passed the unit tests. Run them again for v1.0.
    invalid and oversized inputs, unauthorized commands/queries, callback
    visibility and forged `TAPPED` broadcasts. Run bounded load tests on a
    disposable device.
-3. Configure and verify the protected `android-release` environment, reviewers,
-   `main` deployment restriction and the new signing certificate fingerprint.
-   Provision `ANDROID_RELEASE_KEYSTORE_BASE64`,
-   `ANDROID_RELEASE_KEYSTORE_PASSWORD` and
-   `ANDROID_RELEASE_CERT_SHA256`. Verify signing in the new repository without
-   exposing secret values.
+3. Verify the [signing environment](docs/RELEASING.md#release-checklist) and existing certificate without exposing credentials.
+
 4. Confirm third-party copyright attribution and complete dependency license and corresponding source review
    before public distribution.
 5. Treat legacy `TAPPED` events as unauthenticated. Integrations requiring

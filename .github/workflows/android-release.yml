@@ -11,8 +11,12 @@ on:
       - 'gradle.properties'
       - 'gradlew'
       - 'gradlew.bat'
-      - 'scripts/**'
-      - 'config/**'
+      - 'scripts/ci_gradle.py'
+      - 'scripts/test_emulator.sh'
+      - 'scripts/summarize_tests.py'
+      - 'config/essentials-sdk.toml'
+      - 'scripts/sdk_revision.py'
+      - 'scripts/sync_essentials.py'
   workflow_dispatch:
     inputs:
       release_mode:
@@ -72,7 +76,6 @@ jobs:
     timeout-minutes: 30
     outputs:
       version: ${{ steps.version.outputs.version }}
-      initial: ${{ steps.version.outputs.initial }}
     steps:
       - name: Check out TaskerIslandIntegration
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -84,9 +87,7 @@ jobs:
       - name: Check Tasker contract and prepare release notes
         working-directory: TaskerIslandIntegration
         run: |
-          python3 scripts/check_project.py
-          python3 scripts/check_release_hygiene.py
-          python3 scripts/check_ecosystem.py
+          bash scripts/verify.sh static
           python3 scripts/release_notes.py > changes.md
 
       - name: Read app version
@@ -118,7 +119,8 @@ jobs:
           path: essentials
           persist-credentials: false
 
-      - name: Verify pinned SDK toolchain
+      - &verify-sdk
+        name: Verify pinned SDK toolchain
         working-directory: TaskerIslandIntegration
         run: python3 scripts/sync_essentials.py
 
@@ -152,7 +154,7 @@ jobs:
           curl --fail --silent --show-error --location --retry 3 \
             https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip \
             --output "$archive"
-          printf '%s  %s\n' 004febf4fc1c08a429c3a8bb9811ce5b48c69652 "$archive" | sha1sum --check
+          printf '%s  %s\n' c71a5ad028f8cd0ed744b0876beb0007f93d082a7ba3e215685bb2b6420da9d3 "$archive" | sha256sum --check
           unzip -q "$archive" -d "$cli"
           printf 'y\n' | "$cli/cmdline-tools/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
             'platforms;android-37.1' 'build-tools;36.0.0' 'platform-tools'
@@ -201,15 +203,16 @@ jobs:
           mkdir -p source-bundle release-artifact
           git -C TaskerIslandIntegration archive --format=zip --prefix=TaskerIslandIntegration/ HEAD > source-bundle/TaskerIslandIntegration-source.zip
           git -C essentials archive --format=zip --prefix=essentials/ HEAD > source-bundle/Essentials-source.zip
-          path=com/joaomgcd/taskerpluginlibrary/0.4.10
-          for file in taskerpluginlibrary-0.4.10-sources.jar taskerpluginlibrary-0.4.10.pom; do
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("TaskerIslandIntegration/gradle/libs.versions.toml", "rb"))["versions"]["taskerPlugin"])')
+          path="com/joaomgcd/taskerpluginlibrary/$version"
+          for file in "taskerpluginlibrary-$version-sources.jar" "taskerpluginlibrary-$version.pom"; do
             if ! curl --fail --silent --show-error --location --connect-timeout 15 --retry 1 "https://repo.maven.apache.org/maven2/$path/$file" -o "source-bundle/$file"; then
               curl --fail --silent --show-error --location --connect-timeout 15 --retry 2 "https://maven-central.storage-download.googleapis.com/maven2/$path/$file" -o "source-bundle/$file"
             fi
           done
-          unzip -tq source-bundle/taskerpluginlibrary-0.4.10-sources.jar
+          unzip -tq "source-bundle/taskerpluginlibrary-$version-sources.jar"
           (cd TaskerIslandIntegration && python3 scripts/ci_gradle.py bash ./gradlew --no-daemon -PessentialsDir=../essentials :app:dependencies --configuration releaseRuntimeClasspath) > source-bundle/runtime-dependencies.txt
-          cp TaskerIslandIntegration/LICENSE TaskerIslandIntegration/THIRD_PARTY_NOTICES.md source-bundle/
+          cp TaskerIslandIntegration/LICENSE TaskerIslandIntegration/app/src/main/assets/licenses/{THIRD_PARTY_NOTICES.md,GPL-3.0.txt,APACHE-2.0.txt} source-bundle/
           (cd source-bundle && zip -q ../release-artifact/TaskerIslandIntegration-source.zip *)
           unzip -tq release-artifact/TaskerIslandIntegration-source.zip
 
@@ -248,9 +251,7 @@ jobs:
           persist-credentials: false
       - *read-sdk-pin
       - *checkout-sdk
-      - name: Verify pinned SDK toolchain
-        working-directory: TaskerIslandIntegration
-        run: python3 scripts/sync_essentials.py
+      - *verify-sdk
 
       - *java
       - *wrapper
@@ -272,12 +273,7 @@ jobs:
           JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2 -Dmaven.repo.local=${{ runner.temp }}/robolectric-maven
         shell: bash
         run: |
-          set -euo pipefail
-          tasks=(:app:testDebugUnitTest)
-          if [[ "$GITHUB_EVENT_NAME" == pull_request || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
-            tasks+=(:app:assembleDebug)
-          fi
-          python3 scripts/ci_gradle.py bash ./gradlew --no-daemon --build-cache -PessentialsDir=../essentials "${tasks[@]}"
+          python3 scripts/ci_gradle.py bash ./gradlew --no-daemon --build-cache -PessentialsDir=../essentials :app:testDebugUnitTest :app:assembleDebug
 
       - name: Save Robolectric Android runtime cache
         # Internal PR caches are isolated by GitHub to the pull request merge ref.
@@ -302,7 +298,6 @@ jobs:
           if-no-files-found: warn
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         with:
           name: emulator-apk
           path: TaskerIslandIntegration/app/build/outputs/apk/debug/app-debug.apk
@@ -346,7 +341,7 @@ jobs:
           curl --fail --silent --show-error --location --retry 3 \
             https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip \
             --output "$archive"
-          printf '%s  %s\n' 004febf4fc1c08a429c3a8bb9811ce5b48c69652 "$archive" | sha1sum --check
+          printf '%s  %s\n' c71a5ad028f8cd0ed744b0876beb0007f93d082a7ba3e215685bb2b6420da9d3 "$archive" | sha256sum --check
           unzip -q "$archive" -d "$cli"
           printf 'y\n' | "$cli/cmdline-tools/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
             'build-tools;36.0.0'
@@ -405,7 +400,6 @@ jobs:
 
   emulator:
     needs: debug
-    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -495,7 +489,7 @@ jobs:
           printf 'TaskerIslandIntegration · Signed APK\n\nCommit: %s\n\nSHA-256: %s' "$GITHUB_SHA" "$digest" > notes.md
           printf "\n\n" >> notes.md
           cat dist/changes.md >> notes.md
-          printf '\n\nLicense: GPL-3.0-only. Source: https://github.com/%s/tree/%s\nThird-party sources and notices: https://github.com/%s/blob/%s/THIRD_PARTY_NOTICES.md\n' "$GH_REPO" "$GITHUB_SHA" "$GH_REPO" "$GITHUB_SHA" >> notes.md
+          printf '\n\nLicense: GPL-3.0-only. Source: https://github.com/%s/tree/%s\nThird-party sources and notices: https://github.com/%s/blob/%s/app/src/main/assets/licenses/THIRD_PARTY_NOTICES.md\n' "$GH_REPO" "$GITHUB_SHA" "$GH_REPO" "$GITHUB_SHA" >> notes.md
           printf '\nSource bundle: %s\nSHA-256: %s\n' "$source_file" "$source_digest" >> notes.md
           (cd dist && sha256sum "$file" "$source_file" > SHA256SUMS.txt)
           gh release create "$tag" --repo "$GH_REPO" "dist/$file" "dist/$source_file" dist/SHA256SUMS.txt --draft --target "$GITHUB_SHA" "${flags[@]}" --title "$title" --notes-file notes.md
