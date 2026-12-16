@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -45,10 +46,9 @@ internal fun UpdatePanel(initiallyExpanded: Boolean = false) {
         if (granted) enableChecks() else denied = true
     }
 
-    ExpandablePanel(localizedText("Aktualizacje", "Updates") + " · $installed", initiallyExpanded = initiallyExpanded) {
-        Text(localizedText("Raz dziennie sprawdzaj GitHub i powiadamiaj o nowych stabilnych wersjach.",
-            "Check GitHub daily and notify me about new stable releases."))
-        val label = localizedText("Powiadomienia o aktualizacjach", "Update notifications")
+    ExpandablePanel(stringResource(R.string.updates_heading, installed), initiallyExpanded = initiallyExpanded) {
+        Text(stringResource(R.string.updates_description))
+        val label = stringResource(R.string.updates_notification_switch)
         Switch(modifier = Modifier.semantics { contentDescription = label }, checked = scheduled, onCheckedChange = { enabled ->
             if (!enabled) {
                 UpdateNotifications.cancel(context)
@@ -62,9 +62,9 @@ internal fun UpdatePanel(initiallyExpanded: Boolean = false) {
             TextButton(onClick = {
                 context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                     .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
-            }) { Text(localizedText("Odblokuj powiadomienia w systemie", "Allow notifications in system settings")) }
+            }) { Text(stringResource(R.string.updates_allow_notifications)) }
         } else if (denied && !scheduled) {
-            Text(localizedText("Włącz ponownie, aby zaplanować sprawdzanie.", "Switch on again to schedule checks."))
+            Text(stringResource(R.string.updates_enable_again))
         }
         Button(enabled = !checking, onClick = {
             checking = true
@@ -74,24 +74,22 @@ internal fun UpdatePanel(initiallyExpanded: Boolean = false) {
                 val result = withContext(Dispatchers.IO) { checkForUpdate(installed) }
                 available = result.getOrNull()
                 status = when {
-                    result.isFailure -> localizedText("Nie udało się sprawdzić wersji. Spróbuj później.",
-                        "Could not check for updates. Try again later.")
-                    available == null -> localizedText("Masz aktualną wersję.", "You are up to date.")
+                    result.isFailure -> context.getString(R.string.updates_check_failed)
+                    available == null -> context.getString(R.string.updates_current)
                     else -> ""
                 }
                 checking = false
             }
         }) {
-            Text(if (checking) localizedText("Sprawdzanie…", "Checking…")
-                else localizedText("Sprawdź aktualizacje", "Check for updates"))
+            Text(stringResource(if (checking) R.string.updates_checking else R.string.updates_check))
         }
         if (status.isNotEmpty()) Text(status)
         available?.let { version ->
             OutlinedButton(onClick = {
                 runCatching { context.startActivity(releaseIntent(version)) }.onFailure {
-                    status = localizedText("Brak przeglądarki.", "No browser available.")
+                    status = context.getString(R.string.updates_no_browser)
                 }
-            }) { Text(localizedText("Pobierz $version z GitHuba", "Get $version on GitHub")) }
+            }) { Text(stringResource(R.string.updates_download, version)) }
         }
     }
 }

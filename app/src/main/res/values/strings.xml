@@ -20,6 +20,17 @@
     <string name="host_access_revoked">Access revoked: %1$s</string>
     <string name="host_update_not_received">Essentials did not receive the update.</string>
     <string name="open_app_blocked">✕ open_app blocked</string>
+    <string name="updates_heading">Updates · %1$s</string>
+    <string name="updates_description">Check GitHub daily and notify me about new stable releases.</string>
+    <string name="updates_notification_switch">Update notifications</string>
+    <string name="updates_allow_notifications">Allow notifications in system settings</string>
+    <string name="updates_enable_again">Switch on again to schedule checks.</string>
+    <string name="updates_check_failed">Could not check for updates. Try again later.</string>
+    <string name="updates_current">You are up to date.</string>
+    <string name="updates_checking">Checking…</string>
+    <string name="updates_check">Check for updates</string>
+    <string name="updates_no_browser">No browser available.</string>
+    <string name="updates_download">Get %1$s on GitHub</string>
     <plurals name="saved_items_count">
         <item quantity="one">%1$d saved item</item>
         <item quantity="other">%1$d saved items</item>

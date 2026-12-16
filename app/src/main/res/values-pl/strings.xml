@@ -20,6 +20,17 @@
     <string name="host_access_revoked">Cofnięto dostęp: %1$s</string>
     <string name="host_update_not_received">Essentials nie odebrało aktualizacji.</string>
     <string name="open_app_blocked">✕ open_app zablokowane</string>
+    <string name="updates_heading">Aktualizacje · %1$s</string>
+    <string name="updates_description">Raz dziennie sprawdzaj GitHub i powiadamiaj o nowych stabilnych wersjach.</string>
+    <string name="updates_notification_switch">Powiadomienia o aktualizacjach</string>
+    <string name="updates_allow_notifications">Odblokuj powiadomienia w systemie</string>
+    <string name="updates_enable_again">Włącz ponownie, aby zaplanować sprawdzanie.</string>
+    <string name="updates_check_failed">Nie udało się sprawdzić wersji. Spróbuj później.</string>
+    <string name="updates_current">Masz aktualną wersję.</string>
+    <string name="updates_checking">Sprawdzanie…</string>
+    <string name="updates_check">Sprawdź aktualizacje</string>
+    <string name="updates_no_browser">Brak przeglądarki.</string>
+    <string name="updates_download">Pobierz %1$s z GitHuba</string>
     <plurals name="saved_items_count">
         <item quantity="one">%1$d zapisany element</item>
         <item quantity="few">%1$d zapisane elementy</item>
