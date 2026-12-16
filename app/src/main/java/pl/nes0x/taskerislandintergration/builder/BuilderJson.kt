@@ -8,12 +8,15 @@ import org.json.JSONObject
 
 internal object BuilderJson {
     const val ROWS_LIMIT = 64
+    const val MAX_DOCUMENT_CHARS = 1_000_000
+    private val wholeVariable = Regex("%[A-Za-z][A-Za-z0-9_]*%?")
+    fun isVariable(value: String) = wholeVariable.matches(value.trim())
     private val gson = GsonBuilder().setStrictness(Strictness.STRICT).create()
     val lists = setOf("entries", "exp_pages", "compact_cells", "exp_buttons", "exp_rows")
 
     fun parse(text: String): JSONObject {
         val source = text.trim().removePrefix("json:").trim()
-        require(source.length <= 1_000_000)
+        require(source.length <= MAX_DOCUMENT_CHARS)
         val root = requireNotNull(gson.fromJson(source, JsonObject::class.java))
         return JSONObject(root.toString())
     }
@@ -55,20 +58,23 @@ internal object BuilderJson {
     fun cleanLists(configuration: MutableMap<String, String>, unknown: MutableList<String>, path: String) {
         for (key in lists) {
             val value = configuration.stringValue(key).trim()
-            if (value.isBlank() || value.matches(Regex("%[A-Za-z][A-Za-z0-9_]*%?"))) continue
-            if (key in setOf("exp_buttons","exp_rows") && !value.startsWith("[")) {
-                require(key != "exp_buttons" || pairs(value,"label","id").size <= SurfaceButton.LIMIT) { key }
-                require(key != "exp_rows" || pairs(value, "label", "value").size <= ROWS_LIMIT) { key }
+            if (value.isBlank() || isVariable(value)) continue
+            val limit = when (key) {
+                "exp_buttons" -> SurfaceButton.LIMIT
+                "exp_rows" -> ROWS_LIMIT
+                else -> null
+            }
+            if (limit != null && !value.startsWith("[")) {
+                require(shorthandEntries(value).take(limit + 1).count() <= limit) { key }
                 continue
             }
             val array = JSONArray(value)
-            if (key == "exp_buttons") require(array.length() <= SurfaceButton.LIMIT) { key }
-            if (key == "exp_rows") require(array.length() <= ROWS_LIMIT) { key }
+            if (limit != null) require(array.length() <= limit) { key }
             for (index in 0 until array.length()) {
                 val entry = array.getJSONObject(index)
                 val location = "$path$key[$index]."
                 require(!entry.has("token")) { location + "token" }
-                if (key in setOf("exp_buttons","exp_rows")) require(entry.optString("label").isNotBlank()) { location + "label" }
+                if (limit != null) require(entry.optString("label").isNotBlank()) { location + "label" }
                 val allowed = if (key == "entries") {
                     require(path.isEmpty() && !entry.has("entries") && !entry.has("action")) { location }
                     val kind = entry.optString("kind", "item")

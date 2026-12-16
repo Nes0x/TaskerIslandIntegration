@@ -44,24 +44,33 @@ internal fun BuilderViewModel.restore(context: Context, bundle: Bundle?): Boolea
     val file = File(context.cacheDir, name)
     return runCatching {
         val data = JSONObject(android.util.AtomicFile(file).readFully().decodeToString())
-        val buttons = data.getJSONArray("buttons")
-        val rows = data.getJSONArray("rows")
-        val values = data.getJSONObject("values")
+        // Decode the entire snapshot before replacing a live draft.
+        val mode = data.getString("mode")
+        require(mode in IslandEntries.kinds || mode == "action")
+        val step = data.getInt("step")
+        require(step in 0..2)
+        val values = data.getJSONObject("values").apply { remove("token") }
         val unknown = data.optJSONArray("unknown") ?: JSONArray()
-        state.reset(data.getString("mode"))
-        state.restoreValues(values, List(unknown.length()) { unknown.getString(it) }, data.optString("rejected").ifBlank { null })
+        val unsupported = List(unknown.length()) { unknown.getString(it) }
+        val buttons = data.getJSONArray("buttons")
+        val restoredButtons = List(buttons.length()) { index ->
+            val button = buttons.getJSONArray(index)
+            SurfaceButton(button.getString(0), button.getString(1), button.getString(2), button.getString(3))
+        }
+        val rows = data.getJSONArray("rows")
+        val restoredRows = List(rows.length()) { index ->
+            val row = rows.getJSONArray(index)
+            BuilderRow(row.getString(0), row.getString(1))
+        }
+
+        state.reset(mode)
+        state.restoreValues(values, unsupported, data.optString("rejected").ifBlank { null })
         state.graphicalJson = data.optBoolean("graphical")
-        state.step = data.getInt("step")
+        state.step = step
         state.projectIdentifier = data.optString("project").ifBlank { null }
         state.portable = data.optBoolean("portable")
-        for (index in 0 until buttons.length()) {
-            val buttonValues = buttons.getJSONArray(index)
-            state.buttons.add(SurfaceButton(buttonValues.getString(0), buttonValues.getString(1), buttonValues.getString(2), buttonValues.getString(3)))
-        }
-        for (index in 0 until rows.length()) {
-            val row = rows.getJSONArray(index)
-            state.rows.add(BuilderRow(row.getString(0), row.getString(1)))
-        }
+        state.buttons.addAll(restoredButtons)
+        state.rows.addAll(restoredRows)
         recovery = file
         true
     }.getOrDefault(false)

@@ -26,12 +26,14 @@ internal object TaskerFields {
         return replacements.toTypedArray()
     }
 
+    fun isVersioned(bundle: Bundle) = bundle.getInt(VERSION) == 1
+
     fun token(bundle: Bundle): String? = bundle.getString(PREFIX + "token")
 
     fun read(bundle: Bundle): IslandConfiguration = bundle.keySet().filter { it.startsWith(PREFIX) }.associate {
         val key = it.removePrefix(PREFIX)
         val value = bundle.getString(it).orEmpty()
-        val structuredValue = if (bundle.getInt(VERSION) == 1) parseStructuredValue(key, value) else null
+        val structuredValue = if (isVersioned(bundle)) parseStructuredValue(key, value) else null
         var changed = false
         if (structuredValue != null) visit(structuredValue, "ti_part_$key") { path, leaf ->
             val replacement = bundle.getString(path) ?: leaf

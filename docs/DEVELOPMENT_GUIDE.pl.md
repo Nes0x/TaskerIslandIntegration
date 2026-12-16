@@ -31,6 +31,11 @@ TaskerBlock definiuje stabilne aktywności edytorów; IslandAction korzysta z kr
 
 Przy zmianach sprawdzaj nowe i starsze konfiguracje w PluginProtocolTest oraz nawigację etapów i etykiety w BuilderUiTest, MaterialUiTest i EnglishUiTest. Zachowaj publiczny kontrakt i ścieżki manifestu.
 
+PendingEvents przechowuje w pamięci do 128 zdarzeń przez 60 sekund, aby kilka profili
+mogło odpytać o to samo zdarzenie. Obsługuj zdarzenia i ich wygaśnięcie na głównym wątku.
+Powiąż opóźnione żądania z bieżącym połączeniem Binder. Przed automatycznym pokazaniem linii
+lub rozwinięciem sprawdź, czy wpis nie został zastąpiony.
+
 ## Aktualizacja SDK
 
 Porównaj moduły island-sdk i island-sdk-compose ze wskazaną w README rewizją.

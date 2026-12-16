@@ -15,17 +15,16 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
     val schema = modeSchema(mode)
     val fields = schema.fields
     private fun hasValue(key: String) = raw.stringValue(key).isNotBlank()
-    private fun isDisabled(key: String) = raw.stringValue(key).trim().equals("false", true)
     private fun canBeEnabled(key: String) = raw.booleanValue(key) || raw.stringValue(key).dynamic()
     private val patch = canBeEnabled("merge")
-    private val line = !isDisabled("line_visible")
+    private val line = !raw.isDisabled("line_visible")
     private val icon = hasValue("emoji") || hasValue("icon_b64")
-    private val standard = !isDisabled("compact_visible") && (!hasValue("compact_cells") || raw.stringValue("compact_cells").startsWith("%"))
+    private val standard = !raw.isDisabled("compact_visible") && (!hasValue("compact_cells") || raw.stringValue("compact_cells").startsWith("%"))
     private val second = !(icon && hasValue("text")) || listOf("emoji","icon_b64","text").any { raw.stringValue(it).dynamic() }
     val surface = when (mode) {
         "brief" -> raw.hasBriefPage()
         "attach" -> true
-        "item" -> !isDisabled("expanded") && (canBeEnabled("expanded") || raw.hasExpanded() || patch)
+        "item" -> !raw.isDisabled("expanded") && (canBeEnabled("expanded") || raw.hasExpanded() || patch)
         else -> false
     }
 
@@ -58,7 +57,7 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
             "solo_only" -> standard && (hasValue("text") || patch)
             "text2_tone", "text2_solo_only" -> standard && second && (hasValue("text2") || patch)
             "icon_tone", "icon_solo_only" -> standard && (icon || patch)
-            "compact_cells" -> !isDisabled("compact_visible")
+            "compact_cells" -> !raw.isDisabled("compact_visible")
             "line_emoji" -> !hasValue("line_icon_b64") || raw.stringValue("line_icon_b64").dynamic()
             "trailing_emoji" -> !hasValue("trailing_icon_b64") || raw.stringValue("trailing_icon_b64").dynamic()
             "trailing_tone" -> patch || hasValue("trailing_text") || hasValue("trailing_icon_b64") || hasValue("trailing_emoji")
@@ -130,10 +129,7 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
             require(entry.stringValue("action").isBlank() && !entry.booleanValue("expand") && !entry.booleanValue("peek") && "token" !in entry)
             if (entry.stringValue("kind").dynamic()) continue
             val kind = IslandEntries.targetKind(entry)
-            if (kind == "brief" && "tap" in entry) {
-                entry["brief_tap"] = entry.briefTap()
-                entry.remove("tap")
-            }
+            if (kind == "brief") entry.normalizeBriefTap()
             val rules = BuilderRules(kind, entry)
             require(entry.keys.all { it == "kind" || it in rules.fields })
             array.put(index, BuilderJson.encode(rules.payload(), jsonObject))
@@ -160,11 +156,12 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
         if (configuration["action"] in setOf("collapse","dismiss","keep_alive") && configuration["kind"] in setOf("option","attach")) invalid("kind")
         if (runtime && configuration.stringValue("action").dynamic()) invalid("action")
         if (configuration.stringValue("key").length > 40 && (!configuration.stringValue("key").dynamic() || runtime)) invalid("key")
-        if (!configuration.stringValue("key").dynamic() && mode != "action") {
+        if (mode != "action" && (runtime || !configuration.stringValue("key").dynamic())) {
             runCatching { IslandEntries.validateKey(mode, IslandEntries.targetKey(configuration)) }.onFailure { add(it.message.orEmpty()) }
         }
         for ((fieldName,fieldValue) in configuration) {
             val field = fields[fieldName] ?: continue
+            if (fieldName == "kind" && configuration["action"] == "clear" && fieldValue.isBlank()) continue
             if (fieldValue.isEmpty() && (configuration.booleanValue("merge") || field.type != BuilderFieldType.CHOICE)) continue
             if (fieldValue.dynamic() && !fieldValue.trimStart().startsWith("[")) {
                 if (runtime && (fieldName in BuilderJson.lists || field.type !in setOf(BuilderFieldType.TEXT, BuilderFieldType.MULTI, BuilderFieldType.GESTURE))) invalid(fieldName)
@@ -195,7 +192,6 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
                         "exp_progress" !in page || (!runtime && page.stringValue("exp_progress").dynamic()) || page.integerOrNull("exp_progress") in 0..100
                     } == true
                     "entries" -> validBatch(configuration, runtime)
-                    "exp_buttons", "exp_rows" -> runCatching { BuilderJson.checkLists(mapOf(fieldName to fieldValue)) }.isSuccess
                     else -> true
                 }
             }
@@ -207,7 +203,7 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
                 .onFailure { add(localizedText("Sprawdź listy", "Check lists") + " · " + it.message.orEmpty().take(100)) }
             if (unknown.isNotEmpty()) add(localizedText("Nieobsługiwane pola", "Unsupported fields") + " · " + unknown.joinToString())
         }
-        if (JSONObject(configuration).toString().length > 400_000) add(localizedText("Za duże dane dla IPC", "Payload too large for IPC"))
+        if (JSONObject(configuration).toString().length > IslandEntries.MAX_REQUEST_CHARS) add(localizedText("Za duże dane dla IPC", "Payload too large for IPC"))
     }
 }
 

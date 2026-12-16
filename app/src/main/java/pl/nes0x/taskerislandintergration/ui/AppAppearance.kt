@@ -1,11 +1,39 @@
 package pl.nes0x.taskerislandintergration
 
+import android.app.Activity
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
+import androidx.core.view.WindowCompat
+
+enum class AppTheme(private val polishLabel: String, private val englishLabel: String) {
+    SYSTEM("Systemowy", "System"),
+    LIGHT("Jasny", "Light"),
+    DARK("Ciemny", "Dark");
+
+    val label get() = localizedText(polishLabel, englishLabel)
+}
 
 // The app and Tasker plugin share their appearance; configured island colors remain independent.
-internal fun islandColors(dark: Boolean) = if (dark) forestDarkColors else forestLightColors
+@Composable
+internal fun Activity.IslandTheme(theme: AppTheme, content: @Composable () -> Unit) {
+    val dark = when (theme) {
+        AppTheme.SYSTEM -> isSystemInDarkTheme()
+        AppTheme.LIGHT -> false
+        AppTheme.DARK -> true
+    }
+    SideEffect {
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = !dark
+            isAppearanceLightNavigationBars = !dark
+        }
+    }
+    MaterialTheme(colorScheme = if (dark) forestDarkColors else forestLightColors, content = content)
+}
 
 private val forestDarkColors = darkColorScheme(
     primary = Color(0xFFA3DDB2),

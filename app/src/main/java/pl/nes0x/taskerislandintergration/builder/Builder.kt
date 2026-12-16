@@ -34,8 +34,8 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
     val errors = builderState.errors(rules)
     val canTest = errors.isEmpty() && builderState.unsupported.isEmpty() && configuration.values.none { it.dynamic() } &&
         (builderState.mode != "attach" || IslandBridge.previewHostInfo?.supportsAttachments == true)
-    val configurationJson = builderState.json(configuration)
-    val compact = configurationJson.toString().replace("\\/", "/")
+    val configurationJson by lazy(LazyThreadSafetyMode.NONE) { builderState.json(configuration) }
+    val compact by lazy(LazyThreadSafetyMode.NONE) { configurationJson.toString().replace("\\/", "/") }
     val canExport = errors.isEmpty() && builderState.unsupported.isEmpty()
     val steps = if (builderState.mode == "action") listOf(0, 2) else listOf(0, 1, 2)
     val previousStep = steps.getOrNull(steps.indexOf(builderState.step) - 1)

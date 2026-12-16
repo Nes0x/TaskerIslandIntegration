@@ -79,6 +79,10 @@ Set `brief_tap:callback` to receive an event when the page opens.
 
 Store up to six items, four cards, one attachment and twelve options. Newest entries come first.
 
+In an update or a batch, `expanded:false` on a pill and `page:false` on a Brief card
+clear the corresponding view fields, including fields sent in that same update.
+A hidden line skips automatic `peek` even if `line_visible:false` came from an earlier update.
+
 ## Tasker commands
 
 | Action | Behavior |
@@ -204,7 +208,7 @@ Older or unrecognized builds use the basic feature set. The builder hides the th
 Host publication filters them even for direct intents and batch entries. Saved Tasker profiles
 remain unchanged. Approve access again after changing host signatures.
 
-The pinned SDK revision is `96c3ede`. Manifest metadata provides the label, description,
+The pinned SDK revision is `f36b8da`. Manifest metadata provides the label, description,
 priority and settings screen. The SDK verifies the saved host certificate. Settings shows
 its fingerprint and lets you revoke access. Reconnection republishes stored entries.
 
@@ -213,7 +217,7 @@ touch keep-alive and host requests. Essentials controls rate limits, swipes, pil
 priority and attachments. Audio attachments lack a dedicated keyboard and keep-alive scope.
 The tested host does not propagate light and dark mode changes in HostInfo.
 
-[SDK documentation](https://github.com/Nes0x/essentials/blob/96c3ede281758291ae8643021f9a0df7106b1e42/docs/ISLAND_PROVIDERS.md) · [Host implementation](https://github.com/Nes0x/essentials/tree/96c3ede281758291ae8643021f9a0df7106b1e42/app/src/main/java/com/sameerasw/essentials/island/remote)
+[SDK documentation](https://github.com/Nes0x/essentials/blob/f36b8da97bd64a51fd5eada2ac8f703ecb0eebc6/docs/ISLAND_PROVIDERS.md) · [Host implementation](https://github.com/Nes0x/essentials/tree/f36b8da97bd64a51fd5eada2ac8f703ecb0eebc6/app/src/main/java/com/sameerasw/essentials/island/remote)
 
 ## Tasker plugin 1.3
 

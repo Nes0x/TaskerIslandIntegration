@@ -7,35 +7,48 @@ import android.content.Intent
 class SendReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != "pl.nes0x.taskerislandintergration.SEND") return
-        val extras = runCatching { intent.extras }.getOrNull() ?: return
-        val keys = runCatching { extras.keySet().toList() }.getOrNull() ?: return
-        if (keys.size > 64) return
-
-        val inputFields = LinkedHashMap<String, String>()
-        var size = 0L
-        for (key in keys) {
-            val value = runCatching { extras.get(key) }.getOrNull() ?: continue
-            val text = when (value) {
-                is String, is Number, is Boolean -> value.toString()
-                else -> return
-            }
-            size += key.length.toLong() + text.length
-            if (size > IslandEntries.MAX_REQUEST_CHARS) return
-            inputFields[key] = text
+        val inputFields = try {
+            readFields(intent) ?: return
+        } catch (_: RuntimeException) {
+            // Reject malformed extras as a unit. A missing field could change command scope.
+            return
         }
-        // Opcjonalnie cała konfiguracja jako JSON w extra "json" (nadpisuje pojedyncze extras)
+        val explicitToken = inputFields["token"]
         inputFields["json"]?.let { jsonText ->
-            val configuration = runCatching { parseConfiguration(jsonText) }.getOrElse {
-                IslandBridge.note(localizedText("Odrzucono SEND: nieprawidłowy JSON.", "SEND rejected: invalid JSON."))
+            try {
+                inputFields.putAll(parseConfiguration(jsonText))
+            } catch (_: Exception) {
+                IslandBridge.note(context.getString(R.string.send_invalid_json))
                 return
             }
-            inputFields.putAll(configuration)
         }
-        val presentedToken = runCatching { extras.get("token") as? String }.getOrNull() ?: inputFields["token"]
-        if (!IslandStore.isAuthorized(context, presentedToken)) return
+        if (!IslandStore.isAuthorized(context, explicitToken ?: inputFields["token"])) return
         inputFields.remove("token")
         inputFields.remove("json")
-        runCatching { IslandBridge.handle(context, inputFields) }
-            .onFailure { IslandBridge.note(localizedText("Odrzucono SEND: ${it.message}", "SEND rejected: ${it.message}")) }
+        try {
+            IslandBridge.handle(context, inputFields)
+        } catch (failure: Exception) {
+            IslandBridge.note(context.getString(R.string.send_rejected, failure.message.orEmpty().take(200)))
+        }
+    }
+
+    // SEND supports String, Number and Boolean extras, so a typed getter cannot replace get().
+    @Suppress("DEPRECATION")
+    private fun readFields(intent: Intent): MutableMap<String, String>? {
+        val extras = intent.extras ?: return null
+        if (extras.size() > IslandEntries.MAX_REQUEST_FIELDS) return null
+        val inputFields = LinkedHashMap<String, String>()
+        var size = 0L
+        for (key in extras.keySet()) {
+            val value = extras.get(key) ?: continue
+            val text = when (value) {
+                is String, is Number, is Boolean -> value.toString()
+                else -> return null
+            }
+            size += key.length.toLong() + text.length
+            if (size > IslandEntries.MAX_REQUEST_CHARS) return null
+            inputFields[key] = text
+        }
+        return inputFields
     }
 }

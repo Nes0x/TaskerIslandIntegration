@@ -25,6 +25,7 @@ object IslandStore {
         return generated
     }
 
+    @Synchronized
     fun setToken(context: Context, token: String) {
         require(token.isNotBlank() && token.length <= 256) { "API token must contain 1 to 256 characters" }
         preferencesFor(context).edit().putString("token", token).apply()
@@ -65,10 +66,7 @@ object IslandStore {
         try {
             val entriesArray = JSONArray(preferencesFor(context).getString("list_$kind", "[]"))
             (0 until entriesArray.length()).map { index ->
-                val entryObject = entriesArray.getJSONObject(index)
-                val entryValues = LinkedHashMap<String, String>()
-                entryObject.keys().forEach { fieldName -> entryValues[fieldName] = entryObject.optString(fieldName) }
-                entryValues as IslandConfiguration
+                parseConfiguration(entriesArray.getJSONObject(index))
             }.also { validKinds.add(kind) }
         } catch (exception: Exception) {
             validKinds.remove(kind)

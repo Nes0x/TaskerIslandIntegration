@@ -17,9 +17,7 @@ internal class BuilderViewModel : ViewModel() {
     val state = BuilderState()
 }
 
-class BuilderRow(val label: String = "", val value: String = "") {
-    fun copy(label: String = this.label, value: String = this.value) = BuilderRow(label, value)
-}
+data class BuilderRow(val label: String = "", val value: String = "")
 
 class BuilderState {
     var mode by mutableStateOf("item")
@@ -104,10 +102,7 @@ class BuilderState {
             localizedText("JSON nie pasuje do tego bloku Taskera.", "JSON does not match this Tasker block.")
         }
         if (newMode != "action") importedValues.remove("kind")
-        if (newMode == "brief" && "tap" in importedValues) {
-            importedValues["brief_tap"] = importedValues.briefTap()
-            importedValues.remove("tap")
-        }
+        if (newMode == "brief") importedValues.normalizeBriefTap()
         val rules = BuilderRules(newMode, importedValues)
         val unknown = (importedValues.keys - rules.fields.keys).toMutableList()
         BuilderJson.cleanLists(importedValues, unknown, "")
@@ -168,7 +163,7 @@ internal fun BuilderState.events(allowOpen: Boolean, rules: BuilderRules = rules
         if (fires("expanded_tap", "callback")) callbackEvents += "expanded_tap"
         if (payload.containsKey("exp_input") && fires("input_action", "callback")) callbackEvents += localizedText("input: %value = wpisany tekst", "input: %value = entered text")
         buttons.filter { it.label.isNotBlank() && callback(it.actions) }.forEach {
-            callbackEvents += "button · ${it.label} · %id = ${it.identifier.ifBlank { "(puste)" }}" +
+            callbackEvents += "button · ${it.label} · %id = ${it.identifier.ifBlank { localizedText("(puste)", "(empty)") }}" +
                 if (it.value.isNotBlank()) " · %value = ${it.value}" else ""
         }
         if (payload.expandedPages().orEmpty().size > 1 && fires("on_page")) callbackEvents += localizedText("page · %value = numer strony", "page · %value = page number")
@@ -192,7 +187,6 @@ internal fun BuilderState.warnings(allowOpen: Boolean, rules: BuilderRules = rul
     if ("priority" in payload || "priority_override" in payload) warnings += localizedText("Kolejność (11–100)", "Order (11–100)") + " · priority_override → Essentials → priority"
     if (mode == "brief" && payload.hasBriefPage() && Gestures.tokens(payload.briefTap(), true).any { it in setOf("remove","clear","dismiss","collapse") })
         warnings += localizedText("Akcja zamknie stronę zaraz po otwarciu.", "This action closes the page as soon as it opens.")
-    fun integerValue(fieldName: String) = payload[fieldName]?.trim()?.toIntOrNull()
     fun tooLong(fieldName: String, maximumLength: Int) { if ((payload[fieldName] ?: "").length > maximumLength) warnings += localizedText("$fieldName: max $maximumLength znaków, host przytnie resztę.", "$fieldName: maximum $maximumLength characters. The host truncates longer text.") }
 
     fun checkActions(key: String, value: String) {
@@ -224,17 +218,17 @@ internal fun BuilderState.warnings(allowOpen: Boolean, rules: BuilderRules = rul
     if (mode == "brief") tooLong("title", 32)
     if (mode == "option") tooLong("title", 48)
 
-    integerValue("exp_progress")?.let { if (it !in 0..100) warnings += localizedText("exp_progress: poza 0 do 100 zostanie przycięte.", "exp_progress will be limited to 0–100.") }
-    integerValue("expanded_timeout_s")?.let { if (it !in 0..86400) warnings += localizedText("expanded_timeout_s: dozwolone 0 do 86400 sekund.", "expanded_timeout_s must be between 0 and 86400 seconds.") }
-    if (integerValue("expanded_timeout_s")?.let { it > 0 } == true && !payload.hasExpanded())
+    payload.integerOrNull("exp_progress")?.let { if (it !in 0..100) warnings += localizedText("exp_progress: poza 0 do 100 zostanie przycięte.", "exp_progress will be limited to 0–100.") }
+    payload.integerOrNull("expanded_timeout_s")?.let { if (it !in 0..86400) warnings += localizedText("expanded_timeout_s: dozwolone 0 do 86400 sekund.", "expanded_timeout_s must be between 0 and 86400 seconds.") }
+    if (payload.integerOrNull("expanded_timeout_s")?.let { it > 0 } == true && !payload.hasExpanded())
         warnings += localizedText("expanded_timeout_s wymaga widoku rozwiniętego.", "expanded_timeout_s requires an expanded view.")
-    if (integerValue("expanded_timeout_s") == 0 && payload.stringValue("on_timeout").isNotBlank())
+    if (payload.integerOrNull("expanded_timeout_s") == 0 && payload.stringValue("on_timeout").isNotBlank())
         warnings += localizedText("on_timeout nie wykona się, gdy expanded_timeout_s wynosi 0.", "on_timeout will not run when expanded_timeout_s is 0.")
-    integerValue("exp_height")?.let {
+    payload.integerOrNull("exp_height")?.let {
         val range = if (mode == "attach") 40..240 else 80..640
         if (it !in range) warnings += localizedText("exp_height: dozwolone ${range.first} do ${range.last} dp, inne wartości zostaną przycięte.", "exp_height must be ${range.first}–${range.last} dp. Other values will be clamped.")
     }
-    integerValue("page_height")?.let { if (it !in 80..640) warnings += localizedText("page_height zostanie ograniczone do 80–640 dp.", "page_height will be limited to 80–640 dp.") }
+    payload.integerOrNull("page_height")?.let { if (it !in 80..640) warnings += localizedText("page_height zostanie ograniczone do 80–640 dp.", "page_height will be limited to 80–640 dp.") }
     if (mode == "item" && payload.stringValue("compact_cells").isNotBlank() && payload.compactCellConfigurations() == null)
         warnings += localizedText("compact_cells wymaga listy JSON z jedną lub dwiema komórkami i unikalnymi kluczami. Użyty zostanie zwykły układ.", "compact_cells requires a JSON list of one or two cells with unique keys. Using the standard layout.")
     if (mode == "item" && payload.compactCellConfigurations() == null && payload.stringValue("icon_b64").ifBlank { payload.stringValue("emoji") }.isNotBlank() && payload.stringValue("text").isNotBlank() && payload.stringValue("text2").isNotBlank())
@@ -242,11 +236,11 @@ internal fun BuilderState.warnings(allowOpen: Boolean, rules: BuilderRules = rul
     if (mode == "brief" && payload.hasBriefPage() && payload.briefTap().contains("collapse", true) && buttons.isNotEmpty())
         warnings += localizedText("Karta zwija się zaraz po kliknięciu. Aby używać przycisków, ustaw dla brief_tap samo callback lub default.", "The card collapses on tap. For buttons use callback alone or default for brief_tap.")
     if (payload["priority_override"] != null) warnings += localizedText("Priorytet: mniejsza liczba = ważniejszy element.", "Priority: lower numbers have higher priority.")
-    if (payload["peek"]?.lowercase() in listOf("true", "1") && payload["expand"]?.lowercase() in listOf("true", "1"))
+    if (payload.booleanValue("peek") && payload.booleanValue("expand"))
         warnings += localizedText("peek i expand naraz: peek zostanie pominięty.", "With both peek and expand, peek is ignored.")
-    if (mode == "item" && payload["expand"]?.lowercase() in listOf("true", "1") && !payload.hasExpanded())
+    if (mode == "item" && payload.booleanValue("expand") && !payload.hasExpanded())
         warnings += localizedText("expand wymaga widoku rozwiniętego (dodaj np. exp_title).", "expand requires an expanded view (e.g. add exp_title).")
-    if (payload["merge"]?.lowercase() in listOf("true", "1")) warnings += localizedText("merge: zmieni tylko podane pola istniejącego elementu o tym key.", "merge updates only supplied fields for this key.")
+    if (payload.booleanValue("merge")) warnings += localizedText("merge: zmieni tylko podane pola istniejącego elementu o tym key.", "merge updates only supplied fields for this key.")
     if (buttons.any { it.label.isNotBlank() && it.actions.isBlank() }) warnings += localizedText("Przycisk bez akcji nie wykona polecenia. Wybierz callback, aby wysłać zdarzenie.", "A button without actions does nothing. Select callback to send an event.")
     listOf("accent", "exp_bg", "exp_text_color").forEach { key ->
         payload[key]?.let { value ->
@@ -260,7 +254,7 @@ internal fun BuilderState.warnings(allowOpen: Boolean, rules: BuilderRules = rul
     listOf("icon_b64", "line_icon_b64", "trailing_icon_b64", "exp_image_b64").forEach { fieldName ->
         if ((payload[fieldName] ?: "").length > 300_000) warnings += localizedText("$fieldName: bardzo duży Base64. Broadcast ma limit ok. 1 MB, zmniejsz obraz.", "$fieldName: large Base64 data. Reduce the image to fit the broadcast limit of about 1 MB.")
     }
-    if (payload["dismissible"]?.lowercase() in listOf("true", "1") && "remove" !in Gestures.tokens(payload.stringValue("on_dismiss"), allowOpen)) {
+    if (payload.booleanValue("dismissible") && "remove" !in Gestures.tokens(payload.stringValue("on_dismiss"), allowOpen)) {
         warnings += localizedText("dismissible: element pozostanie zapisany po zamknięciu gestem, chyba że dodasz remove do on_dismiss.", "dismissible: swiping keeps the saved item unless on_dismiss includes remove.")
     }
     if (mode == "attach") warnings += localizedText("Host pokazuje jeden dodatek, nowy zastępuje poprzedni.", "The host shows one attachment. A new one replaces it.")

@@ -8,7 +8,9 @@ import org.json.JSONObject
 typealias IslandConfiguration = Map<String, String>
 
 fun IslandConfiguration.stringValue(fieldName: String): String = this[fieldName] ?: ""
-fun IslandConfiguration.booleanValue(fieldName: String): Boolean = (this[fieldName] ?: "").trim().lowercase() in setOf("true", "1", "yes", "tak")
+private val enabledValues = setOf("true", "1", "yes", "tak")
+fun IslandConfiguration.booleanValue(fieldName: String): Boolean = this[fieldName]?.trim()?.lowercase() in enabledValues
+internal fun IslandConfiguration.isDisabled(fieldName: String) = stringValue(fieldName).trim().equals("false", true)
 fun IslandConfiguration.integerOrNull(fieldName: String): Int? = this[fieldName]?.trim()?.toIntOrNull()
 
 fun IslandConfiguration.hasExpanded(): Boolean = booleanValue("expanded") || keys.any { it.startsWith("exp_") && it != "exp_scrollable" }
@@ -16,27 +18,42 @@ fun IslandConfiguration.hasExpanded(): Boolean = booleanValue("expanded") || key
 internal val pageFields = setOf("exp_emoji", "exp_title", "exp_body", "exp_progress", "exp_progress_label", "exp_rows", "exp_image_b64")
 
 /** Content overrides for tap-based pages in an expanded remote surface. */
-internal fun IslandConfiguration.expandedPages(): List<IslandConfiguration>? = runCatching {
-    val array = JSONArray(stringValue("exp_pages"))
+internal fun IslandConfiguration.expandedPages(): List<IslandConfiguration>? = parseArray("exp_pages") { array ->
     require(array.length() in 1..8)
     (0 until array.length()).map { index ->
         parseConfiguration(array.getJSONObject(index)).also { page ->
             require(page.isNotEmpty() && page.keys.all { it in pageFields })
         }
     }
-}.getOrNull()
+}
 
-fun IslandConfiguration.compactCellConfigurations(): List<IslandConfiguration>? = runCatching {
-    val array = JSONArray(stringValue("compact_cells"))
+private inline fun IslandConfiguration.parseArray(
+    key: String, parse: (JSONArray) -> List<IslandConfiguration>,
+): List<IslandConfiguration>? {
+    val value = this[key]?.takeIf { it.isNotBlank() } ?: return null
+    return try {
+        parse(JSONArray(value))
+    } catch (_: org.json.JSONException) {
+        null
+    } catch (_: IllegalArgumentException) {
+        null
+    }
+}
+
+fun IslandConfiguration.compactCellConfigurations(): List<IslandConfiguration>? = parseArray("compact_cells") { array ->
     require(array.length() in 1..2)
     val cells = (0 until array.length()).map { parseConfiguration(array.getJSONObject(it)) }
     require(cells.all { it.stringValue("text").isNotBlank() || it.stringValue("emoji").isNotBlank() || it.stringValue("icon_b64").isNotBlank() })
     val keys = cells.map { it.stringValue("key").trim().take(18) }.filter { it.isNotEmpty() }
     require(keys.distinct().size == keys.size)
     cells
-}.getOrNull()
+}
 
-fun IslandConfiguration.hasBriefPage(): Boolean = !stringValue("page").trim().equals("false", ignoreCase = true)
+fun IslandConfiguration.hasBriefPage(): Boolean = !isDisabled("page")
+
+internal fun MutableMap<String, String>.normalizeBriefTap() {
+    remove("tap")?.let { putIfAbsent("brief_tap", it) }
+}
 
 fun IslandConfiguration.briefTap(): String = this["brief_tap"] ?: this["tap"] ?: "default"
 
@@ -68,11 +85,13 @@ fun pairs(raw: String, firstField: String, secondField: String): List<Pair<Strin
             }
         }.getOrDefault(emptyList())
     }
-    return trimmedInput.split(";").asSequence().map { it.trim() }.filter { it.isNotEmpty() }
+    return shorthandEntries(trimmedInput)
         .take(BuilderJson.ROWS_LIMIT).map {
-        it.substringBefore("=") to (if (it.contains("=")) it.substringAfter("=") else it.substringBefore("="))
+        it.substringBefore("=") to it.substringAfter("=")
     }.toList()
 }
+
+internal fun shorthandEntries(text: String) = text.splitToSequence(';').map { it.trim() }.filter { it.isNotEmpty() }
 
 fun parseConfiguration(text: String): IslandConfiguration {
     require(text.length <= IslandEntries.MAX_REQUEST_CHARS) { localizedText("Za duże dane dla IPC.", "Payload too large for IPC.") }
