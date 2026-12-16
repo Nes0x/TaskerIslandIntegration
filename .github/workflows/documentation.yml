@@ -9,6 +9,7 @@ on:
       - '**/*.md'
       - 'scripts/check_project.py'
       - 'scripts/release_notes.py'
+      - 'scripts/test_release_notes.py'
       - '.github/workflows/documentation.yml'
 permissions:
   contents: read
@@ -22,5 +23,7 @@ jobs:
           fetch-depth: 0
       - name: Check Tasker contracts and documentation
         run: python3 scripts/check_project.py
+      - name: Test release-note validation
+        run: python3 -B scripts/test_release_notes.py
       - name: Preview release notes
         run: python3 scripts/release_notes.py >> "$GITHUB_STEP_SUMMARY"
