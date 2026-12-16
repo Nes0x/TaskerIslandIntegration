@@ -74,7 +74,7 @@ object IslandBridge {
             Action.COLLAPSE, Action.DISMISS ->
                 session.closeSurface(target, command.surfaceKey, command.action == Action.DISMISS)
             Action.OPEN_APP -> if (allowOpen) session.openSurface(command.surfaceKey)
-                else note(localizedText("✕ open_app zablokowane", "✕ open_app blocked"))
+                else note(context.getString(R.string.open_app_blocked))
             Action.KEEP_ALIVE -> keepAlive(command.surfaceKey)
             Action.PEEK -> if (target == "item") peek(key, command.input)
             Action.REPUBLISH -> republish(context)

@@ -24,6 +24,7 @@ internal class HostSession(
     private val lastMessage: () -> String?,
 ) {
     private var host: IslandHostHandle? = null
+    private var appContext: Context? = null
     private var activeBriefPage: String? = null
     var connected by mutableStateOf(false)
         private set
@@ -44,13 +45,14 @@ internal class HostSession(
     ) {
         main.post {
             if (!stillAuthorized()) return@post
+            appContext = context.applicationContext
             if (host !== handle) resetRequests()
             host = handle
             previewHostInfo = hostInformation
             essentials = identify(context, hostInformation.hostPackage)
             connected = true
             PluginProtocol.refreshStates(context, hostChanged = true)
-            note(localizedText("Host połączony", "Host connected"))
+            note(context.getString(R.string.host_connected))
             republish(context.applicationContext)
         }
     }
@@ -82,7 +84,7 @@ internal class HostSession(
         host = null
         previewHostInfo = null
         currentContext()?.let(::refreshHost)
-        note(localizedText("Host rozłączony", "Host disconnected"))
+        appContext?.let { note(it.getString(R.string.host_disconnected)) }
         connected = false
         currentContext()?.let { PluginProtocol.refreshStates(it, hostChanged = true) }
     }
@@ -93,7 +95,7 @@ internal class HostSession(
             sendToHost { publish(IslandPayload()) }
             clearConnection()
         }
-        note(localizedText("Cofnięto dostęp: $packageName", "Access revoked: $packageName"))
+        note(context.getString(R.string.host_access_revoked, packageName))
     }
 
     private inline fun sendToHost(action: IslandHostHandle.() -> Unit) {
@@ -103,8 +105,9 @@ internal class HostSession(
         } catch (_: DeadObjectException) {
             clearConnection()
         } catch (_: RemoteException) {
-            val message = localizedText("Essentials nie odebrało aktualizacji.", "Essentials did not receive the update.")
-            if (lastMessage() != message) note(message)
+            appContext?.getString(R.string.host_update_not_received)?.let { message ->
+                if (lastMessage() != message) note(message)
+            }
         }
     }
 

@@ -15,6 +15,11 @@
     <string name="essentials_not_found">Nie znaleziono Essentials.</string>
     <string name="essentials_extended_supported">Czas rozwinięcia i akcje po zamknięciu gestem są dostępne.</string>
     <string name="essentials_extended_unsupported">Czas rozwinięcia i akcje po zamknięciu gestem wymagają forka Nes0x od wersji 22.1-beta.3.</string>
+    <string name="host_connected">Host połączony</string>
+    <string name="host_disconnected">Host rozłączony</string>
+    <string name="host_access_revoked">Cofnięto dostęp: %1$s</string>
+    <string name="host_update_not_received">Essentials nie odebrało aktualizacji.</string>
+    <string name="open_app_blocked">✕ open_app zablokowane</string>
     <plurals name="saved_items_count">
         <item quantity="one">%1$d zapisany element</item>
         <item quantity="few">%1$d zapisane elementy</item>

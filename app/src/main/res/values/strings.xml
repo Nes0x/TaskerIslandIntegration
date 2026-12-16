@@ -15,6 +15,11 @@
     <string name="essentials_not_found">Essentials not found.</string>
     <string name="essentials_extended_supported">Expansion timer and swipe dismissal actions are available.</string>
     <string name="essentials_extended_unsupported">Expansion timer and swipe dismissal actions require the Nes0x fork starting with 22.1-beta.3.</string>
+    <string name="host_connected">Host connected</string>
+    <string name="host_disconnected">Host disconnected</string>
+    <string name="host_access_revoked">Access revoked: %1$s</string>
+    <string name="host_update_not_received">Essentials did not receive the update.</string>
+    <string name="open_app_blocked">✕ open_app blocked</string>
     <plurals name="saved_items_count">
         <item quantity="one">%1$d saved item</item>
         <item quantity="other">%1$d saved items</item>
