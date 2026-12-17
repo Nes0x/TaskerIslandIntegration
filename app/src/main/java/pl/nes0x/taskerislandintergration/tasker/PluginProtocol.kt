@@ -11,6 +11,8 @@ internal object PluginProtocol {
     private const val BLOCK = "ti_block"
     private val eventKeys = listOf("kind", "key", "gesture", "id", "value", "data")
     private val variableDescriptions = mapOf(
+        "delivery" to R.string.variable_delivery_description,
+        "feedback" to R.string.variable_feedback_description,
         "kind" to R.string.variable_kind_description,
         "key" to R.string.variable_key_description,
         "gesture" to R.string.variable_gesture_description,
@@ -40,7 +42,7 @@ internal object PluginProtocol {
             block == TaskerBlock.IslandQuery -> query?.let { listOf(if (it.block == TaskerBlock.Items) "items()" else it.block.operation) }.orEmpty()
             block.type == TaskerBlockType.EVENT -> eventKeys
             block.type in setOf(TaskerBlockType.QUERY, TaskerBlockType.STATE) -> listOf(if (block == TaskerBlock.Items) "items()" else block.operation)
-            else -> emptyList()
+            else -> listOf("delivery", "feedback")
         }
         val title = context.getString(block.label)
         val eventFilter = if (block == TaskerBlock.AnyEvent) {
@@ -189,8 +191,12 @@ internal object PluginProtocol {
         val useBuilder = block == TaskerBlock.IslandAction ||
             (block != TaskerBlock.Json && TaskerFields.isVersioned(bundle))
         val effective = if (useBuilder) BuilderRules(BuilderJson.mode(context, input), input).payload() else input
-        IslandBridge.handle(context, effective - "token")
-        return Bundle()
+        // Preserve the acceptance code for existing profiles. These outputs are a snapshot at dispatch.
+        val result = IslandBridge.submit(context, IslandCommand.parse(context, effective - "token"))
+        return Bundle().apply {
+            putString("%ti_delivery", result.deliveryCode())
+            putString("%ti_feedback", result.message(context))
+        }
     }
 }
 

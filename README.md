@@ -150,6 +150,8 @@ No separate Send Intent action is needed. Run tests with variables in Tasker so 
 | `%ti_active` | Entry is saved and has not expired |
 | `%ti_items()` | Keys of saved, unexpired entries |
 
+Island actions also return `%ti_delivery` for conditions and `%ti_feedback` for a summary in your language. A `sent` result means the app sent a request. Essentials does not confirm display. See [delivery results and SDK limits](DOCS.md#delivery-and-sdk-limits).
+
 Older individual creation, command and query actions are marked (legacy). Existing tasks keep their original blocks and result variables. Use the recommended actions for new tasks; Custom JSON and profile states remain separate. Icons identify components, commands, events and queries in Tasker and the editors.
 
 Boolean results are `true` or `false`. An active entry is not necessarily visible. Choose a kind to restrict a query or distinguish identical keys. Choose an event type in Island event, or leave it at Any event. Empty entry filters match any entry; multiple profiles may match. Older event blocks are marked (legacy) and continue to work, including existing Any island event profiles. Do not duplicate an existing profile unless you want both tasks to run. Events are short-lived and require Tasker to be running.
@@ -172,7 +174,9 @@ Tap **?** for examples and technical details. Use **⋮** beside a switch to res
 
 Tap a step in the step bar to jump to it. Android Back returns to the previous applicable step; from Basics it returns to Island or exits the Tasker editor. Commands skip Options. The draft stays intact while navigating; export and testing still require valid fields.
 
-Try templates such as **Brief · buttons**, **Brief · pages** or **Batch · pill and Brief**. Preview is a simulation; host layout, timing and media state can differ. Tests publish real changes, so use disposable keys and run variable-based tests in Tasker.
+Try templates such as **Brief · buttons**, **Brief · pages** or **Batch · pill and Brief**. Preview is a simulation; host layout, timing and media state can differ. Choose **Review test** to check what will change before confirming. Tests can replace saved items. Use a disposable ID and test Tasker variables in Tasker. Offline saves only change the app’s list. When Essentials connects, the app sends the current list without replaying one-time commands.
+
+If an item is missing after sending, open **Can’t see the item?** for checks and a shortcut to the relevant Essentials settings. Only Essentials can tell whether its permissions, display rules or request limits prevented the item from appearing.
 
 [Detailed builder guide and field rules](DOCS.md#interactive-builder)
 

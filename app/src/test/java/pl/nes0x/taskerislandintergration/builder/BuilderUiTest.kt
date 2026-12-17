@@ -97,7 +97,7 @@ class BuilderUiTest {
         ui.onNodeWithText("Send current item to the island").assertDoesNotExist()
         ui.onNodeWithText("Next: export").performClick()
         ui.onNode(hasStateDescription("Step 3 of 3 · Export")).assertExists()
-        ui.onNodeWithText("Send test to island").assertExists()
+        ui.onNodeWithText("Review test").assertExists()
     }
 
     @Test fun clipboardRoundTrip() {
@@ -137,7 +137,7 @@ class BuilderUiTest {
         ui.onNodeWithText("Tasker variable").performTextReplacement("%showpage")
         ui.onNodeWithText("Buttons").assertExists()
         ui.onNodeWithText("Export").performClick()
-        ui.onNodeWithText("Send test to island").assertIsNotEnabled()
+        ui.onNodeWithText("Review test").assertIsNotEnabled()
         ui.onNodeWithText("Run this test in Tasker to fill in the variables.").assertExists()
         ui.onNodeWithText("Save in Tasker").assertIsEnabled()
     }

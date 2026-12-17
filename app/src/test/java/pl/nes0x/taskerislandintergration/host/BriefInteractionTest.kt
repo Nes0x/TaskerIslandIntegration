@@ -39,10 +39,12 @@ class BriefInteractionTest {
     private val requests = mutableListOf<Pair<String, String>>()
     private var published: IslandPayload? = null
     private var publications = 0
+    private var publishError: android.os.RemoteException? = null
     private var requestFailure: android.os.RemoteException? = null
     private var snapshot: Bitmap? = null
     private val host = object : IIslandHost.Stub() {
         override fun publish(schema: Int, json: String, assets: Bundle) {
+            publishError?.let { throw it }
             publications++
             published = IslandCodec.decode(schema, json, assets)?.payload
         }
@@ -569,6 +571,75 @@ class BriefInteractionTest {
             val output = PluginProtocol.execute(application, profile.setAction(TaskerPluginConstants.ACTION_QUERY_CONDITION).putExtras(event))
             assertEquals("1", output?.getString("%ti_value"))
         }
+    }
+
+    private fun submit(vararg fields: Pair<String, String>) =
+        IslandBridge.submit(application, IslandCommand.parse(application, mapOf(*fields)))
+
+    @Test fun deliveryTracksActualCallsAndSuppressedRequests() {
+        assertEquals(Delivery.BLOCKED, submit("action" to "open_app").dispatch.delivery)
+        assertEquals(Delivery.BRIEF_INACTIVE, submit("action" to "collapse", "kind" to "brief").dispatch.delivery)
+        assertEquals(Delivery.MISSING, submit("action" to "expand").dispatch.delivery)
+        val saved = submit("text" to "One", "line_visible" to "false")
+        assertTrue(saved.saved)
+        assertEquals(Delivery.SENT, saved.dispatch.delivery)
+        assertEquals(Delivery.NO_LINE, submit("action" to "peek").dispatch.delivery)
+        assertEquals(Delivery.NO_VIEW, submit("action" to "expand").dispatch.delivery)
+        assertTrue(requests.isEmpty())
+        val queued = submit("text" to "Two", "peek" to "true").followUp!!
+        assertEquals(Delivery.PENDING, queued.delivery)
+        submit("text" to "Three")
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(350))
+        assertEquals(Delivery.CANCELLED, queued.delivery)
+        val peek = submit("action" to "peek")
+        assertEquals(Delivery.PENDING, peek.dispatch.delivery)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(350))
+        assertEquals(Delivery.SENT, peek.dispatch.delivery)
+        assertEquals(listOf("default" to HostRequestType.PEEK), requests)
+    }
+
+    @Test fun transportErrorsNeverReportSuccessfulPublication() {
+        publishError = android.os.RemoteException()
+        val failed = submit("text" to "Saved")
+        assertTrue(failed.saved)
+        assertTrue(IslandBridge.connected)
+        assertEquals(Delivery.FAILED, failed.dispatch.delivery)
+        assertFalse(failed.message(application).contains(Delivery.SENT.message(application)))
+        publishError = android.os.DeadObjectException()
+        assertEquals(Delivery.FAILED, submit("action" to "republish").dispatch.delivery)
+        assertFalse(IslandBridge.connected)
+        val offline = submit("text" to "Offline")
+        assertTrue(offline.saved)
+        assertEquals(Delivery.OFFLINE, offline.dispatch.delivery)
+        assertEquals("Offline", IslandStore.load(application, "item").single()["text"])
+        assertEquals(1, submit("action" to "remove").removed)
+        assertEquals(0, submit("action" to "remove").removed)
+    }
+
+    @Test fun partialPublicationReportsOnlyRelevantOmissions() {
+        IslandBridge.updateHostInfo(HostInfo(ESSENTIALS, supportsAttachments = false))
+        shadowOf(Looper.getMainLooper()).idle()
+        val audio = submit("kind" to "attach", "key" to "track")
+        assertTrue(audio.saved && audio.audioSkipped)
+        assertEquals("partial", audio.deliveryCode())
+        assertTrue(published!!.attachments.isEmpty())
+        assertFalse(audio.message(application).contains(Delivery.SENT.message(application)))
+        val pill = submit("expanded" to "true", "expanded_timeout_s" to "2")
+        assertTrue(pill.extensionsSkipped)
+        assertFalse(pill.audioSkipped)
+        assertFalse(submit("kind" to "option").extensionsSkipped)
+        val all = submit("action" to "republish")
+        assertTrue(all.audioSkipped && all.extensionsSkipped)
+        val removal = submit("action" to "remove", "kind" to "option")
+        assertFalse(removal.audioSkipped || removal.extensionsSkipped)
+    }
+
+    @Test fun detachingCancelsQueuedFeedback() {
+        val request = submit("text" to "Line", "peek" to "true").followUp!!
+        IslandBridge.detach()
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(Delivery.CANCELLED, request.delivery)
+        assertTrue(requests.isEmpty())
     }
 
     private fun send(json: String, extras: IslandConfiguration = emptyMap(), authenticated: Boolean = true) {

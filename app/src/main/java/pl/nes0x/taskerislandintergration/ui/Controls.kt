@@ -56,19 +56,3 @@ internal fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> U
         Switch(checked, onCheckedChange = null)
     }
 }
-
-@Composable
-internal fun ConfirmTest(summary: String = "", onDismiss: () -> Unit, onConfirm: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.inline_run_in_essentials_b2510276)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (summary.isNotBlank()) Text(summary, style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(R.string.inline_this_live_test_can_replace_o_9a12ad06))
-            }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.main_cancel)) } },
-        confirmButton = { Button(onClick = onConfirm) { Text(stringResource(R.string.main_send_test)) } },
-    )
-}

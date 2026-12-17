@@ -26,8 +26,6 @@
     <string name="host_connected">Host połączony</string>
     <string name="host_disconnected">Host rozłączony</string>
     <string name="host_access_revoked">Cofnięto dostęp: %1$s</string>
-    <string name="host_update_not_received">Essentials nie odebrało aktualizacji.</string>
-    <string name="open_app_blocked">✕ open_app zablokowane</string>
     <string name="updates_heading">Zainstalowana wersja %1$s</string>
     <string name="updates_description">Raz dziennie sprawdzaj GitHub i powiadamiaj o nowych stabilnych wersjach.</string>
     <string name="updates_notification_switch">Sprawdzaj codziennie i powiadamiaj</string>
@@ -65,13 +63,9 @@
     <string name="main_back_to_island">Wróć do wyspy</string>
     <string name="main_essentials_connected">Essentials połączone</string>
     <string name="main_connect_essentials">Połącz z Essentials</string>
-    <string name="main_essentials_setup">W Essentials otwórz Island → Island apps, włącz Tasker Island Integration i zatwierdź dostęp.</string>
     <string name="main_saved_items_empty">Element pojawi się tutaj, gdy wyślesz go z kreatora lub Taskera.</string>
     <string name="main_remove">Usuń</string>
     <string name="main_remove_all_items">Usuń wszystkie elementy</string>
-    <string name="main_delete_items_title">Usunąć zapisane elementy?</string>
-    <string name="main_delete_items_body">Usunie wszystkie pigułki, karty Brief, dodatki i przełączniki Tasker Island Integration.</string>
-    <string name="main_remove_all">Usuń wszystkie</string>
     <string name="main_appearance">Wygląd</string>
     <string name="main_appearance_summary">Motyw jasny, ciemny lub systemowy</string>
     <string name="main_host">Połączenie z Essentials</string>
@@ -95,18 +89,14 @@
     <string name="main_open_app_note">Po wyłączeniu gest otwierający aplikację wyśle zdarzenie do Taskera.</string>
     <string name="main_manual_json_test">Ręczny test JSON</string>
     <string name="main_paste_configuration">Wklej konfigurację</string>
-    <string name="main_sent_to_essentials">Przekazano do Essentials.</string>
-    <string name="main_essentials_disconnected">Essentials jest rozłączone.</string>
     <string name="main_configuration_error">Błąd konfiguracji: %1$s</string>
-    <string name="main_send_test">Wyślij test</string>
     <string name="main_event_log">Dziennik zdarzeń</string>
     <string name="main_no_events">Brak zdarzeń.</string>
     <string name="main_gpl_notice">Bez gwarancji. Możesz rozpowszechniać i modyfikować program na warunkach GPLv3.</string>
     <string name="main_no_active_connection">Brak aktywnego połączenia.</string>
     <string name="main_connected_schema">Połączono z Essentials · SDK %1$s</string>
     <string name="main_host_supports_attachments">Możesz używać dodatków audio.</string>
-    <string name="main_host_no_attachments">Ta wersja Essentials nie obsługuje dodatków audio.</string>
-    <string name="main_approve_host">Zatwierdź Tasker Island Integration na liście aplikacji Wyspy w Essentials.</string>
+    <string name="main_host_no_attachments">Essentials nie zgłasza obsługi dodatków audio.</string>
     <string name="main_revoke_access">Cofnij dostęp</string>
     <string name="main_revoke_title">Cofnąć dostęp Essentials?</string>
     <string name="main_revoke_body">Treści Tasker Island Integration znikną z Wyspy. Aby przywrócić dostęp, włącz ponownie Tasker Island Integration w Essentials i zatwierdź połączenie.</string>
@@ -145,7 +135,7 @@
         <item quantity="many">%1$d zapisanych elementów</item>
         <item quantity="other">%1$d zapisanego elementu</item>
     </plurals>
-    <string name="invalid_tasker_token">Nieprawidłowy token Taskera.</string>
+    <string name="invalid_tasker_token">Brak dostępu. Otwórz ten blok w Taskerze i zapisz go ponownie.</string>
     <string name="invalid_configuration">Błąd konfiguracji</string>
     <string name="send_invalid_json">Odrzucono SEND: nieprawidłowy JSON.</string>
     <string name="send_rejected">Odrzucono SEND: %1$s</string>
@@ -449,14 +439,9 @@
     <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Kopiuj do Taskera</string>
     <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Skopiowano Extra do Taskera.</string>
     <string name="inline_json_copied_4e2e2521" formatted="false">Skopiowano JSON.</string>
-    <string name="inline_sent_to_essentials_3affa083" formatted="false">Przekazano do Essentials.</string>
-    <string name="inline_saved_the_item_will_appear_w_2801a4af" formatted="false">Zapisano. Element pojawi się po połączeniu z Essentials.</string>
-    <string name="inline_essentials_is_disconnected_8c6325c5" formatted="false">Essentials jest rozłączone.</string>
-    <string name="inline_error_1_s_68a9ad92">Błąd: %1$s</string>
     <string name="inline_back_bd6aff21" formatted="false">Wstecz</string>
     <string name="inline_step_1_s_of_2_s_3_s_fcf6c614">Krok %1$s z %2$s · %3$s</string>
-    <string name="inline_audio_attachment_support_is_0f6d03ef" formatted="false">Nie udało się potwierdzić, czy Twoja wersja Essentials obsługuje dodatki audio.</string>
-    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Twoja wersja Essentials nie obsługuje części ustawień. Pominiemy je podczas testu i eksportu, ale zachowamy w kreatorze.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Eksport i test pominą ustawienia wymagające wersji Essentials od Nes0x (22.1-beta.3 lub nowszej). Pozostaną one w formularzu.</string>
     <string name="inline_unsupported_fields_8f387403" formatted="false">Nieobsługiwane pola</string>
     <string name="inline_correct_json_03f12043" formatted="false">Popraw JSON</string>
     <string name="inline_skip_these_fields_46bfbaba" formatted="false">Pomiń te pola</string>
@@ -467,9 +452,7 @@
     <string name="inline_cancel_369629f8" formatted="false">Anuluj</string>
     <string name="inline_invalid_json_959b6058" formatted="false">Błędny JSON</string>
     <string name="inline_clear_the_form_a14da88f" formatted="false">Wyczyścić formularz?</string>
-    <string name="inline_run_in_essentials_b2510276" formatted="false">Zastosować zmiany na wyspie?</string>
     <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Wpisane dane w kreatorze zostaną usunięte.</string>
-    <string name="inline_this_live_test_can_replace_o_9a12ad06" formatted="false">Test zmieni zawartość wyspy. Może zastąpić lub usunąć zapisane elementy i uruchomić akcje. Usunięcie wszystkich rodzajów wyczyści całą wyspę.</string>
     <string name="inline_clear_7c4091b8" formatted="false">Wyczyść</string>
     <string name="inline_what_would_you_like_to_creat_0fafd524" formatted="false">Co chcesz utworzyć?</string>
     <string name="inline_fields_accept_tasker_variabl_9c6e5bab" formatted="false">Możesz używać zmiennych Taskera, np. %BATT, aby pokazywać aktualny poziom baterii.</string>
@@ -481,7 +464,6 @@
     <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Uwzględnij funkcje Nes0x</string>
     <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">Dodatkowe akcje po dotknięciu karty</string>
     <string name="inline_view_preview_29c42fe5" formatted="false">Podgląd widoku</string>
-    <string name="inline_send_test_to_island_4b1a8dbd" formatted="false">Wyślij test na wyspę</string>
     <string name="inline_warnings_1_s_ccf2942d">Uwagi (%1$s)</string>
     <string name="inline_events_sent_to_tasker_48afbac4" formatted="false">Zdarzenia do Taskera</string>
     <string name="inline_tasker_plugin_3f4a6469" formatted="false">Wtyczka Taskera</string>
@@ -517,9 +499,7 @@
     <string name="inline_input_value_entered_text_653cec3f" formatted="false">input: %value = wpisany tekst</string>
     <string name="inline_empty_cbd61297" formatted="false">(puste)</string>
     <string name="inline_page_value_page_number_5ecf6eb0" formatted="false">page · %value = numer strony</string>
-    <string name="inline_inactive_103a54ac" formatted="false">Pominięte ustawienia</string>
     <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker uzupełni te wartości</string>
-    <string name="inline_order_11_100_92661a95" formatted="false">Niższa liczba daje pierwszeństwo (11–100). Tymczasowy priorytet zastępuje kolejność z Essentials.</string>
     <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Akcja zamknie stronę zaraz po otwarciu.</string>
     <string name="inline_no_effect_a38d35e3" formatted="false">Bez efektu</string>
     <string name="inline_review_action_order_58d95e93" formatted="false">Sprawdź kolejność akcji</string>
@@ -544,8 +524,6 @@
     <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Dodaj od 1 do 8 stron z treścią.</string>
     <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Zmniejsz obraz. Limit wiadomości to około 1 MB.</string>
     <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Przesunięcie zamyka widok. Aby usunąć również zapisany element, dodaj akcję „Usuń element”.</string>
-    <string name="inline_the_host_shows_one_attachmen_01a6e5f6" formatted="false">Nowy dodatek audio zastąpi poprzedni.</string>
-    <string name="inline_page_false_disables_card_tap_67e3b831" formatted="false">Karta tylko wyświetla informacje. Dotknięcie nie powiadomi Taskera.</string>
     <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Otwieranie aplikacji jest wyłączone w ustawieniach. Gest powiadomi Taskera.</string>
     <string name="inline_file_too_large_dc04ba32" formatted="false">Plik jest za duży</string>
     <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">Eksport pomija token. Zmiany zatwierdzasz przy imporcie.</string>
@@ -647,4 +625,84 @@
     <string name="edit_list_text">Edytuj jako tekst</string>
     <string name="json_or_variable">JSON lub zmienna Taskera</string>
     <string name="list_variable">%1$s ze zmiennej</string>
+    <string name="variable_delivery_description">Stan wysyłki do Essentials w chwili obsługi polecenia</string>
+    <string name="variable_feedback_description">Informacja o zapisie, wysyłce i pominiętych opcjach</string>
+    <string name="delivery_sent">Wysłano do Essentials. Aplikacja nie potwierdza wykonania.</string>
+    <string name="delivery_offline">Nie wysłano. Brak połączenia z Essentials.</string>
+    <string name="delivery_pending">Polecenie czeka na wysłanie.</string>
+    <string name="delivery_cancelled">Nie wysłano. Wpis lub połączenie się zmieniło. Spróbuj ponownie.</string>
+    <string name="delivery_failed">Błąd połączenia. Nie wiadomo, czy polecenie dotarło. Sprawdź Essentials.</string>
+    <string name="delivery_blocked">Otwieranie aplikacji jest wyłączone. Włącz je w ustawieniach integracji.</string>
+    <string name="delivery_wrong_type">To polecenie nie działa dla tego rodzaju. Wybierz pigułkę.</string>
+    <string name="delivery_brief_inactive">Ta strona Brief nie jest otwarta. Otwórz kartę i spróbuj ponownie.</string>
+    <string name="delivery_missing">Nie ma takiej pigułki. Sprawdź identyfikator lub najpierw ją zapisz.</string>
+    <string name="delivery_no_line">Linia jest wyłączona. W opcjach pigułki włącz „Pokaż linię”.</string>
+    <string name="delivery_no_view">Ta pigułka nie ma czego rozwinąć. W opcjach włącz widok rozwinięty i dodaj treść.</string>
+    <string name="delivery_saved">Zapisano w aplikacji.</string>
+    <string name="delivery_no_match">Brak pasujących wpisów do usunięcia.</string>
+    <string name="delivery_removed">Usunięto z aplikacji (%1$d).</string>
+    <string name="delivery_resync">Po połączeniu aplikacja ponownie wyśle aktualną listę.</string>
+    <string name="delivery_follow_up">Dodatkowe polecenie</string>
+    <string name="delivery_no_audio">Dodatek pominięto. Połączona wersja Essentials nie zgłasza obsługi dodatków audio. Sprawdź dostępność aktualizacji Essentials.</string>
+    <string name="delivery_no_extensions">Pominięto ustawienia czasu rozwinięcia lub akcji po przesunięciu. Wymagają wersji Essentials od Nes0x (22.1-beta.3 lub nowszej).</string>
+    <string name="connection_approval">Brakuje zgody na połączenie. W Essentials wybierz Wyspa → Aplikacje na wyspie, włącz Tasker Island Integration i potwierdź dostęp.</string>
+    <string name="connection_verify">Nie można potwierdzić zapisanej zgody. Sprawdź źródło instalacji Essentials. Jeśli jej ufasz, przyznaj dostęp ponownie w sekcji Aplikacje na wyspie.</string>
+    <string name="connection_disconnected">Zgoda jest zapisana, ale nie ma połączenia. Sprawdź, czy Wyspa ma wymagane uprawnienia i czy integracja jest włączona w sekcji Aplikacje na wyspie.</string>
+    <string name="essentials_github">Essentials na GitHubie</string>
+    <string name="settings_brief">Ustawienia Brief</string>
+    <string name="settings_attach">Ustawienia dodatków</string>
+    <string name="settings_island">Ustawienia Wyspy</string>
+    <string name="settings_failed">Nie udało się otworzyć ustawień. Otwórz Essentials i wybierz Wyspę.</string>
+    <string name="help_brief">Karty szukaj w Brief. Sprawdź, czy Brief jest włączony i czy na liście jest miejsce.</string>
+    <string name="help_option">Przełącznik znajdziesz w Essentials w sekcji Wyspa → Aplikacje na wyspie → Tasker Island Integration.</string>
+    <string name="help_attach">Rozwiń odtwarzacz i sprawdź zgody na dodatki w Wyspie i przy integracji. Bez tytułu utworu dodatek ustępuje dopasowanym dodatkom.</string>
+    <string name="help_track">Rozwiń odtwarzacz podczas odtwarzania wybranego utworu. Sprawdź tytuł i zgody na dodatki w Wyspie i przy integracji.</string>
+    <string name="help_pill">W sekcji Aplikacje na wyspie sprawdź widoczność integracji, ograniczenia ekranu blokady i ekranu głównego oraz kolejność pigułek.</string>
+    <string name="help_missing">Nie widzisz elementu?</string>
+    <string name="help_hidden">Pigułka jest ukryta. W kreatorze włącz „Pokaż pigułkę” i wyślij ponownie.</string>
+    <string name="help_page">Aby używać przycisków, włącz stronę karty w opcjach.</string>
+    <string name="help_unsupported">Essentials nie zgłasza obsługi dodatków audio. Sprawdź dostępność aktualizacji Essentials.</string>
+    <string name="help_view">Jeśli brakuje treści po otwarciu, sprawdź w Essentials zgodę na własne widoki integracji.</string>
+    <string name="impact_batch">Lista zmieni zapisane wpisy. Identyczne identyfikatory w tej samej grupie aktualizują ten sam wpis.</string>
+    <string name="impact_new">Dodasz nowy element.</string>
+    <string name="impact_merge">Zmienisz tylko podane pola istniejącego wpisu.</string>
+    <string name="impact_replace">Zastąpisz zapisany element o tym identyfikatorze.</string>
+    <string name="impact_lost">Aby zrobić miejsce, aplikacja usunie</string>
+    <string name="impact_expand">Po wysłaniu aplikacja poprosi o rozwinięcie.</string>
+    <string name="impact_peek">Po wysłaniu aplikacja poprosi o pokazanie linii.</string>
+    <string name="impact_expiry">Usunięcie za</string>
+    <string name="impact_remove">Liczba wpisów do usunięcia z aplikacji i listy dla Essentials — %1$d. Projekty i profile Taskera zostaną zachowane.</string>
+    <string name="impact_resend">Aplikacja wyśle aktualną listę elementów do Essentials.</string>
+    <string name="impact_open">Poproś Essentials o otwarcie Tasker Island Integration.</string>
+    <string name="impact_line">Poproś o krótkie pokazanie linii. Między próbami odczekaj 10 s.</string>
+    <string name="impact_view">Poproś o otwarcie widoku pigułki. Między próbami odczekaj 30 s.</string>
+    <string name="review_check">Sprawdź dane</string>
+    <string name="review_invalid">Nie wysłano. Sprawdź rodzaj, identyfikator i wartości pól.</string>
+    <string name="review_details">Szczegóły</string>
+    <string name="review_failed">Nie udało się dokończyć operacji. Sprawdź zapisane wpisy przed ponowną próbą.</string>
+    <string name="review_offline">Teraz zmieni się tylko lista w aplikacji. Po połączeniu aplikacja wyśle aktualną listę bez dodatkowych poleceń.</string>
+    <string name="help_no_effect">Brak efektu?</string>
+    <string name="help_open">Sprawdź w Essentials zgodę na otwieranie aplikacji z Wyspy.</string>
+    <string name="help_expand">Odczekaj 30 s i sprawdź zgodę na własne widoki w Essentials.</string>
+    <string name="help_peek">Odczekaj 10 s i sprawdź widoczność integracji w Essentials.</string>
+    <string name="review_save">Zapisz w aplikacji</string>
+    <string name="review_send">Wyślij polecenie</string>
+    <string name="warn_both_hidden">Pigułka i linia są ukryte. Włącz przynajmniej jedną z nich w opcjach.</string>
+    <string name="warn_hidden">Pigułka jest ukryta. Włącz „Pokaż pigułkę”, aby zobaczyć ją przy aparacie.</string>
+    <string name="warn_expand_priority">Rozwinięcie zastępuje pokazanie linii. Wyłącz rozwijanie po wysłaniu, aby pokazać linię.</string>
+    <string name="warn_slots">Ikona i pierwszy tekst zajmują oba miejsca. Usuń jedno z nich, aby pokazać drugi tekst.</string>
+    <string name="warn_cells">Własny układ zastępuje zwykły tekst i ikonę pigułki. Usuń własne pola, aby do nich wrócić.</string>
+    <string name="warn_expanded">Treść rozwinięcia zostanie pominięta. Włącz widok rozwinięty, aby jej użyć.</string>
+    <string name="warn_timer">Czas 0 wyłącza odliczanie. Wpisz liczbę sekund, aby uruchomić akcję po czasie.</string>
+    <string name="warn_swipe">Włącz zamknięcie gestem, aby użyć przypisanej akcji.</string>
+    <string name="warn_long_press">Akcja przytrzymania ustawiona w Essentials ma pierwszeństwo.</string>
+    <string name="warn_tone">Essentials może użyć własnego koloru tekstu pigułki.</string>
+    <string name="warn_page">Strona karty jest wyłączona. Włącz ją, aby użyć przycisków, treści i akcji dotknięcia.</string>
+    <string name="warn_emoji">Obraz zastąpi emoji. Usuń obraz, aby użyć emoji.</string>
+    <string name="warn_expire">Ustaw czas do usunięcia, aby użyć akcji po wygaśnięciu.</string>
+    <string name="warn_pages">Dodaj co najmniej dwie strony, aby użyć akcji zmiany strony.</string>
+    <string name="warn_input">Wpisz podpowiedź pola tekstowego, aby włączyć wpisywanie.</string>
+    <string name="review_test">Sprawdź przed testem</string>
+    <string name="review_json">Nie udało się odczytać danych. Sprawdź format JSON.</string>
+    <string name="warn_priority">Własna kolejność zastępuje zwykły priorytet. Usuń ją, aby użyć priorytetu.</string>
 </resources>

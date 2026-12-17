@@ -19,6 +19,25 @@ import org.robolectric.annotation.GraphicsMode
 class EnglishUiTest {
     @get:Rule val composeRule = createAndroidComposeRule<MainActivity>()
 
+    @Test fun offlineReviewSavesOnlyAfterConfirmationAndDoesNotPromiseDisplay() {
+        fun clear() = composeRule.runOnIdle { IslandBridge.handle(composeRule.activity, mapOf("action" to "clear")) }
+        clear()
+        try {
+            composeRule.onNodeWithText("Open builder").performClick()
+            composeRule.onNodeWithText("Next: options").performClick()
+            composeRule.onNodeWithText("Next: export").performClick()
+            composeRule.onNodeWithText("Review test").performScrollTo().performClick()
+            composeRule.onNodeWithText("Only the local list changes", substring = true).assertExists()
+            composeRule.runOnIdle { assertEquals(0, IslandStore.load(composeRule.activity, "item").size) }
+            composeRule.onNodeWithText("Save in app").performClick()
+            composeRule.onNodeWithText("Saved in the app. Not sent.", substring = true).assertExists()
+            composeRule.onNodeWithText("Sent to Essentials", substring = true).assertDoesNotExist()
+            composeRule.runOnIdle { assertEquals(1, IslandStore.load(composeRule.activity, "item").size) }
+        } finally {
+            clear()
+        }
+    }
+
     @Test fun missingHostShowsInstallationBeforeSetupSteps() {
         composeRule.onNodeWithText("Install Essentials", substring = true).assertExists()
         composeRule.onNodeWithText("In Essentials, open", substring = true).assertDoesNotExist()

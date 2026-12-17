@@ -254,6 +254,29 @@ In **Profile → Event → Plugin → TaskerIslandIntegration → Island event (
 
 The localized action and event labels do not change the Send Intent JSON keys, values or callback broadcast contract. In the builder, Send event corresponds to callback; a visible view is not the same thing as a saved active entry.
 
+## Delivery and SDK limits
+
+Tasker still receives the existing result code for accepting a valid command. Island action, Custom JSON and legacy creation and command blocks also return an optional localized summary in `%ti_feedback` and a machine-readable snapshot in `%ti_delivery`. Use the latter for conditions. SEND remains a one-way broadcast. No new fields are required in existing profiles.
+
+| Delivery | Meaning |
+|---|---|
+| `sent` | The SDK call returned. Essentials can still ignore the request. |
+| `partial` | A list was sent with an attachment or extension fields omitted. |
+| `offline`, `failed` | No session, or a call failed and delivery is uncertain. Check the local list before retrying. |
+| `pending`, `cancelled` | A delayed request is waiting or was cancelled. The open dialog updates when the request finishes. Tasker gets only the initial snapshot. |
+| `blocked`, `wrong_type`, `brief_inactive` | Check app opening permission, target type or the open Brief page. |
+| `missing`, `no_view`, `no_line` | Check the pill ID, enable its expanded view or turn on its line. |
+
+A save, removal or clear changes local entries even offline. Reconnection sends the current, unexpired list. One-off requests such as expand and peek are not replayed. A save with an automatic request reports list delivery first. The follow-up has its own status in the dialog.
+
+At SDK revision `f36b8da`, `IslandHostHandle.publish` and `request` return no execution result. `ProviderConnection` silently limits popups and derives `supportsAttachments` from the Android version. `HostGrantStore` verifies local approval. Neither that approval nor `HostInfo` reveals effective permissions, display filters, Brief settings, track matches or a visible item. The app can link to Island, Brief and attachment settings using Essentials deep links. Older builds may open only Essentials.
+
+**Changes needed in Essentials and its SDK**
+
+* Return request IDs and asynchronous results for validation, acceptance, rejection and display. Include a reason and retry delay for throttling.
+* Publish changes to effective access, per-feature support, visibility restrictions and per-entry suppression, including media matching. Report reasons without exposing private media or other apps’ data.
+* Provide stable settings destinations for each integration and permission. Negotiate optional capabilities so older hosts keep working without certificate-based guesses.
+
 ## Interactive builder
 
 In **Basics**, choose a template to get started, then select a component, enter a unique key and
