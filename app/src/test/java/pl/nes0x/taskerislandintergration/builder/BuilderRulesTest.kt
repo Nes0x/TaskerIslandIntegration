@@ -120,6 +120,32 @@ class BuilderRulesTest {
         for (invalidProgress in listOf("-1", "101", "NaN", "1.5")) assertTrue(BuilderRules("item",mapOf("exp_progress" to invalidProgress)).errors(context).isNotEmpty())
     }
 
+    @Test fun characterLimitsAcceptBoundaryAndDeferTaskerVariables() {
+        val limits = listOf(
+            Triple("item", "key", 40),
+            Triple("item", "text", 32),
+            Triple("item", "text2", 32),
+            Triple("item", "line_start", 120),
+            Triple("item", "line_end", 120),
+            Triple("brief", "title", 32),
+            Triple("brief", "subtitle", 120),
+            Triple("brief", "trailing_text", 16),
+            Triple("option", "title", 48),
+            Triple("action", "key", 40),
+        )
+        limits.forEach { (mode, field, limit) ->
+            val extra = if (mode == "action") mapOf("action" to "remove") else emptyMap()
+            val value = "x".repeat(limit)
+            assertTrue("$mode/$field at limit", BuilderRules(mode, extra + (field to value)).errors(context).none {
+                it == context.getString(R.string.inline_check_field_1_s_7c59a4e9, field)
+            })
+            assertTrue("$mode/$field over limit", BuilderRules(mode, extra + (field to value + "x")).errors(context).contains(
+                context.getString(R.string.inline_check_field_1_s_7c59a4e9, field)
+            ))
+        }
+        assertTrue(BuilderRules("brief", mapOf("title" to "%TASKER_TITLE%")).errors(context).isEmpty())
+    }
+
     @Test fun templatesSurviveRepeatedImports() {
         for ((nameResource,jsonResource) in PRESETS) {
             val name = context.getString(nameResource)

@@ -62,8 +62,14 @@ class LocalizationResourcesTest {
         assertEquals("Wyślij intencję", polish.getString(R.string.builder_send_intent_button))
         assertEquals("Action", english.getString(R.string.tasker_setup_action_label))
         assertEquals("Akcja", polish.getString(R.string.tasker_setup_action_label))
+        assertEquals("Item ID", english.getString(R.string.plugin_key))
+        assertEquals("ID elementu", polish.getString(R.string.plugin_key))
+        assertEquals("Event", english.getString(R.string.plugin_event_type))
+        assertEquals("Zdarzenie", polish.getString(R.string.plugin_event_type))
         assertEquals("Broadcast Receiver", english.getString(R.string.tasker_setup_broadcast_receiver))
         assertEquals("Odbiornik rozgłoszeniowy", polish.getString(R.string.tasker_setup_broadcast_receiver))
+        assertEquals("Use no more than 32 characters.", english.getString(R.string.inline_field_too_long, 32))
+        assertEquals("Nie wpisuj więcej niż 32 znaków.", polish.getString(R.string.inline_field_too_long, 32))
     }
 
     @Test

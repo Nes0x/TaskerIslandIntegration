@@ -42,7 +42,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Mały element obok aparatu", substring = true).assertExists()
         composeRule.onNodeWithText("Opcje").performClick()
         composeRule.onNodeWithText("Pigułka").performScrollTo().performClick()
-        composeRule.onNodeWithText("Domyślny kolor ikon").performScrollTo().assertExists()
+        composeRule.onNodeWithText("Kolor ikon").performScrollTo().assertExists()
         composeRule.onNodeWithText("Akcent").assertExists()
         composeRule.onNodeWithText("tone").assertDoesNotExist()
         composeRule.onNodeWithText("accent").assertDoesNotExist()

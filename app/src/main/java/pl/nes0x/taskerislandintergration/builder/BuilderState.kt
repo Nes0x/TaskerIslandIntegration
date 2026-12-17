@@ -188,8 +188,6 @@ internal fun BuilderState.warnings(context: Context, allowOpen: Boolean, rules: 
     if ("priority" in payload || "priority_override" in payload) warnings += context.getString(R.string.inline_order_11_100_92661a95) + " · priority_override → Essentials → priority"
     if (mode == "brief" && payload.hasBriefPage() && Gestures.tokens(payload.briefTap(), true).any { it in setOf("remove","clear","dismiss","collapse") })
         warnings += context.getString(R.string.inline_this_action_closes_the_page_8835fa87)
-    fun tooLong(fieldName: String, maximumLength: Int) { if ((payload[fieldName] ?: "").length > maximumLength) warnings += context.getString(R.string.inline_1_s_maximum_2_s_characters_t_c77206b1, fieldName, maximumLength) }
-
     fun checkActions(key: String, value: String) {
         val tokens = Gestures.tokens(value, true)
         val ignored = tokens.filter { it !in rules.actions(key) && !it.startsWith("expand:") && !it.dynamic() }
@@ -212,13 +210,6 @@ internal fun BuilderState.warnings(context: Context, allowOpen: Boolean, rules: 
     if (payload["key"].isNullOrBlank()) warnings += context.getString(R.string.inline_missing_key_each_new_item_wi_05645e4d)
     runCatching { IslandEntries.validateKey(context, mode, IslandEntries.targetKey(payload)) }
         .onFailure { warnings += it.message.orEmpty() }
-    if ((payload["key"] ?: "").length > 40) warnings += context.getString(R.string.inline_key_is_limited_to_40_charact_2854d2cd)
-
-    tooLong("text", 32); tooLong("text2", 32); tooLong("line_start", 120); tooLong("line_end", 120)
-    tooLong("subtitle", 120); tooLong("trailing_text", 16)
-    if (mode == "brief") tooLong("title", 32)
-    if (mode == "option") tooLong("title", 48)
-
     payload.integerOrNull("exp_progress")?.let { if (it !in 0..100) warnings += context.getString(R.string.inline_exp_progress_will_be_limited_713fcb16) }
     payload.integerOrNull("expanded_timeout_s")?.let { if (it !in 0..86400) warnings += context.getString(R.string.inline_expanded_timeout_s_must_be_b_249a65b7) }
     if (payload.integerOrNull("expanded_timeout_s")?.let { it > 0 } == true && !payload.hasExpanded())

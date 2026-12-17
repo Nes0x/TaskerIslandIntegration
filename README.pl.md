@@ -12,7 +12,7 @@ Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a 
 
 - **Akcja wyspy** pozwala tworzyć elementy i wydawać polecenia z jednego bloku.
 - **Pobierz informacje** łączy sześć zapytań o stan połączenia, Essentials i elementy.
-- **Zdarzenie wyspy** pozwala wybrać konkretne zdarzenie lub wszystkie zdarzenia oraz opcjonalne filtry rodzaju, klucza i identyfikatora.
+- **Zdarzenie wyspy** pozwala wybrać jedno lub wszystkie zdarzenia oraz opcjonalne filtry rodzaju elementu, jego ID (`key`) i ID przycisku lub przełącznika.
 - Starsze akcje i zdarzenia mają odpowiedni dopisek i pozostają dostępne. Nie trzeba przebudowywać działających profili Taskera.
 - Kreator ma czytelniejsze nazwy, opisy elementów, ikony, klikalne etapy i cofanie krok po kroku. Aplikacja i wtyczka korzystają ze wspólnego zielonego motywu.
 
@@ -118,7 +118,7 @@ Aplikacja korzysta z języka Androida, a dla pozostałych języków domyślny je
 
 Nie potrzebujesz osobnej akcji Send Intent. Przycisk testowy używa wpisanego tekstu; Tasker podstawia zmienne podczas wykonywania zadania.
 
-**Dodaj interakcję:** utwórz profil **Zdarzenie → Plugin → TaskerIslandIntegration → Zdarzenie wyspy (zalecane)**, wybierz **Dotknięcie elementu**, rodzaj Pigułka i klucz `battery`. Powiąż zadanie z akcją **Alert → Flash** z tekstem `%ti_key %ti_gesture`. Dotknij pigułki, aby wywołać zadanie, gdy host przekaże gest.
+**Dodaj interakcję:** utwórz profil **Zdarzenie → Plugin → TaskerIslandIntegration → Zdarzenie wyspy (zalecane)**, wybierz **Dotknięcie elementu**, rodzaj elementu Pigułka i ID (`key`) `battery`. Powiąż zadanie z akcją **Alert → Flash** z tekstem `%ti_key %ti_gesture`. Dotknij pigułki, aby wywołać zadanie, gdy host przekaże gest.
 
 ### Dostępne bloki Taskera
 
@@ -126,7 +126,7 @@ Nie potrzebujesz osobnej akcji Send Intent. Przycisk testowy używa wpisanego te
 | --- | --- |
 | Akcja | Akcja wyspy (zalecana): utwórz lub zmień element albo wybierz Polecenie; Własny JSON do zaawansowanych konfiguracji |
 | Zapytania w akcjach | Pobierz informacje (zalecane): wybierz instalację, połączenie, wersję Essentials, fork, aktywny wpis lub listę aktywnych wpisów |
-| Profil → Zdarzenie → Plugin | Zdarzenie wyspy (zalecane): wybierz rodzaj zdarzenia i opcjonalne filtry elementu |
+| Profil → Zdarzenie → Plugin | Zdarzenie wyspy (zalecane): wybierz zdarzenie i opcjonalne filtry elementu |
 | Profil → Stan → Plugin | Zainstalowane Essentials, połączenie, zainstalowany fork Nes0x, aktywny wpis |
 
 <details>
@@ -135,7 +135,7 @@ Nie potrzebujesz osobnej akcji Send Intent. Przycisk testowy używa wpisanego te
 | Zmienna zdarzenia | Znaczenie |
 | --- | --- |
 | `%ti_kind` | Rodzaj wpisu: `item`, `brief`, `attach` lub `option` |
-| `%ti_key` | Klucz wpisu |
+| `%ti_key` | ID elementu (`key`) |
 | `%ti_gesture` | Zdarzenie lub gest |
 | `%ti_id` | Identyfikator przycisku lub przełącznika |
 | `%ti_value` | Wartość przycisku, wysłany tekst, numer strony lub stan przełącznika |
@@ -162,7 +162,7 @@ Czyszczenie bez rodzaju usuwa wszystkie wpisy. Pakiet przyjmuje tablicę JSON, a
 
 Samodzielna aplikacja oraz graficzny edytor wtyczki Taskera korzystają ze wspólnego kreatora. W aplikacji oraz zalecanej Akcji wyspy wybierasz element lub polecenie w Podstawach. Starsze bloki zachowują swój ustalony rodzaj lub polecenie.
 
-- **Podstawy:** wybierz komponent lub szablon, wpisz jego klucz i główną treść.
+- **Podstawy:** wybierz komponent lub szablon, wpisz jego ID i główną treść.
 - **Opcje:** ustaw odpowiednie parametry wyglądu, interakcji i czasu działania. Polecenia przechodzą od razu do eksportu.
 - **Eksport:** sprawdź symulowany podgląd, wyślij rzeczywisty test po potwierdzeniu, skopiuj JSON lub Extra do Send Intent, albo zapisz akcję w Taskerze podczas edycji wtyczki.
 - **Biblioteka:** zapisuj nazwane lokalne kopie, wczytuj, aktualizuj, zmieniaj nazwy, duplikuj lub usuwaj konfiguracje. Możesz również wczytać zapisane wpisy wyspy. Operacje biblioteki niczego nie publikują; Tasker zapisuje osobną kopię konfiguracji.

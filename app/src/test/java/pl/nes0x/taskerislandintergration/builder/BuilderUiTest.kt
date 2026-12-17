@@ -71,6 +71,14 @@ class BuilderUiTest {
         ui.onNodeWithText("My card").assertExists()
     }
 
+    @Test fun characterLimitErrorsAppearAndClearAsTheValueChanges() {
+        ui.onNodeWithText("Card title").performTextInput("x".repeat(33))
+        ui.onNodeWithText("Use no more than 32 characters.").assertExists()
+        ui.onNodeWithText("Card title").performTextReplacement("x".repeat(32))
+        ui.onNodeWithText("Use no more than 32 characters.").assertDoesNotExist()
+        ui.onNodeWithText("Up to 32 characters in the card row.").assertDoesNotExist()
+    }
+
     @Test fun systemBackInTaskerEditorPreservesDraft() {
         ui.onNodeWithText("Card title").performScrollTo().performTextInput("Back test")
         ui.onNodeWithText("Export").performClick()
