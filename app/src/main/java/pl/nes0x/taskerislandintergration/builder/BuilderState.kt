@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintergration
 
+import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -49,10 +50,10 @@ class BuilderState {
 
     internal fun acknowledgeUnknown() { unsupported = emptyList() }
 
-    internal fun openExisting(mode: String, previous: IslandConfiguration) {
+    internal fun openExisting(context: Context, mode: String, previous: IslandConfiguration) {
         reset(mode)
         val source = JSONObject((previous - "action" - "token") + ("kind" to mode)).toString()
-        runCatching { importJson(source, locked = mode) }.onFailure {
+        runCatching { importJson(context, source, locked = mode) }.onFailure {
             // Keep the host's data editable even when a legacy list exceeds today's limits.
             rejectedSource = source
             editingJson = source
@@ -86,20 +87,20 @@ class BuilderState {
 
     internal fun rules() = BuilderRules(mode, draft())
     fun buildConfiguration(): IslandConfiguration = rules().payload()
-    internal fun errors(rules: BuilderRules = rules()): List<String> = buildList {
-        addAll(rules.errors())
-        if (rules.surface && buttons.any { it.label.isBlank() }) add(localizedText("Uzupełnij etykiety przycisków", "Enter button labels"))
-        if (rules.surface && rows.any { it.label.isBlank() }) add(localizedText("Uzupełnij etykiety wierszy", "Enter row labels"))
+    internal fun errors(context: Context, rules: BuilderRules = rules()): List<String> = buildList {
+        addAll(rules.errors(context))
+        if (rules.surface && buttons.any { it.label.isBlank() }) add(context.getString(R.string.inline_enter_button_labels_94db1118))
+        if (rules.surface && rows.any { it.label.isBlank() }) add(context.getString(R.string.inline_enter_row_labels_f4c628a6))
     }
     internal fun json(configuration: IslandConfiguration = buildConfiguration()) = BuilderJson.encode(configuration, original)
 
-    internal fun importJson(text: String, locked: String? = null, command: String? = null, acceptUnknown: Boolean = false) {
+    internal fun importJson(context: Context, text: String, locked: String? = null, command: String? = null, acceptUnknown: Boolean = false) {
         val jsonObject = BuilderJson.parse(text)
         val importedValues = parseConfiguration(jsonObject).toMutableMap()
-        val newMode = BuilderJson.mode(importedValues)
+        val newMode = BuilderJson.mode(context, importedValues)
         if (newMode == "action" && !importedValues.stringValue("action").dynamic()) importedValues["action"] = importedValues.stringValue("action").trim().lowercase()
         require((locked == null || locked == newMode) && (command == null || command == importedValues["action"])) {
-            localizedText("JSON nie pasuje do tego bloku Taskera.", "JSON does not match this Tasker block.")
+            context.getString(R.string.inline_json_does_not_match_this_tas_eb09e0f2)
         }
         if (newMode != "action") importedValues.remove("kind")
         if (newMode == "brief") importedValues.normalizeBriefTap()
@@ -107,7 +108,7 @@ class BuilderState {
         val unknown = (importedValues.keys - rules.fields.keys).toMutableList()
         BuilderJson.cleanLists(importedValues, unknown, "")
         require(acceptUnknown || unknown.isEmpty()) {
-            localizedText("Nieobsługiwane pola", "Unsupported fields") + " · " + unknown.joinToString()
+            context.getString(R.string.inline_unsupported_fields_8f387403) + " · " + unknown.joinToString()
         }
         val parsedButtons = SurfaceButton.parse(importedValues.stringValue("exp_buttons"))
         val parsedRows = pairs(importedValues.stringValue("exp_rows"), "label", "value")
@@ -127,20 +128,20 @@ class BuilderState {
         }
     }
 
-    fun load(text: String): String = try {
-        importJson(text, acceptUnknown = true)
-        if (unsupported.isEmpty()) localizedText("Wczytano.", "Loaded.") else
-            localizedText("Pominięto pola", "Skipped fields") + " · " + unsupported.joinToString()
+    fun load(context: Context, text: String): String = try {
+        importJson(context, text, acceptUnknown = true)
+        if (unsupported.isEmpty()) context.getString(R.string.inline_loaded_b73f304a) else
+            context.getString(R.string.inline_skipped_fields_5f56df1f) + " · " + unsupported.joinToString()
     } catch (exception: Exception) {
-        localizedText("Błędny JSON: ${exception.message}", "Invalid JSON: ${exception.message}")
+        context.getString(R.string.inline_invalid_json_1_s_af89acca, exception.message)
     }
 
 }
 
-internal fun BuilderState.events(allowOpen: Boolean, rules: BuilderRules = rules()): List<String> {
+internal fun BuilderState.events(context: Context, allowOpen: Boolean, rules: BuilderRules = rules()): List<String> {
     if (mode == "action") return emptyList()
     if (mode == "option") return buildList {
-        add(localizedText("option · %id = klucz opcji, %value = true/false", "option · %id = option key, %value = true/false"))
+        add(context.getString(R.string.inline_option_id_option_key_value_t_2d0d3de5))
         if ("callback" in Gestures.tokens(rules.payload().stringValue("on_expire"), allowOpen)) add("expire")
     }
     val payload = rules.payload()
@@ -150,10 +151,10 @@ internal fun BuilderState.events(allowOpen: Boolean, rules: BuilderRules = rules
     val callbackEvents = mutableListOf<String>()
     if (mode == "item") {
         if (fires("tap", if (expandable) "default" else "callback")) callbackEvents += "tap"
-        if (fires("long_press", "callback")) callbackEvents += localizedText("long (nie dojdzie, jeśli w Essentials przypisano akcję long press)", "long (unavailable if Essentials overrides long press)")
+        if (fires("long_press", "callback")) callbackEvents += context.getString(R.string.inline_long_unavailable_if_essentia_003c8b1c)
         if (fires("on_open", "callback")) callbackEvents += "open"
     }
-    if (mode == "brief" && payload.hasBriefPage() && callback(payload.briefTap())) callbackEvents += localizedText("tap · po otwarciu strony karty", "tap · when the card page opens")
+    if (mode == "brief" && payload.hasBriefPage() && callback(payload.briefTap())) callbackEvents += context.getString(R.string.inline_tap_when_the_card_page_opens_cb44317a)
     val hasSurface = when (mode) {
         "brief" -> payload.hasBriefPage()
         "item" -> expandable
@@ -161,12 +162,12 @@ internal fun BuilderState.events(allowOpen: Boolean, rules: BuilderRules = rules
     }
     if (hasSurface) {
         if (fires("expanded_tap", "callback")) callbackEvents += "expanded_tap"
-        if (payload.containsKey("exp_input") && fires("input_action", "callback")) callbackEvents += localizedText("input: %value = wpisany tekst", "input: %value = entered text")
+        if (payload.containsKey("exp_input") && fires("input_action", "callback")) callbackEvents += context.getString(R.string.inline_input_value_entered_text_653cec3f)
         buttons.filter { it.label.isNotBlank() && callback(it.actions) }.forEach {
-            callbackEvents += "button · ${it.label} · %id = ${it.identifier.ifBlank { localizedText("(puste)", "(empty)") }}" +
+            callbackEvents += "button · ${it.label} · %id = ${it.identifier.ifBlank { context.getString(R.string.inline_empty_cbd61297) }}" +
                 if (it.value.isNotBlank()) " · %value = ${it.value}" else ""
         }
-        if (payload.expandedPages().orEmpty().size > 1 && fires("on_page")) callbackEvents += localizedText("page · %value = numer strony", "page · %value = page number")
+        if (payload.expandedPages().orEmpty().size > 1 && fires("on_page")) callbackEvents += context.getString(R.string.inline_page_value_page_number_5ecf6eb0)
         if (fires("on_shown")) callbackEvents += "shown"
         if (fires("on_hidden")) callbackEvents += "hidden"
     }
@@ -177,90 +178,90 @@ internal fun BuilderState.events(allowOpen: Boolean, rules: BuilderRules = rules
     return callbackEvents
 }
 
-internal fun BuilderState.warnings(allowOpen: Boolean, rules: BuilderRules = rules()): List<String> {
+internal fun BuilderState.warnings(context: Context, allowOpen: Boolean, rules: BuilderRules = rules()): List<String> {
     val payload = rules.payload()
     val warnings = mutableListOf<String>()
     val inactive = rules.inputKeys - payload.keys
-    if (inactive.isNotEmpty()) warnings += localizedText("Nieaktywne", "Inactive") + " · " + inactive.joinToString()
+    if (inactive.isNotEmpty()) warnings += context.getString(R.string.inline_inactive_103a54ac) + " · " + inactive.joinToString()
     val dynamic = payload.filterValues { it.dynamic() }.keys
-    if (dynamic.isNotEmpty()) warnings += localizedText("Zależne od zmiennych Taskera", "Conditional on Tasker variables") + " · " + dynamic.joinToString()
-    if ("priority" in payload || "priority_override" in payload) warnings += localizedText("Kolejność (11–100)", "Order (11–100)") + " · priority_override → Essentials → priority"
+    if (dynamic.isNotEmpty()) warnings += context.getString(R.string.inline_conditional_on_tasker_variab_a56aa58f) + " · " + dynamic.joinToString()
+    if ("priority" in payload || "priority_override" in payload) warnings += context.getString(R.string.inline_order_11_100_92661a95) + " · priority_override → Essentials → priority"
     if (mode == "brief" && payload.hasBriefPage() && Gestures.tokens(payload.briefTap(), true).any { it in setOf("remove","clear","dismiss","collapse") })
-        warnings += localizedText("Akcja zamknie stronę zaraz po otwarciu.", "This action closes the page as soon as it opens.")
-    fun tooLong(fieldName: String, maximumLength: Int) { if ((payload[fieldName] ?: "").length > maximumLength) warnings += localizedText("$fieldName: max $maximumLength znaków, host przytnie resztę.", "$fieldName: maximum $maximumLength characters. The host truncates longer text.") }
+        warnings += context.getString(R.string.inline_this_action_closes_the_page_8835fa87)
+    fun tooLong(fieldName: String, maximumLength: Int) { if ((payload[fieldName] ?: "").length > maximumLength) warnings += context.getString(R.string.inline_1_s_maximum_2_s_characters_t_c77206b1, fieldName, maximumLength) }
 
     fun checkActions(key: String, value: String) {
         val tokens = Gestures.tokens(value, true)
         val ignored = tokens.filter { it !in rules.actions(key) && !it.startsWith("expand:") && !it.dynamic() }
-        if (ignored.isNotEmpty()) warnings += "$key · " + localizedText("Bez efektu", "No effect") + " · " + ignored.joinToString()
+        if (ignored.isNotEmpty()) warnings += "$key · " + context.getString(R.string.inline_no_effect_a38d35e3) + " · " + ignored.joinToString()
         if (tokens.size > 1 && tokens.any { it == "ignore" || it == "default" }) {
-            warnings += "$key · " + localizedText("Sprawdź kolejność akcji", "Review action order") + " · " + tokens.joinToString(" → ")
+            warnings += "$key · " + context.getString(R.string.inline_review_action_order_58d95e93) + " · " + tokens.joinToString(" → ")
         }
     }
     rules.fields.values.filter { it.type == BuilderFieldType.GESTURE && it.key in payload }.forEach { checkActions(it.key, payload.stringValue(it.key)) }
     if ("exp_buttons" in payload) buttons.forEach { checkActions("button", it.actions) }
     if (mode == "action") {
-        if (payload["action"].isNullOrBlank()) warnings += localizedText("Wybierz akcję.", "Choose an action.")
+        if (payload["action"].isNullOrBlank()) warnings += context.getString(R.string.inline_choose_an_action_02302009)
         else if (payload["action"] == "batch") {
-            if (!payload.stringValue("entries").dynamic() && runCatching { IslandEntries.batch(payload, 0) { emptyList() } }.isFailure)
-                warnings += localizedText("entries musi zawierać od 1 do 23 prawidłowych konfiguracji wpisów.", "entries must contain 1 to 23 valid configurations.")
+            if (!payload.stringValue("entries").dynamic() && runCatching { IslandEntries.batch(context, payload, 0) { emptyList() } }.isFailure)
+                warnings += context.getString(R.string.inline_entries_must_contain_1_to_23_5c6b8cb5)
         } else if ((payload["action"] ?: "") != "clear" && (payload["action"] ?: "") != "republish" && payload["key"].isNullOrBlank())
-            warnings += localizedText("Bez key akcja dotyczy elementu „default”.", "Without key the action targets default.")
+            warnings += context.getString(R.string.inline_without_key_the_action_targe_ecd5e264)
         return warnings
     }
-    if (payload["key"].isNullOrBlank()) warnings += localizedText("Brak key: użyty zostanie „default”, a każdy kolejny element nadpisze poprzedni.", "Missing key. Each new item will overwrite default.")
-    runCatching { IslandEntries.validateKey(mode, IslandEntries.targetKey(payload)) }
+    if (payload["key"].isNullOrBlank()) warnings += context.getString(R.string.inline_missing_key_each_new_item_wi_05645e4d)
+    runCatching { IslandEntries.validateKey(context, mode, IslandEntries.targetKey(payload)) }
         .onFailure { warnings += it.message.orEmpty() }
-    if ((payload["key"] ?: "").length > 40) warnings += localizedText("key: max 40 znaków, reszta zostanie obcięta.", "key is limited to 40 characters. Longer keys are truncated.")
+    if ((payload["key"] ?: "").length > 40) warnings += context.getString(R.string.inline_key_is_limited_to_40_charact_2854d2cd)
 
     tooLong("text", 32); tooLong("text2", 32); tooLong("line_start", 120); tooLong("line_end", 120)
     tooLong("subtitle", 120); tooLong("trailing_text", 16)
     if (mode == "brief") tooLong("title", 32)
     if (mode == "option") tooLong("title", 48)
 
-    payload.integerOrNull("exp_progress")?.let { if (it !in 0..100) warnings += localizedText("exp_progress: poza 0 do 100 zostanie przycięte.", "exp_progress will be limited to 0–100.") }
-    payload.integerOrNull("expanded_timeout_s")?.let { if (it !in 0..86400) warnings += localizedText("expanded_timeout_s: dozwolone 0 do 86400 sekund.", "expanded_timeout_s must be between 0 and 86400 seconds.") }
+    payload.integerOrNull("exp_progress")?.let { if (it !in 0..100) warnings += context.getString(R.string.inline_exp_progress_will_be_limited_713fcb16) }
+    payload.integerOrNull("expanded_timeout_s")?.let { if (it !in 0..86400) warnings += context.getString(R.string.inline_expanded_timeout_s_must_be_b_249a65b7) }
     if (payload.integerOrNull("expanded_timeout_s")?.let { it > 0 } == true && !payload.hasExpanded())
-        warnings += localizedText("expanded_timeout_s wymaga widoku rozwiniętego.", "expanded_timeout_s requires an expanded view.")
+        warnings += context.getString(R.string.inline_expanded_timeout_s_requires_84f3daa1)
     if (payload.integerOrNull("expanded_timeout_s") == 0 && payload.stringValue("on_timeout").isNotBlank())
-        warnings += localizedText("on_timeout nie wykona się, gdy expanded_timeout_s wynosi 0.", "on_timeout will not run when expanded_timeout_s is 0.")
+        warnings += context.getString(R.string.inline_on_timeout_will_not_run_when_27b13b88)
     payload.integerOrNull("exp_height")?.let {
         val range = if (mode == "attach") 40..240 else 80..640
-        if (it !in range) warnings += localizedText("exp_height: dozwolone ${range.first} do ${range.last} dp, inne wartości zostaną przycięte.", "exp_height must be ${range.first}–${range.last} dp. Other values will be clamped.")
+        if (it !in range) warnings += context.getString(R.string.inline_exp_height_must_be_1_s_2_s_d_b54aa468, range.first, range.last)
     }
-    payload.integerOrNull("page_height")?.let { if (it !in 80..640) warnings += localizedText("page_height zostanie ograniczone do 80–640 dp.", "page_height will be limited to 80–640 dp.") }
+    payload.integerOrNull("page_height")?.let { if (it !in 80..640) warnings += context.getString(R.string.inline_page_height_will_be_limited_b86464b6) }
     if (mode == "item" && payload.stringValue("compact_cells").isNotBlank() && payload.compactCellConfigurations() == null)
-        warnings += localizedText("compact_cells wymaga listy JSON z jedną lub dwiema komórkami i unikalnymi kluczami. Użyty zostanie zwykły układ.", "compact_cells requires a JSON list of one or two cells with unique keys. Using the standard layout.")
+        warnings += context.getString(R.string.inline_compact_cells_requires_a_jso_a214bca0)
     if (mode == "item" && payload.compactCellConfigurations() == null && payload.stringValue("icon_b64").ifBlank { payload.stringValue("emoji") }.isNotBlank() && payload.stringValue("text").isNotBlank() && payload.stringValue("text2").isNotBlank())
-        warnings += localizedText("W pigułce mieszczą się dwie komórki. Ikona i text mają pierwszeństwo przed text2.", "A pill fits two cells. The icon and text take priority over text2.")
+        warnings += context.getString(R.string.inline_a_pill_fits_two_cells_the_ic_85d1fcef)
     if (mode == "brief" && payload.hasBriefPage() && payload.briefTap().contains("collapse", true) && buttons.isNotEmpty())
-        warnings += localizedText("Karta zwija się zaraz po kliknięciu. Aby używać przycisków, ustaw dla brief_tap samo callback lub default.", "The card collapses on tap. For buttons use callback alone or default for brief_tap.")
-    if (payload["priority_override"] != null) warnings += localizedText("Priorytet: mniejsza liczba = ważniejszy element.", "Priority: lower numbers have higher priority.")
+        warnings += context.getString(R.string.inline_the_card_collapses_on_tap_fo_d6c58147)
+    if (payload["priority_override"] != null) warnings += context.getString(R.string.inline_priority_lower_numbers_have_f6b39b66)
     if (payload.booleanValue("peek") && payload.booleanValue("expand"))
-        warnings += localizedText("peek i expand naraz: peek zostanie pominięty.", "With both peek and expand, peek is ignored.")
+        warnings += context.getString(R.string.inline_with_both_peek_and_expand_pe_f18a199c)
     if (mode == "item" && payload.booleanValue("expand") && !payload.hasExpanded())
-        warnings += localizedText("expand wymaga widoku rozwiniętego (dodaj np. exp_title).", "expand requires an expanded view (e.g. add exp_title).")
-    if (payload.booleanValue("merge")) warnings += localizedText("merge: zmieni tylko podane pola istniejącego elementu o tym key.", "merge updates only supplied fields for this key.")
-    if (buttons.any { it.label.isNotBlank() && it.actions.isBlank() }) warnings += localizedText("Przycisk bez akcji nie wykona polecenia. Wybierz callback, aby wysłać zdarzenie.", "A button without actions does nothing. Select callback to send an event.")
+        warnings += context.getString(R.string.inline_expand_requires_an_expanded_90862851)
+    if (payload.booleanValue("merge")) warnings += context.getString(R.string.inline_merge_updates_only_supplied_b342f200)
+    if (buttons.any { it.label.isNotBlank() && it.actions.isBlank() }) warnings += context.getString(R.string.inline_a_button_without_actions_doe_70658b93)
     listOf("accent", "exp_bg", "exp_text_color").forEach { key ->
         payload[key]?.let { value ->
             if (!value.dynamic() && parseColorValue(value) == null && !(key == "exp_bg" && value.equals("host", true))) {
-                warnings += localizedText("$key: zły kolor „$value”.", "$key: invalid color “$value”.")
+                warnings += context.getString(R.string.inline_1_s_invalid_color_2_s_ef67e49c, key, value)
             }
         }
     }
     if (payload.stringValue("exp_pages").isNotBlank() && payload.expandedPages() == null)
-        warnings += localizedText("exp_pages wymaga listy JSON zawierającej od 1 do 8 stron z polami treści.", "exp_pages requires a JSON list of 1 to 8 pages with content fields.")
+        warnings += context.getString(R.string.inline_exp_pages_requires_a_json_li_2f076d5e)
     listOf("icon_b64", "line_icon_b64", "trailing_icon_b64", "exp_image_b64").forEach { fieldName ->
-        if ((payload[fieldName] ?: "").length > 300_000) warnings += localizedText("$fieldName: bardzo duży Base64. Broadcast ma limit ok. 1 MB, zmniejsz obraz.", "$fieldName: large Base64 data. Reduce the image to fit the broadcast limit of about 1 MB.")
+        if ((payload[fieldName] ?: "").length > 300_000) warnings += context.getString(R.string.inline_1_s_large_base64_data_reduce_793674a4, fieldName)
     }
     if (payload.booleanValue("dismissible") && "remove" !in Gestures.tokens(payload.stringValue("on_dismiss"), allowOpen)) {
-        warnings += localizedText("dismissible: element pozostanie zapisany po zamknięciu gestem, chyba że dodasz remove do on_dismiss.", "dismissible: swiping keeps the saved item unless on_dismiss includes remove.")
+        warnings += context.getString(R.string.inline_dismissible_swiping_keeps_th_d040e6d7)
     }
-    if (mode == "attach") warnings += localizedText("Host pokazuje jeden dodatek, nowy zastępuje poprzedni.", "The host shows one attachment. A new one replaces it.")
-    if (mode == "brief" && payload["page"]?.lowercase() == "false") warnings += localizedText("page:false: tap w kartę nic nie robi i Tasker się o nim nie dowie.", "page:false disables card taps and tap events in Tasker.")
+    if (mode == "attach") warnings += context.getString(R.string.inline_the_host_shows_one_attachmen_01a6e5f6)
+    if (mode == "brief" && payload["page"]?.lowercase() == "false") warnings += context.getString(R.string.inline_page_false_disables_card_tap_67e3b831)
     val actionFields = GROUPS.flatMap { it.fields }.filter { it.type == BuilderFieldType.GESTURE }.map { payload.stringValue(it.key) }
     if (!allowOpen && (actionFields + buttons.map { it.actions }).any { "open_app" in Gestures.tokens(it, true) })
-        warnings += localizedText("open_app zamieni się w callback, dopóki bezpiecznik w zakładce Ustawienia jest wyłączony.", "open_app falls back to callback until enabled in Settings.")
+        warnings += context.getString(R.string.inline_open_app_falls_back_to_callb_cbf1e6f1)
     return warnings
 }

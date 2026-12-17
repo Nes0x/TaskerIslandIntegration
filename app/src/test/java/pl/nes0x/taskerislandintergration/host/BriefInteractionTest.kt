@@ -548,8 +548,8 @@ class BriefInteractionTest {
             IslandBridge.handle(application, mapOf("action" to "clear"))
             for ((block, json) in examples) {
                 val state = BuilderState()
-                state.importJson(json, block.operation)
-                assertTrue(state.errors().isEmpty())
+                state.importJson(application, json, block.operation)
+                assertTrue(state.errors(application).isEmpty())
                 if (plugin) {
                     val intent = PluginProtocol.createConfigurationIntent(application, block, state.buildConfiguration())
                     PluginProtocol.execute(application, intent.setAction(TaskerPluginConstants.ACTION_FIRE_SETTING))

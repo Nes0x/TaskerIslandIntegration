@@ -23,6 +23,8 @@ class UpdateNotificationsTest {
         assertTrue(UpdateNotifications.scheduled(context))
         UpdateNotifications.notifyOnce(context, "2.0")
         val notification = manager.activeNotifications.single().notification
+        assertEquals(context.getString(R.string.update_notification_title, "2.0"), notification.extras.getString("android.title"))
+        assertEquals(context.getString(R.string.update_notification_text), notification.extras.getString("android.text"))
         assertEquals("https://github.com/Nes0x/TaskerIslandIntegration/releases/tag/v2.0",
             shadowOf(notification.contentIntent).savedIntent.dataString)
         manager.cancelAll()

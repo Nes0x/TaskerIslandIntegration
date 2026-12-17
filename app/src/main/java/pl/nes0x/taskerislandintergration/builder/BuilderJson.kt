@@ -41,7 +41,8 @@ internal object BuilderJson {
         return result
     }
 
-    fun mode(configuration: IslandConfiguration) = if (configuration.stringValue("action").isNotBlank()) "action" else IslandEntries.targetKind(configuration)
+    fun mode(context: android.content.Context, configuration: IslandConfiguration) =
+        if (configuration.stringValue("action").isNotBlank()) "action" else IslandEntries.targetKind(context, configuration)
 
     private val members = mapOf(
         "exp_buttons" to setOf("label", "id", "value", "actions"),

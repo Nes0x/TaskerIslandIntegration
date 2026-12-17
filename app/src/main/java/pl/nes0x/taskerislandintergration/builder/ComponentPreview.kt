@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -24,7 +25,7 @@ internal fun ComponentPreview(mode: String, configuration: IslandConfiguration, 
         Text(configuration.stringValue("action") + " · " + configuration.stringValue("key"))
         return
     }
-    Text(localizedText("Symulacja przybliżona", "Approximate simulation"), style = MaterialTheme.typography.labelSmall)
+    Text(stringResource(R.string.preview_approximate), style = MaterialTheme.typography.labelSmall)
     val title = configuration.stringValue("title").ifBlank { configuration.stringValue("text") }
     Card {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

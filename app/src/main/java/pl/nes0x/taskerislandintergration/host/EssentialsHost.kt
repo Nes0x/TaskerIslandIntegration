@@ -15,17 +15,14 @@ internal data class EssentialsHost(val publisher: Publisher, val version: String
 
     fun compatible(item: IslandConfiguration): IslandConfiguration = if (extended) item else item - extendedFields
 
-    fun description(): String {
+    fun description(context: Context): String {
         val name = when (publisher) {
-            Publisher.ORIGINAL -> localizedText("Oryginalny Essentials", "Original Essentials")
+            Publisher.ORIGINAL -> context.getString(R.string.essentials_original)
             Publisher.NES0X -> "Essentials · Nes0x"
-            Publisher.UNKNOWN -> localizedText("Nierozpoznany podpis hosta", "Unrecognized host signature")
-            Publisher.ABSENT -> return localizedText("Nie znaleziono Essentials.", "Essentials not found.")
+            Publisher.UNKNOWN -> context.getString(R.string.essentials_unknown_publisher)
+            Publisher.ABSENT -> return context.getString(R.string.essentials_not_found)
         }
-        val support = if (extended) localizedText("Czas rozwinięcia i akcje po zamknięciu gestem są dostępne.",
-            "Expansion timer and swipe dismissal actions are available.")
-        else localizedText("Czas rozwinięcia i akcje po zamknięciu gestem wymagają forka Nes0x od wersji 22.1-beta.3.",
-            "Expansion timer and swipe dismissal actions require the Nes0x fork starting with 22.1-beta.3.")
+        val support = context.getString(if (extended) R.string.essentials_extended_supported else R.string.essentials_extended_unsupported)
         return "$name $version\n$support"
     }
 

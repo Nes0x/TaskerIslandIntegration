@@ -16,7 +16,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
-private val builderSteps get() = listOf(localizedText("Podstawy", "Basics"), localizedText("Opcje", "Options"), localizedText("Eksport", "Export"))
+private val builderSteps = listOf(R.string.inline_basics_779f6fda, R.string.inline_options_783f05fb, R.string.inline_export_b1c93ae4)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -31,7 +31,7 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
     val draft = rules.payload()
     val host = IslandBridge.essentials
     val configuration = if (builderState.mode == "item" && !builderState.portable) host.compatible(draft) else draft
-    val errors = builderState.errors(rules)
+    val errors = builderState.errors(context, rules)
     val canTest = errors.isEmpty() && builderState.unsupported.isEmpty() && configuration.values.none { it.dynamic() } &&
         (builderState.mode != "attach" || IslandBridge.previewHostInfo?.supportsAttachments == true)
     val configurationJson by lazy(LazyThreadSafetyMode.NONE) { builderState.json(configuration) }
@@ -42,9 +42,9 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
     val nextStep = steps.getOrNull(steps.indexOf(builderState.step) + 1)
     val stepPosition = steps.indexOf(builderState.step).coerceAtLeast(0)
     val nextLabel = when (nextStep) {
-        1 -> localizedText("Dalej: opcje", "Next: options")
-        2 -> localizedText("Dalej: eksport", "Next: export")
-        else -> if (onSave != null) localizedText("Zapisz w Taskerze", "Save in Tasker") else localizedText("Kopiuj do Taskera", "Copy for Tasker")
+        1 -> context.getString(R.string.inline_next_options_3f640b78)
+        2 -> context.getString(R.string.inline_next_export_040f0665)
+        else -> if (onSave != null) context.getString(R.string.inline_save_in_tasker_c1017bcf) else context.getString(R.string.inline_copy_for_tasker_6c1fd501)
     }
     val scroll = rememberScrollState()
 
@@ -68,17 +68,17 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
         val text = if (extra) "json:$compact" else configurationJson.toString(2).replace("\\/", "/")
         scope.launch {
             clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("Tasker Island Integration", text)))
-            notify(if (extra) localizedText("Skopiowano Extra do Taskera.", "Tasker Extra copied.") else localizedText("Skopiowano JSON.", "JSON copied."))
+            notify(if (extra) context.getString(R.string.inline_tasker_extra_copied_7bd412db) else context.getString(R.string.inline_json_copied_4e2e2521))
         }
     }
 
     fun sendTest() {
         notify(runCatching {
             IslandBridge.handle(context, configuration)
-            if (IslandBridge.connected) localizedText("Przekazano do Essentials.", "Sent to Essentials.")
-            else if (builderState.mode != "action") localizedText("Zapisano. Element pojawi się po połączeniu z Essentials.", "Saved. The item will appear when Essentials connects.")
-            else localizedText("Essentials jest rozłączone.", "Essentials is disconnected.")
-        }.getOrElse { localizedText("Błąd: ${it.message}", "Error: ${it.message}") })
+            if (IslandBridge.connected) context.getString(R.string.inline_sent_to_essentials_3affa083)
+            else if (builderState.mode != "action") context.getString(R.string.inline_saved_the_item_will_appear_w_2801a4af)
+            else context.getString(R.string.inline_essentials_is_disconnected_8c6325c5)
+        }.getOrElse { context.getString(R.string.inline_error_1_s_68a9ad92, it.message) })
     }
 
     Scaffold(
@@ -92,7 +92,7 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    if (previousStep != null) TextButton(onClick = { goTo(previousStep) }) { Text(localizedText("Wstecz", "Back")) }
+                    if (previousStep != null) TextButton(onClick = { goTo(previousStep) }) { Text(context.getString(R.string.inline_back_bd6aff21)) }
                     Button(
                         modifier = Modifier.weight(1f).heightIn(min = 52.dp),
                         enabled = builderState.step != 2 || canExport,
@@ -114,7 +114,7 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
-                    localizedText("Krok ${stepPosition + 1} z ${steps.size} · ${builderSteps[builderState.step]}", "Step ${stepPosition + 1} of ${steps.size} · ${builderSteps[builderState.step]}"),
+                    context.getString(R.string.inline_step_1_s_of_2_s_3_s_fcf6c614, stepPosition + 1, steps.size, context.getString(builderSteps[builderState.step])),
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -124,12 +124,12 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                             onClick = { goTo(step) },
                             modifier = Modifier.weight(1f),
                             contentPadding = PaddingValues(horizontal = 4.dp),
-                        ) { Text(builderSteps[step], style = MaterialTheme.typography.labelMedium) }
+                        ) { Text(context.getString(builderSteps[step]), style = MaterialTheme.typography.labelMedium) }
                         else TextButton(
                             onClick = { goTo(step) },
                             modifier = Modifier.weight(1f),
                             contentPadding = PaddingValues(horizontal = 4.dp),
-                        ) { Text(builderSteps[step], style = MaterialTheme.typography.labelMedium) }
+                        ) { Text(context.getString(builderSteps[step]), style = MaterialTheme.typography.labelMedium) }
                     }
                 }
             }
@@ -138,22 +138,21 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                 verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 12.dp else 20.dp),
             ) {
                 if (builderState.mode == "attach" && IslandBridge.previewHostInfo?.supportsAttachments != true) {
-                    Text(localizedText("Nie udało się potwierdzić, czy Twoja wersja Essentials obsługuje dodatki audio.", "Audio attachment support is unconfirmed."))
+                    Text(context.getString(R.string.inline_audio_attachment_support_is_0f6d03ef))
                 }
                 if (!builderState.portable && !host.extended && builderState.mode == "item" && draft.keys.any { it in extendedFields }) {
-                    Text(localizedText("Twoja wersja Essentials nie obsługuje części ustawień. Pominiemy je podczas testu i eksportu, ale zachowamy w kreatorze.",
-                        "Export and test skip unsupported fields. The original values remain in the form."))
+                    Text(context.getString(R.string.inline_export_and_test_skip_unsuppo_911281cb))
                 }
                 if (builderState.unsupported.isNotEmpty()) {
-                    Text(localizedText("Nieobsługiwane pola", "Unsupported fields") + " · " + builderState.unsupported.joinToString())
+                    Text(context.getString(R.string.inline_unsupported_fields_8f387403) + " · " + builderState.unsupported.joinToString())
                     if (builderState.rejectedSource != null) {
-                        TextButton(onClick = { dialog = "import" }) { Text(localizedText("Popraw JSON", "Correct JSON")) }
+                        TextButton(onClick = { dialog = "import" }) { Text(context.getString(R.string.inline_correct_json_03f12043)) }
                     } else {
-                        TextButton(onClick = builderState::acknowledgeUnknown) { Text(localizedText("Pomiń te pola", "Skip these fields")) }
+                        TextButton(onClick = builderState::acknowledgeUnknown) { Text(context.getString(R.string.inline_skip_these_fields_46bfbaba)) }
                     }
                 }
                 errors.forEach { error ->
-                    val prefix = localizedText("Sprawdź pole ", "Check field ")
+                    val prefix = context.getString(R.string.inline_check_field_24c2788a)
                     val label = if (error.startsWith(prefix)) rules.fields[error.removePrefix(prefix)]?.label else null
                     Text(if (label != null) prefix + label else error, color = MaterialTheme.colorScheme.error)
                 }
@@ -165,7 +164,7 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                     }
                 }
                 if (builderState.step != 2) {
-                    ExpandablePanel(localizedText("Podgląd elementu", "Live preview · approximate")) {
+                    ExpandablePanel(context.getString(R.string.inline_live_preview_approximate_bcee1a01)) {
                         ComponentPreview(builderState.mode, configuration, true)
                     }
                 }
@@ -175,19 +174,19 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
 
     if (dialog.startsWith("mode/")) AlertDialog(
         onDismissRequest = { dialog = "" },
-        title = { Text(localizedText("Zmienić rodzaj elementu?", "Change type?")) },
-        text = { Text(localizedText("Niezapisane zmiany zostaną utracone.", "Unsaved changes will be lost.")) },
+        title = { Text(context.getString(R.string.inline_change_type_76b6f152)) },
+        text = { Text(context.getString(R.string.inline_unsaved_changes_will_be_lost_b7b9e089)) },
         confirmButton = { Button(onClick = { builderState.reset(dialog.substringAfter("/")); dialog = "" }) {
-            Text(localizedText("Zmień", "Change"))
+            Text(context.getString(R.string.inline_change_de2d4f3d))
         } },
-        dismissButton = { TextButton(onClick = { dialog = "" }) { Text(localizedText("Anuluj", "Cancel")) } },
+        dismissButton = { TextButton(onClick = { dialog = "" }) { Text(context.getString(R.string.inline_cancel_369629f8)) } },
     )
     when (dialog) {
         "library" -> LibraryDialog(builderState, locked, command) { dialog = "" }
         "import" -> JsonDialog(builderState, locked, command) { builderState.editingJson = null; dialog = "" }
         "templates" -> TemplateDialog(onDismiss = { dialog = "" }) {
-            builderState.load(it).also { result ->
-                if (!result.startsWith(localizedText("Błędny JSON", "Invalid JSON"))) {
+            builderState.load(context, it).also { result ->
+                if (!result.startsWith(context.getString(R.string.inline_invalid_json_959b6058))) {
                     dialog = ""
                     goTo(0)
                     notify(result)
@@ -196,14 +195,14 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
         }
         "reset", "confirm" -> AlertDialog(
             onDismissRequest = { dialog = "" },
-            title = { Text(if (dialog == "reset") localizedText("Wyczyścić formularz?", "Clear the form?") else localizedText("Wykonać w Essentials?", "Run in Essentials?")) },
-            text = { Text(if (dialog == "reset") localizedText("Wpisane dane w kreatorze zostaną usunięte.", "This will discard the values entered in the builder.") else localizedText("Test wykona konfigurację w Essentials. Może zmienić lub usunąć zapisane elementy i wywołać akcje. Polecenie usunięcia wszystkich elementów bez wybranego rodzaju obejmuje całą wyspę.", "This live test can replace or delete saved entries and trigger actions. clear without a type deletes everything.") + "\n" + compact.take(350)) },
-            dismissButton = { TextButton(onClick = { dialog = "" }) { Text(localizedText("Anuluj", "Cancel")) } },
+            title = { Text(if (dialog == "reset") context.getString(R.string.inline_clear_the_form_a14da88f) else context.getString(R.string.inline_run_in_essentials_b2510276)) },
+            text = { Text(if (dialog == "reset") context.getString(R.string.inline_this_will_discard_the_values_00fc9f66) else context.getString(R.string.inline_this_live_test_can_replace_o_9a12ad06) + "\n" + compact.take(350)) },
+            dismissButton = { TextButton(onClick = { dialog = "" }) { Text(context.getString(R.string.inline_cancel_369629f8)) } },
             confirmButton = {
                 Button(onClick = {
                     if (dialog == "reset") builderState.reset(builderState.mode) else sendTest()
                     dialog = ""
-                }) { Text(if (dialog == "reset") localizedText("Wyczyść", "Clear") else localizedText("Wyślij polecenie", "Send command")) }
+                }) { Text(if (dialog == "reset") context.getString(R.string.inline_clear_7c4091b8) else context.getString(R.string.inline_send_command_45f75a8d)) }
             },
         )
     }
@@ -212,20 +211,21 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, command: String?, locked: Boolean, onSelect: (String) -> Unit) {
+    val context = LocalContext.current
     if (!locked) {
-        Text(localizedText("Co chcesz utworzyć?", "What would you like to create?"), style = MaterialTheme.typography.titleLarge)
+        Text(context.getString(R.string.inline_what_would_you_like_to_creat_0fafd524), style = MaterialTheme.typography.titleLarge)
         var showModes by remember { mutableStateOf(false) }
         Box(Modifier.fillMaxWidth()) {
             OutlinedButton(onClick = { showModes = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                 BuilderIcon(builderState.mode)
                 Spacer(Modifier.width(12.dp))
-                Text(modeLabel(builderState.mode), Modifier.weight(1f))
+                Text(modeLabelResource(builderState.mode)?.let(context::getString) ?: builderState.mode, Modifier.weight(1f))
                 Text("⌄")
             }
             DropdownMenu(expanded = showModes, onDismissRequest = { showModes = false }) {
                 MODES.forEach { (identifier, name) ->
                     DropdownMenuItem(
-                        text = { Text(name) },
+                        text = { Text(context.getString(name)) },
                         leadingIcon = { BuilderIcon(identifier) },
                         onClick = {
                             showModes = false
@@ -240,43 +240,44 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, comma
     } else {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             BuilderIcon(builderState.mode)
-            Text(modeLabel(builderState.mode), style = MaterialTheme.typography.titleMedium)
+            Text(modeLabelResource(builderState.mode)?.let(context::getString) ?: builderState.mode, style = MaterialTheme.typography.titleMedium)
         }
     }
     Text(modeDescription(builderState.mode), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    if (locked) Text(localizedText("Możesz używać zmiennych Taskera, np. %BATT, aby pokazywać aktualny poziom baterii.", "Fields accept Tasker variables such as %BATT."), style = MaterialTheme.typography.bodySmall)
+    if (locked) Text(context.getString(R.string.inline_fields_accept_tasker_variabl_9c6e5bab), style = MaterialTheme.typography.bodySmall)
     if (!locked) {
         OutlinedButton(onClick = { onSelect("templates") }, modifier = Modifier.fillMaxWidth()) {
-            Text(localizedText("Zacznij od szablonu", "Start with a template"))
+            Text(context.getString(R.string.inline_start_with_a_template_db97a523))
         }
     }
-    ExpandablePanel(localizedText("Więcej sposobów rozpoczęcia", "More ways to start")) {
+    ExpandablePanel(context.getString(R.string.inline_more_ways_to_start_025aa8ea)) {
         OutlinedButton(onClick = { onSelect("library") }, modifier = Modifier.fillMaxWidth()) {
-            Text(localizedText("Biblioteka", "Library"))
+            Text(context.getString(R.string.inline_library_7fbb546c))
         }
         OutlinedButton(onClick = { onSelect("import") }, modifier = Modifier.fillMaxWidth()) {
-            Text(localizedText("Importuj JSON", "Import JSON"))
+            Text(context.getString(R.string.inline_import_json_8fd15d8a))
         }
     }
     if (command != null) Text(actionLabel(command), style = MaterialTheme.typography.titleMedium)
     HorizontalDivider()
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text(localizedText("Treść i identyfikator", "Content and identifier"), style = MaterialTheme.typography.titleMedium)
+        Text(context.getString(R.string.inline_content_and_identifier_90992c27), style = MaterialTheme.typography.titleMedium)
         rules.schema.basic.filter { (command == null || it.key != "action") && rules.active(it.key) }.forEach { field ->
             key(builderState.mode, field.key) { FieldEditor(field, builderState, rules, quick = true) }
         }
     }
     if (command == null && rules.payload().keys.any { it != "kind" }) {
-        TextButton(onClick = { onSelect("reset") }) { Text(localizedText("Wyczyść formularz", "Clear form")) }
+        TextButton(onClick = { onSelect("reset") }) { Text(context.getString(R.string.inline_clear_form_54b7be48)) }
     }
 }
 
 @Composable
 private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
-    Text(localizedText("Dostosuj konfigurację", "Customize"), style = MaterialTheme.typography.titleLarge)
-    Text(localizedText("Wybierz ustawienia wyglądu i zachowania elementu. Pozostałe możesz zostawić domyślne.", "Open only the sections you need."), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val context = LocalContext.current
+    Text(context.getString(R.string.inline_customize_246d6cec), style = MaterialTheme.typography.titleLarge)
+    Text(context.getString(R.string.inline_open_only_the_sections_you_n_48a5a9ca), color = MaterialTheme.colorScheme.onSurfaceVariant)
     if (builderState.mode == "item" && !IslandBridge.essentials.extended) {
-        FilterChip(builderState.portable, { builderState.portable = !builderState.portable }, { Text(localizedText("Projekt dla Nes0x", "Target Nes0x fork")) })
+        FilterChip(builderState.portable, { builderState.portable = !builderState.portable }, { Text(context.getString(R.string.inline_target_nes0x_fork_0b0ef689)) })
     }
     val switches = when (builderState.mode) {
         "item" -> listOf("expanded", "line_visible", "compact_visible")
@@ -289,7 +290,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
         if (fields.isNotEmpty()) {
             key(builderState.mode, group.title) {
                 ExpandablePanel(
-                    group.title,
+                    context.getString(group.title),
                     initiallyExpanded = group.startOpen && builderState.mode == "action",
                     icon = groupIcon(group),
                 ) {
@@ -299,7 +300,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
         }
     }
     if (builderState.mode == "brief" && rules.surface) {
-        ExpandablePanel(localizedText("Dodatkowe akcje po dotknięciu karty", "Advanced card tap actions"), icon = "gesture") {
+        ExpandablePanel(context.getString(R.string.inline_advanced_card_tap_actions_3978858d), icon = "gesture") {
             ActionEditor(builderState.values["brief_tap"].orEmpty(), rules.actions("brief_tap")) { builderState.setField("brief_tap", it) }
         }
     }
@@ -307,16 +308,17 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
 
 @Composable
 private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, configuration: IslandConfiguration, pretty: String, canExport: Boolean, canTest: Boolean, plugin: Boolean, onJsonCopy: () -> Unit, onTest: () -> Unit) {
+    val context = LocalContext.current
     val allowOpen = IslandStore.allowOpen(LocalContext.current)
-    val warnings = builderState.warnings(allowOpen, rules)
+    val warnings = builderState.warnings(context, allowOpen, rules)
     val extended = builderState.portable || IslandBridge.essentials.extended
-    val events = builderState.events(allowOpen, rules).filter { extended || it !in setOf("timeout", "dismiss") }
-    val pluginEvents = rules.pluginEvents(allowOpen, extended)
+    val events = builderState.events(context, allowOpen, rules).filter { extended || it !in setOf("timeout", "dismiss") }
+    val pluginEvents = rules.pluginEvents(context, allowOpen, extended)
     var previewEvent by remember(builderState.mode) { mutableStateOf("") }
-    Text(localizedText("Sprawdź i wyślij", "Review and send"), style = MaterialTheme.typography.titleLarge)
-    Text("${modeLabel(builderState.mode)} · ${configuration.stringValue("key").ifBlank { "default" }}", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(context.getString(R.string.inline_review_and_send_25a4cfc8), style = MaterialTheme.typography.titleLarge)
+    Text("${modeLabelResource(builderState.mode)?.let(context::getString) ?: builderState.mode} · ${configuration.stringValue("key").ifBlank { "default" }}", color = MaterialTheme.colorScheme.onSurfaceVariant)
     if (builderState.mode in VIEW && rules.surface) {
-        ExpandablePanel(localizedText("Podgląd widoku", "View preview"), initiallyExpanded = true) {
+        ExpandablePanel(context.getString(R.string.inline_view_preview_29c42fe5), initiallyExpanded = true) {
             SurfaceBody(configuration.surfaceKey(builderState.mode), builderState.mode, configuration, info = IslandBridge.previewHostInfo) { gesture, actions, identifier, value ->
                 previewEvent = listOfNotNull(
                     gesture, actions.takeIf { it.isNotBlank() },
@@ -328,16 +330,16 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
         }
     }
     ComponentPreview(builderState.mode, configuration, false)
-    OutlinedButton(onClick = onTest, enabled = canTest, modifier = Modifier.fillMaxWidth()) { Text(localizedText("Wyślij test na wyspę", "Send test to island")) }
+    OutlinedButton(onClick = onTest, enabled = canTest, modifier = Modifier.fillMaxWidth()) { Text(context.getString(R.string.inline_send_test_to_island_4b1a8dbd)) }
     if (warnings.isNotEmpty()) {
-        ExpandablePanel(localizedText("Uwagi (${warnings.size})", "Warnings (${warnings.size})"), initiallyExpanded = true) {
+        ExpandablePanel(context.getString(R.string.inline_warnings_1_s_ccf2942d, warnings.size), initiallyExpanded = true) {
             warnings.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
         }
     }
     if (pluginEvents.isNotEmpty() || events.isNotEmpty()) {
-        ExpandablePanel(localizedText("Zdarzenia do Taskera", "Events sent to Tasker")) {
+        ExpandablePanel(context.getString(R.string.inline_events_sent_to_tasker_48afbac4)) {
             if (pluginEvents.isNotEmpty()) {
-                Text(localizedText("Wtyczka Taskera", "Tasker plugin"), style = MaterialTheme.typography.titleSmall)
+                Text(context.getString(R.string.inline_tasker_plugin_3f4a6469), style = MaterialTheme.typography.titleSmall)
                 Text("%ti_kind · %ti_key · %ti_gesture · %ti_id · %ti_value · %ti_data", style = MaterialTheme.typography.bodySmall)
                 pluginEvents.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
             }
@@ -348,34 +350,41 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
             }
         }
     }
-    ExpandablePanel(localizedText("Szczegóły konfiguracji", "Configuration details")) {
-        Text(IslandBridge.essentials.description(), style = MaterialTheme.typography.bodySmall)
-        Text(localizedText("Aktywne pola", "Active fields") + " · " + (configuration.keys - "token").joinToString(), style = MaterialTheme.typography.bodySmall)
+    ExpandablePanel(context.getString(R.string.inline_configuration_details_6695a488)) {
+        Text(IslandBridge.essentials.description(context), style = MaterialTheme.typography.bodySmall)
+        Text(context.getString(R.string.inline_active_fields_681a355f) + " · " + (configuration.keys - "token").joinToString(), style = MaterialTheme.typography.bodySmall)
     }
-    ExpandablePanel(localizedText("Pokaż JSON", "Show JSON")) {
+    ExpandablePanel(context.getString(R.string.inline_show_json_ab3dcc66)) {
         SelectionContainer { Text(pretty, style = MaterialTheme.typography.bodySmall) }
-        TextButton(onClick = onJsonCopy, enabled = canExport) { Text(localizedText("Kopiuj sam JSON", "Copy JSON only")) }
+        TextButton(onClick = onJsonCopy, enabled = canExport) { Text(context.getString(R.string.inline_copy_json_only_a917d7f1)) }
     }
-    if (!plugin) ExpandablePanel(localizedText("Konfiguracja Taskera", "Set up Tasker")) {
-        Text(localizedText("Dodaj akcję System → Send Intent i wklej skopiowaną linię do pola Extra.", "Add System → Send Intent and paste the copied line into Extra."))
+    if (!plugin) ExpandablePanel(context.getString(R.string.inline_set_up_tasker_df0571ea)) {
+        Text(context.getString(R.string.inline_add_system_send_intent_and_p_8a092722))
         SelectionContainer {
-            Text("Action  pl.nes0x.taskerislandintergration.SEND\nPackage  pl.nes0x.taskerislandintergration\nClass  pl.nes0x.taskerislandintergration.SendReceiver\nTarget  Broadcast Receiver", style = MaterialTheme.typography.bodySmall)
+            val setupDetails = listOf(
+                context.getString(R.string.tasker_setup_action_label) to "pl.nes0x.taskerislandintergration.SEND",
+                context.getString(R.string.tasker_setup_package_label) to "pl.nes0x.taskerislandintergration",
+                context.getString(R.string.tasker_setup_class_label) to "pl.nes0x.taskerislandintergration.SendReceiver",
+                context.getString(R.string.tasker_setup_target_label) to context.getString(R.string.tasker_setup_broadcast_receiver),
+            ).joinToString("\n") { (label, value) -> "$label  $value" }
+            Text(setupDetails, style = MaterialTheme.typography.bodySmall)
         }
     }
 }
 
 @Composable
 private fun TemplateDialog(onDismiss: () -> Unit, onLoad: (String) -> Unit) {
+    val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(localizedText("Szablony", "Templates")) },
+        title = { Text(context.getString(R.string.inline_templates_319428a4)) },
         text = {
             Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
                 PRESETS.forEach { (label, json) ->
-                    TextButton(onClick = { onLoad(json) }, modifier = Modifier.fillMaxWidth()) { Text(label) }
+                    TextButton(onClick = { onLoad(context.getString(json)) }, modifier = Modifier.fillMaxWidth()) { Text(context.getString(label)) }
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(localizedText("Zamknij", "Close")) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(context.getString(R.string.inline_close_573daf18)) } },
     )
 }

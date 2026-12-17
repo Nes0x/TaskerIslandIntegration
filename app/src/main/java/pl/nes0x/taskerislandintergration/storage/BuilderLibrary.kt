@@ -8,6 +8,7 @@ import java.util.UUID
 internal data class Project(val identifier: String, val name: String, val mode: String, val json: String)
 
 internal class BuilderLibrary(context: Context) {
+    private val context = context
     private val preferences = context.getSharedPreferences("builder_projects", Context.MODE_PRIVATE)
 
     fun list(): List<Project> = preferences.all.mapNotNull { (identifier, value) ->
@@ -19,8 +20,8 @@ internal class BuilderLibrary(context: Context) {
 
     fun save(name: String, mode: String, json: String, identifier: String = UUID.randomUUID().toString()): String {
         require(name.isNotBlank())
-        val configuration = parseConfiguration(json)
-        require(BuilderJson.mode(configuration) == mode)
+        val configuration = parseConfiguration(context, json)
+        require(BuilderJson.mode(context, configuration) == mode)
         BuilderJson.checkLists(configuration)
         val record = JSONObject().put("name", name.trim()).put("mode", mode)
             .put("json", JSONObject(json).apply { remove("token") }.toString())

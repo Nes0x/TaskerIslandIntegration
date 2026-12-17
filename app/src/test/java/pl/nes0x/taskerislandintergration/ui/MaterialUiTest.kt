@@ -118,7 +118,7 @@ class MaterialUiTest {
             val clipboard = composeRule.activity.getSystemService(ClipboardManager::class.java)
             val extra = clipboard.primaryClip!!.getItemAt(0).text.toString()
             assertTrue(extra.startsWith("json:"))
-            val exported = parseConfiguration(extra.removePrefix("json:"))
+            val exported = parseConfiguration(composeRule.activity, extra.removePrefix("json:"))
             assertEquals("brief", exported["kind"])
             assertEquals("Dzisiaj", exported["title"])
             assertEquals(listOf("refresh", "done"), SurfaceButton.parse(exported.stringValue("exp_buttons")).map { it.identifier })

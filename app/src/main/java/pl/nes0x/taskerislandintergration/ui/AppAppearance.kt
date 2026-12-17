@@ -10,12 +10,10 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
 import androidx.core.view.WindowCompat
 
-enum class AppTheme(private val polishLabel: String, private val englishLabel: String) {
-    SYSTEM("Systemowy", "System"),
-    LIGHT("Jasny", "Light"),
-    DARK("Ciemny", "Dark");
-
-    val label get() = localizedText(polishLabel, englishLabel)
+enum class AppTheme(@androidx.annotation.StringRes val label: Int) {
+    SYSTEM(R.string.theme_system),
+    LIGHT(R.string.theme_light),
+    DARK(R.string.theme_dark);
 }
 
 // The app and Tasker plugin share their appearance; configured island colors remain independent.

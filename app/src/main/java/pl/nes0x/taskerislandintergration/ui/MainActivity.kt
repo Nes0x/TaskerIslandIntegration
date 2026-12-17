@@ -20,6 +20,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sameerasw.island.sdk.HostGrantStore
@@ -59,17 +61,16 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private val destinations get() = listOf(localizedText("Wyspa", "Island"), localizedText("Kreator", "Builder"), localizedText("Ustawienia", "Settings"))
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ApplicationScreen(theme: AppTheme, builder: BuilderState, onThemeChange: (AppTheme) -> Unit) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    val destinations = listOf(R.string.main_tab_island, R.string.main_tab_builder, R.string.main_tab_settings)
     BackHandler(enabled = tab == 1 && builder.step == 0) { tab = 0 }
     Scaffold(
         topBar = {
             if (tab != 1) TopAppBar(
-                title = { Text(if (tab == 0) "Tasker Island" else localizedText("Preferencje", "Preferences")) },
+                title = { Text(if (tab == 0) "Tasker Island" else stringResource(R.string.main_preferences)) },
             )
         },
         bottomBar = {
@@ -79,7 +80,7 @@ private fun ApplicationScreen(theme: AppTheme, builder: BuilderState, onThemeCha
                         selected = tab == index,
                         onClick = { tab = index },
                         icon = { DestinationIcon(index) },
-                        label = { Text(label) },
+                        label = { Text(stringResource(label)) },
                     )
                 }
             }
@@ -90,7 +91,7 @@ private fun ApplicationScreen(theme: AppTheme, builder: BuilderState, onThemeCha
                 0 -> IslandScreen(onCreate = { tab = 1 })
                 1 -> Column(Modifier.fillMaxSize()) {
                     if (builder.step == 0) TextButton(onClick = { tab = 0 }, modifier = Modifier.padding(horizontal = 12.dp)) {
-                        Text(localizedText("Wróć do wyspy", "Back to island"))
+                        Text(stringResource(R.string.main_back_to_island))
                     }
                     Box(Modifier.weight(1f)) { BuilderScreen(builder) }
                 }
@@ -150,22 +151,22 @@ private fun IslandScreen(onCreate: () -> Unit) {
         ) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    if (IslandBridge.connected) localizedText("Essentials połączone", "Essentials connected") else localizedText("Połącz z Essentials", "Connect to Essentials"),
+                    stringResource(if (IslandBridge.connected) R.string.main_essentials_connected else R.string.main_connect_essentials),
                     style = MaterialTheme.typography.titleLarge,
                 )
-                Text(IslandBridge.essentials.description(), style = MaterialTheme.typography.bodySmall)
+                Text(IslandBridge.essentials.description(context), style = MaterialTheme.typography.bodySmall)
                 if (!IslandBridge.connected) {
-                    Text(localizedText("W Essentials otwórz Island → Island apps, włącz Tasker Island Integration i zatwierdź dostęp.", "In Essentials, open Island → Island apps, enable Tasker Island Integration and approve access."))
+                    Text(stringResource(R.string.main_essentials_setup))
                 }
             }
         }
         Button(onClick = onCreate, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text(localizedText("Otwórz kreator", "Open builder"))
+            Text(stringResource(R.string.plugin_open_builder))
         }
         HorizontalDivider()
-        Text(localizedText("Zapisane elementy (${items.size})", "Saved items (${items.size})"), style = MaterialTheme.typography.titleMedium)
+        Text(pluralStringResource(R.plurals.saved_items_count, items.size, items.size), style = MaterialTheme.typography.titleMedium)
         if (items.isEmpty()) {
-            Text(localizedText("Element pojawi się tutaj, gdy wyślesz go z kreatora lub Taskera.", "Items appear here when you send them from the builder or Tasker."), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.main_saved_items_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         items.forEach { (kind, item) ->
             key(kind, item.stringValue("key")) {
@@ -174,30 +175,30 @@ private fun IslandScreen(onCreate: () -> Unit) {
                     ListItem(
                         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
                         headlineContent = { Text(title) },
-                        supportingContent = { Text("${modeLabel(kind)} · ${item.stringValue("key")}") },
+                        supportingContent = { Text("${modeLabelResource(kind)?.let(context::getString) ?: kind} · ${item.stringValue("key")}") },
                         trailingContent = {
                             TextButton(onClick = {
                                 IslandBridge.handle(context, mapOf("action" to "remove", "kind" to kind, "key" to item.stringValue("key")))
-                            }) { Text(localizedText("Usuń", "Remove")) }
+                            }) { Text(stringResource(R.string.main_remove)) }
                         },
                     )
                     HorizontalDivider()
                 }
             }
         }
-        if (items.isNotEmpty()) TextButton(onClick = { confirmClear = true }) { Text(localizedText("Usuń wszystkie elementy", "Remove all items")) }
+        if (items.isNotEmpty()) TextButton(onClick = { confirmClear = true }) { Text(stringResource(R.string.main_remove_all_items)) }
     }
     if (confirmClear) {
         AlertDialog(
             onDismissRequest = { confirmClear = false },
-            title = { Text(localizedText("Usunąć zapisane elementy?", "Delete saved items?")) },
-            text = { Text(localizedText("Usunie wszystkie pigułki, karty Brief, dodatki i przełączniki Tasker Island Integration.", "This removes all Tasker Island Integration pills, Brief cards, attachments and switches.")) },
-            dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(localizedText("Anuluj", "Cancel")) } },
+            title = { Text(stringResource(R.string.main_delete_items_title)) },
+            text = { Text(stringResource(R.string.main_delete_items_body)) },
+            dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.main_cancel)) } },
             confirmButton = {
                 Button(onClick = {
                     confirmClear = false
                     IslandBridge.handle(context, mapOf("action" to "clear"))
-                }) { Text(localizedText("Usuń wszystkie", "Remove all")) }
+                }) { Text(stringResource(R.string.main_remove_all)) }
             },
         )
     }
@@ -215,12 +216,12 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
     var section by rememberSaveable { mutableStateOf<String?>(null) }
     BackHandler(enabled = section != null) { section = null }
     val sections = listOf(
-        Triple("appearance", localizedText("Wygląd", "Appearance"), localizedText("Motyw i kolory aplikacji", "Theme and app colors")),
-        Triple("host", localizedText("Połączenie z Essentials", "Essentials connection"), localizedText("Stan połączenia i uprawnienia", "Connection status and permissions")),
-        Triple("api", localizedText("Dostęp i integracja", "Access and integration"), localizedText("Token API i bezpieczeństwo", "API token and security")),
-        Triple("diagnostics", localizedText("Diagnostyka", "Diagnostics"), localizedText("Test JSON i dziennik zdarzeń", "JSON test and event log")),
-        Triple("updates", localizedText("Aktualizacje", "Updates"), localizedText("Wersja i powiadomienia", "Version and notifications")),
-        Triple("about", localizedText("O aplikacji", "About"), localizedText("Licencje i kod źródłowy", "Licenses and source")),
+        Triple("appearance", stringResource(R.string.main_appearance), stringResource(R.string.main_appearance_summary)),
+        Triple("host", stringResource(R.string.main_host), stringResource(R.string.main_host_summary)),
+        Triple("api", stringResource(R.string.main_api), stringResource(R.string.main_api_summary)),
+        Triple("diagnostics", stringResource(R.string.main_diagnostics), stringResource(R.string.main_diagnostics_summary)),
+        Triple("updates", stringResource(R.string.main_updates), stringResource(R.string.main_updates_summary)),
+        Triple("about", stringResource(R.string.main_about), stringResource(R.string.main_about_summary)),
     )
     Column(
         Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -238,15 +239,15 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
                 HorizontalDivider()
             }
         } else {
-            TextButton(onClick = { section = null }) { Text(localizedText("Wstecz do ustawień", "Back to settings")) }
+            TextButton(onClick = { section = null }) { Text(stringResource(R.string.main_back_to_settings)) }
             Text(sections.first { it.first == section }.second, style = MaterialTheme.typography.headlineSmall)
         }
         if (section == "appearance") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(localizedText("Motyw aplikacji", "App theme"), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.main_app_theme), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AppTheme.entries.forEach { option ->
-                        FilterChip(selected = theme == option, onClick = { onThemeChange(option) }, label = { Text(option.label) })
+                        FilterChip(selected = theme == option, onClick = { onThemeChange(option) }, label = { Text(stringResource(option.label)) })
                     }
                 }
             }
@@ -258,44 +259,44 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
                     if (it.isNotBlank()) IslandStore.setToken(context, it)
                 }
             },
-                label = { Text(localizedText("Token API", "API token")) }, supportingText = { Text(localizedText("Generowany automatycznie. Dodaj go do intencji Send Intent; konfiguracje wtyczki Taskera otrzymują go automatycznie. Zmiana tokenu unieważnia zapisane akcje.", "Generated automatically. Include it in Send Intent; Tasker plugin configurations receive it automatically. Rotating it invalidates saved actions.")) },
+                label = { Text(stringResource(R.string.main_api_token)) }, supportingText = { Text(stringResource(R.string.main_api_token_description)) },
                 singleLine = true, modifier = Modifier.fillMaxWidth())
             Button(onClick = { token = IslandStore.rotateToken(context) }) {
-                Text(localizedText("Wygeneruj nowy token", "Generate a new token"))
+                Text(stringResource(R.string.main_generate_token))
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(localizedText("Zezwalaj na niezaufane intencje bez tokenu", "Allow unauthenticated API intents"), Modifier.weight(1f))
+                Text(stringResource(R.string.main_allow_unauthenticated), Modifier.weight(1f))
                 Switch(allowUnauthenticated, {
                     allowUnauthenticated = it
                     IslandStore.setAllowUnauthenticatedAccess(context, it)
                 })
             }
-            Text(localizedText("Domyślnie wyłączone. Tryb otwarty pozwala każdej aplikacji wysyłać polecenia i odczytywać dane callbacków. Publiczną akcję TAPPED można podszyć również w trybie zamkniętym.", "Disabled by default. Open mode lets any app send commands and read callback data. The public TAPPED action can still be spoofed in secure mode."), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.main_unauthenticated_warning), style = MaterialTheme.typography.bodySmall)
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(localizedText("Zezwalaj wyspie otwierać aplikację", "Allow the island to open the app"), Modifier.weight(1f))
+                Text(stringResource(R.string.main_allow_open_app), Modifier.weight(1f))
                 Switch(allowOpen, { allowOpen = it; IslandStore.setAllowOpen(context, it); IslandBridge.republish(context) })
             }
-            Text(localizedText("Dotyczy akcji open_app.", "Applies to open_app."), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.main_open_app_note), style = MaterialTheme.typography.bodySmall)
         }
         if (section == "host") HostAccessPanel(initiallyExpanded = true)
-        if (section == "diagnostics") ExpandablePanel(localizedText("Ręczny test JSON", "Manual JSON test"), initiallyExpanded = true) {
-            OutlinedTextField(json, { json = it }, label = { Text(localizedText("Wklej konfigurację", "Paste configuration")) }, minLines = 3, maxLines = 8, modifier = Modifier.fillMaxWidth())
+        if (section == "diagnostics") ExpandablePanel(stringResource(R.string.main_manual_json_test), initiallyExpanded = true) {
+            OutlinedTextField(json, { json = it }, label = { Text(stringResource(R.string.main_paste_configuration)) }, minLines = 3, maxLines = 8, modifier = Modifier.fillMaxWidth())
             Button(enabled = json.isNotBlank(), onClick = {
                 status = runCatching {
-                    IslandBridge.handle(context, parseConfiguration(json.trim().removePrefix("json:")))
-                    if (IslandBridge.connected) localizedText("Przekazano do Essentials.", "Sent to Essentials.") else localizedText("Essentials jest rozłączone.", "Essentials is disconnected.")
-                }.getOrElse { localizedText("Błąd konfiguracji: ${it.message}", "Configuration error: ${it.message}") }
-            }) { Text(localizedText("Wyślij test", "Send test")) }
+                    IslandBridge.handle(context, parseConfiguration(context, json.trim().removePrefix("json:")))
+                    context.getString(if (IslandBridge.connected) R.string.main_sent_to_essentials else R.string.main_essentials_disconnected)
+                }.getOrElse { context.getString(R.string.main_configuration_error, it.message.orEmpty()) }
+            }) { Text(stringResource(R.string.main_send_test)) }
             if (status.isNotEmpty()) Text(status, style = MaterialTheme.typography.bodySmall)
         }
-        if (section == "diagnostics") ExpandablePanel(localizedText("Dziennik zdarzeń", "Event log")) {
-            if (IslandBridge.log.isEmpty()) Text(localizedText("Brak zdarzeń.", "No events."), style = MaterialTheme.typography.bodySmall)
+        if (section == "diagnostics") ExpandablePanel(stringResource(R.string.main_event_log)) {
+            if (IslandBridge.log.isEmpty()) Text(stringResource(R.string.main_no_events), style = MaterialTheme.typography.bodySmall)
             IslandBridge.log.take(15).forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
         }
         if (section == "updates") UpdatePanel(initiallyExpanded = true)
-        if (section == "about") ExpandablePanel(localizedText("Licencje i kod źródłowy", "Licenses and source")) {
-            Text("Copyright (c) 2026 Nes0x · GNU GPL v3")
-            Text(localizedText("Bez gwarancji. Możesz rozpowszechniać i modyfikować program na warunkach GPLv3.", "No warranty. You may redistribute and modify this program under GPLv3."))
+        if (section == "about") ExpandablePanel(stringResource(R.string.main_licenses_source)) {
+            Text(stringResource(R.string.main_copyright))
+            Text(stringResource(R.string.main_gpl_notice))
             Text("https://github.com/Nes0x/TaskerIslandIntegration")
             val license = remember(context) { context.assets.open("licenses/GPL-3.0.txt").bufferedReader().use { it.readText() } }
             val thirdParty = remember(context) { context.assets.open("licenses/THIRD_PARTY_NOTICES.md").bufferedReader().use { it.readText() } }
@@ -317,36 +318,36 @@ private fun HostAccessPanel(initiallyExpanded: Boolean = false) {
         onPauseOrDispose {}
     }
 
-    ExpandablePanel(localizedText("Dostęp Essentials do Wyspy", "Essentials island access"), initiallyExpanded = initiallyExpanded) {
-        Text(IslandBridge.essentials.description())
-        Text(if (info == null) localizedText("Brak aktywnego połączenia.", "No active connection.") else localizedText("Połączono z Essentials · SDK ${info.hostSchema}", "Connected to Essentials · SDK ${info.hostSchema}"))
+    ExpandablePanel(stringResource(R.string.main_essentials_access), initiallyExpanded = initiallyExpanded) {
+        Text(IslandBridge.essentials.description(context))
+        Text(if (info == null) stringResource(R.string.main_no_active_connection) else stringResource(R.string.main_connected_schema, info.hostSchema))
         if (info != null) {
-            Text(if (info.supportsAttachments) localizedText("Host obsługuje dodatki audio.", "The host supports audio attachments.") else localizedText("Host nie obsługuje dodatków audio.", "The host does not support audio attachments."),
+            Text(stringResource(if (info.supportsAttachments) R.string.main_host_supports_attachments else R.string.main_host_no_attachments),
                 style = MaterialTheme.typography.bodySmall)
         }
         if (grants.isEmpty()) {
-            Text(localizedText("Zatwierdź Tasker Island Integration na liście aplikacji Wyspy w Essentials.", "Approve Tasker Island Integration in the Essentials island app list."), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.main_approve_host), style = MaterialTheme.typography.bodySmall)
         }
         grants.forEach { (packageName, fingerprint) ->
             Text(packageName, style = MaterialTheme.typography.titleSmall)
             Text(fingerprint, style = MaterialTheme.typography.bodySmall)
-            OutlinedButton(onClick = { revokePackage = packageName }) { Text(localizedText("Cofnij dostęp", "Revoke access")) }
+            OutlinedButton(onClick = { revokePackage = packageName }) { Text(stringResource(R.string.main_revoke_access)) }
         }
     }
 
     revokePackage?.let { packageName ->
         AlertDialog(
             onDismissRequest = { revokePackage = null },
-            title = { Text(localizedText("Cofnąć dostęp Essentials?", "Revoke Essentials access?")) },
-            text = { Text(localizedText("Treści Tasker Island Integration znikną z Wyspy. Aby przywrócić dostęp, włącz ponownie Tasker Island Integration w Essentials i zatwierdź połączenie.", "Tasker Island Integration content will disappear from the island. To restore access, enable Tasker Island Integration in Essentials again and approve the connection.")) },
+            title = { Text(stringResource(R.string.main_revoke_title)) },
+            text = { Text(stringResource(R.string.main_revoke_body)) },
             confirmButton = {
                 TextButton(onClick = {
                     IslandBridge.revokeHost(context, packageName)
                     grants = grantStore.granted()
                     revokePackage = null
-                }) { Text(localizedText("Cofnij dostęp", "Revoke access")) }
+                }) { Text(stringResource(R.string.main_revoke_access)) }
             },
-            dismissButton = { TextButton(onClick = { revokePackage = null }) { Text(localizedText("Anuluj", "Cancel")) } },
+            dismissButton = { TextButton(onClick = { revokePackage = null }) { Text(stringResource(R.string.main_cancel)) } },
         )
     }
 }

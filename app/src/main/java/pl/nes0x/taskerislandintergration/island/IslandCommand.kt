@@ -1,17 +1,18 @@
 package pl.nes0x.taskerislandintergration
 
+import android.content.Context
 /** Boundary between Tasker's string extras and the operations executed by IslandBridge. */
-internal class IslandCommand private constructor(val input: IslandConfiguration) {
+internal class IslandCommand private constructor(context: Context, val input: IslandConfiguration) {
     enum class Action(val wire: String) {
         SET(""), CLEAR("clear"), REMOVE("remove"), EXPAND("expand"), COLLAPSE("collapse"),
         DISMISS("dismiss"), OPEN_APP("open_app"), KEEP_ALIVE("keep_alive"), PEEK("peek"),
         REPUBLISH("republish"), BATCH("batch"),
     }
 
-    val target = IslandEntries.targetKind(input)
+    val target = IslandEntries.targetKind(context, input)
     val key = IslandEntries.targetKey(input)
     val action = actions[input.stringValue("action")] ?: error(
-        localizedText("Nieznana akcja: ${input.stringValue("action")}", "Unknown action: ${input.stringValue("action")}"),
+        context.getString(R.string.inline_unknown_action_1_s_d764d85a, input.stringValue("action")),
     )
     val surfaceKey get() = surfaceKeyFor(target, key)
 
@@ -21,6 +22,7 @@ internal class IslandCommand private constructor(val input: IslandConfiguration)
 
     companion object {
         private val actions = Action.entries.associateBy { it.wire }
-        fun parse(input: IslandConfiguration) = IslandCommand(IslandEntries.validateInput(input))
+        fun parse(context: Context, input: IslandConfiguration) =
+            IslandCommand(context, IslandEntries.validateInput(context, input))
     }
 }

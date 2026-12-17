@@ -45,8 +45,11 @@ internal object PluginProtocol {
             }.orEmpty()
         } else ""
         val operation = when (block) {
-            TaskerBlock.IslandAction -> configuration.stringValue("action").takeIf { it.isNotBlank() }?.let(::actionLabel)
-                ?: modeLabel(BuilderJson.mode(configuration))
+            TaskerBlock.IslandAction -> configuration.stringValue("action").takeIf { it.isNotBlank() }?.let { action ->
+                actionLabelResource(action)?.let(context::getString) ?: action
+            }
+                ?: modeLabelResource(BuilderJson.mode(context, configuration))?.let(context::getString)
+                    ?: BuilderJson.mode(context, configuration)
             TaskerBlock.IslandQuery -> query?.let { context.getString(it.label) }.orEmpty()
             else -> eventFilter
         }
@@ -162,7 +165,7 @@ internal object PluginProtocol {
         if (block.type == TaskerBlockType.QUERY || condition) {
             val target = if (block == TaskerBlock.IslandQuery) {
                 requireNotNull(IslandQueryType.from(configuration)) {
-                    localizedText("Wybierz rodzaj zapytania.", "Select a query type.")
+                    context.getString(R.string.plugin_query_prompt)
                 }.block
             } else block
             val result = status(context, target, configuration)
@@ -170,7 +173,7 @@ internal object PluginProtocol {
         }
         val input = when {
             block == TaskerBlock.IslandAction -> configuration
-            block == TaskerBlock.Json -> parseConfiguration(configuration.stringValue("json"))
+            block == TaskerBlock.Json -> parseConfiguration(context, configuration.stringValue("json"))
             block.type == TaskerBlockType.CREATE -> (configuration - "action") + ("kind" to block.operation)
             else -> configuration + ("action" to block.operation)
         }
@@ -178,7 +181,7 @@ internal object PluginProtocol {
         // pre-builder profiles keep their original fields for the common command validator.
         val useBuilder = block == TaskerBlock.IslandAction ||
             (block != TaskerBlock.Json && TaskerFields.isVersioned(bundle))
-        val effective = if (useBuilder) BuilderRules(BuilderJson.mode(input), input).payload() else input
+        val effective = if (useBuilder) BuilderRules(BuilderJson.mode(context, input), input).payload() else input
         IslandBridge.handle(context, effective - "token")
         return Bundle()
     }

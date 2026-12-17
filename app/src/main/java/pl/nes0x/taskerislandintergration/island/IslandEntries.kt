@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintergration
 
+import android.content.Context
 import com.sameerasw.island.sdk.IslandSurfaceKey
 import org.json.JSONArray
 
@@ -11,56 +12,56 @@ internal object IslandEntries {
 
     val kinds: Set<String> get() = limits.keys
 
-    fun validateInput(raw: IslandConfiguration): IslandConfiguration {
-        require(raw.size <= MAX_REQUEST_FIELDS) { localizedText("Za dużo pól wejściowych.", "Too many input fields.") }
+    fun validateInput(context: Context, raw: IslandConfiguration): IslandConfiguration {
+        require(raw.size <= MAX_REQUEST_FIELDS) { context.getString(R.string.inline_too_many_input_fields_3ec04918) }
         require(raw.entries.sumOf { it.key.length.toLong() + it.value.length } <= MAX_REQUEST_CHARS) {
-            localizedText("Za duże dane dla IPC.", "Payload too large for IPC.")
+            context.getString(R.string.inline_payload_too_large_for_ipc_19cbeff0)
         }
-        require(raw.stringValue("token").length <= 256) { localizedText("Nieprawidłowy token.", "Invalid token.") }
+        require(raw.stringValue("token").length <= 256) { context.getString(R.string.inline_invalid_token_adc51146) }
 
         val normalized = raw.toMutableMap()
         val action = normalized.stringValue("action").trim().lowercase()
         normalized["action"]?.let { normalized["action"] = action }
-        val mode = if (action.isNotBlank()) "action" else targetKind(normalized)
+        val mode = if (action.isNotBlank()) "action" else targetKind(context, normalized)
         if (mode == "brief") normalized.normalizeBriefTap()
         if (action == "clear" && normalized.stringValue("kind").isBlank()) normalized.remove("kind")
         val rules = BuilderRules(mode, normalized)
         val allowed = rules.fields.keys + "kind" + (if (action.isBlank()) setOf("action") else emptySet())
         val unknown = normalized.keys - allowed
         require(unknown.isEmpty()) {
-            localizedText("Nieobsługiwane pola: ${unknown.sorted().joinToString()}", "Unsupported fields: ${unknown.sorted().joinToString()}")
+            context.getString(R.string.inline_unsupported_fields_1_s_83004d87, unknown.sorted().joinToString())
         }
-        val errors = rules.errors(runtime = true)
+        val errors = rules.errors(context, runtime = true)
         require(errors.isEmpty()) { errors.joinToString() }
         return normalized
     }
 
-    fun targetKind(raw: IslandConfiguration): String = raw.stringValue("kind").trim().lowercase().ifEmpty { "item" }.also {
-        require(it in kinds) { localizedText("Nieznany rodzaj: $it", "Unknown type: $it") }
+    fun targetKind(context: Context, raw: IslandConfiguration): String = raw.stringValue("kind").trim().lowercase().ifEmpty { "item" }.also {
+        require(it in kinds) { context.getString(R.string.inline_unknown_type_1_s_3e255b07, it) }
     }
 
     fun targetKey(raw: IslandConfiguration): String = raw.stringValue("key").ifBlank { "default" }.take(40)
 
-    fun validateKey(kind: String, key: String) {
+    fun validateKey(context: Context, kind: String, key: String) {
         require(kind != "item" || (!IslandSurfaceKey.isBrief(key) && !IslandSurfaceKey.isAttachment(key))) {
-            localizedText("Klucze pigułki nie mogą zaczynać się od brief. ani attach.", "Pill keys cannot start with brief. or attach.")
+            context.getString(R.string.inline_pill_keys_cannot_start_with_73925d19)
         }
-        require(kind != "option" || '=' !in key) { localizedText("Klucz przełącznika nie może zawierać znaku =.", "Switch keys cannot contain =.") }
+        require(kind != "option" || '=' !in key) { context.getString(R.string.inline_switch_keys_cannot_contain_53832a4b) }
     }
 
-    fun batch(raw: IslandConfiguration, now: Long, load: (String) -> List<IslandConfiguration>): Map<String, List<IslandConfiguration>> {
+    fun batch(context: Context, raw: IslandConfiguration, now: Long, load: (String) -> List<IslandConfiguration>): Map<String, List<IslandConfiguration>> {
         val array = JSONArray(raw.stringValue("entries"))
-        require(array.length() in 1..23) { localizedText("Podaj od 1 do 23 wpisów w entries.", "Provide 1 to 23 items in entries.") }
+        require(array.length() in 1..23) { context.getString(R.string.inline_provide_1_to_23_items_in_ent_543d4c5e) }
         val updated = linkedMapOf<String, List<IslandConfiguration>>()
         for (index in 0 until array.length()) {
             val entry = parseConfiguration(array.getJSONObject(index)).toMutableMap()
             require(entry.stringValue("action").isBlank() && !entry.booleanValue("peek") && !entry.booleanValue("expand")) {
-                localizedText("Pakiet aktualizuje wpisy. Polecenia i żądania otwarcia wyślij osobno.", "A batch updates items. Send commands and open requests separately.")
+                context.getString(R.string.inline_a_batch_updates_items_send_c_480f1bba)
             }
-            val kind = targetKind(entry)
+            val kind = targetKind(context, entry)
             if (kind == "brief") entry.normalizeBriefTap()
             val key = targetKey(entry)
-            validateKey(kind, key)
+            validateKey(context, kind, key)
             updated[kind] = upsert(updated[kind] ?: load(kind), kind, key, entry, now)
         }
         return updated

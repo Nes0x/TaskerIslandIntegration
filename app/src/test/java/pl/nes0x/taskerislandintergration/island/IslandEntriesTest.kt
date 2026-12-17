@@ -4,17 +4,25 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class IslandEntriesTest {
+    private val context get() = RuntimeEnvironment.getApplication()
+
     @Test
     fun commandsKeepClearScopeAndSurfaceKeyDefaults() {
-        val clear = IslandCommand.parse(mapOf("action" to " CLEAR "))
+        val clear = IslandCommand.parse(context, mapOf("action" to " CLEAR "))
         assertEquals(IslandCommand.Action.CLEAR, clear.action)
         assertEquals(IslandEntries.kinds, clear.clearTargets)
-        assertEquals(setOf("brief"), IslandCommand.parse(mapOf("action" to "clear", "kind" to "brief")).clearTargets)
-        val remove = IslandCommand.parse(mapOf("action" to "remove", "kind" to "brief", "key" to "desk"))
+        assertEquals(setOf("brief"), IslandCommand.parse(context, mapOf("action" to "clear", "kind" to "brief")).clearTargets)
+        val remove = IslandCommand.parse(context, mapOf("action" to "remove", "kind" to "brief", "key" to "desk"))
         assertEquals("brief.desk", remove.surfaceKey)
-        val set = IslandCommand.parse(mapOf("text" to "Ready"))
+        val set = IslandCommand.parse(context, mapOf("text" to "Ready"))
         assertEquals(IslandCommand.Action.SET, set.action)
         assertEquals("item", set.target)
         assertEquals("default", set.surfaceKey)
@@ -110,7 +118,7 @@ class IslandEntriesTest {
         assertEquals("5", exported["expanded_timeout_s"])
         assertEquals("callback+remove", exported["on_timeout"])
         assertEquals("callback+remove", exported["on_dismiss"])
-        assertEquals(listOf("timeout", "dismiss"), builder.events(allowOpen = false))
+        assertEquals(listOf("timeout", "dismiss"), builder.events(context, allowOpen = false))
     }
 
     @Test
@@ -123,6 +131,6 @@ class IslandEntriesTest {
         builder.setField("expanded_tap", "ignore")
         builder.setField("on_open", "ignore")
 
-        assertEquals(listOf("timeout"), builder.events(allowOpen = false))
+        assertEquals(listOf("timeout"), builder.events(context, allowOpen = false))
     }
 }

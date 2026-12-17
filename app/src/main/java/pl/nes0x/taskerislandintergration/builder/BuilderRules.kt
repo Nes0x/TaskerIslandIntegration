@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintergration
 
+import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -128,7 +129,7 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
             val entry = parseConfiguration(jsonObject).toMutableMap()
             require(entry.stringValue("action").isBlank() && !entry.booleanValue("expand") && !entry.booleanValue("peek") && "token" !in entry)
             if (entry.stringValue("kind").dynamic()) continue
-            val kind = IslandEntries.targetKind(entry)
+            val kind = entry.stringValue("kind").trim().lowercase().ifBlank { "item" }
             if (kind == "brief") entry.normalizeBriefTap()
             val rules = BuilderRules(kind, entry)
             require(entry.keys.all { it == "kind" || it in rules.fields })
@@ -137,27 +138,27 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
         array.toString()
     }.getOrNull()
 
-    private fun validBatch(configuration: IslandConfiguration, runtime: Boolean): Boolean = runCatching {
+    private fun validBatch(context: Context, configuration: IslandConfiguration, runtime: Boolean): Boolean = runCatching {
         val array = JSONArray(requireNotNull(normalizeBatch(configuration.stringValue("entries"))))
         for (index in 0 until array.length()) {
             val entry = parseConfiguration(array.getJSONObject(index))
             if (!runtime && entry.stringValue("kind").dynamic()) continue
-            val rules = BuilderRules(IslandEntries.targetKind(entry), entry)
-            require(rules.errors(runtime).isEmpty())
+            val rules = BuilderRules(IslandEntries.targetKind(context, entry), entry)
+            require(rules.errors(context, runtime).isEmpty())
         }
-        if (runtime || !configuration.stringValue("entries").dynamic()) IslandEntries.batch(configuration, 0) { emptyList() }
+        if (runtime || !configuration.stringValue("entries").dynamic()) IslandEntries.batch(context, configuration, 0) { emptyList() }
     }.isSuccess
 
-    fun errors(runtime: Boolean = false): List<String> = buildList {
+    fun errors(context: Context, runtime: Boolean = false): List<String> = buildList {
         val configuration = payload()
-        fun invalid(fieldName: String) { add(localizedText("Sprawdź pole $fieldName", "Check field $fieldName")) }
+        fun invalid(fieldName: String) { add(context.getString(R.string.inline_check_field_1_s_7c59a4e9, fieldName)) }
         if (mode == "action" && configuration.stringValue("action").isBlank()) invalid("action")
         if (configuration["action"] == "batch" && configuration.stringValue("entries").isBlank()) invalid("entries")
         if (configuration["action"] in setOf("collapse","dismiss","keep_alive") && configuration["kind"] in setOf("option","attach")) invalid("kind")
         if (runtime && configuration.stringValue("action").dynamic()) invalid("action")
         if (configuration.stringValue("key").length > 40 && (!configuration.stringValue("key").dynamic() || runtime)) invalid("key")
         if (mode != "action" && (runtime || !configuration.stringValue("key").dynamic())) {
-            runCatching { IslandEntries.validateKey(mode, IslandEntries.targetKey(configuration)) }.onFailure { add(it.message.orEmpty()) }
+            runCatching { IslandEntries.validateKey(context, mode, IslandEntries.targetKey(configuration)) }.onFailure { add(it.message.orEmpty()) }
         }
         for ((fieldName,fieldValue) in configuration) {
             val field = fields[fieldName] ?: continue
@@ -191,7 +192,7 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
                     "exp_pages" -> configuration.expandedPages()?.all { page ->
                         "exp_progress" !in page || (!runtime && page.stringValue("exp_progress").dynamic()) || page.integerOrNull("exp_progress") in 0..100
                     } == true
-                    "entries" -> validBatch(configuration, runtime)
+                    "entries" -> validBatch(context, configuration, runtime)
                     else -> true
                 }
             }
@@ -200,15 +201,15 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
         if (configuration.keys.any { it in BuilderJson.lists }) {
             val unknown = mutableListOf<String>()
             runCatching { BuilderJson.cleanLists(configuration.toMutableMap(), unknown, "", runtime) }
-                .onFailure { add(localizedText("Sprawdź listy", "Check lists") + " · " + it.message.orEmpty().take(100)) }
-            if (unknown.isNotEmpty()) add(localizedText("Nieobsługiwane pola", "Unsupported fields") + " · " + unknown.joinToString())
+                .onFailure { add(context.getString(R.string.inline_check_lists_1d93df50) + " · " + it.message.orEmpty().take(100)) }
+            if (unknown.isNotEmpty()) add(context.getString(R.string.inline_unsupported_fields_8f387403) + " · " + unknown.joinToString())
         }
-        if (JSONObject(configuration).toString().length > IslandEntries.MAX_REQUEST_CHARS) add(localizedText("Za duże dane dla IPC", "Payload too large for IPC"))
+        if (JSONObject(configuration).toString().length > IslandEntries.MAX_REQUEST_CHARS) add(context.getString(R.string.inline_payload_too_large_for_ipc_561879e4))
     }
 }
 
 /** Plugin events originate in IslandBridge.performGestureActions, even for local actions without TAPPED. */
-internal fun BuilderRules.pluginEvents(allowOpen: Boolean, extended: Boolean): List<String> = buildList {
+internal fun BuilderRules.pluginEvents(context: Context, allowOpen: Boolean, extended: Boolean): List<String> = buildList {
     val configuration = payload()
     if (mode == "action") return@buildList
     if (mode == "option") add("option · %ti_id · %ti_value")
@@ -223,7 +224,7 @@ internal fun BuilderRules.pluginEvents(allowOpen: Boolean, extended: Boolean): L
         }
     }
     if (surface) {
-        if (mode == "brief") add("tap · " + localizedText("Dowolne zdarzenie", "Any event"))
+        if (mode == "brief") add("tap · " + context.getString(R.string.inline_any_event_b5b6af4f))
         add("shown")
         add("hidden")
         add("expanded_tap")

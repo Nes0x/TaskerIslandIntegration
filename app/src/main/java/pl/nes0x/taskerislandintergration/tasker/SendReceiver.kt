@@ -16,7 +16,7 @@ class SendReceiver : BroadcastReceiver() {
         val explicitToken = inputFields["token"]
         inputFields["json"]?.let { jsonText ->
             try {
-                inputFields.putAll(parseConfiguration(jsonText))
+                inputFields.putAll(parseConfiguration(context, jsonText))
             } catch (_: Exception) {
                 IslandBridge.note(context.getString(R.string.send_invalid_json))
                 return

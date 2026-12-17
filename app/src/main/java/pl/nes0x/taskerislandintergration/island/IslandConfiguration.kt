@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintergration
 
+import android.content.Context
 import androidx.compose.ui.graphics.Color
 import androidx.core.graphics.toColorInt
 import org.json.JSONArray
@@ -94,8 +95,8 @@ fun pairs(raw: String, firstField: String, secondField: String): List<Pair<Strin
 
 internal fun shorthandEntries(text: String) = text.splitToSequence(';').map { it.trim() }.filter { it.isNotEmpty() }
 
-fun parseConfiguration(text: String): IslandConfiguration {
-    require(text.length <= IslandEntries.MAX_REQUEST_CHARS) { localizedText("Za duże dane dla IPC.", "Payload too large for IPC.") }
+fun parseConfiguration(context: Context, text: String): IslandConfiguration {
+    require(text.length <= IslandEntries.MAX_REQUEST_CHARS) { context.getString(R.string.inline_payload_too_large_for_ipc_19cbeff0) }
     return parseConfiguration(BuilderJson.parse(text))
 }
 

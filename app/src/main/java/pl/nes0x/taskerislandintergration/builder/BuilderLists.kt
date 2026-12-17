@@ -6,20 +6,23 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import org.json.JSONArray
 import org.json.JSONObject
 
 @Composable
 internal fun MoveControls(index: Int, size: Int, move: (Int) -> Unit) {
+    val context = LocalContext.current
     if (size > 1) Row {
-        TextButton(enabled = index > 0, onClick = { move(index - 1) }) { Text(localizedText("W górę", "Move up")) }
-        TextButton(enabled = index + 1 < size, onClick = { move(index + 1) }) { Text(localizedText("W dół", "Move down")) }
+        TextButton(enabled = index > 0, onClick = { move(index - 1) }) { Text(context.getString(R.string.inline_move_up_7b00ca39)) }
+        TextButton(enabled = index + 1 < size, onClick = { move(index + 1) }) { Text(context.getString(R.string.inline_move_down_42344c33)) }
     }
 }
 
 @Composable
 internal fun ObjectListEditor(field: String, raw: String, change: (String) -> Unit) {
+    val context = LocalContext.current
     val items = remember(raw) {
         runCatching {
             val entriesArray = JSONArray(raw.ifBlank { "[]" })
@@ -49,7 +52,7 @@ internal fun ObjectListEditor(field: String, raw: String, change: (String) -> Un
                                 val common = current.filterKeys { it in modeSchema(identifier).fields }
                                 this[index] = BuilderJson.encode(common, jsonObject).put("kind", identifier)
                             }
-                        }, { Text(modeLabel(identifier)) })
+                        }, { Text(modeLabelResource(identifier)?.let(context::getString) ?: identifier) })
                     }
                 }
             }
@@ -70,12 +73,12 @@ internal fun ObjectListEditor(field: String, raw: String, change: (String) -> Un
                 }
                 val field = rules.fields[key]
                 val label = when (key) {
-                    "label" -> localizedText("Etykieta", "Label")
-                    "value" -> localizedText("Wartość", "Value")
-                    "key", "id" -> localizedText("Identyfikator", "Identifier")
-                    "text" -> localizedText("Tekst", "Text")
-                    "actions" -> localizedText("Akcje", "Actions")
-                    else -> field?.label ?: key
+                    "label" -> context.getString(R.string.inline_label_39d86997)
+                    "value" -> context.getString(R.string.inline_value_c0a60e09)
+                    "key", "id" -> context.getString(R.string.inline_identifier_94d2ff5f)
+                    "text" -> context.getString(R.string.inline_text_3f7b586c)
+                    "actions" -> context.getString(R.string.inline_actions_7c98da5b)
+                    else -> field?.label?.let(context::getString) ?: key
                 }
                 when {
                     key in BuilderJson.lists -> {
@@ -96,18 +99,18 @@ internal fun ObjectListEditor(field: String, raw: String, change: (String) -> Un
                 }
             }
             MoveControls(index, items.size) { target -> update { add(target, removeAt(index)) } }
-            TextButton(onClick = { update { removeAt(index) } }) { Text(localizedText("Usuń", "Remove")) }
+            TextButton(onClick = { update { removeAt(index) } }) { Text(context.getString(R.string.inline_remove_1eefacec)) }
         }
     }
     OutlinedButton(enabled = items.size < limit, onClick = {
         update { add(if (field == "exp_buttons") JSONObject().put("actions", "callback") else JSONObject()) }
     }) {
         Text(when (field) {
-            "compact_cells" -> localizedText("Dodaj komórkę", "Add cell")
-            "entries" -> localizedText("Dodaj wpis", "Add entry")
-            "exp_pages" -> localizedText("Dodaj stronę", "Add page")
-            "exp_buttons" -> localizedText("Dodaj przycisk", "Add button")
-            else -> localizedText("Dodaj wiersz", "Add row")
+            "compact_cells" -> context.getString(R.string.inline_add_cell_b5128f5f)
+            "entries" -> context.getString(R.string.inline_add_entry_34ffd82b)
+            "exp_pages" -> context.getString(R.string.inline_add_page_7e5fe9d0)
+            "exp_buttons" -> context.getString(R.string.inline_add_button_b49ead73)
+            else -> context.getString(R.string.inline_add_row_2a03a950)
         })
     }
 }

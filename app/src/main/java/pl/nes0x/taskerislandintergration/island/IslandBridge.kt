@@ -52,7 +52,7 @@ object IslandBridge {
     fun snapshot(surfaceKey: String, bitmap: Bitmap) = session.snapshot(surfaceKey, bitmap)
 
     fun handle(context: Context, input: IslandConfiguration) {
-        val command = IslandCommand.parse(input)
+        val command = IslandCommand.parse(context, input)
         val target = command.target
         val key = command.key
         applicationContext = context.applicationContext
@@ -74,17 +74,17 @@ object IslandBridge {
             Action.COLLAPSE, Action.DISMISS ->
                 session.closeSurface(target, command.surfaceKey, command.action == Action.DISMISS)
             Action.OPEN_APP -> if (allowOpen) session.openSurface(command.surfaceKey)
-                else note(localizedText("✕ open_app zablokowane", "✕ open_app blocked"))
+                else note(context.getString(R.string.open_app_blocked))
             Action.KEEP_ALIVE -> keepAlive(command.surfaceKey)
             Action.PEEK -> if (target == "item") peek(key, command.input)
             Action.REPUBLISH -> republish(context)
             Action.BATCH -> {
-                val updates = IslandEntries.batch(command.input, System.currentTimeMillis()) { IslandStore.load(context, it) }
+                val updates = IslandEntries.batch(context, command.input, System.currentTimeMillis()) { IslandStore.load(context, it) }
                 IslandStore.save(context, updates)
                 republish(context)
             }
             Action.SET -> {
-                IslandEntries.validateKey(target, key)
+                IslandEntries.validateKey(context, target, key)
                 upsert(context, target, key, command.input)
             }
         }

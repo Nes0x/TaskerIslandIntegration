@@ -3,8 +3,15 @@ package pl.nes0x.taskerislandintergration
 import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class BuilderRulesTest {
+    private val context get() = RuntimeEnvironment.getApplication()
     @Test fun allFieldsRespectTypeAndAvailability() {
         val fields = GROUPS.flatMap { it.fields }.map { it.key }.distinct()
         for ((mode, _) in MODES) {
@@ -69,7 +76,7 @@ class BuilderRulesTest {
 
     @Test fun surfaceGatesAndMergeClear() {
         val builderState = BuilderState()
-        builderState.importJson("""{"key":"a","exp_title":"hi","input_action":"callback","on_page":"callback","expanded_timeout_s":0,"on_timeout":"remove"}""")
+        builderState.importJson(context, """{"key":"a","exp_title":"hi","input_action":"callback","on_page":"callback","expanded_timeout_s":0,"on_timeout":"remove"}""")
         assertEquals(setOf("key","exp_title","expanded_timeout_s"), builderState.buildConfiguration().keys)
         val old = builderState.buildConfiguration()
         builderState.setField("expanded","false")
@@ -85,7 +92,7 @@ class BuilderRulesTest {
 
     @Test fun roundTripAndAtomicImport() {
         val builderState = BuilderState()
-        builderState.importJson("""json:{"kind":"brief","merge":true,"title":"","page":false,"tap":"callback","exp_title":"hidden","expire_s":0,"token":"secret","data":{"emoji":"🪴"}}""")
+        builderState.importJson(context, """json:{"kind":"brief","merge":true,"title":"","page":false,"tap":"callback","exp_title":"hidden","expire_s":0,"token":"secret","data":{"emoji":"🪴"}}""")
         val json = builderState.json()
         assertEquals(false,json.get("page"))
         assertEquals(0,json.get("expire_s"))
@@ -96,10 +103,10 @@ class BuilderRulesTest {
         assertFalse(json.has("exp_title"))
         val before = builderState.buildConfiguration()
         for (text in listOf("{", "{} trailing", """{"kind":"option"}""", """{"kind":"brief","unknown":true}""")) {
-            assertTrue(runCatching { builderState.importJson(text, "brief") }.isFailure)
+            assertTrue(runCatching { builderState.importJson(context, text, "brief") }.isFailure)
             assertEquals(before,builderState.buildConfiguration())
         }
-        builderState.importJson(json.toString())
+        builderState.importJson(context, json.toString())
         assertEquals(before, builderState.buildConfiguration() + ("token" to "secret"))
     }
 
@@ -107,82 +114,89 @@ class BuilderRulesTest {
         val raw = mapOf("expanded" to "%flag", "exp_progress" to "%progress", "exp_body" to "%BATT% %TIME% %text %my_variable")
         val rules = BuilderRules("item",raw)
         assertEquals(raw, rules.payload())
-        assertTrue(rules.errors().isEmpty())
-        assertFalse(rules.errors(runtime = true).isEmpty())
+        assertTrue(rules.errors(context).isEmpty())
+        assertFalse(rules.errors(context, runtime = true).isEmpty())
         assertEquals(setOf("expanded"), BuilderRules("item", raw + ("expanded" to "false")).payload().keys)
-        for (invalidProgress in listOf("-1", "101", "NaN", "1.5")) assertTrue(BuilderRules("item",mapOf("exp_progress" to invalidProgress)).errors().isNotEmpty())
+        for (invalidProgress in listOf("-1", "101", "NaN", "1.5")) assertTrue(BuilderRules("item",mapOf("exp_progress" to invalidProgress)).errors(context).isNotEmpty())
     }
 
     @Test fun templatesSurviveRepeatedImports() {
-        for ((name,json) in PRESETS) {
+        for ((nameResource,jsonResource) in PRESETS) {
+            val name = context.getString(nameResource)
             val builderState = BuilderState()
-            builderState.importJson(json)
-            assertTrue(name + builderState.rules().errors(), builderState.rules().errors().isEmpty())
+            val json = context.getString(jsonResource)
+            assertTrue(name, json.trimStart().startsWith("{"))
+            try {
+                builderState.importJson(context, json)
+            } catch (failure: Exception) {
+                throw AssertionError("$name preset failed to parse: $json", failure)
+            }
+            assertTrue(name + builderState.rules().errors(context), builderState.rules().errors(context).isEmpty())
             val before = builderState.buildConfiguration()
-            repeat(3) { builderState.importJson(builderState.json().toString()) }
+            repeat(3) { builderState.importJson(context, builderState.json().toString()) }
             assertEquals(name,before,builderState.buildConfiguration())
         }
     }
 
     @Test fun pluginEventsIncludeLocalActionsAndDoNotInventIntentCallbacks() {
         val builderState = BuilderState()
-        builderState.importJson("""{"kind":"brief","exp_buttons":[{"label":"Close","actions":"collapse"}]}""")
-        assertTrue(builderState.rules().pluginEvents(false,false).any { it.startsWith("button") })
-        assertFalse(builderState.events(false).any { it.startsWith("button") })
+        builderState.importJson(context, """{"kind":"brief","exp_buttons":[{"label":"Close","actions":"collapse"}]}""")
+        assertTrue(builderState.rules().pluginEvents(context, false,false).any { it.startsWith("button") })
+        assertFalse(builderState.events(context, false).any { it.startsWith("button") })
         builderState.setField("page","false")
-        assertTrue(builderState.rules().pluginEvents(false,false).isEmpty())
+        assertTrue(builderState.rules().pluginEvents(context, false,false).isEmpty())
     }
 
     @Test fun nestedUnknownFieldsRequireConsentAndBatchDoesNotLeakDisabledSettings() {
         val builderState = BuilderState()
         val text = """{"kind":"brief","exp_buttons":[{"label":"OK","future":"a"}]}"""
-        assertTrue(runCatching { builderState.importJson(text) }.exceptionOrNull()!!.message!!.contains("exp_buttons[0].future"))
-        builderState.importJson("""{"action":"batch","entries":[{"expanded":false,"exp_title":"old","text":"ok"}]}""")
+        assertTrue(runCatching { builderState.importJson(context, text) }.exceptionOrNull()!!.message!!.contains("exp_buttons[0].future"))
+        builderState.importJson(context, """{"action":"batch","entries":[{"expanded":false,"exp_title":"old","text":"ok"}]}""")
         assertFalse(builderState.buildConfiguration().stringValue("entries").contains("old"))
         builderState.setField("entries","""[{"exp_progress":101}]""")
-        assertFalse(builderState.errors().isEmpty())
+        assertFalse(builderState.errors(context).isEmpty())
     }
 
     @Test fun centralIntentValidationRejectsUnknownFieldsOversizedRowsAndDeepJson() {
         assertTrue(runCatching {
-            IslandEntries.validateInput(mapOf("key" to "a", "unexpected" to "value"))
+            IslandEntries.validateInput(context, mapOf("key" to "a", "unexpected" to "value"))
         }.isFailure)
-        assertTrue("action" in IslandEntries.validateInput(mapOf("action" to "", "key" to "a")))
+        assertTrue("action" in IslandEntries.validateInput(context, mapOf("action" to "", "key" to "a")))
 
         val rows = (0..BuilderJson.ROWS_LIMIT).joinToString(",") { """{"label":"L$it","value":"V"}""" }
         assertTrue(runCatching {
-            IslandEntries.validateInput(mapOf("key" to "rows", "exp_rows" to "[$rows]"))
+            IslandEntries.validateInput(context, mapOf("key" to "rows", "exp_rows" to "[$rows]"))
         }.isFailure)
 
         val nested = """{"value":${"[".repeat(300)}0${"]".repeat(300)}}"""
-        assertTrue(runCatching { parseConfiguration(nested) }.isFailure)
+        assertTrue(runCatching { parseConfiguration(context, nested) }.isFailure)
     }
 
     @Test fun documentReaderAcceptsTheExactLimitAndRejectsOverflow() {
         val text = "ą".repeat(BuilderJson.MAX_DOCUMENT_CHARS)
-        assertEquals(text, text.reader().readDocument())
-        assertThrows(IllegalArgumentException::class.java) { (text + "x").reader().readDocument() }
+        assertEquals(text, text.reader().readDocument(context))
+        assertThrows(IllegalArgumentException::class.java) { (text + "x").reader().readDocument(context) }
     }
 
     @Test fun editingChecksShorthandRowLimitsIncludingInsidePages() {
         val rows = (1..BuilderJson.ROWS_LIMIT).joinToString(";") { "L$it=V" }
-        assertTrue(BuilderRules("item", mapOf("exp_rows" to "$rows;; ")).errors().isEmpty())
+        assertTrue(BuilderRules("item", mapOf("exp_rows" to "$rows;; ")).errors(context).isEmpty())
         val overflow = "$rows;extra=value"
-        assertTrue(BuilderRules("item", mapOf("exp_rows" to overflow)).errors().isNotEmpty())
+        assertTrue(BuilderRules("item", mapOf("exp_rows" to overflow)).errors(context).isNotEmpty())
         val pages = """[{"exp_rows":"$overflow"}]"""
-        assertTrue(BuilderRules("item", mapOf("exp_pages" to pages)).errors().isNotEmpty())
-        assertTrue(BuilderRules("item", mapOf("exp_pages" to pages)).errors(runtime = true).isEmpty())
+        assertTrue(BuilderRules("item", mapOf("exp_pages" to pages)).errors(context).isNotEmpty())
+        assertTrue(BuilderRules("item", mapOf("exp_pages" to pages)).errors(context, runtime = true).isEmpty())
         assertEquals(BuilderJson.ROWS_LIMIT, pairs(overflow, "label", "value").size)
     }
 
     @Test fun unsupportedLegacyActionStaysEditableWithoutLeakingItsToken() {
         val state = BuilderState()
-        state.openExisting("brief", mapOf("title" to "Day", "future" to "v2", "token" to "auth"))
+        state.openExisting(context, "brief", mapOf("title" to "Day", "future" to "v2", "token" to "auth"))
         assertTrue(state.unsupported.isNotEmpty())
         val source = requireNotNull(state.rejectedSource)
         assertFalse(source.contains("auth"))
         assertEquals("auth", state.values["token"])
-        state.importJson(source, "brief", acceptUnknown = true)
+        state.importJson(context, source, "brief", acceptUnknown = true)
         assertEquals("Day", state.buildConfiguration()["title"])
         assertNull(state.rejectedSource)
     }

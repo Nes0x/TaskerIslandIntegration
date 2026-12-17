@@ -9,62 +9,75 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
+@Composable
 internal fun modeDescription(mode: String): String = when (mode) {
-    "item" -> localizedText("Mały element obok aparatu, np. z poziomem baterii lub stanem zadania. Może pokazać szerszy pasek z informacją albo otworzyć większy panel.", "Small item by the camera, e.g. battery level or task status. It can show a wider information bar or open a larger panel.")
-    "brief" -> localizedText("Karta w sekcji Brief w Essentials, np. z planem dnia. Po dotknięciu może otworzyć osobną stronę z informacjami i przyciskami.", "Card in the Essentials Brief list, such as a daily agenda. Tapping can open content and buttons.")
-    "attach" -> localizedText("Dodatkowy panel pod odtwarzaczem muzyki. Wymaga obsługi dodatków audio w Essentials.", "Extra panel below the music player. Requires audio attachment support in Essentials.")
-    "option" -> localizedText("Przełącznik w ustawieniach Tasker Island Integration w Essentials. Zmiana jego stanu wysyła zdarzenie do Taskera, np. aby włączyć automatyzację.", "Toggle in the Tasker Island Integration settings within Essentials. Changing it sends an event to Tasker, for example to enable an automation.")
-    "action" -> localizedText("Polecenie sterujące istniejącymi elementami, np. rozwiń, zwiń lub usuń.", "Command controlling existing items, such as expand, collapse or remove.")
+    "item" -> stringResource(R.string.builder_mode_item_description)
+    "brief" -> stringResource(R.string.builder_mode_brief_description)
+    "attach" -> stringResource(R.string.builder_mode_attach_description)
+    "option" -> stringResource(R.string.builder_mode_option_description)
+    "action" -> stringResource(R.string.builder_mode_action_description)
     else -> ""
 }
 
 // Display text only. Never substitute these labels for the underlying protocol values.
+@Composable
 internal fun actionLabel(value: String): String = when (value) {
-    "callback" -> localizedText("Wyślij zdarzenie", "Send event")
-    "collapse" -> localizedText("Zwiń", "Collapse")
-    "ignore" -> localizedText("Pomiń", "Ignore")
-    "default" -> localizedText("Domyślna reakcja Essentials", "Essentials behavior")
-    "expand" -> localizedText("Rozwiń", "Expand")
-    "dismiss" -> localizedText("Zamknij", "Dismiss")
-    "remove" -> localizedText("Usuń element", "Remove item")
-    "peek" -> localizedText("Pokaż linię", "Show line")
-    "keep_alive" -> localizedText("Przedłuż wyświetlanie", "Delay collapse")
-    "clear" -> localizedText("Usuń wszystkie", "Remove all")
-    "open_app" -> localizedText("Otwórz aplikację", "Open app")
-    "republish" -> localizedText("Wyślij ponownie", "Republish")
-    "batch" -> localizedText("Wyślij grupę elementów", "Send batch")
-    else -> value
+    else -> actionLabelResource(value)?.let { stringResource(it) } ?: value
 }
 
+internal fun actionLabelResource(value: String): Int? = when (value) {
+    "callback" -> R.string.builder_action_callback
+    "collapse" -> R.string.builder_action_collapse
+    "ignore" -> R.string.builder_action_ignore
+    "default" -> R.string.builder_action_default
+    "expand" -> R.string.builder_action_expand
+    "dismiss" -> R.string.builder_action_dismiss
+    "remove" -> R.string.builder_action_remove
+    "peek" -> R.string.builder_action_peek
+    "keep_alive" -> R.string.builder_action_keep_alive
+    "clear" -> R.string.builder_action_clear
+    "open_app" -> R.string.builder_action_open_app
+    "republish" -> R.string.builder_action_republish
+    "batch" -> R.string.builder_action_batch
+    else -> null
+}
+
+@Composable
 internal fun choiceLabel(field: BuilderField, value: String): String = when {
-    value.isEmpty() -> localizedText("Domyślnie", "Default")
+    value.isEmpty() -> stringResource(R.string.builder_choice_default)
     field.type == BuilderFieldType.BOOL -> when (value) {
-        "true" -> localizedText("Tak", "Yes")
-        "false" -> localizedText("Nie", "No")
+        "true" -> stringResource(R.string.builder_choice_yes)
+        "false" -> stringResource(R.string.builder_choice_no)
         else -> value
     }
     field.key == "action" -> actionLabel(value)
-    field.key == "kind" -> modeLabel(value)
+    field.key == "kind" -> modeLabelResource(value)?.let { stringResource(it) } ?: value
     field.options == TONES -> when (value) {
-        "accent" -> localizedText("Akcent", "Accent")
-        "alert" -> localizedText("Ostrzeżenie", "Warning")
-        "none" -> localizedText("Bez zmiany koloru", "Original colors")
+        "accent" -> stringResource(R.string.builder_choice_accent)
+        "alert" -> stringResource(R.string.builder_choice_warning)
+        "none" -> stringResource(R.string.builder_choice_original_colors)
         else -> value
     }
     field.key == "placement" -> when (value) {
-        "dynamic" -> localizedText("Dynamiczna", "Dynamic")
-        "pinned" -> localizedText("Przypięta", "Pinned")
+        "dynamic" -> stringResource(R.string.builder_choice_dynamic)
+        "pinned" -> stringResource(R.string.builder_choice_pinned)
         else -> value
     }
     else -> value
 }
 
-internal fun actionSummary(actions: String): String = actions.split("+", ",").joinToString(" → ") { raw ->
-    val value = raw.trim()
-    val name = value.substringBefore(":")
-    if (":" in value) actionLabel(name) + ": " + value.substringAfter(":") else actionLabel(name)
+@Composable
+internal fun actionSummary(actions: String): String {
+    val labels = mutableListOf<String>()
+    for (raw in actions.split("+", ",")) {
+        val value = raw.trim()
+        val name = value.substringBefore(":")
+        labels += if (":" in value) actionLabel(name) + ": " + value.substringAfter(":") else actionLabel(name)
+    }
+    return labels.joinToString(" → ")
 }
 
 @Composable
