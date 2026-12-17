@@ -34,6 +34,17 @@ PY
 }
 empty_items_label=$(saved_items_label 0)
 one_item_label=$(saved_items_label 1)
+event_label=$(python3 - "$(dirname "${BASH_SOURCE[0]}")/../app/src/main/res/values/strings.xml" <<'PY'
+import sys
+import xml.etree.ElementTree as ET
+from xml.sax.saxutils import quoteattr
+
+label = ET.parse(sys.argv[1]).findtext("./string[@name='plugin_event_type']")
+if not label:
+    sys.exit("Missing plugin_event_type")
+print("text=" + quoteattr(label))
+PY
+)
 start_editor() {
     adb shell am start -W -n "$pkg/.Edit$1" -a "$2"
     assert_screen "$3"
@@ -53,7 +64,7 @@ adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 start_editor IslandAction com.twofortyfouram.locale.intent.action.EDIT_SETTING 'Next: options'
 start_editor IslandQuery com.twofortyfouram.locale.intent.action.EDIT_SETTING 'What would you like to check?'
-start_editor AnyEvent net.dinglisch.android.tasker.ACTION_EDIT_EVENT 'Event type'
+start_editor AnyEvent net.dinglisch.android.tasker.ACTION_EDIT_EVENT "$event_label"
 start_editor Pill com.twofortyfouram.locale.intent.action.EDIT_SETTING 'Next: options'
 start_editor Button net.dinglisch.android.tasker.ACTION_EDIT_EVENT '%ti_gesture'
 start_editor ActiveState com.twofortyfouram.locale.intent.action.EDIT_CONDITION '%ti_active'
