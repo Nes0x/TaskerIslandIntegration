@@ -5,11 +5,10 @@ import android.content.Context
 import android.content.Intent
 
 internal const val SEND_ACTION = "pl.nes0x.taskerislandintegration.SEND"
-private const val ORIGINAL_SEND_ACTION = "pl.nes0x.taskerislandintergration.SEND"
 
 abstract class SendReceiverBase : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != SEND_ACTION && intent.action != ORIGINAL_SEND_ACTION) return
+        if (intent.action != SEND_ACTION) return
         val inputFields = try {
             readFields(intent) ?: return
         } catch (_: RuntimeException) {

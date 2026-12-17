@@ -58,7 +58,6 @@
         <receiver android:name="pl.nes0x.taskerislandintergration.SendReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="pl.nes0x.taskerislandintegration.SEND" />
-                <action android:name="pl.nes0x.taskerislandintergration.SEND" />
             </intent-filter>
         </receiver>
 

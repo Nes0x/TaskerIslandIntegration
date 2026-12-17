@@ -63,7 +63,7 @@ the Tasker plugin library, could not be fully verified because dependency
 repositories were unreachable.
 
 The public broadcast contract means another app can still send a forged
-`pl.nes0x.taskerislandintergration.TAPPED` intent to Tasker. Package-scoping the
+`pl.nes0x.taskerislandintegration.TAPPED` intent to Tasker. Package-scoping the
 authentic outbound broadcast prevents other packages from receiving its data,
 but cannot authenticate the sender of a separately forged broadcast to Tasker.
 The optional unauthenticated mode intentionally removes API access control and

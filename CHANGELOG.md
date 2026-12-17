@@ -2,10 +2,8 @@
 
 ## 1.4.1 (unreleased)
 
-### Improvements
-- Use the corrected SEND and TAPPED action names in new profiles. Existing names still work. Listen for only one TAPPED action per task.
-
 ### Breaking Changes
+- In Send Intent and Intent Received, change `taskerislandintergration` to `taskerislandintegration` in the Action field only. Keep Package and Class unchanged. [Intent reference](DOCS.md#send-and-receive)
 - Replace legacy creation and command actions with Island action, queries with Get information and events with Island event before updating. [Migration table](DOCS.md#updating-existing-profiles)
 
 ## 1.3.0

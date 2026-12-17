@@ -10,7 +10,7 @@ Tasker Island Integration is a bridge, not a standalone Dynamic Island replaceme
 
 ## Preparing for 1.4.1 (unreleased)
 
-**Breaking change.** Back up Tasker and [replace legacy blocks](DOCS.md#updating-existing-profiles) before updating. Actions and events labelled “legacy” will stop working. Island action, Get information, Custom JSON, Island event and the four states need no changes.
+**Breaking change.** Back up Tasker and [replace legacy blocks](DOCS.md#updating-existing-profiles) before updating. Actions and events labelled “legacy” will stop working. Island action, Get information, Custom JSON, Island event and the four states need no changes. If you use [intents](DOCS.md#send-and-receive), update the SEND and TAPPED action names after upgrading.
 
 ## What's new in 1.4.0
 
@@ -185,7 +185,7 @@ If an item is missing after sending, open **Can’t see the item?** for checks a
 
 You can also control the integration from Tasker without the plugin, or from another Android app capable of sending broadcast intents. Configure **System → Send Intent** in Tasker as follows:
 
-From 1.4.1, use the corrected action names below. **Package** and **Class** keep their original spelling. Existing profiles using `pl.nes0x.taskerislandintergration.SEND` and `pl.nes0x.taskerislandintergration.TAPPED` still work. Each callback is broadcast under both names. Listen for only one to avoid running a task twice.
+**Breaking change in 1.4.1.** Replace `pl.nes0x.taskerislandintergration.SEND` and `pl.nes0x.taskerislandintergration.TAPPED` with the corrected actions below. The old names no longer work. Change only **Action** in Send Intent and Intent Received. Keep **Package**, **Class**, extras and your token unchanged.
 
 | Field | Value |
 | --- | --- |

@@ -45,13 +45,19 @@ start_editor() {
 }
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
-adb shell am broadcast -n "$pkg/.SendReceiver" -a "$pkg.SEND" --es key emulator --es text UnauthorizedSmokeTest
+send_action=pl.nes0x.taskerislandintegration.SEND
+initial_action=$send_action
+# Only a pre-1.4.1 baseline needs the retired spelling to seed its saved entry.
+if [[ -n "${1:-}" ]] && ! adb shell dumpsys package "$pkg" | grep -F "$send_action" >/dev/null; then
+    initial_action="$pkg.SEND"
+fi
+adb shell am broadcast -n "$pkg/.SendReceiver" -a "$initial_action" --es key emulator --es text UnauthorizedSmokeTest
 adb shell am start -W -n "$pkg/.MainActivity"
 assert_screen "$empty_items_label"
 # The rejected request initializes the token. run-as is available only in the debug APK.
 token=$(adb exec-out run-as "$pkg" cat shared_prefs/island.xml | python3 -c 'import sys, xml.etree.ElementTree as ET; print(ET.parse(sys.stdin).find("./string[@name=\"token\"]").text)')
 [[ "$token" =~ ^[A-Za-z0-9_-]{43}$ ]]
-adb shell am broadcast -n "$pkg/.SendReceiver" -a "$pkg.SEND" --es token "$token" --es key emulator --es text SmokeTest
+adb shell am broadcast -n "$pkg/.SendReceiver" -a "$initial_action" --es token "$token" --es key emulator --es text SmokeTest
 adb shell am start -W -n "$pkg/.MainActivity"
 assert_screen "$one_item_label"
 assert_screen SmokeTest
@@ -61,7 +67,7 @@ if [[ -n "${1:-}" ]]; then
     adb shell am start -W -n "$pkg/.MainActivity"
     assert_screen SmokeTest
 fi
-adb shell am broadcast -n "$pkg/.SendReceiver" -a pl.nes0x.taskerislandintegration.SEND --es token "$token" --es key emulator --es action remove
+adb shell am broadcast -n "$pkg/.SendReceiver" -a "$send_action" --es token "$token" --es key emulator --es action remove
 unset token
 adb shell am start -W -n "$pkg/.MainActivity"
 assert_screen "$empty_items_label"

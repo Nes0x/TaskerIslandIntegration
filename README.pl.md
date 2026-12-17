@@ -10,7 +10,7 @@ Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a 
 
 ## Przed aktualizacją do 1.4.1 (wersja nieopublikowana)
 
-**Zmiana niezgodna wstecz.** Przed aktualizacją zrób kopię zapasową Taskera i [zastąp starsze bloki](DOCS.md#updating-existing-profiles). Akcje i zdarzenia oznaczone jako „starsza” lub „starsze” przestaną działać. Akcja wyspy, Pobierz informacje, Własny JSON, Zdarzenie wyspy i cztery stany nie wymagają zmian.
+**Zmiana niezgodna wstecz.** Przed aktualizacją zrób kopię zapasową Taskera i [zastąp starsze bloki](DOCS.md#updating-existing-profiles). Akcje i zdarzenia oznaczone jako „starsza” lub „starsze” przestaną działać. Akcja wyspy, Pobierz informacje, Własny JSON, Zdarzenie wyspy i cztery stany nie wymagają zmian. Jeśli używasz [intentów](DOCS.md#send-and-receive), popraw nazwy akcji SEND i TAPPED po aktualizacji.
 
 ## Co nowego w 1.4.0?
 
@@ -187,7 +187,7 @@ Jeśli elementu nadal nie widać, rozwiń **Nie widzisz elementu?**. Znajdziesz 
 
 Integracją możesz sterować także z Taskera bez wtyczki lub z innej aplikacji Androida, która potrafi wysłać broadcast Intent. W Taskerze skonfiguruj **System → Send Intent**:
 
-Od wersji 1.4.1 używaj poprawionych nazw akcji poniżej. Pola **Package** i **Class** zachowują oryginalną pisownię. Dotychczasowe profile z akcjami `pl.nes0x.taskerislandintergration.SEND` i `pl.nes0x.taskerislandintergration.TAPPED` nadal działają. Aplikacja wysyła każde zdarzenie pod obiema nazwami. Nasłuchuj tylko jednej z nich, aby zadanie nie uruchamiało się dwa razy.
+**Zmiana niezgodna wstecz w 1.4.1.** Zastąp `pl.nes0x.taskerislandintergration.SEND` i `pl.nes0x.taskerislandintergration.TAPPED` poprawionymi nazwami podanymi poniżej. Stare nazwy przestają działać. Zmień tylko **Action** w Send Intent i Intent Received. Zachowaj **Package**, **Class**, dodatkowe pola i token.
 
 | Pole | Wartość |
 | --- | --- |

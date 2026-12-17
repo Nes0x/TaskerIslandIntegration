@@ -382,38 +382,33 @@ class BriefInteractionTest {
     }
 
     @Test
-    fun bothCallbackNamesCarryTheSameFieldsAndRespectTheSelectedScope() {
-        val actions = setOf("pl.nes0x.taskerislandintegration.TAPPED", "pl.nes0x.taskerislandintergration.TAPPED")
+    fun callbackUsesOnlyTheCorrectedActionAndRespectsTheSelectedScope() {
         for (open in listOf(false, true)) {
             IslandStore.setAllowUnauthenticatedAccess(application, open)
             val before = shadowOf(application).broadcastIntents.size
             TaskerEvents.send(application, "item", "test", "button", "ok", "1", "payload")
-            val sent = shadowOf(application).broadcastIntents.drop(before).filter { it.action in actions }
-            assertEquals(2, sent.size)
-            assertEquals(actions, sent.map { it.action }.toSet())
-            for (intent in sent) {
-                assertEquals(if (open) null else "net.dinglisch.android.taskerm", intent.`package`)
-                assertEquals(listOf("item", "test", "button", "ok", "1", "payload"),
-                    listOf("kind", "key", "gesture", "id", "value", "data").map { intent.getStringExtra(it) })
-            }
+            val intent = shadowOf(application).broadcastIntents.drop(before).single()
+            assertEquals("pl.nes0x.taskerislandintegration.TAPPED", intent.action)
+            assertEquals(if (open) null else "net.dinglisch.android.taskerm", intent.`package`)
+            assertEquals(listOf("item", "test", "button", "ok", "1", "payload"),
+                listOf("kind", "key", "gesture", "id", "value", "data").map { intent.getStringExtra(it) })
         }
     }
 
     @Test
-    fun bothSendNamesRequireAuthorizationAndPublishOnce() {
-        for (action in listOf("pl.nes0x.taskerislandintegration.SEND", "pl.nes0x.taskerislandintergration.SEND")) {
-            val before = publications
-            val intent = Intent(action).putExtra("key", "test").putExtra("text", "ready")
-            SendReceiver().onReceive(application, intent)
-            assertEquals(before, publications)
-            SendReceiver().onReceive(application, intent.putExtra("token", IslandStore.token(application)))
-            assertEquals(before + 1, publications)
-        }
+    fun retiredSendActionIsIgnoredEvenWithAValidToken() {
+        val before = publications
+        val intent = Intent("pl.nes0x.taskerislandintergration.SEND")
+            .putExtra("token", IslandStore.token(application))
+            .putExtra("key", "retired")
+        SendReceiver().onReceive(application, intent)
+        assertEquals(before, publications)
+        assertTrue(IslandStore.load(application, "item").isEmpty())
     }
 
     @Test
     fun sendAcceptsTypedFieldsButRejectsUnsupportedExtrasAsAUnit() {
-        val intent = Intent("pl.nes0x.taskerislandintergration.SEND")
+        val intent = Intent("pl.nes0x.taskerislandintegration.SEND")
             .putExtra("token", IslandStore.token(application))
             .putExtra("key", "typed")
             .putExtra("expanded", true)

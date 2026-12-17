@@ -20,21 +20,18 @@ events = (sources / "tasker/TaskerEvents.kt").read_text()
 gradle = (root / "app/build.gradle.kts").read_text()
 if f'namespace = "{namespace}"' not in gradle:
     sys.exit("Unexpected Kotlin namespace")
-if f'applicationId = "{package}"' not in gradle or any(
-    f'"{prefix}.TAPPED"' not in events for prefix in (namespace, package)
-):
+if f'applicationId = "{package}"' not in gradle or f'const val ACTION = "{namespace}.TAPPED"' not in events:
     sys.exit("Tasker package or callback changed")
-for kind, name, action in [
-    ("receiver", ".SendReceiver", namespace + ".SEND"),
-    ("receiver", ".SendReceiver", package + ".SEND"),
-    ("service", ".TaskerIslandIntegrationService", "com.sameerasw.island.PROVIDER"),
-]:
-    name = package + name
-    node = manifest.find(f"./application/{kind}[@{android}name='{name}']")
-    if node is None or node.get(android + "exported") != "true" or node.find(
-        f"./intent-filter/action[@{android}name='{action}']"
-    ) is None:
-        sys.exit(f"Missing exported {name} with action {action}")
+receiver = manifest.find(f"./application/receiver[@{android}name='{package}.SendReceiver']")
+if receiver is None or receiver.get(android + "exported") != "true" or {
+    node.get(android + "name") for node in receiver.findall("intent-filter/action")
+} != {namespace + ".SEND"}:
+    sys.exit("Expected only the corrected SEND action on the published receiver")
+provider = manifest.find(f"./application/service[@{android}name='{package}.TaskerIslandIntegrationService']")
+if provider is None or provider.get(android + "exported") != "true" or provider.find(
+    f"intent-filter/action[@{android}name='com.sameerasw.island.PROVIDER']"
+) is None:
+    sys.exit("Missing exported Essentials provider")
 for filename in ("README.md", "README.pl.md", "DOCS.md"):
     doc = (root / filename).read_text()
     for example in re.findall(r"^json:(.+)$", doc, re.M):
@@ -104,7 +101,6 @@ if {name: kind for name, kind, _ in declared} != expected:
 activities = {node.get(android + "name") for node in manifest.findall("./application/activity")}
 if activities != {package + "." + name for name in ["MainActivity", "HostLaunchActivity", *("Edit" + n for n in expected)]}:
     sys.exit("Unexpected activity names")
-provider = manifest.find(f"./application/service[@{android}name='{package}.TaskerIslandIntegrationService']")
 settings = provider.find(f"meta-data[@{android}name='com.sameerasw.island.provider.settings']")
 if settings is None or settings.get(android + "value") != package + ".MainActivity":
     sys.exit("Essentials settings component changed")

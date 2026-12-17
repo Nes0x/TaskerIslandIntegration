@@ -6,7 +6,7 @@
 
 ## Send and receive
 
-From 1.4.1, use the corrected action names below. **Package** and **Class** keep their original spelling. Existing profiles using `pl.nes0x.taskerislandintergration.SEND` and `pl.nes0x.taskerislandintergration.TAPPED` still work. Each callback is broadcast under both names. Listen for only one to avoid running a task twice.
+**Breaking change in 1.4.1.** Replace `pl.nes0x.taskerislandintergration.SEND` and `pl.nes0x.taskerislandintergration.TAPPED` with the corrected actions below. The old names no longer work. Change only **Action** in Send Intent and Intent Received. Keep **Package**, **Class**, extras and your token unchanged.
 
 Use **System → Send Intent** with action `pl.nes0x.taskerislandintegration.SEND`, package
 `pl.nes0x.taskerislandintergration`, class `pl.nes0x.taskerislandintergration.SendReceiver`
@@ -249,6 +249,8 @@ In **Profile → Event → Plugin → TaskerIslandIntegration → Island event (
 ### Updating existing profiles
 
 **Breaking change.** The 27 blocks labelled “legacy” have been removed. Tasker cannot run or edit those blocks after the update. There is no automatic conversion.
+
+For manual intents, [update the SEND and TAPPED actions](#send-and-receive) as soon as you install 1.4.1.
 
 Before updating, back up Tasker. In a copy of each affected task or profile, replace the old block using the table below. Copy the original fields, variables, keys and filters. Test the replacement, then disable the old profile to avoid duplicate callbacks.
 
