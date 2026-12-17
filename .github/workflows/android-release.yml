@@ -282,11 +282,27 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
+      # Both APKs use the same runner's debug key. Compare app changes against the same SDK.
+      - name: Check out the PR base for the upgrade test
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+          persist-credentials: false
+      - name: Build the previous app when the SDK pin matches
+        if: github.event_name == 'pull_request'
+        run: |
+          if cmp -s baseline/config/essentials-sdk.toml project/config/essentials-sdk.toml; then
+            bash project/gradlew -p baseline --no-daemon --build-cache -PessentialsDir=../essentials :app:assembleDebug
+            cp baseline/app/build/outputs/apk/debug/app-debug.apk project/app/build/outputs/apk/debug/baseline.apk
+          fi
+
       - name: Upload temporary emulator APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android-emulator-apk
-          path: project/app/build/outputs/apk/debug/app-debug.apk
+          path: project/app/build/outputs/apk/debug/*.apk
           retention-days: 1
           if-no-files-found: error
 
@@ -325,8 +341,13 @@ jobs:
             sleep 3
           done
           adb shell getprop sys.boot_completed | grep -q 1
-          adb install dist/app-debug.apk
-          bash -x scripts/test_emulator.sh
+          if [[ -f dist/baseline.apk ]]; then
+            adb install dist/baseline.apk
+            bash -x scripts/test_emulator.sh dist/app-debug.apk
+          else
+            adb install dist/app-debug.apk
+            bash -x scripts/test_emulator.sh
+          fi
 
   sign:
     needs: [plan, release, emulator]

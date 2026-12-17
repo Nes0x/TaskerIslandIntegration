@@ -6,7 +6,9 @@
 
 ## Send and receive
 
-Use **System → Send Intent** with action `pl.nes0x.taskerislandintergration.SEND`, package
+**Breaking change in 1.4.1.** Replace `pl.nes0x.taskerislandintergration.SEND` and `pl.nes0x.taskerislandintergration.TAPPED` with the corrected actions below. The old names no longer work. Change only **Action** in Send Intent and Intent Received. Keep **Package**, **Class**, extras and your token unchanged.
+
+Use **System → Send Intent** with action `pl.nes0x.taskerislandintegration.SEND`, package
 `pl.nes0x.taskerislandintergration`, class `pl.nes0x.taskerislandintergration.SendReceiver`
 and target **Broadcast Receiver**. Supply individual `name:value` extras or one `json:{…}` Extra.
 JSON accepts numbers, booleans and arrays and overrides individual extras. Use `true`, `1`,
@@ -15,7 +17,7 @@ The app generates an API token on first use; examples omit it for readability. I
 separate `token` extra or top-level JSON field. Plugin actions save the current token
 automatically, but actions saved before token authentication must be edited and saved again.
 
-Listen for `pl.nes0x.taskerislandintergration.TAPPED` in **Event → System → Intent Received**.
+Listen for `pl.nes0x.taskerislandintegration.TAPPED` in **Event → System → Intent Received**.
 In secure mode, callback broadcasts are explicitly scoped to Tasker, but another app can still
 spoof the public `TAPPED` action. Enabling **Allow commands without a token** restores the
 legacy global broadcast, so any app can also read authentic callback extras including `data`.
@@ -221,7 +223,7 @@ The tested host does not propagate light and dark mode changes in HostInfo.
 
 [SDK documentation](https://github.com/Nes0x/essentials/blob/f36b8da97bd64a51fd5eada2ac8f703ecb0eebc6/docs/ISLAND_PROVIDERS.md) · [Host implementation](https://github.com/Nes0x/essentials/tree/f36b8da97bd64a51fd5eada2ac8f703ecb0eebc6/app/src/main/java/com/sameerasw/essentials/island/remote)
 
-## Tasker plugin 1.3
+## Tasker plugin
 
 Use **Island action (recommended)** to create or update a pill, Brief card, audio attachment or switch, or choose Command to control existing entries. Use **Get information (recommended)** to query installation, connection, version, fork identity, active entry or active entry keys. **Custom JSON** and the four profile states remain separate.
 
@@ -246,17 +248,31 @@ In **Profile → Event → Plugin → TaskerIslandIntegration → Island event (
 
 ### Updating existing profiles
 
-1. Back up your Tasker profiles before installing the update over the existing app.
-2. Keep existing working actions, queries and events. Their Android component names, stored configurations and result variables are preserved. Legacy blocks are labelled and recommend the new alternatives.
-3. For an optional migration, create a replacement in a copy of the task or profile, transfer component settings or filters, and test it before disabling the old block. Do not leave both matching event profiles enabled unless both tasks should run.
-4. An existing Any island event profile becomes Island event with no event-type filter unless you explicitly select one. The legacy Pill tapped and Pill long pressed blocks only match pills; set kind to Pill when reproducing that behavior in the unified event.
-5. For new query actions, select the query before using its result variable. The unified event returns the same six variables as before: %ti_kind, %ti_key, %ti_gesture, %ti_id, %ti_value and %ti_data. See the [Tasker variable reference](README.md#tasker-plugin).
+**Breaking change.** The 27 blocks labelled “legacy” have been removed. Tasker cannot run or edit those blocks after the update. There is no automatic conversion.
+
+For manual intents, [update the SEND and TAPPED actions](#send-and-receive) as soon as you install 1.4.1.
+
+Before updating, back up Tasker. In a copy of each affected task or profile, replace the old block using the table below. Copy the original fields, variables, keys and filters. Test the replacement, then disable the old profile to avoid duplicate callbacks.
+
+| Removed block | Replacement and selection |
+| --- | --- |
+| Create or update pill, Brief, attachment or switch | Island action → Pill, Brief card, Audio attachment or Switch |
+| Expand, Collapse, Show line | Island action → Command → Expand, Collapse or Show line |
+| Remove, Clear, Batch update | Island action → Command → Remove item, Remove all or Send batch. A blank type clears all types. |
+| Is Essentials installed, Is connected, Get Essentials version | Get information → Is Essentials installed?, Connection to Essentials or Essentials version |
+| Is Nes0x fork, Is item active, Get active items | Get information → Is the Nes0x version installed?, Is an item active? or List active items |
+| Pill tapped, Pill long pressed | Island event → Tap or Long press. Limit Tap to **Pill** to exclude Brief. Long press already applies only to pills. |
+| Button clicked, Text submitted, Page changed, Switch changed | Island event → Button pressed, Text submitted, Page changed or Switch changed |
+| Item expanded, Item collapsed | Island event → View appeared or View disappeared |
+| Item dismissed, Item expired, Expansion timed out | Island event → Dismissed by gesture, Entry expired or View timed out |
+
+Island action, Get information, Custom JSON, Island event and the four states keep their component names and [result variables](README.md#tasker-plugin). Existing Any island event profiles still match all gestures unless you select a filter. The published package and Essentials provider names retain the spelling `taskerislandintergration`. Install over the existing app with the same signing key to keep local data and the API token.
 
 The localized action and event labels do not change the Send Intent JSON keys, values or callback broadcast contract. In the builder, Send event corresponds to callback; a visible view is not the same thing as a saved active entry.
 
 ## Delivery and SDK limits
 
-Tasker still receives the existing result code for accepting a valid command. Island action, Custom JSON and legacy creation and command blocks also return an optional localized summary in `%ti_feedback` and a machine-readable snapshot in `%ti_delivery`. Use the latter for conditions. SEND remains a one-way broadcast. No new fields are required in existing profiles.
+Tasker still receives the existing result code for accepting a valid command. Island action and Custom JSON also return an optional localized summary in `%ti_feedback` and a machine-readable snapshot in `%ti_delivery`. Use the latter for conditions. SEND remains a one-way broadcast. No new fields are required in existing profiles.
 
 | Delivery | Meaning |
 |---|---|
@@ -281,7 +297,7 @@ At SDK revision `f36b8da`, `IslandHostHandle.publish` and `request` return no ex
 
 In **Basics**, choose a template to get started, then select a component, enter a unique key and
 fill in the primary content. **More ways to start** contains the library and JSON import.
-The recommended **Island action** and standalone builder let you choose the component or command. Legacy dedicated blocks retain their original selection. **Options** groups appearance,
+The recommended **Island action** and standalone builder let you choose the component or command. **Options** groups appearance,
 interactions and lifetime. Commands go straight to **Export**. Tap any step in the step bar
 to jump directly to it, or use **Back** and **Next**. Android system Back also returns to the previous applicable step (commands skip Options); on Basics, Back returns to the island or leaves the Tasker editor. Your draft is retained and export and live
 testing still require valid fields. The component picker explains each type and displays an icon.

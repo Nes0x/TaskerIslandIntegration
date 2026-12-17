@@ -12,7 +12,7 @@ Use Material 3 and test dynamic color, dark mode, accessible labels, scalable te
 
 ## Code and tests
 
-The package is `pl.nes0x.taskerislandintergration` under `app/src/main/java` and `app/src/test/java`.
+Use `pl.nes0x.taskerislandintegration` for the namespace, implementation and tests. The published application ID and the Android entry points in `Components.kt` retain `pl.nes0x.taskerislandintergration` for in-place upgrades, Tasker profiles and Essentials provider grants. Keep the fully qualified component names. From 1.4.1, SEND and TAPPED use the corrected namespace exclusively. Emit one callback per requested event.
 
 Folders group code by feature. Preserve component names referenced by the manifest and Tasker profiles. Mirror feature folders under `src/test`.
 
@@ -33,9 +33,9 @@ including the button ID and value. Repeat after an in-place update. Test revocat
 
 ## Tasker and builder contracts
 
-TaskerBlock defines the stable editor activities; IslandAction is a free-mode builder and IslandQuery uses IslandQueryType. AnyEvent retains its activity identity and adds the optional event_filter. PluginProtocol matches that filter only for AnyEvent, then applies kind/key/ID filters. Preserve the legacy pill-only tap and long-press semantics and unfiltered AnyEvent configurations. PluginIcons and BuilderPresentation provide display-only icons and localized labels; do not write display labels into persisted JSON or bundles. AppAppearance supplies the shared app and plugin palette, independent of configured Island content.
+TaskerBlock defines the stable editor activities; IslandAction is a free-mode builder and IslandQuery uses IslandQueryType. AnyEvent retains its activity identity and adds the optional event_filter. PluginProtocol matches that filter only for AnyEvent, then applies kind/key/ID filters. Preserve unfiltered AnyEvent configurations. See the [migration table](../DOCS.md#updating-existing-profiles) for removed blocks. PluginIcons and BuilderPresentation provide display-only icons and localized labels; do not write display labels into persisted JSON or bundles. AppAppearance supplies the shared app and plugin palette, independent of configured Island content.
 
-When editing these areas, cover unified and legacy configurations in PluginProtocolTest and step navigation and labels in BuilderUiTest, MaterialUiTest and EnglishUiTest. Keep the public contract and manifest routes intact.
+When editing these areas, cover current blocks and rejection of removed blocks in PluginProtocolTest and step navigation and labels in BuilderUiTest, MaterialUiTest and EnglishUiTest. Keep the public contract and manifest routes intact.
 
 PendingEvents keeps up to 128 events in memory for 60 seconds so multiple profiles can
 query the same nonce. Keep event delivery and expiry on the main thread. Bind delayed host
@@ -64,7 +64,7 @@ PluginProtocol revalidates after replacement. Keep legacy bundle tests when exte
 
 BuilderRulesTest covers dependencies. BuilderMatrixTest iterates kind and field pairs across
 host identities. BuilderIntegrationTest covers persistence and Tasker. BuilderUiTest checks the
-locked editor, clipboard and small-screen page controls. BriefInteractionTest sends both transports
+Island action editor, clipboard and small-screen page controls. BriefInteractionTest sends both transports
 through a test Binder host and checks the resulting profile variables. Robolectric uses API 34.
 
 ### First use and command feedback
@@ -85,11 +85,12 @@ unknown signature and disconnected host. Use a disposable device for commands an
 | Brief | Toggle page and header, move pages and buttons, submit input and check callback ID, data and value. |
 | Attachment and switch | Change tracks, host support and checked state. Verify one attachment and switch event. |
 | Commands | Check each action, blank clear target, invalid batch rollback, merge and expiry. |
-| Interchange | Copy, paste and open files in both directions. Check Unicode, quotes, large images, unknown fields, wrong block, cancel and repeat saves. |
+| Interchange | Copy, paste and open files in both directions. Check Unicode, quotes, large images, unknown fields, cancel and repeat saves. |
 | UI | Repeat with Polish and English, light and dark, small display, keyboard, TalkBack, rotation and process recreation. |
 | Upgrade | Install over a build signed with the same key. Run existing profiles, edit a copy and verify the old action remains independent. |
 
 Run scripts/test_emulator.sh only on a disposable emulator with the debug APK installed.
+For an upgrade test, install the previous debug build first and pass the new APK path as the first argument. The script checks that a stored entry survives and that its original token still authorizes removal.
 Verify both TAPPED and plugin profiles on a device with Tasker. Record these separately from JVM results.
 
 ## State and performance

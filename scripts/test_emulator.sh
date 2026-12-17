@@ -43,8 +43,37 @@ start_editor() {
     adb shell am start -W -n "$pkg/.Edit$1" -a "$2"
     assert_screen "$3"
 }
-for pair in com.twofortyfouram.locale.intent.action.EDIT_SETTING:19 \
-            net.dinglisch.android.tasker.ACTION_EDIT_EVENT:12 \
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell wm dismiss-keyguard
+send_action=pl.nes0x.taskerislandintegration.SEND
+initial_action=$send_action
+# Only a pre-1.4.1 baseline needs the retired spelling to seed its saved entry.
+if [[ -n "${1:-}" ]] && ! adb shell dumpsys package "$pkg" | grep -F "$send_action" >/dev/null; then
+    initial_action="$pkg.SEND"
+fi
+adb shell am broadcast -n "$pkg/.SendReceiver" -a "$initial_action" --es key emulator --es text UnauthorizedSmokeTest
+adb shell am start -W -n "$pkg/.MainActivity"
+assert_screen "$empty_items_label"
+# The rejected request initializes the token. run-as is available only in the debug APK.
+token=$(adb exec-out run-as "$pkg" cat shared_prefs/island.xml | python3 -c 'import sys, xml.etree.ElementTree as ET; print(ET.parse(sys.stdin).find("./string[@name=\"token\"]").text)')
+[[ "$token" =~ ^[A-Za-z0-9_-]{43}$ ]]
+adb shell am broadcast -n "$pkg/.SendReceiver" -a "$initial_action" --es token "$token" --es key emulator --es text SmokeTest
+adb shell am start -W -n "$pkg/.MainActivity"
+assert_screen "$one_item_label"
+assert_screen SmokeTest
+# Optionally upgrade the installed baseline with a debug APK signed by the same key.
+if [[ -n "${1:-}" ]]; then
+    adb install -r "$1"
+    adb shell am start -W -n "$pkg/.MainActivity"
+    assert_screen SmokeTest
+fi
+adb shell am broadcast -n "$pkg/.SendReceiver" -a "$send_action" --es token "$token" --es key emulator --es action remove
+unset token
+adb shell am start -W -n "$pkg/.MainActivity"
+assert_screen "$empty_items_label"
+
+for pair in com.twofortyfouram.locale.intent.action.EDIT_SETTING:3 \
+            net.dinglisch.android.tasker.ACTION_EDIT_EVENT:1 \
             com.twofortyfouram.locale.intent.action.EDIT_CONDITION:4; do
     editors=$(adb shell cmd package query-activities --components -a "${pair%:*}" -p "$pkg")
     echo "$editors"
@@ -52,27 +81,11 @@ for pair in com.twofortyfouram.locale.intent.action.EDIT_SETTING:19 \
     if [[ "${pair%:*}" == com.twofortyfouram.locale.intent.action.EDIT_SETTING ]]; then
         grep -Fx "$pkg/.EditIslandAction" <<<"$editors"
         grep -Fx "$pkg/.EditIslandQuery" <<<"$editors"
+        grep -Fx "$pkg/.EditJson" <<<"$editors"
     fi
 done
-adb shell input keyevent KEYCODE_WAKEUP
-adb shell wm dismiss-keyguard
 start_editor IslandAction com.twofortyfouram.locale.intent.action.EDIT_SETTING 'Next: options'
 start_editor IslandQuery com.twofortyfouram.locale.intent.action.EDIT_SETTING 'What would you like to check?'
 start_editor AnyEvent net.dinglisch.android.tasker.ACTION_EDIT_EVENT "$event_label"
-start_editor Pill com.twofortyfouram.locale.intent.action.EDIT_SETTING 'Next: options'
-start_editor Button net.dinglisch.android.tasker.ACTION_EDIT_EVENT "$variables_label"
+assert_screen "$variables_label"
 start_editor ActiveState com.twofortyfouram.locale.intent.action.EDIT_CONDITION '%ti_active'
-adb shell am broadcast -n "$pkg/.SendReceiver" -a "$pkg.SEND" --es key emulator --es text UnauthorizedSmokeTest
-adb shell am start -W -n "$pkg/.MainActivity"
-assert_screen "$empty_items_label"
-# The rejected request initializes the token. run-as is available only in the debug APK.
-token=$(adb exec-out run-as "$pkg" cat shared_prefs/island.xml | python3 -c 'import sys, xml.etree.ElementTree as ET; print(ET.parse(sys.stdin).find("./string[@name=\"token\"]").text)')
-[[ "$token" =~ ^[A-Za-z0-9_-]{43}$ ]]
-adb shell am broadcast -n "$pkg/.SendReceiver" -a "$pkg.SEND" --es token "$token" --es key emulator --es text SmokeTest
-adb shell am start -W -n "$pkg/.MainActivity"
-assert_screen "$one_item_label"
-assert_screen SmokeTest
-adb shell am broadcast -n "$pkg/.SendReceiver" -a "$pkg.SEND" --es token "$token" --es key emulator --es action remove
-unset token
-adb shell am start -W -n "$pkg/.MainActivity"
-assert_screen "$empty_items_label"

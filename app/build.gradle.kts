@@ -10,16 +10,17 @@ require((releaseKeystore == null) == (releasePassword == null)) {
 }
 
 android {
-    namespace = "pl.nes0x.taskerislandintergration"
+    namespace = "pl.nes0x.taskerislandintegration"
     compileSdk = 37
     compileSdkMinor = 1
     defaultConfig {
+        // Keep the published spelling for in-place upgrades, Tasker profiles and Essentials grants.
         applicationId = "pl.nes0x.taskerislandintergration"
         minSdk = 30
         targetSdk = 35
-        val releaseCode = 6
+        val releaseCode = 7
         versionCode = (System.getenv("VERSION_CODE")?.toInt() ?: releaseCode).coerceAtLeast(releaseCode)
-        versionName = "1.4.0"
+        versionName = "1.4.1"
     }
     if (releaseKeystore != null) {
         signingConfigs.create("release") {
