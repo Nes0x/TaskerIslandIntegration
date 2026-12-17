@@ -1,137 +1,182 @@
-"""Validate and render the current version's curated, user-facing release notes."""
+"""Prepare English release notes from reviewed PR descriptions on the main line."""
 import argparse
+from collections import defaultdict
+import json
 import os
 from pathlib import Path
 import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-SECTIONS = (
-    "New Features",
-    "Improvements",
-    "Bug Fixes",
-    "Performance",
-    "Breaking Changes",
-)
-RELEASE_TAG = re.compile(r"v[0-9][0-9A-Za-z.-]*")
+SECTIONS = ("New Features", "Improvements", "Bug Fixes", "Performance", "Breaking Changes")
+MODES = ("build", "draft", "prerelease", "stable")
+EMPTY = "No new user-facing changes."
+# An editorial guardrail, not a translator. Never substitute PR titles or commits.
+ENGLISH = re.compile(
+    r"\b(the|a|an|you|your|now|when|while|with|without|to|for|from|and|in|on|is|are|"
+    r"add|choose|fix|keep|improve|prevent|restore|reduce|avoid|use|show|support|allow)\b", re.I)
+INTERNAL = re.compile(
+    r"\b(commit|merge pull request|gradle|workflow|refactor|unit tests?|CI/CD|TODO|TBD)\b"
+    r"|\b[0-9a-f]{7,40}\b|#\d+|https?://|[`<>@]|\b\w+_\w+\b"
+    r"|^(feat|fix|perf|docs|test|ci|build|chore|style|revert)(\(.+?\))?!?:", re.I)
 
 
 def git(*args):
-    return subprocess.check_output(
-        ["git", *args], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
-    ).strip()
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
-def current_version():
-    gradle = (ROOT / "app/build.gradle.kts").read_text(encoding="utf-8")
-    match = re.search(r'^\s*versionName = "([^"]+)"', gradle, re.M)
-    if not match:
-        raise ValueError("Could not read versionName from app/build.gradle.kts")
-    return match.group(1)
+def pages(repo, endpoint):
+    data = subprocess.check_output([
+        "gh", "api", "--paginate", "--slurp", f"repos/{repo}/{endpoint}per_page=100"
+    ])
+    return [item for page in json.loads(data) for item in page]
 
 
-def extract_notes(changelog, version):
-    lines = changelog.splitlines()
-    start = next((index for index, line in enumerate(lines)
-                  if line == f"## {version}"), None)
-    if start is None:
-        raise ValueError(f"CHANGELOG.md must contain a '## {version}' entry")
-
-    end = next((index for index in range(start + 1, len(lines))
-                if lines[index].startswith("## ")), len(lines))
-    sections = []
-    current_title = None
-    current_bullets = []
-    seen_bullets = set()
-
-    def finish_section():
-        if current_title is None:
-            return
-        if not current_bullets:
-            raise ValueError(f"Empty release-note section: {current_title}")
-        sections.append((current_title, list(current_bullets)))
-
-    for line in lines[start + 1:end]:
-        if not line.strip():
+def parse(text, level="##"):
+    sections = {}
+    seen = set()
+    previous = -1
+    for line in text.strip().splitlines():
+        line = line.strip()
+        if not line:
             continue
-        if line.startswith("### "):
-            finish_section()
-            current_title = line[4:]
-            if current_title not in SECTIONS:
-                raise ValueError(f"Unsupported release-note section: {current_title}")
-            if any(title == current_title for title, _ in sections):
-                raise ValueError(f"Duplicate release-note section: {current_title}")
-            current_bullets = []
+        if line.startswith(level + " "):
+            name = line[len(level) + 1:]
+            if name not in SECTIONS or SECTIONS.index(name) <= previous:
+                raise ValueError("Use each supported heading once, in the documented order.")
+            previous = SECTIONS.index(name)
+            sections[name] = []
             continue
-        if current_title is None or not line.startswith("- "):
-            raise ValueError("Release notes must use non-empty bullets under supported sections")
-        bullet = line[2:].strip()
-        normalized = " ".join(bullet.casefold().split())
-        if not bullet:
-            raise ValueError("Release-note bullets must not be empty")
-        if normalized in seen_bullets:
-            raise ValueError(f"Duplicate release-note bullet: {bullet}")
-        seen_bullets.add(normalized)
-        current_bullets.append("- " + bullet)
-    finish_section()
-    if not sections:
-        raise ValueError(f"CHANGELOG.md has no release notes for {version}")
-    order = [SECTIONS.index(title) for title, _ in sections]
-    if order != sorted(order):
-        raise ValueError("Release-note sections must follow the documented order")
-
-    return "\n\n".join(
-        f"## {title}\n\n" + "\n".join(bullets)
-        for title, bullets in sections
-    )
+        if not sections or not line.startswith("- "):
+            raise ValueError("Use section headings followed by one bullet per line.")
+        bullet = " ".join(line[2:].split())
+        key = re.sub(r"[^a-z0-9]+", " ", bullet.casefold()).strip()
+        if (len(bullet) > 240 or len(key.split()) < 2 or not ENGLISH.search(bullet)
+                or INTERNAL.search(bullet) or re.search(r"[^ -~’‘“”–—…]", bullet)):
+            raise ValueError("Use concise English sentences without placeholders, code or commit details.")
+        if key in seen:
+            raise ValueError("Duplicate release note.")
+        seen.add(key)
+        sections[name].append((key, bullet))
+    if not sections or not all(sections.values()):
+        raise ValueError("Include at least one note under every heading.")
+    return sections
 
 
-def render_notes(changelog, version, mode, head, previous_beta=None):
-    if mode != "build" and previous_beta and previous_beta[1] == head:
-        if mode == "stable":
-            return (f"No additional user-facing changes since beta release "
-                    f"`{previous_beta[0]}`.")
-        return f"No user-facing changes since beta release `{previous_beta[0]}`."
-    return extract_notes(changelog, version)
+def pr_notes(body, fallback=None):
+    body = re.sub(r"<!--.*?-->", "", body or "", flags=re.S).replace("\r", "")
+    blocks = re.split(r"^## Release notes[ \t]*$", body, flags=re.M | re.I)
+    if len(blocks) == 1 and fallback is not None:
+        text = fallback
+    elif len(blocks) == 2:
+        text = re.split(r"^#{1,2} ", blocks[1], maxsplit=1, flags=re.M)[0].strip()
+    else:
+        raise ValueError("Add one ## Release notes section to the PR.")
+    return {} if text == "None" else parse(text, "###")
 
 
-def find_tag(pattern, head):
-    try:
-        tag = git("describe", "--tags", "--first-parent", "--match", pattern,
-                  "--abbrev=0", head)
-    except subprocess.CalledProcessError:
-        return None
-    if not RELEASE_TAG.fullmatch(tag):
-        return None
-    return tag
+def render(entries):
+    grouped = {name: [] for name in SECTIONS}
+    seen = set()
+    for entry in entries:
+        for name, bullets in entry.items():
+            for key, bullet in bullets:
+                if key not in seen:
+                    grouped[name].append("- " + bullet)
+                    seen.add(key)
+    return "\n\n".join(f"## {name}\n\n" + "\n".join(lines)
+                        for name, lines in grouped.items() if lines) or EMPTY
+
+
+def baselines(repo, history, releases):
+    """Use publication flags even when a test build has a numeric app version."""
+    pattern = (r"fork-v[0-9][0-9A-Za-z.-]*-build\.\d+" if repo == "Nes0x/essentials"
+               else r"v\d+(?:\.\d+)*(?:-build\.\d+)?")
+    positions = {sha: i for i, sha in enumerate(history)}
+    result = {}
+    for release in sorted(releases, key=lambda row: row["published_at"] or "", reverse=True):
+        tag = release["tag_name"]
+        if release["draft"] or not release["published_at"] or not re.fullmatch(pattern, tag):
+            continue
+        sha = git("rev-parse", "--verify", f"refs/tags/{tag}^{{commit}}")
+        if sha not in positions:
+            continue
+        for scope in (["prerelease"] if release["prerelease"] else ["prerelease", "stable"]):
+            if scope not in result or positions[sha] < result[scope][0]:
+                result[scope] = positions[sha], tag
+    return result
+
+
+def collect(commits, pulls, legacy):
+    entries, gaps = [], []
+    # GitHub can attribute one merge to several stacked PRs.
+    merged = defaultdict(list)
+    for pr in pulls:
+        if pr["merged_at"]:
+            merged[pr["merge_commit_sha"]].append(pr)
+    for sha in reversed(commits):
+        if sha not in merged:
+            gaps.append(sha[:10])
+        for pr in sorted(merged[sha], key=lambda item: item["number"]):
+            number = str(pr["number"])
+            bot = (pr.get("user") or {}).get("login") == "dependabot[bot]"
+            try:
+                entries.append(pr_notes(pr["body"], "None" if bot else legacy.get(number)))
+            except ValueError:
+                gaps.append("#" + number)
+    return render(entries), gaps
+
+
+def prepare(repo, mode, override):
+    if git("rev-parse", "--is-shallow-repository") != "false":
+        raise ValueError("Fetch the full history and tags before preparing release notes.")
+    history = git("rev-list", "--first-parent", "HEAD").splitlines()
+    bases = baselines(repo, history, pages(repo, "releases?"))
+    manual = render([parse(override.replace(r"\n", "\n"))]) if override.strip() else None
+    pulls = [] if manual else pages(repo, "pulls?state=closed&base=main&")
+    legacy_file = ROOT / "config/legacy-pr-notes.json"
+    legacy = json.loads(legacy_file.read_text()) if legacy_file.exists() else {}
+    scope = "stable" if mode == "stable" else "prerelease"
+    scopes = [scope]
+    if mode == "build" and not manual and bases.get("stable") != bases.get(scope):
+        scopes.append("stable")
+    for target in scopes:
+        end, tag = bases.get(target, (len(history), None))
+        notes, gaps = (manual, []) if manual else collect(history[:end], pulls, legacy)
+        if target == scope:
+            selected = notes
+        print(f"# {target.title()} notes" + (" (manual)" if manual else "") + "\n")
+        if tag:
+            print(f"[Review changes since {tag}](https://github.com/{repo}/compare/{tag}...{history[0]})\n")
+        else:
+            print("No previous release in this channel. Reviewing the full history.\n")
+        if gaps:
+            print("Missing or invalid PR notes for " + ", ".join(gaps) + ".\n")
+            if mode != "build":
+                raise ValueError("Complete the PR sections or supply reviewed release_notes.")
+        print(notes + "\n")
+    return selected + "\n"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("build", "draft", "prerelease", "stable"),
-                        default=os.environ.get("RELEASE_MODE", "build"))
+    parser.add_argument("--mode", choices=MODES, default="build")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--check-pr", action="store_true")
     args = parser.parse_args()
-
-    version = current_version()
-    head = git("rev-parse", "HEAD")
-    previous_beta_tag = find_tag(f"v{version}-build.*", head)
-    previous_beta = None
-    if previous_beta_tag:
-        previous_beta = (previous_beta_tag,
-                         git("rev-parse", f"{previous_beta_tag}^{{commit}}"))
-
-    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    body = render_notes(changelog, version, args.mode, head, previous_beta)
-    print(body)
-
-    previous_release = find_tag("v*", head)
-    if previous_release and not (previous_beta and previous_beta[1] == head):
-        repository = os.environ.get(
-            "GITHUB_REPOSITORY", "Nes0x/TaskerIslandIntegration"
-        )
-        print(f"\n\n[Full comparison](https://github.com/{repository}/compare/"
-              f"{previous_release}...{head})")
+    if args.check_pr:
+        pr = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["pull_request"]
+        print(render([pr_notes(pr["body"])]))
+        return
+    default = "TaskerIslandIntegration" if (ROOT / "config/essentials-sdk.toml").exists() else "essentials"
+    repo = os.environ.get("GITHUB_REPOSITORY", f"Nes0x/{default}")
+    notes = prepare(repo, args.mode, os.environ.get("RELEASE_NOTES", ""))
+    if args.output:
+        args.output.write_text(notes, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except ValueError as exc:
+        raise SystemExit(str(exc))

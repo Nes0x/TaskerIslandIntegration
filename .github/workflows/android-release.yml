@@ -1,5 +1,5 @@
-name: TaskerIslandIntegration · Android CI & Release APK
-run-name: Android CI / Release APK · build ${{ github.run_number }} · ${{ github.ref_name }}
+name: Android CI & Release APK
+run-name: Android · ${{ inputs.release_mode || 'build' }} · run ${{ github.run_number }} · ${{ github.ref_name }}
 
 on:
   pull_request:
@@ -9,11 +9,13 @@ on:
       - 'gradle/**'
       - '*.gradle.kts'
       - 'gradle.properties'
-      - 'gradlew'
-      - 'gradlew.bat'
+      - 'gradlew*'
       - 'scripts/ci_gradle.py'
       - 'scripts/test_emulator.sh'
       - 'scripts/summarize_tests.py'
+      - 'scripts/release_notes.py'
+      - '.github/scripts/release_candidate.py'
+      - '.github/workflows/android-release.yml'
       - 'config/essentials-sdk.toml'
       - 'scripts/sdk_revision.py'
       - 'scripts/sync_essentials.py'
@@ -23,94 +25,80 @@ on:
         description: Build only, prepare a draft, or publish explicitly
         type: choice
         default: build
-        options:
-          - build
-          - draft
-          - prerelease
-          - stable
+        options: [build, draft, prerelease, stable]
+      release_notes:
+        description: Optional English replacement (## headings and bullets, use \n for line breaks)
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
 
 concurrency:
-  group: android-release-${{ github.workflow }}-${{ github.ref }}
+  group: android-release-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   plan:
-    if: github.repository == 'Nes0x/TaskerIslandIntegration'
+    if: github.repository == 'Nes0x/TaskerIslandIntegration' && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       actions: read
     outputs:
-      number: ${{ steps.candidate.outputs.number || github.run_number }}
+      version: ${{ steps.candidate.outputs.version }}
+      code: ${{ steps.candidate.outputs.code }}
+      number: ${{ steps.candidate.outputs.number }}
       artifact: ${{ steps.candidate.outputs.artifact }}
       digest: ${{ steps.candidate.outputs.digest }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Find a tested APK for this merge
+      - name: Validate project and release tooling
+        run: bash scripts/verify.sh static
+      - name: Plan version and tested APK reuse
         id: candidate
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         env:
-          GH_TOKEN: ${{ github.token }}
-          CODE: ${{ vars.VERSION_CODE || '1' }}
-        run: |
-          version=$(awk -F'"' '/^[[:space:]]*versionName = "/ {print $2}' app/build.gradle.kts)
-          if ! git rev-parse --verify "refs/tags/v$version" >/dev/null 2>&1; then
-            export CODE=1
-          fi
-          python3 .github/scripts/release_candidate.py
-      - run: echo "APK build ${{ steps.candidate.outputs.number || github.run_number }}" >> "$GITHUB_STEP_SUMMARY"
+          GH_TOKEN: ${{ github.event_name == 'workflow_dispatch' && github.token || '' }}
+          MODE: ${{ inputs.release_mode || 'build' }}
+          VERSION_CODE: ${{ vars.VERSION_CODE }}
+        run: python3 .github/scripts/release_candidate.py
 
   release:
     needs: plan
     permissions:
       contents: read
       actions: read
+      pull-requests: read
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    outputs:
-      version: ${{ steps.version.outputs.version }}
     steps:
-      - name: Check out TaskerIslandIntegration
+      - name: Check out app
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: TaskerIslandIntegration
           fetch-depth: 0
           persist-credentials: false
+          path: project
 
-      - name: Check Tasker contract and prepare release notes
-        working-directory: TaskerIslandIntegration
+      - name: Prepare and preview release notes
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: project
         env:
-          RELEASE_MODE: ${{ inputs.release_mode || 'build' }}
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.release_mode }}
+          RELEASE_NOTES: ${{ inputs.release_notes }}
         run: |
-          bash scripts/verify.sh static
-          python3 scripts/release_notes.py --mode "$RELEASE_MODE" > changes.md
-          cat changes.md >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Read app version
-        id: version
-        working-directory: TaskerIslandIntegration
-        shell: bash
-        run: |
-          version=$(awk -F'"' '/^[[:space:]]*versionName = "/ {print $2}' app/build.gradle.kts)
-          [[ "$version" =~ ^[0-9][0-9A-Za-z.-]*$ ]]
-          if ! git rev-parse --verify "refs/tags/v$version" >/dev/null 2>&1; then
-            echo "initial=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "initial=false" >> "$GITHUB_OUTPUT"
-          fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
+          mkdir -p ../dist
+          python3 scripts/release_notes.py --mode "$MODE" --output ../dist/release-notes.md >> "$GITHUB_STEP_SUMMARY"
 
       - &read-sdk-pin
         name: Read pinned Essentials SDK revision
         id: sdk-pin
-        working-directory: TaskerIslandIntegration
+        working-directory: project
         run: echo "revision=$(python3 scripts/sdk_revision.py)" >> "$GITHUB_OUTPUT"
 
       - &checkout-sdk
@@ -124,7 +112,7 @@ jobs:
 
       - &verify-sdk
         name: Verify pinned SDK toolchain
-        working-directory: TaskerIslandIntegration
+        working-directory: project
         run: python3 scripts/sync_essentials.py
 
       - &java
@@ -164,21 +152,22 @@ jobs:
 
       - name: Build unsigned release APK
         if: needs.plan.outputs.artifact == ''
-        working-directory: TaskerIslandIntegration
+        working-directory: project
         env:
-          VERSION_CODE: ${{ steps.version.outputs.initial == 'true' && '1' || vars.VERSION_CODE || '1' }}
+          VERSION_CODE: ${{ needs.plan.outputs.code }}
         run: python3 scripts/ci_gradle.py bash ./gradlew --no-daemon --build-cache -PessentialsDir=../essentials :app:assembleRelease
 
       - name: Identify the source tree tested by the PR
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         id: tree
-        run: echo "sha=$(git -C TaskerIslandIntegration rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
+        run: echo "sha=$(git -C project rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - name: Upload reusable PR APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.tree.outputs.sha != ''
         with:
-          name: verified-apk-${{ steps.tree.outputs.sha }}-${{ steps.version.outputs.initial == 'true' && '1' || vars.VERSION_CODE || '1' }}
-          path: TaskerIslandIntegration/app/build/outputs/apk/release/app-release-unsigned.apk
+          name: verified-apk-${{ steps.tree.outputs.sha }}-${{ needs.plan.outputs.code }}
+          path: project/app/build/outputs/apk/release/app-release-unsigned.apk
           retention-days: 7
           overwrite: true
           if-no-files-found: error
@@ -193,7 +182,7 @@ jobs:
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT/zip" > candidate.zip
           echo "$DIGEST  candidate.zip" | sha256sum -c -
-          apk=TaskerIslandIntegration/app/build/outputs/apk/release/app-release-unsigned.apk
+          apk=project/app/build/outputs/apk/release/app-release-unsigned.apk
           mkdir -p "$(dirname "$apk")"
           unzip -p candidate.zip app-release-unsigned.apk > "$apk"
           test -s "$apk"
@@ -203,10 +192,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p source-bundle release-artifact
-          git -C TaskerIslandIntegration archive --format=zip --prefix=TaskerIslandIntegration/ HEAD > source-bundle/TaskerIslandIntegration-source.zip
+          mkdir -p source-bundle
+          git -C project archive --format=zip --prefix=TaskerIslandIntegration/ HEAD > source-bundle/TaskerIslandIntegration-source.zip
           git -C essentials archive --format=zip --prefix=essentials/ HEAD > source-bundle/Essentials-source.zip
-          version=$(python3 -c 'import tomllib; print(tomllib.load(open("TaskerIslandIntegration/gradle/libs.versions.toml", "rb"))["versions"]["taskerPlugin"])')
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("project/gradle/libs.versions.toml", "rb"))["versions"]["taskerPlugin"])')
           path="com/joaomgcd/taskerpluginlibrary/$version"
           for file in "taskerpluginlibrary-$version-sources.jar" "taskerpluginlibrary-$version.pom"; do
             if ! curl --fail --silent --show-error --location --connect-timeout 15 --retry 1 "https://repo.maven.apache.org/maven2/$path/$file" -o "source-bundle/$file"; then
@@ -214,30 +203,23 @@ jobs:
             fi
           done
           unzip -tq "source-bundle/taskerpluginlibrary-$version-sources.jar"
-          (cd TaskerIslandIntegration && python3 scripts/ci_gradle.py bash ./gradlew --no-daemon -PessentialsDir=../essentials :app:dependencies --configuration releaseRuntimeClasspath) > source-bundle/runtime-dependencies.txt
-          cp TaskerIslandIntegration/LICENSE TaskerIslandIntegration/app/src/main/assets/licenses/{THIRD_PARTY_NOTICES.md,GPL-3.0.txt,APACHE-2.0.txt} source-bundle/
-          (cd source-bundle && zip -q ../release-artifact/TaskerIslandIntegration-source.zip *)
-          unzip -tq release-artifact/TaskerIslandIntegration-source.zip
+          (cd project && python3 scripts/ci_gradle.py bash ./gradlew --no-daemon -PessentialsDir=../essentials :app:dependencies --configuration releaseRuntimeClasspath) > source-bundle/runtime-dependencies.txt
+          cp project/LICENSE project/app/src/main/assets/licenses/{THIRD_PARTY_NOTICES.md,GPL-3.0.txt,APACHE-2.0.txt} source-bundle/
+          (cd source-bundle && zip -q ../dist/source.zip *)
+          unzip -tq dist/source.zip
 
-      - name: Stage unsigned release artifact
+      - name: Stage unsigned release
         if: github.event_name == 'workflow_dispatch'
         run: |
-          mkdir -p release-artifact
-          mapfile -t apks < <(find TaskerIslandIntegration/app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk')
-          [[ "${#apks[@]}" == 1 ]] || {
-            printf 'Expected one release APK, found %d:\n' "${#apks[@]}" >&2
-            printf '%s\n' "${apks[@]}" >&2
-            exit 1
-          }
-          cp "${apks[0]}" release-artifact/app-release.apk
-          cp TaskerIslandIntegration/changes.md release-artifact/changes.md
+          test -s dist/release-notes.md
+          cp project/app/build/outputs/apk/release/app-release-unsigned.apk dist/
 
-      - name: Upload release APK
+      - name: Upload unsigned release
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: TaskerIslandIntegration-release-unsigned
-          path: release-artifact/*
+          name: android-release-unsigned
+          path: dist/*
           retention-days: 7
           if-no-files-found: error
 
@@ -247,10 +229,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Check out TaskerIslandIntegration
+      - name: Check out app
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: TaskerIslandIntegration
+          path: project
           persist-credentials: false
       - *read-sdk-pin
       - *checkout-sdk
@@ -266,12 +248,12 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/robolectric-maven/org/robolectric
-          key: robolectric-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('TaskerIslandIntegration/gradle/libs.versions.toml', 'TaskerIslandIntegration/app/build.gradle.kts', 'TaskerIslandIntegration/app/src/test/**') }}
+          key: robolectric-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project/gradle/libs.versions.toml', 'project/app/build.gradle.kts', 'project/app/src/test/**') }}
           restore-keys: |
             robolectric-v1-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Run unit tests and build Debug for emulator checks
-        working-directory: TaskerIslandIntegration
+        working-directory: project
         env:
           JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2 -Dmaven.repo.local=${{ runner.temp }}/robolectric-maven
         shell: bash
@@ -288,117 +270,24 @@ jobs:
 
       - name: Summarize unit tests
         if: always()
-        working-directory: TaskerIslandIntegration
+        working-directory: project
         run: python3 scripts/summarize_tests.py
 
       - name: Upload unit test reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: taskerislandintegration-unit-test-reports
-          path: TaskerIslandIntegration/app/build/test-results/testDebugUnitTest/*.xml
+          name: android-unit-test-reports
+          path: project/app/build/test-results/testDebugUnitTest/*.xml
           retention-days: 7
           if-no-files-found: warn
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: emulator-apk
-          path: TaskerIslandIntegration/app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 1
-          if-no-files-found: error
-
-  sign:
-    needs: [plan, release, emulator]
-    if: >-
-      !cancelled() && github.repository == 'Nes0x/TaskerIslandIntegration' &&
-      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
-      needs.plan.result == 'success' && needs.release.result == 'success' &&
-      (needs.emulator.result == 'success' ||
-       (needs.plan.outputs.artifact != '' && needs.emulator.result == 'skipped'))
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    environment:
-      name: android-release
-    outputs:
-      signed: ${{ steps.signing.outputs.signed }}
-    steps:
-      - name: Download unsigned release APK
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: TaskerIslandIntegration-release-unsigned
-          path: dist
-
-      - name: Set up Java 21
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: '21'
-          problem-matcher: true
-
-      - name: Install Android build tools
-        shell: bash
-        run: |
-          cli=$(mktemp -d)
-          trap 'rm -rf "$cli"' EXIT
-          archive="$cli/command-line-tools.zip"
-          curl --fail --silent --show-error --location --retry 3 \
-            https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip \
-            --output "$archive"
-          printf '%s  %s\n' c71a5ad028f8cd0ed744b0876beb0007f93d082a7ba3e215685bb2b6420da9d3 "$archive" | sha256sum --check
-          unzip -q "$archive" -d "$cli"
-          printf 'y\n' | "$cli/cmdline-tools/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
-            'build-tools;36.0.0'
-
-      - name: Sign and verify APK
-        id: signing
-        shell: bash
-        env:
-          KS_BASE64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
-          KS_PASS: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
-          EXPECTED_CERT_SHA256: ${{ vars.ANDROID_RELEASE_CERT_SHA256 }}
-        run: |
-          set -euo pipefail
-          if [[ -z "$KS_BASE64" && -z "$KS_PASS" && -z "$EXPECTED_CERT_SHA256" ]]; then
-            echo 'Configure the existing protected Android signing environment.' >&2
-            exit 1
-          fi
-          if [[ -z "$KS_BASE64" || -z "$KS_PASS" || -z "$EXPECTED_CERT_SHA256" ]]; then
-            echo 'Configure the keystore, password and expected SHA-256 certificate fingerprint.' >&2
-            exit 1
-          fi
-          expected=$(printf '%s' "$EXPECTED_CERT_SHA256" | tr -d ':' | tr '[:upper:]' '[:lower:]')
-          [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
-          umask 077
-          KS_PATH=$(mktemp "$RUNNER_TEMP/taskerislandintegration-keystore.XXXXXX")
-          trap 'rm -f "$KS_PATH"' EXIT
-          printf '%s' "$KS_BASE64" | base64 --decode > "$KS_PATH"
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign \
-            --ks "$KS_PATH" --ks-key-alias key \
-            --ks-pass env:KS_PASS --key-pass env:KS_PASS \
-            --out dist/app-release-signed.apk dist/app-release.apk
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs \
-            dist/app-release-signed.apk > dist/certificate.txt
-          actual=$(awk '/Signer #1 certificate SHA-256 digest:/ {print tolower($NF); exit}' dist/certificate.txt | tr -d ':')
-          [[ "$actual" == "$expected" ]] || {
-            echo 'APK signing certificate does not match the protected fingerprint.' >&2
-            exit 1
-          }
-          mv dist/app-release-signed.apk dist/app-release.apk
-          rm dist/certificate.txt
-          (cd dist && sha256sum app-release.apk TaskerIslandIntegration-source.zip > SHA256SUMS.txt)
-          echo 'signed=true' >> "$GITHUB_OUTPUT"
-
-      - name: Upload signed release APK
-        if: steps.signing.outputs.signed == 'true'
+      - name: Upload temporary emulator APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: TaskerIslandIntegration-release
-          path: |
-            dist/app-release.apk
-            dist/changes.md
-            dist/TaskerIslandIntegration-source.zip
-            dist/SHA256SUMS.txt
-          retention-days: 7
+          name: android-emulator-apk
+          path: project/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 1
           if-no-files-found: error
 
   emulator:
@@ -411,9 +300,9 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: emulator-apk
+          name: android-emulator-apk
           path: dist
-      - name: Smoke test installed plugin on Android 14
+      - name: Smoke test on Android 14
         timeout-minutes: 12
         run: |
           set -euo pipefail
@@ -439,8 +328,92 @@ jobs:
           adb install dist/app-debug.apk
           bash -x scripts/test_emulator.sh
 
+  sign:
+    needs: [plan, release, emulator]
+    if: >-
+      !cancelled() && github.repository == 'Nes0x/TaskerIslandIntegration' &&
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      needs.plan.result == 'success' && needs.release.result == 'success' &&
+      (needs.emulator.result == 'success' ||
+       (needs.plan.outputs.artifact != '' && needs.emulator.result == 'skipped'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: android-release
+    outputs:
+      signed: ${{ steps.signing.outputs.signed }}
+    steps:
+      - name: Download unsigned release
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: android-release-unsigned
+          path: dist
+      - name: Set up Java 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android build tools
+        shell: bash
+        run: |
+          cli=$(mktemp -d)
+          trap 'rm -rf "$cli"' EXIT
+          archive="$cli/command-line-tools.zip"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip \
+            --output "$archive"
+          printf '%s  %s\n' c71a5ad028f8cd0ed744b0876beb0007f93d082a7ba3e215685bb2b6420da9d3 "$archive" | sha256sum --check
+          unzip -q "$archive" -d "$cli"
+          printf 'y\n' | "$cli/cmdline-tools/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
+            'build-tools;36.0.0'
+
+      - name: Sign and verify APK
+        id: signing
+        shell: bash
+        env:
+          KS_BASE64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
+          EXPECTED_CERT_SHA256: ${{ vars.ANDROID_RELEASE_CERT_SHA256 }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          CODE: ${{ needs.plan.outputs.code }}
+        run: |
+          set -euo pipefail
+          unsigned=dist/app-release-unsigned.apk
+          test -s "$unsigned"
+          test -s dist/release-notes.md
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          "$tools/aapt" dump badging "$unsigned" > "$RUNNER_TEMP/manifest.txt"
+          grep -F "package: name='pl.nes0x.taskerislandintergration' versionCode='$CODE' versionName='$VERSION'" "$RUNNER_TEMP/manifest.txt"
+          [[ -n "$KS_BASE64" && -n "$KS_PASS" ]]
+          expected=$(printf %s "$EXPECTED_CERT_SHA256" | tr -d ':' | tr '[:upper:]' '[:lower:]')
+          [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
+          umask 077
+          keystore=$(mktemp "$RUNNER_TEMP/android-keystore.XXXXXX")
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$KS_BASE64" | base64 --decode > "$keystore"
+          unset KS_BASE64
+          KS_PASS=$(printf '%s' "$KS_PASS")
+          "$tools/apksigner" sign --ks "$keystore" --ks-key-alias key --ks-pass env:KS_PASS \
+            --key-pass env:KS_PASS --out dist/app-release.apk "$unsigned"
+          "$tools/apksigner" verify --verbose --print-certs dist/app-release.apk > "$RUNNER_TEMP/cert.txt"
+          actual=$(awk '/^(Signer #[0-9]+ |V[0-9.]+ Signer: )certificate SHA-256 digest:/ {print tolower($NF)}' "$RUNNER_TEMP/cert.txt" | tr -d ':' | sort -u)
+          [[ "$actual" == "$expected" ]] || { echo "Signing certificate mismatch" >&2; exit 1; }
+          (cd dist && sha256sum app-release.apk source.zip > SHA256SUMS.txt)
+          echo 'signed=true' >> "$GITHUB_OUTPUT"
+
+      - name: Upload signed release
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-release-signed
+          path: |
+            dist/app-release.apk
+            dist/source.zip
+            dist/release-notes.md
+            dist/SHA256SUMS.txt
+          retention-days: 7
+          if-no-files-found: error
+
   publish:
-    needs: [plan, release, sign]
+    needs: [plan, sign]
     if: >-
       !cancelled() && github.repository == 'Nes0x/TaskerIslandIntegration' &&
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
@@ -450,57 +423,52 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Download verified release APK
+      - name: Download signed release
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: TaskerIslandIntegration-release
+          name: android-release-signed
           path: dist
-
-      - name: Publish APK in GitHub Releases
+      - name: Create and verify draft before publication
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          VERSION: ${{ needs.release.outputs.version }}
+          VERSION: ${{ needs.plan.outputs.version }}
           MODE: ${{ inputs.release_mode }}
           BUILD: ${{ needs.plan.outputs.number }}
         run: |
           set -euo pipefail
+          [[ "$MODE" =~ ^(draft|prerelease|stable)$ ]]
+          (cd dist && sha256sum -c SHA256SUMS.txt)
           tag="v$VERSION-build.$BUILD"
           file="TaskerIslandIntegration-$VERSION-build.$BUILD.apk"
-          title="TaskerIslandIntegration $VERSION · Nes0x · Build $BUILD"
-          flags=()
+          title="TaskerIslandIntegration $VERSION · Build $BUILD"
+          flags=(--prerelease)
           if [[ "$MODE" == stable ]]; then
             [[ "$VERSION" =~ ^[0-9]+([.][0-9]+)*$ ]]
+            flags=()
             tag="v$VERSION"
             file="TaskerIslandIntegration-$VERSION.apk"
             title="TaskerIslandIntegration $VERSION"
-          else
-            flags+=(--prerelease)
           fi
-          if gh release view "$tag" --repo "$GH_REPO" >/dev/null 2>&1; then
-            echo 'Release already exists; inspect it rather than replacing assets.' >&2
+          source_file="${file%.apk}-source.zip"
+          [[ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Release already exists. Refusing to replace assets.' >&2
             exit 1
           fi
           mv dist/app-release.apk "dist/$file"
-          digest=$(sha256sum "dist/$file" | cut -d' ' -f1)
-          source_file="${file%.apk}-source.zip"
-          if [[ "$source_file" != TaskerIslandIntegration-source.zip ]]; then
-            mv dist/TaskerIslandIntegration-source.zip "dist/$source_file"
-          fi
-          source_digest=$(sha256sum "dist/$source_file" | cut -d' ' -f1)
-          printf 'TaskerIslandIntegration · Signed APK\n\nCommit: %s\n\nSHA-256: %s' "$GITHUB_SHA" "$digest" > notes.md
-          printf "\n\n" >> notes.md
-          cat dist/changes.md >> notes.md
-          printf '\n\nLicense: GPL-3.0-only. Source: https://github.com/%s/tree/%s\nThird-party sources and notices: https://github.com/%s/blob/%s/app/src/main/assets/licenses/THIRD_PARTY_NOTICES.md\n' "$GH_REPO" "$GITHUB_SHA" "$GH_REPO" "$GITHUB_SHA" >> notes.md
-          printf '\nSource bundle: %s\nSHA-256: %s\n' "$source_file" "$source_digest" >> notes.md
+          mv dist/source.zip "dist/$source_file"
           (cd dist && sha256sum "$file" "$source_file" > SHA256SUMS.txt)
-          gh release create "$tag" --repo "$GH_REPO" "dist/$file" "dist/$source_file" dist/SHA256SUMS.txt --draft --target "$GITHUB_SHA" "${flags[@]}" --title "$title" --notes-file notes.md
+          test -s dist/release-notes.md
+          printf '\n[Source and licenses](https://github.com/%s/blob/%s/app/src/main/assets/licenses/THIRD_PARTY_NOTICES.md) · GPL-3.0-only\n' "$GH_REPO" "$GITHUB_SHA" >> dist/release-notes.md
+          gh release create "$tag" "dist/$file" "dist/$source_file" dist/SHA256SUMS.txt \
+            --draft --target "$GITHUB_SHA" --title "$title" --notes-file dist/release-notes.md "${flags[@]}"
           mkdir -p verify
           for asset in "$file" "$source_file" SHA256SUMS.txt; do
-            gh release download "$tag" --repo "$GH_REPO" -p "$asset" -D verify
+            gh release download "$tag" -p "$asset" -D verify
             cmp "dist/$asset" "verify/$asset"
           done
           if [[ "$MODE" != draft ]]; then
-            gh release edit "$tag" --repo "$GH_REPO" --draft=false
+            gh release edit "$tag" --draft=false
           fi
