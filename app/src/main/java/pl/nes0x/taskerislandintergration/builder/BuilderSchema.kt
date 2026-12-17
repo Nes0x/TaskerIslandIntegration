@@ -1,5 +1,4 @@
 package pl.nes0x.taskerislandintergration
-
 /**
  * Kreator JSON-a dla Taskera. Wszystko, co kreator wie o polach, jest w tablicy GROUPS poniżej
  * (to ten sam zestaw co w DOCS.md). Wynik to `json:{...}` w jednej linii, gotowy do wklejenia
@@ -10,196 +9,196 @@ internal enum class BuilderFieldType { TEXT, MULTI, INT, DECIMAL, COLOR, BOOL, C
 
 internal class BuilderField(
     val key: String,
-    val label: String,
+    val label: Int,
     val type: BuilderFieldType,
-    val help: String = "",
+    val help: Int = 0,
     val options: List<String> = emptyList(),
 )
 
-internal class BuilderGroup(val title: String, val kinds: Set<String>, val startOpen: Boolean, val fields: List<BuilderField>)
+internal class BuilderGroup(val title: Int, val kinds: Set<String>, val startOpen: Boolean, val fields: List<BuilderField>)
 
 internal val TONES = listOf("accent", "alert", "none")
-internal val ACTION_HELP by localized { linkedMapOf(
-    "callback" to localizedText("Powiadom Taskera o zdarzeniu, np. dotknięciu elementu. Przekazuje też identyfikator i dodatkowe dane.", "Send the gesture name, item type, key and data to Tasker."),
-    "collapse" to localizedText("Zwiń rozwinięty panel lub otwartą stronę Brief, bez usuwania zapisanego elementu.", "Collapse the island for an item or an open Brief page."),
-    "ignore" to localizedText("Nie wykonuj własnej akcji Tasker Island Integration. Standardowe gesty Essentials pozostają dostępne.", "Skip this action. Used alone, this gesture runs no provider actions."),
-    "default" to localizedText("Pozostaw standardową reakcję Essentials: otwarcie widoku pigułki lub strony karty Brief.", "Use Essentials defaults. Expand a pill with a view or open a Brief card."),
-    "expand" to localizedText("Rozwiń ten element. Wpisz expand:klucz, aby rozwinąć inny element. Z pigułki pojedyncze expand:brief otwiera przegląd Brief.", "Expand this item. Use expand:key for a different item. From a pill, expand:brief alone opens the Brief overview."),
-    "dismiss" to localizedText("Zamknij bieżący widok lub stronę Brief. Element pozostanie zapisany i może wrócić na wyspę.", "Close the current item or Brief page without deleting it."),
-    "remove" to localizedText("Usuń element z zapisanej konfiguracji wyspy.", "Remove this item and update Essentials."),
-    "peek" to localizedText("Pokaż linię bieżącego elementu. Limit Essentials to jedno żądanie na 10 s.", "Show the current line. Essentials allows one request every 10 seconds."),
-    "keep_alive" to localizedText("Przedłuż wyświetlanie aktywnego panelu, odkładając jego automatyczne zwinięcie.", "Delay automatic collapse."),
-    "clear" to localizedText("Usuń wszystkie zapisane elementy, karty, dodatki i opcje.", "Remove all saved items, cards, attachments and options."),
-    "open_app" to localizedText("Otwórz aplikację Tasker Island Integration, jeśli włączono na to zgodę. Bez zgody wyślij zdarzenie do Taskera.", "Open Tasker Island Integration if allowed in Settings. Otherwise send an event."),
-) }
-internal val MODES by localized { listOf(
-    "item" to localizedText("Pigułka", "Pill"),
-    "brief" to localizedText("Karta Brief", "Brief card"),
-    "attach" to localizedText("Dodatek audio", "Audio attachment"),
-    "option" to localizedText("Przełącznik", "Switch"),
-    "action" to localizedText("Polecenie", "Command"),
-) }
+internal val ACTION_HELP = linkedMapOf(
+    "callback" to R.string.inline_send_the_gesture_name_item_t_9d03939c,
+    "collapse" to R.string.inline_collapse_the_island_for_an_i_d6cfb1d8,
+    "ignore" to R.string.inline_skip_this_action_used_alone_058a1980,
+    "default" to R.string.inline_use_essentials_defaults_expa_6a138d1f,
+    "expand" to R.string.inline_expand_this_item_use_expand_0a2f0b45,
+    "dismiss" to R.string.inline_close_the_current_item_or_br_828f0d7e,
+    "remove" to R.string.inline_remove_this_item_and_update_e865d2d1,
+    "peek" to R.string.inline_show_the_current_line_essent_50486bbd,
+    "keep_alive" to R.string.inline_delay_automatic_collapse_6f664029,
+    "clear" to R.string.inline_remove_all_saved_items_cards_88e2a0cf,
+    "open_app" to R.string.inline_open_tasker_island_integrati_345243e6,
+)
+internal val MODES = listOf(
+    "item" to R.string.inline_pill_4b10a36b,
+    "brief" to R.string.inline_brief_card_ad60bbee,
+    "attach" to R.string.inline_audio_attachment_49344fe4,
+    "option" to R.string.inline_switch_b512e941,
+    "action" to R.string.inline_command_58bbd39f,
+)
 
 private val ITEM = setOf("item")
 internal val VIEW = setOf("item", "brief", "attach")
 private val NOT_ACTION = setOf("item", "brief", "attach", "option")
 
-private fun gesture(key: String, label: String, help: String) = BuilderField(key, label, BuilderFieldType.GESTURE, help)
+private fun gesture(key: String, label: Int, help: Int) = BuilderField(key, label, BuilderFieldType.GESTURE, help)
 
-internal val GROUPS: List<BuilderGroup> by localized { listOf(
-    BuilderGroup(localizedText("Akcja", "Action"), setOf("action"), true, listOf(
-        BuilderField("action", localizedText("Polecenie", "Command"), BuilderFieldType.CHOICE, localizedText("Wybierz, co chcesz zrobić z elementami wyspy, np. rozwinąć pigułkę lub usunąć kartę.", "Choose what to do with island items, such as expanding a pill or removing a card."),
+internal val GROUPS: List<BuilderGroup> = listOf(
+    BuilderGroup(R.string.inline_action_e2921b20, setOf("action"), true, listOf(
+        BuilderField("action", R.string.inline_command_58bbd39f, BuilderFieldType.CHOICE, R.string.inline_choose_what_to_do_with_islan_fecaac00,
             listOf("remove", "clear", "expand", "collapse", "dismiss", "peek", "keep_alive", "republish", "open_app", "batch")),
-        BuilderField("kind", localizedText("Rodzaj elementu", "Item type"), BuilderFieldType.CHOICE, localizedText("Wybierz rodzaj elementu, którego dotyczy polecenie. Domyślnie jest to pigułka. Przy usuwaniu wszystkich puste pole obejmuje wszystkie rodzaje.", "Choose the type of item to control. Defaults to a pill. For Remove all, leave blank to include every type."), listOf("item", "brief", "attach", "option")),
-        BuilderField("key", localizedText("Identyfikator", "Identifier"), BuilderFieldType.TEXT, localizedText("Podaj identyfikator elementu, na którym chcesz wykonać polecenie.", "Enter the identifier of the item you want to control.")),
-        BuilderField("entries", localizedText("Elementy do wysłania", "Items to send"), BuilderFieldType.MULTI, localizedText("Dodaj od 1 do 23 elementów, które zostaną zapisane i wysłane razem.", "Add 1–23 items to save and publish together.")),
-        BuilderField("peek_ms", localizedText("Czas wyświetlania linii (ms)", "Line duration (ms)"), BuilderFieldType.INT, localizedText("Od 1000 do 8000 ms (1–8 sekund). Wpisz 0, aby użyć czasu ustawionego w Essentials.", "1000–8000 ms (1–8 seconds). Enter 0 to use the Essentials duration.")),
-        BuilderField("token", localizedText("Token dostępu", "Access token"), BuilderFieldType.TEXT, localizedText("Wymagany dla intencji API, chyba że świadomie włączono tryb otwarty.", "Required for API intents unless open mode is explicitly enabled.")),
+        BuilderField("kind", R.string.inline_item_type_e03a0a34, BuilderFieldType.CHOICE, R.string.inline_choose_the_type_of_item_to_c_a379e1b8, listOf("item", "brief", "attach", "option")),
+        BuilderField("key", R.string.inline_identifier_94d2ff5f, BuilderFieldType.TEXT, R.string.inline_enter_the_identifier_of_the_e9be7e54),
+        BuilderField("entries", R.string.inline_items_to_send_8aa196fd, BuilderFieldType.MULTI, R.string.inline_add_1_23_items_to_save_and_p_e0c18166),
+        BuilderField("peek_ms", R.string.inline_line_duration_ms_ab1c9a18, BuilderFieldType.INT, R.string.inline_1000_8000_ms_1_8_seconds_ent_2b831722),
+        BuilderField("token", R.string.inline_access_token_8c39b13c, BuilderFieldType.TEXT, R.string.inline_required_for_api_intents_unl_48225a87),
     )),
-    BuilderGroup(localizedText("Ogólne", "General"), NOT_ACTION, true, listOf(
-        BuilderField("key", localizedText("Identyfikator", "Identifier"), BuilderFieldType.TEXT, localizedText("Nadaj elementowi nazwę, np. bateria. Użyj tego samego identyfikatora, aby go później zaktualizować. Do 40 znaków; puste pole oznacza default.", "Give the item an ID, such as battery. Reuse it to update the same item. Up to 40 characters; blank means default.")),
-        BuilderField("data", localizedText("Dodatkowe dane dla Taskera", "Extra data for Tasker"), BuilderFieldType.TEXT, localizedText("Wpisz np. nazwę zadania lub własny tekst. Tasker otrzyma go w zmiennej %data przy zdarzeniach wysyłanych przez element.", "Enter a task name or other text. Tasker receives it as %data in events sent by this item.")),
+    BuilderGroup(R.string.inline_general_4847f71b, NOT_ACTION, true, listOf(
+        BuilderField("key", R.string.inline_identifier_94d2ff5f, BuilderFieldType.TEXT, R.string.inline_give_the_item_an_id_such_as_c006808f),
+        BuilderField("data", R.string.inline_extra_data_for_tasker_123b51b4, BuilderFieldType.TEXT, R.string.inline_enter_a_task_name_or_other_t_92cd4718),
     )),
-    BuilderGroup(localizedText("Aktualizacja i czas ważności", "Updates and expiry"), NOT_ACTION, false, listOf(
-        BuilderField("expire_s", localizedText("Usuń po czasie (s)", "Remove after (s)"), BuilderFieldType.INT, localizedText("Po tylu sekundach element zostanie usunięty z zapisanych elementów, a nie tylko zwinięty. Przy aktualizacji częściowej 0 anuluje termin, a puste pole go zachowuje.", "Remove the saved item after this many seconds, rather than just collapsing it. During a partial update, 0 cancels the expiry and blank retains it.")),
-        BuilderField("merge", localizedText("Aktualizuj tylko wybrane ustawienia", "Update supplied fields only"), BuilderFieldType.BOOL, localizedText("Włącz, aby zmienić tylko podane ustawienia istniejącego elementu. Wyłącz, aby zastąpić jego konfigurację.", "Enable to change only the supplied settings of an existing item. Disable to replace its configuration.")),
-        BuilderField("token", localizedText("Token dostępu", "Access token"), BuilderFieldType.TEXT, localizedText("Wymagany dla intencji API, chyba że świadomie włączono tryb otwarty.", "Required for API intents unless open mode is explicitly enabled.")),
+    BuilderGroup(R.string.inline_updates_and_expiry_4c74f8c2, NOT_ACTION, false, listOf(
+        BuilderField("expire_s", R.string.inline_remove_after_s_529b2163, BuilderFieldType.INT, R.string.inline_remove_the_saved_item_after_d016516d),
+        BuilderField("merge", R.string.inline_update_supplied_fields_only_a1da7613, BuilderFieldType.BOOL, R.string.inline_enable_to_change_only_the_su_bf9e0dce),
+        BuilderField("token", R.string.inline_access_token_8c39b13c, BuilderFieldType.TEXT, R.string.inline_required_for_api_intents_unl_48225a87),
     )),
-    BuilderGroup(localizedText("Pigułka", "Pill"), ITEM, true, listOf(
-        BuilderField("emoji", localizedText("Ikona emoji", "Emoji icon"), BuilderFieldType.TEXT, localizedText("Emoji widoczne na pigułce, np. 🔋. Bez ikony i tekstu pojawi się kropka.", "Emoji displayed on the pill, such as 🔋. Without an icon or text, a dot appears.")),
-        BuilderField("icon_b64", localizedText("Własna ikona (Base64)", "Custom icon (Base64)"), BuilderFieldType.MULTI, localizedText("Wklej obraz PNG zakodowany w Base64. Zastąpi ikonę emoji na pigułce.", "Paste a Base64-encoded PNG to replace the pill emoji.")),
-        BuilderField("text", localizedText("Tekst pigułki", "Pill text"), BuilderFieldType.TEXT, localizedText("Krótka informacja widoczna przy kamerze, np. 85% lub %BATT. Do 32 znaków. Pigułka mieści łącznie dwie zwykłe komórki, w tym ikonę.", "Short information next to the camera, such as 85% or %BATT. Up to 32 characters. The standard pill has two cells including the icon.")),
-        BuilderField("text2", localizedText("Drugi tekst", "Second text"), BuilderFieldType.TEXT, localizedText("Dodatkowa informacja na pigułce, do 32 znaków. Jest dostępna, gdy ikona i pierwszy tekst nie zajmują już obu komórek.", "Additional pill text, up to 32 characters. Available when the icon and first text do not already occupy both cells.")),
-        BuilderField("tone", localizedText("Domyślny kolor ikon", "Default icon tint"), BuilderFieldType.CHOICE, localizedText("Ustaw wspólny sposób kolorowania ikon. Możesz go zmienić osobno dla ikony pigułki, linii i własnych komórek.", "Set the default icon tint. Override it for the pill icon, line or custom cells."), TONES),
-        BuilderField("text_tone", localizedText("Kolor pierwszego tekstu", "First text tint"), BuilderFieldType.CHOICE, localizedText("Ustawienie dla zgodnych wersji Essentials. Obecna wersja wyświetla tekst w kolorze swojego motywu, więc ta opcja może nie zmienić wyglądu.", "For compatible Essentials versions. The current version uses its theme's text color, so this setting may not affect appearance."), TONES),
-        BuilderField("text2_tone", localizedText("Kolor drugiego tekstu", "Second text tint"), BuilderFieldType.CHOICE, localizedText("Ustawienie dla zgodnych wersji Essentials. Obecna wersja wyświetla tekst w kolorze swojego motywu, więc ta opcja może nie zmienić wyglądu.", "For compatible Essentials versions. The current version uses its theme's text color, so this setting may not affect appearance."), TONES),
-        BuilderField("icon_tone", localizedText("Kolor ikony pigułki", "Pill icon tint"), BuilderFieldType.CHOICE, localizedText("Ustaw kolor ikony niezależnie od domyślnego koloru ikon.", "Set the pill icon tint independently of the default icon tint."), TONES),
-        BuilderField("solo_only", localizedText("Tekst tylko przy jednej pigułce", "First text only when alone"), BuilderFieldType.BOOL, localizedText("Pierwszy tekst pojawi się tylko wtedy, gdy ten element jest wyświetlany samodzielnie na wyspie.", "Show the first text only when this item is displayed alone on the island.")),
-        BuilderField("text2_solo_only", localizedText("Drugi tekst tylko przy jednej pigułce", "Second text only when alone"), BuilderFieldType.BOOL, localizedText("Drugi tekst pojawi się tylko wtedy, gdy ten element jest wyświetlany samodzielnie na wyspie.", "Show the second text only when this item is displayed alone on the island.")),
-        BuilderField("icon_solo_only", localizedText("Ikona tylko przy jednej pigułce", "Icon only when alone"), BuilderFieldType.BOOL, localizedText("Ikona pojawi się tylko wtedy, gdy ten element jest wyświetlany samodzielnie na wyspie.", "Show the icon only when this item is displayed alone on the island.")),
-        BuilderField("compact_visible", localizedText("Pokaż pigułkę", "Show pill"), BuilderFieldType.BOOL, localizedText("Wyłącz, jeśli element ma nie zajmować miejsca przy kamerze. Nadal możesz pokazać jego linię lub rozwinąć go poleceniem.", "Turn off to keep this item out of the compact island. You can still request its line or expanded view.")),
-        BuilderField("placement", localizedText("Położenie pigułki", "Placement"), BuilderFieldType.CHOICE, localizedText("Przypięta: bliżej kamery. Dynamiczna: miejsce dobiera Essentials na podstawie innych elementów i dostępnej przestrzeni.", "Pinned: positioned closer to the camera. Dynamic: Essentials chooses placement based on other items and available space."), listOf("dynamic", "pinned")),
-        BuilderField("priority", localizedText("Priorytet wyświetlania", "Priority"), BuilderFieldType.INT, localizedText("Decyduje, które elementy mają pierwszeństwo, gdy brakuje miejsca. Niższa liczba oznacza wyższy priorytet. Domyślnie 30; kolejność ustawiona w Essentials ma pierwszeństwo.", "Determines which items take priority when space is limited. Lower is higher priority. Default 30; the Essentials user order takes precedence.")),
-        BuilderField("priority_override", localizedText("Tymczasowe pierwszeństwo", "Override priority"), BuilderFieldType.INT, localizedText("Użyj np. 15, aby nadać elementowi chwilowo wyższy priorytet niż wynika z kolejności ustawionej w Essentials. Niższa liczba oznacza wyższy priorytet.", "Use e.g. 15 to temporarily override the Essentials user order. Lower numbers have higher priority.")),
-        BuilderField("dismissible", localizedText("Zamykanie gestem", "Allow swipe dismissal"), BuilderFieldType.BOOL, localizedText("Pozwala zamknąć rozwinięty widok przeciągnięciem. Sam gest nie usuwa zapisanego elementu; możesz ustawić osobną akcję po zamknięciu.", "Allow swiping away the expanded view. The gesture alone does not delete the saved item; configure a separate dismissal action if needed.")),
+    BuilderGroup(R.string.inline_pill_4b10a36b, ITEM, true, listOf(
+        BuilderField("emoji", R.string.inline_emoji_icon_85c7ffb2, BuilderFieldType.TEXT, R.string.inline_emoji_displayed_on_the_pill_0d54ba4f),
+        BuilderField("icon_b64", R.string.inline_custom_icon_base64_9c5da66f, BuilderFieldType.MULTI, R.string.inline_paste_a_base64_encoded_png_t_82e09814),
+        BuilderField("text", R.string.inline_pill_text_90f6dd87, BuilderFieldType.TEXT, R.string.inline_short_information_next_to_th_e7c1793d),
+        BuilderField("text2", R.string.inline_second_text_d894398a, BuilderFieldType.TEXT, R.string.inline_additional_pill_text_up_to_3_a2f9b007),
+        BuilderField("tone", R.string.inline_default_icon_tint_ae20abe1, BuilderFieldType.CHOICE, R.string.inline_set_the_default_icon_tint_ov_0569cecf, TONES),
+        BuilderField("text_tone", R.string.inline_first_text_tint_3709e10c, BuilderFieldType.CHOICE, R.string.inline_for_compatible_essentials_ve_9fd58503, TONES),
+        BuilderField("text2_tone", R.string.inline_second_text_tint_a463a002, BuilderFieldType.CHOICE, R.string.inline_for_compatible_essentials_ve_9fd58503, TONES),
+        BuilderField("icon_tone", R.string.inline_pill_icon_tint_30bdc967, BuilderFieldType.CHOICE, R.string.inline_set_the_pill_icon_tint_indep_ecbb8961, TONES),
+        BuilderField("solo_only", R.string.inline_first_text_only_when_alone_1b92ca7b, BuilderFieldType.BOOL, R.string.inline_show_the_first_text_only_whe_27c2d82b),
+        BuilderField("text2_solo_only", R.string.inline_second_text_only_when_alone_7e7a4923, BuilderFieldType.BOOL, R.string.inline_show_the_second_text_only_wh_c2d8656b),
+        BuilderField("icon_solo_only", R.string.inline_icon_only_when_alone_e2c02312, BuilderFieldType.BOOL, R.string.inline_show_the_icon_only_when_this_20c56881),
+        BuilderField("compact_visible", R.string.inline_show_pill_809940d5, BuilderFieldType.BOOL, R.string.inline_turn_off_to_keep_this_item_o_5e45c902),
+        BuilderField("placement", R.string.inline_placement_33536f11, BuilderFieldType.CHOICE, R.string.inline_pinned_positioned_closer_to_e3302980, listOf("dynamic", "pinned")),
+        BuilderField("priority", R.string.inline_priority_b6bcf758, BuilderFieldType.INT, R.string.inline_determines_which_items_take_85049037),
+        BuilderField("priority_override", R.string.inline_override_priority_87440d88, BuilderFieldType.INT, R.string.inline_use_e_g_15_to_temporarily_ov_c0f48ddd),
+        BuilderField("dismissible", R.string.inline_allow_swipe_dismissal_777a228b, BuilderFieldType.BOOL, R.string.inline_allow_swiping_away_the_expan_b3eab170),
     )),
-    BuilderGroup(localizedText("Własny układ pigułki", "Custom pill layout"), ITEM, false, listOf(
-        BuilderField("compact_cells", localizedText("Własne komórki pigułki", "Custom pill cells"), BuilderFieldType.MULTI,
-            localizedText("Ułóż jedną lub dwie komórki. Każda może zawierać tekst i ikonę razem. Własny układ zastępuje zwykły tekst i ikonę pigułki.", "Create one or two cells, each able to combine text and an icon. The custom layout replaces the standard pill text and icon.")),
+    BuilderGroup(R.string.inline_custom_pill_layout_417b4a21, ITEM, false, listOf(
+        BuilderField("compact_cells", R.string.inline_custom_pill_cells_fb2ed2ab, BuilderFieldType.MULTI,
+            R.string.inline_create_one_or_two_cells_each_1c541ee6),
     )),
-    BuilderGroup(localizedText("Linia i automatyczne wyświetlanie", "Line and actions after sending"), ITEM, false, listOf(
-        BuilderField("line_visible", localizedText("Pokaż linię", "Show line"), BuilderFieldType.BOOL, localizedText("Linia to krótki, szerszy pasek z informacją przy kamerze. Wyłączenie ukrywa własną treść linii i blokuje jej automatyczne wyświetlenie.", "The line is a short, wider information bar by the camera. Turn off to hide custom line content and disable peek.")),
-        BuilderField("line_tone", localizedText("Kolor ikony linii", "Line icon tint"), BuilderFieldType.CHOICE, localizedText("Zmień kolor ikony na szerszym pasku. Bez własnego ustawienia używany jest domyślny kolor ikon.", "Change the icon tint in the wider bar. Without an override, the default icon tint is used."), TONES),
-        BuilderField("line_emoji", localizedText("Ikona emoji linii", "Line emoji"), BuilderFieldType.TEXT, localizedText("Osobna ikona na pasku. Puste pole pozostawia ikonę pigułki.", "Separate emoji on the line. Leave blank to use the pill icon.")),
-        BuilderField("line_icon_b64", localizedText("Własna ikona linii (Base64)", "Base64 line icon"), BuilderFieldType.MULTI, localizedText("Własny obraz PNG na pasku zastępuje emoji linii. Bez niego pozostaje emoji linii lub ikona pigułki.", "A custom Base64 PNG replaces the line emoji. Without it, the line emoji or pill icon is used.")),
-        BuilderField("line_start", localizedText("Tekst po lewej stronie linii", "Line start"), BuilderFieldType.TEXT, localizedText("Treść po lewej stronie paska, do 120 znaków. Domyślnie tekst pigułki.", "Text on the left of the line, up to 120 characters. Defaults to the pill text.")),
-        BuilderField("line_end", localizedText("Tekst po prawej stronie linii", "Line end"), BuilderFieldType.TEXT, localizedText("Dodatkowa informacja po prawej stronie paska, do 120 znaków.", "Extra information on the right of the line, up to 120 characters.")),
-        BuilderField("peek", localizedText("Pokaż linię po wysłaniu", "Peek after sending"), BuilderFieldType.BOOL, localizedText("Po wysłaniu konfiguracji poproś Essentials o krótkie pokazanie linii. Limit: raz na 10 sekund. Nie działa razem z automatycznym rozwinięciem.", "Request a brief line display after sending the configuration. Limit: once per 10 seconds. Automatic expansion takes precedence.")),
-        BuilderField("peek_ms", localizedText("Czas wyświetlania linii (ms)", "Line duration (ms)"), BuilderFieldType.INT, localizedText("Od 1000 do 8000 ms (1–8 sekund). Wpisz 0, aby użyć czasu ustawionego w Essentials.", "1000–8000 ms (1–8 seconds). Enter 0 to use the Essentials duration.")),
-        BuilderField("expand", localizedText("Rozwiń po wysłaniu", "Expand after sending"), BuilderFieldType.BOOL, localizedText("Po wysłaniu konfiguracji od razu pokaż duży widok. Wymaga włączonego widoku rozwiniętego; limit raz na 30 sekund.", "Request the expanded view immediately after sending. Requires an expanded view; limit once per 30 seconds.")),
+    BuilderGroup(R.string.inline_line_and_actions_after_sendi_9e9c5b1f, ITEM, false, listOf(
+        BuilderField("line_visible", R.string.inline_show_line_475147c5, BuilderFieldType.BOOL, R.string.inline_the_line_is_a_short_wider_in_577abd02),
+        BuilderField("line_tone", R.string.inline_line_icon_tint_f7744260, BuilderFieldType.CHOICE, R.string.inline_change_the_icon_tint_in_the_fa6812a9, TONES),
+        BuilderField("line_emoji", R.string.inline_line_emoji_abc35213, BuilderFieldType.TEXT, R.string.inline_separate_emoji_on_the_line_l_a67b1df6),
+        BuilderField("line_icon_b64", R.string.inline_base64_line_icon_186da059, BuilderFieldType.MULTI, R.string.inline_a_custom_base64_png_replaces_18e0b20c),
+        BuilderField("line_start", R.string.inline_line_start_34fe97da, BuilderFieldType.TEXT, R.string.inline_text_on_the_left_of_the_line_11b98c47),
+        BuilderField("line_end", R.string.inline_line_end_1df16211, BuilderFieldType.TEXT, R.string.inline_extra_information_on_the_rig_77f09187),
+        BuilderField("peek", R.string.inline_peek_after_sending_e2133952, BuilderFieldType.BOOL, R.string.inline_request_a_brief_line_display_b5f31c09),
+        BuilderField("peek_ms", R.string.inline_line_duration_ms_ab1c9a18, BuilderFieldType.INT, R.string.inline_1000_8000_ms_1_8_seconds_ent_2b831722),
+        BuilderField("expand", R.string.inline_expand_after_sending_d5e1ef95, BuilderFieldType.BOOL, R.string.inline_request_the_expanded_view_im_502fbc82),
     )),
-    BuilderGroup(localizedText("Karta Brief", "Brief card"), setOf("brief"), true, listOf(
-        BuilderField("title", localizedText("Tytuł karty", "Card title"), BuilderFieldType.TEXT, localizedText("Maks. 32 znaki w wierszu karty.", "Up to 32 characters in the card row.")),
-        BuilderField("subtitle", localizedText("Podtytuł", "Subtitle"), BuilderFieldType.TEXT, localizedText("Maks. 120 znaków w wierszu karty.", "Up to 120 characters in the card row.")),
+    BuilderGroup(R.string.inline_brief_card_ad60bbee, setOf("brief"), true, listOf(
+        BuilderField("title", R.string.inline_card_title_a29b34d2, BuilderFieldType.TEXT, R.string.inline_up_to_32_characters_in_the_c_e6ff7677),
+        BuilderField("subtitle", R.string.inline_subtitle_34dc44cc, BuilderFieldType.TEXT, R.string.inline_up_to_120_characters_in_the_ca0917e4),
     )),
-    BuilderGroup(localizedText("Wygląd karty Brief", "Brief row appearance"), setOf("brief"), false, listOf(
-        BuilderField("emoji", localizedText("Ikona emoji", "Emoji icon"), BuilderFieldType.TEXT, localizedText("Emoji po lewej stronie karty, np. 📅.", "Emoji on the left of the card, such as 📅.")),
-        BuilderField("icon_b64", localizedText("Własna ikona (Base64)", "Custom icon (Base64)"), BuilderFieldType.MULTI, localizedText("Wklej obraz PNG zakodowany w Base64. Zastąpi emoji po lewej stronie karty.", "Paste a Base64-encoded PNG to replace the emoji on the left of the card.")),
-        BuilderField("trailing_text", localizedText("Tekst po prawej", "Right-side text"), BuilderFieldType.TEXT, localizedText("Tekst z prawej, max 16 znaków.", "Right text, up to 16 characters.")),
-        BuilderField("trailing_emoji", localizedText("Ikona emoji po prawej", "Right-side emoji icon"), BuilderFieldType.TEXT, localizedText("Ikona z prawej.", "Right icon.")),
-        BuilderField("trailing_icon_b64", localizedText("Własna ikona po prawej (Base64)", "Custom right icon (Base64)"), BuilderFieldType.MULTI, localizedText("Ikona z prawej jako Base64.", "Base64 right icon.")),
-        BuilderField("tone", localizedText("Kolor ikony po lewej", "Left icon tint"), BuilderFieldType.CHOICE, localizedText("Zmień kolor lewej ikony karty. Tekst nadal korzysta z motywu Essentials.", "Change the tint of the card's left icon. Text still follows the Essentials theme."), TONES),
-        BuilderField("trailing_tone", localizedText("Kolor ikony po prawej", "Right icon tint"), BuilderFieldType.CHOICE, localizedText("Odcień ikony po prawej. Tekst używa kolorów Essentials.", "Right icon tint. Text uses Essentials colors."), TONES),
-        BuilderField("text", localizedText("Tytuł zastępczy", "Fallback title"), BuilderFieldType.TEXT, localizedText("Pojawi się, gdy nie ustawisz tytułu karty. Do 32 znaków.", "Shown when the card title is missing. Up to 32 characters.")),
+    BuilderGroup(R.string.inline_brief_row_appearance_97c7870d, setOf("brief"), false, listOf(
+        BuilderField("emoji", R.string.inline_emoji_icon_85c7ffb2, BuilderFieldType.TEXT, R.string.inline_emoji_on_the_left_of_the_car_1ad4f821),
+        BuilderField("icon_b64", R.string.inline_custom_icon_base64_9c5da66f, BuilderFieldType.MULTI, R.string.inline_paste_a_base64_encoded_png_t_6ae16077),
+        BuilderField("trailing_text", R.string.inline_right_side_text_f1472daa, BuilderFieldType.TEXT, R.string.inline_right_text_up_to_16_characte_3c36940f),
+        BuilderField("trailing_emoji", R.string.inline_right_side_emoji_icon_5a0b52f8, BuilderFieldType.TEXT, R.string.inline_right_icon_9b3054f4),
+        BuilderField("trailing_icon_b64", R.string.inline_custom_right_icon_base64_e9569114, BuilderFieldType.MULTI, R.string.inline_base64_right_icon_fcae7c82),
+        BuilderField("tone", R.string.inline_left_icon_tint_bc70d84d, BuilderFieldType.CHOICE, R.string.inline_change_the_tint_of_the_card_34e30201, TONES),
+        BuilderField("trailing_tone", R.string.inline_right_icon_tint_2d0540cc, BuilderFieldType.CHOICE, R.string.inline_right_icon_tint_text_uses_es_b2fd29b7, TONES),
+        BuilderField("text", R.string.inline_fallback_title_a5040ebe, BuilderFieldType.TEXT, R.string.inline_shown_when_the_card_title_is_e46047f0),
     )),
-    BuilderGroup(localizedText("Otwieranie karty Brief", "Brief tap and page"), setOf("brief"), true, listOf(
-        BuilderField("page", localizedText("Włącz stronę karty", "Enable card page"), BuilderFieldType.BOOL, localizedText("Włącz, aby dotknięcie karty Brief otwierało jej stronę z treścią i przyciskami. Wyłącz, aby karta tylko pokazywała informacje bez akcji po dotknięciu. Domyślnie włączone.", "Enable to open the Brief card page with content and buttons on tap. Disable for an informational card without tap actions. Enabled by default.")),
-        gesture("brief_tap", localizedText("Po dotknięciu karty", "On card tap"), localizedText("Wybierz, co ma się stać po otwarciu strony karty. Możesz tylko pokazać stronę, powiadomić Taskera lub powiadomić go i zwinąć Brief.", "Choose what happens after the card page opens: show it, notify Tasker, or notify Tasker and collapse Brief.")),
-        BuilderField("page_header", localizedText("Użyj tytułu i podtytułu karty", "Use card header"), BuilderFieldType.BOOL, localizedText("Jeśli strona nie ma własnego tytułu lub opisu, przejmie brakującą treść z karty. Domyślnie włączone.", "Fill a missing page title or description using the card content. Enabled by default.")),
-        BuilderField("page_height", localizedText("Wysokość startowa strony", "Initial page height"), BuilderFieldType.INT, localizedText("80–640 dp. Essentials dostosuje rozmiar po wczytaniu treści.", "80–640 dp. Essentials adjusts the size after loading the content.")),
+    BuilderGroup(R.string.inline_brief_tap_and_page_e1639034, setOf("brief"), true, listOf(
+        BuilderField("page", R.string.inline_enable_card_page_f5236807, BuilderFieldType.BOOL, R.string.inline_enable_to_open_the_brief_car_ab32ca6e),
+        gesture("brief_tap", R.string.inline_on_card_tap_20bf2d80, R.string.inline_choose_what_happens_after_th_fd3d32e2),
+        BuilderField("page_header", R.string.inline_use_card_header_6f6bc2ae, BuilderFieldType.BOOL, R.string.inline_fill_a_missing_page_title_or_12930668),
+        BuilderField("page_height", R.string.inline_initial_page_height_6063e6cf, BuilderFieldType.INT, R.string.inline_80_640_dp_essentials_adjusts_5f63a9e2),
     )),
-    BuilderGroup(localizedText("Dodatek pod odtwarzaczem", "Attachment below player"), setOf("attach"), true, listOf(
-        BuilderField("match_title", localizedText("Dopasuj do tytułu utworu", "Track title"), BuilderFieldType.TEXT, localizedText("Podaj tytuł utworu, dla którego ma pojawić się panel. Puste pole działa jako dodatek zapasowy, gdy żaden inny dodatek nie pasuje.", "Enter the track title this panel should appear for. Leave blank for a fallback attachment when no other attachment matches.")),
-        BuilderField("beat_ms", localizedText("Tempo pulsowania poświaty (ms)", "Glow period (ms)"), BuilderFieldType.DECIMAL, localizedText("Czas jednego cyklu poświaty: 250–2000 ms. Mniejsza wartość daje szybsze pulsowanie.", "Glow cycle duration: 250–2000 ms. A smaller value produces faster pulsing.")),
-        BuilderField("beat_offset_ms", localizedText("Przesunięcie rytmu poświaty (ms)", "Glow beat offset (ms)"), BuilderFieldType.DECIMAL, localizedText("Przesuń moment pulsowania względem ustawionego rytmu, np. aby lepiej dopasować go do muzyki.", "Shift the timing of the pulse relative to its period, e.g. to align it better with music.")),
-        BuilderField("moving_lights", localizedText("Animowana poświata", "Moving lights"), BuilderFieldType.BOOL, localizedText("Wyłącz, aby poświata pozostała nieruchoma.", "Turn off to keep the glow stationary.")),
+    BuilderGroup(R.string.inline_attachment_below_player_aa9133c0, setOf("attach"), true, listOf(
+        BuilderField("match_title", R.string.inline_track_title_710fdcc4, BuilderFieldType.TEXT, R.string.inline_enter_the_track_title_this_p_d37e1ca3),
+        BuilderField("beat_ms", R.string.inline_glow_period_ms_961be7f2, BuilderFieldType.DECIMAL, R.string.inline_glow_cycle_duration_250_2000_7bb0c50e),
+        BuilderField("beat_offset_ms", R.string.inline_glow_beat_offset_ms_5158d448, BuilderFieldType.DECIMAL, R.string.inline_shift_the_timing_of_the_puls_4043ddc9),
+        BuilderField("moving_lights", R.string.inline_moving_lights_4ef8d08f, BuilderFieldType.BOOL, R.string.inline_turn_off_to_keep_the_glow_st_6a1b5c50),
     )),
-    BuilderGroup(localizedText("Opcja", "Option"), setOf("option"), true, listOf(
-        BuilderField("title", localizedText("Nazwa przełącznika", "Switch label"), BuilderFieldType.TEXT, localizedText("Napis przy przełączniku, maks. 48 znaków.", "Switch label, up to 48 characters.")),
-        BuilderField("text", localizedText("Nazwa zastępcza", "Fallback title"), BuilderFieldType.TEXT, localizedText("Pojawi się, gdy nie ustawisz nazwy przełącznika. Jeśli oba pola są puste, użyty zostanie identyfikator.", "Shown when the switch label is missing. If both fields are blank, the identifier is used.")),
-        BuilderField("checked", localizedText("Stan początkowy przełącznika", "Initial state"), BuilderFieldType.BOOL, localizedText("Określ, czy przełącznik ma być włączony po dodaniu. Domyślnie wyłączony. Zmiana przez użytkownika wysyła zdarzenie do Taskera.", "Choose whether the switch starts on. Off by default. User changes send an event to Tasker.")),
+    BuilderGroup(R.string.inline_option_16dc3084, setOf("option"), true, listOf(
+        BuilderField("title", R.string.inline_switch_label_9130c3fb, BuilderFieldType.TEXT, R.string.inline_switch_label_up_to_48_charac_b2559b2e),
+        BuilderField("text", R.string.inline_fallback_title_6b7d6ad9, BuilderFieldType.TEXT, R.string.inline_shown_when_the_switch_label_816bd54d),
+        BuilderField("checked", R.string.inline_initial_state_bcc18ca8, BuilderFieldType.BOOL, R.string.inline_choose_whether_the_switch_st_6bcf316e),
     )),
-    BuilderGroup(localizedText("Widok elementu", "Item view"), ITEM, false, listOf(
-        BuilderField("expanded", localizedText("Widok rozwinięty", "Expanded view"), BuilderFieldType.BOOL, localizedText("Włącz większy panel, który można otworzyć po dotknięciu pigułki lub poleceniem. Możesz dodać do niego tekst, obraz, postęp i przyciski.", "Enable a larger panel that can open on a pill tap or command. Add text, images, progress and buttons.")),
+    BuilderGroup(R.string.inline_item_view_b3582fa1, ITEM, false, listOf(
+        BuilderField("expanded", R.string.inline_expanded_view_ef24362a, BuilderFieldType.BOOL, R.string.inline_enable_a_larger_panel_that_c_707d4205),
     )),
-    BuilderGroup(localizedText("Czas po rozwinięciu", "Expansion timer"), ITEM, false, listOf(
-        BuilderField("expanded_timeout_s", localizedText("Automatyczne zwinięcie (s)", "Expanded duration (s)"), BuilderFieldType.INT,
-            localizedText("Po tylu sekundach od rozwinięcia widok wykona ustawioną akcję. Domyślnie się zwinie. Puste pole używa czasu Essentials; 0 wyłącza odliczanie.", "After this many seconds from expansion, run the configured action. By default the view collapses. Blank uses the Essentials duration; 0 disables the timer.")),
-        gesture("on_timeout", localizedText("Po upływie czasu", "On timeout"), localizedText("Wybierz, co ma się stać po zakończeniu odliczania widoku, np. zwinąć go lub wysłać zdarzenie do Taskera. Bez własnej akcji widok się zwinie.", "Choose what happens when the view timer ends, such as collapsing or notifying Tasker. Without a custom action, the view collapses.")),
+    BuilderGroup(R.string.inline_expansion_timer_23431f0c, ITEM, false, listOf(
+        BuilderField("expanded_timeout_s", R.string.inline_expanded_duration_s_ad7ba371, BuilderFieldType.INT,
+            R.string.inline_after_this_many_seconds_from_f4433e81),
+        gesture("on_timeout", R.string.inline_on_timeout_3ffa7150, R.string.inline_choose_what_happens_when_the_e363762b),
     )),
-    BuilderGroup(localizedText("Treść widoku", "View content"), VIEW, false, listOf(
-        BuilderField("exp_emoji", localizedText("Duża ikona emoji", "Large emoji icon"), BuilderFieldType.TEXT, localizedText("Duże emoji na górze.", "Large emoji at the top.")),
-        BuilderField("exp_title", localizedText("Tytuł widoku", "View title"), BuilderFieldType.TEXT, localizedText("Nagłówek większego panelu, wyświetlany pogrubionym tekstem.", "Bold heading in the larger panel.")),
-        BuilderField("exp_body", localizedText("Treść widoku", "View description"), BuilderFieldType.MULTI, localizedText("Główna treść panelu. Możesz wpisać dłuższy opis lub zmienne Taskera, np. aktualną temperaturę.", "Main panel content. Enter a longer description or Tasker variables, such as the current temperature.")),
-        BuilderField("exp_image_b64", localizedText("Obraz widoku (Base64)", "View image (Base64)"), BuilderFieldType.MULTI, localizedText("Obraz w Base64, wysokość do 180 dp.", "Base64 image up to 180 dp high.")),
-        BuilderField("exp_progress", localizedText("Postęp (%)", "Progress (%)"), BuilderFieldType.INT, localizedText("Wartość paska postępu od 0 do 100, np. poziom baterii lub postęp zadania.", "Progress bar value from 0 to 100, e.g. battery level or task progress.")),
-        BuilderField("exp_progress_label", localizedText("Podpis postępu", "Progress label"), BuilderFieldType.TEXT, localizedText("Podpis nad paskiem (tylko z ustawionym postępem).", "Label above the bar (requires a progress value).")),
-        BuilderField("exp_rows", localizedText("Wiersze informacji", "Information rows"), BuilderFieldType.ROWS, localizedText("Dodaj pary nazw i wartości, np. Temperatura — 21°C.", "Add label/value pairs, e.g. Temperature — 21°C.")),
-        BuilderField("exp_pages", localizedText("Strony widoku", "Content pages"), BuilderFieldType.MULTI, localizedText("Dodaj do 8 stron, między którymi można przechodzić przyciskami. Każda może mieć własny tytuł, tekst, obraz, postęp, emoji i wiersze.", "Add up to eight pages navigated with buttons. Each can have its own title, text, image, progress, emoji and rows.")),
-        gesture("on_page", localizedText("Po zmianie strony", "On page change"), localizedText("Wybierz akcję wykonywaną po przejściu na inną stronę. Wysłanie zdarzenia przekazuje numer strony do Taskera w %value.", "Choose an action after navigating to another page. Sending an event passes the page number to Tasker in %value.")),
-        BuilderField("exp_input", localizedText("Podpowiedź w polu tekstowym", "Text input hint"), BuilderFieldType.TEXT, localizedText("Wpisz np. Dodaj notatkę, aby dodać pole tekstowe do panelu. Zatwierdzony tekst trafia do Taskera w %value przy wysłaniu zdarzenia.", "Enter e.g. Add a note to add an input field to the panel. When an event is sent, the submitted text reaches Tasker as %value.")),
-        BuilderField("exp_input_button", localizedText("Napis na przycisku pola tekstowego", "Text input button label"), BuilderFieldType.TEXT, localizedText("Napis na przycisku pola (domyślnie OK).", "Input button label (defaults to OK).")),
-        BuilderField("input_clear", localizedText("Wyczyść tekst po wysłaniu", "Clear after sending"), BuilderFieldType.BOOL, localizedText("Domyślnie pole jest czyszczone po zatwierdzeniu. Wyłącz, aby zachować wpisany tekst.", "The input is cleared after submission by default. Disable to retain the entered text.")),
+    BuilderGroup(R.string.inline_view_content_13abc8d5, VIEW, false, listOf(
+        BuilderField("exp_emoji", R.string.inline_large_emoji_icon_7f0e846f, BuilderFieldType.TEXT, R.string.inline_large_emoji_at_the_top_e4bcfc94),
+        BuilderField("exp_title", R.string.inline_view_title_d7efa07f, BuilderFieldType.TEXT, R.string.inline_bold_heading_in_the_larger_p_4b9d2e8b),
+        BuilderField("exp_body", R.string.inline_view_description_91892d02, BuilderFieldType.MULTI, R.string.inline_main_panel_content_enter_a_l_f82f7981),
+        BuilderField("exp_image_b64", R.string.inline_view_image_base64_abfd3d55, BuilderFieldType.MULTI, R.string.inline_base64_image_up_to_180_dp_hi_32e1fdce),
+        BuilderField("exp_progress", R.string.inline_progress_118079a6, BuilderFieldType.INT, R.string.inline_progress_bar_value_from_0_to_7621c58a),
+        BuilderField("exp_progress_label", R.string.inline_progress_label_a36c45bf, BuilderFieldType.TEXT, R.string.inline_label_above_the_bar_requires_4c476414),
+        BuilderField("exp_rows", R.string.inline_information_rows_4ab5aef4, BuilderFieldType.ROWS, R.string.inline_add_label_value_pairs_e_g_te_cb3c65b2),
+        BuilderField("exp_pages", R.string.inline_content_pages_53b5dc3e, BuilderFieldType.MULTI, R.string.inline_add_up_to_eight_pages_naviga_21b619ee),
+        gesture("on_page", R.string.inline_on_page_change_7379ea04, R.string.inline_choose_an_action_after_navig_43ecda10),
+        BuilderField("exp_input", R.string.inline_text_input_hint_a53d35df, BuilderFieldType.TEXT, R.string.inline_enter_e_g_add_a_note_to_add_efe524e6),
+        BuilderField("exp_input_button", R.string.inline_text_input_button_label_84b9995c, BuilderFieldType.TEXT, R.string.inline_input_button_label_defaults_9395f8b7),
+        BuilderField("input_clear", R.string.inline_clear_after_sending_8c515041, BuilderFieldType.BOOL, R.string.inline_the_input_is_cleared_after_s_072ed98b),
     )),
-    BuilderGroup(localizedText("Przyciski", "Buttons"), VIEW, false, listOf(
-        BuilderField("exp_buttons", localizedText("Przyciski widoku", "View buttons"), BuilderFieldType.BUTTONS),
-        BuilderField("exp_button_columns", localizedText("Przyciski w wierszu", "Buttons per row"), BuilderFieldType.CHOICE, localizedText("Domyślnie 2 na stronie Brief i 4 w pozostałych widokach.", "Defaults to 2 on Brief pages and 4 elsewhere."), listOf("1", "2", "3", "4")),
+    BuilderGroup(R.string.inline_buttons_b1d42693, VIEW, false, listOf(
+        BuilderField("exp_buttons", R.string.inline_view_buttons_1f4ed7db, BuilderFieldType.BUTTONS),
+        BuilderField("exp_button_columns", R.string.inline_buttons_per_row_ac89fb42, BuilderFieldType.CHOICE, R.string.inline_defaults_to_2_on_brief_pages_2e7d66f2, listOf("1", "2", "3", "4")),
     )),
-    BuilderGroup(localizedText("Wygląd i rozmiar", "Appearance and size"), VIEW, false, listOf(
-        BuilderField("exp_height", localizedText("Wysokość (dp)", "Height (dp)"), BuilderFieldType.INT, localizedText("Początkowa wysokość widoku: 80–640 dp, a dla dodatku audio 40–240 dp. W Brief ustawiona osobno wysokość strony ma pierwszeństwo.", "Initial view height: 80–640 dp, or 40–240 dp for audio attachments. A separate Brief page height takes precedence.")),
-        BuilderField("exp_bg", localizedText("Kolor tła widoku", "View background color"), BuilderFieldType.COLOR, localizedText("Wpisz kolor, np. #101820. Wpisz host, aby użyć tła wyspy oraz kolorów tekstu z motywu Essentials.", "Enter a color such as #101820. Enter host to use the island background and Essentials theme text colors.")),
-        BuilderField("exp_text_color", localizedText("Kolor tekstu widoku", "View text color"), BuilderFieldType.COLOR, localizedText("Wpisz kolor tekstu, np. #FFFFFF dla białego.", "Enter a text color, e.g. #FFFFFF for white.")),
-        BuilderField("accent", localizedText("Kolor akcentu", "Accent color"), BuilderFieldType.COLOR, localizedText("Kolor elementu, paska postępu i przycisków, np. #FF5722.", "Item, progress and button color, e.g. #FF5722.")),
+    BuilderGroup(R.string.inline_appearance_and_size_aecf0745, VIEW, false, listOf(
+        BuilderField("exp_height", R.string.inline_height_dp_84464c55, BuilderFieldType.INT, R.string.inline_initial_view_height_80_640_d_b38c6afc),
+        BuilderField("exp_bg", R.string.inline_view_background_color_ede0b3f6, BuilderFieldType.COLOR, R.string.inline_enter_a_color_such_as_101820_f4aa76c7),
+        BuilderField("exp_text_color", R.string.inline_view_text_color_13568e9e, BuilderFieldType.COLOR, R.string.inline_enter_a_text_color_e_g_fffff_7c2d3001),
+        BuilderField("accent", R.string.inline_accent_color_6860f97f, BuilderFieldType.COLOR, R.string.inline_item_progress_and_button_col_deee680d),
     )),
-    BuilderGroup(localizedText("Gesty", "Gestures"), ITEM, false, listOf(
-        gesture("tap", localizedText("Dotknięcie pigułki lub linii", "Tap"), localizedText("Wybierz reakcję na dotknięcie. Domyślnie pigułka otwiera większy widok, a bez niego wysyła zdarzenie do Taskera.", "Choose what happens on tap. By default, open the expanded view if available or send an event to Tasker.")),
-        gesture("long_press", localizedText("Dłuższe przytrzymanie", "Long press"), localizedText("Akcja wykonywana po przytrzymaniu elementu. Domyślnie wysyła zdarzenie do Taskera. Gest ustawiony w Essentials ma pierwszeństwo.", "Action when holding the item. Sends an event to Tasker by default. A long-press gesture set in Essentials takes precedence.")),
-        gesture("expanded_tap", localizedText("Dotknięcie tła widoku", "Background tap"), localizedText("Reakcja na dotknięcie tła rozwiniętego panelu, poza przyciskami. Domyślnie wysyła zdarzenie do Taskera.", "Action on tapping the expanded panel background, outside buttons. Sends an event to Tasker by default.")),
-        gesture("on_open", localizedText("Polecenie otwarcia z Essentials", "On open"), localizedText("Reakcja, gdy Essentials przekaże elementowi akcję otwarcia. To inne zdarzenie niż samo pojawienie się widoku. Domyślnie powiadamia Taskera.", "Action when Essentials delegates an open request. This differs from the view becoming visible. Notifies Tasker by default.")),
-        gesture("on_dismiss", localizedText("Po zamknięciu gestem", "On swipe dismissal"), localizedText("Wybierz reakcję po zamknięciu rozwiniętego widoku gestem. Bez akcji usunięcia element pozostaje zapisany i może wrócić na wyspę.", "Choose what happens after the expanded view is swiped away. Without a remove action, the item stays saved and can return to the island.")),
-        gesture("on_shown", localizedText("Po pojawieniu się widoku", "On shown"), localizedText("Wykonaj akcję, gdy rozwinięty panel zostanie wyświetlony. Możesz np. powiadomić Taskera, aby odświeżył dane.", "Run an action when the expanded panel appears, e.g. notify Tasker to refresh data.")),
-        gesture("on_hidden", localizedText("Po zniknięciu widoku", "On hidden"), localizedText("Wykonaj akcję, gdy rozwinięty panel zniknie. Nie oznacza to usunięcia zapisanego elementu.", "Run an action when the expanded panel disappears. This does not mean the saved item was deleted.")),
-        gesture("on_expire", localizedText("Po automatycznym usunięciu", "On expiry"), localizedText("Wybierz akcję wykonywaną po upływie czasu ważności elementu, np. powiadomienie Taskera.", "Choose an action when the item's lifetime expires, e.g. notify Tasker.")),
-        gesture("input_action", localizedText("Po zatwierdzeniu tekstu", "On text submission"), localizedText("Wybierz reakcję na zatwierdzenie pola tekstowego. Domyślnie wysyła wpisany tekst do Taskera.", "Choose what happens when input is submitted. Sends the entered text to Tasker by default.")),
+    BuilderGroup(R.string.inline_gestures_fb680a14, ITEM, false, listOf(
+        gesture("tap", R.string.inline_tap_1b5e4516, R.string.inline_choose_what_happens_on_tap_b_220c63d0),
+        gesture("long_press", R.string.inline_long_press_ce20c8c4, R.string.inline_action_when_holding_the_item_7aa0610b),
+        gesture("expanded_tap", R.string.inline_background_tap_00675d1c, R.string.inline_action_on_tapping_the_expand_0ab620cc),
+        gesture("on_open", R.string.inline_on_open_f551468d, R.string.inline_action_when_essentials_deleg_5265c3e8),
+        gesture("on_dismiss", R.string.inline_on_swipe_dismissal_6808316f, R.string.inline_choose_what_happens_after_th_024927e0),
+        gesture("on_shown", R.string.inline_on_shown_f06d50ae, R.string.inline_run_an_action_when_the_expan_9cde9b7d),
+        gesture("on_hidden", R.string.inline_on_hidden_f8a79b7e, R.string.inline_run_an_action_when_the_expan_0c7310b3),
+        gesture("on_expire", R.string.inline_on_expiry_60b5362b, R.string.inline_choose_an_action_when_the_it_e1f477a3),
+        gesture("input_action", R.string.inline_on_text_submission_6d936e18, R.string.inline_choose_what_happens_when_inp_438d5513),
     )),
-    BuilderGroup(localizedText("Gesty i zdarzenia widoku", "View gestures and lifecycle"), setOf("brief", "attach"), false, listOf(
-        gesture("expanded_tap", localizedText("Dotknięcie tła widoku", "Background tap"), localizedText("Reakcja na dotknięcie tła panelu, poza przyciskami. Domyślnie wysyła zdarzenie do Taskera.", "Action on tapping the panel background, outside buttons. Sends an event to Tasker by default.")),
-        gesture("on_shown", localizedText("Po pojawieniu się widoku", "On shown"), localizedText("Wykonaj akcję po wczytaniu panelu. Może wykonać się ponownie, jeśli Essentials ponownie utworzy widok.", "Run an action when the panel loads. It may run again if Essentials recreates the view.")),
-        gesture("on_hidden", localizedText("Po zniknięciu widoku", "On hidden"), localizedText("Wykonaj akcję, gdy panel zniknie. Nie oznacza to usunięcia zapisanego elementu.", "Run an action when the panel disappears. This does not mean the saved item was deleted.")),
-        gesture("on_expire", localizedText("Po automatycznym usunięciu", "On expiry"), localizedText("Wybierz akcję wykonywaną po upływie czasu ważności elementu, np. powiadomienie Taskera.", "Choose an action when the item's lifetime expires, e.g. notify Tasker.")),
-        gesture("input_action", localizedText("Po zatwierdzeniu tekstu", "On text submission"), localizedText("Wybierz reakcję na zatwierdzenie pola tekstowego. Domyślnie wysyła wpisany tekst do Taskera.", "Choose what happens when input is submitted. Sends the entered text to Tasker by default.")),
+    BuilderGroup(R.string.inline_view_gestures_and_lifecycle_3603f4ee, setOf("brief", "attach"), false, listOf(
+        gesture("expanded_tap", R.string.inline_background_tap_00675d1c, R.string.inline_action_on_tapping_the_panel_811fb927),
+        gesture("on_shown", R.string.inline_on_shown_f06d50ae, R.string.inline_run_an_action_when_the_panel_9e2026cf),
+        gesture("on_hidden", R.string.inline_on_hidden_f8a79b7e, R.string.inline_run_an_action_when_the_panel_a6dfb0b0),
+        gesture("on_expire", R.string.inline_on_expiry_60b5362b, R.string.inline_choose_an_action_when_the_it_e1f477a3),
+        gesture("input_action", R.string.inline_on_text_submission_6d936e18, R.string.inline_choose_what_happens_when_inp_438d5513),
     )),
-    BuilderGroup(localizedText("Czas ważności przełącznika", "Option expiry"), setOf("option"), false, listOf(
-        gesture("on_expire", localizedText("Po automatycznym usunięciu", "On expiry"), localizedText("Wybierz akcję po usunięciu przełącznika z powodu upływu czasu ważności.", "Choose an action when the switch is removed because its lifetime expired.")),
+    BuilderGroup(R.string.inline_option_expiry_5fe7e813, setOf("option"), false, listOf(
+        gesture("on_expire", R.string.inline_on_expiry_60b5362b, R.string.inline_choose_an_action_when_the_sw_86b8114e),
     )),
-) }
+)
 
-internal val PRESETS: List<Pair<String, String>> by localized { listOf(
-    localizedText("Latarka", "Flashlight") to """{"key":"latarka","emoji":"🔦","tap":"callback","long_press":"ignore","data":"latarka","expire_s":"3600"}""",
-    localizedText("Usuń latarkę", "Remove flashlight") to """{"action":"remove","key":"latarka"}""",
-    localizedText("Bateria", "Battery") to localizedText("""{"key":"bateria","emoji":"🔋","text":"15%","tone":"alert","line_start":"Bateria","line_end":"Podłącz ładowarkę","peek":"true","expire_s":"600"}""", """{"key":"bateria","emoji":"🔋","text":"15%","tone":"alert","line_start":"Battery","line_end":"Connect charger","peek":"true","expire_s":"600"}"""),
-    "Timer" to localizedText("""{"key":"pizza","emoji":"🍕","text":"12:00","line_start":"Pizza","line_end":"Zostało 12 min","exp_title":"Pizza w piekarniku","exp_progress":"40","exp_buttons":"Dłużej=more;Gotowe=done@collapse@remove","data":"pizza-timer","peek":"true"}""", """{"key":"pizza","emoji":"🍕","text":"12:00","line_start":"Pizza","line_end":"12 min left","exp_title":"Pizza in the oven","exp_progress":"40","exp_buttons":"More time=more;Done=done@collapse@remove","data":"pizza-timer","peek":"true"}"""),
-    "Stream" to localizedText("""{"key":"stream","emoji":"🎥","exp_emoji":"🎥","exp_title":"Stream","exp_body":"Wardęga rozpoczął streama!","exp_height":"140","priority_override":"15","expand":"true","dismissible":"true","expire_s":"3600","exp_buttons":"Włącz=youtube@remove;Później=later@collapse;Zamknij=@remove"}""", """{"key":"stream","emoji":"🎥","exp_emoji":"🎥","exp_title":"Stream","exp_body":"The stream has started!","exp_height":"140","priority_override":"15","expand":"true","dismissible":"true","expire_s":"3600","exp_buttons":"Watch=youtube@remove;Later=later@collapse;Close=@remove"}"""),
-    localizedText("Notatka", "Note") to localizedText("""{"key":"notatka","emoji":"📝","text":"Notatka","exp_title":"Szybka notatka","exp_input":"Napisz...","exp_input_button":"Zapisz"}""", """{"key":"notatka","emoji":"📝","text":"Note","exp_title":"Quick note","exp_input":"Type here...","exp_input_button":"Save"}"""),
-    localizedText("Brief · przyciski", "Brief · buttons") to localizedText("""{"kind":"brief","key":"dzis","title":"Dzisiaj","subtitle":"3 zadania","emoji":"📋","exp_buttons":"Odśwież=refresh;Gotowe=done@collapse","data":"lista-zadan"}""", """{"kind":"brief","key":"dzis","title":"Today","subtitle":"3 tasks","emoji":"📋","exp_buttons":"Refresh=refresh;Done=done@collapse","data":"lista-zadan"}"""),
-    localizedText("Brief · kliknij i zwiń", "Brief · tap and collapse") to localizedText("""{"kind":"brief","key":"swiatlo","title":"Światło","subtitle":"Dotknij, aby przełączyć","emoji":"💡","brief_tap":"callback+collapse","data":"toggle-light"}""", """{"kind":"brief","key":"swiatlo","title":"Light","subtitle":"Tap to toggle","emoji":"💡","brief_tap":"callback+collapse","data":"toggle-light"}"""),
-    localizedText("Dodatek", "Attachment") to localizedText("""{"kind":"attach","key":"tekst","match_title":"Nazwa utworu","exp_title":"Tekst piosenki","exp_height":"96"}""", """{"kind":"attach","key":"tekst","match_title":"Track title","exp_title":"Lyrics","exp_height":"96"}"""),
-    localizedText("Brief · strony", "Brief · pages") to localizedText("""{"kind":"brief","key":"plan","title":"Plan dnia","emoji":"📋","exp_pages":[{"exp_title":"Rano","exp_body":"Przygotuj zadania"},{"exp_title":"Po południu","exp_body":"Sprawdź postępy"}],"on_page":"callback"}""", """{"kind":"brief","key":"plan","title":"Daily plan","emoji":"📋","exp_pages":[{"exp_title":"Morning","exp_body":"Prepare tasks"},{"exp_title":"Afternoon","exp_body":"Check progress"}],"on_page":"callback"}"""),
-    localizedText("Pakiet · pigułka i Brief", "Batch · pill and Brief") to localizedText("""{"action":"batch","entries":[{"key":"status","text":"Gotowe"},{"kind":"brief","key":"plan","title":"Plan dnia"}]}""", """{"action":"batch","entries":[{"key":"status","text":"Done"},{"kind":"brief","key":"plan","title":"Daily plan"}]}"""),
-    localizedText("Opcja", "Option") to localizedText("""{"kind":"option","key":"ciche","title":"Tryb cichy","checked":"false"}""", """{"kind":"option","key":"ciche","title":"Silent mode","checked":"false"}"""),
-) }
+internal val PRESETS: List<Pair<Int, Int>> = listOf(
+    R.string.inline_flashlight_70396801 to R.string.preset_flashlight,
+    R.string.inline_remove_flashlight_6aa7b454 to R.string.preset_remove_flashlight,
+    R.string.inline_battery_c7c51a33 to R.string.inline_key_bateria_emoji_text_15_to_ca465857,
+    R.string.inline_timer_077434ef to R.string.inline_key_pizza_emoji_text_12_00_l_9277fa38,
+    R.string.inline_stream_1a753dd5 to R.string.inline_key_stream_emoji_exp_emoji_e_2d7cd996,
+    R.string.inline_note_04cdd747 to R.string.inline_key_notatka_emoji_text_note_df08918e,
+    R.string.inline_brief_buttons_ecea4a88 to R.string.inline_kind_brief_key_dzis_title_to_3306e037,
+    R.string.inline_brief_tap_and_collapse_4714b95d to R.string.inline_kind_brief_key_swiatlo_title_b1060427,
+    R.string.inline_attachment_62ed0464 to R.string.inline_kind_attach_key_tekst_match_0c572898,
+    R.string.inline_brief_pages_1142ee3d to R.string.inline_kind_brief_key_plan_title_da_a6600a73,
+    R.string.inline_batch_pill_and_brief_d2d72390 to R.string.inline_action_batch_entries_key_sta_c182c240,
+    R.string.inline_option_16dc3084 to R.string.inline_kind_option_key_ciche_title_06bca2c9,
+)
 
-internal fun modeLabel(mode: String): String = MODES.firstOrNull { it.first == mode }?.second ?: mode
+internal fun modeLabelResource(mode: String): Int? = MODES.firstOrNull { it.first == mode }?.second
 
 private val BASIC_FIELDS = mapOf(
     "item" to setOf("key", "text", "emoji"),
@@ -219,6 +218,6 @@ internal class ModeSchema(mode: String) {
     val advanced = fields.keys - basicKeys
 }
 
-private val schemas by localized { MODES.associate { (mode, _) -> mode to ModeSchema(mode) } }
+private val schemas = MODES.associate { (mode, _) -> mode to ModeSchema(mode) }
 
 internal fun modeSchema(mode: String): ModeSchema = schemas[mode] ?: ModeSchema(mode)

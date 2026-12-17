@@ -3,7 +3,13 @@ package pl.nes0x.taskerislandintergration
 import com.sameerasw.island.sdk.IslandActionType
 import org.junit.Assert.*
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class BriefConfigurationTest {
     @Test
     fun briefPageAndTapDefaultsPreserveExistingCards() {
@@ -50,7 +56,8 @@ class BriefConfigurationTest {
     @Test
     fun creatorImportsAndCopiesBriefWithoutLosingActions() {
         val state = BuilderState()
-        assertEquals(localizedText("Wczytano.", "Loaded."), state.load("""json:{"kind":"brief","key":"desk","tap":"callback+collapse","title":"Biurko","exp_buttons":[{"label":"Tak","id":"yes","actions":"callback+remove","value":"true"}]}"""))
+        val context = RuntimeEnvironment.getApplication()
+        assertEquals(context.getString(R.string.inline_loaded_b73f304a), state.load(context, """json:{"kind":"brief","key":"desk","tap":"callback+collapse","title":"Biurko","exp_buttons":[{"label":"Tak","id":"yes","actions":"callback+remove","value":"true"}]}"""))
         val configuration = state.buildConfiguration()
         assertEquals("brief", configuration["kind"])
         assertEquals("callback+collapse", configuration["brief_tap"])
@@ -81,7 +88,8 @@ class BriefConfigurationTest {
     @Test
     fun obsoleteSwipesAreOmittedFromImportedConfiguration() {
         val builder = BuilderState()
-        val result = builder.load("""{"kind":"brief","key":"desk","swipe_left":"callback","swipe":true,"exp_scrollable":true,"expanded_tap":"callback"}""")
+        val context = RuntimeEnvironment.getApplication()
+        val result = builder.load(context, """{"kind":"brief","key":"desk","swipe_left":"callback","swipe":true,"exp_scrollable":true,"expanded_tap":"callback"}""")
         assertTrue(result.contains("swipe_left"))
         assertEquals(mapOf("kind" to "brief", "key" to "desk", "expanded_tap" to "callback"), builder.buildConfiguration())
     }

@@ -54,7 +54,7 @@ internal fun choiceLabel(field: BuilderField, value: String): String = when {
         else -> value
     }
     field.key == "action" -> actionLabel(value)
-    field.key == "kind" -> modeLabel(value)
+    field.key == "kind" -> modeLabelResource(value)?.let { stringResource(it) } ?: value
     field.options == TONES -> when (value) {
         "accent" -> stringResource(R.string.builder_choice_accent)
         "alert" -> stringResource(R.string.builder_choice_warning)

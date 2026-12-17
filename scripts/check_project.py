@@ -57,21 +57,25 @@ for doc in [*root.glob("*.md"), *root.glob("docs/*.md"), *licenses.glob("*.md")]
         if "://" not in target and not (doc.parent / target).is_file():
             sys.exit(f"Missing link in {doc.name}: {target}")
 
+resource_strings = {}
 for folder in ("values", "values-pl"):
     strings = ET.parse(main / f"res/{folder}/strings.xml").getroot()
-    keys = {node.get("name") for node in strings}
+    resource_strings[folder] = {node.get("name"): node.text or "" for node in strings}
+    keys = set(resource_strings[folder])
     if folder == "values":
         default_keys = keys
     elif keys != default_keys:
         sys.exit("English and Polish resources differ")
 schema = (sources / "builder/BuilderSchema.kt").read_text()
-templates = re.findall(r'"""(.*?)"""', schema, re.S)
-if not templates:
+template_refs = re.findall(r'R\.string\.\w+ to R\.string\.(\w+)', schema)
+if not template_refs:
     sys.exit("No builder templates")
-for template in templates:
-    if not isinstance(json.loads(template), dict):
-        sys.exit("Invalid builder template")
-print(f"Tasker contract, SDK revision, resources and {len(templates)} template variants OK")
+for folder, strings in resource_strings.items():
+    for template_ref in template_refs:
+        template = strings[template_ref].replace(r'\"', '"')
+        if not isinstance(json.loads(template), dict):
+            sys.exit(f"Invalid builder template: {folder}/{template_ref}")
+print(f"Tasker contract, SDK revision, resources and {len(template_refs)} template variants OK")
 
 plugin = sources / "tasker"
 blocks = (plugin / "PluginBlocks.kt").read_text()

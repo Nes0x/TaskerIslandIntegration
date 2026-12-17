@@ -7,6 +7,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.io.File
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
@@ -49,7 +50,44 @@ class LocalizationResourcesTest {
         }
     }
 
-    private fun placeholders(value: String) = Regex("%(?:\\d+\\$)?[a-z]").findAll(value).map { it.value }.toList()
+    @Test
+    fun allStringAndPluralResourcesHaveEnglishAndPolishEntriesWithMatchingFormats() {
+        val english = readResourceFile("values")
+        val polish = readResourceFile("values-pl")
+
+        assertEquals(english.strings.keys, polish.strings.keys)
+        english.strings.forEach { (name, value) ->
+            assertEquals(name, placeholders(value), placeholders(polish.strings.getValue(name)))
+        }
+
+        assertEquals(english.plurals.keys, polish.plurals.keys)
+        english.plurals.forEach { (name, quantities) ->
+            val polishQuantities = polish.plurals.getValue(name)
+            assertEquals(name, quantities.values.flatMap(::placeholders).toSet(), polishQuantities.values.flatMap(::placeholders).toSet())
+        }
+    }
+
+    private data class ResourceFile(
+        val strings: Map<String, String>,
+        val plurals: Map<String, Map<String, String>>,
+    )
+
+    private fun readResourceFile(directory: String): ResourceFile {
+        val moduleResource = File("src/main/res/$directory/strings.xml")
+        val projectResource = File("app/src/main/res/$directory/strings.xml")
+        val xml = (if (moduleResource.exists()) moduleResource else projectResource).readText()
+        val strings = Regex("""<string\s+name="([^"]+)"[^>]*>(.*?)</string>""", RegexOption.DOT_MATCHES_ALL)
+            .findAll(xml).associate { it.groupValues[1] to it.groupValues[2] }
+        val plurals = Regex("""<plurals\s+name="([^"]+)"[^>]*>(.*?)</plurals>""", RegexOption.DOT_MATCHES_ALL)
+            .findAll(xml).associate { match ->
+                val quantities = Regex("""<item\s+quantity="([^"]+)"[^>]*>(.*?)</item>""", RegexOption.DOT_MATCHES_ALL)
+                    .findAll(match.groupValues[2]).associate { it.groupValues[1] to it.groupValues[2] }
+                match.groupValues[1] to quantities
+            }
+        return ResourceFile(strings, plurals)
+    }
+
+    private fun placeholders(value: String) = Regex("%\\d+\\$[a-z]").findAll(value).map { it.value }.toList()
 
     private fun localizedContext(context: android.content.Context, language: String) =
         context.createConfigurationContext(Configuration(context.resources.configuration).apply {

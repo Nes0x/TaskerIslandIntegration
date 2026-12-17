@@ -24,7 +24,7 @@ class BuilderIntegrationTest {
         val saved = BuilderLibrary(context).list().single { it.identifier == identifier }
         assertFalse(saved.json.contains("private"))
         val state = BuilderState()
-        state.importJson(saved.json, "brief")
+        state.importJson(context, saved.json, "brief")
         val intent = PluginProtocol.createConfigurationIntent(context,TaskerBlock.Brief,state.buildConfiguration())
         state.setField("title","B")
         library.save("Night","brief",state.json().toString(),identifier)
@@ -37,7 +37,7 @@ class BuilderIntegrationTest {
 
     @Test fun nestedReplacementEscapesQuotesAndRejectsBadProgressBeforeWriting() {
         val state = BuilderState()
-        state.importJson("""{"kind":"brief","key":"quote","exp_pages":[{"exp_title":"%text","exp_progress":"%progress"}]}""")
+        state.importJson(context, """{"kind":"brief","key":"quote","exp_pages":[{"exp_title":"%text","exp_progress":"%progress"}]}""")
         val intent = PluginProtocol.createConfigurationIntent(context, TaskerBlock.Brief,state.buildConfiguration()).setAction(TaskerPluginConstants.ACTION_FIRE_SETTING)
         val bundle = intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE)!!
         val replacements = TaskerPlugin.Host.getSettingVariableReplaceKeys(bundle)
@@ -75,7 +75,7 @@ class BuilderIntegrationTest {
 
     @Test fun processRestorationRetainsInactiveDraftWithoutBinderImages() {
         val viewModel = BuilderViewModel()
-        viewModel.state.importJson("""{"expanded":false,"expire_s":0,"data":{"status":"ok"}}""")
+        viewModel.state.importJson(context, """{"expanded":false,"expire_s":0,"data":{"status":"ok"}}""")
         viewModel.state.setField("exp_image_b64","a".repeat(150000))
         viewModel.state.buttons.add(SurfaceButton("Hi", "ok"))
         viewModel.state.step = 1

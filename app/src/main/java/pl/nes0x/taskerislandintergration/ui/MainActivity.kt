@@ -175,7 +175,7 @@ private fun IslandScreen(onCreate: () -> Unit) {
                     ListItem(
                         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
                         headlineContent = { Text(title) },
-                        supportingContent = { Text("${modeLabel(kind)} · ${item.stringValue("key")}") },
+                        supportingContent = { Text("${modeLabelResource(kind)?.let(context::getString) ?: kind} · ${item.stringValue("key")}") },
                         trailingContent = {
                             TextButton(onClick = {
                                 IslandBridge.handle(context, mapOf("action" to "remove", "kind" to kind, "key" to item.stringValue("key")))
@@ -283,7 +283,7 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
             OutlinedTextField(json, { json = it }, label = { Text(stringResource(R.string.main_paste_configuration)) }, minLines = 3, maxLines = 8, modifier = Modifier.fillMaxWidth())
             Button(enabled = json.isNotBlank(), onClick = {
                 status = runCatching {
-                    IslandBridge.handle(context, parseConfiguration(json.trim().removePrefix("json:")))
+                    IslandBridge.handle(context, parseConfiguration(context, json.trim().removePrefix("json:")))
                     context.getString(if (IslandBridge.connected) R.string.main_sent_to_essentials else R.string.main_essentials_disconnected)
                 }.getOrElse { context.getString(R.string.main_configuration_error, it.message.orEmpty()) }
             }) { Text(stringResource(R.string.main_send_test)) }

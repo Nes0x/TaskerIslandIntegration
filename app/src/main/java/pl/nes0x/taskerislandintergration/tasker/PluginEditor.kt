@@ -33,7 +33,7 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
                     block == TaskerBlock.IslandAction -> {
                         if (previous.isNotEmpty()) {
                             val source = org.json.JSONObject(previous - "token").toString()
-                            runCatching { state.importJson(source) }.onFailure {
+                            runCatching { state.importJson(this, source) }.onFailure {
                                 state.reset("item")
                                 state.restoreValues(org.json.JSONObject(), listOf(it.message.orEmpty()), source)
                                 state.editingJson = source
@@ -46,7 +46,7 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
                         state.values.putAll(previous)
                         if (previous.isEmpty()) state.setField(IslandQueryType.FIELD, IslandQueryType.Installed.name)
                     }
-                    block.type == TaskerBlockType.CREATE -> state.openExisting(block.operation, previous)
+                    block.type == TaskerBlockType.CREATE -> state.openExisting(this, block.operation, previous)
                     command != null -> {
                         state.reset("action")
                         state.values.putAll(previous + ("action" to command))
@@ -148,7 +148,7 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
                     FilterChip(selected = values["kind"].orEmpty() == kind,
                         onClick = { state.setField("kind", kind) },
                         leadingIcon = { PluginIcon(kind.ifBlank { "items" }, Modifier.size(18.dp)) },
-                        label = { Text(if (kind.isBlank()) stringResource(R.string.plugin_all) else modeLabel(kind)) })
+                        label = { Text(if (kind.isBlank()) stringResource(R.string.plugin_all) else modeLabelResource(kind)?.let(context::getString) ?: kind) })
                 }
             }
         }
@@ -172,7 +172,7 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
             OutlinedButton(onClick = {
                 val authorizationToken = values["token"]
                 runCatching {
-                    state.importJson(values[rawKey].orEmpty().ifBlank { "{}" })
+                    state.importJson(context, values[rawKey].orEmpty().ifBlank { "{}" })
                     if (authorizationToken != null) state.setField("token", authorizationToken)
                     graphical = true
                 }.onFailure { error = it.message.orEmpty() }
