@@ -8,9 +8,9 @@ Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a 
 
 [Strona projektu](https://nes0x.github.io/EssentialsProjects/?lang=pl#projects) · [Przykładowe zastosowania](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=pl#demo) · [Pobierz APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Pełna dokumentacja (EN)](DOCS.md) · [Zgłoś problem](https://github.com/Nes0x/TaskerIslandIntegration/issues)
 
-## Przed aktualizacją do 1.4.1 (wersja nieopublikowana)
+## Co nowego w 1.4.1?
 
-**Zmiana niezgodna wstecz.** Przed aktualizacją zrób kopię zapasową Taskera i [zastąp starsze bloki](DOCS.md#updating-existing-profiles). Akcje i zdarzenia oznaczone jako „starsza” lub „starsze” przestaną działać. Akcja wyspy, Pobierz informacje, Własny JSON, Zdarzenie wyspy i cztery stany nie wymagają zmian. Jeśli używasz [intentów](DOCS.md#send-and-receive), popraw nazwy akcji SEND i TAPPED po aktualizacji.
+**Zmiana niezgodna wstecz.** Przed aktualizacją zrób kopię zapasową Taskera i [zastąp starsze bloki](DOCS.md#updating-existing-profiles). Usunięto przestarzałe akcje, zapytania i zdarzenia Taskera. Identyfikator zainstalowanej aplikacji pozostaje bez zmian. Akcja wyspy, Pobierz informacje, Własny JSON, Zdarzenie wyspy i cztery stany nie wymagają zmian. Jeśli używasz [intentów](DOCS.md#send-and-receive), popraw nazwy akcji SEND i TAPPED po aktualizacji.
 
 ## Co nowego w 1.4.0?
 
