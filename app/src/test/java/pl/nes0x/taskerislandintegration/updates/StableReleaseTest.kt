@@ -10,6 +10,15 @@ class StableReleaseTest {
          "assets":[{"name":"SHA256SUMS.txt"},{"name":"TaskerIslandIntegration-$version.apk"}]}
     """)
 
+    @Test fun patchUpdateIsOfferedOnlyAfterStablePublication() {
+        val patch = release("1.4.1")
+        assertEquals("1.4.1", newerVersion("1.4.0", patch))
+        assertNull(newerVersion("1.4.1", patch))
+        assertThrows(IllegalArgumentException::class.java) {
+            newerVersion("1.4.0", patch.put("draft", true))
+        }
+    }
+
     @Test fun comparesNumericComponentsAndPadsMissingZeros() {
         assertEquals("1.10", newerVersion("1.9.9", release("1.10")))
         assertEquals("1.1.1", newerVersion("1.1", release("1.1.1")))

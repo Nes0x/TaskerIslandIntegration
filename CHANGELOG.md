@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.1 (unreleased)
 
 ### Breaking Changes
 - Replace legacy creation and command actions with Island action, queries with Get information and events with Island event before updating. [Migration table](DOCS.md#updating-existing-profiles)
