@@ -64,6 +64,8 @@ class LocalizationResourcesTest {
         assertEquals("Akcja", polish.getString(R.string.tasker_setup_action_label))
         assertEquals("Broadcast Receiver", english.getString(R.string.tasker_setup_broadcast_receiver))
         assertEquals("Odbiornik rozgłoszeniowy", polish.getString(R.string.tasker_setup_broadcast_receiver))
+        assertEquals("Maximum 32 characters.", english.getString(R.string.field_character_limit_error, 32))
+        assertEquals("Przekroczono limit 32 znaków.", polish.getString(R.string.field_character_limit_error, 32))
     }
 
     @Test

@@ -58,8 +58,8 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
     val fieldValue = builderState.values[field.key] ?: ""
     val label = context.getString(field.label)
     val help = field.help.takeIf { it != 0 }?.let(context::getString).orEmpty()
-    val characterLimit = characterLimit(builderState.mode, field.key)
-    val lengthError = characterLimit?.takeIf { fieldValue.length > it }
+    val maxCharacters = characterLimit(builderState.mode, field.key)
+    val lengthError = maxCharacters?.takeIf { fieldValue.length > it }
         ?.let { context.getString(R.string.field_character_limit_error, it) }
     if (field.key == "token") return
     if (field.key in setOf("entries", "compact_cells", "exp_pages")) {

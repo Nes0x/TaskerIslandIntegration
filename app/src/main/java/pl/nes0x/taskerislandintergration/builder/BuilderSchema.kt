@@ -165,7 +165,7 @@ internal val GROUPS: List<BuilderGroup> = listOf(
     )),
     BuilderGroup(R.string.inline_buttons_b1d42693, VIEW, false, listOf(
         BuilderField("exp_buttons", R.string.inline_view_buttons_1f4ed7db, BuilderFieldType.BUTTONS),
-        BuilderField("exp_button_columns", R.string.inline_buttons_per_row_ac89fb42, BuilderFieldType.CHOICE, R.string.inline_defaults_to_2_on_brief_pages_2e7d66f2, listOf("1", "2", "3", "4")),
+        BuilderField("exp_button_columns", R.string.inline_buttons_per_row_ac89fb42, BuilderFieldType.CHOICE, options = listOf("1", "2", "3", "4")),
     )),
     BuilderGroup(R.string.inline_appearance_and_size_aecf0745, VIEW, false, listOf(
         BuilderField("exp_height", R.string.inline_height_dp_84464c55, BuilderFieldType.INT, R.string.inline_initial_view_height_80_640_d_b38c6afc),
