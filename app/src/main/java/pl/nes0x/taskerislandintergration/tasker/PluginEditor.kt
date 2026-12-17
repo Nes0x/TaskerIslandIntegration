@@ -163,9 +163,14 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
             if (rawKey != null) add(rawKey to "JSON")
         }
         fields.forEach { (key, label) ->
+            val characterLimit = if (key == "key") characterLimit("item", key) else null
+            val lengthError = characterLimit?.takeIf { values[key].orEmpty().length > it }
+                ?.let { context.getString(R.string.field_character_limit_error, it) }
             OutlinedTextField(values[key].orEmpty(), { state.setField(key, it) }, label = { Text(label) },
                 leadingIcon = { PluginIcon(if (key == rawKey) "json" else "key") },
-                minLines = if (key == rawKey) 5 else 1, singleLine = key != rawKey, modifier = Modifier.fillMaxWidth())
+                minLines = if (key == rawKey) 5 else 1, singleLine = key != rawKey,
+                supportingText = lengthError?.let { message -> { Text(message) } },
+                isError = lengthError != null, modifier = Modifier.fillMaxWidth())
         }
         if (rawKey != null) {
             if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)

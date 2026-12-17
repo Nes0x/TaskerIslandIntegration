@@ -17,6 +17,19 @@ internal class BuilderField(
 
 internal class BuilderGroup(val title: Int, val kinds: Set<String>, val startOpen: Boolean, val fields: List<BuilderField>)
 
+internal fun characterLimit(mode: String, fieldName: String): Int? = when (fieldName) {
+    "key" -> 40
+    "text", "text2" -> 32
+    "line_start", "line_end", "subtitle" -> 120
+    "trailing_text" -> 16
+    "title" -> when (mode) {
+        "brief" -> 32
+        "option" -> 48
+        else -> null
+    }
+    else -> null
+}
+
 internal val TONES = listOf("accent", "alert", "none")
 internal val ACTION_HELP = linkedMapOf(
     "callback" to R.string.inline_send_the_gesture_name_item_t_9d03939c,
