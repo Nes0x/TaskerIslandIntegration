@@ -46,75 +46,99 @@ object IslandBridge {
     fun revokeHost(context: Context, packageName: String) = session.revokeHost(context, packageName)
     fun briefPageShown(surfaceKey: String) = session.briefPageShown(surfaceKey)
     fun briefPageHidden(surfaceKey: String) = session.briefPageHidden(surfaceKey)
-    fun keepAlive(surfaceKey: String) = session.keepAlive(surfaceKey)
-    fun setTextInput(surfaceKey: String, active: Boolean) = session.setTextInput(surfaceKey, active)
-    fun resize(surfaceKey: String, heightPixels: Int) = session.resize(surfaceKey, heightPixels)
-    fun snapshot(surfaceKey: String, bitmap: Bitmap) = session.snapshot(surfaceKey, bitmap)
+    fun keepAlive(surfaceKey: String) { session.keepAlive(surfaceKey) }
+    fun setTextInput(surfaceKey: String, active: Boolean) { session.setTextInput(surfaceKey, active) }
+    fun resize(surfaceKey: String, heightPixels: Int) { session.resize(surfaceKey, heightPixels) }
+    fun snapshot(surfaceKey: String, bitmap: Bitmap) { session.snapshot(surfaceKey, bitmap) }
 
     fun handle(context: Context, input: IslandConfiguration) {
-        val command = IslandCommand.parse(context, input)
+        submit(context, IslandCommand.parse(context, input))
+    }
+
+    internal fun submit(context: Context, command: IslandCommand): CommandResult {
         val target = command.target
         val key = command.key
         applicationContext = context.applicationContext
         allowOpen = IslandStore.allowOpen(context)
-        note("→ ${command.action.wire.ifEmpty { "set" }} $target/$key")
-        when (command.action) {
+        val result = when (command.action) {
             Action.CLEAR -> {
                 val kinds = command.clearTargets
                 if ("brief" in kinds) session.closeActiveBrief()
+                val count = kinds.sumOf { IslandStore.load(context, it).size }
                 IslandStore.save(context, kinds.associateWith { emptyList() })
-                republish(context)
+                publish(context, emptySet()).copy(removed = count)
             }
             Action.REMOVE -> {
                 if (target == "brief") session.closeSurface(target, command.surfaceKey)
-                IslandStore.save(context, target, IslandStore.load(context, target).filterNot { it["key"] == key })
-                republish(context)
+                val entries = IslandStore.load(context, target)
+                val remaining = entries.filterNot { it["key"] == key }
+                IslandStore.save(context, target, remaining)
+                publish(context, emptySet()).copy(removed = entries.size - remaining.size)
             }
-            Action.EXPAND -> if (target == "item") session.expand(key)
+            Action.EXPAND, Action.PEEK -> {
+                val app = context.applicationContext
+                val item = IslandStore.load(app, "item").firstOrNull {
+                    it["key"] == key && IslandEntries.isLive(it, System.currentTimeMillis())
+                }
+                when {
+                    target != "item" -> CommandResult(Delivery.WRONG_TYPE)
+                    item == null -> CommandResult(Delivery.MISSING)
+                    command.action == Action.EXPAND -> CommandResult(
+                        if (item.hasExpanded()) session.expand(key) else Delivery.NO_VIEW)
+                    item.isDisabled("line_visible") -> CommandResult(Delivery.NO_LINE)
+                    else -> CommandResult(peek(key, command.input) {
+                        IslandStore.load(app, "item").any { it === item && IslandEntries.isLive(it, System.currentTimeMillis()) }
+                    })
+                }
+            }
             Action.COLLAPSE, Action.DISMISS ->
-                session.closeSurface(target, command.surfaceKey, command.action == Action.DISMISS)
-            Action.OPEN_APP -> if (allowOpen) session.openSurface(command.surfaceKey)
-                else note(context.getString(R.string.open_app_blocked))
-            Action.KEEP_ALIVE -> keepAlive(command.surfaceKey)
-            Action.PEEK -> if (target == "item") peek(key, command.input)
-            Action.REPUBLISH -> republish(context)
+                CommandResult(session.closeSurface(target, command.surfaceKey, command.action == Action.DISMISS))
+            Action.OPEN_APP -> CommandResult(if (allowOpen) session.openSurface(command.surfaceKey) else Delivery.BLOCKED)
+            Action.KEEP_ALIVE -> CommandResult(session.keepAlive(command.surfaceKey))
+            Action.REPUBLISH -> publish(context)
             Action.BATCH -> {
                 val updates = IslandEntries.batch(context, command.input, System.currentTimeMillis()) { IslandStore.load(context, it) }
                 IslandStore.save(context, updates)
-                republish(context)
+                publish(context, updates.keys).copy(saved = true)
             }
             Action.SET -> {
                 IslandEntries.validateKey(context, target, key)
                 upsert(context, target, key, command.input)
             }
         }
+        note("${command.action.wire.ifEmpty { "set" }} · $target/$key · ${result.message(context)}")
+        return result
     }
 
-    private fun peek(key: String, raw: IslandConfiguration, isCurrent: () -> Boolean = { true }) {
+    private fun peek(key: String, raw: IslandConfiguration, isCurrent: () -> Boolean = { true }): Dispatch {
         val duration = raw.stringValue("peek_ms").trim().toLongOrNull() ?: 5000L
         val durationMilliseconds = if (duration == 0L) 0L else duration.coerceIn(1000L, 8000L)
-        session.afterPublication(isCurrent) { peek(key, durationMilliseconds) }
+        return session.afterPublication(isCurrent) { peek(key, durationMilliseconds) }
     }
 
-    private fun upsert(context: Context, kind: String, key: String, raw: IslandConfiguration) {
+    private fun upsert(context: Context, kind: String, key: String, raw: IslandConfiguration): CommandResult {
         val entries = IslandEntries.upsert(IslandStore.load(context, kind), kind, key, raw, System.currentTimeMillis())
         val updated = entries.first()
         IslandStore.save(context, kind, entries)
-        republish(context)
-        if (kind == "item") {
-            val app = context.applicationContext
-            val stillCurrent = {
-                IslandEntries.isLive(updated, System.currentTimeMillis()) && IslandStore.load(app, kind).any { it === updated }
-            }
-            if (raw.booleanValue("expand") && updated.hasExpanded()) {
-                session.afterPublication(stillCurrent) { expand(key) }
-            } else if (raw.booleanValue("peek") && !raw.booleanValue("expand") && !updated.isDisabled("line_visible")) {
-                peek(key, raw, stillCurrent)
-            }
+        val result = publish(context, setOf(kind), key).copy(saved = true)
+        if (kind != "item" || result.dispatch.delivery != Delivery.SENT) return result
+        val app = context.applicationContext
+        val stillCurrent = {
+            IslandEntries.isLive(updated, System.currentTimeMillis()) && IslandStore.load(app, kind).any { it === updated }
         }
+        val followUp = when {
+            raw.booleanValue("expand") -> if (updated.hasExpanded()) session.afterPublication(stillCurrent) { expand(key) }
+                else Dispatch(Delivery.NO_VIEW)
+            raw.booleanValue("peek") -> if (updated.isDisabled("line_visible")) Dispatch(Delivery.NO_LINE)
+                else peek(key, raw, stillCurrent)
+            else -> null
+        }
+        return result.copy(followUp = followUp)
     }
 
-    fun republish(context: Context) {
+    fun republish(context: Context) { publish(context) }
+
+    private fun publish(context: Context, affected: Set<String> = IslandEntries.kinds, key: String? = null): CommandResult {
         applicationContext = context.applicationContext
         allowOpen = IslandStore.allowOpen(context)
         val now = System.currentTimeMillis()
@@ -127,11 +151,16 @@ object IslandBridge {
         }
         version++
 
-        session.publishEntries(live, allowOpen)
+        val audioSkipped = connected && "attach" in affected && live.getValue("attach").isNotEmpty() &&
+            previewHostInfo?.supportsAttachments != true
+        val extensionsSkipped = connected && "item" in affected && !essentials.extended &&
+            live.getValue("item").any { (key == null || it["key"] == key) && it.keys.any(extendedFields::contains) }
+        val delivery = session.publishEntries(live, allowOpen)
         PluginProtocol.refreshStates(context)
         publication.expired.forEach { (kind, configuration) ->
             performGestureActions(context, configuration.surfaceKey(kind), kind, configuration.stringValue("key"), "expire", configuration.stringValue("on_expire"), data = configuration.stringValue("data"))
         }
+        return CommandResult(Dispatch(delivery), audioSkipped = audioSkipped, extensionsSkipped = extensionsSkipped)
     }
 
     fun surfaceConfiguration(surfaceKey: String): Pair<String, IslandConfiguration>? {

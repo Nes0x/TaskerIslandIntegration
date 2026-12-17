@@ -51,7 +51,7 @@ class MainActivity : ComponentActivity() {
             var theme by remember { mutableStateOf(IslandStore.theme(this)) }
             IslandTheme(theme) {
                 Surface {
-                    ApplicationScreen(theme, builder.state) {
+                    ApplicationScreen(theme, builder.state, intent.getBooleanExtra(OPEN_INTEGRATION, false)) {
                         theme = it
                         IslandStore.setTheme(this, it)
                     }
@@ -63,8 +63,8 @@ class MainActivity : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ApplicationScreen(theme: AppTheme, builder: BuilderState, onThemeChange: (AppTheme) -> Unit) {
-    var tab by rememberSaveable { mutableIntStateOf(0) }
+private fun ApplicationScreen(theme: AppTheme, builder: BuilderState, openIntegration: Boolean, onThemeChange: (AppTheme) -> Unit) {
+    var tab by rememberSaveable { mutableIntStateOf(if (openIntegration) 2 else 0) }
     val destinations = listOf(R.string.main_tab_island, R.string.main_tab_builder, R.string.main_tab_settings)
     BackHandler(enabled = tab == 1 && builder.step == 0) { tab = 0 }
     Scaffold(
@@ -95,7 +95,7 @@ private fun ApplicationScreen(theme: AppTheme, builder: BuilderState, onThemeCha
                     }
                     Box(Modifier.weight(1f)) { BuilderScreen(builder) }
                 }
-                2 -> SettingsScreen(theme, onThemeChange)
+                2 -> SettingsScreen(theme, openIntegration, onThemeChange)
             }
         }
     }
@@ -140,7 +140,7 @@ private fun IslandScreen(onCreate: () -> Unit) {
     val items = remember(version) {
         IslandEntries.kinds.flatMap { kind -> IslandStore.load(context, kind).map { kind to it } }
     }
-    var confirmClear by remember { mutableStateOf(false) }
+    var pending by remember { mutableStateOf<IslandConfiguration?>(null) }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -155,8 +155,10 @@ private fun IslandScreen(onCreate: () -> Unit) {
                     style = MaterialTheme.typography.titleLarge,
                 )
                 HostWarning()
-                if (!IslandBridge.connected && IslandBridge.essentials.publisher != Publisher.ABSENT) {
-                    Text(stringResource(R.string.main_essentials_setup))
+                val connection = currentConnection()
+                if (connection != Connection.CONNECTED) {
+                    Text(connection.instructions(context))
+                    EssentialsButton()
                 }
             }
         }
@@ -183,44 +185,32 @@ private fun IslandScreen(onCreate: () -> Unit) {
                         },
                         trailingContent = {
                             TextButton(onClick = {
-                                IslandBridge.handle(context, mapOf("action" to "remove", "kind" to kind, "key" to item.stringValue("key")))
+                                pending = mapOf("action" to "remove", "kind" to kind, "key" to item.stringValue("key"))
                             }) { Text(stringResource(R.string.main_remove)) }
                         },
                     )
+                    if (IslandBridge.connected) VisibilityHelp(kind, item)
                     HorizontalDivider()
                 }
             }
         }
-        if (items.isNotEmpty()) TextButton(onClick = { confirmClear = true }) { Text(stringResource(R.string.main_remove_all_items)) }
+        if (items.isNotEmpty()) TextButton(onClick = { pending = mapOf("action" to "clear") }) { Text(stringResource(R.string.main_remove_all_items)) }
     }
-    if (confirmClear) {
-        AlertDialog(
-            onDismissRequest = { confirmClear = false },
-            title = { Text(stringResource(R.string.main_delete_items_title)) },
-            text = { Text(stringResource(R.string.main_delete_items_body)) },
-            dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.main_cancel)) } },
-            confirmButton = {
-                Button(onClick = {
-                    confirmClear = false
-                    IslandBridge.handle(context, mapOf("action" to "clear"))
-                }) { Text(stringResource(R.string.main_remove_all)) }
-            },
-        )
-    }
+    pending?.let { CommandDialog(it) { pending = null } }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
+private fun SettingsScreen(theme: AppTheme, openIntegration: Boolean, onThemeChange: (AppTheme) -> Unit) {
     val context = LocalContext.current
     var savedToken by remember { mutableStateOf(IslandStore.token(context)) }
     var tokenChange by remember { mutableStateOf<String?>(null) }
-    var confirmTest by remember { mutableStateOf(false) }
+    var pending by remember { mutableStateOf<IslandConfiguration?>(null) }
     var allowOpen by remember { mutableStateOf(IslandStore.allowOpen(context)) }
     var allowUnauthenticated by remember { mutableStateOf(IslandStore.allowUnauthenticatedAccess(context)) }
     var json by rememberSaveable { mutableStateOf("") }
     var status by rememberSaveable { mutableStateOf("") }
-    var section by rememberSaveable { mutableStateOf<String?>(null) }
+    var section by rememberSaveable { mutableStateOf(if (openIntegration) "api" else null) }
     BackHandler(enabled = section != null) { section = null }
     val sections = listOf(
         Triple("appearance", stringResource(R.string.main_appearance), stringResource(R.string.main_appearance_summary)),
@@ -307,14 +297,11 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
         if (section == "host") HostAccessPanel()
         if (section == "diagnostics") ExpandablePanel(stringResource(R.string.main_manual_json_test), initiallyExpanded = true) {
             OutlinedTextField(json, { json = it; status = "" }, label = { Text(stringResource(R.string.main_paste_configuration)) }, minLines = 3, maxLines = 8, modifier = Modifier.fillMaxWidth())
-            Button(enabled = json.isNotBlank(), onClick = { confirmTest = true }) { Text(stringResource(R.string.main_send_test)) }
-            if (confirmTest) ConfirmTest(onDismiss = { confirmTest = false }) {
-                confirmTest = false
-                status = runCatching {
-                    IslandBridge.handle(context, parseConfiguration(context, json.trim().removePrefix("json:")))
-                    context.getString(if (IslandBridge.connected) R.string.main_sent_to_essentials else R.string.main_essentials_disconnected)
-                }.getOrElse { context.getString(R.string.main_configuration_error, it.message.orEmpty()) }
-            }
+            Button(enabled = json.isNotBlank(), onClick = {
+                pending = runCatching { parseConfiguration(context, json.trim().removePrefix("json:")) - "token" }.getOrNull()
+                status = if (pending == null) context.getString(R.string.review_json) else ""
+            }) { Text(stringResource(R.string.review_test)) }
+            pending?.let { CommandDialog(it) { pending = null } }
             if (status.isNotEmpty()) Text(status, style = MaterialTheme.typography.bodySmall)
         }
         if (section == "diagnostics") ExpandablePanel(stringResource(R.string.main_event_log)) {
@@ -338,10 +325,8 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
 
 @Composable
 private fun HostWarning() {
-    val host = IslandBridge.essentials
-    if (host.publisher == Publisher.UNKNOWN || host.publisher == Publisher.ABSENT) {
-        Text(stringResource(if (host.publisher == Publisher.UNKNOWN) R.string.essentials_unknown_publisher
-            else R.string.essentials_not_found), color = MaterialTheme.colorScheme.error)
+    if (IslandBridge.essentials.publisher == Publisher.UNKNOWN) {
+        Text(stringResource(R.string.essentials_unknown_publisher), color = MaterialTheme.colorScheme.error)
     }
 }
 
@@ -366,9 +351,9 @@ private fun HostAccessPanel() {
             Text(stringResource(if (info.supportsAttachments) R.string.main_host_supports_attachments else R.string.main_host_no_attachments),
                 style = MaterialTheme.typography.bodySmall)
         }
-        if (grants.isEmpty() && IslandBridge.essentials.publisher != Publisher.ABSENT) {
-            Text(stringResource(R.string.main_approve_host), style = MaterialTheme.typography.bodySmall)
-        }
+        val connection = currentConnection()
+        if (connection != Connection.CONNECTED) Text(connection.instructions(context))
+        EssentialsButton()
         grants.forEach { (packageName, fingerprint) ->
             FieldTitle(packageName, context.getString(R.string.signature_detail, fingerprint))
             OutlinedButton(onClick = { revokePackage = packageName }) { Text(stringResource(R.string.main_revoke_access)) }

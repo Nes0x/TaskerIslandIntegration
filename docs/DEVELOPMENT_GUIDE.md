@@ -66,6 +66,12 @@ host identities. BuilderIntegrationTest covers persistence and Tasker. BuilderUi
 locked editor, clipboard and small-screen page controls. BriefInteractionTest sends both transports
 through a test Binder host and checks the resulting profile variables. Robolectric uses API 34.
 
+### First use and command feedback
+
+A first-time user can start a draft without Essentials. The home screen distinguishes a missing installation, outstanding approval, unverifiable approval and a disconnected session. None of these states identifies a specific missing Android permission. Review shows whether a test adds, replaces or removes entries. The result separates the local change from the request to Essentials. The remaining uncertainty is whether and why the host displayed it. See [delivery and SDK limits](../DOCS.md#delivery-and-sdk-limits).
+
+Check FeedbackTest for conflicts, replacement scope and settings links, EnglishUiTest for offline review, MaterialUiTest for cancelling a clear, BriefInteractionTest for transport errors and cancellation, and PluginProtocolTest for Tasker outputs. On a device, also return from each settings shortcut, reconnect, check the current list and verify that a missed one-time request is never replayed.
+
 ### Device test matrix
 
 Repeat for the app and matching plugin blocks. Test original Essentials, verified Nes0x code 76+,

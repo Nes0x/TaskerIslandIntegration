@@ -183,11 +183,42 @@ internal fun BuilderState.warnings(context: Context, allowOpen: Boolean, rules: 
     val warnings = mutableListOf<String>()
     fun fieldLabel(key: String) = rules.fields[key]?.label?.let(context::getString)
         ?: if (key == "button") context.getString(R.string.inline_buttons_b1d42693) else key
-    val inactive = rules.inputKeys - payload.keys
-    if (inactive.isNotEmpty()) warnings += context.getString(R.string.inline_inactive_103a54ac) + " · " + inactive.joinToString(transform = ::fieldLabel)
+    val inactive = rules.inputKeys - payload.keys - "token"
+    fun off(key: String) = values[key]?.trim().equals("false", true)
+    fun on(key: String) = values.booleanValue(key)
+    if (mode == "item") {
+        if (off("compact_visible")) warnings.add(if (off("line_visible") && !rules.surface)
+            context.getString(R.string.warn_both_hidden)
+            else context.getString(R.string.warn_hidden))
+        if ("expand" in inactive && on("expand")) warnings.add(Delivery.NO_VIEW.message(context))
+        if ("peek" in inactive && on("peek")) warnings.add(if (off("line_visible")) Delivery.NO_LINE.message(context)
+            else context.getString(R.string.warn_expand_priority))
+        if ("text2" in inactive && !off("compact_visible") && "compact_cells" !in payload)
+            warnings.add(context.getString(R.string.warn_slots))
+        if ("compact_cells" in payload && inactive.any { it in setOf("text","text2","emoji","icon_b64") })
+            warnings.add(context.getString(R.string.warn_cells))
+        if (off("expanded") && inactive.any { it != "expand" && surfaceField(it) })
+            warnings.add(context.getString(R.string.warn_expanded))
+        if ("on_timeout" in inactive && payload.integerOrNull("expanded_timeout_s") == 0)
+            warnings.add(context.getString(R.string.warn_timer))
+        if ("on_dismiss" in inactive) warnings.add(context.getString(R.string.warn_swipe))
+        if ("long_press" in payload) warnings.add(context.getString(R.string.warn_long_press))
+        if (payload.keys.any { it == "text_tone" || it == "text2_tone" })
+            warnings.add(context.getString(R.string.warn_tone))
+    }
+    if (mode == "brief") {
+        if (!payload.hasBriefPage() && inactive.any(::surfaceField))
+            warnings.add(context.getString(R.string.warn_page))
+    }
+    if (inactive.any { it in setOf("emoji","line_emoji","trailing_emoji") && it.replace("emoji","icon_b64") in payload })
+        warnings.add(context.getString(R.string.warn_emoji))
+    if ("on_expire" in inactive) warnings.add(context.getString(R.string.warn_expire))
+    if (rules.surface && "on_page" in inactive) warnings.add(context.getString(R.string.warn_pages))
+    if (rules.surface && inactive.any { it in setOf("input_action","input_clear","exp_input_button") })
+        warnings.add(context.getString(R.string.warn_input))
     val dynamic = payload.filterValues { it.dynamic() }.keys
     if (dynamic.isNotEmpty()) warnings += context.getString(R.string.inline_conditional_on_tasker_variab_a56aa58f) + " · " + dynamic.joinToString(transform = ::fieldLabel)
-    if ("priority" in payload || "priority_override" in payload) warnings += context.getString(R.string.inline_order_11_100_92661a95)
+    if ("priority" in inactive && "priority_override" in payload) warnings += context.getString(R.string.warn_priority)
     if (mode == "brief" && payload.hasBriefPage() && Gestures.tokens(payload.briefTap(), true).any { it in setOf("remove","clear","dismiss","collapse") } &&
         !(payload.briefTap().contains("collapse", true) && buttons.isNotEmpty()))
         warnings += context.getString(R.string.inline_this_action_closes_the_page_8835fa87)
@@ -203,6 +234,7 @@ internal fun BuilderState.warnings(context: Context, allowOpen: Boolean, rules: 
     if ("exp_buttons" in payload) buttons.forEach { checkActions("button", it.actions) }
     if (mode == "action") {
         if (payload["action"].isNullOrBlank()) return warnings
+        if (!allowOpen && requestsAppOpening(payload)) warnings += Delivery.BLOCKED.message(context)
         if (payload["action"] == "batch") {
             if (!payload.stringValue("entries").dynamic() && runCatching { IslandEntries.batch(context, payload, 0) { emptyList() } }.isFailure)
                 warnings += context.getString(R.string.inline_entries_must_contain_1_to_23_5c6b8cb5)
@@ -252,10 +284,15 @@ internal fun BuilderState.warnings(context: Context, allowOpen: Boolean, rules: 
     if (payload.booleanValue("dismissible") && "remove" !in Gestures.tokens(payload.stringValue("on_dismiss"), allowOpen)) {
         warnings += context.getString(R.string.inline_dismissible_swiping_keeps_th_d040e6d7)
     }
-    if (mode == "attach") warnings += context.getString(R.string.inline_the_host_shows_one_attachmen_01a6e5f6)
-    if (mode == "brief" && payload["page"]?.lowercase() == "false") warnings += context.getString(R.string.inline_page_false_disables_card_tap_67e3b831)
-    val actionFields = GROUPS.flatMap { it.fields }.filter { it.type == BuilderFieldType.GESTURE }.map { payload.stringValue(it.key) }
-    if (!allowOpen && (actionFields + buttons.map { it.actions }).any { "open_app" in Gestures.tokens(it, true) })
+    if (!allowOpen && requestsAppOpening(payload))
         warnings += context.getString(R.string.inline_open_app_falls_back_to_callb_cbf1e6f1)
     return warnings.distinct()
+}
+
+internal fun BuilderState.requestsAppOpening(payload: IslandConfiguration): Boolean {
+    if (mode == "action") return payload["action"] == "open_app"
+    val gestures = GROUPS.flatMap { it.fields }.filter { it.type == BuilderFieldType.GESTURE }
+        .map { payload.stringValue(it.key) }
+    val buttonActions = if ("exp_buttons" in payload) buttons.map { it.actions } else emptyList()
+    return (gestures + buttonActions).any { "open_app" in Gestures.tokens(it, true) }
 }

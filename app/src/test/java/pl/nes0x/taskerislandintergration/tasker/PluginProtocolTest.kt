@@ -37,6 +37,15 @@ class PluginProtocolTest {
         runBlock(TaskerBlock.Clear)
     }
 
+    @Test fun offlineActionReportsLocalAcceptanceSeparatelyFromDelivery() {
+        val result = runBlock(TaskerBlock.Pill, "key" to "offline", "text" to "private")!!
+        assertEquals("offline", result.getString("%ti_delivery"))
+        assertTrue(result.getString("%ti_feedback")!!.contains(Delivery.OFFLINE.message(application)))
+        assertFalse(result.getString("%ti_feedback")!!.contains("private"))
+        assertEquals("true", runBlock(TaskerBlock.Active, "key" to "offline")!!.getString("%ti_active"))
+        assertEquals("no_view", runBlock(TaskerBlock.Expand, "key" to "offline")!!.getString("%ti_delivery"))
+    }
+
     @Test fun allBlocksRoundTripAndHaveAnEditor() {
         for (block in TaskerBlock.entries) {
             assertTrue(PluginEditor::class.java.isAssignableFrom(Class.forName(block.activity)))

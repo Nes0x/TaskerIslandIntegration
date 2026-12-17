@@ -26,8 +26,6 @@
     <string name="host_connected">Host connected</string>
     <string name="host_disconnected">Host disconnected</string>
     <string name="host_access_revoked">Access revoked: %1$s</string>
-    <string name="host_update_not_received">Essentials did not receive the update.</string>
-    <string name="open_app_blocked">✕ open_app blocked</string>
     <string name="updates_heading">Installed version %1$s</string>
     <string name="updates_description">Check GitHub daily and notify me about new stable releases.</string>
     <string name="updates_notification_switch">Check daily and notify me</string>
@@ -65,13 +63,9 @@
     <string name="main_back_to_island">Back to island</string>
     <string name="main_essentials_connected">Essentials connected</string>
     <string name="main_connect_essentials">Connect to Essentials</string>
-    <string name="main_essentials_setup">In Essentials, open Island → Island apps, enable Tasker Island Integration and approve access.</string>
     <string name="main_saved_items_empty">Items appear here when you send them from the builder or Tasker.</string>
     <string name="main_remove">Remove</string>
     <string name="main_remove_all_items">Remove all items</string>
-    <string name="main_delete_items_title">Delete saved items?</string>
-    <string name="main_delete_items_body">This removes all Tasker Island Integration pills, Brief cards, attachments and switches.</string>
-    <string name="main_remove_all">Remove all</string>
     <string name="main_appearance">Appearance</string>
     <string name="main_appearance_summary">Light, dark or system theme</string>
     <string name="main_host">Essentials connection</string>
@@ -95,18 +89,14 @@
     <string name="main_open_app_note">When off, a gesture set to open the app sends an event to Tasker instead.</string>
     <string name="main_manual_json_test">Manual JSON test</string>
     <string name="main_paste_configuration">Paste configuration</string>
-    <string name="main_sent_to_essentials">Sent to Essentials.</string>
-    <string name="main_essentials_disconnected">Essentials is disconnected.</string>
     <string name="main_configuration_error">Configuration error: %1$s</string>
-    <string name="main_send_test">Send test</string>
     <string name="main_event_log">Event log</string>
     <string name="main_no_events">No events.</string>
     <string name="main_gpl_notice">No warranty. You may redistribute and modify this program under GPLv3.</string>
     <string name="main_no_active_connection">No active connection.</string>
     <string name="main_connected_schema">Connected to Essentials · SDK %1$s</string>
     <string name="main_host_supports_attachments">Audio attachments available.</string>
-    <string name="main_host_no_attachments">This version of Essentials does not support audio attachments.</string>
-    <string name="main_approve_host">Approve Tasker Island Integration in the Essentials island app list.</string>
+    <string name="main_host_no_attachments">Essentials does not report audio attachment support.</string>
     <string name="main_revoke_access">Revoke access</string>
     <string name="main_revoke_title">Revoke Essentials access?</string>
     <string name="main_revoke_body">Tasker Island Integration content will disappear from the island. To restore access, enable Tasker Island Integration in Essentials again and approve the connection.</string>
@@ -143,7 +133,7 @@
         <item quantity="one">%1$d saved item</item>
         <item quantity="other">%1$d saved items</item>
     </plurals>
-    <string name="invalid_tasker_token">Invalid Tasker token.</string>
+    <string name="invalid_tasker_token">Access denied. Open this block in Tasker and save it again.</string>
     <string name="invalid_configuration">Invalid configuration</string>
     <string name="send_invalid_json">SEND rejected: invalid JSON.</string>
     <string name="send_rejected">SEND rejected: %1$s</string>
@@ -447,14 +437,9 @@
     <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Copy for Tasker</string>
     <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Tasker Extra copied.</string>
     <string name="inline_json_copied_4e2e2521" formatted="false">JSON copied.</string>
-    <string name="inline_sent_to_essentials_3affa083" formatted="false">Sent to Essentials.</string>
-    <string name="inline_saved_the_item_will_appear_w_2801a4af" formatted="false">Saved. The item will appear when Essentials connects.</string>
-    <string name="inline_essentials_is_disconnected_8c6325c5" formatted="false">Essentials is disconnected.</string>
-    <string name="inline_error_1_s_68a9ad92">Error: %1$s</string>
     <string name="inline_back_bd6aff21" formatted="false">Back</string>
     <string name="inline_step_1_s_of_2_s_3_s_fcf6c614">Step %1$s of %2$s · %3$s</string>
-    <string name="inline_audio_attachment_support_is_0f6d03ef" formatted="false">Audio attachment support is unconfirmed.</string>
-    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Export and test skip unsupported fields. The original values remain in the form.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Export and test skip settings that require Essentials by Nes0x (22.1-beta.3 or later). Your draft keeps them.</string>
     <string name="inline_unsupported_fields_8f387403" formatted="false">Unsupported fields</string>
     <string name="inline_correct_json_03f12043" formatted="false">Correct JSON</string>
     <string name="inline_skip_these_fields_46bfbaba" formatted="false">Skip these fields</string>
@@ -465,9 +450,7 @@
     <string name="inline_cancel_369629f8" formatted="false">Cancel</string>
     <string name="inline_invalid_json_959b6058" formatted="false">Invalid JSON</string>
     <string name="inline_clear_the_form_a14da88f" formatted="false">Clear the form?</string>
-    <string name="inline_run_in_essentials_b2510276" formatted="false">Apply changes to the island?</string>
     <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">This will discard the values entered in the builder.</string>
-    <string name="inline_this_live_test_can_replace_o_9a12ad06" formatted="false">This test changes the island. It can replace or delete saved items and trigger actions. Clearing all types removes every saved item.</string>
     <string name="inline_clear_7c4091b8" formatted="false">Clear</string>
     <string name="inline_what_would_you_like_to_creat_0fafd524" formatted="false">What would you like to create?</string>
     <string name="inline_fields_accept_tasker_variabl_9c6e5bab" formatted="false">Fields accept Tasker variables such as %BATT.</string>
@@ -479,7 +462,6 @@
     <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Include Nes0x features</string>
     <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">Advanced card tap actions</string>
     <string name="inline_view_preview_29c42fe5" formatted="false">View preview</string>
-    <string name="inline_send_test_to_island_4b1a8dbd" formatted="false">Send test to island</string>
     <string name="inline_warnings_1_s_ccf2942d">Warnings (%1$s)</string>
     <string name="inline_events_sent_to_tasker_48afbac4" formatted="false">Events sent to Tasker</string>
     <string name="inline_tasker_plugin_3f4a6469" formatted="false">Tasker plugin</string>
@@ -515,9 +497,7 @@
     <string name="inline_input_value_entered_text_653cec3f" formatted="false">input: %value = entered text</string>
     <string name="inline_empty_cbd61297" formatted="false">(empty)</string>
     <string name="inline_page_value_page_number_5ecf6eb0" formatted="false">page · %value = page number</string>
-    <string name="inline_inactive_103a54ac" formatted="false">Skipped settings</string>
     <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker supplies these values</string>
-    <string name="inline_order_11_100_92661a95" formatted="false">Lower numbers have priority (11–100). A temporary priority overrides the order in Essentials.</string>
     <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">This action closes the page as soon as it opens.</string>
     <string name="inline_no_effect_a38d35e3" formatted="false">No effect</string>
     <string name="inline_review_action_order_58d95e93" formatted="false">Review action order</string>
@@ -542,8 +522,6 @@
     <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Add 1 to 8 pages with content.</string>
     <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Reduce the image size. The message limit is about 1 MB.</string>
     <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Swiping closes the view but keeps the item saved. Add Remove item to delete it.</string>
-    <string name="inline_the_host_shows_one_attachmen_01a6e5f6" formatted="false">A new audio attachment replaces the previous one.</string>
-    <string name="inline_page_false_disables_card_tap_67e3b831" formatted="false">This card only shows information. Tapping it will not notify Tasker.</string>
     <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Opening the app is off in Settings. The gesture will notify Tasker instead.</string>
     <string name="inline_file_too_large_dc04ba32" formatted="false">File too large</string>
     <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">Export excludes the token. Import applies your edits.</string>
@@ -645,4 +623,84 @@
     <string name="edit_list_text">Edit as text</string>
     <string name="json_or_variable">JSON or Tasker variable</string>
     <string name="list_variable">%1$s from a variable</string>
+    <string name="variable_delivery_description">Delivery status when the command was processed</string>
+    <string name="variable_feedback_description">Summary of local changes, delivery and skipped options</string>
+    <string name="delivery_sent">Sent to Essentials. Execution is unconfirmed.</string>
+    <string name="delivery_offline">Not sent. Essentials is disconnected.</string>
+    <string name="delivery_pending">Waiting to send the request.</string>
+    <string name="delivery_cancelled">Not sent. The entry or connection changed. Try again.</string>
+    <string name="delivery_failed">Connection error. Delivery is uncertain. Check Essentials.</string>
+    <string name="delivery_blocked">Opening the app is disabled. Enable it in integration settings.</string>
+    <string name="delivery_wrong_type">This command does not apply to this type. Choose a pill.</string>
+    <string name="delivery_brief_inactive">This Brief page is not open. Open the card and try again.</string>
+    <string name="delivery_missing">No matching pill. Check the ID or save the pill first.</string>
+    <string name="delivery_no_line">The line is off. Turn on “Show line” in the pill options.</string>
+    <string name="delivery_no_view">This pill has no expanded view. Enable it in Options and add content.</string>
+    <string name="delivery_saved">Saved in the app.</string>
+    <string name="delivery_no_match">No matching entries to remove.</string>
+    <string name="delivery_removed">Removed from the app (%1$d).</string>
+    <string name="delivery_resync">The app will resend the current list when it connects.</string>
+    <string name="delivery_follow_up">Follow-up request</string>
+    <string name="delivery_no_audio">Audio attachment skipped. The connected Essentials app does not report attachment support. Check for an Essentials update.</string>
+    <string name="delivery_no_extensions">Custom timer or swipe actions were omitted. They require Essentials by Nes0x (22.1-beta.3 or later).</string>
+    <string name="connection_approval">Access has not been granted. In Essentials, go to Island → Island apps, enable Tasker Island Integration and approve access.</string>
+    <string name="connection_verify">The saved approval could not be verified. Check where Essentials came from. If you trust it, approve access again under Island apps.</string>
+    <string name="connection_disconnected">Access is approved, but Essentials is disconnected. Check Island permissions and make sure the integration is enabled under Island apps.</string>
+    <string name="essentials_github">Essentials on GitHub</string>
+    <string name="settings_brief">Brief settings</string>
+    <string name="settings_attach">Attachment settings</string>
+    <string name="settings_island">Island settings</string>
+    <string name="settings_failed">Could not open settings. Open Essentials and select Island.</string>
+    <string name="help_brief">Look for the card in Brief. Check that Brief is on and there is room on the list.</string>
+    <string name="help_option">Find the switch in Essentials under Island → Island apps → Tasker Island Integration.</string>
+    <string name="help_attach">Expand the player and check attachment settings for Island and this integration. Without a track title, matching attachments take priority.</string>
+    <string name="help_track">Expand the player while the selected track plays. Check the title and attachment settings for Island and this integration.</string>
+    <string name="help_pill">Under Island apps, check visibility, lock screen and home screen restrictions, and pill order.</string>
+    <string name="help_missing">Can’t see the item?</string>
+    <string name="help_hidden">The pill is hidden. Enable “Show pill” in the builder and send again.</string>
+    <string name="help_page">Enable the card page in Options to use buttons.</string>
+    <string name="help_unsupported">Essentials does not report attachment support. Check for an Essentials update.</string>
+    <string name="help_view">If content is missing after opening, check the integration’s custom view permission in Essentials.</string>
+    <string name="impact_batch">This list changes saved items. Matching IDs in the same group update the same entry.</string>
+    <string name="impact_new">You’ll add an item.</string>
+    <string name="impact_merge">You’ll update only the fields you supplied.</string>
+    <string name="impact_replace">You’ll replace the saved item with this ID.</string>
+    <string name="impact_lost">To make room, the app will remove</string>
+    <string name="impact_expand">After sending, the app will request expansion.</string>
+    <string name="impact_peek">After sending, the app will request the line.</string>
+    <string name="impact_expiry">Removal in</string>
+    <string name="impact_remove">Entries to remove from the app and its list for Essentials — %1$d. Projects and Tasker profiles will be kept.</string>
+    <string name="impact_resend">The app will send its current list to Essentials.</string>
+    <string name="impact_open">Ask Essentials to open Tasker Island Integration.</string>
+    <string name="impact_line">Request a brief look at the line. Wait 10 seconds between attempts.</string>
+    <string name="impact_view">Request the expanded view. Wait 30 seconds between attempts.</string>
+    <string name="review_check">Check the configuration</string>
+    <string name="review_invalid">Not sent. Check the type, ID and field values.</string>
+    <string name="review_details">Details</string>
+    <string name="review_failed">Could not finish. Check saved items before trying again.</string>
+    <string name="review_offline">Only the local list changes now. On connection the app sends the current list without follow-up commands.</string>
+    <string name="help_no_effect">Nothing happened?</string>
+    <string name="help_open">Check the permission to open apps from Island in Essentials.</string>
+    <string name="help_expand">Wait 30 seconds and check custom view access in Essentials.</string>
+    <string name="help_peek">Wait 10 seconds and check visibility in Essentials.</string>
+    <string name="review_save">Save in app</string>
+    <string name="review_send">Send command</string>
+    <string name="warn_both_hidden">Both pill and line are hidden. Enable at least one in Options.</string>
+    <string name="warn_hidden">The pill is hidden. Enable “Show pill” to see it by the camera.</string>
+    <string name="warn_expand_priority">Expansion takes priority. Turn off expansion after sending to show the line.</string>
+    <string name="warn_slots">The icon and first text fill both slots. Remove one to show the second text.</string>
+    <string name="warn_cells">Custom cells replace the standard pill text and icon. Remove the cells to restore them.</string>
+    <string name="warn_expanded">Expanded content will be skipped. Enable the expanded view to use it.</string>
+    <string name="warn_timer">Zero disables the timer. Enter a duration to run the timeout action.</string>
+    <string name="warn_swipe">Allow swipe dismissal to use its action.</string>
+    <string name="warn_long_press">A long press action set in Essentials takes priority.</string>
+    <string name="warn_tone">Essentials may use its own pill text color.</string>
+    <string name="warn_page">The card page is off. Enable it to use buttons, content and tap actions.</string>
+    <string name="warn_emoji">The image replaces the emoji. Remove the image to use the emoji.</string>
+    <string name="warn_expire">Set an expiry time to use the expiry action.</string>
+    <string name="warn_pages">Add at least two pages to use the page change action.</string>
+    <string name="warn_input">Enter a text input hint to enable typing.</string>
+    <string name="review_test">Review test</string>
+    <string name="review_json">Could not read the configuration. Check the JSON format.</string>
+    <string name="warn_priority">The custom order overrides priority. Clear the custom order to use priority.</string>
 </resources>

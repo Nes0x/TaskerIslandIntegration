@@ -72,7 +72,11 @@ internal class HostSession(
         main.post(::clearConnection)
     }
 
+    private val pending = mutableSetOf<Dispatch>()
+
     private fun resetRequests() {
+        pending.forEach { it.delivery = Delivery.CANCELLED }
+        pending.clear()
         host?.let { main.removeCallbacksAndMessages(it) }
         activeBriefPage = null
         HostLaunchActivity.cancelOpen()
@@ -98,17 +102,25 @@ internal class HostSession(
         note(context.getString(R.string.host_access_revoked, packageName))
     }
 
-    private inline fun sendToHost(action: IslandHostHandle.() -> Unit) {
-        val handle = host ?: return
-        try {
+    private inline fun sendToHost(action: IslandHostHandle.() -> Unit): Delivery {
+        val handle = host ?: return Delivery.OFFLINE
+        return try {
             handle.action()
+            Delivery.SENT
         } catch (_: DeadObjectException) {
             clearConnection()
+            Delivery.FAILED
         } catch (_: RemoteException) {
-            appContext?.getString(R.string.host_update_not_received)?.let { message ->
-                if (lastMessage() != message) note(message)
-            }
+            transmissionFailed()
+        } catch (_: SecurityException) {
+            transmissionFailed()
         }
+    }
+
+    private fun transmissionFailed(): Delivery {
+        val message = appContext?.let { Delivery.FAILED.message(it) } ?: return Delivery.FAILED
+        if (lastMessage() != message) note(message)
+        return Delivery.FAILED
     }
 
     fun briefPageShown(surfaceKey: String) { activeBriefPage = surfaceKey }
@@ -117,19 +129,19 @@ internal class HostSession(
         if (activeBriefPage == surfaceKey) activeBriefPage = null
     }
 
-    fun closeSurface(kind: String, surfaceKey: String, dismiss: Boolean = false) {
-        sendToHost {
-            when (kind) {
-                // OPEN_APP also closes built-in Brief. HostLaunchActivity consumes this
-                // without showing the app unless openSurface explicitly enabled a launch.
-                "brief" -> if (activeBriefPage == surfaceKey) openApp(surfaceKey)
-                "item" -> if (dismiss) dismiss(surfaceKey) else collapse(surfaceKey)
-            }
+    fun closeSurface(kind: String, surfaceKey: String, dismiss: Boolean = false): Delivery {
+        if (!connected) return Delivery.OFFLINE
+        return when (kind) {
+            // The windowless entry point closes Brief without launching the app UI.
+            "brief" -> if (activeBriefPage == surfaceKey) sendToHost { openApp(surfaceKey) }
+                else Delivery.BRIEF_INACTIVE
+            "item" -> sendToHost { if (dismiss) dismiss(surfaceKey) else collapse(surfaceKey) }
+            else -> Delivery.WRONG_TYPE
         }
     }
 
-    fun openSurface(surfaceKey: String) {
-        sendToHost {
+    fun openSurface(surfaceKey: String): Delivery {
+        return sendToHost {
             // The activity runs on this same main thread. Arm it only after Binder accepts the request.
             openApp(surfaceKey)
             HostLaunchActivity.allowNextOpen()
@@ -142,15 +154,19 @@ internal class HostSession(
 
     fun expand(key: String) = sendToHost { expand(key) }
 
-    fun afterPublication(isCurrent: () -> Boolean, request: IslandHostHandle.() -> Unit) {
-        val handle = host ?: return
+    fun afterPublication(isCurrent: () -> Boolean, request: IslandHostHandle.() -> Unit): Dispatch {
+        val handle = host ?: return Dispatch(Delivery.OFFLINE)
+        val dispatch = Dispatch(Delivery.PENDING)
+        pending.add(dispatch)
         main.postDelayed({
-            if (host === handle && isCurrent()) sendToHost(request)
+            pending.remove(dispatch)
+            dispatch.delivery = if (host === handle && isCurrent()) sendToHost(request) else Delivery.CANCELLED
         }, handle, 300)
+        return dispatch
     }
 
-    fun publishEntries(live: Map<String, List<IslandConfiguration>>, allowOpen: Boolean) {
-        sendToHost {
+    fun publishEntries(live: Map<String, List<IslandConfiguration>>, allowOpen: Boolean): Delivery {
+        return sendToHost {
             val assets = HashMap<String, Bitmap>()
             publish(
                 IslandPayload(

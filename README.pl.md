@@ -150,6 +150,8 @@ Nie potrzebujesz osobnej akcji Send Intent. Test ze zmiennymi uruchom w Taskerze
 | `%ti_active` | Czy wpis jest zapisany i nie wygasł |
 | `%ti_items()` | Klucze zapisanych i niewygasłych wpisów |
 
+Akcje wyspy zwracają też `%ti_delivery` do użycia w warunkach oraz `%ti_feedback` z opisem w języku aplikacji. Wynik `sent` oznacza wysłanie polecenia. Essentials nie potwierdza wyświetlenia elementu. Zobacz [wyniki wysyłki i ograniczenia SDK](DOCS.md#delivery-and-sdk-limits).
+
 Starsze pojedyncze akcje tworzenia, sterowania i zapytań mają dopisek (starsza). Zapisane zadania zachowują swoje bloki i zmienne wynikowe. W nowych zadaniach wybieraj zalecane akcje; Własny JSON i stany profili pozostają osobno. Ikony pomagają rozpoznać elementy, polecenia, zdarzenia i zapytania w Taskerze oraz edytorach.
 
 Wyniki logiczne mają wartość `true` lub `false`. Aktywny wpis nie musi być widoczny. Wybierz rodzaj, aby ograniczyć zapytanie lub rozróżnić identyczne klucze. W Zdarzeniu wyspy wybierz rodzaj zdarzenia lub pozostaw Dowolne zdarzenie. Puste filtry elementu pasują do dowolnego elementu; może pasować kilka profili. Starsze bloki są oznaczone dopiskiem (starsze) i nadal działają, także zapisane profile Dowolne zdarzenie wyspy. Nie duplikuj istniejącego profilu, chyba że chcesz uruchamiać oba zadania. Zdarzenia są krótkotrwałe i wymagają działającego Taskera.
@@ -172,9 +174,13 @@ Dotknij **?**, aby zobaczyć przykłady i szczegóły techniczne. W menu **⋮**
 
 Dotknij etapu na pasku kroków, aby do niego przejść. Systemowe Wstecz cofa do poprzedniego dostępnego etapu; z Podstaw wraca do Wyspy lub opuszcza edytor Taskera. Polecenia pomijają Opcje. Przechodzenie między etapami zachowuje formularz, a eksport i test nadal wymagają poprawnych pól.
 
-Wypróbuj szablony **Brief · przyciski**, **Brief · strony** lub **Pakiet · pigułka i Brief**. Podgląd jest symulacją; układ hosta, czas działania i stan odtwarzacza mogą się różnić. Test rzeczywiście publikuje zmiany, więc używaj kluczy testowych, a konfiguracje ze zmiennymi sprawdzaj w Taskerze.
+Wypróbuj szablony **Brief · przyciski**, **Brief · strony** lub **Pakiet · pigułka i Brief**. Podgląd jest symulacją. Układ, czas działania i stan odtwarzacza mogą się różnić. Test może zastąpić zapisany element. Użyj osobnego identyfikatora, a konfiguracje ze zmiennymi sprawdzaj w Taskerze.
 
 [Szczegółowy opis kreatora i reguł pól (EN)](DOCS.md#interactive-builder)
+
+Wybierz **Sprawdź przed testem**, aby zobaczyć, co się zmieni po potwierdzeniu. Bez połączenia zapis zmienia tylko listę w aplikacji. Po połączeniu aplikacja wyśle aktualną listę bez ponawiania jednorazowych poleceń.
+
+Jeśli elementu nadal nie widać, rozwiń **Nie widzisz elementu?**. Znajdziesz tam wskazówki i skrót do ustawień Essentials. Tylko Essentials może ustalić, czy wyświetlenie zablokowały uprawnienia, reguły widoczności lub limit poleceń.
 
 ## API Send Intent (opcjonalnie)
 

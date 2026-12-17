@@ -20,9 +20,13 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
     private val command = block.operation.takeIf { block.type == TaskerBlockType.COMMAND && block !in setOf(TaskerBlock.Json, TaskerBlock.IslandAction) }
     private val draft by viewModels<BuilderViewModel>()
 
+    override fun onResume() {
+        super.onResume()
+        IslandBridge.refreshHost(this)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        IslandBridge.refreshHost(this)
         val state = draft.state
         if (!draft.initialized) {
             val previous = if (callingPackage == TASKER_PACKAGE) {

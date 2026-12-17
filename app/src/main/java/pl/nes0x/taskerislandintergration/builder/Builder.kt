@@ -76,14 +76,8 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
         }
     }
 
-    fun sendTest() {
-        notify(runCatching {
-            IslandBridge.handle(context, configuration)
-            if (IslandBridge.connected) context.getString(R.string.inline_sent_to_essentials_3affa083)
-            else if (builderState.mode != "action") context.getString(R.string.inline_saved_the_item_will_appear_w_2801a4af)
-            else context.getString(R.string.inline_essentials_is_disconnected_8c6325c5)
-        }.getOrElse { context.getString(R.string.inline_error_1_s_68a9ad92, it.message) })
-    }
+    var reviewing by remember { mutableStateOf(false) }
+    if (reviewing) CommandDialog(configuration) { reviewing = false }
 
     Scaffold(
         modifier = Modifier.fillMaxSize().imePadding(),
@@ -139,8 +133,12 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                 Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 12.dp else 20.dp),
             ) {
-                if (builderState.mode == "attach" && IslandBridge.previewHostInfo?.supportsAttachments != true) {
-                    Text(context.getString(R.string.inline_audio_attachment_support_is_0f6d03ef))
+                if (builderState.step == 2 && builderState.mode == "attach" && IslandBridge.previewHostInfo?.supportsAttachments != true) {
+                    if (IslandBridge.connected) Text(stringResource(R.string.help_unsupported))
+                    else {
+                        Text(currentConnection().instructions(context))
+                        EssentialsButton()
+                    }
                 }
                 if (!builderState.portable && !host.extended && builderState.mode == "item" && draft.keys.any { it in extendedFields }) {
                     Text(context.getString(R.string.inline_export_and_test_skip_unsuppo_911281cb))
@@ -175,7 +173,7 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                     0 -> BuilderBasics(builderState, rules, command, locked = locked, onSelect = { dialog = it })
                     1 -> BuilderOptions(builderState, rules)
                     2 -> BuilderExport(builderState, rules, configuration, configurationJson.toString(2), canExport, canTest, onSave != null, onJsonCopy = { copy(extra = false) }) {
-                        dialog = "confirm"
+                        reviewing = true
                     }
                 }
                 if (builderState.step != 2 && builderState.mode != "action") {
@@ -207,10 +205,6 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                     if (builderState.unsupported.isNotEmpty()) notify(result)
                 }
             }
-        }
-        "confirm" -> ConfirmTest(configurationSummary(builderState.mode, configuration), { dialog = "" }) {
-            sendTest()
-            dialog = ""
         }
         "reset" -> AlertDialog(
             onDismissRequest = { dialog = "" },
@@ -334,7 +328,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
 @Composable
 private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, configuration: IslandConfiguration, pretty: String, canExport: Boolean, canTest: Boolean, plugin: Boolean, onJsonCopy: () -> Unit, onTest: () -> Unit) {
     val context = LocalContext.current
-    val allowOpen = IslandStore.allowOpen(LocalContext.current)
+    val allowOpen = openingAllowed()
     val warnings = builderState.warnings(context, allowOpen, rules)
     val extended = builderState.portable || IslandBridge.essentials.extended
     val events = builderState.events(context, allowOpen, rules).filter { extended || it !in setOf("timeout", "dismiss") }
@@ -349,6 +343,7 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
             warnings.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
         }
     }
+    if (!allowOpen && builderState.requestsAppOpening(configuration)) IntegrationButton()
     if (builderState.mode in VIEW && rules.surface) {
         ExpandablePanel(context.getString(R.string.inline_view_preview_29c42fe5), initiallyExpanded = true) {
             SurfaceBody(configuration.surfaceKey(builderState.mode), builderState.mode, configuration, info = IslandBridge.previewHostInfo) { gesture, actions, identifier, value ->
@@ -362,7 +357,9 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
         }
     }
     ComponentPreview(builderState.mode, configuration, false)
-    OutlinedButton(onClick = onTest, enabled = canTest, modifier = Modifier.fillMaxWidth()) { Text(context.getString(R.string.inline_send_test_to_island_4b1a8dbd)) }
+    if (builderState.mode != "action" && IslandBridge.connected && canTest)
+        VisibilityHelp(builderState.mode, configuration)
+    OutlinedButton(onClick = onTest, enabled = canTest, modifier = Modifier.fillMaxWidth()) { Text(context.getString(R.string.review_test)) }
     if (!canTest && canExport && configuration.values.any { it.dynamic() }) {
         Text(stringResource(R.string.test_in_tasker), style = MaterialTheme.typography.bodySmall)
     }
