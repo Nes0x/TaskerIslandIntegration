@@ -1,10 +1,17 @@
 # Changelog
 
-## 1.4.1 (unreleased)
+## 1.4.1
 
 ### Breaking Changes
 - In Send Intent and Intent Received, change `taskerislandintergration` to `taskerislandintegration` in the Action field only. Keep Package and Class unchanged. [Intent reference](DOCS.md#send-and-receive)
 - Replace legacy creation and command actions with Island action, queries with Get information and events with Island event before updating. [Migration table](DOCS.md#updating-existing-profiles)
+
+## 1.4.0
+
+- Simplify setup and improve English and Polish wording.
+- Show relevant options and character-limit warnings only when needed.
+- Review tests and deletions before confirmation.
+- Provide delivery feedback and troubleshooting for missing items.
 
 ## 1.3.0
 
