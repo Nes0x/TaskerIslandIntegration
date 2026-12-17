@@ -39,26 +39,26 @@
     <string name="updates_check">Check for updates</string>
     <string name="updates_no_browser">No browser available.</string>
     <string name="updates_download">Get %1$s on GitHub</string>
-    <string name="plugin_event_instructions">Choose when Tasker should run the task. Listen to all events or just one event type.</string>
-    <string name="plugin_legacy_event_notice">Legacy block — existing profiles still work. Use Island event for new profiles.</string>
-    <string name="plugin_event_support">Events depend on item configuration and Essentials support. Choose the appropriate callback action in the builder.</string>
+    <string name="plugin_event_instructions">Choose which island event should run this task. Select one event or all events.</string>
+    <string name="plugin_legacy_event_notice">Legacy block. Existing profiles still work. Use Island event for new profiles.</string>
+    <string name="plugin_event_support">Events depend on the item's settings and your Essentials version. Enable the matching action in the builder.</string>
     <string name="plugin_result_variable">Result variable</string>
     <string name="plugin_configuration">Configuration</string>
-    <string name="plugin_optional_filters">Optional filters: leave blank to match any entry or ID.</string>
-    <string name="plugin_kind">Kind</string>
+    <string name="plugin_optional_filters">Optional. Leave blank to match any item or button ID.</string>
+    <string name="plugin_kind">Item type</string>
     <string name="plugin_all">All</string>
-    <string name="plugin_key">Key</string>
-    <string name="plugin_identifier">ID</string>
+    <string name="plugin_key">Item ID</string>
+    <string name="plugin_identifier">Button or switch ID</string>
     <string name="plugin_open_builder">Open builder</string>
     <string name="plugin_task_variables">Variables available in the task</string>
     <string name="plugin_save">Save in Tasker</string>
-    <string name="plugin_event_type">Event type</string>
-    <string name="plugin_event_open_description">Essentials delegated an open action. This differs from a view appearing.</string>
-    <string name="plugin_event_view_description">Tracks view creation or disposal, not saving or removing an entry. Can repeat on recreation.</string>
-    <string name="plugin_event_dismiss_description">A gesture dismissed the view. The entry may remain saved.</string>
-    <string name="plugin_event_timeout_description">The view timer elapsed. The entry may remain saved.</string>
-    <string name="plugin_event_expire_description">The saved entry reached its expiry and was removed.</string>
-    <string name="plugin_event_any_description">Runs the task for every forwarded event matching the filters.</string>
+    <string name="plugin_event_type">Event</string>
+    <string name="plugin_event_open_description">Essentials asked to open the item. This is different from the view appearing.</string>
+    <string name="plugin_event_view_description">Sent when a view appears or closes, not when an item is saved or removed. It can happen again if the view is recreated.</string>
+    <string name="plugin_event_dismiss_description">The view was closed with a gesture. The item may still be saved.</string>
+    <string name="plugin_event_timeout_description">The view's timer ended. The item may still be saved.</string>
+    <string name="plugin_event_expire_description">The saved item expired and was removed.</string>
+    <string name="plugin_event_any_description">Runs this task for every event that matches the filters.</string>
     <string name="plugin_query_prompt">What would you like to check?</string>
     <string name="plugin_choose_query">Choose a query</string>
     <string name="plugin_active_entry_description">An active entry is saved and has not expired. It does not have to be visible.</string>
@@ -242,8 +242,8 @@
     <string name="inline_choose_what_to_do_with_islan_fecaac00" formatted="false">Choose what to do with island items, such as expanding a pill or removing a card.</string>
     <string name="inline_item_type_e03a0a34" formatted="false">Item type</string>
     <string name="inline_choose_the_type_of_item_to_c_a379e1b8" formatted="false">Choose the type of item to control. For Remove all, leave blank to include every type.</string>
-    <string name="inline_identifier_94d2ff5f" formatted="false">Identifier</string>
-    <string name="inline_enter_the_identifier_of_the_e9be7e54" formatted="false">Enter the identifier of the item you want to control.</string>
+    <string name="inline_identifier_94d2ff5f" formatted="false">Item ID</string>
+    <string name="inline_enter_the_identifier_of_the_e9be7e54" formatted="false">Enter the ID of the item you want to control.</string>
     <string name="inline_items_to_send_8aa196fd" formatted="false">Items to send</string>
     <string name="inline_add_1_23_items_to_save_and_p_e0c18166" formatted="false">Add 1–23 items to save and publish together.</string>
     <string name="inline_line_duration_ms_ab1c9a18" formatted="false">Line duration (ms)</string>

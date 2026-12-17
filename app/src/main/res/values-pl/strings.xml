@@ -39,26 +39,26 @@
     <string name="updates_check">Sprawdź aktualizacje</string>
     <string name="updates_no_browser">Brak przeglądarki.</string>
     <string name="updates_download">Pobierz %1$s z GitHuba</string>
-    <string name="plugin_event_instructions">Wybierz, kiedy Tasker ma uruchomić zadanie. Możesz odbierać wszystkie zdarzenia albo tylko wybrany rodzaj.</string>
-    <string name="plugin_legacy_event_notice">Starszy blok — działa nadal w istniejących profilach. Do nowych profili wybierz Zdarzenie wyspy.</string>
-    <string name="plugin_event_support">Zdarzenia zależą od konfiguracji elementu i obsługi w Essentials. Aby przekazać zdarzenie, wybierz odpowiednią akcję w kreatorze.</string>
+    <string name="plugin_event_instructions">Wybierz zdarzenie wyspy, które ma uruchamiać to zadanie. Możesz wybrać jedno zdarzenie lub wszystkie.</string>
+    <string name="plugin_legacy_event_notice">Starszy blok. Istniejące profile nadal działają. W nowych profilach użyj Zdarzenia wyspy.</string>
+    <string name="plugin_event_support">Zdarzenia zależą od ustawień elementu i wersji Essentials. Włącz odpowiednią akcję w kreatorze.</string>
     <string name="plugin_result_variable">Zmienna wyniku</string>
     <string name="plugin_configuration">Ustawienia</string>
-    <string name="plugin_optional_filters">Opcjonalne filtry: pozostaw puste, aby dopasować dowolny element lub identyfikator.</string>
-    <string name="plugin_kind">Rodzaj</string>
+    <string name="plugin_optional_filters">Opcjonalne. Pozostaw puste, aby dopasować dowolny element lub ID przycisku.</string>
+    <string name="plugin_kind">Rodzaj elementu</string>
     <string name="plugin_all">Wszystkie</string>
-    <string name="plugin_key">Klucz</string>
-    <string name="plugin_identifier">Identyfikator</string>
+    <string name="plugin_key">ID elementu</string>
+    <string name="plugin_identifier">ID przycisku lub przełącznika</string>
     <string name="plugin_open_builder">Otwórz kreator</string>
     <string name="plugin_task_variables">Zmienne dostępne w zadaniu</string>
     <string name="plugin_save">Zapisz w Taskerze</string>
-    <string name="plugin_event_type">Rodzaj zdarzenia</string>
-    <string name="plugin_event_open_description">Essentials przekazało akcję otwarcia. To nie to samo co pojawienie się widoku.</string>
-    <string name="plugin_event_view_description">Dotyczy pojawienia się lub zniknięcia widoku, nie zapisania lub usunięcia elementu. Może się powtórzyć przy odtworzeniu widoku.</string>
+    <string name="plugin_event_type">Zdarzenie</string>
+    <string name="plugin_event_open_description">Essentials poprosiło o otwarcie elementu. To inne zdarzenie niż pojawienie się widoku.</string>
+    <string name="plugin_event_view_description">Zdarzenie pojawienia się lub zamknięcia widoku, a nie zapisania lub usunięcia elementu. Może wystąpić ponownie po odtworzeniu widoku.</string>
     <string name="plugin_event_dismiss_description">Widok zamknięto gestem. Element może pozostać zapisany.</string>
     <string name="plugin_event_timeout_description">Upłynął czas wyświetlania widoku. Element może pozostać zapisany.</string>
-    <string name="plugin_event_expire_description">Upłynął czas ważności zapisanego elementu i został on usunięty.</string>
-    <string name="plugin_event_any_description">Uruchamia zadanie dla każdego przekazanego zdarzenia pasującego do filtrów.</string>
+    <string name="plugin_event_expire_description">Element wygasł i został usunięty.</string>
+    <string name="plugin_event_any_description">Uruchamia zadanie dla każdego zdarzenia pasującego do filtrów.</string>
     <string name="plugin_query_prompt">Co chcesz sprawdzić?</string>
     <string name="plugin_choose_query">Wybierz zapytanie</string>
     <string name="plugin_active_entry_description">Aktywny element jest zapisany i nie wygasł. Nie musi być aktualnie widoczny.</string>
@@ -244,8 +244,8 @@
     <string name="inline_choose_what_to_do_with_islan_fecaac00" formatted="false">Wybierz, co chcesz zrobić z elementami wyspy, np. rozwinąć pigułkę lub usunąć kartę.</string>
     <string name="inline_item_type_e03a0a34" formatted="false">Rodzaj elementu</string>
     <string name="inline_choose_the_type_of_item_to_c_a379e1b8" formatted="false">Wybierz rodzaj elementu, którego dotyczy polecenie. Przy usuwaniu wszystkich pozostaw to pole puste, aby uwzględnić wszystkie rodzaje.</string>
-    <string name="inline_identifier_94d2ff5f" formatted="false">Identyfikator</string>
-    <string name="inline_enter_the_identifier_of_the_e9be7e54" formatted="false">Podaj identyfikator elementu, na którym chcesz wykonać polecenie.</string>
+    <string name="inline_identifier_94d2ff5f" formatted="false">ID elementu</string>
+    <string name="inline_enter_the_identifier_of_the_e9be7e54" formatted="false">Wpisz ID elementu, którego dotyczy polecenie.</string>
     <string name="inline_items_to_send_8aa196fd" formatted="false">Elementy do wysłania</string>
     <string name="inline_add_1_23_items_to_save_and_p_e0c18166" formatted="false">Dodaj od 1 do 23 elementów, które zostaną zapisane i wysłane razem.</string>
     <string name="inline_line_duration_ms_ab1c9a18" formatted="false">Czas wyświetlania linii (ms)</string>

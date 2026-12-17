@@ -12,7 +12,7 @@ Tasker Island Integration is a bridge, not a standalone Dynamic Island replaceme
 
 - **Island action** replaces the need to select a separate block for each component or command.
 - **Get information** combines six status and entry queries into one action.
-- **Island event** lets you select a specific event or listen to all events, with optional kind, key and ID filters.
+- **Island event** lets you select a specific event or listen to all events, with optional item type, item ID (`key`) and button or switch ID filters.
 - Older actions and events are marked **(legacy)** and remain available for existing Tasker profiles. No migration is required.
 - The builder has clearer labels, component descriptions, icons, clickable steps and step-by-step Back navigation. The app and plugin share the new green theme.
 
@@ -118,7 +118,7 @@ The app follows the Android language, with English as fallback. On Android 13 an
 
 No separate Send Intent action is needed. The test button uses the text as typed; Tasker resolves variables when the task runs.
 
-**Make the pill interactive:** create a profile using **Event → Plugin → TaskerIslandIntegration → Island event (recommended)**, choose **Tap**, set kind to pill and key to `battery`. Link a task with **Alert → Flash** containing `%ti_key %ti_gesture`. Tap the pill to trigger the configured task when the host forwards the gesture.
+**Make the pill interactive:** create a profile using **Event → Plugin → TaskerIslandIntegration → Island event (recommended)**, choose **Tap**, set the item type to pill and item ID (`key`) to `battery`. Link a task with **Alert → Flash** containing `%ti_key %ti_gesture`. Tap the pill to trigger the configured task when the host forwards the gesture.
 
 ### Available Tasker blocks
 
@@ -126,7 +126,7 @@ No separate Send Intent action is needed. The test button uses the text as typed
 | --- | --- |
 | Action | Island action (recommended): create/update a component or choose Command; Custom JSON for advanced configurations |
 | Query actions | Get information (recommended): choose installation, connection, version, fork, active entry or list of active entries |
-| Profile → Event → Plugin | Island event (recommended): choose an event type and optional entry filters |
+| Profile → Event → Plugin | Island event (recommended): choose an event and optional item filters |
 | Profile → State → Plugin | Essentials installed, connected, Nes0x fork installed, entry active |
 
 <details>
@@ -135,7 +135,7 @@ No separate Send Intent action is needed. The test button uses the text as typed
 | Event variable | Meaning |
 | --- | --- |
 | `%ti_kind` | Entry type: `item`, `brief`, `attach` or `option` |
-| `%ti_key` | Entry key |
+| `%ti_key` | Item ID (`key`) |
 | `%ti_gesture` | Event or gesture |
 | `%ti_id` | Button or switch identifier |
 | `%ti_value` | Button value, submitted text, page number or switch state |
@@ -162,7 +162,7 @@ Clear without a kind removes every kind. Batch accepts a JSON array; Custom JSON
 
 The standalone app and the graphical Tasker plugin editor share the builder. The standalone builder and recommended Island action let you choose the component or command in Basics. Older dedicated blocks keep their original selection.
 
-- **Basics:** choose a component or template, enter its key and main content.
+- **Basics:** choose a component or template, enter its item ID and main content.
 - **Options:** configure relevant appearance, interactions and lifetime. Commands go directly to Export.
 - **Export:** inspect the simulated preview, send a real test after confirmation, copy JSON or a Send Intent Extra, or save the action in Tasker when editing the plugin.
 - **Library:** save named local copies, load, update, rename, duplicate or delete them. You can also load saved Island entries. Library operations do not publish anything; Tasker saves a separate configuration snapshot.
