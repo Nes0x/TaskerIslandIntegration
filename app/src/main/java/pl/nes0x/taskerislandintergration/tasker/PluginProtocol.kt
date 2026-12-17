@@ -25,6 +25,10 @@ internal object PluginProtocol {
         "items()" to R.string.variable_items_description,
     )
 
+    fun eventVariableHelp(context: Context) = eventKeys.joinToString("\n") { name ->
+        "%ti_$name · ${context.getString(variableDescriptions.getValue(name))}"
+    }
+
     fun createConfigurationIntent(context: Context, block: TaskerBlock, configuration: IslandConfiguration): Intent {
         val configuredValues = if (configuration["token"].isNullOrBlank()) configuration + ("token" to IslandStore.token(context)) else configuration
         val fields = Bundle().apply {
@@ -53,7 +57,10 @@ internal object PluginProtocol {
             TaskerBlock.IslandQuery -> query?.let { context.getString(it.label) }.orEmpty()
             else -> eventFilter
         }
-        val summary = listOf(title, operation, configuration.stringValue("kind"), configuration.stringValue("key"), configuration.stringValue("id")).filter { it.isNotBlank() }
+        val kind = configuration.stringValue("kind")
+        val type = modeLabelResource(kind)?.let(context::getString) ?: kind
+        val summary = listOf(title, operation, type.takeUnless { it == operation }.orEmpty(),
+            configuration.stringValue("key"), configuration.stringValue("id")).filter { it.isNotBlank() }
         return Intent().apply {
             putExtra(TaskerPluginConstants.EXTRA_BUNDLE, fields)
             putExtra(TaskerPluginConstants.EXTRA_STRING_BLURB, summary.joinToString(" · ").take(120))

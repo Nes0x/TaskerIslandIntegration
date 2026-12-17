@@ -50,6 +50,17 @@ class BuilderRulesTest {
         assertEquals("second", state.buildConfiguration()["text"])
     }
 
+    @Test fun listVariablesAreDeferredWithoutFormatWarnings() {
+        val state = BuilderState()
+        state.setField("key", "status")
+        state.setField("expanded", "true")
+        state.setField("compact_cells", "%cells")
+        state.setField("exp_pages", "%pages")
+        val warnings = state.warnings(context, allowOpen = false)
+        assertEquals(warnings.toString(), 1, warnings.size)
+        assertTrue(state.errors(context).isEmpty())
+    }
+
     @Test fun commandsHaveSeparateArguments() {
         val raw = mapOf("kind" to "item", "key" to "a", "peek_ms" to "1500", "entries" to "[{}]")
         val cases = mapOf("clear" to setOf("kind"), "batch" to setOf("entries"), "republish" to emptySet(),

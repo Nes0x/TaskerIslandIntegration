@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -101,7 +101,10 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
     val values = state.values
     val selectedQuery = IslandQueryType.from(values)
     val effectiveBlock = if (block == TaskerBlock.IslandQuery) selectedQuery?.block else block
-    val rawKey = "json".takeIf { block == TaskerBlock.Json }
+    val customJson = block == TaskerBlock.Json
+    val needsKey = event || effectiveBlock in setOf(TaskerBlock.Active, TaskerBlock.ActiveState)
+    val key = values["key"].orEmpty()
+    val keyTooLong = needsKey && key.length > ITEM_KEY_LIMIT && !key.dynamic()
     var graphical by state::graphicalJson
     var error by remember { mutableStateOf("") }
     if (graphical) {
@@ -121,78 +124,113 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
             Text(stringResource(block.label), style = MaterialTheme.typography.headlineSmall)
         }
         if (event) {
-            if (block == TaskerBlock.AnyEvent) {
-                Text(stringResource(R.string.plugin_event_instructions))
-            } else {
-                Text(stringResource(R.string.plugin_legacy_event_notice),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (block == TaskerBlock.AnyEvent) EventFilterPicker(state)
+            else Text(stringResource(R.string.plugin_legacy_event_notice), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            val gesture = if (block == TaskerBlock.AnyEvent) values[IslandEventFilter.FIELD].orEmpty() else block.operation
+            if (gesture in setOf("dismiss", "timeout") && !IslandBridge.essentials.extended) {
+                Text(stringResource(R.string.essentials_extended_unsupported), color = MaterialTheme.colorScheme.error)
             }
-            Text(stringResource(R.string.plugin_event_support),
-                style = MaterialTheme.typography.bodySmall)
+            EventFilters(block, gesture, state, keyTooLong)
+            FieldTitle(stringResource(R.string.plugin_task_variables),
+                stringResource(R.string.plugin_event_support) + "\n\n" + PluginProtocol.eventVariableHelp(context))
         } else if (block.type == TaskerBlockType.QUERY || block.type == TaskerBlockType.STATE) {
             if (block.legacyAction) Text(stringResource(R.string.legacy_query_notice), color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (block == TaskerBlock.IslandQuery) QueryTypePicker(state)
+            if (needsKey || effectiveBlock == TaskerBlock.Items) KindFilter(state, IslandEntries.kinds)
+            if (needsKey) KeyField(state, keyTooLong, event = false)
             effectiveBlock?.let { target ->
-                Text(stringResource(R.string.plugin_result_variable), style = MaterialTheme.typography.labelLarge)
-                Text(if (target == TaskerBlock.Items) "%ti_items()" else "%ti_${target.operation}")
+                val variable = if (target == TaskerBlock.Items) "%ti_items()" else "%ti_${target.operation}"
+                Text(stringResource(R.string.query_result, variable), style = MaterialTheme.typography.labelLarge)
             }
         }
-        HorizontalDivider()
-        Text(stringResource(R.string.plugin_configuration), style = MaterialTheme.typography.titleMedium)
-        if (block == TaskerBlock.AnyEvent) EventFilterPicker(state)
-        if (event) Text(stringResource(R.string.plugin_optional_filters), style = MaterialTheme.typography.bodySmall)
-        if (event || effectiveBlock in setOf(TaskerBlock.Active, TaskerBlock.ActiveState, TaskerBlock.Items)) {
-            Text(stringResource(R.string.plugin_kind))
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                (listOf("") + IslandEntries.kinds).forEach { kind ->
-                    FilterChip(selected = values["kind"].orEmpty() == kind,
-                        onClick = { state.setField("kind", kind) },
-                        leadingIcon = { PluginIcon(kind.ifBlank { "items" }, Modifier.size(18.dp)) },
-                        label = { Text(if (kind.isBlank()) stringResource(R.string.plugin_all) else modeLabelResource(kind)?.let(context::getString) ?: kind) })
-                }
-            }
-        }
-        if (block == TaskerBlock.Dismiss || block == TaskerBlock.Timeout ||
-            (block == TaskerBlock.AnyEvent && values[IslandEventFilter.FIELD] in setOf("dismiss", "timeout"))) {
-            Text(IslandBridge.essentials.description(context))
-        }
-        val fields = buildList {
-            if (event || effectiveBlock in setOf(TaskerBlock.Active, TaskerBlock.ActiveState))
-                add("key" to stringResource(R.string.plugin_key))
-            if (event) add("id" to stringResource(R.string.plugin_identifier))
-            if (rawKey != null) add(rawKey to "JSON")
-        }
-        fields.forEach { (key, label) ->
-            val value = values[key].orEmpty()
-            val lengthError = key == "key" && value.length > ITEM_KEY_LIMIT && !value.dynamic()
-            OutlinedTextField(value, { state.setField(key, it) }, label = { Text(label) },
-                leadingIcon = { PluginIcon(if (key == rawKey) "json" else "key") },
-                minLines = if (key == rawKey) 5 else 1, singleLine = key != rawKey,
-                supportingText = if (lengthError) { { Text(stringResource(R.string.inline_field_too_long, ITEM_KEY_LIMIT)) } } else null,
-                isError = lengthError, modifier = Modifier.fillMaxWidth())
-        }
-        if (rawKey != null) {
+        if (customJson) {
+            OutlinedTextField(values["json"].orEmpty(), { state.setField("json", it); error = "" },
+                label = { Text(stringResource(R.string.builder_json_dialog_title)) },
+                minLines = 5, modifier = Modifier.fillMaxWidth())
             if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
             OutlinedButton(onClick = {
                 val authorizationToken = values["token"]
                 runCatching {
-                    state.importJson(context, values[rawKey].orEmpty().ifBlank { "{}" })
+                    state.importJson(context, values["json"].orEmpty().ifBlank { "{}" })
                     if (authorizationToken != null) state.setField("token", authorizationToken)
                     graphical = true
                 }.onFailure { error = it.message.orEmpty() }
             }) { Text(stringResource(R.string.plugin_open_builder)) }
         }
-        if (event) {
-            HorizontalDivider()
-            Text(stringResource(R.string.plugin_task_variables), style = MaterialTheme.typography.titleMedium)
-            Text("%ti_kind · %ti_key · %ti_gesture · %ti_id · %ti_value · %ti_data", style = MaterialTheme.typography.bodyMedium)
-        }
-        Button(onClick = { save(values.toMap()) }, enabled = (rawKey == null || !values[rawKey].isNullOrBlank()) && (block != TaskerBlock.IslandQuery || selectedQuery != null), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+        Button(
+            onClick = { save(values.toMap()) },
+            enabled = !keyTooLong && (!customJson || !values["json"].isNullOrBlank()) &&
+                (block != TaskerBlock.IslandQuery || selectedQuery != null),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+        ) {
             PluginIcon("save", tint = LocalContentColor.current)
             Spacer(Modifier.width(8.dp))
             Text(stringResource(R.string.plugin_save))
         }
     }
+}
+
+@Composable
+private fun EventFilters(block: TaskerBlock, gesture: String, state: BuilderState, keyTooLong: Boolean) {
+    val kinds = when (gesture) {
+        "tap" -> if (block == TaskerBlock.Tap) setOf("item") else setOf("item", "brief")
+        "long", "open", "timeout", "dismiss" -> setOf("item")
+        "option" -> setOf("option")
+        "button", "input", "page", "shown", "hidden", "expanded_tap" -> VIEW
+        else -> IslandEntries.kinds
+    }
+    val supportsId = gesture in setOf("", "button", "option")
+    val kind = state.values["kind"].orEmpty()
+    val id = state.values["id"].orEmpty()
+    val hasFilters = kind.isNotBlank() || id.isNotBlank() || !state.values["key"].isNullOrBlank()
+    // Never silently drop a saved filter or broaden a profile after changing event type.
+    val conflict = (kind.isNotBlank() && kind !in kinds && !kind.dynamic()) ||
+        (!supportsId && id.isNotBlank())
+    if (keyTooLong) Text(stringResource(R.string.plugin_key) + " · " +
+        stringResource(R.string.inline_field_too_long, ITEM_KEY_LIMIT), color = MaterialTheme.colorScheme.error)
+    if (conflict) Text(stringResource(R.string.filter_conflict), color = MaterialTheme.colorScheme.error)
+    ExpandablePanel(stringResource(R.string.filters), initiallyExpanded = hasFilters) {
+        Text(stringResource(R.string.plugin_optional_filters), style = MaterialTheme.typography.bodySmall)
+        if (kinds.size > 1 || kind.isNotBlank()) KindFilter(state, kinds)
+        KeyField(state, keyTooLong, event = true)
+        if (supportsId || id.isNotBlank()) {
+            val label = when (gesture) {
+                "button" -> R.string.inline_identifier_id_6787905b
+                "option" -> R.string.switch_id
+                else -> R.string.plugin_identifier
+            }
+            OutlinedTextField(id, { state.setField("id", it) }, label = { Text(stringResource(label)) },
+                singleLine = true, modifier = Modifier.fillMaxWidth())
+        }
+    }
+}
+
+@Composable
+private fun KindFilter(state: BuilderState, kinds: Set<String>) {
+    val selected = state.values["kind"].orEmpty()
+    Text(stringResource(R.string.plugin_kind), style = MaterialTheme.typography.labelLarge)
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        (listOf("") + kinds + selected).distinct().forEach { kind ->
+            FilterChip(selected = selected == kind, onClick = { state.setField("kind", kind) },
+                leadingIcon = { PluginIcon(kind.ifBlank { "items" }, Modifier.size(18.dp)) },
+                label = {
+                    Text(if (kind.isBlank()) stringResource(R.string.plugin_all)
+                        else modeLabelResource(kind)?.let { stringResource(it) } ?: kind)
+                })
+        }
+    }
+}
+
+@Composable
+private fun KeyField(state: BuilderState, keyTooLong: Boolean, event: Boolean) {
+    val value = state.values["key"].orEmpty()
+    OutlinedTextField(value, { state.setField("key", it) }, label = { Text(stringResource(R.string.plugin_key)) },
+        singleLine = true, modifier = Modifier.fillMaxWidth(), isError = keyTooLong,
+        supportingText = when {
+            keyTooLong && !event -> { { Text(stringResource(R.string.inline_field_too_long, ITEM_KEY_LIMIT)) } }
+            !event && value.isBlank() -> { { Text(stringResource(R.string.query_default_key)) } }
+            else -> null
+        })
 }
 
 @Composable
@@ -206,7 +244,7 @@ private fun EventFilterPicker(state: BuilderState) {
             PluginIcon(eventIcon(gesture))
             Spacer(Modifier.width(8.dp))
             Text(if (selected != null) stringResource(selected.label) else gesture, Modifier.weight(1f))
-            Text("⌄")
+            Text("⌄", Modifier.clearAndSetSemantics {})
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             IslandEventFilter.entries.forEach { option ->
@@ -243,7 +281,7 @@ private fun QueryTypePicker(state: BuilderState) {
             PluginIcon(selected?.let { blockIcon(it.block) } ?: "query")
             Spacer(Modifier.width(8.dp))
             Text(if (selected != null) stringResource(selected.label) else stringResource(R.string.plugin_choose_query), Modifier.weight(1f))
-            Text("⌄")
+            Text("⌄", Modifier.clearAndSetSemantics {})
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             IslandQueryType.entries.forEach { option ->

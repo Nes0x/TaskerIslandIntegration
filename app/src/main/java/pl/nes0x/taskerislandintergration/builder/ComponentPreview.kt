@@ -21,11 +21,8 @@ private fun PreviewIcon(configuration: IslandConfiguration, prefix: String = "")
 
 @Composable
 internal fun ComponentPreview(mode: String, configuration: IslandConfiguration, includeSurface: Boolean) {
-    if (mode == "action") {
-        Text(configuration.stringValue("action") + " · " + configuration.stringValue("key"))
-        return
-    }
-    Text(stringResource(R.string.preview_approximate), style = MaterialTheme.typography.labelSmall)
+    if (mode == "action") return
+    if (!includeSurface) Text(stringResource(R.string.preview_approximate), style = MaterialTheme.typography.labelSmall)
     val title = configuration.stringValue("title").ifBlank { configuration.stringValue("text") }
     Card {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -9,9 +9,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -20,7 +20,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable
-internal fun UpdatePanel(initiallyExpanded: Boolean = false) {
+internal fun UpdatePanel() {
     val context = LocalContext.current
     val installed = remember { context.installedVersion() }
     val scope = rememberCoroutineScope()
@@ -46,10 +46,9 @@ internal fun UpdatePanel(initiallyExpanded: Boolean = false) {
         if (granted) enableChecks() else denied = true
     }
 
-    ExpandablePanel(stringResource(R.string.updates_heading, installed), initiallyExpanded = initiallyExpanded) {
-        Text(stringResource(R.string.updates_description))
-        val label = stringResource(R.string.updates_notification_switch)
-        Switch(modifier = Modifier.semantics { contentDescription = label }, checked = scheduled, onCheckedChange = { enabled ->
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        FieldTitle(stringResource(R.string.updates_heading, installed), stringResource(R.string.updates_description))
+        SwitchRow(stringResource(R.string.updates_notification_switch), scheduled) { enabled ->
             if (!enabled) {
                 UpdateNotifications.cancel(context)
                 scheduled = false
@@ -57,7 +56,7 @@ internal fun UpdatePanel(initiallyExpanded: Boolean = false) {
             } else if (Build.VERSION.SDK_INT >= 33 && !allowed) {
                 permission.launch(Manifest.permission.POST_NOTIFICATIONS)
             } else enableChecks()
-        })
+        }
         if (!allowed && (scheduled || denied)) {
             TextButton(onClick = {
                 context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)

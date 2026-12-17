@@ -2,8 +2,6 @@ package pl.nes0x.taskerislandintergration
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performTextReplacement
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -18,11 +16,38 @@ class PluginEventUiTest {
     @get:Rule val ui = createAndroidComposeRule<EditAnyEvent>()
 
     @Test fun eventKeyFilterShowsAndClearsCharacterLimitError() {
+        ui.onNodeWithText("Filters").performClick()
         val key = ui.onNodeWithText("Item ID")
         key.performTextReplacement("x".repeat(41))
-        ui.onNodeWithText("Use no more than 40 characters.").assertExists()
+        ui.onNodeWithText("Filters").performClick()
+        ui.onNodeWithText("Item ID · Use no more than 40 characters.").assertExists()
+        ui.onNodeWithText("Filters").performClick()
+        ui.onNodeWithText("Save in Tasker").assertIsNotEnabled()
         key.performTextReplacement("x".repeat(40))
-        ui.onNodeWithText("Use no more than 40 characters.").assertDoesNotExist()
+        ui.onNodeWithText("Use no more than 40 characters.", substring = true).assertDoesNotExist()
         ui.onNodeWithText("Save in Tasker").assertIsEnabled()
+    }
+
+    @Test fun filtersFollowTheSelectedEventAndKeepConflictingValuesEditable() {
+        ui.onNodeWithText("Item ID").assertDoesNotExist()
+        ui.onNodeWithText("Any event").performClick()
+        ui.onNodeWithText("Button pressed").performClick()
+        ui.onNodeWithText("Filters").performClick()
+        ui.onNodeWithText("Button ID").performTextInput("refresh")
+        ui.onNodeWithText("Button pressed").performClick()
+        ui.onNodeWithText("Long press").performClick()
+        ui.onNodeWithText("A filter does not match", substring = true).assertExists()
+        ui.onNodeWithText("refresh").performTextClearance()
+        ui.onNodeWithText("A filter does not match", substring = true).assertDoesNotExist()
+        ui.onNodeWithText("Button or switch ID").assertDoesNotExist()
+        ui.onNodeWithText("Item type").assertDoesNotExist()
+    }
+
+    @Test fun taskVariableHelpListsTheActualPluginVariables() {
+        ui.onNodeWithText("%ti_gesture", substring = true).assertDoesNotExist()
+        ui.onNodeWithContentDescription("Help for Task variables").performClick()
+        for (name in listOf("kind", "key", "gesture", "id", "value", "data")) {
+            ui.onNodeWithText("%ti_$name", substring = true).assertExists()
+        }
     }
 }

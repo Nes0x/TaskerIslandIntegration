@@ -17,7 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
@@ -70,7 +70,7 @@ private fun ApplicationScreen(theme: AppTheme, builder: BuilderState, onThemeCha
     Scaffold(
         topBar = {
             if (tab != 1) TopAppBar(
-                title = { Text(if (tab == 0) "Tasker Island" else stringResource(R.string.main_preferences)) },
+                title = { Text(if (tab == 0) "Tasker Island" else stringResource(R.string.main_tab_settings)) },
             )
         },
         bottomBar = {
@@ -154,8 +154,8 @@ private fun IslandScreen(onCreate: () -> Unit) {
                     stringResource(if (IslandBridge.connected) R.string.main_essentials_connected else R.string.main_connect_essentials),
                     style = MaterialTheme.typography.titleLarge,
                 )
-                Text(IslandBridge.essentials.description(context), style = MaterialTheme.typography.bodySmall)
-                if (!IslandBridge.connected) {
+                HostWarning()
+                if (!IslandBridge.connected && IslandBridge.essentials.publisher != Publisher.ABSENT) {
                     Text(stringResource(R.string.main_essentials_setup))
                 }
             }
@@ -164,9 +164,10 @@ private fun IslandScreen(onCreate: () -> Unit) {
             Text(stringResource(R.string.plugin_open_builder))
         }
         HorizontalDivider()
-        Text(pluralStringResource(R.plurals.saved_items_count, items.size, items.size), style = MaterialTheme.typography.titleMedium)
         if (items.isEmpty()) {
             Text(stringResource(R.string.main_saved_items_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            Text(pluralStringResource(R.plurals.saved_items_count, items.size, items.size), style = MaterialTheme.typography.titleMedium)
         }
         items.forEach { (kind, item) ->
             key(kind, item.stringValue("key")) {
@@ -175,7 +176,11 @@ private fun IslandScreen(onCreate: () -> Unit) {
                     ListItem(
                         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
                         headlineContent = { Text(title) },
-                        supportingContent = { Text("${modeLabelResource(kind)?.let(context::getString) ?: kind} · ${item.stringValue("key")}") },
+                        supportingContent = {
+                            val type = modeLabelResource(kind)?.let(context::getString) ?: kind
+                            val id = item.stringValue("key")
+                            Text(if (title == id) type else "$type · $id")
+                        },
                         trailingContent = {
                             TextButton(onClick = {
                                 IslandBridge.handle(context, mapOf("action" to "remove", "kind" to kind, "key" to item.stringValue("key")))
@@ -208,7 +213,9 @@ private fun IslandScreen(onCreate: () -> Unit) {
 @Composable
 private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
     val context = LocalContext.current
-    var token by remember { mutableStateOf(IslandStore.token(context)) }
+    var savedToken by remember { mutableStateOf(IslandStore.token(context)) }
+    var tokenChange by remember { mutableStateOf<String?>(null) }
+    var confirmTest by remember { mutableStateOf(false) }
     var allowOpen by remember { mutableStateOf(IslandStore.allowOpen(context)) }
     var allowUnauthenticated by remember { mutableStateOf(IslandStore.allowUnauthenticatedAccess(context)) }
     var json by rememberSaveable { mutableStateOf("") }
@@ -224,7 +231,7 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
         Triple("about", stringResource(R.string.main_about), stringResource(R.string.main_about_summary)),
     )
     Column(
-        Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
+        Modifier.fillMaxSize().imePadding().verticalScroll(key(section) { rememberScrollState() }).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (section == null) {
@@ -232,7 +239,7 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
                 ListItem(
                     headlineContent = { Text(title) },
                     supportingContent = { Text(description) },
-                    trailingContent = { Text("›", style = MaterialTheme.typography.headlineSmall) },
+                    trailingContent = { Text("›", Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.headlineSmall) },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
                     modifier = Modifier.clickable { section = id },
                 )
@@ -253,61 +260,93 @@ private fun SettingsScreen(theme: AppTheme, onThemeChange: (AppTheme) -> Unit) {
             }
         }
         if (section == "api") Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedTextField(token, {
-                if (it.length <= 256) {
-                    token = it
-                    if (it.isNotBlank()) IslandStore.setToken(context, it)
-                }
-            },
-                label = { Text(stringResource(R.string.main_api_token)) }, supportingText = { Text(stringResource(R.string.main_api_token_description)) },
-                singleLine = true, modifier = Modifier.fillMaxWidth())
-            Button(onClick = { token = IslandStore.rotateToken(context) }) {
-                Text(stringResource(R.string.main_generate_token))
-            }
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(stringResource(R.string.main_allow_unauthenticated), Modifier.weight(1f))
-                Switch(allowUnauthenticated, {
-                    allowUnauthenticated = it
-                    IslandStore.setAllowUnauthenticatedAccess(context, it)
-                })
-            }
-            Text(stringResource(R.string.main_unauthenticated_warning), style = MaterialTheme.typography.bodySmall)
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(stringResource(R.string.main_allow_open_app), Modifier.weight(1f))
-                Switch(allowOpen, { allowOpen = it; IslandStore.setAllowOpen(context, it); IslandBridge.republish(context) })
+            SwitchRow(stringResource(R.string.main_allow_open_app), allowOpen) {
+                allowOpen = it
+                IslandStore.setAllowOpen(context, it)
+                IslandBridge.republish(context)
             }
             Text(stringResource(R.string.main_open_app_note), style = MaterialTheme.typography.bodySmall)
+            HorizontalDivider()
+            Text(stringResource(R.string.main_api_token), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.main_api_token_description))
+            ExpandablePanel(stringResource(R.string.manage_token)) {
+                var token by remember(savedToken) { mutableStateOf(savedToken) }
+                OutlinedTextField(token, { if (it.length <= 256) token = it },
+                    singleLine = true, modifier = Modifier.fillMaxWidth(),
+                    label = { Text(stringResource(R.string.token_value)) })
+                if (token != savedToken) {
+                    Button(enabled = token.isNotBlank(), onClick = { tokenChange = token }) {
+                        Text(stringResource(R.string.save_token))
+                    }
+                    TextButton(onClick = { token = savedToken }) { Text(stringResource(R.string.main_cancel)) }
+                } else {
+                    OutlinedButton(onClick = { tokenChange = "" }) { Text(stringResource(R.string.main_generate_token)) }
+                }
+            }
+            SwitchRow(stringResource(R.string.main_allow_unauthenticated), allowUnauthenticated) {
+                allowUnauthenticated = it
+                IslandStore.setAllowUnauthenticatedAccess(context, it)
+            }
+            Text(stringResource(R.string.main_unauthenticated_warning), style = MaterialTheme.typography.bodySmall)
+            tokenChange?.let { replacement ->
+                AlertDialog(
+                    onDismissRequest = { tokenChange = null },
+                    title = { Text(stringResource(R.string.change_token)) },
+                    text = { Text(stringResource(R.string.token_warning)) },
+                    confirmButton = {
+                        Button(onClick = {
+                            if (replacement.isEmpty()) IslandStore.rotateToken(context) else IslandStore.setToken(context, replacement)
+                            savedToken = IslandStore.token(context)
+                            tokenChange = null
+                        }) { Text(stringResource(R.string.inline_change_de2d4f3d)) }
+                    },
+                    dismissButton = { TextButton(onClick = { tokenChange = null }) { Text(stringResource(R.string.main_cancel)) } },
+                )
+            }
         }
-        if (section == "host") HostAccessPanel(initiallyExpanded = true)
+        if (section == "host") HostAccessPanel()
         if (section == "diagnostics") ExpandablePanel(stringResource(R.string.main_manual_json_test), initiallyExpanded = true) {
-            OutlinedTextField(json, { json = it }, label = { Text(stringResource(R.string.main_paste_configuration)) }, minLines = 3, maxLines = 8, modifier = Modifier.fillMaxWidth())
-            Button(enabled = json.isNotBlank(), onClick = {
+            OutlinedTextField(json, { json = it; status = "" }, label = { Text(stringResource(R.string.main_paste_configuration)) }, minLines = 3, maxLines = 8, modifier = Modifier.fillMaxWidth())
+            Button(enabled = json.isNotBlank(), onClick = { confirmTest = true }) { Text(stringResource(R.string.main_send_test)) }
+            if (confirmTest) ConfirmTest(onDismiss = { confirmTest = false }) {
+                confirmTest = false
                 status = runCatching {
                     IslandBridge.handle(context, parseConfiguration(context, json.trim().removePrefix("json:")))
                     context.getString(if (IslandBridge.connected) R.string.main_sent_to_essentials else R.string.main_essentials_disconnected)
                 }.getOrElse { context.getString(R.string.main_configuration_error, it.message.orEmpty()) }
-            }) { Text(stringResource(R.string.main_send_test)) }
+            }
             if (status.isNotEmpty()) Text(status, style = MaterialTheme.typography.bodySmall)
         }
         if (section == "diagnostics") ExpandablePanel(stringResource(R.string.main_event_log)) {
             if (IslandBridge.log.isEmpty()) Text(stringResource(R.string.main_no_events), style = MaterialTheme.typography.bodySmall)
             IslandBridge.log.take(15).forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
         }
-        if (section == "updates") UpdatePanel(initiallyExpanded = true)
-        if (section == "about") ExpandablePanel(stringResource(R.string.main_licenses_source)) {
+        if (section == "updates") UpdatePanel()
+        if (section == "about") {
             Text(stringResource(R.string.main_copyright))
             Text(stringResource(R.string.main_gpl_notice))
             Text("https://github.com/Nes0x/TaskerIslandIntegration")
-            val license = remember(context) { context.assets.open("licenses/GPL-3.0.txt").bufferedReader().use { it.readText() } }
-            val thirdParty = remember(context) { context.assets.open("licenses/THIRD_PARTY_NOTICES.md").bufferedReader().use { it.readText() } }
-            Text(license, style = MaterialTheme.typography.bodySmall)
-            Text(thirdParty, style = MaterialTheme.typography.bodySmall)
+            ExpandablePanel(stringResource(R.string.licenses)) {
+                for (file in listOf("GPL-3.0.txt", "THIRD_PARTY_NOTICES.md")) {
+                    val text = remember(context, file) { context.assets.open("licenses/$file").bufferedReader().use { it.readText() } }
+                    Text(text, style = MaterialTheme.typography.bodySmall)
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun HostAccessPanel(initiallyExpanded: Boolean = false) {
+private fun HostWarning() {
+    val host = IslandBridge.essentials
+    if (host.publisher == Publisher.UNKNOWN || host.publisher == Publisher.ABSENT) {
+        Text(stringResource(if (host.publisher == Publisher.UNKNOWN) R.string.essentials_unknown_publisher
+            else R.string.essentials_not_found), color = MaterialTheme.colorScheme.error)
+    }
+}
+
+@Composable
+private fun HostAccessPanel() {
     val context = LocalContext.current
     val grantStore = remember(context) { HostGrantStore(context) }
     val info = IslandBridge.previewHostInfo
@@ -318,19 +357,20 @@ private fun HostAccessPanel(initiallyExpanded: Boolean = false) {
         onPauseOrDispose {}
     }
 
-    ExpandablePanel(stringResource(R.string.main_essentials_access), initiallyExpanded = initiallyExpanded) {
-        Text(IslandBridge.essentials.description(context))
-        Text(if (info == null) stringResource(R.string.main_no_active_connection) else stringResource(R.string.main_connected_schema, info.hostSchema))
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        FieldTitle(stringResource(if (info == null) R.string.main_no_active_connection else R.string.main_essentials_connected),
+            listOfNotNull(IslandBridge.essentials.takeUnless { it.publisher == Publisher.ABSENT }?.description(context),
+                info?.let { context.getString(R.string.main_connected_schema, it.hostSchema) }).joinToString("\n"))
+        HostWarning()
         if (info != null) {
             Text(stringResource(if (info.supportsAttachments) R.string.main_host_supports_attachments else R.string.main_host_no_attachments),
                 style = MaterialTheme.typography.bodySmall)
         }
-        if (grants.isEmpty()) {
+        if (grants.isEmpty() && IslandBridge.essentials.publisher != Publisher.ABSENT) {
             Text(stringResource(R.string.main_approve_host), style = MaterialTheme.typography.bodySmall)
         }
         grants.forEach { (packageName, fingerprint) ->
-            Text(packageName, style = MaterialTheme.typography.titleSmall)
-            Text(fingerprint, style = MaterialTheme.typography.bodySmall)
+            FieldTitle(packageName, context.getString(R.string.signature_detail, fingerprint))
             OutlinedButton(onClick = { revokePackage = packageName }) { Text(stringResource(R.string.main_revoke_access)) }
         }
     }
@@ -339,7 +379,7 @@ private fun HostAccessPanel(initiallyExpanded: Boolean = false) {
         AlertDialog(
             onDismissRequest = { revokePackage = null },
             title = { Text(stringResource(R.string.main_revoke_title)) },
-            text = { Text(stringResource(R.string.main_revoke_body)) },
+            text = { Text("$packageName\n" + stringResource(R.string.main_revoke_body)) },
             confirmButton = {
                 TextButton(onClick = {
                     IslandBridge.revokeHost(context, packageName)

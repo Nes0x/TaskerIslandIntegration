@@ -14,6 +14,9 @@ import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import kotlinx.coroutines.launch
 
 private val builderSteps = listOf(R.string.inline_basics_779f6fda, R.string.inline_options_783f05fb, R.string.inline_export_b1c93ae4)
@@ -114,16 +117,14 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text(
-                    context.getString(R.string.inline_step_1_s_of_2_s_3_s_fcf6c614, stepPosition + 1, steps.size, context.getString(builderSteps[builderState.step])),
-                    style = MaterialTheme.typography.titleMedium,
-                )
+                val progress = context.getString(R.string.inline_step_1_s_of_2_s_3_s_fcf6c614,
+                    stepPosition + 1, steps.size, context.getString(builderSteps[builderState.step]))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     steps.forEach { step ->
                         val selected = builderState.step == step
                         if (selected) FilledTonalButton(
                             onClick = { goTo(step) },
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).semantics { stateDescription = progress },
                             contentPadding = PaddingValues(horizontal = 4.dp),
                         ) { Text(context.getString(builderSteps[step]), style = MaterialTheme.typography.labelMedium) }
                         else TextButton(
@@ -152,13 +153,23 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                         TextButton(onClick = builderState::acknowledgeUnknown) { Text(context.getString(R.string.inline_skip_these_fields_46bfbaba)) }
                     }
                 }
-                val fieldErrorPrefix = context.getString(R.string.inline_check_field_24c2788a)
-                errors.filterNot { error ->
-                    error.startsWith(fieldErrorPrefix) && error.removePrefix(fieldErrorPrefix) in overlongFields
-                }.forEach { error ->
-                    val prefix = fieldErrorPrefix
-                    val label = if (error.startsWith(prefix)) rules.fields[error.removePrefix(prefix)]?.label else null
-                    Text(if (label != null) prefix + label else error, color = MaterialTheme.colorScheme.error)
+                errors.distinct().forEach { error ->
+                    val field = rules.fields.values.firstOrNull {
+                        error == context.getString(R.string.inline_check_field_1_s_7c59a4e9, it.key)
+                    }
+                    val basic = field in rules.schema.basic
+                    if (field != null && field.key in overlongFields && basic && builderState.step == 0) return@forEach
+                    if (field?.key == "action" && draft["action"].isNullOrBlank()) return@forEach
+                    val message = if (field == null) error else {
+                        val group = if (basic) builderSteps[0] else rules.schema.groups.first { field in it.fields }.title
+                        val label = context.getString(field.label)
+                        val reason = rules.characterLimit(field.key)?.takeIf { field.key in overlongFields }?.let {
+                            context.getString(R.string.inline_field_too_long, it)
+                        } ?: context.getString(R.string.inline_check_field_1_s_7c59a4e9, label)
+                        if (field.key in overlongFields) "${context.getString(group)} · $label · $reason"
+                        else "${context.getString(group)} · $reason"
+                    }
+                    Text(message, color = MaterialTheme.colorScheme.error)
                 }
                 when (builderState.step) {
                     0 -> BuilderBasics(builderState, rules, command, locked = locked, onSelect = { dialog = it })
@@ -167,7 +178,7 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                         dialog = "confirm"
                     }
                 }
-                if (builderState.step != 2) {
+                if (builderState.step != 2 && builderState.mode != "action") {
                     ExpandablePanel(context.getString(R.string.inline_live_preview_approximate_bcee1a01)) {
                         ComponentPreview(builderState.mode, configuration, true)
                     }
@@ -193,20 +204,24 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                 if (!result.startsWith(context.getString(R.string.inline_invalid_json_959b6058))) {
                     dialog = ""
                     goTo(0)
-                    notify(result)
+                    if (builderState.unsupported.isNotEmpty()) notify(result)
                 }
             }
         }
-        "reset", "confirm" -> AlertDialog(
+        "confirm" -> ConfirmTest(configurationSummary(builderState.mode, configuration), { dialog = "" }) {
+            sendTest()
+            dialog = ""
+        }
+        "reset" -> AlertDialog(
             onDismissRequest = { dialog = "" },
-            title = { Text(if (dialog == "reset") context.getString(R.string.inline_clear_the_form_a14da88f) else context.getString(R.string.inline_run_in_essentials_b2510276)) },
-            text = { Text(if (dialog == "reset") context.getString(R.string.inline_this_will_discard_the_values_00fc9f66) else context.getString(R.string.inline_this_live_test_can_replace_o_9a12ad06) + "\n" + compact.take(350)) },
-            dismissButton = { TextButton(onClick = { dialog = "" }) { Text(context.getString(R.string.inline_cancel_369629f8)) } },
+            title = { Text(stringResource(R.string.inline_clear_the_form_a14da88f)) },
+            text = { Text(stringResource(R.string.inline_this_will_discard_the_values_00fc9f66)) },
+            dismissButton = { TextButton(onClick = { dialog = "" }) { Text(stringResource(R.string.main_cancel)) } },
             confirmButton = {
                 Button(onClick = {
-                    if (dialog == "reset") builderState.reset(builderState.mode) else sendTest()
+                    builderState.reset(builderState.mode)
                     dialog = ""
-                }) { Text(if (dialog == "reset") context.getString(R.string.inline_clear_7c4091b8) else context.getString(R.string.inline_send_command_45f75a8d)) }
+                }) { Text(stringResource(R.string.inline_clear_7c4091b8)) }
             },
         )
     }
@@ -217,7 +232,7 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
 private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, command: String?, locked: Boolean, onSelect: (String) -> Unit) {
     val context = LocalContext.current
     if (!locked) {
-        Text(context.getString(R.string.inline_what_would_you_like_to_creat_0fafd524), style = MaterialTheme.typography.titleLarge)
+        FieldTitle(stringResource(R.string.inline_what_would_you_like_to_creat_0fafd524), stringResource(R.string.inline_fields_accept_tasker_variabl_9c6e5bab))
         var showModes by remember { mutableStateOf(false) }
         Box(Modifier.fillMaxWidth()) {
             OutlinedButton(onClick = { showModes = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
@@ -244,11 +259,11 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, comma
     } else {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             BuilderIcon(builderState.mode)
-            Text(modeLabelResource(builderState.mode)?.let(context::getString) ?: builderState.mode, style = MaterialTheme.typography.titleMedium)
+            Text(modeLabelResource(builderState.mode)?.let(context::getString) ?: builderState.mode, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+            HelpButton(stringResource(R.string.inline_tasker_variable_69a258e5), stringResource(R.string.inline_fields_accept_tasker_variabl_9c6e5bab))
         }
     }
     Text(modeDescription(builderState.mode), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    if (locked) Text(context.getString(R.string.inline_fields_accept_tasker_variabl_9c6e5bab), style = MaterialTheme.typography.bodySmall)
     if (!locked) {
         OutlinedButton(onClick = { onSelect("templates") }, modifier = Modifier.fillMaxWidth()) {
             Text(context.getString(R.string.inline_start_with_a_template_db97a523))
@@ -262,15 +277,17 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, comma
             Text(context.getString(R.string.inline_import_json_8fd15d8a))
         }
     }
-    if (command != null) Text(actionLabel(command), style = MaterialTheme.typography.titleMedium)
-    HorizontalDivider()
+    if (command != null) {
+        Text(actionLabel(command), style = MaterialTheme.typography.titleMedium)
+        commandDescription(command)?.let { Text(stringResource(it)) }
+        HorizontalDivider()
+    }
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text(context.getString(R.string.inline_content_and_identifier_90992c27), style = MaterialTheme.typography.titleMedium)
         rules.schema.basic.filter { (command == null || it.key != "action") && rules.active(it.key) }.forEach { field ->
             key(builderState.mode, field.key) { FieldEditor(field, builderState, rules, quick = true) }
         }
     }
-    if (command == null && rules.payload().keys.any { it != "kind" }) {
+    if (command == null && rules.inputKeys.any { it != "kind" && it != "token" }) {
         TextButton(onClick = { onSelect("reset") }) { Text(context.getString(R.string.inline_clear_form_54b7be48)) }
     }
 }
@@ -278,29 +295,33 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, comma
 @Composable
 private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
     val context = LocalContext.current
-    Text(context.getString(R.string.inline_customize_246d6cec), style = MaterialTheme.typography.titleLarge)
-    Text(context.getString(R.string.inline_open_only_the_sections_you_n_48a5a9ca), color = MaterialTheme.colorScheme.onSurfaceVariant)
-    if (builderState.mode == "item" && !IslandBridge.essentials.extended) {
-        FilterChip(builderState.portable, { builderState.portable = !builderState.portable }, { Text(context.getString(R.string.inline_target_nes0x_fork_0b0ef689)) })
-    }
     val switches = when (builderState.mode) {
         "item" -> listOf("expanded", "line_visible", "compact_visible")
         "brief" -> listOf("page")
         else -> emptyList()
     }
     switches.forEach { field -> key(field) { FieldEditor(rules.fields.getValue(field), builderState, rules) } }
-    rules.schema.groups.forEach { group ->
-        val fields = group.fields.filter { it.key !in switches && it.key in rules.schema.advanced && rules.active(it.key) && (builderState.portable || IslandBridge.essentials.extended || it.key !in extendedFields) }
+    // Show appearance and interaction settings before optional automation details.
+    rules.schema.groups.sortedBy { group ->
+        group.title == R.string.inline_general_4847f71b || group.title == R.string.inline_updates_and_expiry_4c74f8c2
+    }.forEach { group ->
+        val fields = group.fields.filter { it.key != "token" && it.key !in switches && it.key in rules.schema.advanced && rules.active(it.key) && (builderState.portable || IslandBridge.essentials.extended || it.key !in extendedFields) }
         if (fields.isNotEmpty()) {
             key(builderState.mode, group.title) {
                 ExpandablePanel(
-                    context.getString(group.title),
-                    initiallyExpanded = group.startOpen && builderState.mode == "action",
+                    if (group.title == R.string.inline_general_4847f71b) stringResource(R.string.tasker_data)
+                    else context.getString(group.title),
                     icon = groupIcon(group),
                 ) {
                     fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules) } }
                 }
             }
+        }
+    }
+    if (builderState.mode == "item" && !IslandBridge.essentials.extended) {
+        ExpandablePanel(stringResource(R.string.compatibility), initiallyExpanded = builderState.portable) {
+            SwitchRow(stringResource(R.string.inline_target_nes0x_fork_0b0ef689), builderState.portable) { builderState.portable = it }
+            Text(stringResource(R.string.portable_explanation))
         }
     }
     if (builderState.mode == "brief" && rules.surface) {
@@ -319,15 +340,22 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
     val events = builderState.events(context, allowOpen, rules).filter { extended || it !in setOf("timeout", "dismiss") }
     val pluginEvents = rules.pluginEvents(context, allowOpen, extended)
     var previewEvent by remember(builderState.mode) { mutableStateOf("") }
-    Text(context.getString(R.string.inline_review_and_send_25a4cfc8), style = MaterialTheme.typography.titleLarge)
-    Text("${modeLabelResource(builderState.mode)?.let(context::getString) ?: builderState.mode} · ${configuration.stringValue("key").ifBlank { "default" }}", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(configurationSummary(builderState.mode, configuration), style = MaterialTheme.typography.titleMedium)
+    if (builderState.mode == "action") {
+        commandDescription(configuration.stringValue("action"))?.let { Text(stringResource(it)) }
+    }
+    if (warnings.isNotEmpty()) {
+        ExpandablePanel(context.getString(R.string.inline_warnings_1_s_ccf2942d, warnings.size), initiallyExpanded = true) {
+            warnings.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
+        }
+    }
     if (builderState.mode in VIEW && rules.surface) {
         ExpandablePanel(context.getString(R.string.inline_view_preview_29c42fe5), initiallyExpanded = true) {
             SurfaceBody(configuration.surfaceKey(builderState.mode), builderState.mode, configuration, info = IslandBridge.previewHostInfo) { gesture, actions, identifier, value ->
                 previewEvent = listOfNotNull(
-                    gesture, actions.takeIf { it.isNotBlank() },
-                    identifier.takeIf { it.isNotBlank() }?.let { "%id = $it" },
-                    value.takeIf { it.isNotBlank() }?.let { "%value = $it" },
+                    IslandEventFilter.fromGesture(gesture)?.let { context.getString(it.label) } ?: gesture,
+                    identifier.takeIf { it.isNotBlank() }, value.takeIf { it.isNotBlank() },
+                    actions.takeIf { it.isNotBlank() }?.let { actionSummary(context, it) },
                 ).joinToString(" · ")
             }
             if (previewEvent.isNotBlank()) Text(previewEvent, style = MaterialTheme.typography.bodySmall)
@@ -335,30 +363,33 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
     }
     ComponentPreview(builderState.mode, configuration, false)
     OutlinedButton(onClick = onTest, enabled = canTest, modifier = Modifier.fillMaxWidth()) { Text(context.getString(R.string.inline_send_test_to_island_4b1a8dbd)) }
-    if (warnings.isNotEmpty()) {
-        ExpandablePanel(context.getString(R.string.inline_warnings_1_s_ccf2942d, warnings.size), initiallyExpanded = true) {
-            warnings.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
-        }
+    if (!canTest && canExport && configuration.values.any { it.dynamic() }) {
+        Text(stringResource(R.string.test_in_tasker), style = MaterialTheme.typography.bodySmall)
+    }
+    if (!plugin && !IslandStore.allowUnauthenticatedAccess(context)) {
+        Text(stringResource(R.string.send_token_note), style = MaterialTheme.typography.bodySmall)
     }
     if (pluginEvents.isNotEmpty() || events.isNotEmpty()) {
         ExpandablePanel(context.getString(R.string.inline_events_sent_to_tasker_48afbac4)) {
             if (pluginEvents.isNotEmpty()) {
-                Text(context.getString(R.string.inline_tasker_plugin_3f4a6469), style = MaterialTheme.typography.titleSmall)
-                Text("%ti_kind · %ti_key · %ti_gesture · %ti_id · %ti_value · %ti_data", style = MaterialTheme.typography.bodySmall)
-                pluginEvents.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
+                FieldTitle(stringResource(R.string.inline_tasker_plugin_3f4a6469),
+                    PluginProtocol.eventVariableHelp(context) + "\n\n" + pluginEvents.joinToString("\n"))
+                pluginEvents.forEach { event ->
+                    val gesture = event.substringBefore(" · ")
+                    Text(IslandEventFilter.fromGesture(gesture)?.let { stringResource(it.label) } ?: gesture)
+                }
             }
             if (events.isNotEmpty()) {
-                Text("pl.nes0x.taskerislandintergration.TAPPED", style = MaterialTheme.typography.titleSmall)
-                Text("%kind · %key · %gesture · %id · %value · %data", style = MaterialTheme.typography.bodySmall)
-                events.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
+                FieldTitle(stringResource(R.string.intent_events),
+                    "pl.nes0x.taskerislandintergration.TAPPED\n%kind · %key · %gesture · %id · %value · %data\n\n" +
+                        events.joinToString("\n"))
             }
         }
     }
-    ExpandablePanel(context.getString(R.string.inline_configuration_details_6695a488)) {
-        Text(IslandBridge.essentials.description(context), style = MaterialTheme.typography.bodySmall)
-        Text(context.getString(R.string.inline_active_fields_681a355f) + " · " + (configuration.keys - "token").joinToString(), style = MaterialTheme.typography.bodySmall)
-    }
     ExpandablePanel(context.getString(R.string.inline_show_json_ab3dcc66)) {
+        FieldTitle(stringResource(R.string.inline_configuration_details_6695a488),
+            IslandBridge.essentials.description(context) + "\n" + stringResource(R.string.inline_active_fields_681a355f) +
+                " · " + (configuration.keys - "token").joinToString())
         SelectionContainer { Text(pretty, style = MaterialTheme.typography.bodySmall) }
         TextButton(onClick = onJsonCopy, enabled = canExport) { Text(context.getString(R.string.inline_copy_json_only_a917d7f1)) }
     }

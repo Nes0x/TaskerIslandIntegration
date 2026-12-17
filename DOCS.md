@@ -17,7 +17,7 @@ automatically, but actions saved before token authentication must be edited and 
 
 Listen for `pl.nes0x.taskerislandintergration.TAPPED` in **Event → System → Intent Received**.
 In secure mode, callback broadcasts are explicitly scoped to Tasker, but another app can still
-spoof the public `TAPPED` action. Enabling **Allow unauthenticated API intents** restores the
+spoof the public `TAPPED` action. Enabling **Allow commands without a token** restores the
 legacy global broadcast, so any app can also read authentic callback extras including `data`.
 
 | Variable | Meaning |
@@ -225,7 +225,7 @@ The tested host does not propagate light and dark mode changes in HostInfo.
 
 Use **Island action (recommended)** to create or update a pill, Brief card, audio attachment or switch, or choose Command to control existing entries. Use **Get information (recommended)** to query installation, connection, version, fork identity, active entry or active entry keys. **Custom JSON** and the four profile states remain separate.
 
-In **Profile → Event → Plugin → TaskerIslandIntegration → Island event (recommended)** choose an event type. Kind, key and ID are optional exact-match filters; blank matches any value. The event type selector matches one event, or all forwarded events if Any event is selected. Event delivery depends on the configured actions and host support.
+In **Profile → Event → Plugin → TaskerIslandIntegration → Island event (recommended)** choose an event type. Open **Filters** for optional exact matches by item type, item ID and button or switch ID. A blank field matches any value. Existing filters remain editable if you change the event. **Task variables → ?** lists the six outputs. The event type selector matches one event, or all forwarded events if Any event is selected. Event delivery depends on the configured actions and host support.
 
 | Event in Tasker | Gesture value | Meaning |
 | --- | --- | --- |
@@ -290,10 +290,10 @@ attach the current token automatically.
   usable avoid collapse, dismissal or removal in the card tap action. Input actions require
   an input. Page actions require multiple pages except for conditional or partial updates.
 * Original and unrecognized hosts omit fork timer and dismissal fields by default. Choose
-  **Target Nes0x fork** to prepare a portable configuration. Publication still checks the
+  **Other versions of Essentials → Include Nes0x features** to prepare a portable configuration. Publication still checks the
   actual host. Audio tests require advertised support. A switch has no expanded view.
 
-Use the % chip for variable flags and choices. Type variables directly into text and numeric
+Use **⋮** beside a switch for explicit values, defaults and variables. Partial updates show **Keep current** for omitted flags. Use the % chip for variables in choice fields. Type variables directly into text and numeric
 fields. A variable defers validation until execution in new plugin actions. A variable representing
 an entire list must resolve to valid JSON. Existing actions retain their original bundle encoding.
 
