@@ -8,17 +8,21 @@ Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a 
 
 [Strona projektu](https://nes0x.github.io/EssentialsProjects/?lang=pl#projects) · [Przykładowe zastosowania](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=pl#demo) · [Pobierz APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Pełna dokumentacja (EN)](DOCS.md) · [Zgłoś problem](https://github.com/Nes0x/TaskerIslandIntegration/issues)
 
-## Co nowego w 1.3.0?
+## Co nowego w przygotowywanej wersji 1.4.0?
 
-- **Akcja wyspy** pozwala tworzyć elementy i wydawać polecenia z jednego bloku.
-- **Pobierz informacje** łączy sześć zapytań o stan połączenia, Essentials i elementy.
-- **Zdarzenie wyspy** pozwala wybrać jedno lub wszystkie zdarzenia oraz opcjonalne filtry rodzaju elementu, jego ID (`key`) i ID przycisku lub przełącznika.
-- Starsze akcje i zdarzenia mają odpowiedni dopisek i pozostają dostępne. Nie trzeba przebudowywać działających profili Taskera.
-- Kreator ma czytelniejsze nazwy, opisy elementów, ikony, klikalne etapy i cofanie krok po kroku. Aplikacja i wtyczka korzystają ze wspólnego zielonego motywu.
+Wersja 1.4.0 jest przygotowywana na głównej gałęzi projektu. Dostępne wydania znajdziesz w sekcji [Releases](https://github.com/Nes0x/TaskerIslandIntegration/releases).
 
-[Opisy wydań (EN)](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Historia do wersji 1.3.0 (EN)](CHANGELOG.md) · [Zdarzenia Taskera i przewodnik aktualizacji (EN)](DOCS.md#tasker-plugin-13)
+- Prostsza konfiguracja i bardziej zrozumiałe opisy po polsku i angielsku, bez nadmiaru technicznych informacji.
+- Opcje dopasowują się do tworzonego elementu. Ostrzeżenie o limicie znaków pojawia się dopiero po jego przekroczeniu.
+- Przed testem lub usunięciem elementu możesz sprawdzić, co się zmieni.
+- Dowiesz się, czy polecenie wysłano, zapisano na później lub nie udało się go dostarczyć. Jeśli elementu nie widać, aplikacja podpowie, co sprawdzić.
+- Dotychczasowe profile Taskera pozostają zgodne. W nowych profilach korzystaj z Akcji wyspy, Pobierz informacje i Zdarzenia wyspy.
+
+[Opisy wydań (EN)](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Historia wersji (EN)](CHANGELOG.md) · [Dokumentacja Taskera (EN)](DOCS.md#tasker-plugin-13)
 
 ## Zrzuty ekranu
+
+Zrzuty przedstawiają interfejs wersji 1.3.0; nowsze ekrany mogą wyglądać inaczej.
 
 ### Wyspa w praktyce
 
