@@ -8,17 +8,21 @@ Tasker Island Integration is a bridge, not a standalone Dynamic Island replaceme
 
 [Project showcase](https://nes0x.github.io/EssentialsProjects/?lang=en#projects) · [Example use cases](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=en#demo) · [Download APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Full documentation](DOCS.md) · [Report an issue](https://github.com/Nes0x/TaskerIslandIntegration/issues)
 
-## What's new in 1.3.0
+## What's coming in 1.4.0
 
-- **Island action** replaces the need to select a separate block for each component or command.
-- **Get information** combines six status and entry queries into one action.
-- **Island event** lets you select a specific event or listen to all events, with optional item type, item ID (`key`) and button or switch ID filters.
-- Older actions and events are marked **(legacy)** and remain available for existing Tasker profiles. No migration is required.
-- The builder has clearer labels, component descriptions, icons, clickable steps and step-by-step Back navigation. The app and plugin share the new green theme.
+The main branch is preparing version 1.4.0. Check [Releases](https://github.com/Nes0x/TaskerIslandIntegration/releases) for available downloads.
 
-[Release notes](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [History through 1.3.0](CHANGELOG.md) · [Tasker event reference and migration guide](DOCS.md#tasker-plugin-13)
+- Simpler setup and clearer wording in English and Polish, with fewer technical details on the main screens.
+- Relevant options appear as you configure an item. Character-limit warnings appear only when a limit is exceeded.
+- Review what a test or deletion will change before confirming it.
+- See whether a request was sent, saved for later or could not be delivered, with help when an item does not appear.
+- Existing Tasker profiles remain compatible. Use Island action, Get information and Island event for new profiles.
+
+[Release notes](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Earlier versions](CHANGELOG.md) · [Tasker reference](DOCS.md#tasker-plugin-13)
 
 ## Screenshots
+
+Screenshots show the 1.3.0 interface; newer screens may differ.
 
 ### Island in action
 
