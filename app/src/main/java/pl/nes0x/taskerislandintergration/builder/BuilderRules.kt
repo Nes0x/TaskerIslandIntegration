@@ -87,6 +87,25 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
         }
     }
 
+    fun characterLimit(fieldName: String): Int? = when (fieldName) {
+        "key" -> 40
+        "text" -> 32.takeIf { mode in setOf("item", "brief") }
+        "text2" -> 32.takeIf { mode == "item" }
+        "line_start", "line_end" -> 120.takeIf { mode == "item" }
+        "title" -> when (mode) {
+            "brief" -> 32
+            "option" -> 48
+            else -> null
+        }
+        "subtitle" -> 120.takeIf { mode == "brief" }
+        "trailing_text" -> 16.takeIf { mode == "brief" }
+        else -> null
+    }
+
+    fun overlongFields(runtime: Boolean = false): Set<String> = payload().filter { (fieldName, fieldValue) ->
+        characterLimit(fieldName)?.let { fieldValue.length > it && (!fieldValue.dynamic() || runtime) } == true
+    }.keys
+
     val inputKeys get() = raw.keys
 
     // A rules instance belongs to one draft. Validation, preview and export share its JSON.
@@ -156,7 +175,7 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
         if (configuration["action"] == "batch" && configuration.stringValue("entries").isBlank()) invalid("entries")
         if (configuration["action"] in setOf("collapse","dismiss","keep_alive") && configuration["kind"] in setOf("option","attach")) invalid("kind")
         if (runtime && configuration.stringValue("action").dynamic()) invalid("action")
-        if (configuration.stringValue("key").length > 40 && (!configuration.stringValue("key").dynamic() || runtime)) invalid("key")
+        overlongFields(runtime).forEach(::invalid)
         if (mode != "action" && (runtime || !configuration.stringValue("key").dynamic())) {
             runCatching { IslandEntries.validateKey(context, mode, IslandEntries.targetKey(configuration)) }.onFailure { add(it.message.orEmpty()) }
         }

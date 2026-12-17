@@ -243,7 +243,7 @@
     <string name="inline_action_e2921b20" formatted="false">Akcja</string>
     <string name="inline_choose_what_to_do_with_islan_fecaac00" formatted="false">Wybierz, co chcesz zrobić z elementami wyspy, np. rozwinąć pigułkę lub usunąć kartę.</string>
     <string name="inline_item_type_e03a0a34" formatted="false">Rodzaj elementu</string>
-    <string name="inline_choose_the_type_of_item_to_c_a379e1b8" formatted="false">Wybierz rodzaj elementu, którego dotyczy polecenie. Domyślnie jest to pigułka. Przy usuwaniu wszystkich puste pole obejmuje wszystkie rodzaje.</string>
+    <string name="inline_choose_the_type_of_item_to_c_a379e1b8" formatted="false">Wybierz rodzaj elementu, którego dotyczy polecenie. Przy usuwaniu wszystkich pozostaw to pole puste, aby uwzględnić wszystkie rodzaje.</string>
     <string name="inline_identifier_94d2ff5f" formatted="false">Identyfikator</string>
     <string name="inline_enter_the_identifier_of_the_e9be7e54" formatted="false">Podaj identyfikator elementu, na którym chcesz wykonać polecenie.</string>
     <string name="inline_items_to_send_8aa196fd" formatted="false">Elementy do wysłania</string>
@@ -253,7 +253,7 @@
     <string name="inline_access_token_8c39b13c" formatted="false">Token dostępu</string>
     <string name="inline_required_for_api_intents_unl_48225a87" formatted="false">Wymagany dla intencji API, chyba że świadomie włączono tryb otwarty.</string>
     <string name="inline_general_4847f71b" formatted="false">Ogólne</string>
-    <string name="inline_give_the_item_an_id_such_as_c006808f" formatted="false">Nadaj elementowi nazwę, np. bateria. Użyj tego samego identyfikatora, aby go później zaktualizować. Do 40 znaków; puste pole oznacza default.</string>
+    <string name="inline_give_the_item_an_id_such_as_c006808f" formatted="false">Nadaj elementowi nazwę, np. bateria. Użyj jej ponownie, aby zaktualizować ten sam element.</string>
     <string name="inline_extra_data_for_tasker_123b51b4" formatted="false">Dodatkowe dane dla Taskera</string>
     <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">Wpisz np. nazwę zadania lub własny tekst. Tasker otrzyma go w zmiennej %data przy zdarzeniach wysyłanych przez element.</string>
     <string name="inline_updates_and_expiry_4c74f8c2" formatted="false">Aktualizacja i czas ważności</string>
@@ -266,16 +266,16 @@
     <string name="inline_custom_icon_base64_9c5da66f" formatted="false">Własna ikona (Base64)</string>
     <string name="inline_paste_a_base64_encoded_png_t_82e09814" formatted="false">Wklej obraz PNG zakodowany w Base64. Zastąpi ikonę emoji na pigułce.</string>
     <string name="inline_pill_text_90f6dd87" formatted="false">Tekst pigułki</string>
-    <string name="inline_short_information_next_to_th_e7c1793d" formatted="false">Krótka informacja widoczna przy kamerze, np. 85% lub %BATT. Do 32 znaków. Pigułka mieści łącznie dwie zwykłe komórki, w tym ikonę.</string>
+    <string name="inline_short_information_next_to_th_e7c1793d" formatted="false">Krótka informacja widoczna przy kamerze, np. 85% lub %BATT. Zwykła pigułka mieści dwie komórki, wliczając ikonę.</string>
     <string name="inline_second_text_d894398a" formatted="false">Drugi tekst</string>
-    <string name="inline_additional_pill_text_up_to_3_a2f9b007" formatted="false">Dodatkowa informacja na pigułce, do 32 znaków. Jest dostępna, gdy ikona i pierwszy tekst nie zajmują już obu komórek.</string>
-    <string name="inline_default_icon_tint_ae20abe1" formatted="false">Domyślny kolor ikon</string>
-    <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">Ustaw wspólny sposób kolorowania ikon. Możesz go zmienić osobno dla ikony pigułki, linii i własnych komórek.</string>
+    <string name="inline_additional_pill_text_up_to_3_a2f9b007" formatted="false">Dodatkowy tekst pigułki. Jest dostępny, gdy ikona i pierwszy tekst nie zajmują obu komórek.</string>
+    <string name="inline_default_icon_tint_ae20abe1" formatted="false">Kolor ikon</string>
+    <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">Ustaw kolor ikon. Możesz go zmienić osobno dla ikony pigułki, linii i własnych komórek.</string>
     <string name="inline_first_text_tint_3709e10c" formatted="false">Kolor pierwszego tekstu</string>
     <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">Ustawienie dla zgodnych wersji Essentials. Obecna wersja wyświetla tekst w kolorze swojego motywu, więc ta opcja może nie zmienić wyglądu.</string>
     <string name="inline_second_text_tint_a463a002" formatted="false">Kolor drugiego tekstu</string>
     <string name="inline_pill_icon_tint_30bdc967" formatted="false">Kolor ikony pigułki</string>
-    <string name="inline_set_the_pill_icon_tint_indep_ecbb8961" formatted="false">Ustaw kolor ikony niezależnie od domyślnego koloru ikon.</string>
+    <string name="inline_set_the_pill_icon_tint_indep_ecbb8961" formatted="false">Ustaw osobny kolor ikony pigułki.</string>
     <string name="inline_first_text_only_when_alone_1b92ca7b" formatted="false">Tekst tylko przy jednej pigułce</string>
     <string name="inline_show_the_first_text_only_whe_27c2d82b" formatted="false">Pierwszy tekst pojawi się tylko wtedy, gdy ten element jest wyświetlany samodzielnie na wyspie.</string>
     <string name="inline_second_text_only_when_alone_7e7a4923" formatted="false">Drugi tekst tylko przy jednej pigułce</string>
@@ -287,7 +287,7 @@
     <string name="inline_placement_33536f11" formatted="false">Położenie pigułki</string>
     <string name="inline_pinned_positioned_closer_to_e3302980" formatted="false">Przypięta: bliżej kamery. Dynamiczna: miejsce dobiera Essentials na podstawie innych elementów i dostępnej przestrzeni.</string>
     <string name="inline_priority_b6bcf758" formatted="false">Priorytet wyświetlania</string>
-    <string name="inline_determines_which_items_take_85049037" formatted="false">Decyduje, które elementy mają pierwszeństwo, gdy brakuje miejsca. Niższa liczba oznacza wyższy priorytet. Domyślnie 30; kolejność ustawiona w Essentials ma pierwszeństwo.</string>
+    <string name="inline_determines_which_items_take_85049037" formatted="false">Decyduje, które elementy mają pierwszeństwo, gdy brakuje miejsca. Im mniejsza liczba, tym wyższy priorytet. Pierwszeństwo ma kolejność ustawiona w Essentials.</string>
     <string name="inline_override_priority_87440d88" formatted="false">Tymczasowe pierwszeństwo</string>
     <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">Użyj np. 15, aby nadać elementowi chwilowo wyższy priorytet niż wynika z kolejności ustawionej w Essentials. Niższa liczba oznacza wyższy priorytet.</string>
     <string name="inline_allow_swipe_dismissal_777a228b" formatted="false">Zamykanie gestem</string>
@@ -305,22 +305,22 @@
     <string name="inline_base64_line_icon_186da059" formatted="false">Własna ikona linii (Base64)</string>
     <string name="inline_a_custom_base64_png_replaces_18e0b20c" formatted="false">Własny obraz PNG na pasku zastępuje emoji linii. Bez niego pozostaje emoji linii lub ikona pigułki.</string>
     <string name="inline_line_start_34fe97da" formatted="false">Tekst po lewej stronie linii</string>
-    <string name="inline_text_on_the_left_of_the_line_11b98c47" formatted="false">Treść po lewej stronie paska, do 120 znaków. Domyślnie tekst pigułki.</string>
+    <string name="inline_text_on_the_left_of_the_line_11b98c47" formatted="false">Treść po lewej stronie paska. Pozostaw puste, aby użyć tekstu pigułki.</string>
     <string name="inline_line_end_1df16211" formatted="false">Tekst po prawej stronie linii</string>
-    <string name="inline_extra_information_on_the_rig_77f09187" formatted="false">Dodatkowa informacja po prawej stronie paska, do 120 znaków.</string>
+    <string name="inline_extra_information_on_the_rig_77f09187" formatted="false">Dodatkowa informacja po prawej stronie paska.</string>
     <string name="inline_peek_after_sending_e2133952" formatted="false">Pokaż linię po wysłaniu</string>
     <string name="inline_request_a_brief_line_display_b5f31c09" formatted="false">Po wysłaniu konfiguracji poproś Essentials o krótkie pokazanie linii. Limit: raz na 10 sekund. Nie działa razem z automatycznym rozwinięciem.</string>
     <string name="inline_expand_after_sending_d5e1ef95" formatted="false">Rozwiń po wysłaniu</string>
     <string name="inline_request_the_expanded_view_im_502fbc82" formatted="false">Po wysłaniu konfiguracji od razu pokaż duży widok. Wymaga włączonego widoku rozwiniętego; limit raz na 30 sekund.</string>
     <string name="inline_card_title_a29b34d2" formatted="false">Tytuł karty</string>
-    <string name="inline_up_to_32_characters_in_the_c_e6ff7677" formatted="false">Maks. 32 znaki w wierszu karty.</string>
+    <string name="inline_up_to_32_characters_in_the_c_e6ff7677" formatted="false">Tytuł wyświetlany w wierszu karty.</string>
     <string name="inline_subtitle_34dc44cc" formatted="false">Podtytuł</string>
-    <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Maks. 120 znaków w wierszu karty.</string>
+    <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Tekst wyświetlany pod tytułem karty.</string>
     <string name="inline_brief_row_appearance_97c7870d" formatted="false">Wygląd karty Brief</string>
     <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">Emoji po lewej stronie karty, np. 📅.</string>
     <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">Wklej obraz PNG zakodowany w Base64. Zastąpi emoji po lewej stronie karty.</string>
     <string name="inline_right_side_text_f1472daa" formatted="false">Tekst po prawej</string>
-    <string name="inline_right_text_up_to_16_characte_3c36940f" formatted="false">Tekst z prawej, max 16 znaków.</string>
+    <string name="inline_right_text_up_to_16_characte_3c36940f" formatted="false">Tekst wyświetlany po prawej stronie karty.</string>
     <string name="inline_right_side_emoji_icon_5a0b52f8" formatted="false">Ikona emoji po prawej</string>
     <string name="inline_right_icon_9b3054f4" formatted="false">Ikona z prawej.</string>
     <string name="inline_custom_right_icon_base64_e9569114" formatted="false">Własna ikona po prawej (Base64)</string>
@@ -330,14 +330,14 @@
     <string name="inline_right_icon_tint_2d0540cc" formatted="false">Kolor ikony po prawej</string>
     <string name="inline_right_icon_tint_text_uses_es_b2fd29b7" formatted="false">Odcień ikony po prawej. Tekst używa kolorów Essentials.</string>
     <string name="inline_fallback_title_a5040ebe" formatted="false">Tytuł zastępczy</string>
-    <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">Pojawi się, gdy nie ustawisz tytułu karty. Do 32 znaków.</string>
+    <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">Zastąpi pusty tytuł karty.</string>
     <string name="inline_brief_tap_and_page_e1639034" formatted="false">Otwieranie karty Brief</string>
     <string name="inline_enable_card_page_f5236807" formatted="false">Włącz stronę karty</string>
-    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">Włącz, aby dotknięcie karty Brief otwierało jej stronę z treścią i przyciskami. Wyłącz, aby karta tylko pokazywała informacje bez akcji po dotknięciu. Domyślnie włączone.</string>
+    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">Włącz, aby dotknięcie karty Brief otwierało stronę z treścią i przyciskami. Wyłącz, aby karta tylko wyświetlała informacje.</string>
     <string name="inline_on_card_tap_20bf2d80" formatted="false">Po dotknięciu karty</string>
     <string name="inline_choose_what_happens_after_th_fd3d32e2" formatted="false">Wybierz, co ma się stać po otwarciu strony karty. Możesz tylko pokazać stronę, powiadomić Taskera lub powiadomić go i zwinąć Brief.</string>
     <string name="inline_use_card_header_6f6bc2ae" formatted="false">Użyj tytułu i podtytułu karty</string>
-    <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">Jeśli strona nie ma własnego tytułu lub opisu, przejmie brakującą treść z karty. Domyślnie włączone.</string>
+    <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">Użyj tytułu lub podtytułu karty, jeśli strona nie ma własnego tytułu lub opisu.</string>
     <string name="inline_initial_page_height_6063e6cf" formatted="false">Wysokość startowa strony</string>
     <string name="inline_80_640_dp_essentials_adjusts_5f63a9e2" formatted="false">80–640 dp. Essentials dostosuje rozmiar po wczytaniu treści.</string>
     <string name="inline_attachment_below_player_aa9133c0" formatted="false">Dodatek pod odtwarzaczem</string>
@@ -351,17 +351,17 @@
     <string name="inline_turn_off_to_keep_the_glow_st_6a1b5c50" formatted="false">Wyłącz, aby poświata pozostała nieruchoma.</string>
     <string name="inline_option_16dc3084" formatted="false">Opcja</string>
     <string name="inline_switch_label_9130c3fb" formatted="false">Nazwa przełącznika</string>
-    <string name="inline_switch_label_up_to_48_charac_b2559b2e" formatted="false">Napis przy przełączniku, maks. 48 znaków.</string>
+    <string name="inline_switch_label_up_to_48_charac_b2559b2e" formatted="false">Tekst wyświetlany obok przełącznika.</string>
     <string name="inline_fallback_title_6b7d6ad9" formatted="false">Nazwa zastępcza</string>
     <string name="inline_shown_when_the_switch_label_816bd54d" formatted="false">Pojawi się, gdy nie ustawisz nazwy przełącznika. Jeśli oba pola są puste, użyty zostanie identyfikator.</string>
     <string name="inline_initial_state_bcc18ca8" formatted="false">Stan początkowy przełącznika</string>
-    <string name="inline_choose_whether_the_switch_st_6bcf316e" formatted="false">Określ, czy przełącznik ma być włączony po dodaniu. Domyślnie wyłączony. Zmiana przez użytkownika wysyła zdarzenie do Taskera.</string>
+    <string name="inline_choose_whether_the_switch_st_6bcf316e" formatted="false">Określ, czy przełącznik ma być włączony po dodaniu. Zmiana wysyła zdarzenie do Taskera.</string>
     <string name="inline_item_view_b3582fa1" formatted="false">Widok elementu</string>
     <string name="inline_expanded_view_ef24362a" formatted="false">Widok rozwinięty</string>
     <string name="inline_enable_a_larger_panel_that_c_707d4205" formatted="false">Włącz większy panel, który można otworzyć po dotknięciu pigułki lub poleceniem. Możesz dodać do niego tekst, obraz, postęp i przyciski.</string>
     <string name="inline_expansion_timer_23431f0c" formatted="false">Czas po rozwinięciu</string>
     <string name="inline_expanded_duration_s_ad7ba371" formatted="false">Automatyczne zwinięcie (s)</string>
-    <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">Po tylu sekundach od rozwinięcia widok wykona ustawioną akcję. Domyślnie się zwinie. Puste pole używa czasu Essentials; 0 wyłącza odliczanie.</string>
+    <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">Po tylu sekundach widok wykona wybraną akcję. Puste pole używa czasu Essentials, a 0 wyłącza odliczanie.</string>
     <string name="inline_on_timeout_3ffa7150" formatted="false">Po upływie czasu</string>
     <string name="inline_choose_what_happens_when_the_e363762b" formatted="false">Wybierz, co ma się stać po zakończeniu odliczania widoku, np. zwinąć go lub wysłać zdarzenie do Taskera. Bez własnej akcji widok się zwinie.</string>
     <string name="inline_view_content_13abc8d5" formatted="false">Treść widoku</string>
@@ -386,13 +386,13 @@
     <string name="inline_text_input_hint_a53d35df" formatted="false">Podpowiedź w polu tekstowym</string>
     <string name="inline_enter_e_g_add_a_note_to_add_efe524e6" formatted="false">Wpisz np. Dodaj notatkę, aby dodać pole tekstowe do panelu. Zatwierdzony tekst trafia do Taskera w %value przy wysłaniu zdarzenia.</string>
     <string name="inline_text_input_button_label_84b9995c" formatted="false">Napis na przycisku pola tekstowego</string>
-    <string name="inline_input_button_label_defaults_9395f8b7" formatted="false">Napis na przycisku pola (domyślnie OK).</string>
+    <string name="inline_input_button_label_defaults_9395f8b7" formatted="false">Tekst na przycisku pola.</string>
     <string name="inline_clear_after_sending_8c515041" formatted="false">Wyczyść tekst po wysłaniu</string>
-    <string name="inline_the_input_is_cleared_after_s_072ed98b" formatted="false">Domyślnie pole jest czyszczone po zatwierdzeniu. Wyłącz, aby zachować wpisany tekst.</string>
+    <string name="inline_the_input_is_cleared_after_s_072ed98b" formatted="false">Wybierz, czy po zatwierdzeniu pole ma zostać wyczyszczone.</string>
     <string name="inline_buttons_b1d42693" formatted="false">Przyciski</string>
     <string name="inline_view_buttons_1f4ed7db" formatted="false">Przyciski widoku</string>
     <string name="inline_buttons_per_row_ac89fb42" formatted="false">Przyciski w wierszu</string>
-    <string name="inline_defaults_to_2_on_brief_pages_2e7d66f2" formatted="false">Domyślnie 2 na stronie Brief i 4 w pozostałych widokach.</string>
+    <string name="inline_defaults_to_2_on_brief_pages_2e7d66f2" formatted="false">Wybierz liczbę przycisków w jednym wierszu.</string>
     <string name="inline_appearance_and_size_aecf0745" formatted="false">Wygląd i rozmiar</string>
     <string name="inline_height_dp_84464c55" formatted="false">Wysokość (dp)</string>
     <string name="inline_initial_view_height_80_640_d_b38c6afc" formatted="false">Początkowa wysokość widoku: 80–640 dp, a dla dodatku audio 40–240 dp. W Brief ustawiona osobno wysokość strony ma pierwszeństwo.</string>
@@ -404,13 +404,13 @@
     <string name="inline_item_progress_and_button_col_deee680d" formatted="false">Kolor elementu, paska postępu i przycisków, np. #FF5722.</string>
     <string name="inline_gestures_fb680a14" formatted="false">Gesty</string>
     <string name="inline_tap_1b5e4516" formatted="false">Dotknięcie pigułki lub linii</string>
-    <string name="inline_choose_what_happens_on_tap_b_220c63d0" formatted="false">Wybierz reakcję na dotknięcie. Domyślnie pigułka otwiera większy widok, a bez niego wysyła zdarzenie do Taskera.</string>
+    <string name="inline_choose_what_happens_on_tap_b_220c63d0" formatted="false">Wybierz, co ma się stać po dotknięciu elementu.</string>
     <string name="inline_long_press_ce20c8c4" formatted="false">Dłuższe przytrzymanie</string>
-    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">Akcja wykonywana po przytrzymaniu elementu. Domyślnie wysyła zdarzenie do Taskera. Gest ustawiony w Essentials ma pierwszeństwo.</string>
+    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">Wybierz reakcję na przytrzymanie elementu. Akcja dłuższego przytrzymania ustawiona w Essentials ma pierwszeństwo.</string>
     <string name="inline_background_tap_00675d1c" formatted="false">Dotknięcie tła widoku</string>
-    <string name="inline_action_on_tapping_the_expand_0ab620cc" formatted="false">Reakcja na dotknięcie tła rozwiniętego panelu, poza przyciskami. Domyślnie wysyła zdarzenie do Taskera.</string>
+    <string name="inline_action_on_tapping_the_expand_0ab620cc" formatted="false">Wybierz reakcję na dotknięcie tła rozwiniętego panelu.</string>
     <string name="inline_on_open_f551468d" formatted="false">Polecenie otwarcia z Essentials</string>
-    <string name="inline_action_when_essentials_deleg_5265c3e8" formatted="false">Reakcja, gdy Essentials przekaże elementowi akcję otwarcia. To inne zdarzenie niż samo pojawienie się widoku. Domyślnie powiadamia Taskera.</string>
+    <string name="inline_action_when_essentials_deleg_5265c3e8" formatted="false">Wybierz reakcję, gdy Essentials przekaże polecenie otwarcia elementu. To inne zdarzenie niż pojawienie się widoku.</string>
     <string name="inline_on_swipe_dismissal_6808316f" formatted="false">Po zamknięciu gestem</string>
     <string name="inline_choose_what_happens_after_th_024927e0" formatted="false">Wybierz reakcję po zamknięciu rozwiniętego widoku gestem. Bez akcji usunięcia element pozostaje zapisany i może wrócić na wyspę.</string>
     <string name="inline_on_shown_f06d50ae" formatted="false">Po pojawieniu się widoku</string>
@@ -420,9 +420,9 @@
     <string name="inline_on_expiry_60b5362b" formatted="false">Po automatycznym usunięciu</string>
     <string name="inline_choose_an_action_when_the_it_e1f477a3" formatted="false">Wybierz akcję wykonywaną po upływie czasu ważności elementu, np. powiadomienie Taskera.</string>
     <string name="inline_on_text_submission_6d936e18" formatted="false">Po zatwierdzeniu tekstu</string>
-    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">Wybierz reakcję na zatwierdzenie pola tekstowego. Domyślnie wysyła wpisany tekst do Taskera.</string>
+    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">Wybierz reakcję na zatwierdzenie tekstu.</string>
     <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Gesty i zdarzenia widoku</string>
-    <string name="inline_action_on_tapping_the_panel_811fb927" formatted="false">Reakcja na dotknięcie tła panelu, poza przyciskami. Domyślnie wysyła zdarzenie do Taskera.</string>
+    <string name="inline_action_on_tapping_the_panel_811fb927" formatted="false">Wybierz reakcję na dotknięcie tła panelu.</string>
     <string name="inline_run_an_action_when_the_panel_9e2026cf" formatted="false">Wykonaj akcję po wczytaniu panelu. Może wykonać się ponownie, jeśli Essentials ponownie utworzy widok.</string>
     <string name="inline_run_an_action_when_the_panel_a6dfb0b0" formatted="false">Wykonaj akcję, gdy panel zniknie. Nie oznacza to usunięcia zapisanego elementu.</string>
     <string name="inline_option_expiry_5fe7e813" formatted="false">Czas ważności przełącznika</string>
@@ -533,14 +533,12 @@
     <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Zależne od zmiennych Taskera</string>
     <string name="inline_order_11_100_92661a95" formatted="false">Kolejność (11–100)</string>
     <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Akcja zamknie stronę zaraz po otwarciu.</string>
-    <string name="inline_1_s_maximum_2_s_characters_t_c77206b1">%1$s: max %2$s znaków, host przytnie resztę.</string>
     <string name="inline_no_effect_a38d35e3" formatted="false">Bez efektu</string>
     <string name="inline_review_action_order_58d95e93" formatted="false">Sprawdź kolejność akcji</string>
     <string name="inline_choose_an_action_02302009" formatted="false">Wybierz akcję.</string>
     <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">entries musi zawierać od 1 do 23 prawidłowych konfiguracji wpisów.</string>
     <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Bez key akcja dotyczy elementu „default”.</string>
     <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Brak key: użyty zostanie „default”, a każdy kolejny element nadpisze poprzedni.</string>
-    <string name="inline_key_is_limited_to_40_charact_2854d2cd" formatted="false">key: max 40 znaków, reszta zostanie obcięta.</string>
     <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">exp_progress: poza 0 do 100 zostanie przycięte.</string>
     <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">expanded_timeout_s: dozwolone 0 do 86400 sekund.</string>
     <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">expanded_timeout_s wymaga widoku rozwiniętego.</string>
@@ -581,6 +579,7 @@
     <string name="inline_delete_df25eeee" formatted="false">Usuń</string>
     <string name="inline_saved_island_entries_0316348b" formatted="false">Zapisane na wyspie</string>
     <string name="inline_check_field_1_s_7c59a4e9">Sprawdź pole %1$s</string>
+    <string name="inline_field_too_long">Nie wpisuj więcej niż %1$d znaków.</string>
     <string name="inline_check_lists_1d93df50" formatted="false">Sprawdź listy</string>
     <string name="inline_payload_too_large_for_ipc_561879e4" formatted="false">Za duże dane dla IPC</string>
     <string name="inline_any_event_b5b6af4f" formatted="false">Dowolne zdarzenie</string>

@@ -58,6 +58,9 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
     val fieldValue = builderState.values[field.key] ?: ""
     val label = context.getString(field.label)
     val help = field.help.takeIf { it != 0 }?.let(context::getString).orEmpty()
+    val characterLimitError = rules.characterLimit(field.key)
+        ?.takeIf { fieldValue.length > it && !fieldValue.dynamic() }
+        ?.let { context.getString(R.string.inline_field_too_long, it) }
     if (field.key == "token") return
     if (field.key in setOf("entries", "compact_cells", "exp_pages")) {
         Text(help, style = MaterialTheme.typography.bodySmall)
@@ -78,7 +81,12 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
             value = fieldValue,
             onValueChange = { builderState.setField(field.key, it) },
             label = { Text(label) },
-            supportingText = if (help.isNotEmpty()) { { Text(help) } } else null,
+            isError = characterLimitError != null,
+            supportingText = when {
+                characterLimitError != null -> { { Text(characterLimitError, color = MaterialTheme.colorScheme.error) } }
+                help.isNotEmpty() -> { { Text(help) } }
+                else -> null
+            },
             singleLine = field.type != BuilderFieldType.MULTI,
             minLines = if (field.type == BuilderFieldType.MULTI) 2 else 1,
             keyboardOptions = KeyboardOptions.Default,

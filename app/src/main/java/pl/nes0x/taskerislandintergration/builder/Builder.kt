@@ -32,6 +32,7 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
     val host = IslandBridge.essentials
     val configuration = if (builderState.mode == "item" && !builderState.portable) host.compatible(draft) else draft
     val errors = builderState.errors(context, rules)
+    val overlongFields = rules.overlongFields()
     val canTest = errors.isEmpty() && builderState.unsupported.isEmpty() && configuration.values.none { it.dynamic() } &&
         (builderState.mode != "attach" || IslandBridge.previewHostInfo?.supportsAttachments == true)
     val configurationJson by lazy(LazyThreadSafetyMode.NONE) { builderState.json(configuration) }
@@ -151,8 +152,11 @@ fun BuilderScreen(builderState: BuilderState, command: String? = null, freeMode:
                         TextButton(onClick = builderState::acknowledgeUnknown) { Text(context.getString(R.string.inline_skip_these_fields_46bfbaba)) }
                     }
                 }
-                errors.forEach { error ->
-                    val prefix = context.getString(R.string.inline_check_field_24c2788a)
+                val fieldErrorPrefix = context.getString(R.string.inline_check_field_24c2788a)
+                errors.filterNot { error ->
+                    error.startsWith(fieldErrorPrefix) && error.removePrefix(fieldErrorPrefix) in overlongFields
+                }.forEach { error ->
+                    val prefix = fieldErrorPrefix
                     val label = if (error.startsWith(prefix)) rules.fields[error.removePrefix(prefix)]?.label else null
                     Text(if (label != null) prefix + label else error, color = MaterialTheme.colorScheme.error)
                 }
