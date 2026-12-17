@@ -362,7 +362,7 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
             }
             if (events.isNotEmpty()) {
                 FieldTitle(stringResource(R.string.intent_events),
-                    "pl.nes0x.taskerislandintergration.TAPPED\n%kind · %key · %gesture · %id · %value · %data\n\n" +
+                    "${TaskerEvents.ACTION}\n%kind · %key · %gesture · %id · %value · %data\n\n" +
                         events.joinToString("\n"))
             }
         }
@@ -378,7 +378,7 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
         Text(context.getString(R.string.inline_add_system_send_intent_and_p_8a092722))
         SelectionContainer {
             val setupDetails = listOf(
-                context.getString(R.string.tasker_setup_action_label) to "pl.nes0x.taskerislandintergration.SEND",
+                context.getString(R.string.tasker_setup_action_label) to SEND_ACTION,
                 context.getString(R.string.tasker_setup_package_label) to "pl.nes0x.taskerislandintergration",
                 context.getString(R.string.tasker_setup_class_label) to "pl.nes0x.taskerislandintergration.SendReceiver",
                 context.getString(R.string.tasker_setup_target_label) to context.getString(R.string.tasker_setup_broadcast_receiver),

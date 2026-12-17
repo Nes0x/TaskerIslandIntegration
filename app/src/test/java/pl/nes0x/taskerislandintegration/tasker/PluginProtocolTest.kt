@@ -51,7 +51,7 @@ class PluginProtocolTest {
     @Test fun publishedIdentitySurvivesNamespaceChanges() {
         val published = "pl.nes0x.taskerislandintergration"
         assertEquals(published, application.packageName)
-        assertEquals("$published.TAPPED", TaskerEvents.ACTION)
+        assertEquals("pl.nes0x.taskerislandintegration.TAPPED", TaskerEvents.ACTION)
         assertEquals("$published.PluginReceiver", PluginReceiver::class.java.name)
         for (block in TaskerBlock.entries) {
             assertEquals("$published.Edit${block.name}", block.activity)

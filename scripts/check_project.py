@@ -20,9 +20,12 @@ events = (sources / "tasker/TaskerEvents.kt").read_text()
 gradle = (root / "app/build.gradle.kts").read_text()
 if f'namespace = "{namespace}"' not in gradle:
     sys.exit("Unexpected Kotlin namespace")
-if f'applicationId = "{package}"' not in gradle or f'const val ACTION = "{package}.TAPPED"' not in events:
+if f'applicationId = "{package}"' not in gradle or any(
+    f'"{prefix}.TAPPED"' not in events for prefix in (namespace, package)
+):
     sys.exit("Tasker package or callback changed")
 for kind, name, action in [
+    ("receiver", ".SendReceiver", namespace + ".SEND"),
     ("receiver", ".SendReceiver", package + ".SEND"),
     ("service", ".TaskerIslandIntegrationService", "com.sameerasw.island.PROVIDER"),
 ]:
@@ -36,9 +39,10 @@ for filename in ("README.md", "README.pl.md", "DOCS.md"):
     doc = (root / filename).read_text()
     for example in re.findall(r"^json:(.+)$", doc, re.M):
         json.loads(example)
-    for suffix in ("SEND", "SendReceiver", "TAPPED"):
-        if package + "." + suffix not in doc:
-            sys.exit(f"Missing {suffix} in {filename}")
+    for identifier in [package + ".SendReceiver", namespace + ".SEND", namespace + ".TAPPED",
+                       package + ".SEND", package + ".TAPPED"]:
+        if identifier not in doc:
+            sys.exit(f"Missing {identifier} in {filename}")
 pin = read_revision()
 workflow = (root / ".github/workflows/android-release.yml").read_text()
 if "ref: ${{ steps.sdk-pin.outputs.revision }}" not in workflow:

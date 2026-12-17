@@ -6,7 +6,9 @@
 
 ## Send and receive
 
-Use **System → Send Intent** with action `pl.nes0x.taskerislandintergration.SEND`, package
+From 1.4.1, use the corrected action names below. **Package** and **Class** keep their original spelling. Existing profiles using `pl.nes0x.taskerislandintergration.SEND` and `pl.nes0x.taskerislandintergration.TAPPED` still work. Each callback is broadcast under both names. Listen for only one to avoid running a task twice.
+
+Use **System → Send Intent** with action `pl.nes0x.taskerislandintegration.SEND`, package
 `pl.nes0x.taskerislandintergration`, class `pl.nes0x.taskerislandintergration.SendReceiver`
 and target **Broadcast Receiver**. Supply individual `name:value` extras or one `json:{…}` Extra.
 JSON accepts numbers, booleans and arrays and overrides individual extras. Use `true`, `1`,
@@ -15,7 +17,7 @@ The app generates an API token on first use; examples omit it for readability. I
 separate `token` extra or top-level JSON field. Plugin actions save the current token
 automatically, but actions saved before token authentication must be edited and saved again.
 
-Listen for `pl.nes0x.taskerislandintergration.TAPPED` in **Event → System → Intent Received**.
+Listen for `pl.nes0x.taskerislandintegration.TAPPED` in **Event → System → Intent Received**.
 In secure mode, callback broadcasts are explicitly scoped to Tasker, but another app can still
 spoof the public `TAPPED` action. Enabling **Allow commands without a token** restores the
 legacy global broadcast, so any app can also read authentic callback extras including `data`.
@@ -262,7 +264,7 @@ Before updating, back up Tasker. In a copy of each affected task or profile, rep
 | Item expanded, Item collapsed | Island event → View appeared or View disappeared |
 | Item dismissed, Item expired, Expansion timed out | Island event → Dismissed by gesture, Entry expired or View timed out |
 
-Island action, Get information, Custom JSON, Island event and the four states keep their component names and [result variables](README.md#tasker-plugin). Existing Any island event profiles still match all gestures unless you select a filter. The published package, SEND, TAPPED and Essentials provider names retain the spelling `taskerislandintergration`. Install over the existing app with the same signing key to keep local data and the API token.
+Island action, Get information, Custom JSON, Island event and the four states keep their component names and [result variables](README.md#tasker-plugin). Existing Any island event profiles still match all gestures unless you select a filter. The published package and Essentials provider names retain the spelling `taskerislandintergration`. Install over the existing app with the same signing key to keep local data and the API token.
 
 The localized action and event labels do not change the Send Intent JSON keys, values or callback broadcast contract. In the builder, Send event corresponds to callback; a visible view is not the same thing as a saved active entry.
 

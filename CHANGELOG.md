@@ -2,6 +2,9 @@
 
 ## 1.4.1 (unreleased)
 
+### Improvements
+- Use the corrected SEND and TAPPED action names in new profiles. Existing names still work. Listen for only one TAPPED action per task.
+
 ### Breaking Changes
 - Replace legacy creation and command actions with Island action, queries with Get information and events with Island event before updating. [Migration table](DOCS.md#updating-existing-profiles)
 

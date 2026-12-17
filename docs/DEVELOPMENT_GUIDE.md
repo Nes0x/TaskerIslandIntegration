@@ -12,7 +12,7 @@ Use Material 3 and test dynamic color, dark mode, accessible labels, scalable te
 
 ## Code and tests
 
-Use `pl.nes0x.taskerislandintegration` for the namespace, implementation and tests. The published application ID and the Android entry points in `Components.kt` retain `pl.nes0x.taskerislandintergration` for in-place upgrades, Tasker profiles and Essentials provider grants. Keep the fully qualified names in the manifest and the SEND and TAPPED actions unchanged.
+Use `pl.nes0x.taskerislandintegration` for the namespace, implementation and tests. The published application ID and the Android entry points in `Components.kt` retain `pl.nes0x.taskerislandintergration` for in-place upgrades, Tasker profiles and Essentials provider grants. Keep the fully qualified component names and both spellings of SEND and TAPPED. Use the corrected actions in the builder. Both callback broadcasts must have identical extras and scope.
 
 Folders group code by feature. Preserve component names referenced by the manifest and Tasker profiles. Mirror feature folders under `src/test`.
 

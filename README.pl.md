@@ -187,9 +187,11 @@ Jeśli elementu nadal nie widać, rozwiń **Nie widzisz elementu?**. Znajdziesz 
 
 Integracją możesz sterować także z Taskera bez wtyczki lub z innej aplikacji Androida, która potrafi wysłać broadcast Intent. W Taskerze skonfiguruj **System → Send Intent**:
 
+Od wersji 1.4.1 używaj poprawionych nazw akcji poniżej. Pola **Package** i **Class** zachowują oryginalną pisownię. Dotychczasowe profile z akcjami `pl.nes0x.taskerislandintergration.SEND` i `pl.nes0x.taskerislandintergration.TAPPED` nadal działają. Aplikacja wysyła każde zdarzenie pod obiema nazwami. Nasłuchuj tylko jednej z nich, aby zadanie nie uruchamiało się dwa razy.
+
 | Pole | Wartość |
 | --- | --- |
-| Action | `pl.nes0x.taskerislandintergration.SEND` |
+| Action | `pl.nes0x.taskerislandintegration.SEND` |
 | Package | `pl.nes0x.taskerislandintergration` |
 | Class | `pl.nes0x.taskerislandintergration.SendReceiver` |
 | Target | Broadcast Receiver |
@@ -209,7 +211,7 @@ json:{"action":"remove","key":"status"}
 
 Dołącz token do obu poleceń. Przy ręcznym tworzeniu JSON zadbaj o prawidłowe kodowanie cudzysłowów.
 
-Aby odbierać callbacki w Taskerze przez Intent, utwórz profil **Event → System → Intent Received** z akcją `pl.nes0x.taskerislandintergration.TAPPED`. Dostępne zmienne to `%kind`, `%key`, `%gesture`, `%id`, `%value` i `%data` (bez prefiksu `ti_`).
+Aby odbierać callbacki w Taskerze przez Intent, utwórz profil **Event → System → Intent Received** z akcją `pl.nes0x.taskerislandintegration.TAPPED`. Dostępne zmienne to `%kind`, `%key`, `%gesture`, `%id`, `%value` i `%data` (bez prefiksu `ti_`).
 
 [Pełne API Intent, pola JSON, polecenia i przykłady (EN)](DOCS.md)
 

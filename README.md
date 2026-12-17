@@ -185,9 +185,11 @@ If an item is missing after sending, open **Can’t see the item?** for checks a
 
 You can also control the integration from Tasker without the plugin, or from another Android app capable of sending broadcast intents. Configure **System → Send Intent** in Tasker as follows:
 
+From 1.4.1, use the corrected action names below. **Package** and **Class** keep their original spelling. Existing profiles using `pl.nes0x.taskerislandintergration.SEND` and `pl.nes0x.taskerislandintergration.TAPPED` still work. Each callback is broadcast under both names. Listen for only one to avoid running a task twice.
+
 | Field | Value |
 | --- | --- |
-| Action | `pl.nes0x.taskerislandintergration.SEND` |
+| Action | `pl.nes0x.taskerislandintegration.SEND` |
 | Package | `pl.nes0x.taskerislandintergration` |
 | Class | `pl.nes0x.taskerislandintergration.SendReceiver` |
 | Target | Broadcast Receiver |
@@ -207,7 +209,7 @@ json:{"action":"remove","key":"status"}
 
 Include the token in both requests. For manually constructed JSON, escape quotes correctly.
 
-To receive callbacks in Tasker using intents, create **Event → System → Intent Received** with action `pl.nes0x.taskerislandintergration.TAPPED`. Its variables are `%kind`, `%key`, `%gesture`, `%id`, `%value` and `%data` (without the `ti_` prefix).
+To receive callbacks in Tasker using intents, create **Event → System → Intent Received** with action `pl.nes0x.taskerislandintegration.TAPPED`. Its variables are `%kind`, `%key`, `%gesture`, `%id`, `%value` and `%data` (without the `ti_` prefix).
 
 [Full Intent API, JSON fields, commands and examples](DOCS.md)
 

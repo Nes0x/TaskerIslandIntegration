@@ -61,7 +61,7 @@ if [[ -n "${1:-}" ]]; then
     adb shell am start -W -n "$pkg/.MainActivity"
     assert_screen SmokeTest
 fi
-adb shell am broadcast -n "$pkg/.SendReceiver" -a "$pkg.SEND" --es token "$token" --es key emulator --es action remove
+adb shell am broadcast -n "$pkg/.SendReceiver" -a pl.nes0x.taskerislandintegration.SEND --es token "$token" --es key emulator --es action remove
 unset token
 adb shell am start -W -n "$pkg/.MainActivity"
 assert_screen "$empty_items_label"

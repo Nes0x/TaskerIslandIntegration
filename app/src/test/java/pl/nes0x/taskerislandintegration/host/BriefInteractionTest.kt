@@ -382,17 +382,33 @@ class BriefInteractionTest {
     }
 
     @Test
-    fun callbackBroadcastIsScopedByDefaultAndOpenOnlyWhenRequested() {
-        TaskerEvents.send(application, "item", "private", "tap", data = "private-data")
-        val scoped = callbacks().last()
-        assertEquals("net.dinglisch.android.taskerm", scoped.`package`)
-        assertEquals("private-data", scoped.getStringExtra("data"))
+    fun bothCallbackNamesCarryTheSameFieldsAndRespectTheSelectedScope() {
+        val actions = setOf("pl.nes0x.taskerislandintegration.TAPPED", "pl.nes0x.taskerislandintergration.TAPPED")
+        for (open in listOf(false, true)) {
+            IslandStore.setAllowUnauthenticatedAccess(application, open)
+            val before = shadowOf(application).broadcastIntents.size
+            TaskerEvents.send(application, "item", "test", "button", "ok", "1", "payload")
+            val sent = shadowOf(application).broadcastIntents.drop(before).filter { it.action in actions }
+            assertEquals(2, sent.size)
+            assertEquals(actions, sent.map { it.action }.toSet())
+            for (intent in sent) {
+                assertEquals(if (open) null else "net.dinglisch.android.taskerm", intent.`package`)
+                assertEquals(listOf("item", "test", "button", "ok", "1", "payload"),
+                    listOf("kind", "key", "gesture", "id", "value", "data").map { intent.getStringExtra(it) })
+            }
+        }
+    }
 
-        IslandStore.setAllowUnauthenticatedAccess(application, true)
-        TaskerEvents.send(application, "item", "open", "tap", data = "public-data")
-        val open = callbacks().last()
-        assertNull(open.`package`)
-        assertEquals("public-data", open.getStringExtra("data"))
+    @Test
+    fun bothSendNamesRequireAuthorizationAndPublishOnce() {
+        for (action in listOf("pl.nes0x.taskerislandintegration.SEND", "pl.nes0x.taskerislandintergration.SEND")) {
+            val before = publications
+            val intent = Intent(action).putExtra("key", "test").putExtra("text", "ready")
+            SendReceiver().onReceive(application, intent)
+            assertEquals(before, publications)
+            SendReceiver().onReceive(application, intent.putExtra("token", IslandStore.token(application)))
+            assertEquals(before + 1, publications)
+        }
     }
 
     @Test
@@ -648,7 +664,7 @@ class BriefInteractionTest {
     }
 
     private fun send(json: String, extras: IslandConfiguration = emptyMap(), authenticated: Boolean = true) {
-        SendReceiver().onReceive(application, Intent("pl.nes0x.taskerislandintergration.SEND").apply {
+        SendReceiver().onReceive(application, Intent(SEND_ACTION).apply {
             extras.forEach { (key, value) -> putExtra(key, value) }
             if (authenticated) putExtra("token", IslandStore.token(application))
             putExtra("json", json)
