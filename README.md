@@ -8,9 +8,9 @@ Tasker Island Integration is a bridge, not a standalone Dynamic Island replaceme
 
 [Project showcase](https://nes0x.github.io/EssentialsProjects/?lang=en#projects) · [Example use cases](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=en#demo) · [Download APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Full documentation](DOCS.md) · [Report an issue](https://github.com/Nes0x/TaskerIslandIntegration/issues)
 
-## Preparing for 1.4.1 (unreleased)
+## What's new in 1.4.1
 
-**Breaking change.** Back up Tasker and [replace legacy blocks](DOCS.md#updating-existing-profiles) before updating. Actions and events labelled “legacy” will stop working. Island action, Get information, Custom JSON, Island event and the four states need no changes. If you use [intents](DOCS.md#send-and-receive), update the SEND and TAPPED action names after upgrading.
+**Breaking change.** Back up Tasker and [replace legacy blocks](DOCS.md#updating-existing-profiles) before updating. Legacy Tasker actions, queries and events have been removed. The installed app ID remains unchanged. Island action, Get information, Custom JSON, Island event and the four states need no changes. If you use [intents](DOCS.md#send-and-receive), update the SEND and TAPPED action names after upgrading.
 
 ## What's new in 1.4.0
 
