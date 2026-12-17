@@ -8,9 +8,7 @@ Tasker Island Integration is a bridge, not a standalone Dynamic Island replaceme
 
 [Project showcase](https://nes0x.github.io/EssentialsProjects/?lang=en#projects) · [Example use cases](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=en#demo) · [Download APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Full documentation](DOCS.md) · [Report an issue](https://github.com/Nes0x/TaskerIslandIntegration/issues)
 
-## What's coming in 1.4.0
-
-The main branch is preparing version 1.4.0. Check [Releases](https://github.com/Nes0x/TaskerIslandIntegration/releases) for available downloads.
+## What's new in 1.4.0
 
 - Simpler setup and clearer wording in English and Polish, with fewer technical details on the main screens.
 - Relevant options appear as you configure an item. Character-limit warnings appear only when a limit is exceeded.
@@ -21,8 +19,6 @@ The main branch is preparing version 1.4.0. Check [Releases](https://github.com/
 [Release notes](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Earlier versions](CHANGELOG.md) · [Tasker reference](DOCS.md#tasker-plugin-13)
 
 ## Screenshots
-
-Screenshots show the 1.3.0 interface; newer screens may differ.
 
 ### Island in action
 

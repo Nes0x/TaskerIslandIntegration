@@ -8,9 +8,7 @@ Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a 
 
 [Strona projektu](https://nes0x.github.io/EssentialsProjects/?lang=pl#projects) · [Przykładowe zastosowania](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=pl#demo) · [Pobierz APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Pełna dokumentacja (EN)](DOCS.md) · [Zgłoś problem](https://github.com/Nes0x/TaskerIslandIntegration/issues)
 
-## Co nowego w przygotowywanej wersji 1.4.0?
-
-Wersja 1.4.0 jest przygotowywana na głównej gałęzi projektu. Dostępne wydania znajdziesz w sekcji [Releases](https://github.com/Nes0x/TaskerIslandIntegration/releases).
+## Co nowego w 1.4.0?
 
 - Prostsza konfiguracja i bardziej zrozumiałe opisy po polsku i angielsku, bez nadmiaru technicznych informacji.
 - Opcje dopasowują się do tworzonego elementu. Ostrzeżenie o limicie znaków pojawia się dopiero po jego przekroczeniu.
@@ -21,8 +19,6 @@ Wersja 1.4.0 jest przygotowywana na głównej gałęzi projektu. Dostępne wydan
 [Opisy wydań (EN)](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Historia wersji (EN)](CHANGELOG.md) · [Dokumentacja Taskera (EN)](DOCS.md#tasker-plugin-13)
 
 ## Zrzuty ekranu
-
-Zrzuty przedstawiają interfejs wersji 1.3.0; nowsze ekrany mogą wyglądać inaczej.
 
 ### Wyspa w praktyce
 
