@@ -4,6 +4,8 @@ import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 
+internal const val ITEM_KEY_LIMIT = 40
+
 private val booleanValues = setOf("true", "false", "yes", "no", "tak", "nie", "0", "1")
 private val variable = Regex("%[A-Za-z][A-Za-z0-9_]*")
 internal fun String.dynamic() = variable.containsMatchIn(this)
@@ -88,7 +90,7 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
     }
 
     fun characterLimit(fieldName: String): Int? = when (fieldName) {
-        "key" -> 40
+        "key" -> ITEM_KEY_LIMIT
         "text" -> 32.takeIf { mode in setOf("item", "brief") }
         "text2" -> 32.takeIf { mode == "item" }
         "line_start", "line_end" -> 120.takeIf { mode == "item" }
