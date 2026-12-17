@@ -41,7 +41,7 @@
     <string name="updates_download">Get %1$s on GitHub</string>
     <string name="plugin_event_instructions">Choose which island event should run this task. Select one event or all events.</string>
     <string name="plugin_legacy_event_notice">Legacy block. Existing profiles still work. Use Island event for new profiles.</string>
-    <string name="plugin_event_support">Events depend on the item's settings and your Essentials version. Enable the matching action in the builder.</string>
+    <string name="plugin_event_support">Events depend on item settings and the installed Essentials version. Enable the matching action in the builder.</string>
     <string name="plugin_result_variable">Result variable</string>
     <string name="plugin_configuration">Configuration</string>
     <string name="plugin_optional_filters">Optional. Leave blank to match any item or button ID.</string>
@@ -56,7 +56,7 @@
     <string name="plugin_event_open_description">Essentials asked to open the item. This is different from the view appearing.</string>
     <string name="plugin_event_view_description">Sent when a view appears or closes, not when an item is saved or removed. It can happen again if the view is recreated.</string>
     <string name="plugin_event_dismiss_description">The view was closed with a gesture. The item may still be saved.</string>
-    <string name="plugin_event_timeout_description">The view's timer ended. The item may still be saved.</string>
+    <string name="plugin_event_timeout_description">The timer ended for this view. The item may still be saved.</string>
     <string name="plugin_event_expire_description">The saved item expired and was removed.</string>
     <string name="plugin_event_any_description">Runs this task for every event that matches the filters.</string>
     <string name="plugin_query_prompt">What would you like to check?</string>
