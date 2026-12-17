@@ -10,10 +10,11 @@ require((releaseKeystore == null) == (releasePassword == null)) {
 }
 
 android {
-    namespace = "pl.nes0x.taskerislandintergration"
+    namespace = "pl.nes0x.taskerislandintegration"
     compileSdk = 37
     compileSdkMinor = 1
     defaultConfig {
+        // Keep the published spelling for in-place upgrades, Tasker profiles and Essentials grants.
         applicationId = "pl.nes0x.taskerislandintergration"
         minSdk = 30
         targetSdk = 35

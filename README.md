@@ -8,15 +8,18 @@ Tasker Island Integration is a bridge, not a standalone Dynamic Island replaceme
 
 [Project showcase](https://nes0x.github.io/EssentialsProjects/?lang=en#projects) · [Example use cases](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=en#demo) · [Download APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Full documentation](DOCS.md) · [Report an issue](https://github.com/Nes0x/TaskerIslandIntegration/issues)
 
+## Before upgrading from 1.4.0
+
+**Breaking change.** Back up Tasker and [replace legacy blocks](DOCS.md#updating-existing-profiles) before updating. Actions and events labelled “legacy” will stop working. Island action, Get information, Custom JSON, Island event and the four states need no changes.
+
 ## What's new in 1.4.0
 
 - Simpler setup and clearer wording in English and Polish, with fewer technical details on the main screens.
 - Relevant options appear as you configure an item. Character-limit warnings appear only when a limit is exceeded.
 - Review what a test or deletion will change before confirming it.
 - See whether a request was sent, saved for later or could not be delivered, with help when an item does not appear.
-- Existing Tasker profiles remain compatible. Use Island action, Get information and Island event for new profiles.
 
-[Release notes](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Earlier versions](CHANGELOG.md) · [Tasker reference](DOCS.md#tasker-plugin-13)
+[Release notes](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Earlier versions](CHANGELOG.md) · [Tasker reference](DOCS.md#tasker-plugin)
 
 ## Screenshots
 
@@ -152,9 +155,7 @@ No separate Send Intent action is needed. Run tests with variables in Tasker so 
 
 Island actions also return `%ti_delivery` for conditions and `%ti_feedback` for a summary in your language. A `sent` result means the app sent a request. Essentials does not confirm display. See [delivery results and SDK limits](DOCS.md#delivery-and-sdk-limits).
 
-Older individual creation, command and query actions are marked (legacy). Existing tasks keep their original blocks and result variables. Use the recommended actions for new tasks; Custom JSON and profile states remain separate. Icons identify components, commands, events and queries in Tasker and the editors.
-
-Boolean results are `true` or `false`. An active entry is not necessarily visible. Choose a kind to restrict a query or distinguish identical keys. Choose an event type in Island event, or leave it at Any event. Empty entry filters match any entry; multiple profiles may match. Older event blocks are marked (legacy) and continue to work, including existing Any island event profiles. Do not duplicate an existing profile unless you want both tasks to run. Events are short-lived and require Tasker to be running.
+Boolean results are `true` or `false`. An active entry is not necessarily visible. Choose a kind to restrict a query or distinguish identical keys. Choose an event type in Island event, or leave it at Any event. Empty entry filters match any entry; multiple profiles may match. Do not duplicate an existing profile unless you want both tasks to run. Events are short-lived and require Tasker to be running.
 
 Clear without a kind removes every kind. Batch accepts a JSON array; Custom JSON accepts an object. New plugin configurations substitute nested JSON strings separately.
 
@@ -162,7 +163,7 @@ Clear without a kind removes every kind. Batch accepts a JSON array; Custom JSON
 
 ## Interactive builder and configuration library
 
-The standalone app and the graphical Tasker plugin editor share the builder. The standalone builder and recommended Island action let you choose the component or command in Basics. Older dedicated blocks keep their original selection.
+The standalone app and the graphical Tasker plugin editor share the builder. The standalone builder and recommended Island action let you choose the component or command in Basics.
 
 - **Basics:** choose a component or template, enter its item ID and main content.
 - **Options:** configure relevant appearance, interactions and lifetime. Commands go directly to Export.
@@ -231,7 +232,6 @@ The host can consume taps and long presses. Select `callback` to forward support
 - Do not share the token, private Tasker profiles or other secrets. Secure-mode callbacks are scoped to Tasker, but another app can spoof the public `TAPPED` action. Do not treat callbacks alone as proof of authenticity.
 - Enable **Allow commands without a token** only as a deliberate compatibility choice. It permits tokenless requests and makes authentic callback broadcasts readable by other apps.
 - If the Island is disconnected, check that the provider is enabled and approved in Essentials. Stored entries are republished when the connection resumes. Access can be revoked in the app's Settings.
-- If migrating from an older package, update the Intent Action, Package, Class and callback action and approve access again. The new package installs separately.
 
 [Security policy](SECURITY.md) · [Security review and limitations](SECURITY_AUDIT.md)
 

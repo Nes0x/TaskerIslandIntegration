@@ -37,7 +37,6 @@
     <string name="updates_check">Check for updates</string>
     <string name="updates_no_browser">No browser available.</string>
     <string name="updates_download">Get %1$s on GitHub</string>
-    <string name="plugin_legacy_event_notice">For new profiles, choose Island event.</string>
     <string name="plugin_event_support">The item must send this event. Available events depend on your version of Essentials.</string>
     <string name="plugin_optional_filters">Leave a field empty to match any value.</string>
     <string name="plugin_kind">Item type</string>
@@ -139,42 +138,13 @@
     <string name="send_rejected">SEND rejected: %1$s</string>
     <string name="plugin_island_action">Island action (recommended)</string>
     <string name="plugin_island_query">Get information (recommended)</string>
-    <string name="legacy_action_notice">For new tasks, choose Island action.</string>
-    <string name="legacy_query_notice">For new tasks, choose Get information.</string>
     <string name="query_installed">Is Essentials installed?</string>
     <string name="query_connected">Connection to Essentials</string>
     <string name="query_version">Essentials version</string>
     <string name="query_fork">Is the Nes0x version installed?</string>
     <string name="query_active">Is an item active?</string>
     <string name="query_items">List active items</string>
-    <string name="plugin_pill">Create or update pill (legacy)</string>
-    <string name="plugin_brief">Create or update Brief (legacy)</string>
-    <string name="plugin_attachment">Create or update attachment (legacy)</string>
-    <string name="plugin_option">Create or update switch (legacy)</string>
-    <string name="plugin_expand">Expand (legacy)</string>
-    <string name="plugin_collapse">Collapse (legacy)</string>
-    <string name="plugin_peek">Show line (legacy)</string>
-    <string name="plugin_remove">Remove (legacy)</string>
-    <string name="plugin_clear">Clear (legacy)</string>
-    <string name="plugin_batch">Batch update (legacy)</string>
     <string name="plugin_json">Custom JSON</string>
-    <string name="plugin_installed">Is Essentials installed (legacy)</string>
-    <string name="plugin_connected">Is connected (legacy)</string>
-    <string name="plugin_version">Get Essentials version (legacy)</string>
-    <string name="plugin_fork">Is Nes0x fork (legacy)</string>
-    <string name="plugin_active">Is item active (legacy)</string>
-    <string name="plugin_items">Get active items (legacy)</string>
-    <string name="plugin_tap">Pill tapped (legacy)</string>
-    <string name="plugin_longpress">Pill long pressed (legacy)</string>
-    <string name="plugin_button">Button clicked (legacy)</string>
-    <string name="plugin_input">Text submitted (legacy)</string>
-    <string name="plugin_shown">Item expanded (legacy)</string>
-    <string name="plugin_hidden">Item collapsed (legacy)</string>
-    <string name="plugin_dismiss">Item dismissed (legacy)</string>
-    <string name="plugin_expire">Item expired (legacy)</string>
-    <string name="plugin_page">Page changed (legacy)</string>
-    <string name="plugin_switch">Switch changed (legacy)</string>
-    <string name="plugin_timeout">Expansion timed out (legacy)</string>
     <string name="plugin_anyevent">Island event (recommended)</string>
     <string name="event_any">Any event</string>
     <string name="event_tap">Tap</string>
@@ -487,7 +457,6 @@
     <string name="inline_add_row_2a03a950" formatted="false">Add row</string>
     <string name="inline_enter_button_labels_94db1118" formatted="false">Enter button labels</string>
     <string name="inline_enter_row_labels_f4c628a6" formatted="false">Enter row labels</string>
-    <string name="inline_json_does_not_match_this_tas_eb09e0f2" formatted="false">JSON does not match this Tasker block.</string>
     <string name="inline_loaded_b73f304a" formatted="false">Loaded.</string>
     <string name="inline_skipped_fields_5f56df1f" formatted="false">Skipped fields</string>
     <string name="inline_invalid_json_1_s_af89acca">Invalid JSON: %1$s</string>

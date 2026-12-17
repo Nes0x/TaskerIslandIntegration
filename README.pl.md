@@ -8,15 +8,18 @@ Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a 
 
 [Strona projektu](https://nes0x.github.io/EssentialsProjects/?lang=pl#projects) · [Przykładowe zastosowania](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=pl#demo) · [Pobierz APK](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Pełna dokumentacja (EN)](DOCS.md) · [Zgłoś problem](https://github.com/Nes0x/TaskerIslandIntegration/issues)
 
+## Przed aktualizacją z 1.4.0
+
+**Zmiana niezgodna wstecz.** Przed aktualizacją zrób kopię zapasową Taskera i [zastąp starsze bloki](DOCS.md#updating-existing-profiles). Akcje i zdarzenia oznaczone jako „starsza” lub „starsze” przestaną działać. Akcja wyspy, Pobierz informacje, Własny JSON, Zdarzenie wyspy i cztery stany nie wymagają zmian.
+
 ## Co nowego w 1.4.0?
 
 - Prostsza konfiguracja i bardziej zrozumiałe opisy po polsku i angielsku, bez nadmiaru technicznych informacji.
 - Opcje dopasowują się do tworzonego elementu. Ostrzeżenie o limicie znaków pojawia się dopiero po jego przekroczeniu.
 - Przed testem lub usunięciem elementu możesz sprawdzić, co się zmieni.
 - Dowiesz się, czy polecenie wysłano, zapisano na później lub nie udało się go dostarczyć. Jeśli elementu nie widać, aplikacja podpowie, co sprawdzić.
-- Dotychczasowe profile Taskera pozostają zgodne. W nowych profilach korzystaj z Akcji wyspy, Pobierz informacje i Zdarzenia wyspy.
 
-[Opisy wydań (EN)](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Historia wersji (EN)](CHANGELOG.md) · [Dokumentacja Taskera (EN)](DOCS.md#tasker-plugin-13)
+[Opisy wydań (EN)](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Historia wersji (EN)](CHANGELOG.md) · [Dokumentacja Taskera (EN)](DOCS.md#tasker-plugin)
 
 ## Zrzuty ekranu
 
@@ -152,9 +155,7 @@ Nie potrzebujesz osobnej akcji Send Intent. Test ze zmiennymi uruchom w Taskerze
 
 Akcje wyspy zwracają też `%ti_delivery` do użycia w warunkach oraz `%ti_feedback` z opisem w języku aplikacji. Wynik `sent` oznacza wysłanie polecenia. Essentials nie potwierdza wyświetlenia elementu. Zobacz [wyniki wysyłki i ograniczenia SDK](DOCS.md#delivery-and-sdk-limits).
 
-Starsze pojedyncze akcje tworzenia, sterowania i zapytań mają dopisek (starsza). Zapisane zadania zachowują swoje bloki i zmienne wynikowe. W nowych zadaniach wybieraj zalecane akcje; Własny JSON i stany profili pozostają osobno. Ikony pomagają rozpoznać elementy, polecenia, zdarzenia i zapytania w Taskerze oraz edytorach.
-
-Wyniki logiczne mają wartość `true` lub `false`. Aktywny wpis nie musi być widoczny. Wybierz rodzaj, aby ograniczyć zapytanie lub rozróżnić identyczne klucze. W Zdarzeniu wyspy wybierz rodzaj zdarzenia lub pozostaw Dowolne zdarzenie. Puste filtry elementu pasują do dowolnego elementu; może pasować kilka profili. Starsze bloki są oznaczone dopiskiem (starsze) i nadal działają, także zapisane profile Dowolne zdarzenie wyspy. Nie duplikuj istniejącego profilu, chyba że chcesz uruchamiać oba zadania. Zdarzenia są krótkotrwałe i wymagają działającego Taskera.
+Wyniki logiczne mają wartość `true` lub `false`. Aktywny wpis nie musi być widoczny. Wybierz rodzaj, aby ograniczyć zapytanie lub rozróżnić identyczne klucze. W Zdarzeniu wyspy wybierz rodzaj zdarzenia lub pozostaw Dowolne zdarzenie. Puste filtry elementu pasują do dowolnego elementu; może pasować kilka profili. Nie duplikuj istniejącego profilu, chyba że chcesz uruchamiać oba zadania. Zdarzenia są krótkotrwałe i wymagają działającego Taskera.
 
 Czyszczenie bez rodzaju usuwa wszystkie wpisy. Pakiet przyjmuje tablicę JSON, a własny JSON przyjmuje obiekt. Nowe konfiguracje wtyczki podstawiają osobno teksty zagnieżdżone w JSON.
 
@@ -162,7 +163,7 @@ Czyszczenie bez rodzaju usuwa wszystkie wpisy. Pakiet przyjmuje tablicę JSON, a
 
 ## Interaktywny kreator i biblioteka konfiguracji
 
-Samodzielna aplikacja oraz graficzny edytor wtyczki Taskera korzystają ze wspólnego kreatora. W aplikacji oraz zalecanej Akcji wyspy wybierasz element lub polecenie w Podstawach. Starsze bloki zachowują swój ustalony rodzaj lub polecenie.
+Samodzielna aplikacja oraz graficzny edytor wtyczki Taskera korzystają ze wspólnego kreatora. W aplikacji oraz zalecanej Akcji wyspy wybierasz element lub polecenie w Podstawach.
 
 - **Podstawy:** wybierz komponent lub szablon, wpisz jego ID i główną treść.
 - **Opcje:** ustaw odpowiednie parametry wyglądu, interakcji i czasu działania. Polecenia przechodzą od razu do eksportu.
@@ -233,7 +234,6 @@ Host może przejąć dotknięcie lub przytrzymanie. Wybierz `callback`, aby prze
 - Nie udostępniaj tokenu, prywatnych profili Taskera ani innych sekretów. W trybie zabezpieczonym callbacki są kierowane do Taskera, lecz inna aplikacja może podszyć się pod publiczną akcję `TAPPED`. Nie traktuj samych callbacków jako dowodu autentyczności.
 - Opcję **Zezwalaj na polecenia bez tokenu** włączaj tylko świadomie dla zgodności. Pozwala wysyłać polecenia bez tokenu i umożliwia innym aplikacjom odczyt autentycznych callbacków.
 - Jeśli wyspa jest rozłączona, sprawdź, czy provider jest włączony i zatwierdzony w Essentials. Zapisane wpisy są ponownie publikowane po wznowieniu połączenia. Dostęp można cofnąć w ustawieniach aplikacji.
-- Przy migracji ze starszego pakietu zaktualizuj Action, Package, Class i akcję odbiorczą oraz ponownie zatwierdź dostęp. Nowy pakiet instaluje się jako osobna aplikacja.
 
 [Polityka bezpieczeństwa](SECURITY.md) · [Przegląd bezpieczeństwa i ograniczenia](SECURITY_AUDIT.md)
 

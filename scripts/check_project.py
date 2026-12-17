@@ -13,15 +13,20 @@ main = root / "app/src/main"
 manifest = ET.parse(main / "AndroidManifest.xml")
 android = "{http://schemas.android.com/apk/res/android}"
 package = "pl.nes0x.taskerislandintergration"
-sources = main / "java" / package.replace(".", "/")
+namespace = "pl.nes0x.taskerislandintegration"
+sources = main / "java" / namespace.replace(".", "/")
+components = (main / "java" / package.replace(".", "/") / "Components.kt").read_text()
 events = (sources / "tasker/TaskerEvents.kt").read_text()
 gradle = (root / "app/build.gradle.kts").read_text()
+if f'namespace = "{namespace}"' not in gradle:
+    sys.exit("Unexpected Kotlin namespace")
 if f'applicationId = "{package}"' not in gradle or f'const val ACTION = "{package}.TAPPED"' not in events:
     sys.exit("Tasker package or callback changed")
 for kind, name, action in [
     ("receiver", ".SendReceiver", package + ".SEND"),
     ("service", ".TaskerIslandIntegrationService", "com.sameerasw.island.PROVIDER"),
 ]:
+    name = package + name
     node = manifest.find(f"./application/{kind}[@{android}name='{name}']")
     if node is None or node.get(android + "exported") != "true" or node.find(
         f"./intent-filter/action[@{android}name='{action}']"
@@ -80,20 +85,35 @@ print(f"Tasker contract, SDK revision, resources and {len(template_refs)} templa
 plugin = sources / "tasker"
 blocks = (plugin / "PluginBlocks.kt").read_text()
 routes = {
-    "CREATE": "com.twofortyfouram.locale.intent.action.EDIT_SETTING",
     "COMMAND": "com.twofortyfouram.locale.intent.action.EDIT_SETTING",
     "QUERY": "com.twofortyfouram.locale.intent.action.EDIT_SETTING",
     "STATE": "com.twofortyfouram.locale.intent.action.EDIT_CONDITION",
     "EVENT": "net.dinglisch.android.tasker.ACTION_EDIT_EVENT",
 }
 declared = re.findall(r'    (\w+)\(TaskerBlockType\.(\w+), "\w+", R.string.(\w+)\)', blocks)
-if not declared:
-    sys.exit("Missing Tasker plugin blocks")
+expected = {
+    "IslandAction": "COMMAND", "Json": "COMMAND", "IslandQuery": "QUERY", "AnyEvent": "EVENT",
+    "InstalledState": "STATE", "ConnectedState": "STATE", "ForkState": "STATE", "ActiveState": "STATE",
+}
+if {name: kind for name, kind, _ in declared} != expected:
+    sys.exit("Unexpected Tasker plugin blocks")
+activities = {node.get(android + "name") for node in manifest.findall("./application/activity")}
+if activities != {package + "." + name for name in ["MainActivity", "HostLaunchActivity", *("Edit" + n for n in expected)]}:
+    sys.exit("Unexpected activity names")
+provider = manifest.find(f"./application/service[@{android}name='{package}.TaskerIslandIntegrationService']")
+settings = provider.find(f"meta-data[@{android}name='com.sameerasw.island.provider.settings']")
+if settings is None or settings.get(android + "value") != package + ".MainActivity":
+    sys.exit("Essentials settings component changed")
+receiver = manifest.find(f"./application/receiver[@{android}name='{package}.PluginReceiver']")
+if receiver is None or receiver.get(android + "exported") != "true" or {
+    node.get(android + "name") for node in receiver.findall("intent-filter/action")
+} != {"com.twofortyfouram.locale.intent.action." + name for name in ("FIRE_SETTING", "QUERY_CONDITION")}:
+    sys.exit("Tasker receiver contract changed")
 for name, kind, label in declared:
-    node = manifest.find(f"./application/activity[@{android}name='.Edit{name}']")
+    node = manifest.find(f"./application/activity[@{android}name='{package}.Edit{name}']")
     if (node is None or node.get(android + "exported") != "true"
             or node.get(android + "label") != "@string/" + label or label not in default_keys
             or node.find(f"./intent-filter/action[@{android}name='{routes[kind]}']") is None
-            or f"class Edit{name} : PluginEditor(TaskerBlock.{name})" not in blocks):
+            or f"class Edit{name} : PluginEditor(TaskerBlock.{name})" not in components):
         sys.exit(f"Invalid editor for {name}")
 print(f"Verified {len(declared)} Tasker editor routes and bilingual labels")

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Breaking Changes
+- Replace legacy creation and command actions with Island action, queries with Get information and events with Island event before updating. [Migration table](DOCS.md#updating-existing-profiles)
+
 ## 1.3.0
 
 ### New Features
@@ -35,4 +40,4 @@
 
 See https://github.com/Nes0x/TaskerIslandIntegration/releases for exact published artifacts.
 
-[Changes since 1.2.0](https://github.com/Nes0x/TaskerIslandIntegration/compare/v1.2.0...befe3b6593b722792ee0f167a603c3596e9b2d90) · [Tasker migration guide](DOCS.md#tasker-plugin-13)
+[Changes since 1.2.0](https://github.com/Nes0x/TaskerIslandIntegration/compare/v1.2.0...befe3b6593b722792ee0f167a603c3596e9b2d90) · [Tasker migration guide](DOCS.md#updating-existing-profiles)

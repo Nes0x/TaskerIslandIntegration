@@ -37,7 +37,6 @@
     <string name="updates_check">Sprawdź aktualizacje</string>
     <string name="updates_no_browser">Brak przeglądarki.</string>
     <string name="updates_download">Pobierz %1$s z GitHuba</string>
-    <string name="plugin_legacy_event_notice">Do nowych profili wybierz Zdarzenie wyspy.</string>
     <string name="plugin_event_support">Element musi wysyłać to zdarzenie. Dostępne zdarzenia zależą od wersji Essentials.</string>
     <string name="plugin_optional_filters">Puste pole pasuje do każdej wartości.</string>
     <string name="plugin_kind">Rodzaj elementu</string>
@@ -141,42 +140,13 @@
     <string name="send_rejected">Odrzucono SEND: %1$s</string>
     <string name="plugin_island_action">Akcja wyspy (zalecana)</string>
     <string name="plugin_island_query">Pobierz informacje (zalecane)</string>
-    <string name="legacy_action_notice">Do nowych zadań wybierz Akcję wyspy.</string>
-    <string name="legacy_query_notice">Do nowych zadań wybierz Pobierz informacje.</string>
     <string name="query_installed">Czy zainstalowano Essentials?</string>
     <string name="query_connected">Połączenie z Essentials</string>
     <string name="query_version">Wersja Essentials</string>
     <string name="query_fork">Czy zainstalowano wersję Nes0x?</string>
     <string name="query_active">Czy element jest aktywny?</string>
     <string name="query_items">Lista aktywnych elementów</string>
-    <string name="plugin_pill">Utwórz lub zmień pigułkę (starsza)</string>
-    <string name="plugin_brief">Utwórz lub zmień kartę Brief (starsza)</string>
-    <string name="plugin_attachment">Utwórz lub zmień dodatek (starsza)</string>
-    <string name="plugin_option">Utwórz lub zmień przełącznik (starsza)</string>
-    <string name="plugin_expand">Rozwiń (starsza)</string>
-    <string name="plugin_collapse">Zwiń (starsza)</string>
-    <string name="plugin_peek">Pokaż linię (starsza)</string>
-    <string name="plugin_remove">Usuń (starsza)</string>
-    <string name="plugin_clear">Wyczyść (starsza)</string>
-    <string name="plugin_batch">Aktualizuj pakiet (starsza)</string>
     <string name="plugin_json">Własny JSON</string>
-    <string name="plugin_installed">Czy zainstalowano Essentials (starsza)</string>
-    <string name="plugin_connected">Czy połączono (starsza)</string>
-    <string name="plugin_version">Pobierz wersję Essentials (starsza)</string>
-    <string name="plugin_fork">Czy to fork Nes0x (starsza)</string>
-    <string name="plugin_active">Czy wpis jest aktywny (starsza)</string>
-    <string name="plugin_items">Pobierz aktywne wpisy (starsza)</string>
-    <string name="plugin_tap">Dotknięcie pigułki (starsze)</string>
-    <string name="plugin_longpress">Przytrzymanie pigułki (starsze)</string>
-    <string name="plugin_button">Naciśnięcie przycisku (starsze)</string>
-    <string name="plugin_input">Wysłanie tekstu (starsze)</string>
-    <string name="plugin_shown">Rozwinięcie elementu (starsze)</string>
-    <string name="plugin_hidden">Zwinięcie elementu (starsze)</string>
-    <string name="plugin_dismiss">Zamknięcie gestem (starsze)</string>
-    <string name="plugin_expire">Wygaśnięcie wpisu (starsze)</string>
-    <string name="plugin_page">Zmiana strony (starsze)</string>
-    <string name="plugin_switch">Zmiana przełącznika (starsze)</string>
-    <string name="plugin_timeout">Upłynięcie czasu rozwinięcia (starsze)</string>
     <string name="plugin_anyevent">Zdarzenie wyspy (zalecane)</string>
     <string name="event_any">Dowolne zdarzenie</string>
     <string name="event_tap">Dotknięcie elementu</string>
@@ -489,7 +459,6 @@
     <string name="inline_add_row_2a03a950" formatted="false">Dodaj wiersz</string>
     <string name="inline_enter_button_labels_94db1118" formatted="false">Uzupełnij etykiety przycisków</string>
     <string name="inline_enter_row_labels_f4c628a6" formatted="false">Uzupełnij etykiety wierszy</string>
-    <string name="inline_json_does_not_match_this_tas_eb09e0f2" formatted="false">JSON nie pasuje do tego bloku Taskera.</string>
     <string name="inline_loaded_b73f304a" formatted="false">Wczytano.</string>
     <string name="inline_skipped_fields_5f56df1f" formatted="false">Pominięto pola</string>
     <string name="inline_invalid_json_1_s_af89acca">Błędny JSON: %1$s</string>
