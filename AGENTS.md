@@ -7,11 +7,15 @@ Read the relevant [test map](docs/DEVELOPMENT_GUIDE.md#code-and-tests), tests an
 - Preserve the application ID, manifest components, public actions, extras, saved profiles and JSON. Keep UI strings and both root READMEs aligned in English and Polish. Keep other documentation in English. Keep private profiles and tokens out of Git.
 - Keep host changes separate. Use the [reviewed SDK pin](config/essentials-sdk.toml) and follow the [SDK update procedure](docs/DEVELOPMENT_GUIDE.md#sdk-updates).
 
+## Release notes
+
+- Include `## Release notes` in the PR body. Use the [shared format](docs/RELEASING.md#release-notes) with `###` categories and concise English bullets, or `None` for internal changes. Verify each claim against the diff. Explain migrations, consolidate related changes and exclude implementation details, titles and test logs.
+- The generator reads merged PR descriptions. Keep the historical backfill closed to new entries. Correct the PR body for lasting changes. Use `release_notes` only for an optional full replacement for one run.
+- Review both ranges in the read-only preview before requesting a release. Betas cover changes since the last publication. Stable includes every change since the last stable release, even on the same commit as a beta. Never dispatch a publishing mode without explicit owner approval.
+
 ## Verification
 
 - Run `bash scripts/verify.sh static` (includes staged and unstaged diff checks). Review new files and links. Documentation alone needs no Gradle.
 - In Codex, source `scripts/codex-env.sh` before direct wrapper calls. Reuse caches and [provision only when needed](docs/CODEX_ENVIRONMENT.md). Use focused tests or module compilation for risky changes and diagnostics.
 - Check existing PR runs for the exact head SHA. Require relevant CI before merging. Fix failures and cover missing checks locally or in build-only CI without duplicating builds. Report local, CI and device results separately.
 - Follow the [release gates](docs/RELEASING.md). Preserve keys, tags and history. Never publish without explicit owner approval.
-- Before a release, review the actual first-parent code diff from the most recent published release and update the current version entry in `CHANGELOG.md`. Write concise, professional English for users; use only non-empty `New Features`, `Improvements`, `Bug Fixes`, `Performance` and `Breaking Changes` sections. Consolidate related changes, omit internal maintenance and commit-level details, and never describe existing behavior as new. Explain compatibility changes and migration steps clearly; do not repeat changes already documented in an earlier beta. If stable promotes the exact beta commit, the release workflow omits the already published change summary.
-- Release notes must be prepared and structurally validated by `scripts/release_notes.py` before signing or publication. Never use raw commit messages or GitHub-generated commit lists as release notes. The workflow's `build` mode validates and previews notes without publishing.

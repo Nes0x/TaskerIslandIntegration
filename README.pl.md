@@ -16,7 +16,7 @@ Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a 
 - Starsze akcje i zdarzenia mają odpowiedni dopisek i pozostają dostępne. Nie trzeba przebudowywać działających profili Taskera.
 - Kreator ma czytelniejsze nazwy, opisy elementów, ikony, klikalne etapy i cofanie krok po kroku. Aplikacja i wtyczka korzystają ze wspólnego zielonego motywu.
 
-[Pełna lista zmian (EN)](CHANGELOG.md) · [Zdarzenia Taskera i przewodnik aktualizacji (EN)](DOCS.md#tasker-plugin-13)
+[Opisy wydań (EN)](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [Historia do wersji 1.3.0 (EN)](CHANGELOG.md) · [Zdarzenia Taskera i przewodnik aktualizacji (EN)](DOCS.md#tasker-plugin-13)
 
 ## Zrzuty ekranu
 
@@ -249,7 +249,7 @@ Zachęcam do przesyłania opinii, zgłoszeń błędów i propozycji w [GitHub Is
 
 ## Licencja i kod źródłowy
 
-Copyright (c) 2026 Nes0x. TaskerIslandIntegration jest udostępniany na warunkach GNU GPL wyłącznie w wersji 3, bez gwarancji. Zobacz [LICENSE](LICENSE) oraz [licencje zależności i informacje o kodzie źródłowym](app/src/main/assets/licenses/THIRD_PARTY_NOTICES.md). Essentials SDK zachowuje licencję MIT autora. Każdy APK ma wskazaną rewizję kodu źródłowego w opisie wydania; nie rozpowszechniaj APK bez odpowiadającego mu źródła i wymaganych informacji licencyjnych.
+Copyright (c) 2026 Nes0x. TaskerIslandIntegration jest udostępniany na warunkach GNU GPL wyłącznie w wersji 3, bez gwarancji. Zobacz [LICENSE](LICENSE) oraz [licencje zależności i informacje o kodzie źródłowym](app/src/main/assets/licenses/THIRD_PARTY_NOTICES.md). Essentials SDK zachowuje licencję MIT autora. Każde wydanie zawiera archiwum kodu źródłowego i sumy kontrolne w pliku `SHA256SUMS.txt`. Nie rozpowszechniaj APK bez odpowiadającego mu źródła i wymaganych informacji licencyjnych.
 
 ## Aktualizacje aplikacji
 

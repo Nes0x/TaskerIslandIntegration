@@ -1,6 +1,7 @@
-name: TaskerIslandIntegration · Documentation & Validation
+name: Documentation & Validation
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     branches: [main]
   workflow_dispatch:
   push:
@@ -20,10 +21,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0
-      - name: Check Tasker contracts and documentation
-        run: python3 scripts/check_project.py
-      - name: Test release-note validation
-        run: python3 -B scripts/test_release_notes.py
-      - name: Preview release notes
-        run: python3 scripts/release_notes.py >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate project and release tooling
+        run: bash scripts/verify.sh static
+      - name: Validate and preview PR notes
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
+        run: python3 scripts/release_notes.py --check-pr >> "$GITHUB_STEP_SUMMARY"

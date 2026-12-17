@@ -1,0 +1,12 @@
+{
+  "28": "None",
+  "29": "None",
+  "30": "None",
+  "33": "### Bug Fixes\n- Multiple Tasker profiles can now respond to the same event without reusing expired event data.\n- Hidden lines stay hidden during automatic previews, and turning off a view works in grouped updates.",
+  "34": "None",
+  "35": "None",
+  "36": "### Improvements\n- The builder and Tasker editors now follow your Android language settings for English and Polish.",
+  "38": "### Improvements\n- See which fields exceed the character limit as you type. The warning clears as soon as you correct the text.",
+  "39": "### Improvements\n- Follow setup instructions tailored to your connection and find the next step when Essentials is missing.",
+  "40": "### Improvements\n- Review what a test or deletion will change before confirming.\n- See whether a request was sent, queued or skipped and find the relevant Essentials settings when content stays hidden."
+}

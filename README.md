@@ -16,7 +16,7 @@ Tasker Island Integration is a bridge, not a standalone Dynamic Island replaceme
 - Older actions and events are marked **(legacy)** and remain available for existing Tasker profiles. No migration is required.
 - The builder has clearer labels, component descriptions, icons, clickable steps and step-by-step Back navigation. The app and plugin share the new green theme.
 
-[Full changelog](CHANGELOG.md) · [Tasker event reference and migration guide](DOCS.md#tasker-plugin-13)
+[Release notes](https://github.com/Nes0x/TaskerIslandIntegration/releases) · [History through 1.3.0](CHANGELOG.md) · [Tasker event reference and migration guide](DOCS.md#tasker-plugin-13)
 
 ## Screenshots
 
@@ -247,7 +247,7 @@ Feedback, bug reports and suggestions are welcome through [GitHub Issues](https:
 
 ## License and source
 
-Copyright (c) 2026 Nes0x. TaskerIslandIntegration is distributed under GNU GPL version 3 only, without warranty. See [LICENSE](LICENSE) and [third-party notices and corresponding source information](app/src/main/assets/licenses/THIRD_PARTY_NOTICES.md). Essentials SDK retains its upstream MIT license. Source for each APK is identified by its release commit; do not distribute an APK without the corresponding source and required notices.
+Copyright (c) 2026 Nes0x. TaskerIslandIntegration is distributed under GNU GPL version 3 only, without warranty. See [LICENSE](LICENSE) and [third-party notices and corresponding source information](app/src/main/assets/licenses/THIRD_PARTY_NOTICES.md). Essentials SDK retains its upstream MIT license. Each release includes a source archive and checksums in `SHA256SUMS.txt`. Do not distribute an APK without the corresponding source and required notices.
 
 ## App updates
 

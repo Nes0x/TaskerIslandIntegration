@@ -25,6 +25,7 @@ Folders group code by feature. Preserve component names referenced by the manife
 | `storage/` | Preferences, library and draft recovery | BuilderIntegrationTest, BriefInteractionTest |
 | `surface/` | Remote views, buttons and images | ButtonContrastTest, BriefInteractionTest |
 | `updates/` | Stable GitHub releases, settings and scheduled notifications | StableReleaseTest, UpdateNotificationsTest |
+| Release automation | `scripts/release_notes.py`, `.github/scripts/release_candidate.py` | `test_release_notes.py`, `test_release_candidate.py`. Check [beta and stable ranges, preview, versions and reuse](RELEASING.md). |
 | `ui/` | Main screen and language | MaterialUiTest, EnglishUiTest |
 
 Approve access on a device and send the Brief buttons template. Check TAPPED in Tasker,
@@ -44,7 +45,7 @@ requests to the current Binder handle and recheck entry identity before automati
 
 Use [config/essentials-sdk.toml](../config/essentials-sdk.toml) for normal builds. `python3 scripts/sync_essentials.py` compares the checked-out revision, catalogs, compile SDK and wrapper without writing files. Review both SDK modules, especially IslandPayload, RemoteItemMapper and PayloadValidator. Update the pin, matching source links in the Intent reference and the packaged notices together. Keep the companion's own catalog, wrapper and Android support policy.
 
-[Compatibility Tests](../.github/workflows/compatibility.yml) checks current Essentials. For coordinated PRs select the companion branch and pass `essentials_ref`. To test a different SDK locally use separate sibling checkouts and run:
+[Compatibility Tests](../.github/workflows/compatibility.yml) checks current Essentials. For coordinated PRs select the companion branch and pass `companion_ref`. To test a different SDK locally use separate sibling checkouts and run:
 
 ```bash
 ./gradlew -PessentialsDir=../essentials :app:testDebugUnitTest :app:assembleRelease
