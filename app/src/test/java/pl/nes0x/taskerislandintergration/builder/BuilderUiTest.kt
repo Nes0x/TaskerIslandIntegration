@@ -62,11 +62,11 @@ class BuilderUiTest {
     @Test fun tappingStepsPreservesDraftAndShowsReview() {
         ui.onNodeWithText("Card title").performScrollTo().performTextInput("My card")
         ui.onNodeWithText("Export").performClick()
-        ui.onNodeWithText("Step 3 of 3 · Export").assertExists()
+        ui.onNode(hasStateDescription("Step 3 of 3 · Export")).assertExists()
         ui.onNodeWithText("Basics").performClick()
         ui.onNodeWithText("My card").assertExists()
         ui.onNodeWithText("Options").performClick()
-        ui.onNodeWithText("Step 2 of 3 · Options").assertExists()
+        ui.onNode(hasStateDescription("Step 2 of 3 · Options")).assertExists()
         ui.onNodeWithText("Basics").performClick()
         ui.onNodeWithText("My card").assertExists()
     }
@@ -83,20 +83,20 @@ class BuilderUiTest {
         ui.onNodeWithText("Card title").performScrollTo().performTextInput("Back test")
         ui.onNodeWithText("Export").performClick()
         ui.runOnIdle { ui.activity.onBackPressedDispatcher.onBackPressed() }
-        ui.onNodeWithText("Step 2 of 3 · Options").assertExists()
+        ui.onNode(hasStateDescription("Step 2 of 3 · Options")).assertExists()
         ui.runOnIdle { ui.activity.onBackPressedDispatcher.onBackPressed() }
-        ui.onNodeWithText("Step 1 of 3 · Basics").assertExists()
+        ui.onNode(hasStateDescription("Step 1 of 3 · Basics")).assertExists()
         ui.onNodeWithText("Back test").assertExists()
     }
 
     @Test fun wizardShowsProgressAndKeepsLiveTestInReview() {
-        ui.onNodeWithText("Step 1 of 3 · Basics").assertExists()
+        ui.onNode(hasStateDescription("Step 1 of 3 · Basics")).assertExists()
         ui.onNodeWithText("Send current item to the island").assertDoesNotExist()
         ui.onNodeWithText("Next: options").performClick()
-        ui.onNodeWithText("Step 2 of 3 · Options").assertExists()
+        ui.onNode(hasStateDescription("Step 2 of 3 · Options")).assertExists()
         ui.onNodeWithText("Send current item to the island").assertDoesNotExist()
         ui.onNodeWithText("Next: export").performClick()
-        ui.onNodeWithText("Step 3 of 3 · Export").assertExists()
+        ui.onNode(hasStateDescription("Step 3 of 3 · Export")).assertExists()
         ui.onNodeWithText("Send test to island").assertExists()
     }
 
@@ -116,5 +116,48 @@ class BuilderUiTest {
             val text = clip.primaryClip!!.getItemAt(0).text.toString()
             org.junit.Assert.assertEquals("Café ☕", BuilderJson.parse(text).getString("title"))
         }
+    }
+
+    @Test fun fieldHelpIsOptionalAndDoesNotChangeTheDraft() {
+        val detail = ui.activity.getString(R.string.inline_give_the_item_an_id_such_as_c006808f)
+        ui.onNodeWithText("Item ID").performTextReplacement("report")
+        ui.onNodeWithText(detail).assertDoesNotExist()
+        ui.onNodeWithContentDescription("Help for Item ID").performScrollTo().performClick()
+        ui.onNodeWithText(detail).assertExists()
+        ui.onNodeWithText("Close").performClick()
+        ui.onNodeWithText("report").assertExists()
+    }
+
+    @Test fun pageSwitchPreservesExplicitValuesAndVariables() {
+        ui.onNodeWithText("Options").performClick()
+        ui.onNodeWithText("Enable card page").assertIsOn().performClick()
+        ui.onNodeWithText("Buttons").assertDoesNotExist()
+        ui.onNodeWithContentDescription("More options for Enable card page").performClick()
+        ui.onNodeWithText("Tasker variable").performClick()
+        ui.onNodeWithText("Tasker variable").performTextReplacement("%showpage")
+        ui.onNodeWithText("Buttons").assertExists()
+        ui.onNodeWithText("Export").performClick()
+        ui.onNodeWithText("Send test to island").assertIsNotEnabled()
+        ui.onNodeWithText("Run this test in Tasker to fill in the variables.").assertExists()
+        ui.onNodeWithText("Save in Tasker").assertIsEnabled()
+    }
+
+    @Test fun partialUpdateDistinguishesUnchangedFromExplicitOff() {
+        ui.onNodeWithText("Options").performClick()
+        click("Updates and expiry")
+        click("Update supplied fields only")
+        ui.onNodeWithText("Keep current").assertIsSelected()
+        click("No")
+        ui.onNodeWithText("No").assertIsSelected()
+        ui.onNodeWithText("Buttons").assertDoesNotExist()
+        click("Keep current")
+        ui.onNodeWithText("Buttons").assertExists()
+    }
+
+    @Test fun exportNamesTheFieldBlockingSave() {
+        ui.onNodeWithText("Card title").performTextReplacement("a".repeat(33))
+        ui.onNodeWithText("Export").performClick()
+        ui.onNodeWithText("Basics · Card title · Use no more than 32 characters.").assertExists()
+        ui.onNodeWithText("Save in Tasker").assertIsNotEnabled()
     }
 }

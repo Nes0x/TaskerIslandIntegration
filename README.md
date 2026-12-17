@@ -41,8 +41,8 @@ Tasker Island Integration is a bridge, not a standalone Dynamic Island replaceme
     <th>Settings</th>
   </tr>
   <tr>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183111.Tasker%20Island%20Integration.png" alt="Island" width="240"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183243.Tasker%20Island%20Integration~2.jpg" alt="Settings" width="240"></td>
+    <td align="center" valign="top"><img src="screenshots/en-island.png" alt="Island" width="240"></td>
+    <td align="center" valign="top"><img src="screenshots/en-settings.png" alt="Settings" width="240"></td>
   </tr>
 </table>
 
@@ -55,9 +55,9 @@ Tasker Island Integration is a bridge, not a standalone Dynamic Island replaceme
     <th>Export and preview</th>
   </tr>
   <tr>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183219.Tasker%20Island%20Integration.png" alt="Basics" width="220"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183227.Tasker%20Island%20Integration.png" alt="Options" width="220"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183233.Tasker%20Island%20Integration.png" alt="Export and preview" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/en-basics.png" alt="Basics" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/en-options.png" alt="Options" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/en-export.png" alt="Export and preview" width="220"></td>
   </tr>
 </table>
 
@@ -102,7 +102,7 @@ These are examples of what you can configure, not built-in automations.
 
 1. Download the APK from [Releases](https://github.com/Nes0x/TaskerIslandIntegration/releases) and install it. Android may ask you to allow installation from that source.
 2. In Essentials, open **Island → Island apps**, enable **TaskerIslandIntegration** and approve access. Enable Brief if you intend to use cards.
-3. Open TaskerIslandIntegration. The **Island** screen shows the detected Essentials version. Check **Settings → Essentials connection** if the connection needs attention.
+3. Open TaskerIslandIntegration. Check the connection on **Island**. For version details, tap **?** in **Settings → Essentials connection**.
 
 The app follows the Android language, with English as fallback. On Android 13 and later, you can select English or Polish in Android's per-app language settings.
 
@@ -112,13 +112,13 @@ The app follows the Android language, with English as fallback. On Android 13 an
 
 1. In Tasker, create a task and choose **Add action → Plugin → TaskerIslandIntegration**.
 2. Select **Island action (recommended)**, open its configuration (pencil icon) and choose Pill.
-3. Set the key to `battery` and text to `%BATT%`.
+3. Set **Item ID** to `battery` and text to `%BATT%`.
 4. Choose **Next: options**, set the tap action to **Send event** (`callback` in JSON), then choose **Next: export → Save in Tasker**.
 5. Run the task. The pill displays the battery value supplied by Tasker. Run it again to update the same entry.
 
-No separate Send Intent action is needed. The test button uses the text as typed; Tasker resolves variables when the task runs.
+No separate Send Intent action is needed. Run tests with variables in Tasker so it can fill in their values.
 
-**Make the pill interactive:** create a profile using **Event → Plugin → TaskerIslandIntegration → Island event (recommended)**, choose **Tap**, set the item type to pill and item ID (`key`) to `battery`. Link a task with **Alert → Flash** containing `%ti_key %ti_gesture`. Tap the pill to trigger the configured task when the host forwards the gesture.
+**Make the pill interactive:** create a profile using **Event → Plugin → TaskerIslandIntegration → Island event (recommended)**, choose **Tap**, open **Filters** and set the item type to pill and item ID (`key`) to `battery`. Link a task with **Alert → Flash** containing `%ti_key %ti_gesture`. Tap the pill to trigger the configured task when the host forwards the gesture.
 
 ### Available Tasker blocks
 
@@ -168,6 +168,8 @@ The standalone app and the graphical Tasker plugin editor share the builder. The
 - **Library:** save named local copies, load, update, rename, duplicate or delete them. You can also load saved Island entries. Library operations do not publish anything; Tasker saves a separate configuration snapshot.
 - **JSON:** paste or open a UTF-8 file, review/import it, copy or save the resulting configuration. Unsupported fields are reported during import. Tokens are omitted from builder exports and the library.
 
+Tap **?** for examples and technical details. Use **⋮** beside a switch to restore the default, set an explicit value or use a Tasker variable. In a partial update, **Keep current** leaves that setting unchanged. The event editor explains the output variables under **Task variables → ?**.
+
 Tap a step in the step bar to jump to it. Android Back returns to the previous applicable step; from Basics it returns to Island or exits the Tasker editor. Commands skip Options. The draft stays intact while navigating; export and testing still require valid fields.
 
 Try templates such as **Brief · buttons**, **Brief · pages** or **Batch · pill and Brief**. Preview is a simulation; host layout, timing and media state can differ. Tests publish real changes, so use disposable keys and run variable-based tests in Tasker.
@@ -192,7 +194,7 @@ Example: display a status pill for 60 seconds.
 json:{"key":"status","text":"Ready","tap":"callback","expire_s":60}
 ```
 
-Add the actual API token from Settings as a separate Extra (`token:YOUR_TOKEN`, replacing the placeholder), or as the top-level JSON field `token`. Reuse the same key to replace the entry, or remove it early:
+Open **Settings → Access and integration → Show or change token**. Changing the token requires confirmation and invalidates saved actions. Add the current token as a separate Extra (`token:YOUR_TOKEN`, replacing the placeholder), or as the top-level JSON field `token`. Reuse the same key to replace the entry, or remove it early:
 
 ```text
 json:{"action":"remove","key":"status"}
@@ -223,7 +225,7 @@ The host can consume taps and long presses. Select `callback` to forward support
 
 - The app generates an API token automatically. Actions, queries and states require it by default. Tasker plugin configurations include it automatically; older configurations saved before authentication need to be opened and saved again.
 - Do not share the token, private Tasker profiles or other secrets. Secure-mode callbacks are scoped to Tasker, but another app can spoof the public `TAPPED` action. Do not treat callbacks alone as proof of authenticity.
-- Enable **Allow unauthenticated API intents** only as a deliberate compatibility choice. It permits tokenless requests and makes authentic callback broadcasts readable by other apps.
+- Enable **Allow commands without a token** only as a deliberate compatibility choice. It permits tokenless requests and makes authentic callback broadcasts readable by other apps.
 - If the Island is disconnected, check that the provider is enabled and approved in Essentials. Stored entries are republished when the connection resumes. Access can be revoked in the app's Settings.
 - If migrating from an older package, update the Intent Action, Package, Class and callback action and approve access again. The new package installs separately.
 

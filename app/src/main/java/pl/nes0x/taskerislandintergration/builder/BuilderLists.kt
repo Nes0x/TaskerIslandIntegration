@@ -1,8 +1,7 @@
 package pl.nes0x.taskerislandintergration
 
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -14,14 +13,14 @@ import org.json.JSONObject
 @Composable
 internal fun MoveControls(index: Int, size: Int, move: (Int) -> Unit) {
     val context = LocalContext.current
-    if (size > 1) Row {
+    if (size > 1) FlowRow {
         TextButton(enabled = index > 0, onClick = { move(index - 1) }) { Text(context.getString(R.string.inline_move_up_7b00ca39)) }
         TextButton(enabled = index + 1 < size, onClick = { move(index + 1) }) { Text(context.getString(R.string.inline_move_down_42344c33)) }
     }
 }
 
 @Composable
-internal fun ObjectListEditor(field: String, raw: String, change: (String) -> Unit) {
+internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? = null, change: (String) -> Unit) {
     val context = LocalContext.current
     val items = remember(raw) {
         runCatching {
@@ -34,7 +33,7 @@ internal fun ObjectListEditor(field: String, raw: String, change: (String) -> Un
         "entries" -> 23
         "exp_buttons" -> SurfaceButton.LIMIT
         "exp_pages" -> 8
-        else -> Int.MAX_VALUE
+        else -> BuilderJson.ROWS_LIMIT
     }
     fun update(block: MutableList<JSONObject>.() -> Unit) {
         val list = items.toMutableList().apply(block)
@@ -44,7 +43,7 @@ internal fun ObjectListEditor(field: String, raw: String, change: (String) -> Un
         val kind = jsonObject.optString("kind", "item")
         ExpandablePanel("#${index + 1} · " + jsonObject.optString("key", jsonObject.optString("exp_title", jsonObject.optString("text")))) {
             if (field == "entries") {
-                Row(Modifier.horizontalScroll(rememberScrollState())) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     IslandEntries.kinds.forEach { identifier ->
                         FilterChip(kind == identifier, {
                             if (identifier != kind) update {
@@ -58,45 +57,63 @@ internal fun ObjectListEditor(field: String, raw: String, change: (String) -> Un
             }
             val rules = BuilderRules(kind, parseConfiguration(jsonObject))
             val keys = when (field) {
-                "compact_cells" -> listOf("key", "text", "emoji", "icon_b64", "tone", "solo_only")
+                "compact_cells" -> listOf("key", "text", "emoji", "icon_b64", "tone", "solo_only").filter {
+                    it != "emoji" || rules.active(it)
+                }
                 "exp_pages" -> pageFields.toList()
                 "exp_buttons" -> listOf("label", "id", "value", "actions")
                 "exp_rows" -> listOf("label", "value")
                 else -> rules.fields.keys.filter { rules.active(it) && it !in setOf("token","peek","peek_ms","expand","entries") }
             }
-            keys.forEach { key ->
+            @Composable fun EntryField(key: String) {
                 val value = jsonObject.optString(key)
                 fun updateField(text: String) = update {
                     this[index] = JSONObject(jsonObject.toString()).apply {
                         if (text.isEmpty()) remove(key) else put(key, text)
                     }
                 }
-                val field = rules.fields[key]
+                val definition = rules.fields[key]
+                val help = definition?.help?.takeIf { it != 0 }?.let(context::getString).orEmpty()
                 val label = when (key) {
                     "label" -> context.getString(R.string.inline_label_39d86997)
                     "value" -> context.getString(R.string.inline_value_c0a60e09)
-                    "key", "id" -> context.getString(R.string.inline_identifier_94d2ff5f)
+                    "key" -> stringResource(if (field == "compact_cells") R.string.cell_id else R.string.plugin_key)
+                    "id" -> stringResource(R.string.inline_identifier_id_6787905b)
                     "text" -> context.getString(R.string.inline_text_3f7b586c)
                     "actions" -> context.getString(R.string.inline_actions_7c98da5b)
-                    else -> field?.label?.let(context::getString) ?: key
+                    else -> definition?.label?.let(context::getString) ?: key
                 }
                 when {
                     key in BuilderJson.lists -> {
-                        ObjectListEditor(key, value, ::updateField)
-                        ExpandablePanel("$label · JSON / %") {
-                            OutlinedTextField(value, ::updateField, modifier = Modifier.fillMaxWidth())
+                        FieldTitle(label, help)
+                        ObjectListEditor(key, value, rules, ::updateField)
+                        ExpandablePanel(stringResource(R.string.edit_list_text), initiallyExpanded = value.startsWith("%")) {
+                            OutlinedTextField(value, ::updateField, label = { Text(stringResource(R.string.json_or_variable)) }, modifier = Modifier.fillMaxWidth())
                         }
                     }
-                    key == "actions" || field?.type == BuilderFieldType.GESTURE -> {
-                        Text(label)
-                        ActionEditor(value, rules.actions(key), ::updateField)
+                    key == "actions" || definition?.type == BuilderFieldType.GESTURE -> {
+                        FieldTitle(label, help)
+                        ActionEditor(value, (parent ?: rules).actions(key), ::updateField)
                     }
-                    field != null && field.type in setOf(BuilderFieldType.BOOL, BuilderFieldType.CHOICE) -> {
-                        val options = if (field.type == BuilderFieldType.BOOL) listOf("true","false") else field.options
-                        ChipsField(field, value, listOf("") + options, { choiceLabel(field, it) }, ::updateField)
-                    }
-                    else -> OutlinedTextField(value, ::updateField, label = { Text(label) }, modifier = Modifier.fillMaxWidth())
+                    definition?.type == BuilderFieldType.BOOL -> BooleanField(definition, value, rules, ::updateField)
+                    definition?.type == BuilderFieldType.CHOICE ->
+                        ChipsField(definition, value, listOf("") + definition.options, { choiceLabel(definition, it) }, ::updateField)
+                    else -> OutlinedTextField(value, ::updateField, label = { Text(label) },
+                        trailingIcon = if (help.isNotEmpty()) { { HelpButton(label, help) } } else null,
+                        modifier = Modifier.fillMaxWidth())
                 }
+            }
+            if (field == "entries") {
+                rules.schema.groups.forEach { group ->
+                    val visible = group.fields.filter { it.key in keys }
+                    if (visible.isNotEmpty()) key(kind, group.title) {
+                        ExpandablePanel(stringResource(group.title), initiallyExpanded = group.startOpen, icon = groupIcon(group)) {
+                            visible.forEach { key(it.key) { EntryField(it.key) } }
+                        }
+                    }
+                }
+            } else {
+                keys.forEach { key(it) { EntryField(it) } }
             }
             MoveControls(index, items.size) { target -> update { add(target, removeAt(index)) } }
             TextButton(onClick = { update { removeAt(index) } }) { Text(context.getString(R.string.inline_remove_1eefacec)) }

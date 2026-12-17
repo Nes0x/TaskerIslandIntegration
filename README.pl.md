@@ -41,8 +41,8 @@ Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a 
     <th>Ustawienia</th>
   </tr>
   <tr>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183111.Tasker%20Island%20Integration.png" alt="Wyspa" width="240"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183243.Tasker%20Island%20Integration~2.jpg" alt="Ustawienia" width="240"></td>
+    <td align="center" valign="top"><img src="screenshots/pl-island.png" alt="Wyspa" width="240"></td>
+    <td align="center" valign="top"><img src="screenshots/pl-settings.png" alt="Ustawienia" width="240"></td>
   </tr>
 </table>
 
@@ -55,9 +55,9 @@ Tasker Island Integration jest pomostem między automatyzacjami a Essentials, a 
     <th>Eksport i podgląd</th>
   </tr>
   <tr>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183219.Tasker%20Island%20Integration.png" alt="Podstawy" width="220"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183227.Tasker%20Island%20Integration.png" alt="Opcje" width="220"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183233.Tasker%20Island%20Integration.png" alt="Eksport i podgląd" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/pl-basics.png" alt="Podstawy" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/pl-options.png" alt="Opcje" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/pl-export.png" alt="Eksport i podgląd" width="220"></td>
   </tr>
 </table>
 
@@ -102,7 +102,7 @@ Są to przykłady własnych konfiguracji, a nie gotowe automatyzacje wbudowane w
 
 1. Pobierz APK z sekcji [Releases](https://github.com/Nes0x/TaskerIslandIntegration/releases) i zainstaluj. Android może poprosić o zgodę na instalację z tego źródła.
 2. W Essentials otwórz **Island → Island apps**, włącz **TaskerIslandIntegration** i zatwierdź dostęp. Włącz też Brief, jeśli chcesz korzystać z kart.
-3. Otwórz TaskerIslandIntegration. Na ekranie **Wyspa** znajdziesz wykrytą wersję Essentials. W razie problemów sprawdź **Ustawienia → Połączenie z Essentials**.
+3. Otwórz TaskerIslandIntegration. Sprawdź połączenie na ekranie **Wyspa**. Aby sprawdzić wersję, wybierz **Ustawienia → Połączenie z Essentials** i dotknij **?**.
 
 Aplikacja korzysta z języka Androida, a dla pozostałych języków domyślny jest angielski. Od Androida 13 możesz wybrać polski lub angielski w systemowych ustawieniach języka aplikacji.
 
@@ -112,13 +112,13 @@ Aplikacja korzysta z języka Androida, a dla pozostałych języków domyślny je
 
 1. W Taskerze utwórz zadanie i wybierz **Dodaj akcję → Plugin → TaskerIslandIntegration**.
 2. Wybierz **Akcja wyspy (zalecana)**, otwórz konfigurację (ikona ołówka) i wybierz Pigułka.
-3. Ustaw klucz `battery` i tekst `%BATT%`.
+3. Ustaw **ID elementu** na `battery` i tekst `%BATT%`.
 4. Wybierz **Dalej: opcje**, ustaw akcję dotknięcia na **Wyślij zdarzenie** (`callback` w JSON), następnie wybierz **Dalej: eksport → Zapisz w Taskerze**.
 5. Uruchom zadanie. Pigułka wyświetli wartość baterii przekazaną przez Taskera. Uruchom zadanie ponownie, aby zaktualizować ten sam wpis.
 
-Nie potrzebujesz osobnej akcji Send Intent. Przycisk testowy używa wpisanego tekstu; Tasker podstawia zmienne podczas wykonywania zadania.
+Nie potrzebujesz osobnej akcji Send Intent. Test ze zmiennymi uruchom w Taskerze, aby podstawić ich wartości.
 
-**Dodaj interakcję:** utwórz profil **Zdarzenie → Plugin → TaskerIslandIntegration → Zdarzenie wyspy (zalecane)**, wybierz **Dotknięcie elementu**, rodzaj elementu Pigułka i ID (`key`) `battery`. Powiąż zadanie z akcją **Alert → Flash** z tekstem `%ti_key %ti_gesture`. Dotknij pigułki, aby wywołać zadanie, gdy host przekaże gest.
+**Dodaj interakcję:** utwórz profil **Zdarzenie → Plugin → TaskerIslandIntegration → Zdarzenie wyspy (zalecane)**, wybierz **Dotknięcie elementu**, otwórz **Filtry** i ustaw rodzaj elementu Pigułka i ID (`key`) `battery`. Powiąż zadanie z akcją **Alert → Flash** z tekstem `%ti_key %ti_gesture`. Dotknij pigułki, aby wywołać zadanie, gdy host przekaże gest.
 
 ### Dostępne bloki Taskera
 
@@ -168,6 +168,8 @@ Samodzielna aplikacja oraz graficzny edytor wtyczki Taskera korzystają ze wspó
 - **Biblioteka:** zapisuj nazwane lokalne kopie, wczytuj, aktualizuj, zmieniaj nazwy, duplikuj lub usuwaj konfiguracje. Możesz również wczytać zapisane wpisy wyspy. Operacje biblioteki niczego nie publikują; Tasker zapisuje osobną kopię konfiguracji.
 - **JSON:** wklej lub otwórz plik UTF-8, sprawdź i zaimportuj konfigurację, skopiuj ją lub zapisz do pliku. Podczas importu kreator informuje o nieobsługiwanych polach. Eksport i biblioteka pomijają tokeny.
 
+Dotknij **?**, aby zobaczyć przykłady i szczegóły techniczne. W menu **⋮** obok przełącznika przywrócisz ustawienie domyślne, ustawisz konkretną wartość lub użyjesz zmiennej Taskera. Przy aktualizacji częściowej wybierz **Bez zmian**, aby zachować bieżącą wartość. Opisy zmiennych zdarzenia znajdziesz w edytorze pod **Zmienne zadania → ?**.
+
 Dotknij etapu na pasku kroków, aby do niego przejść. Systemowe Wstecz cofa do poprzedniego dostępnego etapu; z Podstaw wraca do Wyspy lub opuszcza edytor Taskera. Polecenia pomijają Opcje. Przechodzenie między etapami zachowuje formularz, a eksport i test nadal wymagają poprawnych pól.
 
 Wypróbuj szablony **Brief · przyciski**, **Brief · strony** lub **Pakiet · pigułka i Brief**. Podgląd jest symulacją; układ hosta, czas działania i stan odtwarzacza mogą się różnić. Test rzeczywiście publikuje zmiany, więc używaj kluczy testowych, a konfiguracje ze zmiennymi sprawdzaj w Taskerze.
@@ -192,7 +194,7 @@ Przykład: wyświetl pigułkę ze statusem przez 60 sekund.
 json:{"key":"status","text":"Gotowe","tap":"callback","expire_s":60}
 ```
 
-Dodaj rzeczywisty token API z ustawień jako osobne Extra (`token:TWOJ_TOKEN`, zastępując przykładową wartość) lub jako pole `token` głównego obiektu JSON. Użyj tego samego klucza, aby zastąpić wpis, albo usuń go wcześniej:
+Otwórz **Ustawienia → Dostęp i integracja → Pokaż lub zmień token**. Zmiana tokenu wymaga potwierdzenia i unieważnia zapisane akcje. Dodaj bieżący token jako osobne Extra (`token:TWOJ_TOKEN`, zastępując przykładową wartość) lub jako pole `token` głównego obiektu JSON. Użyj tego samego klucza, aby zastąpić wpis, albo usuń go wcześniej:
 
 ```text
 json:{"action":"remove","key":"status"}
@@ -223,7 +225,7 @@ Host może przejąć dotknięcie lub przytrzymanie. Wybierz `callback`, aby prze
 
 - Aplikacja automatycznie generuje token API. Domyślnie wymagają go akcje, zapytania i stany. Wtyczka Taskera dodaje go automatycznie; starsze konfiguracje zapisane przed wprowadzeniem uwierzytelniania należy ponownie otworzyć i zapisać.
 - Nie udostępniaj tokenu, prywatnych profili Taskera ani innych sekretów. W trybie zabezpieczonym callbacki są kierowane do Taskera, lecz inna aplikacja może podszyć się pod publiczną akcję `TAPPED`. Nie traktuj samych callbacków jako dowodu autentyczności.
-- Opcję **Zezwalaj na niezaufane intencje bez tokenu** włączaj tylko świadomie dla zgodności. Pozwala wysyłać polecenia bez tokenu i umożliwia innym aplikacjom odczyt autentycznych callbacków.
+- Opcję **Zezwalaj na polecenia bez tokenu** włączaj tylko świadomie dla zgodności. Pozwala wysyłać polecenia bez tokenu i umożliwia innym aplikacjom odczyt autentycznych callbacków.
 - Jeśli wyspa jest rozłączona, sprawdź, czy provider jest włączony i zatwierdzony w Essentials. Zapisane wpisy są ponownie publikowane po wznowieniu połączenia. Dostęp można cofnąć w ustawieniach aplikacji.
 - Przy migracji ze starszego pakietu zaktualizuj Action, Package, Class i akcję odbiorczą oraz ponownie zatwierdź dostęp. Nowy pakiet instaluje się jako osobna aplikacja.
 

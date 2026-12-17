@@ -2,8 +2,10 @@ package pl.nes0x.taskerislandintergration
 
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -16,6 +18,12 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class EnglishUiTest {
     @get:Rule val composeRule = createAndroidComposeRule<MainActivity>()
+
+    @Test fun missingHostShowsInstallationBeforeSetupSteps() {
+        composeRule.onNodeWithText("Install Essentials", substring = true).assertExists()
+        composeRule.onNodeWithText("In Essentials, open", substring = true).assertDoesNotExist()
+        composeRule.onNodeWithText("Open builder").assertExists()
+    }
 
     @Test
     fun settingsCategoriesAreLocalized() {
@@ -37,5 +45,20 @@ class EnglishUiTest {
         composeRule.onNodeWithText("Buttons").assertExists()
         composeRule.onNodeWithText("Next: export").performClick()
         composeRule.onNodeWithText("Refresh").assertExists()
+    }
+
+    @Test fun editingOrCancellingTokenRotationLeavesExistingActionsAuthorized() {
+        val original = IslandStore.token(composeRule.activity)
+        composeRule.onNodeWithText("Settings").performClick()
+        composeRule.onNodeWithText("Access and integration").performClick()
+        composeRule.onNodeWithText(original).assertDoesNotExist()
+        composeRule.onNodeWithText("Show or change token").performScrollTo().performClick()
+        composeRule.onNodeWithText("Token").performTextReplacement("edited")
+        assertEquals(original, IslandStore.token(composeRule.activity))
+        composeRule.onNodeWithText("Cancel").performScrollTo().performClick()
+        composeRule.onNodeWithText("Generate a new token").performScrollTo().performClick()
+        composeRule.onNodeWithText("Change the token?").assertExists()
+        composeRule.onNodeWithText("Cancel").performClick()
+        assertEquals(original, IslandStore.token(composeRule.activity))
     }
 }

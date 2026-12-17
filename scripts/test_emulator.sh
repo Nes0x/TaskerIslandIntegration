@@ -17,34 +17,28 @@ assert_screen() {
     adb logcat -d -b crash
     return 1
 }
-# CI uses the emulator's default English locale. Read the labels from the
-# same plural resource as MainActivity so copy changes do not break this test.
-saved_items_label() {
+# Match the English UI on the default CI emulator, including the empty list.
+screen_label() {
     python3 - "$(dirname "${BASH_SOURCE[0]}")/../app/src/main/res/values/strings.xml" "$1" <<'PY'
-import sys
-import xml.etree.ElementTree as ET
-
-count = int(sys.argv[2])
-quantity = "one" if count == 1 else "other"
-label = ET.parse(sys.argv[1]).find(
-    f"./plurals[@name='saved_items_count']/item[@quantity='{quantity}']"
-).text
-print(label.replace("%1$d", str(count)))
-PY
-}
-empty_items_label=$(saved_items_label 0)
-one_item_label=$(saved_items_label 1)
-event_label=$(python3 - "$(dirname "${BASH_SOURCE[0]}")/../app/src/main/res/values/strings.xml" <<'PY'
 import sys
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import quoteattr
 
-label = ET.parse(sys.argv[1]).findtext("./string[@name='plugin_event_type']")
+resources = ET.parse(sys.argv[1])
+name = sys.argv[2]
+if name == "saved_items_count":
+    label = resources.findtext("./plurals[@name='saved_items_count']/item[@quantity='one']").replace("%1$d", "1")
+else:
+    label = resources.findtext(f"./string[@name='{name}']")
 if not label:
-    sys.exit("Missing plugin_event_type")
+    sys.exit(f"Missing {name}")
 print("text=" + quoteattr(label))
 PY
-)
+}
+empty_items_label=$(screen_label main_saved_items_empty)
+one_item_label=$(screen_label saved_items_count)
+event_label=$(screen_label plugin_event_type)
+variables_label=$(screen_label plugin_task_variables)
 start_editor() {
     adb shell am start -W -n "$pkg/.Edit$1" -a "$2"
     assert_screen "$3"
@@ -66,7 +60,7 @@ start_editor IslandAction com.twofortyfouram.locale.intent.action.EDIT_SETTING '
 start_editor IslandQuery com.twofortyfouram.locale.intent.action.EDIT_SETTING 'What would you like to check?'
 start_editor AnyEvent net.dinglisch.android.tasker.ACTION_EDIT_EVENT "$event_label"
 start_editor Pill com.twofortyfouram.locale.intent.action.EDIT_SETTING 'Next: options'
-start_editor Button net.dinglisch.android.tasker.ACTION_EDIT_EVENT '%ti_gesture'
+start_editor Button net.dinglisch.android.tasker.ACTION_EDIT_EVENT "$variables_label"
 start_editor ActiveState com.twofortyfouram.locale.intent.action.EDIT_CONDITION '%ti_active'
 adb shell am broadcast -n "$pkg/.SendReceiver" -a "$pkg.SEND" --es key emulator --es text UnauthorizedSmokeTest
 adb shell am start -W -n "$pkg/.MainActivity"

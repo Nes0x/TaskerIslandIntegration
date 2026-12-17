@@ -20,6 +20,7 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
     private fun hasValue(key: String) = raw.stringValue(key).isNotBlank()
     private fun canBeEnabled(key: String) = raw.booleanValue(key) || raw.stringValue(key).dynamic()
     private val patch = canBeEnabled("merge")
+    val partialUpdate get() = patch
     private val line = !raw.isDisabled("line_visible")
     private val icon = hasValue("emoji") || hasValue("icon_b64")
     private val standard = !raw.isDisabled("compact_visible") && (!hasValue("compact_cells") || raw.stringValue("compact_cells").startsWith("%"))

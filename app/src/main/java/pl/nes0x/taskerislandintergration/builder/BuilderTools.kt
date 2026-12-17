@@ -5,7 +5,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -83,14 +83,14 @@ internal fun JsonDialog(builderState: BuilderState, locked: Boolean, command: St
         Column(Modifier.verticalScroll(rememberScrollState())) {
             Text(context.getString(R.string.inline_export_excludes_the_token_im_ca5153a6))
             OutlinedTextField(input, ::edit, maxLines = 8, label = { Text(context.getString(R.string.builder_json_field_label)) })
-            Row(Modifier.horizontalScroll(rememberScrollState())) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 TextButton(onClick = { clipboard.primaryClip?.getItemAt(0)?.text?.let { edit(it.toString()) } }) { Text(context.getString(R.string.inline_paste_2e1acf23)) }
                 for (prefix in listOf("", "json:")) TextButton(onClick = {
                     runCatching { clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.app_name), prefix + export())) }
                         .onFailure { error = it.message.orEmpty() }
                 }) { Text(if (prefix.isEmpty()) context.getString(R.string.inline_copy_9aafa61c) else context.getString(R.string.builder_send_intent_button)) }
             }
-            Row {
+            FlowRow {
                 TextButton(onClick = { read.launch(arrayOf("*/*")) }) { Text(context.getString(R.string.inline_open_file_18ec11d2)) }
                 TextButton(onClick = {
                     runCatching { pending = export(); write.launch("island.json") }.onFailure { error = it.message.orEmpty() }
@@ -148,12 +148,16 @@ internal fun LibraryDialog(builderState: BuilderState, locked: Boolean, command:
         builderState.step = 0
         close()
     }
+    val saved = IslandEntries.kinds.filter { !locked || mode == it }.associateWith { IslandStore.load(context, it) }
+    val available = projects.filter { (!locked || it.mode == builderState.mode) &&
+        (command == null || JSONObject(it.json).optString("action") == command) }
+    val types = available.map { it.mode }.toSet() + saved.filterValues { it.isNotEmpty() }.keys
     val valid = name.isNotBlank() && builderState.unsupported.isEmpty() && builderState.errors(context).isEmpty()
     AlertDialog(onDismissRequest = close, title = { Text(context.getString(R.string.inline_library_7fbb546c)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(context.getString(R.string.inline_saved_locally_without_token_1ac3d92c))
             OutlinedTextField(name, { name = it }, label = { Text(context.getString(R.string.inline_project_name_4dfc9d1b)) })
-            Row {
+            FlowRow {
                 TextButton(enabled = valid, onClick = { change {
                     builderState.projectIdentifier = library.save(name, builderState.mode, builderState.json().toString())
                 } }) { Text(context.getString(R.string.inline_save_as_new_b866dc44)) }
@@ -164,18 +168,20 @@ internal fun LibraryDialog(builderState: BuilderState, locked: Boolean, command:
                 }
             }
             if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
-            OutlinedTextField(query, { query = it }, label = { Text(context.getString(R.string.inline_search_a52581e4)) })
-            if (!locked) Row(Modifier.horizontalScroll(rememberScrollState())) {
-                (listOf("" to context.getString(R.string.inline_all_b05db1a9)) + MODES.map { (identifier, label) -> identifier to context.getString(label) }).forEach { (identifier, label) ->
+            if (types.isNotEmpty() || query.isNotEmpty()) {
+                OutlinedTextField(query, { query = it }, label = { Text(context.getString(R.string.inline_search_a52581e4)) })
+            }
+            if (!locked && (types.size > 1 || mode.isNotEmpty())) FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                (listOf("" to context.getString(R.string.inline_all_b05db1a9)) + MODES.filter { it.first in types }.map { (identifier, label) -> identifier to context.getString(label) }).forEach { (identifier, label) ->
                     FilterChip(mode == identifier, { mode = identifier }, { Text(label) })
                 }
             }
-            projects.filter { (mode.isBlank() || it.mode == mode) && it.name.contains(query, true) &&
-                (command == null || JSONObject(it.json).optString("action") == command) }.forEach { project ->
+            val matches = available.filter { (mode.isBlank() || it.mode == mode) && it.name.contains(query, true) }
+            matches.forEach { project ->
                 HorizontalDivider()
                 TextButton(onClick = { load(project.json, project.identifier) }) { Text(project.name + " · " + (modeLabelResource(project.mode)?.let(context::getString) ?: project.mode)) }
-                Row(Modifier.horizontalScroll(rememberScrollState())) {
-                    TextButton(enabled = name.isNotBlank(), onClick = { change {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    if (name.isNotBlank() && name != project.name) TextButton(onClick = { change {
                         library.save(name, project.mode, project.json, project.identifier)
                     } }) { Text(context.getString(R.string.inline_rename_3b70a9be)) }
                     TextButton(onClick = { change {
@@ -189,13 +195,19 @@ internal fun LibraryDialog(builderState: BuilderState, locked: Boolean, command:
                     }) { Text(if (deleting == project.identifier) context.getString(R.string.inline_confirm_deletion_e53754be) else context.getString(R.string.inline_delete_df25eeee)) }
                 }
             }
-            Text(context.getString(R.string.inline_saved_island_entries_0316348b))
-            IslandEntries.kinds.filter { mode.isEmpty() || mode == it }.forEach { kind ->
-                IslandStore.load(context, kind).filter { it.stringValue("key").contains(query, true) }.forEach { item ->
-                    TextButton(onClick = { load(BuilderJson.encode(item + ("kind" to kind)).toString(), null) }) {
-                        Text((modeLabelResource(kind)?.let(context::getString) ?: kind) + " · " + item.stringValue("key"))
+            val islandMatches = saved.filterKeys { mode.isEmpty() || mode == it }
+                .mapValues { (_, entries) -> entries.filter { it.stringValue("key").contains(query, true) } }
+            if (islandMatches.values.any { it.isNotEmpty() }) {
+                Text(stringResource(R.string.inline_saved_island_entries_0316348b))
+                islandMatches.forEach { (kind, entries) ->
+                    entries.forEach { item ->
+                        TextButton(onClick = { load(BuilderJson.encode(item + ("kind" to kind)).toString(), null) }) {
+                            Text((modeLabelResource(kind)?.let(context::getString) ?: kind) + " · " + item.stringValue("key"))
+                        }
                     }
                 }
+            } else if (matches.isEmpty() && (query.isNotBlank() || (!locked && mode.isNotEmpty()))) {
+                Text(stringResource(R.string.no_matches))
             }
         }
     }, confirmButton = { TextButton(onClick = close) { Text(context.getString(R.string.inline_close_573daf18)) } })

@@ -1,6 +1,8 @@
 package pl.nes0x.taskerislandintergration
 
+import android.content.Context
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -24,9 +26,8 @@ internal fun modeDescription(mode: String): String = when (mode) {
 
 // Display text only. Never substitute these labels for the underlying protocol values.
 @Composable
-internal fun actionLabel(value: String): String = when (value) {
-    else -> actionLabelResource(value)?.let { stringResource(it) } ?: value
-}
+internal fun actionLabel(value: String): String =
+    actionLabelResource(value)?.let { stringResource(it) } ?: value
 
 internal fun actionLabelResource(value: String): Int? = when (value) {
     "callback" -> R.string.builder_action_callback
@@ -70,14 +71,32 @@ internal fun choiceLabel(field: BuilderField, value: String): String = when {
 }
 
 @Composable
-internal fun actionSummary(actions: String): String {
-    val labels = mutableListOf<String>()
-    for (raw in actions.split("+", ",")) {
+internal fun actionSummary(actions: String) = actionSummary(LocalContext.current, actions)
+
+internal fun actionSummary(context: Context, actions: String): String =
+    actions.split("+", ",").joinToString(" → ") { raw ->
         val value = raw.trim()
         val name = value.substringBefore(":")
-        labels += if (":" in value) actionLabel(name) + ": " + value.substringAfter(":") else actionLabel(name)
+        val label = actionLabelResource(name)?.let(context::getString) ?: name
+        if (":" in value) "$label · ${value.substringAfter(':')}" else label
     }
-    return labels.joinToString(" → ")
+
+@Composable
+internal fun configurationSummary(mode: String, configuration: IslandConfiguration): String {
+    val action = configuration.stringValue("action")
+    val kind = if (mode == "action") configuration.stringValue("kind") else mode
+    val type = when {
+        action == "clear" && kind.isBlank() -> stringResource(R.string.all_types)
+        kind.isBlank() -> stringResource(R.string.inline_pill_4b10a36b)
+        else -> modeLabelResource(kind)?.let { stringResource(it) } ?: kind
+    }
+    val id = configuration.stringValue("key").ifBlank { "default" }
+    return when (action) {
+        "" -> if (mode == "action") stringResource(R.string.inline_choose_an_action_02302009) else "$type · $id"
+        "republish", "batch" -> actionLabel(action)
+        "clear" -> "${actionLabel(action)} · $type"
+        else -> "${actionLabel(action)} · $type · $id"
+    }
 }
 
 @Composable

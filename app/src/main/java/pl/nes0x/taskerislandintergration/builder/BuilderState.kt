@@ -181,29 +181,32 @@ internal fun BuilderState.events(context: Context, allowOpen: Boolean, rules: Bu
 internal fun BuilderState.warnings(context: Context, allowOpen: Boolean, rules: BuilderRules = rules()): List<String> {
     val payload = rules.payload()
     val warnings = mutableListOf<String>()
+    fun fieldLabel(key: String) = rules.fields[key]?.label?.let(context::getString)
+        ?: if (key == "button") context.getString(R.string.inline_buttons_b1d42693) else key
     val inactive = rules.inputKeys - payload.keys
-    if (inactive.isNotEmpty()) warnings += context.getString(R.string.inline_inactive_103a54ac) + " · " + inactive.joinToString()
+    if (inactive.isNotEmpty()) warnings += context.getString(R.string.inline_inactive_103a54ac) + " · " + inactive.joinToString(transform = ::fieldLabel)
     val dynamic = payload.filterValues { it.dynamic() }.keys
-    if (dynamic.isNotEmpty()) warnings += context.getString(R.string.inline_conditional_on_tasker_variab_a56aa58f) + " · " + dynamic.joinToString()
-    if ("priority" in payload || "priority_override" in payload) warnings += context.getString(R.string.inline_order_11_100_92661a95) + " · priority_override → Essentials → priority"
-    if (mode == "brief" && payload.hasBriefPage() && Gestures.tokens(payload.briefTap(), true).any { it in setOf("remove","clear","dismiss","collapse") })
+    if (dynamic.isNotEmpty()) warnings += context.getString(R.string.inline_conditional_on_tasker_variab_a56aa58f) + " · " + dynamic.joinToString(transform = ::fieldLabel)
+    if ("priority" in payload || "priority_override" in payload) warnings += context.getString(R.string.inline_order_11_100_92661a95)
+    if (mode == "brief" && payload.hasBriefPage() && Gestures.tokens(payload.briefTap(), true).any { it in setOf("remove","clear","dismiss","collapse") } &&
+        !(payload.briefTap().contains("collapse", true) && buttons.isNotEmpty()))
         warnings += context.getString(R.string.inline_this_action_closes_the_page_8835fa87)
     fun checkActions(key: String, value: String) {
         val tokens = Gestures.tokens(value, true)
         val ignored = tokens.filter { it !in rules.actions(key) && !it.startsWith("expand:") && !it.dynamic() }
-        if (ignored.isNotEmpty()) warnings += "$key · " + context.getString(R.string.inline_no_effect_a38d35e3) + " · " + ignored.joinToString()
+        if (ignored.isNotEmpty()) warnings += "${fieldLabel(key)} · " + context.getString(R.string.inline_no_effect_a38d35e3) + " · " + actionSummary(context, ignored.joinToString("+"))
         if (tokens.size > 1 && tokens.any { it == "ignore" || it == "default" }) {
-            warnings += "$key · " + context.getString(R.string.inline_review_action_order_58d95e93) + " · " + tokens.joinToString(" → ")
+            warnings += "${fieldLabel(key)} · " + context.getString(R.string.inline_review_action_order_58d95e93) + " · " + actionSummary(context, tokens.joinToString("+"))
         }
     }
     rules.fields.values.filter { it.type == BuilderFieldType.GESTURE && it.key in payload }.forEach { checkActions(it.key, payload.stringValue(it.key)) }
     if ("exp_buttons" in payload) buttons.forEach { checkActions("button", it.actions) }
     if (mode == "action") {
-        if (payload["action"].isNullOrBlank()) warnings += context.getString(R.string.inline_choose_an_action_02302009)
-        else if (payload["action"] == "batch") {
+        if (payload["action"].isNullOrBlank()) return warnings
+        if (payload["action"] == "batch") {
             if (!payload.stringValue("entries").dynamic() && runCatching { IslandEntries.batch(context, payload, 0) { emptyList() } }.isFailure)
                 warnings += context.getString(R.string.inline_entries_must_contain_1_to_23_5c6b8cb5)
-        } else if ((payload["action"] ?: "") != "clear" && (payload["action"] ?: "") != "republish" && payload["key"].isNullOrBlank())
+        } else if (payload["action"] !in setOf("clear", "republish") && payload["key"].isNullOrBlank())
             warnings += context.getString(R.string.inline_without_key_the_action_targe_ecd5e264)
         return warnings
     }
@@ -221,30 +224,30 @@ internal fun BuilderState.warnings(context: Context, allowOpen: Boolean, rules: 
         if (it !in range) warnings += context.getString(R.string.inline_exp_height_must_be_1_s_2_s_d_b54aa468, range.first, range.last)
     }
     payload.integerOrNull("page_height")?.let { if (it !in 80..640) warnings += context.getString(R.string.inline_page_height_will_be_limited_b86464b6) }
-    if (mode == "item" && payload.stringValue("compact_cells").isNotBlank() && payload.compactCellConfigurations() == null)
+    if (mode == "item" && payload.stringValue("compact_cells").isNotBlank() &&
+        "compact_cells" !in dynamic && payload.compactCellConfigurations() == null)
         warnings += context.getString(R.string.inline_compact_cells_requires_a_jso_a214bca0)
     if (mode == "item" && payload.compactCellConfigurations() == null && payload.stringValue("icon_b64").ifBlank { payload.stringValue("emoji") }.isNotBlank() && payload.stringValue("text").isNotBlank() && payload.stringValue("text2").isNotBlank())
         warnings += context.getString(R.string.inline_a_pill_fits_two_cells_the_ic_85d1fcef)
     if (mode == "brief" && payload.hasBriefPage() && payload.briefTap().contains("collapse", true) && buttons.isNotEmpty())
         warnings += context.getString(R.string.inline_the_card_collapses_on_tap_fo_d6c58147)
-    if (payload["priority_override"] != null) warnings += context.getString(R.string.inline_priority_lower_numbers_have_f6b39b66)
     if (payload.booleanValue("peek") && payload.booleanValue("expand"))
         warnings += context.getString(R.string.inline_with_both_peek_and_expand_pe_f18a199c)
     if (mode == "item" && payload.booleanValue("expand") && !payload.hasExpanded())
         warnings += context.getString(R.string.inline_expand_requires_an_expanded_90862851)
     if (payload.booleanValue("merge")) warnings += context.getString(R.string.inline_merge_updates_only_supplied_b342f200)
-    if (buttons.any { it.label.isNotBlank() && it.actions.isBlank() }) warnings += context.getString(R.string.inline_a_button_without_actions_doe_70658b93)
+    if ("exp_buttons" in payload && buttons.any { it.label.isNotBlank() && it.actions.isBlank() }) warnings += context.getString(R.string.inline_a_button_without_actions_doe_70658b93)
     listOf("accent", "exp_bg", "exp_text_color").forEach { key ->
         payload[key]?.let { value ->
             if (!value.dynamic() && parseColorValue(value) == null && !(key == "exp_bg" && value.equals("host", true))) {
-                warnings += context.getString(R.string.inline_1_s_invalid_color_2_s_ef67e49c, key, value)
+                warnings += context.getString(R.string.inline_1_s_invalid_color_2_s_ef67e49c, fieldLabel(key), value)
             }
         }
     }
-    if (payload.stringValue("exp_pages").isNotBlank() && payload.expandedPages() == null)
+    if (payload.stringValue("exp_pages").isNotBlank() && "exp_pages" !in dynamic && payload.expandedPages() == null)
         warnings += context.getString(R.string.inline_exp_pages_requires_a_json_li_2f076d5e)
     listOf("icon_b64", "line_icon_b64", "trailing_icon_b64", "exp_image_b64").forEach { fieldName ->
-        if ((payload[fieldName] ?: "").length > 300_000) warnings += context.getString(R.string.inline_1_s_large_base64_data_reduce_793674a4, fieldName)
+        if ((payload[fieldName] ?: "").length > 300_000) warnings += context.getString(R.string.inline_1_s_large_base64_data_reduce_793674a4, fieldLabel(fieldName))
     }
     if (payload.booleanValue("dismissible") && "remove" !in Gestures.tokens(payload.stringValue("on_dismiss"), allowOpen)) {
         warnings += context.getString(R.string.inline_dismissible_swiping_keeps_th_d040e6d7)
@@ -254,5 +257,5 @@ internal fun BuilderState.warnings(context: Context, allowOpen: Boolean, rules: 
     val actionFields = GROUPS.flatMap { it.fields }.filter { it.type == BuilderFieldType.GESTURE }.map { payload.stringValue(it.key) }
     if (!allowOpen && (actionFields + buttons.map { it.actions }).any { "open_app" in Gestures.tokens(it, true) })
         warnings += context.getString(R.string.inline_open_app_falls_back_to_callb_cbf1e6f1)
-    return warnings
+    return warnings.distinct()
 }

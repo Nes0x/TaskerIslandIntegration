@@ -3,6 +3,7 @@ package pl.nes0x.taskerislandintergration
 import android.content.ClipboardManager
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -47,18 +48,18 @@ class MaterialUiTest {
         composeRule.onNodeWithText("tone").assertDoesNotExist()
         composeRule.onNodeWithText("accent").assertDoesNotExist()
         composeRule.onNodeWithText("Podstawy").performClick()
-        composeRule.onNodeWithText("Krok 1 z 3 · Podstawy").assertExists()
+        composeRule.onNode(hasStateDescription("Krok 1 z 3 · Podstawy")).assertExists()
     }
 
     @Test
     fun systemBackReturnsThroughStepsBeforeLeavingBuilder() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
         composeRule.onNodeWithText("Eksport").performClick()
-        composeRule.onNodeWithText("Krok 3 z 3 · Eksport").assertExists()
+        composeRule.onNode(hasStateDescription("Krok 3 z 3 · Eksport")).assertExists()
         composeRule.runOnIdle { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
-        composeRule.onNodeWithText("Krok 2 z 3 · Opcje").assertExists()
+        composeRule.onNode(hasStateDescription("Krok 2 z 3 · Opcje")).assertExists()
         composeRule.runOnIdle { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
-        composeRule.onNodeWithText("Krok 1 z 3 · Podstawy").assertExists()
+        composeRule.onNode(hasStateDescription("Krok 1 z 3 · Podstawy")).assertExists()
         composeRule.runOnIdle { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
         composeRule.onNodeWithText("Otwórz kreator").assertExists()
     }
@@ -69,9 +70,9 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Pigułka").performClick()
         composeRule.onNodeWithText("Polecenie").performClick()
         composeRule.onNodeWithText("Eksport").performClick()
-        composeRule.onNodeWithText("Krok 2 z 2 · Eksport").assertExists()
+        composeRule.onNode(hasStateDescription("Krok 2 z 2 · Eksport")).assertExists()
         composeRule.runOnIdle { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
-        composeRule.onNodeWithText("Krok 1 z 2 · Podstawy").assertExists()
+        composeRule.onNode(hasStateDescription("Krok 1 z 2 · Podstawy")).assertExists()
     }
 
     @Test
@@ -92,13 +93,13 @@ class MaterialUiTest {
     @Test
     fun reviewStepProvidesLiveTestAfterGuidedSetup() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
-        composeRule.onNodeWithText("Krok 1 z 3 · Podstawy").assertExists()
+        composeRule.onNode(hasStateDescription("Krok 1 z 3 · Podstawy")).assertExists()
         composeRule.onNodeWithText("Wyślij aktualny element na wyspę").assertDoesNotExist()
         composeRule.onNodeWithText("Dalej: opcje").performClick()
-        composeRule.onNodeWithText("Krok 2 z 3 · Opcje").assertExists()
+        composeRule.onNode(hasStateDescription("Krok 2 z 3 · Opcje")).assertExists()
         composeRule.onNodeWithText("Wyślij aktualny element na wyspę").assertDoesNotExist()
         composeRule.onNodeWithText("Dalej: eksport").performClick()
-        composeRule.onNodeWithText("Krok 3 z 3 · Eksport").assertExists()
+        composeRule.onNode(hasStateDescription("Krok 3 z 3 · Eksport")).assertExists()
         composeRule.onNodeWithText("Wyślij test na wyspę").assertExists()
     }
 
@@ -139,8 +140,22 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Następna").performScrollTo().performClick()
         composeRule.onNodeWithText("Po południu").assertExists()
         composeRule.onNodeWithText("Następna").assertIsNotEnabled()
-        composeRule.onNodeWithText("page · callback · %value = 2").assertExists()
+        composeRule.onNodeWithText("Zmiana strony · 2 · Wyślij zdarzenie").assertExists()
         composeRule.onNodeWithText("Poprzednia").performScrollTo().performClick()
         composeRule.onNodeWithText("Rano").assertExists()
+    }
+
+    @Test fun polishClearConfirmationShowsScopeWithoutRawJson() {
+        composeRule.onNodeWithText("Otwórz kreator").performClick()
+        composeRule.onNodeWithText("Pigułka").performClick()
+        composeRule.onNodeWithText("Polecenie").performClick()
+        composeRule.onNodeWithText("Usuń wszystkie").performScrollTo().performClick()
+        composeRule.onNodeWithText("Eksport").performClick()
+        composeRule.onNodeWithText("Wyślij test na wyspę").performScrollTo().performClick()
+        composeRule.onNodeWithText("Zastosować zmiany na wyspie?").assertExists()
+        composeRule.onNodeWithText("Test zmieni zawartość wyspy.", substring = true).assertExists()
+        composeRule.onNodeWithText("{", substring = true).assertDoesNotExist()
+        composeRule.onNodeWithText("Anuluj").performClick()
+        composeRule.onNodeWithText("Usuń wszystkie · Wszystkie rodzaje").assertExists()
     }
 }
