@@ -361,7 +361,13 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
     if (!plugin) ExpandablePanel(context.getString(R.string.inline_set_up_tasker_df0571ea)) {
         Text(context.getString(R.string.inline_add_system_send_intent_and_p_8a092722))
         SelectionContainer {
-            Text("Action  pl.nes0x.taskerislandintergration.SEND\nPackage  pl.nes0x.taskerislandintergration\nClass  pl.nes0x.taskerislandintergration.SendReceiver\nTarget  Broadcast Receiver", style = MaterialTheme.typography.bodySmall)
+            val setupDetails = listOf(
+                context.getString(R.string.tasker_setup_action_label) to "pl.nes0x.taskerislandintergration.SEND",
+                context.getString(R.string.tasker_setup_package_label) to "pl.nes0x.taskerislandintergration",
+                context.getString(R.string.tasker_setup_class_label) to "pl.nes0x.taskerislandintergration.SendReceiver",
+                context.getString(R.string.tasker_setup_target_label) to context.getString(R.string.tasker_setup_broadcast_receiver),
+            ).joinToString("\n") { (label, value) -> "$label  $value" }
+            Text(setupDetails, style = MaterialTheme.typography.bodySmall)
         }
     }
 }

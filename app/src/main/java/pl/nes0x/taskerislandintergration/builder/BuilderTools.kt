@@ -79,16 +79,16 @@ internal fun JsonDialog(builderState: BuilderState, locked: Boolean, command: St
             edit(document)
         }
     }
-    AlertDialog(onDismissRequest = close, title = { Text("JSON") }, text = {
+    AlertDialog(onDismissRequest = close, title = { Text(context.getString(R.string.builder_json_dialog_title)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             Text(context.getString(R.string.inline_export_excludes_the_token_im_ca5153a6))
-            OutlinedTextField(input, ::edit, maxLines = 8, label = { Text("JSON / json:") })
+            OutlinedTextField(input, ::edit, maxLines = 8, label = { Text(context.getString(R.string.builder_json_field_label)) })
             Row(Modifier.horizontalScroll(rememberScrollState())) {
                 TextButton(onClick = { clipboard.primaryClip?.getItemAt(0)?.text?.let { edit(it.toString()) } }) { Text(context.getString(R.string.inline_paste_2e1acf23)) }
                 for (prefix in listOf("", "json:")) TextButton(onClick = {
-                    runCatching { clipboard.setPrimaryClip(ClipData.newPlainText("JSON", prefix + export())) }
+                    runCatching { clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.app_name), prefix + export())) }
                         .onFailure { error = it.message.orEmpty() }
-                }) { Text(if (prefix.isEmpty()) context.getString(R.string.inline_copy_9aafa61c) else "Send Intent") }
+                }) { Text(if (prefix.isEmpty()) context.getString(R.string.inline_copy_9aafa61c) else context.getString(R.string.builder_send_intent_button)) }
             }
             Row {
                 TextButton(onClick = { read.launch(arrayOf("*/*")) }) { Text(context.getString(R.string.inline_open_file_18ec11d2)) }

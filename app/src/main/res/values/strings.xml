@@ -2,6 +2,14 @@
     <string name="app_name">Tasker Island Integration</string>
     <string name="island_label">@string/app_name</string>
     <string name="island_description">Displays content from Tasker on the island.</string>
+    <string name="builder_json_dialog_title">JSON</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Send Intent</string>
+    <string name="tasker_setup_action_label">Action</string>
+    <string name="tasker_setup_package_label">Package</string>
+    <string name="tasker_setup_class_label">Class</string>
+    <string name="tasker_setup_target_label">Target</string>
+    <string name="tasker_setup_broadcast_receiver">Broadcast Receiver</string>
     <string name="page_previous">Previous</string>
     <string name="page_next">Next</string>
     <string name="theme_system">System</string>

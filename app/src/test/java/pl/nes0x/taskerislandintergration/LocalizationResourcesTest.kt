@@ -51,6 +51,22 @@ class LocalizationResourcesTest {
     }
 
     @Test
+    fun builderAndTaskerSetupLabelsUseLocalizedResources() {
+        val base = RuntimeEnvironment.getApplication()
+        val english = localizedContext(base, "en")
+        val polish = localizedContext(base, "pl")
+
+        assertEquals("JSON", english.getString(R.string.builder_json_dialog_title))
+        assertEquals("JSON / json:", polish.getString(R.string.builder_json_field_label))
+        assertEquals("Send Intent", english.getString(R.string.builder_send_intent_button))
+        assertEquals("Wyślij intencję", polish.getString(R.string.builder_send_intent_button))
+        assertEquals("Action", english.getString(R.string.tasker_setup_action_label))
+        assertEquals("Akcja", polish.getString(R.string.tasker_setup_action_label))
+        assertEquals("Broadcast Receiver", english.getString(R.string.tasker_setup_broadcast_receiver))
+        assertEquals("Odbiornik rozgłoszeniowy", polish.getString(R.string.tasker_setup_broadcast_receiver))
+    }
+
+    @Test
     fun allStringAndPluralResourcesHaveEnglishAndPolishEntriesWithMatchingFormats() {
         val english = readResourceFile("values")
         val polish = readResourceFile("values-pl")
