@@ -123,4 +123,11 @@ class BriefConfigurationTest {
         assertEquals("legacy", HostPayloadFactory.item(configuration + ("compact_cells" to "[]"), mutableMapOf()).compact.single().text)
     }
 
+    @Test
+    fun gestureAliasesAreDeduplicatedWithoutChangingTargetCase() {
+        assertEquals(
+            listOf("ignore", "expand:MyTimer", "expand:mytimer", "callback"),
+            Gestures.tokens(" NONE, expand:MyTimer + IGNORE + EXPAND:mytimer, expand:MyTimer, open_app + tasker ", allowOpen = false),
+        )
+    }
 }
