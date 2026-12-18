@@ -40,6 +40,7 @@ internal enum class IslandQueryType(val operation: String, val label: Int) {
 internal enum class IslandEventFilter(val gesture: String, val label: Int) {
     Any("", R.string.event_any),
     Tap("tap", R.string.event_tap),
+    CardTap("card_tap", R.string.event_card_tap),
     LongPress("long", R.string.event_long),
     BackgroundTap("expanded_tap", R.string.event_background_tap),
     Open("open", R.string.event_open),

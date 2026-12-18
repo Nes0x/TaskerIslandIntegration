@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import com.sameerasw.island.sdk.HostInfo
+import com.sameerasw.island.sdk.IslandCardShape
 import com.sameerasw.island.sdk.IslandHostHandle
 import com.sameerasw.island.sdk.IslandSurfaceKey
 
@@ -166,6 +167,17 @@ object IslandBridge {
     fun surfaceConfiguration(surfaceKey: String): Pair<String, IslandConfiguration>? {
         val context = applicationContext ?: return null
         val now = System.currentTimeMillis()
+        if (IslandSurfaceKey.isCard(surfaceKey)) {
+            val key = IslandSurfaceKey.cardKey(surfaceKey)
+            val shape = IslandSurfaceKey.cardShape(surfaceKey)
+            IslandStore.load(context, "brief").firstOrNull {
+                it["key"] == key &&
+                    it.booleanValue("draws_content") &&
+                    previewHostInfo?.supportsCardShapes == true &&
+                    (it.stringValue("shape").ifBlank { IslandCardShape.WIDE } == shape) &&
+                    IslandEntries.isLive(it, now)
+            }?.let { return "card" to it }
+        }
         if (IslandSurfaceKey.isAttachment(surfaceKey)) {
             val key = IslandSurfaceKey.attachmentKey(surfaceKey)
             IslandStore.load(context, "attach").firstOrNull { it["key"] == key && IslandEntries.isLive(it, now) }?.let { return "attach" to it }
@@ -205,10 +217,13 @@ object IslandBridge {
         main.post {
             if (!connected) return@post
             val now = System.currentTimeMillis()
-            val configuration = IslandStore.load(context, "item").firstOrNull { it["key"] == key && IslandEntries.isLive(it, now) }
+            val kind = if (gesture == Gesture.CARD_TAP) "brief" else "item"
+            val configuration = IslandStore.load(context, kind).firstOrNull { it["key"] == key && IslandEntries.isLive(it, now) }
                 ?: return@post
-            val actions = configuration[gesture.field] ?: if (gesture == Gesture.DISMISS) "" else Gestures.default(gesture, configuration.hasExpanded())
-            performGestureActions(context, key, "item", key, wire, actions, data = configuration.stringValue("data"))
+            val actions = configuration[gesture.field]
+                ?: if (gesture == Gesture.CARD_TAP || gesture == Gesture.DISMISS) "" else Gestures.default(gesture, configuration.hasExpanded())
+            val surfaceKey = if (kind == "brief") configuration.surfaceKey("card") else key
+            performGestureActions(context, surfaceKey, kind, key, wire, actions, data = configuration.stringValue("data"))
         }
     }
 

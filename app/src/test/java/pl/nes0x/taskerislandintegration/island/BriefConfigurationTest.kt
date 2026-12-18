@@ -1,6 +1,7 @@
 package pl.nes0x.taskerislandintegration
 
 import com.sameerasw.island.sdk.IslandActionType
+import com.sameerasw.island.sdk.IslandCardShape
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -19,6 +20,7 @@ class BriefConfigurationTest {
         assertEquals("callback", mapOf("tap" to "callback").briefTap())
         assertEquals("callback+collapse", mapOf("tap" to "ignore", "brief_tap" to "callback+collapse").briefTap())
         assertEquals("brief.tasks", mapOf("key" to "tasks").surfaceKey("brief"))
+        assertEquals("card.square.tasks", mapOf("key" to "tasks", "shape" to "square").surfaceKey("card"))
         assertEquals("attach.tasks", mapOf("key" to "tasks").surfaceKey("attach"))
     }
 
@@ -83,6 +85,21 @@ class BriefConfigurationTest {
         assertEquals(640, item.expanded?.heightDp)
         assertEquals(true, item.expanded?.scrollable)
         assertNull(HostPayloadFactory.brief(mapOf("key" to "task", "page" to "false"), mutableMapOf()).pageHeightDp)
+    }
+
+    @Test
+    fun briefCardShapeAndProviderDrawingRequireHostCapability() {
+        val configuration = mapOf("key" to "task", "shape" to "square", "draws_content" to "true", "card_tap" to "callback")
+        val fallback = HostPayloadFactory.brief(configuration, mutableMapOf())
+        assertEquals(IslandCardShape.WIDE, fallback.shape)
+        assertFalse(fallback.drawsContent)
+        assertNull(fallback.onTap)
+
+        val supported = HostPayloadFactory.brief(configuration, mutableMapOf(), supportsCardShapes = true)
+        assertEquals(IslandCardShape.SQUARE, supported.shape)
+        assertTrue(supported.drawsContent)
+        assertEquals(IslandActionType.CALLBACK, supported.onTap?.type)
+        assertEquals("card_tap:task", supported.onTap?.target)
     }
 
     @Test

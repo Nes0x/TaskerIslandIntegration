@@ -153,6 +153,7 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
 private fun EventFilters(gesture: String, state: BuilderState, keyTooLong: Boolean) {
     val kinds = when (gesture) {
         "tap" -> setOf("item", "brief")
+        "card_tap" -> setOf("brief")
         "long", "open", "timeout", "dismiss" -> setOf("item")
         "option" -> setOf("option")
         "button", "input", "page", "shown", "hidden", "expanded_tap" -> VIEW

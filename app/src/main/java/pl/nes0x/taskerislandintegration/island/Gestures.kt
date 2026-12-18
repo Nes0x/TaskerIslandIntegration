@@ -9,6 +9,7 @@ import com.sameerasw.island.sdk.IslandActionType
  */
 enum class Gesture(val field: String, val wire: String) {
     TAP("tap", "tap"),
+    CARD_TAP("card_tap", "card_tap"),
     LONG_PRESS("long_press", "long"),
     EXPANDED_TAP("expanded_tap", "expanded_tap"),
     OPEN("on_open", "open"),

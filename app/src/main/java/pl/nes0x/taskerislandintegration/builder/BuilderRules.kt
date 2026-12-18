@@ -12,6 +12,10 @@ internal fun String.dynamic() = variable.containsMatchIn(this)
 
 internal val surfaceFields = setOf("expanded_tap", "input_action", "input_clear", "on_shown", "on_hidden",
     "on_page", "expanded_timeout_s", "on_timeout", "expand", "page_header", "page_height", "brief_tap")
+private val cardContentFields = setOf(
+    "exp_emoji", "exp_title", "exp_body", "exp_image_b64", "exp_progress", "exp_progress_label",
+    "exp_bg", "exp_text_color",
+)
 internal fun surfaceField(key: String) = key.startsWith("exp_") || key in surfaceFields
 
 internal class BuilderRules(val mode: String, private val raw: IslandConfiguration) {
@@ -31,6 +35,7 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
         "item" -> !raw.isDisabled("expanded") && (canBeEnabled("expanded") || raw.hasExpanded() || patch)
         else -> false
     }
+    val cardSurface get() = mode == "brief" && canBeEnabled("draws_content")
 
     private fun command(key: String): Boolean {
         val action = raw.stringValue("action")
@@ -47,7 +52,7 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
     fun active(key: String): Boolean {
         if (key !in fields) return false
         if (mode == "action") return command(key)
-        if (surfaceField(key) && !surface) return false
+        if (surfaceField(key) && !surface && !(cardSurface && key in cardContentFields)) return false
         if (key.startsWith("line_") && key != "line_visible" && !line) return false
         return when (key) {
             "text" -> if (mode == "item") standard else !hasValue("title") || patch || raw.stringValue("title").dynamic()
@@ -74,7 +79,7 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
             "exp_button_columns" -> hasValue("exp_buttons") || patch
             "exp_progress_label" -> hasValue("exp_progress") || hasValue("exp_pages") || patch
             "beat_offset_ms" -> hasValue("beat_ms") || patch
-            "accent" -> mode == "item" || surface
+            "accent" -> mode == "item" || surface || cardSurface
             else -> true
         }
     }
@@ -83,7 +88,8 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
         when (token) {
             "expand" -> mode == "item" && surface
             "peek" -> mode == "item" && line
-            "collapse", "dismiss" -> mode == "item" || (mode == "brief" && surface)
+            "collapse" -> mode == "item" || (mode == "brief" && (surface || field == "card_tap"))
+            "dismiss" -> mode == "item" || (mode == "brief" && surface && field != "card_tap")
             "keep_alive" -> surface && mode != "attach"
             "default" -> field == "brief_tap" || (mode == "item" && Gesture.entries.any { it.field == field })
             else -> true
@@ -202,7 +208,11 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
                 BuilderFieldType.DECIMAL -> fieldValue.toFloatOrNull()?.let { it.isFinite() && (fieldName != "beat_ms" || it in 250f..2000f) } == true
                 BuilderFieldType.BOOL -> fieldValue.lowercase() in booleanValues
                 BuilderFieldType.CHOICE -> fieldValue.lowercase() in field.options
-                BuilderFieldType.GESTURE -> Gestures.tokens(fieldValue, true).all { it in ACTION_HELP || (it.startsWith("expand:") && it.length > 7) }
+                BuilderFieldType.GESTURE -> {
+                    val actions = Gestures.tokens(fieldValue, true)
+                    actions.all { it in ACTION_HELP || (it.startsWith("expand:") && it.length > 7) } &&
+                        (fieldName != "card_tap" || "default" !in actions)
+                }
                 BuilderFieldType.COLOR -> (fieldName == "exp_bg" && fieldValue.equals("host", true)) || parseColorValue(fieldValue) != null
                 else -> when (fieldName) {
                     "compact_cells" -> configuration.compactCellConfigurations()?.all { cell ->
@@ -237,13 +247,18 @@ internal fun BuilderRules.pluginEvents(context: Context, allowOpen: Boolean, ext
     if (mode == "option") add("option · %ti_id · %ti_value")
     if (mode == "item") {
         for (gesture in Gesture.entries) {
-            if (gesture == Gesture.EXPANDED_TAP) continue
+            if (gesture == Gesture.EXPANDED_TAP || gesture == Gesture.CARD_TAP) continue
             if (gesture == Gesture.DISMISS && (!extended || !active("on_dismiss"))) continue
             if (gesture == Gesture.TIMEOUT && (!extended || configuration.stringValue("on_timeout").isBlank())) continue
             val actions = configuration[gesture.field] ?: Gestures.default(gesture, surface)
             val action = Gestures.hostAction(actions, "preview", gesture, allowOpen)
             if (actions.dynamic() || action.target == "${gesture.wire}:preview") add(gesture.wire)
         }
+    }
+    if (mode == "brief" && configuration.stringValue("card_tap").isNotBlank()) {
+        val actions = configuration.stringValue("card_tap")
+        val action = Gestures.hostAction(actions, "preview", Gesture.CARD_TAP, allowOpen)
+        if (actions.dynamic() || action.target == "${Gesture.CARD_TAP.wire}:preview") add(Gesture.CARD_TAP.wire)
     }
     if (surface) {
         if (mode == "brief") add("tap · " + context.getString(R.string.inline_any_event_b5b6af4f))

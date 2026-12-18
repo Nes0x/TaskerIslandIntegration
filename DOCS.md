@@ -26,7 +26,7 @@ legacy global broadcast, so any app can also read authentic callback extras incl
 |---|---|
 | `%kind` | `item`, `brief`, `attach` or `option` |
 | `%key` | Entry identifier |
-| `%gesture` | `tap`, `long`, `expanded_tap`, `open`, `button`, `input`, `shown`, `hidden`, `timeout`, `dismiss`, `expire`, `page` or `option` |
+| `%gesture` | `tap`, `card_tap`, `long`, `expanded_tap`, `open`, `button`, `input`, `shown`, `hidden`, `timeout`, `dismiss`, `expire`, `page` or `option` |
 | `%id` | Button or switch ID |
 | `%value` | Button value, submitted text, page number starting at 1 or a switch state (`true` or `false`) |
 | `%data` | Custom data from the entry |
@@ -38,15 +38,21 @@ legacy global broadcast, so any app can also read authentic callback extras incl
 | `title`, `text`, `subtitle` | Title up to 32 characters, falling back to text. Subtitle up to 120 characters |
 | `emoji`, `icon_b64`, `tone` | Left icon. Base64 overrides emoji. Tint with `accent`, `alert` or `none` |
 | `trailing_text`, `trailing_emoji`, `trailing_icon_b64`, `trailing_tone` | Right text up to 16 characters, optional icon and tint |
-| `page` | Defaults to true. False makes the card informational and disables provider tap actions |
+| `shape` | `wide` (default) or `square`. Older hosts display a wide card |
+| `draws_content` | Defaults to false. On a compatible host, Tasker renders the card using `exp_title`, `exp_body`, `exp_emoji`, `exp_image_b64`, `exp_progress` and related colors |
+| `card_tap` | Optional action that replaces opening the page on card tap. `callback` emits `%gesture=card_tap`; a handled action collapses the expanded island |
+| `page` | Defaults to true. False hides the page; `card_tap` can still handle taps |
 | `brief_tap` | Actions on page creation. Defaults to `default`. Alias `tap`. Use `callback` for `%kind=brief` and `%gesture=tap`, or `callback+collapse` to close Brief afterward |
 | `page_header` | Defaults to true. Fills blank `exp_title` and `exp_body` with the card title and subtitle |
 | `page_height` | Initial height 80–640 dp. Falls back to `exp_height`, then 240 dp with custom content or 96 dp without |
 | `on_shown`, `on_hidden` | Actions on view creation and disposal. Callbacks send separate `shown` and `hidden` events |
 
-Essentials draws the card row. The provider draws controls after the page opens, so automatic
-collapse can briefly animate. Updating content does not count as another tap. Recreating the
-surface can repeat tap and shown events. Existing cards using on_shown retain their default behavior.
+Essentials draws the card row by default. `shape`, `draws_content` and `card_tap` require the
+host's `supportsCardShapes` capability. Older hosts safely receive the original wide template
+and retain the existing page-open behavior.
+The provider draws controls after the page opens, so automatic collapse can briefly animate.
+Updating content does not count as another tap. Recreating the page can repeat tap and shown
+events. Existing cards using on_shown retain their default behavior.
 
 The host normally associates collapse with a provider item. To close Brief, the integration
 uses the host launch route with a windowless entry point. The app screen opens only for an
@@ -206,13 +212,14 @@ The schema alone cannot identify extensions.
 | Pills, Brief and switches | Approved connection to a host supporting those features |
 | Audio attachment | The active host reports `supportsAttachments` |
 | `expanded_timeout_s`, `on_timeout`, `on_dismiss` | Nes0x certificate and version code 76 or newer. Future compatibility is assumed because the SDK lacks individual capability flags |
+| Brief `shape`, `draws_content`, `card_tap` | The active host reports `supportsCardShapes` |
 | `dismissible`, `expire_s`, `on_expire` | Independent of the three fork extensions |
 
 Older or unrecognized builds use the basic feature set. The builder hides the three extensions.
 Host publication filters them even for direct intents and batch entries. Saved Tasker profiles
 remain unchanged. Approve access again after changing host signatures.
 
-The pinned SDK revision is `f36b8da`. Manifest metadata provides the label, description,
+The pinned SDK revision is `f154a29d31687c3494b7b66953778461342878b4`. Manifest metadata provides the label, description,
 priority and settings screen. The SDK verifies the saved host certificate. Settings shows
 its fingerprint and lets you revoke access. Reconnection republishes stored entries.
 
@@ -221,7 +228,7 @@ touch keep-alive and host requests. Essentials controls rate limits, swipes, pil
 priority and attachments. Audio attachments lack a dedicated keyboard and keep-alive scope.
 The tested host does not propagate light and dark mode changes in HostInfo.
 
-[SDK documentation](https://github.com/Nes0x/essentials/blob/f36b8da97bd64a51fd5eada2ac8f703ecb0eebc6/docs/ISLAND_PROVIDERS.md) · [Host implementation](https://github.com/Nes0x/essentials/tree/f36b8da97bd64a51fd5eada2ac8f703ecb0eebc6/app/src/main/java/com/sameerasw/essentials/island/remote)
+[SDK documentation](https://github.com/Nes0x/essentials/blob/f154a29d31687c3494b7b66953778461342878b4/docs/ISLAND_PROVIDERS.md) · [Host implementation](https://github.com/Nes0x/essentials/tree/f154a29d31687c3494b7b66953778461342878b4/app/src/main/java/com/sameerasw/essentials/island/remote)
 
 ## Tasker plugin
 
@@ -233,6 +240,7 @@ In **Profile → Event → Plugin → TaskerIslandIntegration → Island event (
 | --- | --- | --- |
 | Any event | — | Every forwarded event matching the filters. |
 | Tap | `tap` | Forwarded tap; configure the tap action to send an event. |
+| Brief card tapped | `card_tap` | Optional card-level action configured with `card_tap`; it overrides opening the page. |
 | Long press | `long` | Forwarded long press; host behavior can take precedence. |
 | Tap on view background | `expanded_tap` | Tap on custom content background. |
 | Open request from Essentials | `open` | Delegated open action, not appearance of a view. |
@@ -285,7 +293,7 @@ Tasker still receives the existing result code for accepting a valid command. Is
 
 A save, removal or clear changes local entries even offline. Reconnection sends the current, unexpired list. One-off requests such as expand and peek are not replayed. A save with an automatic request reports list delivery first. The follow-up has its own status in the dialog.
 
-At SDK revision `f36b8da`, `IslandHostHandle.publish` and `request` return no execution result. `ProviderConnection` silently limits popups and derives `supportsAttachments` from the Android version. `HostGrantStore` verifies local approval. Neither that approval nor `HostInfo` reveals effective permissions, display filters, Brief settings, track matches or a visible item. The app can link to Island, Brief and attachment settings using Essentials deep links. Older builds may open only Essentials.
+At SDK revision `f154a29`, `IslandHostHandle.publish` and `request` return no execution result. `ProviderConnection` silently limits popups and reports attachment and Brief-card-shape capabilities. `HostGrantStore` verifies local approval. Neither that approval nor `HostInfo` reveals effective permissions, display filters, Brief settings, track matches or a visible item. The app can link to Island, Brief and attachment settings using Essentials deep links. Older builds may open only Essentials.
 
 **Changes needed in Essentials and its SDK**
 

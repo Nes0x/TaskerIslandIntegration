@@ -150,6 +150,7 @@
     <string name="plugin_anyevent">Zdarzenie wyspy (zalecane)</string>
     <string name="event_any">Dowolne zdarzenie</string>
     <string name="event_tap">Dotknięcie elementu</string>
+    <string name="event_card_tap">Dotknięcie karty Brief</string>
     <string name="event_long">Przytrzymanie elementu</string>
     <string name="event_background_tap">Dotknięcie tła widoku</string>
     <string name="event_open">Polecenie otwarcia z Essentials</string>
@@ -270,6 +271,13 @@
     <string name="inline_up_to_32_characters_in_the_c_e6ff7677" formatted="false">Tytuł wyświetlany w wierszu karty.</string>
     <string name="inline_subtitle_34dc44cc" formatted="false">Podtytuł</string>
     <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Tekst wyświetlany pod tytułem karty.</string>
+    <string name="inline_card_shape_sdk">Kształt karty</string>
+    <string name="inline_card_shape_help_sdk">Wybierz kartę szeroką lub kwadratową. Starsze wersje Essentials wyświetlą kartę szeroką.</string>
+    <string name="inline_draw_card_content">Rysuj treść karty w Taskerze</string>
+    <string name="inline_draw_card_content_help">Użyj treści rysowanej przez integrację: tytułu, podtytułu, ikony i opcjonalnego postępu. Wymaga hosta obsługującego kształty kart Brief.</string>
+    <string name="inline_provider_card_preview_sdk">Podgląd karty rysowanej przez integrację</string>
+    <string name="inline_card_tap_action_sdk">Akcja po dotknięciu karty</string>
+    <string name="inline_card_tap_action_help_sdk">Opcjonalna akcja zastępująca otwarcie strony karty. Wymaga hosta obsługującego kształty kart Brief. Callback wysyła do Taskera zdarzenie dotknięcia karty Brief; host zwija wyspę po obsłużeniu akcji.</string>
     <string name="inline_brief_row_appearance_97c7870d" formatted="false">Wygląd karty Brief</string>
     <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">Emoji po lewej stronie karty, np. 📅.</string>
     <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">Wklej obraz PNG zakodowany w Base64. Zastąpi emoji po lewej stronie karty.</string>
@@ -287,8 +295,8 @@
     <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">Zastąpi pusty tytuł karty.</string>
     <string name="inline_brief_tap_and_page_e1639034" formatted="false">Otwieranie karty Brief</string>
     <string name="inline_enable_card_page_f5236807" formatted="false">Włącz stronę karty</string>
-    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">Włącz, aby dotknięcie karty Brief otwierało stronę z treścią i przyciskami. Wyłącz, aby karta tylko wyświetlała informacje.</string>
-    <string name="inline_on_card_tap_20bf2d80" formatted="false">Po dotknięciu karty</string>
+    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">Włącz, aby dotknięcie karty Brief otwierało stronę z treścią i przyciskami. Wyłącz, aby karta tylko wyświetlała informacje; jawna akcja dotknięcia nadal może się wykonać.</string>
+    <string name="inline_on_card_tap_20bf2d80" formatted="false">Po otwarciu strony karty</string>
     <string name="inline_choose_what_happens_after_th_fd3d32e2" formatted="false">Wybierz, co ma się stać po otwarciu strony karty. Możesz tylko pokazać stronę, powiadomić Taskera lub powiadomić go i zwinąć Brief.</string>
     <string name="inline_use_card_header_6f6bc2ae" formatted="false">Użyj tytułu i podtytułu karty</string>
     <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">Użyj tytułu lub podtytułu karty, jeśli strona nie ma własnego tytułu lub opisu.</string>

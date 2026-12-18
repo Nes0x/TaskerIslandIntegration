@@ -61,10 +61,11 @@ internal class HostSession(
         main.post {
             if (host == null || previewHostInfo?.hostPackage != hostInformation.hostPackage) return@post
             val attachmentsChanged = previewHostInfo?.supportsAttachments != hostInformation.supportsAttachments
+            val cardShapesChanged = previewHostInfo?.supportsCardShapes != hostInformation.supportsCardShapes
             previewHostInfo = hostInformation
             val previous = essentials
             currentContext()?.let(::refreshHost)
-            if (attachmentsChanged || previous != essentials) currentContext()?.let(republish)
+            if (attachmentsChanged || cardShapesChanged || previous != essentials) currentContext()?.let(republish)
         }
     }
 
@@ -171,7 +172,9 @@ internal class HostSession(
             publish(
                 IslandPayload(
                     items = live.getValue("item").map { HostPayloadFactory.item(essentials.compatible(it), assets, allowOpen, essentials.extended) },
-                    briefCards = live.getValue("brief").map { HostPayloadFactory.brief(it, assets) },
+                    briefCards = live.getValue("brief").map {
+                        HostPayloadFactory.brief(it, assets, previewHostInfo?.supportsCardShapes == true, allowOpen)
+                    },
                     attachments = if (previewHostInfo?.supportsAttachments == true) {
                         live.getValue("attach").map(HostPayloadFactory::attachment)
                     } else emptyList(),
