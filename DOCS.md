@@ -219,7 +219,7 @@ Older or unrecognized builds use the basic feature set. The builder hides the th
 Host publication filters them even for direct intents and batch entries. Saved Tasker profiles
 remain unchanged. Approve access again after changing host signatures.
 
-The pinned SDK revision is `6d8ac5c8d8afa64cc6f725befb95b75695cbd9d2`. Manifest metadata provides the label, description,
+The pinned SDK revision is `f154a29d31687c3494b7b66953778461342878b4`. Manifest metadata provides the label, description,
 priority and settings screen. The SDK verifies the saved host certificate. Settings shows
 its fingerprint and lets you revoke access. Reconnection republishes stored entries.
 
@@ -228,7 +228,7 @@ touch keep-alive and host requests. Essentials controls rate limits, swipes, pil
 priority and attachments. Audio attachments lack a dedicated keyboard and keep-alive scope.
 The tested host does not propagate light and dark mode changes in HostInfo.
 
-[SDK documentation](https://github.com/Nes0x/essentials/blob/6d8ac5c8d8afa64cc6f725befb95b75695cbd9d2/docs/ISLAND_PROVIDERS.md) · [Host implementation](https://github.com/Nes0x/essentials/tree/6d8ac5c8d8afa64cc6f725befb95b75695cbd9d2/app/src/main/java/com/sameerasw/essentials/island/remote)
+[SDK documentation](https://github.com/Nes0x/essentials/blob/f154a29d31687c3494b7b66953778461342878b4/docs/ISLAND_PROVIDERS.md) · [Host implementation](https://github.com/Nes0x/essentials/tree/f154a29d31687c3494b7b66953778461342878b4/app/src/main/java/com/sameerasw/essentials/island/remote)
 
 ## Tasker plugin
 
@@ -293,7 +293,7 @@ Tasker still receives the existing result code for accepting a valid command. Is
 
 A save, removal or clear changes local entries even offline. Reconnection sends the current, unexpired list. One-off requests such as expand and peek are not replayed. A save with an automatic request reports list delivery first. The follow-up has its own status in the dialog.
 
-At SDK revision `6d8ac5c`, `IslandHostHandle.publish` and `request` return no execution result. `ProviderConnection` silently limits popups and reports attachment and Brief-card-shape capabilities. `HostGrantStore` verifies local approval. Neither that approval nor `HostInfo` reveals effective permissions, display filters, Brief settings, track matches or a visible item. The app can link to Island, Brief and attachment settings using Essentials deep links. Older builds may open only Essentials.
+At SDK revision `f154a29`, `IslandHostHandle.publish` and `request` return no execution result. `ProviderConnection` silently limits popups and reports attachment and Brief-card-shape capabilities. `HostGrantStore` verifies local approval. Neither that approval nor `HostInfo` reveals effective permissions, display filters, Brief settings, track matches or a visible item. The app can link to Island, Brief and attachment settings using Essentials deep links. Older builds may open only Essentials.
 
 **Changes needed in Essentials and its SDK**
 

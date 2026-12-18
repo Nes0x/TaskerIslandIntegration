@@ -4,7 +4,7 @@ This inventory is preliminary, not a complete license clearance for APK distribu
 
 | Component | Source | License status |
 |---|---|---|
-| Essentials island-sdk and island-sdk-compose | [Pinned source revision](https://github.com/Nes0x/essentials/tree/6d8ac5c8d8afa64cc6f725befb95b75695cbd9d2) | Repository MIT license verified; notice below |
+| Essentials island-sdk and island-sdk-compose | [Pinned source revision](https://github.com/Nes0x/essentials/tree/f154a29d31687c3494b7b66953778461342878b4) | Repository MIT license verified; notice below |
 | TaskerPluginLibrary 0.4.10 | [Artifact metadata](https://mvnrepository.com/artifact/com.joaomgcd/taskerpluginlibrary/0.4.10), [upstream license](https://github.com/joaomgcd/TaskerPluginSample/blob/master/LICENSE) | Artifact metadata links to upstream GPLv3; confirm exact release terms and any exception with maintainer |
 | AndroidX / Compose | [AndroidX source and license](https://github.com/androidx/androidx/blob/androidx-main/LICENSE.txt) | Apache-2.0 upstream; resolved transitive notices require review |
 | Gson | [Gson license](https://github.com/google/gson/blob/main/LICENSE) | Apache-2.0 upstream |
