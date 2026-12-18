@@ -309,7 +309,8 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           if cmp -s baseline/config/essentials-sdk.toml project/config/essentials-sdk.toml; then
-            bash project/gradlew -p baseline --no-daemon --build-cache -PessentialsDir=../essentials :app:assembleDebug
+            python3 project/scripts/ci_gradle.py \
+              bash project/gradlew -p baseline --no-daemon --build-cache -PessentialsDir=../essentials :app:assembleDebug
             cp baseline/app/build/outputs/apk/debug/app-debug.apk project/app/build/outputs/apk/debug/baseline.apk
           fi
 
