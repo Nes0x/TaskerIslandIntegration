@@ -328,6 +328,11 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
         }
     }
     if (!allowOpen && builderState.requestsAppOpening(configuration)) IntegrationButton()
+    if (builderState.mode == "brief" && rules.cardSurface) {
+        ExpandablePanel(context.getString(R.string.inline_provider_card_preview_sdk), initiallyExpanded = true) {
+            SurfaceBody(configuration.surfaceKey("card"), "card", configuration, info = IslandBridge.previewHostInfo)
+        }
+    }
     if (builderState.mode in VIEW && rules.surface) {
         ExpandablePanel(context.getString(R.string.inline_view_preview_29c42fe5), initiallyExpanded = true) {
             SurfaceBody(configuration.surfaceKey(builderState.mode), builderState.mode, configuration, info = IslandBridge.previewHostInfo) { gesture, actions, identifier, value ->

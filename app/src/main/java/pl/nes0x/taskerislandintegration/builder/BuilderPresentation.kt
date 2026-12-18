@@ -134,7 +134,7 @@ internal fun groupIcon(group: BuilderGroup): String {
         "action" in keys -> "action"
         "expire_s" in keys || "expanded_timeout_s" in keys || keys == setOf("on_expire") -> "time"
         "exp_bg" in keys || "trailing_tone" in keys -> "appearance"
-        "tap" in keys || "expanded_tap" in keys -> "gesture"
+        "tap" in keys || "card_tap" in keys || "expanded_tap" in keys -> "gesture"
         "key" in keys -> "settings"
         else -> "content"
     }

@@ -45,7 +45,7 @@ requests to the current Binder handle and recheck entry identity before automati
 
 Use [config/essentials-sdk.toml](../config/essentials-sdk.toml) for normal builds. `python3 scripts/sync_essentials.py` compares the checked-out revision, catalogs, compile SDK and wrapper without writing files. Review both SDK modules, especially IslandPayload, RemoteItemMapper and PayloadValidator. Update the pin, matching source links in the Intent reference and the packaged notices together. Keep the companion's own catalog, wrapper and Android support policy.
 
-[Compatibility Tests](../.github/workflows/compatibility.yml) checks current Essentials. For coordinated PRs select the companion branch and pass `companion_ref`. To test a different SDK locally use separate sibling checkouts and run:
+[Compatibility Tests](../.github/workflows/compatibility.yml) uses the pinned SDK on pull requests and current Essentials on scheduled or manual runs. For coordinated manual runs select the companion branch and pass `companion_ref`. To test a different SDK locally use separate sibling checkouts and run:
 
 ```bash
 ./gradlew -PessentialsDir=../essentials :app:testDebugUnitTest :app:assembleRelease

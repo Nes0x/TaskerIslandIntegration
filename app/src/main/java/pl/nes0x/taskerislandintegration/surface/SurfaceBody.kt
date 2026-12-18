@@ -28,6 +28,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.sameerasw.island.sdk.HostInfo
+import com.sameerasw.island.sdk.IslandCardShape
+import com.sameerasw.island.sdk.IslandSurfaceKey
 import com.sameerasw.island.sdk.compose.islandSnapshot
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -41,6 +43,10 @@ fun SurfaceBody(
 ) {
     val context = LocalContext.current
     val density = LocalDensity.current
+    if (kind == "card") {
+        BriefCardSurface(configuration, IslandSurfaceKey.cardShape(surfaceKey), info)
+        return
+    }
     val corner = with(density) { (info?.cornerPx ?: 0).toDp() }
     val top = if (kind == "attach" || preview != null) 0.dp else with(density) { (info?.cameraClearancePx ?: 0).toDp() }
     val hostBackground = if (info?.darkTheme == false) Color.White else Color.Black
@@ -170,6 +176,86 @@ fun SurfaceBody(
                     ) { Text(button.label, maxLines = 2, overflow = TextOverflow.Ellipsis) }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun BriefCardSurface(configuration: IslandConfiguration, shape: String, info: HostInfo?) {
+    val vertical = shape == IslandCardShape.SQUARE
+    val foreground = colorOf(configuration["exp_text_color"])
+        ?: if (info?.darkTheme == false) Color.Black else Color.White
+    val accent = colorOf(configuration["accent"]) ?: info?.let { Color(it.accent) } ?: Color(0xFF80CBC4)
+    val background = colorOf(configuration["exp_bg"]) ?: Color.Transparent
+    val title = configuration.stringValue("exp_title")
+        .ifBlank { configuration.stringValue("title").ifBlank { configuration.stringValue("text") } }
+    val subtitle = configuration.stringValue("exp_body").ifBlank { configuration.stringValue("subtitle") }
+    val imageData = configuration.stringValue("exp_image_b64").ifBlank { configuration.stringValue("icon_b64") }
+    val image = remember(imageData) { decodeEmbeddedImage(imageData, 256) }
+    val emoji = configuration.stringValue("exp_emoji").ifBlank { configuration.stringValue("emoji") }
+    val progress = configuration.integerOrNull("exp_progress")
+    val progressLabel = configuration.stringValue("exp_progress_label")
+
+    Box(
+        Modifier.fillMaxSize().background(background).padding(if (vertical) 10.dp else 12.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (vertical) {
+            Column(
+                Modifier.fillMaxSize(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
+            ) {
+                image?.let { Image(it.asImageBitmap(), null, Modifier.size(36.dp).clip(RoundedCornerShape(8.dp))) }
+                    ?: emoji.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 28.sp) }
+                BriefCardText(title, subtitle, progress, progressLabel, accent, foreground, Modifier.fillMaxWidth(), vertical)
+            }
+        } else {
+            Row(
+                Modifier.fillMaxSize(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                image?.let { Image(it.asImageBitmap(), null, Modifier.size(32.dp).clip(RoundedCornerShape(8.dp))) }
+                    ?: emoji.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 24.sp) }
+                BriefCardText(title, subtitle, progress, progressLabel, accent, foreground, Modifier.weight(1f), vertical)
+            }
+        }
+    }
+}
+
+@Composable
+private fun BriefCardText(
+    title: String,
+    subtitle: String,
+    progress: Int?,
+    progressLabel: String,
+    accent: Color,
+    foreground: Color,
+    modifier: Modifier,
+    vertical: Boolean,
+) {
+    Column(
+        modifier,
+        horizontalAlignment = if (vertical) Alignment.CenterHorizontally else Alignment.Start,
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        if (title.isNotBlank()) {
+            Text(title, color = foreground, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
+        if (subtitle.isNotBlank()) {
+            Text(subtitle, color = foreground.copy(alpha = 0.78f), fontSize = 12.sp, maxLines = if (vertical) 3 else 2, overflow = TextOverflow.Ellipsis)
+        }
+        if (progress != null && progressLabel.isNotBlank()) {
+            Text(progressLabel, color = foreground.copy(alpha = 0.78f), fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        progress?.let {
+            LinearProgressIndicator(
+                progress = { it.coerceIn(0, 100) / 100f },
+                modifier = Modifier.fillMaxWidth(),
+                color = accent,
+                trackColor = foreground.copy(alpha = 0.15f),
+            )
         }
     }
 }

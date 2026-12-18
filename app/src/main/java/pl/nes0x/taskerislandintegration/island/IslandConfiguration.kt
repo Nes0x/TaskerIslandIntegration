@@ -59,10 +59,15 @@ internal fun MutableMap<String, String>.normalizeBriefTap() {
 
 fun IslandConfiguration.briefTap(): String = this["brief_tap"] ?: this["tap"] ?: "default"
 
-fun IslandConfiguration.surfaceKey(kind: String): String = surfaceKeyFor(kind, stringValue("key"))
+fun IslandConfiguration.surfaceKey(kind: String): String =
+    surfaceKeyFor(kind, stringValue("key"), stringValue("shape"))
 
-internal fun surfaceKeyFor(kind: String, key: String): String = when (kind) {
+internal fun surfaceKeyFor(kind: String, key: String, shape: String = ""): String = when (kind) {
     "brief" -> com.sameerasw.island.sdk.IslandSurfaceKey.brief(key)
+    "card" -> com.sameerasw.island.sdk.IslandSurfaceKey.card(
+        key,
+        shape.ifBlank { com.sameerasw.island.sdk.IslandCardShape.WIDE },
+    )
     "attach" -> com.sameerasw.island.sdk.IslandSurfaceKey.attachment(key)
     else -> key
 }

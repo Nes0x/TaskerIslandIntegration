@@ -60,7 +60,11 @@ internal fun ComponentPreview(mode: String, configuration: IslandConfiguration, 
                 }
                 "attach" -> Text("♫ " + configuration.stringValue("match_title"))
             }
-            if (includeSurface && BuilderRules(mode, configuration).surface) {
+            val rules = BuilderRules(mode, configuration)
+            if (includeSurface && rules.cardSurface) {
+                SurfaceBody(configuration.surfaceKey("card"), "card", configuration, IslandBridge.previewHostInfo)
+            }
+            if (includeSurface && rules.surface) {
                 SurfaceBody(configuration.surfaceKey(mode), mode, configuration, IslandBridge.previewHostInfo) { _, _, _, _ -> }
             }
         }

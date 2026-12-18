@@ -104,6 +104,8 @@ internal val GROUPS: List<BuilderGroup> = listOf(
     BuilderGroup(R.string.inline_brief_row_appearance_97c7870d, setOf("brief"), false, listOf(
         BuilderField("emoji", R.string.inline_emoji_icon_85c7ffb2, BuilderFieldType.TEXT, R.string.inline_emoji_on_the_left_of_the_car_1ad4f821),
         BuilderField("icon_b64", R.string.inline_custom_icon_base64_9c5da66f, BuilderFieldType.MULTI, R.string.inline_paste_a_base64_encoded_png_t_6ae16077),
+        BuilderField("shape", R.string.inline_card_shape_sdk, BuilderFieldType.CHOICE, R.string.inline_card_shape_help_sdk, listOf("wide", "square")),
+        BuilderField("draws_content", R.string.inline_draw_card_content, BuilderFieldType.BOOL, R.string.inline_draw_card_content_help),
         BuilderField("trailing_text", R.string.inline_right_side_text_f1472daa, BuilderFieldType.TEXT, R.string.inline_right_text_up_to_16_characte_3c36940f),
         BuilderField("trailing_emoji", R.string.inline_right_side_emoji_icon_5a0b52f8, BuilderFieldType.TEXT, R.string.inline_right_icon_9b3054f4),
         BuilderField("trailing_icon_b64", R.string.inline_custom_right_icon_base64_e9569114, BuilderFieldType.MULTI, R.string.inline_base64_right_icon_fcae7c82),
@@ -114,6 +116,7 @@ internal val GROUPS: List<BuilderGroup> = listOf(
     BuilderGroup(R.string.inline_brief_tap_and_page_e1639034, setOf("brief"), true, listOf(
         BuilderField("page", R.string.inline_enable_card_page_f5236807, BuilderFieldType.BOOL, R.string.inline_enable_to_open_the_brief_car_ab32ca6e),
         gesture("brief_tap", R.string.inline_on_card_tap_20bf2d80, R.string.inline_choose_what_happens_after_th_fd3d32e2),
+        gesture("card_tap", R.string.inline_card_tap_action_sdk, R.string.inline_card_tap_action_help_sdk),
         BuilderField("page_header", R.string.inline_use_card_header_6f6bc2ae, BuilderFieldType.BOOL, R.string.inline_fill_a_missing_page_title_or_12930668),
         BuilderField("page_height", R.string.inline_initial_page_height_6063e6cf, BuilderFieldType.INT, R.string.inline_80_640_dp_essentials_adjusts_5f63a9e2),
     )),

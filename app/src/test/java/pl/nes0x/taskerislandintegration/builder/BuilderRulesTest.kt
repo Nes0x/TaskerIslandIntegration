@@ -101,6 +101,31 @@ class BuilderRulesTest {
         assertTrue("input_action" in builderState.buildConfiguration())
     }
 
+    @Test fun briefCardSurfaceFieldsAreAvailableOnlyWhenProviderDrawingIsEnabled() {
+        val configuration = mapOf(
+            "page" to "false",
+            "shape" to "square",
+            "draws_content" to "true",
+            "card_tap" to "callback",
+            "exp_title" to "Tasker title",
+            "exp_body" to "Tasker body",
+        )
+        val rules = BuilderRules("brief", configuration)
+        assertFalse(rules.surface)
+        assertTrue(rules.cardSurface)
+        assertTrue(rules.active("exp_title"))
+        assertTrue(rules.active("exp_body"))
+        assertTrue(rules.errors(context).isEmpty())
+        assertTrue(rules.pluginEvents(context, allowOpen = false, extended = false).contains("card_tap"))
+
+        val ordinaryCard = BuilderRules("brief", configuration - "draws_content")
+        assertFalse(ordinaryCard.cardSurface)
+        assertFalse(ordinaryCard.active("exp_title"))
+        assertFalse("exp_title" in ordinaryCard.payload())
+        assertTrue(BuilderRules("brief", configuration + ("shape" to "circle")).errors(context).isNotEmpty())
+        assertTrue(BuilderRules("brief", configuration + ("card_tap" to "default")).errors(context).isNotEmpty())
+    }
+
     @Test fun roundTripAndAtomicImport() {
         val builderState = BuilderState()
         builderState.importJson(context, """json:{"kind":"brief","merge":true,"title":"","page":false,"tap":"callback","exp_title":"hidden","expire_s":0,"token":"secret","data":{"emoji":"🪴"}}""")

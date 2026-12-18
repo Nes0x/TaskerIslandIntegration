@@ -148,6 +148,7 @@
     <string name="plugin_anyevent">Island event (recommended)</string>
     <string name="event_any">Any event</string>
     <string name="event_tap">Tap</string>
+    <string name="event_card_tap">Brief card tapped</string>
     <string name="event_long">Long press</string>
     <string name="event_background_tap">Tap on view background</string>
     <string name="event_open">Open request from Essentials</string>
@@ -268,6 +269,13 @@
     <string name="inline_up_to_32_characters_in_the_c_e6ff7677" formatted="false">Title shown in the card row.</string>
     <string name="inline_subtitle_34dc44cc" formatted="false">Subtitle</string>
     <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Text shown below the card title.</string>
+    <string name="inline_card_shape_sdk">Card shape</string>
+    <string name="inline_card_shape_help_sdk">Choose wide or square. Older Essentials versions show a wide card.</string>
+    <string name="inline_draw_card_content">Draw card content in Tasker</string>
+    <string name="inline_draw_card_content_help">Use provider-rendered title, subtitle, icon and optional progress. Requires a host with Brief card shape support.</string>
+    <string name="inline_provider_card_preview_sdk">Provider-rendered card preview</string>
+    <string name="inline_card_tap_action_sdk">Card tap action</string>
+    <string name="inline_card_tap_action_help_sdk">Optional action that replaces opening the card page when tapped. Requires a host with Brief card shape support. Callback sends the Brief card tapped event to Tasker; the host collapses the island after handling the action.</string>
     <string name="inline_brief_row_appearance_97c7870d" formatted="false">Brief row appearance</string>
     <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">Emoji on the left of the card, such as 📅.</string>
     <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">Paste a Base64-encoded PNG to replace the emoji on the left of the card.</string>
@@ -285,8 +293,8 @@
     <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">Used when the card title is blank.</string>
     <string name="inline_brief_tap_and_page_e1639034" formatted="false">Brief tap and page</string>
     <string name="inline_enable_card_page_f5236807" formatted="false">Enable card page</string>
-    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">Turn this on to open the Brief card page with content and buttons when tapped. Turn it off for an information-only card.</string>
-    <string name="inline_on_card_tap_20bf2d80" formatted="false">On card tap</string>
+    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">Turn this on to open the Brief card page when tapped. Turn it off for an information-only card; an explicit card tap action can still run.</string>
+    <string name="inline_on_card_tap_20bf2d80" formatted="false">When the card page opens</string>
     <string name="inline_choose_what_happens_after_th_fd3d32e2" formatted="false">Choose what happens after the card page opens: show it, notify Tasker, or notify Tasker and collapse Brief.</string>
     <string name="inline_use_card_header_6f6bc2ae" formatted="false">Use card header</string>
     <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">Use the card title or subtitle when a page has no title or description.</string>

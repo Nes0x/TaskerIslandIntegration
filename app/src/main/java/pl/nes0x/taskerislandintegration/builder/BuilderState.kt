@@ -151,6 +151,7 @@ internal fun BuilderState.events(context: Context, allowOpen: Boolean, rules: Bu
         if (fires("on_open", "callback")) callbackEvents += "open"
     }
     if (mode == "brief" && payload.hasBriefPage() && callback(payload.briefTap())) callbackEvents += context.getString(R.string.inline_tap_when_the_card_page_opens_cb44317a)
+    if (mode == "brief" && callback(payload.stringValue("card_tap"))) callbackEvents += context.getString(R.string.event_card_tap)
     val hasSurface = when (mode) {
         "brief" -> payload.hasBriefPage()
         "item" -> expandable

@@ -310,6 +310,34 @@ class BriefInteractionTest {
     }
 
     @Test
+    fun briefCardShapeCapabilityRepublishesAndResolvesItsSurface() {
+        send("""{"kind":"brief","key":"desk","page":false,"shape":"square","draws_content":true,"card_tap":"callback","title":"Desk"}""")
+        assertEquals("wide", published?.briefCards?.single()?.shape)
+        assertFalse(published?.briefCards?.single()?.drawsContent == true)
+
+        IslandBridge.updateHostInfo(HostInfo(ESSENTIALS, supportsAttachments = true, supportsCardShapes = true))
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("square", published?.briefCards?.single()?.shape)
+        assertTrue(published?.briefCards?.single()?.drawsContent == true)
+        assertEquals("card_tap:desk", published?.briefCards?.single()?.onTap?.target)
+        assertEquals("card", IslandBridge.surfaceConfiguration("card.square.desk")?.first)
+        assertNull(IslandBridge.surfaceConfiguration("card.wide.desk"))
+        assertNull(IslandBridge.surfaceConfiguration(surfaceKey))
+        IslandBridge.dispatch(application, "card_tap", "desk")
+        shadowOf(Looper.getMainLooper()).idle()
+        val callback = callbacks().single()
+        assertEquals("brief", callback.getStringExtra("kind"))
+        assertEquals("card_tap", callback.getStringExtra("gesture"))
+
+        IslandBridge.updateHostInfo(HostInfo(ESSENTIALS, supportsAttachments = true))
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("wide", published?.briefCards?.single()?.shape)
+        assertFalse(published?.briefCards?.single()?.drawsContent == true)
+        assertNull(published?.briefCards?.single()?.onTap)
+        assertNull(IslandBridge.surfaceConfiguration("card.square.desk"))
+    }
+
+    @Test
     fun appThemeDefaultsToDarkAndPersistsExplicitChoice() {
         assertEquals(AppTheme.DARK, IslandStore.theme(application))
         IslandStore.setTheme(application, AppTheme.SYSTEM)

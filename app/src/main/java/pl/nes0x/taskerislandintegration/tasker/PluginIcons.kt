@@ -66,6 +66,7 @@ internal fun blockIcon(block: TaskerBlock): String = when (block) {
 
 internal fun eventIcon(gesture: String): String = when (gesture) {
     "tap" -> "tap"
+    "card_tap" -> "tap"
     "long" -> "long"
     "expanded_tap" -> "background"
     "open" -> "open"

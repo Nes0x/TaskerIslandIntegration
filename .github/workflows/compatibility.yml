@@ -35,11 +35,15 @@ jobs:
         with:
           path: TaskerIslandIntegration
           persist-credentials: false
+      - name: Resolve the pinned Essentials SDK
+        id: sdk-pin
+        working-directory: TaskerIslandIntegration
+        run: echo "revision=$(python3 scripts/sdk_revision.py)" >> "$GITHUB_OUTPUT"
       - name: Check out Essentials SDK
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Nes0x/essentials
-          ref: ${{ inputs.companion_ref || 'main' }}
+          ref: ${{ inputs.companion_ref || (github.event_name == 'pull_request' && steps.sdk-pin.outputs.revision) || 'main' }}
           path: essentials
           persist-credentials: false
 

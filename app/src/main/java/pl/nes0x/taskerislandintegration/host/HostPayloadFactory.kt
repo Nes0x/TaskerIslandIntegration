@@ -128,8 +128,17 @@ object HostPayloadFactory {
         )
     }
 
-    fun brief(configuration: IslandConfiguration, assets: MutableMap<String, Bitmap>): BriefCardPayload {
+    fun brief(
+        configuration: IslandConfiguration,
+        assets: MutableMap<String, Bitmap>,
+        supportsCardShapes: Boolean = false,
+        allowOpen: Boolean = false,
+    ): BriefCardPayload {
         val entryKey = configuration.stringValue("key").take(40)
+        val shape = configuration.stringValue("shape").lowercase()
+            .takeIf { it == IslandCardShape.WIDE || it == IslandCardShape.SQUARE }
+            .takeIf { supportsCardShapes }
+            ?: IslandCardShape.WIDE
         return BriefCardPayload(
             key = entryKey,
             // host i tak przycina tytuł karty do 32 znaków, a tekst z prawej do 16
@@ -143,6 +152,12 @@ object HostPayloadFactory {
             // Strona domyślnie zawsze jest: tap w kartę otwiera stronę, a nie aplikację. Wyłączasz przez page:false.
             pageHeightDp = if (!configuration.hasBriefPage()) null
                 else (configuration.integerOrNull("page_height") ?: configuration.integerOrNull("exp_height") ?: (if (configuration.hasExpanded()) 240 else 96)).coerceIn(80, 640),
+            shape = shape,
+            drawsContent = supportsCardShapes && configuration.booleanValue("draws_content"),
+            onTap = if (supportsCardShapes) {
+                configuration.stringValue("card_tap").takeIf { it.isNotBlank() }
+                    ?.let { Gestures.hostAction(it, entryKey, Gesture.CARD_TAP, allowOpen) }
+            } else null,
         )
     }
 
