@@ -1,10 +1,15 @@
 package pl.nes0x.taskerislandintegration
 
+import android.content.ActivityNotFoundException
+import android.content.ContentResolver
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -46,9 +51,9 @@ private fun String.xmlText(): String = replace("&", "&amp;").replace("<", "&lt;"
 
 /**
  * Generate an individual Tasker profile, never a backup or restore file.
- * The normal plug-in editor adds this device's credential when the imported action is saved.
+ * Shareable profiles never include credentials. Only the explicit private export supplies one.
  */
-internal fun TaskerProfile.document(context: Context): String {
+internal fun TaskerProfile.document(context: Context, credential: String? = null): String {
     val profileName = "Tasker Island - " + context.getString(title)
     val profileId = if (this == TaskerProfile.BATTERY) 3401 else 3411
     val enterId = profileId + 1
@@ -77,15 +82,19 @@ internal fun TaskerProfile.document(context: Context): String {
             appendLine("""    <Event sr="con0" ve="2"><code>203</code></Event>""")
         }
         appendLine("  </Profile>")
-        appendTask(context, enterId, "$profileName - Show", show)
-        if (charging) appendTask(context, exitId, "$profileName - Remove", remove)
+        appendTask(context, enterId, "$profileName - Show", show, credential)
+        if (charging) appendTask(context, exitId, "$profileName - Remove", remove, credential)
         appendLine("</TaskerData>")
     }
 }
 
-private fun StringBuilder.appendTask(context: Context, id: Int, name: String, configuration: IslandConfiguration) {
+private fun StringBuilder.appendTask(
+    context: Context, id: Int, name: String, configuration: IslandConfiguration, credential: String?,
+) {
     val block = TaskerBlock.IslandAction
-    val bundle = PluginProtocol.configurationBundle(block, configuration - "token").apply {
+    val safeValues = configuration - "token"
+    val fields = if (credential == null) safeValues else safeValues + ("token" to credential)
+    val bundle = PluginProtocol.configurationBundle(block, fields).apply {
         putBoolean(SUB_BUNDLE, true)
         putString(TaskerPluginConstants.EXTRA_STRING_BLURB, context.getString(block.label))
     }
@@ -111,23 +120,47 @@ private fun StringBuilder.appendTask(context: Context, id: Int, name: String, co
     appendLine("  </Task>")
 }
 
+internal class CreateLocalTaskerProfile : ActivityResultContracts.CreateDocument("text/xml") {
+    override fun createIntent(context: Context, input: String): Intent =
+        super.createIntent(context, input).putExtra(Intent.EXTRA_LOCAL_ONLY, true)
+}
+
+internal fun isLocalTaskerProfileDestination(uri: Uri): Boolean =
+    uri.scheme == ContentResolver.SCHEME_CONTENT && uri.authority in setOf(
+        "com.android.externalstorage.documents",
+        "com.android.providers.downloads.documents",
+        "com.android.providers.media.documents",
+    )
+
 @Composable
 internal fun TaskerProfileList() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    var choice by rememberSaveable { mutableStateOf<TaskerProfile?>(null) }
     var pending by rememberSaveable { mutableStateOf<TaskerProfile?>(null) }
+    var pendingPrivate by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableIntStateOf(0) }
-    val write = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/xml")) { uri ->
+
+    fun finished(uri: Uri?, withCredential: Boolean) {
         val profile = pending
+        val matchingRequest = pendingPrivate == withCredential
         pending = null
-        if (uri != null && profile != null) scope.launch {
+        pendingPrivate = false
+        if (uri == null || profile == null || !matchingRequest) return
+        if (withCredential && !isLocalTaskerProfileDestination(uri)) {
+            status = R.string.profile_private_local_only
+            return
+        }
+
+        scope.launch {
             status = try {
                 withContext(Dispatchers.IO) {
                     requireNotNull(context.contentResolver.openOutputStream(uri)).bufferedWriter().use {
-                        it.write(profile.document(context))
+                        val credential = if (withCredential) IslandStore.token(context) else null
+                        it.write(profile.document(context, credential))
                     }
                 }
-                R.string.profile_saved
+                if (withCredential) R.string.profile_private_saved else R.string.profile_saved
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
@@ -136,22 +169,53 @@ internal fun TaskerProfileList() {
         }
     }
 
+    val writeShareable = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/xml")) {
+        finished(it, withCredential = false)
+    }
+    val writePrivate = rememberLauncherForActivityResult(CreateLocalTaskerProfile()) {
+        finished(it, withCredential = true)
+    }
+
+    fun save(profile: TaskerProfile, withCredential: Boolean) {
+        pending = profile
+        pendingPrivate = withCredential
+        status = 0
+        choice = null
+        try {
+            if (withCredential) writePrivate.launch(profile.file.removeSuffix(".prf.xml") + "-private.prf.xml")
+            else writeShareable.launch(profile.file)
+        } catch (_: ActivityNotFoundException) {
+            pending = null
+            pendingPrivate = false
+            status = R.string.profile_save_failed
+        }
+    }
+
     TemplateCaption(R.string.profile_intro)
     for (profile in TaskerProfile.entries) {
-        TemplateRow(profile.title, profile.description, profile.icon) {
-            pending = profile
-            status = 0
-            try {
-                write.launch(profile.file)
-            } catch (_: android.content.ActivityNotFoundException) {
-                pending = null
-                status = R.string.profile_save_failed
-            }
-        }
+        TemplateRow(profile.title, profile.description, profile.icon) { choice = profile }
+    }
+    choice?.let { profile ->
+        AlertDialog(
+            onDismissRequest = { choice = null },
+            title = { Text(stringResource(profile.title)) },
+            text = { Text(stringResource(R.string.profile_private_warning)) },
+            confirmButton = {
+                TextButton(onClick = { save(profile, withCredential = true) }) {
+                    Text(stringResource(R.string.profile_save_private))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { save(profile, withCredential = false) }) {
+                    Text(stringResource(R.string.profile_save_shareable))
+                }
+            },
+        )
     }
     if (status != 0) Text(
         stringResource(status), style = MaterialTheme.typography.bodyMedium,
-        color = if (status == R.string.profile_save_failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+        color = if (status in setOf(R.string.profile_save_failed, R.string.profile_private_local_only))
+            MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
     )
     ExpandablePanel(stringResource(R.string.profile_help), icon = "info", card = true) {
         Text(stringResource(R.string.profile_import_step))

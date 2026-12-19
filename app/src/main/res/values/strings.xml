@@ -750,8 +750,13 @@
     <string name="profile_charging_text">Charging</string>
     <string name="profile_help">How do I import a profile?</string>
     <string name="profile_import_step">In Tasker, touch and hold the Profiles tab, pick Import, then choose the file.</string>
-    <string name="profile_setup_step">In the imported tasks, open each Island action and tap “Save in Tasker”. Then enable the profile. The plug-in authorizes the action when you save it.</string>
+    <string name="profile_setup_step">For a file saved without a token, open each Island action and tap “Save in Tasker” in Export. Then enable the profile.</string>
     <string name="profile_open_tasker">Open Tasker</string>
+    <string name="profile_private_warning">“Only for me” includes your API token so the profile can run after import. Save it on this device, do not share it, and delete the file after importing.</string>
+    <string name="profile_save_private">Only for me</string>
+    <string name="profile_save_shareable">Save without token</string>
+    <string name="profile_private_saved">Private file saved. Import it in Tasker, then delete the file.</string>
+    <string name="profile_private_local_only">Choose a folder on this device for a file with your token.</string>
     <string name="profile_saved">File saved. Import it in Tasker.</string>
     <string name="profile_save_failed">Could not save the profile file.</string>
 </resources>

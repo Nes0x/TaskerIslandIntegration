@@ -64,6 +64,10 @@ class BuilderUiTest {
         ui.onNodeWithText("Charging indicator").assertExists()
         ui.onNodeWithText("How do I import a profile?").performScrollTo().performClick()
         ui.onNodeWithText("open each Island action", substring = true).assertExists()
+        ui.onNodeWithText("Live battery level").performScrollTo().performClick()
+        ui.onNodeWithText("Only for me").assertExists()
+        ui.onNodeWithText("Save without token").assertExists()
+        ui.onNodeWithText("includes your API token", substring = true).assertExists()
     }
 
     @Test fun templatePickerLoadsTheSquareBriefExample() {

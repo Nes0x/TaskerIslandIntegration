@@ -2,6 +2,7 @@ package pl.nes0x.taskerislandintegration
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.test.core.app.ApplicationProvider
 import com.joaomgcd.taskerpluginlibrary.TaskerPluginConstants
@@ -57,6 +58,24 @@ class TaskerProfilesTest {
 
     private fun Element.text(tag: String): String = element(tag).textContent
 
+    @Test fun privateProfileAuthorizesBothNativeActionsOnThisDevice() {
+        val token = IslandStore.token(context)
+        val root = TaskerProfile.CHARGING.document(context, credential = token).root()
+        for (index in 0..1) {
+            val configuration = root.element("Task", index).payload(expectedCredential = token)
+            assertTrue(IslandStore.isAuthorized(context, configuration["token"]))
+        }
+    }
+
+    @Test fun privateDestinationExcludesRemoteProviders() {
+        assertTrue(isLocalTaskerProfileDestination(Uri.parse("content://com.android.externalstorage.documents/document/primary%3ADownload")))
+        assertTrue(isLocalTaskerProfileDestination(Uri.parse("content://com.android.providers.downloads.documents/document/123")))
+        assertFalse(isLocalTaskerProfileDestination(Uri.parse("content://example.cloud.documents/document/123")))
+        assertFalse(isLocalTaskerProfileDestination(Uri.parse("file://com.android.providers.downloads.documents/123")))
+        val intent = CreateLocalTaskerProfile().createIntent(context, "example-private.prf.xml")
+        assertTrue(intent.getBooleanExtra(Intent.EXTRA_LOCAL_ONLY, false))
+    }
+
     @Test fun actionCodeAgreesWithAnExportedNativePluginAction() {
         assertEquals(
             1256900802,
@@ -64,7 +83,7 @@ class TaskerProfilesTest {
         )
     }
 
-    private fun Element.payload(): IslandConfiguration {
+    private fun Element.payload(expectedCredential: String? = null): IslandConfiguration {
         val action = element("Action")
         fun arg(sr: String, tag: String = "Str"): Element {
             val nodes = action.getElementsByTagName(tag)
@@ -91,7 +110,7 @@ class TaskerProfilesTest {
             }
         }
         assertTrue(bundle.getBoolean("net.dinglisch.android.tasker.subbundled"))
-        assertFalse(bundle.containsKey("ti_field_token"))
+        assertEquals(expectedCredential, bundle.getString("ti_field_token"))
         val intent = Intent().putExtra(TaskerPluginConstants.EXTRA_BUNDLE, bundle)
         val (block, configuration) = requireNotNull(PluginProtocol.read(intent))
         assertEquals(TaskerBlock.IslandAction, block)
@@ -102,7 +121,7 @@ class TaskerProfilesTest {
         val authorized = PluginProtocol.createConfigurationIntent(context, block, configuration)
         val saved = requireNotNull(PluginProtocol.read(authorized)).second
         assertEquals(IslandStore.token(context), saved["token"])
-        assertEquals(configuration, saved - "token")
+        assertEquals(configuration - "token", saved - "token")
         return configuration
     }
 }

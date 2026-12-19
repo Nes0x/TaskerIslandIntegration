@@ -342,9 +342,11 @@ It does not read or replace your existing profiles. Use a separate project for t
 - **Charging indicator** shows a different pill when power is connected and removes it when power is disconnected.
 
 In Tasker, touch and hold **Profiles**, choose **Import**, and select the file. The tasks use
-the native **Island action** plug-in, not Send Intent. Open each imported Island action and
-select **Save in Tasker** once before enabling the profile. This authorizes it on your device.
-The exported file omits credentials, and no global variable or external-access setting is needed.
+the native **Island action** plug-in, not Send Intent.
+- **Save without token** creates a shareable file. After importing, open each Island action, go to Export and select **Save in Tasker** once to authorize it before enabling the profile.
+- **Only for me** includes the current device token. The app writes it only to a supported local Android folder. Keep the file private and delete it once you import it. No separate authorization step is required on that device.
+
+Neither option requires a global variable or a change to Tasker's external-access settings.
 
 **Library** stores independent local copies of the active configuration. Enter a name, then
 choose **Save as new**. To revise one, open it, edit it and choose **Update**. The name field
