@@ -1,0 +1,28 @@
+package pl.nes0x.taskerislandintegration
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import org.junit.Assert.*
+import org.junit.Test
+
+class AppPaletteTest {
+    @Test fun palettesKeepTextLegibleInBothModes() {
+        for (dark in listOf(false, true)) {
+            val forest = appPaletteColors(AppPalette.FOREST, dark)
+            for (palette in listOf(AppPalette.OCEAN, AppPalette.LAVENDER, AppPalette.ROSE, AppPalette.GRAPHITE)) {
+                val scheme = appPaletteColors(palette, dark)
+                assertNotEquals(forest.primary, scheme.primary)
+                assertEquals(forest.error, scheme.error)
+                assertTrue(ratio(scheme.onSurface, scheme.surface) >= 4.5f)
+                assertTrue(ratio(scheme.onPrimary, scheme.primary) >= 4.5f)
+                assertTrue(ratio(scheme.onSecondaryContainer, scheme.secondaryContainer) >= 4.5f)
+            }
+        }
+    }
+
+    private fun ratio(foreground: Color, background: Color): Float {
+        val fg = foreground.luminance()
+        val bg = background.luminance()
+        return (maxOf(fg, bg) + 0.05f) / (minOf(fg, bg) + 0.05f)
+    }
+}

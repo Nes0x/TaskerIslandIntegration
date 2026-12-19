@@ -114,11 +114,13 @@ internal fun FieldEditor(
             },
             singleLine = field.type != BuilderFieldType.MULTI,
             minLines = if (field.type == BuilderFieldType.MULTI) 2 else 1,
-            trailingIcon = if (help.isNotEmpty()) {
+            trailingIcon = if (help.isNotEmpty() || field.type == BuilderFieldType.COLOR) {
                 {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (field.type == BuilderFieldType.COLOR) colorOf(fieldValue)?.let {
-                            Box(Modifier.size(16.dp).background(it))
+                        if (field.type == BuilderFieldType.COLOR) {
+                            FormColorButton(label, fieldValue, backgroundField = field.key == "exp_bg") {
+                                builderState.setField(field.key, it)
+                            }
                         }
                         HelpButton(label, help)
                     }
