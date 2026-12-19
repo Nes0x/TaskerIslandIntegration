@@ -53,7 +53,7 @@ internal fun IslandCommand.impact(context: Context, now: Long, connected: Boolea
 }
 
 @Composable
-internal fun CommandDialog(configuration: IslandConfiguration, close: () -> Unit) {
+internal fun CommandDialog(configuration: IslandConfiguration, literalPreviewMode: String? = null, close: () -> Unit) {
     val context = LocalContext.current
     val parsed = remember(context, configuration) { runCatching { IslandCommand.parse(context, configuration) } }
     val command = parsed.getOrNull()
@@ -67,7 +67,8 @@ internal fun CommandDialog(configuration: IslandConfiguration, close: () -> Unit
     AlertDialog(
         onDismissRequest = close,
         title = {
-            Text(if (command == null) context.getString(R.string.review_check)
+            Text(if (literalPreviewMode != null) context.getString(R.string.review_test)
+                else if (command == null) context.getString(R.string.review_check)
                 else configurationSummary(if (command.action == Action.SET) command.target else "action", command.input))
         },
         text = {
@@ -82,6 +83,11 @@ internal fun CommandDialog(configuration: IslandConfiguration, close: () -> Unit
                     result != null -> ReviewResult(result!!)
                     blocked -> { Text(Delivery.BLOCKED.message(context)); IntegrationButton() }
                     canSend -> {
+                        if (literalPreviewMode != null) {
+                            Text(stringResource(R.string.review_sample_warning))
+                            BuilderSamplePreview(literalPreviewMode, configuration)
+                            Text(stringResource(R.string.review_send_literal_warning))
+                        }
                         Text(remember(command, IslandBridge.version, connection) {
                             command.impact(context, System.currentTimeMillis(), connection == Connection.CONNECTED) { IslandStore.load(context, it) }
                         })
@@ -123,6 +129,9 @@ internal fun CommandDialog(configuration: IslandConfiguration, close: () -> Unit
                 runCatching { IslandBridge.submit(context, requireNotNull(command)) }
                     .onSuccess { result = it }.onFailure { failed = true }
             }) { Text(when {
+                literalPreviewMode != null -> context.getString(
+                    if (connection == Connection.CONNECTED) R.string.review_send_literal else R.string.review_save_literal,
+                )
                 command.action == Action.CLEAR || command.action == Action.REMOVE -> context.getString(R.string.main_remove)
                 connection != Connection.CONNECTED -> context.getString(R.string.review_save)
                 else -> context.getString(R.string.review_send)

@@ -42,6 +42,24 @@ class EnglishUiTest {
         }
     }
 
+    @Test fun standaloneBuilderCanSaveTheLiteralPlaceholderButNotTheSample() {
+        val key = "test_app_literal"
+        try {
+            composeRule.onNodeWithText("Open builder").performClick()
+            composeRule.onNodeWithText("Item ID").performScrollTo().performTextReplacement(key)
+            composeRule.onNodeWithText("Pill text").performScrollTo().performTextReplacement("%BATT%")
+            composeRule.onNodeWithText("Export").performClick()
+            composeRule.onNodeWithText("Check before adding").performClick()
+            composeRule.onNodeWithText("75%").assertExists()
+            composeRule.onNodeWithText("Save anyway").performClick()
+            composeRule.runOnIdle {
+                assertEquals("%BATT%", IslandStore.load(composeRule.activity, "item").single { it["key"] == key }["text"])
+            }
+        } finally {
+            composeRule.runOnIdle { IslandBridge.handle(composeRule.activity, mapOf("action" to "remove", "key" to key)) }
+        }
+    }
+
     @Test fun missingHostShowsInstallationBeforeSetupSteps() {
         composeRule.onNodeWithText("Install Essentials", substring = true).assertExists()
         composeRule.onNodeWithText("In Essentials, open", substring = true).assertDoesNotExist()

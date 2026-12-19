@@ -747,6 +747,10 @@
     <string name="brief_shape_pair_hint">Jedna kwadratowa karta zajmuje cały wiersz. Aby zobaczyć dwa kwadraty obok siebie, dodaj dwie kwadratowe karty z różnymi ID.</string>
     <string name="review_sample_value">Przykład</string>
     <string name="review_sample_warning">Podgląd używa przykładowych danych. Prawdziwe wartości zobaczysz po uruchomieniu zadania w Taskerze.</string>
+    <string name="review_send_literal">Wyślij mimo to</string>
+    <string name="review_save_literal">Zapisz mimo to</string>
+    <string name="review_send_literal_warning">W teście zobaczysz zapis zmiennych, a nie przykładowe wartości.</string>
+    <string name="review_literal_unavailable">Nie da się wysłać tego testu bez wartości w polu innym niż tekst. Uruchom zadanie w Taskerze.</string>
     <string name="review_command_not_run">Tasker uzupełni zmienne po uruchomieniu zadania. Podgląd nie wykonuje tego polecenia.</string>
     <string name="symbol_material">Ikony Material</string>
     <string name="symbol_custom_value">Emoji lub zmienna Taskera</string>

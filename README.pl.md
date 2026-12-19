@@ -8,11 +8,17 @@ Essentials wyświetla wyspę. W Taskerze ustawiasz, co ma się na niej pojawić 
 
 [Strona projektu i przykłady](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=pl#demo) · [Pełna dokumentacja (EN)](DOCS.md)
 
-## Co nowego w 1.4.1?
+## Co nowego w 1.5.0?
 
-**Jeśli używasz starszych bloków Taskera, zrób kopię profili i [wymień te bloki przed aktualizacją](DOCS.md#updating-existing-profiles).** Po zainstalowaniu 1.4.1 starych bloków nie da się uruchomić ani edytować. Jeśli korzystasz już z nowych bloków wtyczki, nie musisz ich wymieniać.
+- Sprawdź wygląd na przykładowych danych albo wybierz **Wyślij mimo to**, żeby zobaczyć na wyspie sam zapis zmiennych.
+- Zacznij od gotowego przykładu. Szablony baterii i ładowania mogą też zapisać profil do importu w Taskerze.
+- Wyszukuj ikony Material również w nagłówkach rozwiniętego widoku. Wybieraj własne kolory w motywie i w polach, które to umożliwiają.
 
-Jeśli samodzielnie ustawiłeś **Send Intent** lub **Intent Received**, po instalacji 1.4.1 [popraw nazwy akcji SEND i TAPPED](DOCS.md#send-and-receive). Zmień tylko pole **Action**. Zostaw **Package**, **Class**, dodatkowe pola i token bez zmian. Nie udostępniaj tokenu.
+### Aktualizacja z wersji starszej niż 1.4.1
+
+**Jeśli używasz starszych bloków Taskera, zrób kopię profili i [wymień te bloki przed aktualizacją](DOCS.md#updating-existing-profiles).** Po aktualizacji starych bloków nie da się uruchomić ani edytować. Jeśli korzystasz już z nowych bloków wtyczki, nie musisz ich wymieniać.
+
+Jeśli samodzielnie ustawiłeś **Send Intent** lub **Intent Received**, [popraw nazwy akcji SEND i TAPPED](DOCS.md#send-and-receive), jeśli nadal używasz starej pisowni. Zmień tylko pole **Action**. Zostaw **Package**, **Class**, dodatkowe pola i token bez zmian. Nie udostępniaj tokenu.
 
 <details>
 <summary>Dokładne wartości dla ręcznych intentów</summary>
@@ -46,7 +52,7 @@ Chcesz, żeby pigułka reagowała na dotknięcie? Ustaw jej akcję dotknięcia n
 
 W kreatorze wybierz **Zacznij od szablonu**, żeby wczytać przykład. Bateria telefonu działa z wbudowaną zmienną Taskera. Temperatura w pokoju i najbliższy odjazd potrzebują danych z Twojego profilu. [Jak działają kształty kart Brief (EN)](DOCS.md#brief-cards).
 
-W obu kreatorach przycisk **Sprawdź przed dodaniem** znajdziesz na dole, nad zapisem lub kopiowaniem do Taskera. Jeśli akcja używa zmiennych, podgląd pokazuje dane przykładowe. Aby zobaczyć prawdziwe wartości, zapisz i uruchom zadanie.
+W obu kreatorach przycisk **Sprawdź przed dodaniem** znajdziesz na dole, nad zapisem lub kopiowaniem do Taskera. Jeśli akcja używa zmiennych, podgląd pokazuje dane przykładowe. Wybierz **Wyślij mimo to**, żeby wyświetlić dosłowny zapis, np. `%BATT%`. Jeśli zmienna ma ustawić np. liczbę lub akcję, uruchom zadanie w Taskerze. Tam też zobaczysz prawdziwe dane.
 
 Dotknij pola ikony, żeby przeszukać pełny katalog zaokrąglonych ikon Material lub wpisać własny znak w zakładce **Własne**. W eksporcie podgląd, zdarzenia i JSON mają osobne sekcje.
 

@@ -42,4 +42,16 @@ class ReviewSampleTest {
         assertEquals("42", page?.get("exp_progress"))
         assertFalse(preview.containsKey("exp_buttons"))
     }
+
+    @Test fun onlyDisplayVariablesCanBeSentLiterally() {
+        val raw = mapOf("key" to "test", "text" to "%BATT%",
+            "exp_pages" to """[{"exp_title":"%title"}]""",
+            "exp_buttons" to """[{"id":"one","label":"%button","actions":"callback"}]""")
+        assertTrue(raw.canSendLiteralPreview())
+        assertFalse((raw + ("key" to "%key")).canSendLiteralPreview())
+        assertFalse((raw + ("exp_progress" to "%number")).canSendLiteralPreview())
+        assertFalse((raw + ("exp_buttons" to """[{"label":"test","actions":"%command"}]""")).canSendLiteralPreview())
+        assertFalse((raw + ("action" to "remove")).canSendLiteralPreview())
+        assertFalse((raw + ("exp_pages" to "%pages")).canSendLiteralPreview())
+    }
 }

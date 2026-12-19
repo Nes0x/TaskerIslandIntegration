@@ -8,11 +8,17 @@ Essentials draws the Island. Tasker decides what to show and what happens when y
 
 [Project site and examples](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=en#demo) · [Full reference](DOCS.md)
 
-## What's new in 1.4.1
+## What's new in 1.5.0
 
-**If you use older Tasker blocks, back up your profiles and [replace those blocks before updating](DOCS.md#updating-existing-profiles).** After installing 1.4.1 you won't be able to run or edit the old blocks. Profiles that already use the current plugin blocks don't need that step.
+- Preview Tasker variables with sample data, or choose **Send anyway** to try their literal names on the Island.
+- Start from an example. The battery and charging templates can also save a ready-to-import Tasker profile.
+- Search Material icons in the builder, including expanded headers. Choose custom colors for the app and for fields that accept them.
 
-If you set up **Send Intent** or **Intent Received** yourself, [update the SEND and TAPPED action names](DOCS.md#send-and-receive) after installing 1.4.1. Change only **Action**. Keep **Package**, **Class**, extras and your token as they are. Don't share your token.
+### Updating from before 1.4.1
+
+**If you use older Tasker blocks, back up your profiles and [replace those blocks before updating](DOCS.md#updating-existing-profiles).** After updating you won't be able to run or edit the old blocks. Profiles that already use the current plugin blocks don't need that step.
+
+If you set up **Send Intent** or **Intent Received** yourself, [update the SEND and TAPPED action names](DOCS.md#send-and-receive) if you still use the old spelling. Change only **Action**. Keep **Package**, **Class**, extras and your token as they are. Don't share your token.
 
 <details>
 <summary>Exact values for manual intents</summary>
@@ -46,7 +52,7 @@ To make it interactive, set the pill's tap action to **Send event**. Then create
 
 Choose **Start with a template** in the editor for a ready-to-edit example. Phone battery uses a built-in Tasker variable. Room temperature and the next departure use data supplied by your own profile. [How Brief card shapes work](DOCS.md#brief-cards).
 
-In either editor, **Check before adding** opens a preview above the main export button. If the action uses variables, the preview shows sample data. Save and run the task to see the real values.
+In either editor, **Check before adding** opens a preview above the main export button. If the action uses variables, the preview shows sample data. Use **Send anyway** to send text variables as written, such as `%BATT%`, instead of the sample values. Options that need a real number, setting or action still require Tasker. Save and run the task to see the real values.
 
 Tap the icon field to search the full Material Rounded catalog or enter your own symbol in **Custom**. The export screen keeps the preview, events, and JSON in separate sections.
 

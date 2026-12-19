@@ -745,6 +745,10 @@
     <string name="brief_shape_pair_hint">A lone square stretches out. To see two squares side by side, add two square cards with different IDs.</string>
     <string name="review_sample_value">Example</string>
     <string name="review_sample_warning">This preview uses sample data. To see the real values, run the task in Tasker.</string>
+    <string name="review_send_literal">Send anyway</string>
+    <string name="review_save_literal">Save anyway</string>
+    <string name="review_send_literal_warning">The test uses the variable names as written, not the sample values.</string>
+    <string name="review_literal_unavailable">This test needs a value for a setting that isn’t text. Run it from Tasker instead.</string>
     <string name="review_command_not_run">Tasker fills in variables when the task runs. This command won’t run in the preview.</string>
     <string name="symbol_material">Material icons</string>
     <string name="symbol_custom_value">Emoji or Tasker variable</string>

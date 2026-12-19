@@ -79,10 +79,16 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
     var reviewing by remember { mutableStateOf(false) }
     if (reviewing) {
         if (hasVariables || !supportsCurrentItem) {
-            BuilderPreviewOnlyDialog(
-                builderState.mode, configuration, hasVariables,
-                close = { reviewing = false },
-            )
+            if (supportsCurrentItem && hasVariables && configuration.canSendLiteralPreview() &&
+                remember(context, configuration) { runCatching { IslandCommand.parse(context, configuration) }.isSuccess }
+            ) {
+                CommandDialog(configuration, literalPreviewMode = builderState.mode) { reviewing = false }
+            } else {
+                BuilderPreviewOnlyDialog(
+                    builderState.mode, configuration, hasVariables,
+                    close = { reviewing = false },
+                )
+            }
         } else {
             CommandDialog(configuration) { reviewing = false }
         }
@@ -474,10 +480,6 @@ private fun BuilderPreviewOnlyDialog(
     hasVariables: Boolean,
     close: () -> Unit,
 ) {
-    val example = stringResource(R.string.review_sample_value)
-    val preview = remember(configuration, hasVariables, example) {
-        if (hasVariables) configuration.withSampleValues(example) else configuration
-    }
     AlertDialog(
         onDismissRequest = close,
         title = { Text(stringResource(R.string.review_test)) },
@@ -495,15 +497,25 @@ private fun BuilderPreviewOnlyDialog(
                     Text(stringResource(R.string.review_audio_unavailable))
                 }
                 if (mode == "action") Text(configurationSummary(mode, configuration))
-                else ComponentPreview(
-                    mode, preview,
-                    includeSurface = hasVariables && preview.keys.any { it.startsWith("exp_") && it != "exp_scrollable" },
-                    showCaption = !hasVariables,
-                )
+                else if (hasVariables) {
+                    if (mode != "attach") Text(stringResource(R.string.review_literal_unavailable))
+                    BuilderSamplePreview(mode, configuration)
+                } else ComponentPreview(mode, configuration, includeSurface = false)
             }
         },
         confirmButton = {
             TextButton(onClick = close) { Text(stringResource(R.string.inline_close_573daf18)) }
         },
+    )
+}
+
+@Composable
+internal fun BuilderSamplePreview(mode: String, configuration: IslandConfiguration) {
+    val example = stringResource(R.string.review_sample_value)
+    val preview = remember(configuration, example) { configuration.withSampleValues(example) }
+    ComponentPreview(
+        mode, preview,
+        includeSurface = preview.keys.any { it.startsWith("exp_") && it != "exp_scrollable" },
+        showCaption = false,
     )
 }
