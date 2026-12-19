@@ -127,4 +127,4 @@ Zrobiłem ten dodatek dla siebie, ucząc się pracy z Codexem i GitHub Copilotem
 
 Do wydań dołączam archiwum kodu źródłowego i sumy kontrolne SHA-256.
 
-[GPL-3.0-only](LICENSE) · [Informacje o licencjach i kodzie źródłowym (EN)](app/src/main/assets/licenses/THIRD_PARTY_NOTICES.md)
+[GPL-3.0-only](LICENSE) · [Informacje o licencjach i kodzie źródłowym (EN)](app/src/main/assets/licenses/THIRD_PARTY_NOTICES.md) · [Testy PR-ów i kompilacja (EN)](docs/RELEASING.md#pr-readiness-and-build)
