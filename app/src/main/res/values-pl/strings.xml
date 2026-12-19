@@ -138,8 +138,8 @@
     <string name="invalid_configuration">Błąd konfiguracji</string>
     <string name="send_invalid_json">Odrzucono SEND: nieprawidłowy JSON.</string>
     <string name="send_rejected">Odrzucono SEND: %1$s</string>
-    <string name="plugin_island_action">Akcja wyspy (zalecana)</string>
-    <string name="plugin_island_query">Pobierz informacje (zalecane)</string>
+    <string name="plugin_island_action">Akcja wyspy</string>
+    <string name="plugin_island_query">Pobierz informacje</string>
     <string name="query_installed">Czy zainstalowano Essentials?</string>
     <string name="query_connected">Połączenie z Essentials</string>
     <string name="query_version">Wersja Essentials</string>
@@ -147,7 +147,7 @@
     <string name="query_active">Czy element jest aktywny?</string>
     <string name="query_items">Lista aktywnych elementów</string>
     <string name="plugin_json">Własny JSON</string>
-    <string name="plugin_anyevent">Zdarzenie wyspy (zalecane)</string>
+    <string name="plugin_anyevent">Zdarzenie wyspy</string>
     <string name="event_any">Dowolne zdarzenie</string>
     <string name="event_tap">Dotknięcie elementu</string>
     <string name="event_card_tap">Dotknięcie karty Brief</string>

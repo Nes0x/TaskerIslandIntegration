@@ -136,8 +136,8 @@
     <string name="invalid_configuration">Invalid configuration</string>
     <string name="send_invalid_json">SEND rejected: invalid JSON.</string>
     <string name="send_rejected">SEND rejected: %1$s</string>
-    <string name="plugin_island_action">Island action (recommended)</string>
-    <string name="plugin_island_query">Get information (recommended)</string>
+    <string name="plugin_island_action">Island action</string>
+    <string name="plugin_island_query">Get information</string>
     <string name="query_installed">Is Essentials installed?</string>
     <string name="query_connected">Connection to Essentials</string>
     <string name="query_version">Essentials version</string>
@@ -145,7 +145,7 @@
     <string name="query_active">Is an item active?</string>
     <string name="query_items">List active items</string>
     <string name="plugin_json">Custom JSON</string>
-    <string name="plugin_anyevent">Island event (recommended)</string>
+    <string name="plugin_anyevent">Island event</string>
     <string name="event_any">Any event</string>
     <string name="event_tap">Tap</string>
     <string name="event_card_tap">Brief card tapped</string>

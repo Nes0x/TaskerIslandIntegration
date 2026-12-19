@@ -237,9 +237,9 @@ The tested host does not propagate light and dark mode changes in HostInfo.
 
 ## Tasker plugin
 
-Use **Island action (recommended)** to create or update a pill, Brief card, audio attachment or switch, or choose Command to control existing entries. Use **Get information (recommended)** to query installation, connection, version, fork identity, active entry or active entry keys. **Custom JSON** and the four profile states remain separate.
+Use **Island action** to create or update a pill, Brief card, audio attachment or switch, or choose Command to control existing entries. Use **Get information** to query installation, connection, version, fork identity, active entry or active entry keys. **Custom JSON** and the four profile states remain separate.
 
-In **Profile → Event → Plugin → TaskerIslandIntegration → Island event (recommended)** choose an event type. Open **Filters** for optional exact matches by item type, item ID and button or switch ID. A blank field matches any value. Existing filters remain editable if you change the event. **Task variables → ?** lists the six outputs. The event type selector matches one event, or all forwarded events if Any event is selected. Event delivery depends on the configured actions and host support.
+In **Profile → Event → Plugin → TaskerIslandIntegration → Island event** choose an event type. Open **Filters** for optional exact matches by item type, item ID and button or switch ID. A blank field matches any value. Existing filters remain editable if you change the event. **Task variables → ?** lists the six outputs. The event type selector matches one event, or all forwarded events if Any event is selected. Event delivery depends on the configured actions and host support.
 
 | Event in Tasker | Gesture value | Meaning |
 | --- | --- | --- |
