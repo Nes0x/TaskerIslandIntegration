@@ -58,12 +58,12 @@ object IslandStore {
 
     fun setTheme(context: Context, theme: AppTheme) = preferencesFor(context).edit { putString("theme", theme.name) }
 
-    fun palette(context: Context): AppPalette {
+    internal fun palette(context: Context): AppPalette {
         val saved = preferencesFor(context).getString("palette", null)
         return AppPalette.entries.firstOrNull { it.name == saved && it.isAvailable } ?: AppPalette.FOREST
     }
 
-    fun setPalette(context: Context, palette: AppPalette) = preferencesFor(context).edit { putString("palette", palette.name) }
+    internal fun setPalette(context: Context, palette: AppPalette) = preferencesFor(context).edit { putString("palette", palette.name) }
 
     /** Bezpiecznik: dopóki false, NIC w tym kodzie nie otwiera aplikacji (open_app zamienia się w callback). */
     fun allowOpen(context: Context): Boolean = preferencesFor(context).getBoolean("allow_open", false)
