@@ -78,6 +78,19 @@
     <string name="main_about">O aplikacji</string>
     <string name="main_about_summary">Licencje i kod źródłowy</string>
     <string name="main_back_to_settings">Wstecz do ustawień</string>
+    <string name="color_custom">Dowolny kolor</string>
+    <string name="color_hue">Barwa</string>
+    <string name="color_saturation">Nasycenie</string>
+    <string name="color_brightness">Jasność</string>
+    <string name="color_opacity">Krycie</string>
+    <string name="color_fine_adjust">Dokładne ustawienia</string>
+    <string name="color_hex">Kod HEX</string>
+    <string name="color_apply">Użyj koloru</string>
+    <string name="color_use_variable">Użyj zmiennej</string>
+    <string name="color_tasker_variable">Zmienna Taskera</string>
+    <string name="color_tasker_variable_hint" formatted="false">Wpisz np. %kolor_karty. Zmienna powinna zawierać kod koloru, np. #1E88E5.</string>
+    <string name="palette_custom">Własna</string>
+    <string name="palette_custom_contrast">Aplikacja dopasowuje wybrany kolor, żeby tekst pozostał czytelny.</string>
     <string name="appearance_palette">Kolorystyka</string>
     <string name="palette_forest">Leśna</string>
     <string name="palette_ocean">Ocean</string>
@@ -764,14 +777,15 @@
     <string name="profile_charging_desc">Pojawia się po podłączeniu ładowarki i znika po odłączeniu.</string>
     <string name="profile_charging_text">Ładowanie</string>
     <string name="profile_help">Jak zaimportować profil?</string>
-    <string name="profile_import_step">W Taskerze przytrzymaj zakładkę „Profile”, wybierz „Importuj” i wskaż plik.</string>
+    <string name="profile_import_step">Plik bez tokenu (.prf.xml): przytrzymaj zakładkę „Profile” i wybierz „Importuj”.</string>
     <string name="profile_setup_step">Jeśli plik nie ma tokenu, otwórz każdą akcję wyspy i w sekcji „Eksport” stuknij „Zapisz w Taskerze”. Potem włącz profil.</string>
     <string name="profile_open_tasker">Otwórz Taskera</string>
-    <string name="profile_private_warning">„Tylko dla mnie” zapisuje token API, żeby profil działał od razu po imporcie. Nie udostępniaj pliku i usuń go po imporcie.</string>
+    <string name="profile_private_warning">„Tylko dla mnie” zapisuje projekt Taskera z Twoim tokenem API. Nie udostępniaj pliku i usuń go po imporcie.</string>
     <string name="profile_save_private">Tylko dla mnie</string>
     <string name="profile_save_shareable">Zapisz bez tokenu</string>
-    <string name="profile_private_saved">Prywatny plik zapisany. Zaimportuj go w Taskerze, a potem usuń.</string>
+    <string name="profile_private_saved">Projekt zapisany. Zaimportuj go z paska projektów Taskera, a potem usuń plik.</string>
     <string name="profile_private_local_only">Plik z tokenem zapisz w pamięci telefonu.</string>
     <string name="profile_saved">Plik zapisany. Zaimportuj go w Taskerze.</string>
     <string name="profile_save_failed">Nie udało się zapisać pliku profilu.</string>
+    <string name="profile_project_import_step">Plik „Tylko dla mnie” (.prj.xml): w Taskerze przytrzymaj ikonę domu lub zakładkę projektu i wybierz „Importuj”.</string>
 </resources>

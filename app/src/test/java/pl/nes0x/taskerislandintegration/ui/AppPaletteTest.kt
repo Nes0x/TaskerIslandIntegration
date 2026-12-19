@@ -20,6 +20,23 @@ class AppPaletteTest {
         }
     }
 
+    @Test fun customColorsKeepContrastEvenWhenTheirSeedIsNearTheSurfaceTone() {
+        for (color in listOf(Color.Black, Color.White, Color(0xFF367CB1), Color(0xFFFF135C))) {
+            for (dark in listOf(false, true)) {
+                val scheme = appPaletteColors(AppPalette.CUSTOM, dark, color)
+                assertTrue(ratio(scheme.primary, scheme.surfaceContainerHighest) >= 4.5f)
+                assertTrue(ratio(scheme.onPrimary, scheme.primary) >= 4.5f)
+            }
+        }
+    }
+
+    @Test fun hexSupportsAllRgbValuesAndOptionalFormOpacity() {
+        assertEquals("#AF125C", colorHex(requireNotNull(pickerHexColor("af125c", allowAlpha = false))))
+        assertEquals("#6B053A85", colorHex(requireNotNull(pickerHexColor("#6B053A85", allowAlpha = true))))
+        assertNull(pickerHexColor("#6B053A85", allowAlpha = false))
+        assertNull(pickerHexColor("%card_color", allowAlpha = true))
+    }
+
     private fun ratio(foreground: Color, background: Color): Float {
         val fg = foreground.luminance()
         val bg = background.luminance()

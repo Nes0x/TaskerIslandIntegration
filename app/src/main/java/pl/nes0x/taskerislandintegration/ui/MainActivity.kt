@@ -54,12 +54,18 @@ abstract class MainActivityBase : ComponentActivity() {
         setContent {
             var theme by remember { mutableStateOf(IslandStore.theme(this)) }
             var palette by remember { mutableStateOf(IslandStore.palette(this)) }
-            IslandTheme(theme, palette) {
+            var customColor by remember { mutableStateOf(IslandStore.customPaletteColor(this)) }
+            IslandTheme(theme, palette, customColor) {
                 Surface {
                     ApplicationScreen(
-                        theme, palette, builder.state, intent.getBooleanExtra(OPEN_INTEGRATION, false),
+                        theme, palette, customColor, builder.state, intent.getBooleanExtra(OPEN_INTEGRATION, false),
                         onThemeChange = { theme = it; IslandStore.setTheme(this, it) },
                         onPaletteChange = { palette = it; IslandStore.setPalette(this, it) },
+                        onCustomColorChange = {
+                            customColor = it
+                            palette = AppPalette.CUSTOM
+                            IslandStore.setCustomPaletteColor(this, it)
+                        },
                     )
                 }
             }
@@ -70,8 +76,8 @@ abstract class MainActivityBase : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ApplicationScreen(
-    theme: AppTheme, palette: AppPalette, builder: BuilderState, openIntegration: Boolean,
-    onThemeChange: (AppTheme) -> Unit, onPaletteChange: (AppPalette) -> Unit,
+    theme: AppTheme, palette: AppPalette, customColor: String, builder: BuilderState, openIntegration: Boolean,
+    onThemeChange: (AppTheme) -> Unit, onPaletteChange: (AppPalette) -> Unit, onCustomColorChange: (String) -> Unit,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(if (openIntegration) 2 else 0) }
     val destinations = listOf(R.string.main_tab_island, R.string.main_tab_builder, R.string.main_tab_settings)
@@ -104,7 +110,7 @@ private fun ApplicationScreen(
                     }
                     Box(Modifier.weight(1f)) { BuilderScreen(builder) }
                 }
-                2 -> SettingsScreen(theme, palette, openIntegration, onThemeChange, onPaletteChange)
+                2 -> SettingsScreen(theme, palette, customColor, openIntegration, onThemeChange, onPaletteChange, onCustomColorChange)
             }
         }
     }
@@ -222,8 +228,8 @@ private val settingsSections = listOf(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SettingsScreen(
-    theme: AppTheme, palette: AppPalette, openIntegration: Boolean,
-    onThemeChange: (AppTheme) -> Unit, onPaletteChange: (AppPalette) -> Unit,
+    theme: AppTheme, palette: AppPalette, customColor: String, openIntegration: Boolean,
+    onThemeChange: (AppTheme) -> Unit, onPaletteChange: (AppPalette) -> Unit, onCustomColorChange: (String) -> Unit,
 ) {
     val context = LocalContext.current
     var savedToken by remember { mutableStateOf(IslandStore.token(context)) }
@@ -275,21 +281,35 @@ private fun SettingsScreen(
                     }
                 }
             }
+            var chooseCustom by rememberSaveable { mutableStateOf(false) }
+            val seed = pickerHexColor(customColor, allowAlpha = false) ?: AppPalette.FOREST.swatch
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.appearance_palette), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AppPalette.entries.filter { it.isAvailable }.forEach { option ->
-                        val swatch = if (option.swatch != Color.Unspecified) option.swatch
-                            else MaterialTheme.colorScheme.primary
+                        val swatch = when {
+                            option == AppPalette.CUSTOM -> seed
+                            option.swatch != Color.Unspecified -> option.swatch
+                            else -> MaterialTheme.colorScheme.primary
+                        }
                         FilterChip(
                             selected = palette == option,
-                            onClick = { onPaletteChange(option) },
+                            onClick = { if (option == AppPalette.CUSTOM) chooseCustom = true else onPaletteChange(option) },
                             label = { Text(stringResource(option.label)) },
                             leadingIcon = { Box(Modifier.size(14.dp).background(swatch, CircleShape)) },
                         )
                     }
                 }
+                if (palette == AppPalette.CUSTOM) {
+                    Text(stringResource(R.string.palette_custom_contrast),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
+            if (chooseCustom) CustomColorDialog(
+                initial = seed, title = stringResource(R.string.color_custom), allowAlpha = false,
+                onDismiss = { chooseCustom = false },
+                onConfirm = { color -> onCustomColorChange(colorHex(color)); chooseCustom = false },
+            )
         }
         if (section == "api") Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             SwitchRow(stringResource(R.string.main_allow_open_app), allowOpen) {

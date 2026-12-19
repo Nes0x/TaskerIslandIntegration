@@ -61,6 +61,41 @@ private fun FormColorDialog(
     onDismiss: () -> Unit,
     onChoose: (String) -> Unit,
 ) {
+    var dialog by rememberSaveable { mutableStateOf("palette") }
+    if (dialog == "custom") {
+        CustomColorDialog(
+            initial = colorOf(value) ?: MaterialTheme.colorScheme.primary,
+            title = title, allowAlpha = true,
+            onDismiss = { dialog = "palette" },
+            onConfirm = { onChoose(colorHex(it)) },
+        )
+        return
+    }
+    if (dialog == "variable") {
+        var variable by rememberSaveable { mutableStateOf(value.takeIf { it.dynamic() } ?: "%") }
+        val trimmed = variable.trim()
+        val valid = trimmed.startsWith('%') && trimmed.dynamic()
+        AlertDialog(
+            onDismissRequest = { dialog = "palette" },
+            title = { Text(stringResource(R.string.color_tasker_variable)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.color_tasker_variable_hint))
+                    OutlinedTextField(
+                        variable, { variable = it }, singleLine = true,
+                        label = { Text(stringResource(R.string.color_tasker_variable)) },
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(enabled = valid, onClick = { onChoose(trimmed) }) {
+                    Text(stringResource(R.string.color_use_variable))
+                }
+            },
+            dismissButton = { TextButton(onClick = { dialog = "palette" }) { Text(stringResource(R.string.main_cancel)) } },
+        )
+        return
+    }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
@@ -94,6 +129,10 @@ private fun FormColorDialog(
                             }
                         }
                     }
+                }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = { dialog = "custom" }) { Text(stringResource(R.string.color_custom)) }
+                    OutlinedButton(onClick = { dialog = "variable" }) { Text(stringResource(R.string.color_tasker_variable)) }
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(value.isEmpty(), { onChoose("") }, { Text(stringResource(R.string.form_color_default)) })

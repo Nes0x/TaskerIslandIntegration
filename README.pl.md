@@ -128,7 +128,7 @@ Do podstawowych zastosowań możesz zostać przy zgodnej wersji oryginalnego Ess
 Nowe wersje sprawdzisz w **Ustawienia → Aktualizacje**. Sprawdzanie w tle jest opcjonalne.
 
 
-Kolorystykę aplikacji wybierzesz w **Ustawienia → Wygląd**, niezależnie od trybu jasnego lub ciemnego. W polach koloru nadal możesz wpisać kod HEX albo zmienną Taskera, także gdy jest dostępna paleta.
+Kolorystykę aplikacji wybierzesz w **Ustawienia → Wygląd**, niezależnie od trybu jasnego lub ciemnego. Wybierz gotową kolorystykę albo własny kolor. W formularzach możesz też skorzystać z palety, wpisać kod HEX lub użyć zmiennej Taskera.
 
 ## O projekcie
 

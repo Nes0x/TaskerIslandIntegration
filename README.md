@@ -128,7 +128,7 @@ You can keep a compatible version of the original Essentials for basic use. Audi
 Check for new versions in **Settings → Updates**. Background checks are optional.
 
 
-Choose the app’s color scheme under **Settings → Appearance**, independently of light or dark mode. Color fields in the editor also offer a palette without removing hexadecimal input or Tasker variables.
+Choose the app’s color scheme under **Settings → Appearance**, independently of light or dark mode. Choose a preset or any custom color. In the editor, color fields support a custom palette, HEX input, and Tasker variables.
 
 ## About this project
 

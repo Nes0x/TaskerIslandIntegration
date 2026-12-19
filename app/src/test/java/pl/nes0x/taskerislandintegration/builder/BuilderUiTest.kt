@@ -229,4 +229,21 @@ class BuilderUiTest {
         ui.onNodeWithText("%selected_color").assertExists()
     }
 
+    @Test fun customFormColorAndTaskerVariableUseTheSameField() {
+        ui.onNodeWithText("Options").performClick()
+        click("Appearance and size")
+        fun openPicker() = ui.onNodeWithContentDescription("Choose color for View background color").performScrollTo().performClick()
+        openPicker()
+        ui.onNodeWithText("Custom color").performScrollTo().performClick()
+        ui.onNode(hasText("HEX color") and hasSetTextAction()).performScrollTo().performTextReplacement("#6B053A85")
+        ui.onNodeWithText("Use color").performClick()
+        ui.onNodeWithText("#6B053A85").assertExists()
+
+        openPicker()
+        ui.onNodeWithText("Tasker variable").performScrollTo().performClick()
+        ui.onNode(hasText("Tasker variable") and hasSetTextAction()).performTextReplacement("%card_color")
+        ui.onNodeWithText("Use variable").performClick()
+        ui.onNodeWithText("%card_color").assertExists()
+    }
+
 }

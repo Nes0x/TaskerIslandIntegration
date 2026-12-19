@@ -39,6 +39,9 @@ internal enum class TaskerProfile(
     ),
 }
 
+internal fun TaskerProfile.exportFilename(privateExport: Boolean): String =
+    if (privateExport) file.removeSuffix(".prf.xml") + "-private.prj.xml" else file
+
 private const val SUB_BUNDLE = "net.dinglisch.android.tasker.subbundled"
 private val islandActionEditor = pl.nes0x.taskerislandintergration.EditIslandAction::class.java.name
 
@@ -50,7 +53,7 @@ internal fun taskerPluginActionCode(packageName: String, editActivity: String): 
 private fun String.xmlText(): String = replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 /**
- * Generate an individual Tasker profile, never a backup or restore file.
+ * Generate a shareable profile or a private Tasker project, never a backup or restore file.
  * Shareable profiles never include credentials. Only the explicit private export supplies one.
  */
 internal fun TaskerProfile.document(context: Context, credential: String? = null): String {
@@ -82,6 +85,14 @@ internal fun TaskerProfile.document(context: Context, credential: String? = null
             appendLine("""    <Event sr="con0" ve="2"><code>203</code></Event>""")
         }
         appendLine("  </Profile>")
+        if (credential != null) {
+            val taskIds = if (charging) "$enterId,$exitId" else enterId.toString()
+            appendLine("""  <Project sr="proj0" ve="2">""")
+            appendLine("    <cdate>1764547200000</cdate>")
+            appendLine("    <name>${profileName.xmlText()}</name>")
+            appendLine("    <pids>$profileId</pids><tids>$taskIds</tids>")
+            appendLine("  </Project>")
+        }
         appendTask(context, enterId, "$profileName - Show", show, credential)
         if (charging) appendTask(context, exitId, "$profileName - Remove", remove, credential)
         appendLine("</TaskerData>")
@@ -182,8 +193,8 @@ internal fun TaskerProfileList() {
         status = 0
         choice = null
         try {
-            if (withCredential) writePrivate.launch(profile.file.removeSuffix(".prf.xml") + "-private.prf.xml")
-            else writeShareable.launch(profile.file)
+            if (withCredential) writePrivate.launch(profile.exportFilename(privateExport = true))
+            else writeShareable.launch(profile.exportFilename(privateExport = false))
         } catch (_: ActivityNotFoundException) {
             pending = null
             pendingPrivate = false
@@ -218,6 +229,7 @@ internal fun TaskerProfileList() {
             MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
     )
     ExpandablePanel(stringResource(R.string.profile_help), icon = "info", card = true) {
+        Text(stringResource(R.string.profile_project_import_step))
         Text(stringResource(R.string.profile_import_step))
         Text(stringResource(R.string.profile_setup_step))
         val launch = remember(context) { context.packageManager.getLaunchIntentForPackage(TASKER_PACKAGE) }

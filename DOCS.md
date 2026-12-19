@@ -335,16 +335,16 @@ or a home automation; its Done button removes the card.
 
 ### Sample Tasker profiles
 
-The **Tasker profiles** area in the template picker saves a single `.prf.xml` file.
+The **Tasker profiles** area in the template picker saves one example at a time.
 It does not read or replace your existing profiles. Use a separate project for testing.
 
 - **Live battery level** updates its pill on Tasker's Battery Changed event.
 - **Charging indicator** shows a different pill when power is connected and removes it when power is disconnected.
 
-In Tasker, touch and hold **Profiles**, choose **Import**, and select the file. The tasks use
-the native **Island action** plug-in, not Send Intent.
-- **Save without token** creates a shareable file. After importing, open each Island action, go to Export and select **Save in Tasker** once to authorize it before enabling the profile.
-- **Only for me** includes the current device token. The app writes it only to a supported local Android folder. Keep the file private and delete it once you import it. No separate authorization step is required on that device.
+The tasks use the native **Island action** plug-in, not Send Intent.
+- **Save without token** creates a shareable `.prf.xml` file. In Tasker, touch and hold **Profiles**, choose **Import**, and select the file. Open each imported Island action, go to Export and select **Save in Tasker** once to authorize it before enabling the profile.
+- **Only for me** creates a `.prj.xml` project with the current device token. Touch and hold the Home icon or a project tab in Tasker's project bar, choose **Import**, and select this file. Keep it private and delete it once imported. No separate authorization step is required on that device.
+- If Tasker says **no Project found** for an old `.prf.xml` file, import it from **Profiles**, not from the project bar.
 
 Neither option requires a global variable or a change to Tasker's external-access settings.
 
