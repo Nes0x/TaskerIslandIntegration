@@ -106,9 +106,9 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
                         FieldTitle(label, help)
                         ActionEditor(value, (parent ?: rules).actions(key), ::updateField)
                     }
-                    definition?.type == BuilderFieldType.BOOL -> BooleanField(definition, value, rules, ::updateField)
+                    definition?.type == BuilderFieldType.BOOL -> BooleanField(definition, value, rules, onPick = ::updateField)
                     definition?.type == BuilderFieldType.CHOICE ->
-                        ChipsField(definition, value, listOf("") + definition.options, { choiceLabel(definition, it) }, ::updateField)
+                        ChipsField(definition, value, listOf("") + definition.options, { choiceLabel(definition, it) }, onPick = ::updateField)
                     else -> OutlinedTextField(value, ::updateField, label = { Text(label) },
                         trailingIcon = if (help.isNotEmpty()) { { HelpButton(label, help) } } else null,
                         modifier = Modifier.fillMaxWidth())

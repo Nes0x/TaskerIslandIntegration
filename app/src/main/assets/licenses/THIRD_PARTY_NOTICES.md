@@ -7,6 +7,7 @@ This inventory is preliminary, not a complete license clearance for APK distribu
 | Essentials island-sdk and island-sdk-compose | [Pinned source revision](https://github.com/Nes0x/essentials/tree/f154a29d31687c3494b7b66953778461342878b4) | Repository MIT license verified; notice below |
 | TaskerPluginLibrary 0.4.10 | [Artifact metadata](https://mvnrepository.com/artifact/com.joaomgcd/taskerpluginlibrary/0.4.10), [upstream license](https://github.com/joaomgcd/TaskerPluginSample/blob/master/LICENSE) | Artifact metadata links to upstream GPLv3; confirm exact release terms and any exception with maintainer |
 | AndroidX / Compose | [AndroidX source and license](https://github.com/androidx/androidx/blob/androidx-main/LICENSE.txt) | Apache-2.0 upstream; resolved transitive notices require review |
+| Material Icons Round (font and code points) | [Google Material Icons, pinned source](https://github.com/google/material-design-icons/tree/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/font) | Copyright 2019 Google LLC; [Apache-2.0](MATERIAL-ICONS-APACHE-2.0.txt) |
 | Gson | [Gson license](https://github.com/google/gson/blob/main/LICENSE) | Apache-2.0 upstream |
 | Kotlin standard library | [Kotlin license](https://github.com/JetBrains/kotlin/blob/master/license/LICENSE.txt) | Apache-2.0 upstream; see exact resolved graph |
 

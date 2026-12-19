@@ -723,7 +723,6 @@
     <string name="brief_shape_pair_hint">Jedna kwadratowa karta zajmuje cały wiersz. Aby zobaczyć dwa kwadraty obok siebie, dodaj dwie kwadratowe karty z różnymi ID.</string>
     <string name="symbol_material">Ikony Material</string>
     <string name="symbol_emoji">Emoji</string>
-    <string name="symbol_custom">Własne emoji lub zmienna</string>
     <string name="symbol_custom_value">Emoji lub zmienna Taskera</string>
     <string name="symbol_apply">Użyj</string>
     <string name="symbol_clear">Usuń ikonę</string>
@@ -746,4 +745,16 @@
     <string name="review_extensions_short">Część opcji wymaga zgodnej wersji Essentials.</string>
     <string name="review_follow_up_short">Podgląd lub otwarcie: %1$s</string>
     <string name="symbol_selected_icon">Wybrana ikona</string>
+    <string name="symbol_custom_tab">Własne</string>
+    <string name="symbol_search">Szukaj ikon</string>
+    <string name="symbol_search_hint">Np. bateria, zegar lub samolot</string>
+    <string name="symbol_no_matches">Nie ma ikon pasujących do tego wyszukiwania.</string>
+    <string name="builder_content_section">Zawartość</string>
+    <string name="builder_visibility_section">Co pokazać</string>
+    <plurals name="symbol_result_count">
+        <item quantity="one">%1$d ikona</item>
+        <item quantity="few">%1$d ikony</item>
+        <item quantity="many">%1$d ikon</item>
+        <item quantity="other">%1$d ikon</item>
+    </plurals>
 </resources>

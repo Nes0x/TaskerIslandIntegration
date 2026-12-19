@@ -138,7 +138,9 @@ internal fun BuilderIcon(kind: String, modifier: Modifier = Modifier) {
 internal fun groupIcon(group: BuilderGroup): String {
     val keys = group.fields.map { it.key }.toSet()
     return when {
-        "tone" in keys || "compact_cells" in keys -> "item"
+        "compact_cells" in keys -> "items"
+        "line_start" in keys -> "peek"
+        "tone" in keys -> "item"
         "page" in keys || "subtitle" in keys -> "brief"
         "match_title" in keys -> "attach"
         "checked" in keys -> "option"

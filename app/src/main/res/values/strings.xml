@@ -721,7 +721,6 @@
     <string name="brief_shape_pair_hint">A lone square stretches out. To see two squares side by side, add two square cards with different IDs.</string>
     <string name="symbol_material">Material icons</string>
     <string name="symbol_emoji">Emoji</string>
-    <string name="symbol_custom">Custom emoji or variable</string>
     <string name="symbol_custom_value">Emoji or Tasker variable</string>
     <string name="symbol_apply">Use</string>
     <string name="symbol_clear">Remove icon</string>
@@ -744,4 +743,14 @@
     <string name="review_extensions_short">Some options need a compatible version of Essentials.</string>
     <string name="review_follow_up_short">Preview or opening: %1$s</string>
     <string name="symbol_selected_icon">Selected icon</string>
+    <string name="symbol_custom_tab">Custom</string>
+    <string name="symbol_search">Search icons</string>
+    <string name="symbol_search_hint">For example, battery or clock</string>
+    <string name="symbol_no_matches">No icons match that search.</string>
+    <string name="builder_content_section">Content</string>
+    <string name="builder_visibility_section">What to show</string>
+    <plurals name="symbol_result_count">
+        <item quantity="one">%1$d icon</item>
+        <item quantity="other">%1$d icons</item>
+    </plurals>
 </resources>
