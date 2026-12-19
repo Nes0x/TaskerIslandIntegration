@@ -336,7 +336,7 @@ or a home automation; its Done button removes the card.
 
 Use **Settings → Appearance** to change the add-on's palette. The theme can follow system colors on supported Android versions or use a preset or custom color. It does not change Essentials' theme.
 
-For fields that accept a color, such as expanded text, accent or background, choose from the palette, enter HEX or use a Tasker variable. When the task runs, the variable must resolve to a valid value for that field. For SDK icon tint options, **Accent** instead follows the active Essentials theme, **Warning** uses its alert color and **No color change** keeps the icon's original color. Those tint options do not accept arbitrary HEX colors.
+For fields that accept a color, such as expanded text, accent or background, choose from the palette, enter HEX or use a Tasker variable. When the task runs, the variable must resolve to a valid value for that field. For SDK icon tint options, **Accent** instead follows the active Essentials theme, **Warning** uses its alert color and **Original colors** keeps the icon's original color. Those tint options do not accept arbitrary HEX colors.
 
 ### Sample Tasker profiles
 
