@@ -37,7 +37,6 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
     val overlongFields = rules.overlongFields()
     val hasVariables = configuration.values.any { it.dynamic() }
     val supportsCurrentItem = builderState.mode != "attach" || IslandBridge.previewHostInfo?.supportsAttachments == true
-    val canTest = errors.isEmpty() && builderState.unsupported.isEmpty() && !hasVariables && supportsCurrentItem
     val configurationJson by lazy(LazyThreadSafetyMode.NONE) { builderState.json(configuration) }
     val compact by lazy(LazyThreadSafetyMode.NONE) { configurationJson.toString().replace("\\/", "/") }
     val canExport = errors.isEmpty() && builderState.unsupported.isEmpty()
@@ -187,7 +186,7 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                 when (builderState.step) {
                     0 -> BuilderBasics(builderState, rules, onSelect = { dialog = it })
                     1 -> BuilderOptions(builderState, rules)
-                    2 -> BuilderExport(builderState, rules, configuration, configurationJson.toString(2), canExport, canTest, onSave != null) {
+                    2 -> BuilderExport(builderState, rules, configuration, configurationJson.toString(2), canExport, onSave != null) {
                         copy(extra = false)
                     }
                 }
@@ -279,7 +278,7 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, onSel
         }
     }
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        rules.schema.basic.filter { rules.active(it.key) }.forEach { field ->
+        rules.schema.basic.filter { rules.visibleInForm(it.key) }.forEach { field ->
             key(builderState.mode, field.key) { FieldEditor(field, builderState, rules, quick = true) }
         }
     }
@@ -301,7 +300,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
     rules.schema.groups.sortedBy { group ->
         group.title == R.string.inline_general_4847f71b || group.title == R.string.inline_updates_and_expiry_4c74f8c2
     }.forEach { group ->
-        val fields = group.fields.filter { it.key != "token" && it.key !in switches && it.key in rules.schema.advanced && rules.active(it.key) && (builderState.portable || IslandBridge.essentials.extended || it.key !in extendedFields) }
+        val fields = group.fields.filter { it.key != "token" && it.key !in switches && it.key in rules.schema.advanced && rules.visibleInForm(it.key) && (builderState.portable || IslandBridge.essentials.extended || it.key !in extendedFields) }
         if (fields.isNotEmpty()) {
             key(builderState.mode, group.title) {
                 ExpandablePanel(
@@ -328,7 +327,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
 }
 
 @Composable
-private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, configuration: IslandConfiguration, pretty: String, canExport: Boolean, canTest: Boolean, plugin: Boolean, onJsonCopy: () -> Unit) {
+private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, configuration: IslandConfiguration, pretty: String, canExport: Boolean, plugin: Boolean, onJsonCopy: () -> Unit) {
     val context = LocalContext.current
     val allowOpen = openingAllowed()
     val warnings = builderState.warnings(context, allowOpen, rules)
@@ -340,32 +339,35 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
     if (builderState.mode == "action") {
         commandDescription(configuration.stringValue("action"))?.let { Text(stringResource(it)) }
     }
-    if (warnings.isNotEmpty()) {
-        ExpandablePanel(context.getString(R.string.inline_warnings_1_s_ccf2942d, warnings.size), initiallyExpanded = true) {
-            warnings.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
-        }
-    }
-    if (!allowOpen && builderState.requestsAppOpening(configuration)) IntegrationButton()
-    if (builderState.mode in VIEW && rules.surface) {
-        ExpandablePanel(context.getString(R.string.inline_view_preview_29c42fe5), initiallyExpanded = true) {
-            SurfaceBody(configuration.surfaceKey(builderState.mode), builderState.mode, configuration, info = IslandBridge.previewHostInfo) { gesture, actions, identifier, value ->
-                previewEvent = listOfNotNull(
-                    IslandEventFilter.fromGesture(gesture)?.let { context.getString(it.label) } ?: gesture,
-                    identifier.takeIf { it.isNotBlank() }, value.takeIf { it.isNotBlank() },
-                    actions.takeIf { it.isNotBlank() }?.let { actionSummary(context, it) },
-                ).joinToString(" · ")
+    if (builderState.mode != "action") {
+        ExpandablePanel(
+            stringResource(R.string.export_preview_section),
+            initiallyExpanded = true,
+            icon = "peek",
+            card = true,
+        ) {
+            ComponentPreview(builderState.mode, configuration, includeSurface = false, showCaption = false)
+            if (builderState.mode in VIEW && rules.surface) {
+                Text(stringResource(R.string.inline_view_preview_29c42fe5), style = MaterialTheme.typography.labelLarge)
+                SurfaceBody(configuration.surfaceKey(builderState.mode), builderState.mode, configuration, info = IslandBridge.previewHostInfo) { gesture, actions, identifier, value ->
+                    previewEvent = listOfNotNull(
+                        IslandEventFilter.fromGesture(gesture)?.let { context.getString(it.label) } ?: gesture,
+                        identifier.takeIf { it.isNotBlank() }, value.takeIf { it.isNotBlank() },
+                        actions.takeIf { it.isNotBlank() }?.let { actionSummary(context, it) },
+                    ).joinToString(" · ")
+                }
+                if (previewEvent.isNotBlank()) Text(previewEvent, style = MaterialTheme.typography.bodySmall)
             }
-            if (previewEvent.isNotBlank()) Text(previewEvent, style = MaterialTheme.typography.bodySmall)
         }
     }
-    ComponentPreview(builderState.mode, configuration, false)
-    if (builderState.mode != "action" && IslandBridge.connected && canTest)
-        VisibilityHelp(builderState.mode, configuration)
-    if (!plugin && !IslandStore.allowUnauthenticatedAccess(context)) {
-        Text(stringResource(R.string.send_token_note), style = MaterialTheme.typography.bodySmall)
+    if (warnings.isNotEmpty()) {
+        ExpandablePanel(context.getString(R.string.inline_warnings_1_s_ccf2942d, warnings.size), icon = "warning", card = true) {
+            warnings.distinct().forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
+            if (!allowOpen && builderState.requestsAppOpening(configuration)) IntegrationButton()
+        }
     }
     if (pluginEvents.isNotEmpty() || events.isNotEmpty()) {
-        ExpandablePanel(context.getString(R.string.inline_events_sent_to_tasker_48afbac4)) {
+        ExpandablePanel(context.getString(R.string.inline_events_sent_to_tasker_48afbac4), icon = "event", card = true) {
             if (pluginEvents.isNotEmpty()) {
                 FieldTitle(stringResource(R.string.inline_tasker_plugin_3f4a6469),
                     PluginProtocol.eventVariableHelp(context) + "\n\n" + pluginEvents.joinToString("\n"))
@@ -381,14 +383,15 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
             }
         }
     }
-    ExpandablePanel(context.getString(R.string.inline_show_json_ab3dcc66)) {
+    ExpandablePanel(context.getString(R.string.inline_show_json_ab3dcc66), icon = "json", card = true) {
         FieldTitle(stringResource(R.string.inline_configuration_details_6695a488),
             IslandBridge.essentials.description(context) + "\n" + stringResource(R.string.inline_active_fields_681a355f) +
                 " · " + (configuration.keys - "token").joinToString())
         SelectionContainer { Text(pretty, style = MaterialTheme.typography.bodySmall) }
         TextButton(onClick = onJsonCopy, enabled = canExport) { Text(context.getString(R.string.inline_copy_json_only_a917d7f1)) }
     }
-    if (!plugin) ExpandablePanel(context.getString(R.string.inline_set_up_tasker_df0571ea)) {
+    if (!plugin) ExpandablePanel(context.getString(R.string.inline_set_up_tasker_df0571ea), icon = "action", card = true) {
+        if (!IslandStore.allowUnauthenticatedAccess(context)) Text(stringResource(R.string.send_token_note))
         Text(context.getString(R.string.inline_add_system_send_intent_and_p_8a092722))
         SelectionContainer {
             val setupDetails = listOf(

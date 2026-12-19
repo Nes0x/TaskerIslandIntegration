@@ -23,14 +23,20 @@ private fun PreviewIcon(configuration: IslandConfiguration, prefix: String = "")
 }
 
 @Composable
-internal fun ComponentPreview(mode: String, configuration: IslandConfiguration, includeSurface: Boolean) {
+internal fun ComponentPreview(
+    mode: String,
+    configuration: IslandConfiguration,
+    includeSurface: Boolean,
+    showCaption: Boolean = !includeSurface,
+) {
     if (mode == "action") return
-    if (!includeSurface) Text(stringResource(R.string.preview_approximate), style = MaterialTheme.typography.labelSmall)
+    if (showCaption) Text(stringResource(R.string.preview_approximate), style = MaterialTheme.typography.labelSmall)
     Card {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when (mode) {
                 "item" -> {
-                    if (!configuration.stringValue("compact_visible").equals("false", true)) {
+                    val showPill = !configuration.isDisabled("compact_visible")
+                    if (showPill) {
                         Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.inverseSurface) {
                             Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 val cells = configuration.compactCellConfigurations()
@@ -43,11 +49,22 @@ internal fun ComponentPreview(mode: String, configuration: IslandConfiguration, 
                             }
                         }
                     }
-                    if (!configuration.stringValue("line_visible").equals("false", true)) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (configuration.stringValue("line_emoji").isBlank() && configuration.stringValue("line_icon_b64").isBlank()) PreviewIcon(configuration)
-                        else PreviewIcon(configuration, "line_")
-                        Text(configuration.stringValue("line_start").ifBlank { configuration.stringValue("text") }, Modifier.weight(1f))
-                        Text(configuration.stringValue("line_end"))
+                    val lineStart = configuration.stringValue("line_start").ifBlank { configuration.stringValue("text") }
+                    val lineEnd = configuration.stringValue("line_end")
+                    val explicitLineIcon = configuration.stringValue("line_emoji").isNotBlank() ||
+                        configuration.stringValue("line_icon_b64").isNotBlank()
+                    val distinctLineIcon = explicitLineIcon && listOf("emoji", "icon_b64").any {
+                        configuration.stringValue("line_$it") != configuration.stringValue(it)
+                    }
+                    val distinctLineText = lineStart.isNotBlank() && lineStart != configuration.stringValue("text") ||
+                        lineEnd.isNotBlank()
+                    if (!configuration.isDisabled("line_visible") && (!showPill || distinctLineText || distinctLineIcon)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            if (distinctLineIcon || explicitLineIcon && !showPill) PreviewIcon(configuration, "line_")
+                            else if (!showPill) PreviewIcon(configuration)
+                            if (lineStart.isNotBlank()) Text(lineStart, Modifier.weight(1f))
+                            if (lineEnd.isNotBlank()) Text(lineEnd)
+                        }
                     }
                 }
                 "option" -> Row(verticalAlignment = Alignment.CenterVertically) {

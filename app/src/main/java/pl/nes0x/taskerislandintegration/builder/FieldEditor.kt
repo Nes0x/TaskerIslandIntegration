@@ -5,6 +5,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -30,25 +31,32 @@ internal fun ExpandablePanel(
     title: String,
     initiallyExpanded: Boolean = false,
     icon: String? = null,
+    card: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val context = LocalContext.current
     var open by rememberSaveable { mutableStateOf(initiallyExpanded) }
-    Column(Modifier.fillMaxWidth()) {
+    val panelModifier = if (card) {
+        Modifier.clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainer)
+    } else Modifier
+    val inset = if (card) 14.dp else 4.dp
+    Column(Modifier.fillMaxWidth().then(panelModifier)) {
         Row(
             Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = if (open) context.getString(R.string.inline_collapse_46838b30) else context.getString(R.string.inline_expand_a5bc43ba)) { open = !open }
-                .semantics { stateDescription = if (open) context.getString(R.string.inline_expanded_aeea3495) else context.getString(R.string.inline_collapsed_3f545724) }.heightIn(min = 56.dp).padding(horizontal = 4.dp, vertical = 12.dp),
+                .semantics { stateDescription = if (open) context.getString(R.string.inline_expanded_aeea3495) else context.getString(R.string.inline_collapsed_3f545724) }.heightIn(min = 58.dp).padding(horizontal = inset, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (icon != null) {
-                BuilderIcon(icon)
-                Spacer(Modifier.width(10.dp))
+                if (icon in setOf("peek", "query", "event", "json", "action")) {
+                    PluginIcon(icon, Modifier.size(22.dp))
+                } else BuilderIcon(icon)
+                Spacer(Modifier.width(12.dp))
             }
             Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
             Text(if (open) "−" else "+", Modifier.clearAndSetSemantics {}, color = MaterialTheme.colorScheme.primary)
         }
-        if (open) Column(Modifier.padding(start = 4.dp, end = 4.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
-        HorizontalDivider()
+        if (open) Column(Modifier.padding(start = inset, end = inset, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+        if (!card) HorizontalDivider()
     }
 }
 
@@ -63,6 +71,14 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
         ?.takeIf { fieldValue.length > it && !fieldValue.dynamic() }
         ?.let { context.getString(R.string.inline_field_too_long, it) }
     if (field.key == "token") return
+    if (field.key in symbolFields) {
+        val imageKey = symbolFields[field.key]
+        SymbolField(label, help, fieldValue, imageKey?.let { builderState.values[it].orEmpty() }) { emoji, image ->
+            builderState.setField(field.key, emoji)
+            imageKey?.let { builderState.setField(it, image) }
+        }
+        return
+    }
     if (field.key in setOf("entries", "compact_cells", "exp_pages")) {
         FieldTitle(label, help) { FormFieldIcon(field) }
         ObjectListEditor(field.key, fieldValue) { builderState.setField(field.key, it) }

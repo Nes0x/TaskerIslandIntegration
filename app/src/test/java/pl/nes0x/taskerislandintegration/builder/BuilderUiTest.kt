@@ -39,6 +39,18 @@ class BuilderUiTest {
         ui.onNodeWithText("Buttons").assertDoesNotExist()
     }
 
+    @Test fun symbolPickerLetsYouReplaceAMaterialIconWithAnEmoji() {
+        click("Icon")
+        ui.onNodeWithContentDescription("Battery").performClick()
+        click("Icon")
+        ui.onNodeWithText("Emoji").performClick()
+        ui.onNodeWithContentDescription("Music").performClick()
+        ui.onNode(hasStateDescription("🎵")).assertExists()
+        click("Icon")
+        ui.onNodeWithText("Remove icon").performClick()
+        ui.onNode(hasStateDescription("🎵")).assertDoesNotExist()
+    }
+
     @Test fun templatePickerLoadsTheSquareBriefExample() {
         click("Start with a template")
         click("Square battery card")

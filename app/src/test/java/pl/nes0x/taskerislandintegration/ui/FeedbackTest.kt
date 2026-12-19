@@ -12,6 +12,21 @@ import org.robolectric.annotation.Config
 class FeedbackTest {
     private val context get() = RuntimeEnvironment.getApplication()
 
+    @Test fun reviewDoesNotRepeatASuccessfulSendForItsFollowUp() {
+        val sent = CommandResult(Dispatch(Delivery.SENT), saved = true, followUp = Dispatch(Delivery.SENT))
+        assertEquals(listOf(context.getString(R.string.review_sent_short)), sent.reviewMessages(context))
+        val failed = sent.copy(followUp = Dispatch(Delivery.FAILED))
+        assertEquals(
+            listOf(
+                context.getString(R.string.review_sent_short),
+                context.getString(R.string.review_follow_up_short, Delivery.FAILED.message(context)),
+            ),
+            failed.reviewMessages(context),
+        )
+        val onlyLocal = CommandResult(Dispatch(Delivery.OFFLINE), saved = true)
+        assertEquals(listOf(context.getString(R.string.review_saved_offline)), onlyLocal.reviewMessages(context))
+    }
+
     @Test fun connectionDistinguishesApprovalFromAnActiveSession() {
         val installed = EssentialsHost(Publisher.UNKNOWN, "1", 1)
         assertEquals(Connection.MISSING, connectionState(installed.copy(publisher = Publisher.ABSENT), false, false, false))
