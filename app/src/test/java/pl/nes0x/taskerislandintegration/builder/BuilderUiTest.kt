@@ -63,7 +63,7 @@ class BuilderUiTest {
         ui.onNodeWithText("Live battery level").assertExists()
         ui.onNodeWithText("Charging indicator").assertExists()
         ui.onNodeWithText("How do I import a profile?").performScrollTo().performClick()
-        ui.onNodeWithText("%TI_ISLAND_TOKEN", substring = true).assertExists()
+        ui.onNodeWithText("open each Island action", substring = true).assertExists()
     }
 
     @Test fun templatePickerLoadsTheSquareBriefExample() {

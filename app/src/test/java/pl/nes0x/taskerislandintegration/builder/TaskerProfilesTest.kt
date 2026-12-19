@@ -1,8 +1,10 @@
 package pl.nes0x.taskerislandintegration
 
 import android.content.Context
+import android.content.Intent
+import android.os.Bundle
 import androidx.test.core.app.ApplicationProvider
-import org.json.JSONObject
+import com.joaomgcd.taskerpluginlibrary.TaskerPluginConstants
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -16,7 +18,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 class TaskerProfilesTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
 
-    @Test fun batteryExportIncludesTheBatteryEventAndUsesTheCurrentSendContract() {
+    @Test fun batteryExportIncludesTheBatteryEventAndUsesTheNativeIslandAction() {
         val document = TaskerProfile.BATTERY.document(context)
         assertFalse(document.contains(IslandStore.token(context)))
         assertTrue(TaskerProfile.BATTERY.file.endsWith(".prf.xml"))
@@ -26,8 +28,8 @@ class TaskerProfilesTest {
         val task = root.element("Task")
         assertEquals(task.text("id"), profile.text("mid0"))
         val payload = task.payload()
-        assertEquals("tasker_starter_battery", payload.getString("key"))
-        assertEquals("%BATT%", payload.getString("text"))
+        assertEquals("tasker_starter_battery", payload.stringValue("key"))
+        assertEquals("%BATT%", payload.stringValue("text"))
     }
 
     @Test fun chargingUsesTheSameKeyForTheEnterAndExitTasks() {
@@ -40,8 +42,8 @@ class TaskerProfilesTest {
         val remove = root.element("Task", 1)
         assertEquals(show.text("id"), profile.text("mid0"))
         assertEquals(remove.text("id"), profile.text("mid1"))
-        assertEquals(show.payload().getString("key"), remove.payload().getString("key"))
-        assertEquals("remove", remove.payload().getString("action"))
+        assertEquals(show.payload().stringValue("key"), remove.payload().stringValue("key"))
+        assertEquals("remove", remove.payload().stringValue("action"))
     }
 
     private fun String.root(): Element = byteInputStream().use {
@@ -55,19 +57,52 @@ class TaskerProfilesTest {
 
     private fun Element.text(tag: String): String = element(tag).textContent
 
-    private fun Element.payload(): JSONObject {
+    @Test fun actionCodeAgreesWithAnExportedNativePluginAction() {
+        assertEquals(
+            1256900802,
+            taskerPluginActionCode("com.termux.tasker", "com.termux.tasker.EditConfigurationActivity"),
+        )
+    }
+
+    private fun Element.payload(): IslandConfiguration {
         val action = element("Action")
         fun arg(sr: String, tag: String = "Str"): Element {
             val nodes = action.getElementsByTagName(tag)
             return (0 until nodes.length).map { nodes.item(it) as Element }
                 .single { it.getAttribute("sr") == sr }
         }
-        assertEquals("877", action.text("code"))
-        assertEquals(SEND_ACTION, arg("arg0").textContent)
-        assertEquals("token:$PROFILE_TOKEN_VARIABLE", arg("arg5").textContent)
-        assertEquals(context.packageName, arg("arg7").textContent)
-        assertEquals("pl.nes0x.taskerislandintergration.SendReceiver", arg("arg8").textContent)
-        assertEquals("0", arg("arg9", "Int").getAttribute("val"))
-        return JSONObject(arg("arg4").textContent.removePrefix("json:"))
+        assertEquals("370415012", action.text("code"))
+        assertEquals(context.packageName, arg("arg1").textContent)
+        assertEquals("pl.nes0x.taskerislandintergration.EditIslandAction", arg("arg2").textContent)
+        assertEquals("5", arg("arg3", "Int").getAttribute("val"))
+
+        val values = action.element("Vals")
+        val children = values.childNodes
+        val bundle = Bundle()
+        for (index in 0 until children.length) {
+            val entry = children.item(index) as? Element ?: continue
+            val key = entry.tagName
+            if (key.endsWith("-type")) continue
+            when (values.text("$key-type")) {
+                "java.lang.String" -> bundle.putString(key, entry.textContent)
+                "java.lang.Integer" -> bundle.putInt(key, entry.textContent.toInt())
+                "java.lang.Boolean" -> bundle.putBoolean(key, entry.textContent.toBooleanStrict())
+                else -> fail("Unsupported type in Tasker profile: $key")
+            }
+        }
+        assertTrue(bundle.getBoolean("net.dinglisch.android.tasker.subbundled"))
+        assertFalse(bundle.containsKey("ti_field_token"))
+        val intent = Intent().putExtra(TaskerPluginConstants.EXTRA_BUNDLE, bundle)
+        val (block, configuration) = requireNotNull(PluginProtocol.read(intent))
+        assertEquals(TaskerBlock.IslandAction, block)
+        if (configuration.stringValue("text").contains("%BATT")) {
+            assertTrue(bundle.getString("net.dinglisch.android.tasker.extras.VARIABLE_REPLACE_KEYS")
+                .orEmpty().split(' ').contains("ti_field_text"))
+        }
+        val authorized = PluginProtocol.createConfigurationIntent(context, block, configuration)
+        val saved = requireNotNull(PluginProtocol.read(authorized)).second
+        assertEquals(IslandStore.token(context), saved["token"])
+        assertEquals(configuration, saved - "token")
+        return configuration
     }
 }

@@ -16,7 +16,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.json.JSONObject
+import com.joaomgcd.taskerpluginlibrary.TaskerPluginConstants
 
 internal enum class TaskerProfile(
     val file: String,
@@ -34,14 +34,19 @@ internal enum class TaskerProfile(
     ),
 }
 
-internal const val PROFILE_TOKEN_VARIABLE = "%TI_ISLAND_TOKEN"
-private const val RECEIVER_PACKAGE = "pl.nes0x.taskerislandintergration"
+private const val SUB_BUNDLE = "net.dinglisch.android.tasker.subbundled"
+private val islandActionEditor = pl.nes0x.taskerislandintergration.EditIslandAction::class.java.name
+
+// Tasker identifies an action plug-in by its registered package and edit activity.
+internal fun taskerPluginActionCode(packageName: String, editActivity: String): Int =
+    (kotlin.math.abs("A.$packageName.$editActivity".hashCode().toLong()) + 1000)
+        .coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
 
 private fun String.xmlText(): String = replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 /**
  * Generate an individual Tasker profile, never a backup or restore file.
- * The Tasker variable refers to a credential stored by the user inside Tasker, not in this export.
+ * The normal plug-in editor adds this device's credential when the imported action is saved.
  */
 internal fun TaskerProfile.document(context: Context): String {
     val profileName = "Tasker Island - " + context.getString(title)
@@ -50,9 +55,11 @@ internal fun TaskerProfile.document(context: Context): String {
     val exitId = profileId + 2
     val charging = this == TaskerProfile.CHARGING
     val key = if (charging) "tasker_starter_charging" else "tasker_starter_battery"
-    val show = JSONObject().put("kind", "item").put("key", key)
-        .put("text", if (charging) context.getString(R.string.profile_charging_text) else "%BATT%")
-    val remove = JSONObject().put("action", "remove").put("kind", "item").put("key", key)
+    val show = mapOf(
+        "kind" to "item", "key" to key,
+        "text" to if (charging) context.getString(R.string.profile_charging_text) else "%BATT%",
+    )
+    val remove = mapOf("action" to "remove", "kind" to "item", "key" to key)
 
     return buildString {
         appendLine("""<TaskerData sr="" dvi="1" tv="6.5.11">""")
@@ -70,26 +77,36 @@ internal fun TaskerProfile.document(context: Context): String {
             appendLine("""    <Event sr="con0" ve="2"><code>203</code></Event>""")
         }
         appendLine("  </Profile>")
-        appendTask(enterId, "$profileName - Show", show)
-        if (charging) appendTask(exitId, "$profileName - Remove", remove)
+        appendTask(context, enterId, "$profileName - Show", show)
+        if (charging) appendTask(context, exitId, "$profileName - Remove", remove)
         appendLine("</TaskerData>")
     }
 }
 
-private fun StringBuilder.appendTask(id: Int, name: String, payload: JSONObject) {
+private fun StringBuilder.appendTask(context: Context, id: Int, name: String, configuration: IslandConfiguration) {
+    val block = TaskerBlock.IslandAction
+    val bundle = PluginProtocol.configurationBundle(block, configuration - "token").apply {
+        putBoolean(SUB_BUNDLE, true)
+        putString(TaskerPluginConstants.EXTRA_STRING_BLURB, context.getString(block.label))
+    }
     appendLine("""  <Task sr="task$id">""")
     appendLine("    <cdate>1764547200000</cdate><edate>1764547200000</edate>")
     appendLine("    <id>$id</id><nme>${name.xmlText()}</nme><pri>100</pri>")
     appendLine("""    <Action sr="act0" ve="7">""")
-    appendLine("      <code>877</code>") // System > Send Intent
-    appendLine("""      <Str sr="arg0" ve="3">$SEND_ACTION</Str>""")
-    appendLine("""      <Int sr="arg1" val="0"/>""")
-    appendLine("""      <Str sr="arg2" ve="3"/><Str sr="arg3" ve="3"/>""")
-    appendLine("""      <Str sr="arg4" ve="3">json:${payload.toString().xmlText()}</Str>""")
-    appendLine("""      <Str sr="arg5" ve="3">token:$PROFILE_TOKEN_VARIABLE</Str><Str sr="arg6" ve="3"/>""")
-    appendLine("""      <Str sr="arg7" ve="3">$RECEIVER_PACKAGE</Str>""")
-    appendLine("""      <Str sr="arg8" ve="3">$RECEIVER_PACKAGE.SendReceiver</Str>""")
-    appendLine("""      <Int sr="arg9" val="0"/>""") // Broadcast Receiver
+    val packageName = context.packageName
+    appendLine("      <code>${taskerPluginActionCode(packageName, islandActionEditor)}</code>")
+    appendLine("""      <Bundle sr="arg0"><Vals sr="val">""")
+    for (key in bundle.keySet().sorted()) {
+        @Suppress("DEPRECATION")
+        val item = requireNotNull(bundle.get(key))
+        require(item is String || item is Int || item is Boolean)
+        appendLine("        <$key>${item.toString().xmlText()}</$key>")
+        appendLine("        <$key-type>${item.javaClass.name}</$key-type>")
+    }
+    appendLine("      </Vals></Bundle>")
+    appendLine("""      <Str sr="arg1" ve="3">$packageName</Str>""")
+    appendLine("""      <Str sr="arg2" ve="3">$islandActionEditor</Str>""")
+    appendLine("""      <Int sr="arg3" val="5"/>""")
     appendLine("    </Action>")
     appendLine("  </Task>")
 }
@@ -138,7 +155,7 @@ internal fun TaskerProfileList() {
     )
     ExpandablePanel(stringResource(R.string.profile_help), icon = "info", card = true) {
         Text(stringResource(R.string.profile_import_step))
-        Text(stringResource(R.string.profile_setup_step, PROFILE_TOKEN_VARIABLE))
+        Text(stringResource(R.string.profile_setup_step))
         val launch = remember(context) { context.packageManager.getLaunchIntentForPackage(TASKER_PACKAGE) }
         if (launch != null) TextButton(onClick = { context.tryOpen(launch) }) {
             Text(stringResource(R.string.profile_open_tasker))

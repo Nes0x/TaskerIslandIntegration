@@ -750,7 +750,7 @@
     <string name="profile_charging_text">Charging</string>
     <string name="profile_help">How do I import a profile?</string>
     <string name="profile_import_step">In Tasker, touch and hold the Profiles tab, pick Import, then choose the file.</string>
-    <string name="profile_setup_step">In Tasker’s Variables tab, set %1$s to your API token from Access and integration. Then enable the profile. The file does not include your token.</string>
+    <string name="profile_setup_step">In the imported tasks, open each Island action and tap “Save in Tasker”. Then enable the profile. The plug-in authorizes the action when you save it.</string>
     <string name="profile_open_tasker">Open Tasker</string>
     <string name="profile_saved">File saved. Import it in Tasker.</string>
     <string name="profile_save_failed">Could not save the profile file.</string>

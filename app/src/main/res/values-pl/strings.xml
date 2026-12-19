@@ -754,7 +754,7 @@
     <string name="profile_charging_text">Ładowanie</string>
     <string name="profile_help">Jak zaimportować profil?</string>
     <string name="profile_import_step">W Taskerze przytrzymaj zakładkę „Profile”, wybierz „Importuj” i wskaż plik.</string>
-    <string name="profile_setup_step">W zakładce „Zmienne” w Taskerze wpisz swój token API z sekcji „Dostęp i integracja” do zmiennej %1$s. Potem włącz profil. Plik nie zawiera tokenu.</string>
+    <string name="profile_setup_step">W zaimportowanych zadaniach otwórz każdą akcję wyspy i stuknij „Zapisz w Taskerze”. Potem włącz profil. Wtyczka sama doda dostęp podczas zapisu.</string>
     <string name="profile_open_tasker">Otwórz Taskera</string>
     <string name="profile_saved">Plik zapisany. Zaimportuj go w Taskerze.</string>
     <string name="profile_save_failed">Nie udało się zapisać pliku profilu.</string>
