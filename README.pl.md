@@ -48,6 +48,8 @@ W kreatorze wybierz **Zacznij od szablonu**, żeby wczytać przykład. Bateria t
 
 W obu kreatorach przycisk **Sprawdź przed dodaniem** znajdziesz na dole, nad zapisem lub kopiowaniem do Taskera. Aby zobaczyć na wyspie prawdziwe wartości zmiennych, zapisz akcję i uruchom zadanie.
 
+Dotknij pola ikony, żeby wybrać emoji albo gotową ikonę. W eksporcie podgląd, zdarzenia i JSON mają osobne sekcje.
+
 ## Zrzuty ekranu
 
 ### Wyspa w praktyce

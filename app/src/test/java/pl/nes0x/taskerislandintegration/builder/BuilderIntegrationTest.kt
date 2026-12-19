@@ -17,6 +17,16 @@ import org.robolectric.annotation.Config
 class BuilderIntegrationTest {
     private val context get() = ApplicationProvider.getApplicationContext<Context>()
 
+    @Test fun pickedMaterialIconUsesTheExistingHostAssetField() {
+        val icon = requireNotNull(encodeMaterialSymbol(context, R.drawable.ic_template_battery))
+        val draft = BuilderRules("brief", mapOf("key" to "battery", "title" to "Battery", "icon_b64" to icon))
+        assertTrue(draft.visibleInForm("emoji"))
+        assertTrue(draft.errors(context).isEmpty())
+        val assets = mutableMapOf<String, android.graphics.Bitmap>()
+        val card = HostPayloadFactory.brief(draft.payload(), assets)
+        assertEquals(64, assets.getValue(requireNotNull(card.iconId)).width)
+    }
+
     @Test fun projectsAreIndependentAndExcludeTokens() {
         val library = BuilderLibrary(context)
         val before = IslandStore.load(context,"brief")

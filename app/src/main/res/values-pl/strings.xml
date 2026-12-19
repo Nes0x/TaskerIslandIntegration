@@ -216,7 +216,7 @@
     <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">Po tylu sekundach element zostanie usunięty z zapisanych elementów, a nie tylko zwinięty. Przy aktualizacji częściowej 0 anuluje termin, a puste pole go zachowuje.</string>
     <string name="inline_update_supplied_fields_only_a1da7613" formatted="false">Aktualizuj tylko wybrane ustawienia</string>
     <string name="inline_enable_to_change_only_the_su_bf9e0dce" formatted="false">Włącz, aby zmienić tylko podane ustawienia istniejącego elementu. Wyłącz, aby zastąpić jego konfigurację.</string>
-    <string name="inline_emoji_icon_85c7ffb2" formatted="false">Ikona emoji</string>
+    <string name="inline_emoji_icon_85c7ffb2">Ikona</string>
     <string name="inline_emoji_displayed_on_the_pill_0d54ba4f" formatted="false">Emoji widoczne na pigułce, np. 🔋. Bez ikony i tekstu pojawi się kropka.</string>
     <string name="inline_custom_icon_base64_9c5da66f" formatted="false">Własna ikona</string>
     <string name="inline_paste_a_base64_encoded_png_t_82e09814" formatted="false">Wklej obraz PNG zakodowany w Base64. Zastąpi ikonę emoji na pigułce.</string>
@@ -255,7 +255,7 @@
     <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">Linia to krótki, szerszy pasek z informacją przy kamerze. Wyłączenie ukrywa własną treść linii i blokuje jej automatyczne wyświetlenie.</string>
     <string name="inline_line_icon_tint_f7744260" formatted="false">Kolor ikony linii</string>
     <string name="inline_change_the_icon_tint_in_the_fa6812a9" formatted="false">Zmień kolor ikony na szerszym pasku. Bez własnego ustawienia używany jest domyślny kolor ikon.</string>
-    <string name="inline_line_emoji_abc35213" formatted="false">Ikona emoji linii</string>
+    <string name="inline_line_emoji_abc35213">Ikona podglądu</string>
     <string name="inline_separate_emoji_on_the_line_l_a67b1df6" formatted="false">Osobna ikona na pasku. Puste pole pozostawia ikonę pigułki.</string>
     <string name="inline_base64_line_icon_186da059" formatted="false">Własna ikona linii</string>
     <string name="inline_a_custom_base64_png_replaces_18e0b20c" formatted="false">Własny obraz PNG na pasku zastępuje emoji linii. Bez niego pozostaje emoji linii lub ikona pigułki.</string>
@@ -283,7 +283,7 @@
     <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">Wklej obraz PNG zakodowany w Base64. Zastąpi emoji po lewej stronie karty.</string>
     <string name="inline_right_side_text_f1472daa" formatted="false">Tekst po prawej</string>
     <string name="inline_right_text_up_to_16_characte_3c36940f" formatted="false">Tekst wyświetlany po prawej stronie karty.</string>
-    <string name="inline_right_side_emoji_icon_5a0b52f8" formatted="false">Ikona emoji po prawej</string>
+    <string name="inline_right_side_emoji_icon_5a0b52f8">Ikona po prawej</string>
     <string name="inline_right_icon_9b3054f4" formatted="false">Ikona z prawej.</string>
     <string name="inline_custom_right_icon_base64_e9569114" formatted="false">Własna ikona po prawej</string>
     <string name="inline_base64_right_icon_fcae7c82" formatted="false">Ikona z prawej jako Base64.</string>
@@ -327,7 +327,7 @@
     <string name="inline_on_timeout_3ffa7150" formatted="false">Po upływie czasu</string>
     <string name="inline_choose_what_happens_when_the_e363762b" formatted="false">Wybierz, co ma się stać po zakończeniu odliczania widoku, np. zwinąć go lub wysłać zdarzenie do Taskera. Bez własnej akcji widok się zwinie.</string>
     <string name="inline_view_content_13abc8d5" formatted="false">Treść widoku</string>
-    <string name="inline_large_emoji_icon_7f0e846f" formatted="false">Duża ikona emoji</string>
+    <string name="inline_large_emoji_icon_7f0e846f">Emoji u góry</string>
     <string name="inline_large_emoji_at_the_top_e4bcfc94" formatted="false">Duże emoji na górze.</string>
     <string name="inline_view_title_d7efa07f" formatted="false">Tytuł widoku</string>
     <string name="inline_bold_heading_in_the_larger_p_4b9d2e8b" formatted="false">Nagłówek większego panelu, wyświetlany pogrubionym tekstem.</string>
@@ -394,7 +394,7 @@
     <string name="inline_battery_c7c51a33" formatted="false">Bateria</string>
 <string name="inline_key_bateria_emoji_text_15_to_ca465857" formatted="false">{\"key\":\"bateria\",\"emoji\":\"🔋\",\"text\":\"15%\",\"tone\":\"alert\",\"line_start\":\"Bateria\",\"line_end\":\"Podłącz ładowarkę\",\"peek\":\"true\",\"expire_s\":\"600\"}</string>
 <string name="inline_key_pizza_emoji_text_12_00_l_9277fa38" formatted="false">{\"key\":\"pizza\",\"emoji\":\"🍕\",\"text\":\"12:00\",\"line_start\":\"Pizza\",\"line_end\":\"Zostało 12 min\",\"exp_title\":\"Pizza w piekarniku\",\"exp_progress\":\"40\",\"exp_buttons\":\"Dłużej=more;Gotowe=done@collapse@remove\",\"data\":\"pizza-timer\",\"peek\":\"true\"}</string>
-<string name="inline_key_stream_emoji_exp_emoji_e_2d7cd996" formatted="false">{\"key\":\"stream\",\"emoji\":\"🎥\",\"exp_emoji\":\"🎥\",\"exp_title\":\"Transmisja na żywo\",\"exp_body\":\"Transmisja właśnie się zaczęła.\",\"exp_height\":\"140\",\"priority_override\":\"15\",\"expand\":\"true\",\"dismissible\":\"true\",\"expire_s\":\"3600\",\"exp_buttons\":\"Oglądaj=youtube@remove;Później=later@collapse;Zamknij=@remove\"}</string>
+<string name="inline_key_stream_emoji_exp_emoji_e_2d7cd996" formatted="false">{\"key\":\"stream\",\"emoji\":\"🎥\",\"exp_title\":\"Transmisja na żywo\",\"exp_body\":\"Transmisja właśnie się zaczęła.\",\"exp_height\":\"140\",\"priority_override\":\"15\",\"expand\":\"true\",\"dismissible\":\"true\",\"expire_s\":\"3600\",\"exp_buttons\":\"Oglądaj=youtube@remove;Później=later@collapse;Zamknij=@remove\"}</string>
     <string name="inline_note_04cdd747" formatted="false">Notatka</string>
 <string name="inline_key_notatka_emoji_text_note_df08918e" formatted="false">{\"key\":\"notatka\",\"emoji\":\"📝\",\"text\":\"Notatka\",\"exp_title\":\"Szybka notatka\",\"exp_input\":\"Napisz...\",\"exp_input_button\":\"Zapisz\"}</string>
     <string name="inline_brief_buttons_ecea4a88">Przyciski listy zadań</string>
@@ -441,7 +441,7 @@
     <string name="inline_clear_form_54b7be48" formatted="false">Wyczyść formularz</string>
     <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Uwzględnij funkcje Nes0x</string>
     <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">Dodatkowe akcje po dotknięciu karty</string>
-    <string name="inline_view_preview_29c42fe5" formatted="false">Podgląd widoku</string>
+    <string name="inline_view_preview_29c42fe5">Po rozwinięciu</string>
     <string name="inline_warnings_1_s_ccf2942d">Uwagi (%1$s)</string>
     <string name="inline_events_sent_to_tasker_48afbac4" formatted="false">Zdarzenia do Taskera</string>
     <string name="inline_tasker_plugin_3f4a6469" formatted="false">Wtyczka Taskera</string>
@@ -630,16 +630,16 @@
     <string name="settings_attach">Ustawienia dodatków</string>
     <string name="settings_island">Ustawienia Wyspy</string>
     <string name="settings_failed">Nie udało się otworzyć ustawień. Otwórz Essentials i wybierz Wyspę.</string>
-    <string name="help_brief">Karty szukaj w Brief. Sprawdź, czy Brief jest włączony i czy na liście jest miejsce.</string>
-    <string name="help_option">Przełącznik znajdziesz w Essentials w sekcji Wyspa → Aplikacje na wyspie → Tasker Island Integration.</string>
-    <string name="help_attach">Rozwiń odtwarzacz i sprawdź zgody na dodatki w Wyspie i przy integracji. Bez tytułu utworu dodatek ustępuje dopasowanym dodatkom.</string>
-    <string name="help_track">Rozwiń odtwarzacz podczas odtwarzania wybranego utworu. Sprawdź tytuł i zgody na dodatki w Wyspie i przy integracji.</string>
-    <string name="help_pill">W sekcji Aplikacje na wyspie sprawdź widoczność integracji, ograniczenia ekranu blokady i ekranu głównego oraz kolejność pigułek.</string>
+    <string name="help_brief">Otwórz Podsumowanie i sprawdź, czy dodatek jest widoczny w „Sekcjach”.</string>
+    <string name="help_option">Przełącznik jest przy dodatku w „Aplikacjach na wyspie”.</string>
+    <string name="help_attach">Rozwiń odtwarzacz i zezwól na dodatki audio w ustawieniach wyspy.</string>
+    <string name="help_track">Włącz wybrany utwór i rozwiń odtwarzacz.</string>
+    <string name="help_pill">Sprawdź, czy dodatek jest widoczny w „Aplikacjach na wyspie”.</string>
     <string name="help_missing">Nie widzisz elementu?</string>
     <string name="help_hidden">Pigułka jest ukryta. W kreatorze włącz „Pokaż pigułkę” i wyślij ponownie.</string>
     <string name="help_page">Aby używać przycisków, włącz stronę karty w opcjach.</string>
     <string name="help_unsupported">Essentials nie zgłasza obsługi dodatków audio. Sprawdź dostępność aktualizacji Essentials.</string>
-    <string name="help_view">Jeśli brakuje treści po otwarciu, sprawdź w Essentials zgodę na własne widoki integracji.</string>
+    <string name="help_view">Po otwarciu jest pusto? Zezwól dodatkowi na własne widoki.</string>
     <string name="impact_batch">Lista zmieni zapisane wpisy. Identyczne identyfikatory w tej samej grupie aktualizują ten sam wpis.</string>
     <string name="impact_new">Dodasz nowy element.</string>
     <string name="impact_merge">Zmienisz tylko podane pola istniejącego wpisu.</string>
@@ -721,4 +721,29 @@
     <string name="review_variables_export">W podglądzie widać nazwy zmiennych. Aby zobaczyć prawdziwe wartości, skopiuj ustawienia do Taskera i uruchom zadanie.</string>
     <string name="review_audio_unavailable">Żeby wypróbować ten dodatek do odtwarzacza, połącz się z wersją Essentials, która go obsługuje.</string>
     <string name="brief_shape_pair_hint">Jedna kwadratowa karta zajmuje cały wiersz. Aby zobaczyć dwa kwadraty obok siebie, dodaj dwie kwadratowe karty z różnymi ID.</string>
+    <string name="symbol_material">Ikony Material</string>
+    <string name="symbol_emoji">Emoji</string>
+    <string name="symbol_custom">Własne emoji lub zmienna</string>
+    <string name="symbol_custom_value">Emoji lub zmienna Taskera</string>
+    <string name="symbol_apply">Użyj</string>
+    <string name="symbol_clear">Usuń ikonę</string>
+    <string name="symbol_battery">Bateria</string>
+    <string name="symbol_time">Minutnik</string>
+    <string name="symbol_music">Muzyka</string>
+    <string name="symbol_note">Notatka</string>
+    <string name="symbol_temperature">Temperatura</string>
+    <string name="symbol_transport">Autobus</string>
+    <string name="symbol_laundry">Pranie</string>
+    <string name="symbol_notification">Powiadomienie</string>
+    <string name="symbol_connection">Połączenie</string>
+    <string name="symbol_switch">Przełącznik</string>
+    <string name="symbol_refresh">Odświeżanie</string>
+    <string name="symbol_done">Gotowe</string>
+    <string name="export_preview_section">Podgląd</string>
+    <string name="review_sent_short">Wysłano do Essentials</string>
+    <string name="review_saved_offline">Zapisano w aplikacji. Nie wysłano.</string>
+    <string name="review_audio_skipped">Essentials nie obsługuje tego dodatku</string>
+    <string name="review_extensions_short">Część opcji wymaga zgodnej wersji Essentials.</string>
+    <string name="review_follow_up_short">Podgląd lub otwarcie: %1$s</string>
+    <string name="symbol_selected_icon">Wybrana ikona</string>
 </resources>

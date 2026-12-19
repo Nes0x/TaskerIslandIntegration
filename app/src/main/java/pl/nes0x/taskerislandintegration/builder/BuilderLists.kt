@@ -57,13 +57,11 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
             }
             val rules = BuilderRules(kind, parseConfiguration(jsonObject))
             val keys = when (field) {
-                "compact_cells" -> listOf("key", "text", "emoji", "icon_b64", "tone", "solo_only").filter {
-                    it != "emoji" || rules.active(it)
-                }
+                "compact_cells" -> listOf("key", "text", "emoji", "icon_b64", "tone", "solo_only")
                 "exp_pages" -> pageFields.toList()
                 "exp_buttons" -> listOf("label", "id", "value", "actions")
                 "exp_rows" -> listOf("label", "value")
-                else -> rules.fields.keys.filter { rules.active(it) && it !in setOf("token","peek","peek_ms","expand","entries") }
+                else -> rules.fields.keys.filter { rules.visibleInForm(it) && it !in setOf("token","peek","peek_ms","expand","entries") }
             }
             @Composable fun EntryField(key: String) {
                 val value = jsonObject.optString(key)
@@ -84,6 +82,19 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
                     else -> definition?.label?.let(context::getString) ?: key
                 }
                 when {
+                    key in symbolFields -> {
+                        val imageKey = symbolFields[key]
+                        SymbolField(label, help, value, imageKey?.let { jsonObject.optString(it) }) { emoji, image ->
+                            update {
+                                this[index] = JSONObject(jsonObject.toString()).apply {
+                                    if (emoji.isEmpty()) remove(key) else put(key, emoji)
+                                    if (imageKey != null) {
+                                        if (image.isEmpty()) remove(imageKey) else put(imageKey, image)
+                                    }
+                                }
+                            }
+                        }
+                    }
                     key in BuilderJson.lists -> {
                         FieldTitle(label, help)
                         ObjectListEditor(key, value, rules, ::updateField)

@@ -48,6 +48,8 @@ Choose **Start with a template** in the editor for a ready-to-edit example. Phon
 
 In either editor, **Check before adding** opens a preview above the main export button. To see real variable values on the island, save the action and run the task.
 
+Tap the icon field to choose an emoji or one of the built-in icons. The export screen keeps the preview, events, and JSON in separate sections.
+
 ## Screenshots
 
 ### Island in action

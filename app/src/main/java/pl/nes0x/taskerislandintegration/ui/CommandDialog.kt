@@ -6,6 +6,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -71,14 +72,14 @@ internal fun CommandDialog(configuration: IslandConfiguration, close: () -> Unit
         },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite },
-                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 when {
                     command == null -> {
                         Text(context.getString(R.string.review_invalid))
                         ExpandablePanel(context.getString(R.string.review_details)) { Text(parsed.exceptionOrNull()?.message.orEmpty()) }
                     }
                     failed -> Text(context.getString(R.string.review_failed))
-                    result != null -> Text(result!!.message(context))
+                    result != null -> ReviewResult(result!!)
                     blocked -> { Text(Delivery.BLOCKED.message(context)); IntegrationButton() }
                     canSend -> {
                         Text(remember(command, IslandBridge.version, connection) {
@@ -87,10 +88,11 @@ internal fun CommandDialog(configuration: IslandConfiguration, close: () -> Unit
                         if (connection != Connection.CONNECTED) Text(context.getString(R.string.review_offline))
                     }
                 }
-                if (command != null && !blocked && connection != Connection.CONNECTED) {
+                if (command != null && result == null && !blocked && connection != Connection.CONNECTED) {
                     Text(connection.instructions(context))
                     EssentialsButton()
-                } else if (result?.dispatch?.delivery == Delivery.FAILED || result?.followUp?.delivery == Delivery.FAILED) {
+                } else if (result?.dispatch?.delivery in setOf(Delivery.FAILED, Delivery.OFFLINE) ||
+                    result?.followUp?.delivery == Delivery.FAILED) {
                     EssentialsButton()
                 } else if (result?.dispatch?.delivery == Delivery.SENT && command != null) {
                     when (command.action) {
@@ -129,4 +131,56 @@ internal fun CommandDialog(configuration: IslandConfiguration, close: () -> Unit
         },
         dismissButton = { if (canSend) TextButton(onClick = close) { Text(context.getString(R.string.main_cancel)) } },
     )
+}
+
+internal fun CommandResult.reviewMessages(context: Context): List<String> = buildList {
+    val delivery = dispatch.delivery
+    val fallback = when {
+        delivery == Delivery.SENT && audioSkipped -> context.getString(R.string.review_audio_skipped)
+        delivery == Delivery.SENT -> context.getString(R.string.review_sent_short)
+        delivery == Delivery.OFFLINE && saved -> context.getString(R.string.review_saved_offline)
+        else -> delivery.message(context)
+    }
+    add(fallback)
+    if (saved && delivery !in setOf(Delivery.SENT, Delivery.OFFLINE)) {
+        add(context.getString(R.string.delivery_saved))
+    }
+    removed?.let {
+        add(if (it == 0) context.getString(R.string.delivery_no_match)
+            else context.getString(R.string.delivery_removed, it))
+    }
+    if (extensionsSkipped) add(context.getString(R.string.review_extensions_short))
+    val extra = followUp?.delivery
+    if (extra != null && extra != delivery && extra != Delivery.SENT) {
+        add(context.getString(R.string.review_follow_up_short, extra.message(context)))
+    }
+}
+
+@Composable
+private fun ReviewResult(result: CommandResult) {
+    val messages = result.reviewMessages(LocalContext.current)
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+    ) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                val statusIcon = when (result.dispatch.delivery) {
+                    Delivery.SENT -> if (result.audioSkipped) "query" else "installed"
+                    Delivery.OFFLINE -> if (result.saved) "save" else "query"
+                    Delivery.PENDING -> "time"
+                    else -> "query"
+                }
+                PluginIcon(statusIcon, Modifier.size(20.dp))
+                Text(messages.first(), style = MaterialTheme.typography.titleSmall)
+            }
+            messages.drop(1).forEach {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
 }

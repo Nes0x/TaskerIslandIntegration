@@ -125,6 +125,8 @@ internal fun BuilderIcon(kind: String, modifier: Modifier = Modifier) {
             "text" -> { line(5f, 5f, 19f, 5f); line(12f, 5f, 12f, 19f); line(8f, 19f, 16f, 19f) }
             "image" -> { rect(3f, 4f, 18f, 16f); drawCircle(color, 1.4f * scale, p(8f, 9f)); line(4f, 18f, 13f, 10f); line(13f, 10f, 20f, 16f) }
             "appearance" -> { drawCircle(color, 8f * scale, p(12f, 12f), style = stroke); drawCircle(color, 2f * scale, p(12f, 12f)); line(12f, 2f, 12f, 6f) }
+            "warning" -> { line(12f, 3f, 22f, 20f); line(22f, 20f, 2f, 20f); line(2f, 20f, 12f, 3f); line(12f, 9f, 12f, 13f); drawCircle(color, scale, p(12f, 16f)) }
+            "info" -> { drawCircle(color, 9f * scale, p(12f, 12f), style = stroke); drawCircle(color, scale, p(12f, 8f)); line(12f, 11f, 12f, 17f) }
             "time" -> { drawCircle(color, 9f * scale, p(12f, 12f), style = stroke); line(12f, 6f, 12f, 12f); line(12f, 12f, 16f, 15f) }
             "gesture" -> { drawCircle(color, 5f * scale, p(12f, 8f), style = stroke); line(12f, 8f, 12f, 21f); line(12f, 21f, 19f, 15f) }
             "settings" -> { for ((y, x) in listOf(6f to 9f, 12f to 15f, 18f to 10f)) { line(3f, y, 21f, y); drawCircle(color, 2.4f * scale, p(x, y)) } }

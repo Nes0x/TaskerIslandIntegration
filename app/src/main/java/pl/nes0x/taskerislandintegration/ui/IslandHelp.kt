@@ -125,18 +125,21 @@ internal fun placementHint(context: Context, kind: String, entry: IslandConfigur
 @Composable
 internal fun VisibilityHelp(kind: String, entry: IslandConfiguration) {
     val context = LocalContext.current
-    ExpandablePanel(context.getString(R.string.help_missing)) {
-        if (kind == "item" && entry.isDisabled("compact_visible"))
-            Text(context.getString(R.string.help_hidden))
-        if (kind == "brief" && !entry.hasBriefPage())
-            Text(context.getString(R.string.help_page))
+    ExpandablePanel(context.getString(R.string.help_missing), icon = "query", card = true) {
         if (kind == "attach" && IslandBridge.previewHostInfo?.supportsAttachments == false) {
             Text(context.getString(R.string.help_unsupported))
         } else {
-            if (kind == "item" && entry.hasExpanded() || kind == "brief" && entry.hasBriefPage()) {
-                Text(context.getString(R.string.help_view))
+            if (kind == "item" && entry.isDisabled("compact_visible")) {
+                Text(context.getString(R.string.help_hidden))
+            } else {
+                Text(placementHint(context, kind, entry))
             }
-            Text(placementHint(context, kind, entry))
+            if (kind == "brief" && !entry.hasBriefPage()) {
+                Text(context.getString(R.string.help_page), style = MaterialTheme.typography.bodySmall)
+            }
+            if (kind == "item" && entry.hasExpanded() || kind == "brief" && entry.hasBriefPage()) {
+                Text(context.getString(R.string.help_view), style = MaterialTheme.typography.bodySmall)
+            }
             EssentialsButton(kind)
         }
     }

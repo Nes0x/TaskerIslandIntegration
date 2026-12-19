@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.CornerRadius
@@ -18,6 +19,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
@@ -199,6 +201,17 @@ private fun IslandScreen(onCreate: () -> Unit) {
     pending?.let { CommandDialog(it) { pending = null } }
 }
 
+private data class SettingsSection(val id: String, val title: Int, val description: Int, val icon: String)
+
+private val settingsSections = listOf(
+    SettingsSection("appearance", R.string.main_appearance, R.string.main_appearance_summary, "appearance"),
+    SettingsSection("host", R.string.main_host, R.string.main_host_summary, "connected"),
+    SettingsSection("api", R.string.main_api, R.string.main_api_summary, "key"),
+    SettingsSection("diagnostics", R.string.main_diagnostics, R.string.main_diagnostics_summary, "query"),
+    SettingsSection("updates", R.string.main_updates, R.string.main_updates_summary, "refresh"),
+    SettingsSection("about", R.string.main_about, R.string.main_about_summary, "info"),
+)
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SettingsScreen(theme: AppTheme, openIntegration: Boolean, onThemeChange: (AppTheme) -> Unit) {
@@ -212,23 +225,27 @@ private fun SettingsScreen(theme: AppTheme, openIntegration: Boolean, onThemeCha
     var status by rememberSaveable { mutableStateOf("") }
     var section by rememberSaveable { mutableStateOf(if (openIntegration) "api" else null) }
     BackHandler(enabled = section != null) { section = null }
-    val sections = listOf(
-        Triple("appearance", stringResource(R.string.main_appearance), stringResource(R.string.main_appearance_summary)),
-        Triple("host", stringResource(R.string.main_host), stringResource(R.string.main_host_summary)),
-        Triple("api", stringResource(R.string.main_api), stringResource(R.string.main_api_summary)),
-        Triple("diagnostics", stringResource(R.string.main_diagnostics), stringResource(R.string.main_diagnostics_summary)),
-        Triple("updates", stringResource(R.string.main_updates), stringResource(R.string.main_updates_summary)),
-        Triple("about", stringResource(R.string.main_about), stringResource(R.string.main_about_summary)),
-    )
     Column(
         Modifier.fillMaxSize().imePadding().verticalScroll(key(section) { rememberScrollState() }).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (section == null) {
-            sections.forEach { (id, title, description) ->
+            settingsSections.forEach { (id, title, description, icon) ->
                 ListItem(
-                    headlineContent = { Text(title) },
-                    supportingContent = { Text(description) },
+                    headlineContent = { Text(stringResource(title)) },
+                    supportingContent = { Text(stringResource(description)) },
+                    leadingContent = {
+                        Box(
+                            Modifier.size(36.dp).background(
+                                MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.shapes.small,
+                            ),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (icon == "appearance" || icon == "info") {
+                                BuilderIcon(icon, Modifier.size(22.dp))
+                            } else PluginIcon(icon, Modifier.size(22.dp))
+                        }
+                    },
                     trailingContent = { Text("›", Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.headlineSmall) },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
                     modifier = Modifier.clickable { section = id },
@@ -237,7 +254,7 @@ private fun SettingsScreen(theme: AppTheme, openIntegration: Boolean, onThemeCha
             }
         } else {
             TextButton(onClick = { section = null }) { Text(stringResource(R.string.main_back_to_settings)) }
-            Text(sections.first { it.first == section }.second, style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(settingsSections.first { it.id == section }.title), style = MaterialTheme.typography.headlineSmall)
         }
         if (section == "appearance") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

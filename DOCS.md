@@ -316,7 +316,12 @@ The recommended **Island action** and standalone builder let you choose the comp
 interactions and lifetime. Commands go straight to **Export**. Tap any step in the step bar
 to jump directly to it, or use **Back** and **Next**. Android system Back also returns to the previous applicable step (commands skip Options); on Basics, Back returns to the island or leaves the Tasker editor. Your draft is retained and export and live
 testing still require valid fields. The component picker explains each type and displays an icon.
-Field and choice labels are translated; the original API keys and values remain in JSON. The approximate live preview is
+Field and choice labels are translated; the original API keys and values remain in JSON.
+Choose an emoji in the icon fields, or use a built-in Material icon in a pill, preview line, or
+Brief card icon slot. Material icons use the existing PNG fields; no changes to Tasker profiles
+or the Essentials SDK are required. The preview groups the compact and expanded content without
+repeating an icon-only preview line. Review details still distinguish sending a request from
+confirmation that Essentials displayed it. The approximate live preview is
 available below the form. The review step shows the final preview, warnings, Tasker events and
 JSON. Sending a test there publishes a real change after confirmation, including replacement,
 eviction or deletion. Use disposable keys for testing. In both editors, **Check before adding**

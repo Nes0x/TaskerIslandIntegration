@@ -214,7 +214,7 @@
     <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">Remove the saved item after this many seconds, rather than just collapsing it. During a partial update, 0 cancels the expiry and blank retains it.</string>
     <string name="inline_update_supplied_fields_only_a1da7613" formatted="false">Update supplied fields only</string>
     <string name="inline_enable_to_change_only_the_su_bf9e0dce" formatted="false">Enable to change only the supplied settings of an existing item. Disable to replace its configuration.</string>
-    <string name="inline_emoji_icon_85c7ffb2" formatted="false">Emoji icon</string>
+    <string name="inline_emoji_icon_85c7ffb2">Icon</string>
     <string name="inline_emoji_displayed_on_the_pill_0d54ba4f" formatted="false">Emoji displayed on the pill, such as 🔋. Without an icon or text, a dot appears.</string>
     <string name="inline_custom_icon_base64_9c5da66f" formatted="false">Custom icon</string>
     <string name="inline_paste_a_base64_encoded_png_t_82e09814" formatted="false">Paste a Base64-encoded PNG to replace the pill emoji.</string>
@@ -253,7 +253,7 @@
     <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">The line is a short, wider information bar by the camera. Turn off to hide custom line content and disable peek.</string>
     <string name="inline_line_icon_tint_f7744260" formatted="false">Line icon tint</string>
     <string name="inline_change_the_icon_tint_in_the_fa6812a9" formatted="false">Change the icon tint in the wider bar. Without an override, the default icon tint is used.</string>
-    <string name="inline_line_emoji_abc35213" formatted="false">Line emoji</string>
+    <string name="inline_line_emoji_abc35213">Preview icon</string>
     <string name="inline_separate_emoji_on_the_line_l_a67b1df6" formatted="false">Separate emoji on the line. Leave blank to use the pill icon.</string>
     <string name="inline_base64_line_icon_186da059" formatted="false">Custom line icon</string>
     <string name="inline_a_custom_base64_png_replaces_18e0b20c" formatted="false">A custom Base64 PNG replaces the line emoji. Without it, the line emoji or pill icon is used.</string>
@@ -281,7 +281,7 @@
     <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">Paste a Base64-encoded PNG to replace the emoji on the left of the card.</string>
     <string name="inline_right_side_text_f1472daa" formatted="false">Right-side text</string>
     <string name="inline_right_text_up_to_16_characte_3c36940f" formatted="false">Text shown on the right of the card.</string>
-    <string name="inline_right_side_emoji_icon_5a0b52f8" formatted="false">Right-side emoji icon</string>
+    <string name="inline_right_side_emoji_icon_5a0b52f8">Right icon</string>
     <string name="inline_right_icon_9b3054f4" formatted="false">Right icon.</string>
     <string name="inline_custom_right_icon_base64_e9569114" formatted="false">Custom right icon</string>
     <string name="inline_base64_right_icon_fcae7c82" formatted="false">Base64 right icon.</string>
@@ -325,7 +325,7 @@
     <string name="inline_on_timeout_3ffa7150" formatted="false">On timeout</string>
     <string name="inline_choose_what_happens_when_the_e363762b" formatted="false">Choose what happens when the view timer ends, such as collapsing or notifying Tasker. Without a custom action, the view collapses.</string>
     <string name="inline_view_content_13abc8d5" formatted="false">View content</string>
-    <string name="inline_large_emoji_icon_7f0e846f" formatted="false">Large emoji icon</string>
+    <string name="inline_large_emoji_icon_7f0e846f">Header emoji</string>
     <string name="inline_large_emoji_at_the_top_e4bcfc94" formatted="false">Large emoji at the top.</string>
     <string name="inline_view_title_d7efa07f" formatted="false">View title</string>
     <string name="inline_bold_heading_in_the_larger_p_4b9d2e8b" formatted="false">Bold heading in the larger panel.</string>
@@ -392,7 +392,7 @@
     <string name="inline_battery_c7c51a33" formatted="false">Battery</string>
 <string name="inline_key_bateria_emoji_text_15_to_ca465857" formatted="false">{\"key\":\"bateria\",\"emoji\":\"🔋\",\"text\":\"15%\",\"tone\":\"alert\",\"line_start\":\"Battery\",\"line_end\":\"Connect charger\",\"peek\":\"true\",\"expire_s\":\"600\"}</string>
 <string name="inline_key_pizza_emoji_text_12_00_l_9277fa38" formatted="false">{\"key\":\"pizza\",\"emoji\":\"🍕\",\"text\":\"12:00\",\"line_start\":\"Pizza\",\"line_end\":\"12 min left\",\"exp_title\":\"Pizza in the oven\",\"exp_progress\":\"40\",\"exp_buttons\":\"More time=more;Done=done@collapse@remove\",\"data\":\"pizza-timer\",\"peek\":\"true\"}</string>
-<string name="inline_key_stream_emoji_exp_emoji_e_2d7cd996" formatted="false">{\"key\":\"stream\",\"emoji\":\"🎥\",\"exp_emoji\":\"🎥\",\"exp_title\":\"Live stream\",\"exp_body\":\"The stream just started.\",\"exp_height\":\"140\",\"priority_override\":\"15\",\"expand\":\"true\",\"dismissible\":\"true\",\"expire_s\":\"3600\",\"exp_buttons\":\"Watch=youtube@remove;Later=later@collapse;Close=@remove\"}</string>
+<string name="inline_key_stream_emoji_exp_emoji_e_2d7cd996" formatted="false">{\"key\":\"stream\",\"emoji\":\"🎥\",\"exp_title\":\"Live stream\",\"exp_body\":\"The stream just started.\",\"exp_height\":\"140\",\"priority_override\":\"15\",\"expand\":\"true\",\"dismissible\":\"true\",\"expire_s\":\"3600\",\"exp_buttons\":\"Watch=youtube@remove;Later=later@collapse;Close=@remove\"}</string>
     <string name="inline_note_04cdd747" formatted="false">Note</string>
 <string name="inline_key_notatka_emoji_text_note_df08918e" formatted="false">{\"key\":\"notatka\",\"emoji\":\"📝\",\"text\":\"Note\",\"exp_title\":\"Quick note\",\"exp_input\":\"Type here...\",\"exp_input_button\":\"Save\"}</string>
     <string name="inline_brief_buttons_ecea4a88">Checklist buttons</string>
@@ -439,7 +439,7 @@
     <string name="inline_clear_form_54b7be48" formatted="false">Clear form</string>
     <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Include Nes0x features</string>
     <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">Advanced card tap actions</string>
-    <string name="inline_view_preview_29c42fe5" formatted="false">View preview</string>
+    <string name="inline_view_preview_29c42fe5">When expanded</string>
     <string name="inline_warnings_1_s_ccf2942d">Warnings (%1$s)</string>
     <string name="inline_events_sent_to_tasker_48afbac4" formatted="false">Events sent to Tasker</string>
     <string name="inline_tasker_plugin_3f4a6469" formatted="false">Tasker plugin</string>
@@ -628,16 +628,16 @@
     <string name="settings_attach">Attachment settings</string>
     <string name="settings_island">Island settings</string>
     <string name="settings_failed">Could not open settings. Open Essentials and select Island.</string>
-    <string name="help_brief">Look for the card in Brief. Check that Brief is on and there is room on the list.</string>
-    <string name="help_option">Find the switch in Essentials under Island → Island apps → Tasker Island Integration.</string>
-    <string name="help_attach">Expand the player and check attachment settings for Island and this integration. Without a track title, matching attachments take priority.</string>
-    <string name="help_track">Expand the player while the selected track plays. Check the title and attachment settings for Island and this integration.</string>
-    <string name="help_pill">Under Island apps, check visibility, lock screen and home screen restrictions, and pill order.</string>
+    <string name="help_brief">Open Brief and check whether the add-on is shown in Sections.</string>
+    <string name="help_option">Open the add-on in Island apps to find the switch.</string>
+    <string name="help_attach">Expand the player and allow audio attachments in the Island settings.</string>
+    <string name="help_track">Play the selected track and expand the player.</string>
+    <string name="help_pill">In Island apps, make sure this add-on is visible.</string>
     <string name="help_missing">Can’t see the item?</string>
     <string name="help_hidden">The pill is hidden. Enable “Show pill” in the builder and send again.</string>
     <string name="help_page">Enable the card page in Options to use buttons.</string>
     <string name="help_unsupported">Essentials does not report attachment support. Check for an Essentials update.</string>
-    <string name="help_view">If content is missing after opening, check the integration’s custom view permission in Essentials.</string>
+    <string name="help_view">Blank after opening? Allow custom views for the add-on.</string>
     <string name="impact_batch">This list changes saved items. Matching IDs in the same group update the same entry.</string>
     <string name="impact_new">You’ll add an item.</string>
     <string name="impact_merge">You’ll update only the fields you supplied.</string>
@@ -719,4 +719,29 @@
     <string name="review_variables_export">This preview shows variable names. To see the real values, copy the configuration to Tasker and run the task.</string>
     <string name="review_audio_unavailable">To try this attachment, connect to a version of Essentials that supports audio attachments.</string>
     <string name="brief_shape_pair_hint">A lone square stretches out. To see two squares side by side, add two square cards with different IDs.</string>
+    <string name="symbol_material">Material icons</string>
+    <string name="symbol_emoji">Emoji</string>
+    <string name="symbol_custom">Custom emoji or variable</string>
+    <string name="symbol_custom_value">Emoji or Tasker variable</string>
+    <string name="symbol_apply">Use</string>
+    <string name="symbol_clear">Remove icon</string>
+    <string name="symbol_battery">Battery</string>
+    <string name="symbol_time">Timer</string>
+    <string name="symbol_music">Music</string>
+    <string name="symbol_note">Note</string>
+    <string name="symbol_temperature">Temperature</string>
+    <string name="symbol_transport">Bus</string>
+    <string name="symbol_laundry">Laundry</string>
+    <string name="symbol_notification">Notification</string>
+    <string name="symbol_connection">Connection</string>
+    <string name="symbol_switch">Switch</string>
+    <string name="symbol_refresh">Refresh</string>
+    <string name="symbol_done">Done</string>
+    <string name="export_preview_section">Preview</string>
+    <string name="review_sent_short">Sent to Essentials</string>
+    <string name="review_saved_offline">Saved in the app. Not sent.</string>
+    <string name="review_audio_skipped">Essentials could not use this attachment</string>
+    <string name="review_extensions_short">Some options need a compatible version of Essentials.</string>
+    <string name="review_follow_up_short">Preview or opening: %1$s</string>
+    <string name="symbol_selected_icon">Selected icon</string>
 </resources>
