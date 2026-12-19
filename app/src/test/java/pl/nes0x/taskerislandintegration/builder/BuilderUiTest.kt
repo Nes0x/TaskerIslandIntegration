@@ -1,9 +1,14 @@
 package pl.nes0x.taskerislandintegration
 
+import android.content.ComponentName
+import android.view.WindowManager.LayoutParams
 import pl.nes0x.taskerislandintergration.EditIslandAction
+import pl.nes0x.taskerislandintergration.EditJson
+import pl.nes0x.taskerislandintergration.MainActivity
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -23,6 +28,18 @@ class BuilderUiTest {
     }
 
     private fun click(label: String) = ui.onNodeWithText(label).performScrollTo().performClick()
+
+    @Test fun builderWindowsUseResizeInsteadOfDefaultKeyboardPanning() {
+        val context = ui.activity
+        for (activity in listOf(MainActivity::class.java, EditIslandAction::class.java, EditJson::class.java)) {
+            val info = context.packageManager.getActivityInfo(ComponentName(context, activity), 0)
+            assertEquals(
+                activity.simpleName,
+                LayoutParams.SOFT_INPUT_ADJUST_RESIZE,
+                info.softInputMode and LayoutParams.SOFT_INPUT_MASK_ADJUST,
+            )
+        }
+    }
 
     @Test fun pageOffDisablesInteractionsAndCancellingJsonPreservesValues() {
         click("More ways to start")
