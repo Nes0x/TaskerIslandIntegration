@@ -174,7 +174,8 @@ object IslandBridge {
                 it["key"] == key &&
                     it.booleanValue("draws_content") &&
                     previewHostInfo?.supportsCardShapes == true &&
-                    (it.stringValue("shape").ifBlank { IslandCardShape.WIDE } == shape) &&
+                    // Essentials can override the published shape or display a lone square as wide.
+                    (shape == IslandCardShape.WIDE || shape == IslandCardShape.SQUARE) &&
                     IslandEntries.isLive(it, now)
             }?.let { return "card" to it }
         }

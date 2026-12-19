@@ -204,6 +204,12 @@ internal fun BuilderState.warnings(context: Context, allowOpen: Boolean, rules: 
             warnings.add(context.getString(R.string.warn_tone))
     }
     if (mode == "brief") {
+        if (IslandBridge.previewHostInfo?.supportsCardShapes == false &&
+            (payload.booleanValue("draws_content") || payload.stringValue("shape").let {
+                it.equals("square", ignoreCase = true) || it.dynamic()
+            })) {
+            warnings.add(context.getString(R.string.brief_shape_unsupported))
+        }
         if (!payload.hasBriefPage() && inactive.any(::surfaceField))
             warnings.add(context.getString(R.string.warn_page))
     }

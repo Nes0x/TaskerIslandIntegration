@@ -44,6 +44,8 @@ Potrzebujesz Androida 11 lub nowszego i wersji Essentials, która obsługuje apl
 
 Chcesz, żeby pigułka reagowała na dotknięcie? Ustaw jej akcję dotknięcia na **Wyślij zdarzenie**. W Taskerze dodaj profil **Zdarzenie wyspy (zalecane)**, wybierz **Dotknięcie elementu**, a w **Filtrach** wskaż pigułkę o ID `battery`. Do profilu podepnij zadanie, które chcesz uruchamiać. [Więcej o zdarzeniach i filtrach (EN)](DOCS.md#tasker-plugin).
 
+W kreatorze wybierz **Zacznij od szablonu**, żeby wczytać przykład. Bateria telefonu działa z wbudowaną zmienną Taskera. Temperatura w pokoju i najbliższy odjazd potrzebują danych z Twojego profilu. [Jak działają kształty kart Brief (EN)](DOCS.md#brief-cards).
+
 ## Zrzuty ekranu
 
 ### Wyspa w praktyce

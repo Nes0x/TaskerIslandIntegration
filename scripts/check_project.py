@@ -72,8 +72,11 @@ for folder in ("values", "values-pl"):
         default_keys = keys
     elif keys != default_keys:
         sys.exit("English and Polish resources differ")
-schema = (sources / "builder/BuilderSchema.kt").read_text()
-template_refs = re.findall(r'R\.string\.\w+ to R\.string\.(\w+)', schema)
+catalog = (sources / "builder/BuilderTemplates.kt").read_text()
+template_refs = re.findall(
+    r"BuilderTemplate\(\s*R\.string\.\w+,\s*R\.string\.\w+,\s*R\.drawable\.\w+,\s*R\.string\.(\w+)\s*,?\s*\)",
+    catalog,
+)
 if not template_refs:
     sys.exit("No builder templates")
 for folder, strings in resource_strings.items():

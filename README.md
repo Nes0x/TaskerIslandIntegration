@@ -44,6 +44,8 @@ You'll need Android 11 or later and a version of Essentials that supports Island
 
 To make it interactive, set the pill's tap action to **Send event**. Then create a Tasker profile with **Island event (recommended)**, select **Tap** and filter it to the pill with ID `battery`. Link any task you want to run on tap. [More about events and filters](DOCS.md#tasker-plugin).
 
+Choose **Start with a template** in the editor for a ready-to-edit example. Phone battery uses a built-in Tasker variable. Room temperature and the next departure use data supplied by your own profile. [How Brief card shapes work](DOCS.md#brief-cards).
+
 ## Screenshots
 
 ### Island in action

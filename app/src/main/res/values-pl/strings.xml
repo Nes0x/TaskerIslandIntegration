@@ -272,9 +272,9 @@
     <string name="inline_subtitle_34dc44cc" formatted="false">Podtytuł</string>
     <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Tekst wyświetlany pod tytułem karty.</string>
     <string name="inline_card_shape_sdk">Kształt karty</string>
-    <string name="inline_card_shape_help_sdk">Wybierz kartę szeroką lub kwadratową. Starsze wersje Essentials wyświetlą kartę szeroką.</string>
-    <string name="inline_draw_card_content">Rysuj treść karty w Taskerze</string>
-    <string name="inline_draw_card_content_help">Użyj treści rysowanej przez integrację: tytułu, podtytułu, ikony i opcjonalnego postępu. Wymaga hosta obsługującego kształty kart Brief.</string>
+    <string name="inline_card_shape_help_sdk">To kształt karty w Brief, a nie strony otwieranej po dotknięciu. Essentials może rozciągnąć pojedynczy kwadrat lub użyć kształtu z ustawień Brief. Starsze wersje pokazują tylko szerokie karty.</string>
+    <string name="inline_draw_card_content">Własna treść karty</string>
+    <string name="inline_draw_card_content_help">Dodatek rysuje kartę i może pokazać pasek postępu. Działa w wersjach Essentials obsługujących kształty kart.</string>
     <string name="inline_provider_card_preview_sdk">Podgląd karty rysowanej przez integrację</string>
     <string name="inline_card_tap_action_sdk">Akcja po dotknięciu karty</string>
     <string name="inline_card_tap_action_help_sdk">Opcjonalna akcja zastępująca otwarcie strony karty. Wymaga hosta obsługującego kształty kart Brief. Callback wysyła do Taskera zdarzenie dotknięcia karty Brief; host zwija wyspę po obsłużeniu akcji.</string>
@@ -311,7 +311,7 @@
     <string name="inline_shift_the_timing_of_the_puls_4043ddc9" formatted="false">Przesuń moment pulsowania względem ustawionego rytmu, np. aby lepiej dopasować go do muzyki.</string>
     <string name="inline_moving_lights_4ef8d08f" formatted="false">Animowana poświata</string>
     <string name="inline_turn_off_to_keep_the_glow_st_6a1b5c50" formatted="false">Wyłącz, aby poświata pozostała nieruchoma.</string>
-    <string name="inline_option_16dc3084" formatted="false">Opcja</string>
+    <string name="inline_option_16dc3084">Przełącznik trybu cichego</string>
     <string name="inline_switch_label_9130c3fb" formatted="false">Nazwa przełącznika</string>
     <string name="inline_switch_label_up_to_48_charac_b2559b2e" formatted="false">Tekst wyświetlany obok przełącznika.</string>
     <string name="inline_fallback_title_6b7d6ad9" formatted="false">Nazwa zastępcza</string>
@@ -397,15 +397,15 @@
 <string name="inline_key_stream_emoji_exp_emoji_e_2d7cd996" formatted="false">{\"key\":\"stream\",\"emoji\":\"🎥\",\"exp_emoji\":\"🎥\",\"exp_title\":\"Stream\",\"exp_body\":\"Wardęga rozpoczął streama!\",\"exp_height\":\"140\",\"priority_override\":\"15\",\"expand\":\"true\",\"dismissible\":\"true\",\"expire_s\":\"3600\",\"exp_buttons\":\"Włącz=youtube@remove;Później=later@collapse;Zamknij=@remove\"}</string>
     <string name="inline_note_04cdd747" formatted="false">Notatka</string>
 <string name="inline_key_notatka_emoji_text_note_df08918e" formatted="false">{\"key\":\"notatka\",\"emoji\":\"📝\",\"text\":\"Notatka\",\"exp_title\":\"Szybka notatka\",\"exp_input\":\"Napisz...\",\"exp_input_button\":\"Zapisz\"}</string>
-    <string name="inline_brief_buttons_ecea4a88" formatted="false">Brief · przyciski</string>
+    <string name="inline_brief_buttons_ecea4a88">Przyciski listy zadań</string>
 <string name="inline_kind_brief_key_dzis_title_to_3306e037" formatted="false">{\"kind\":\"brief\",\"key\":\"dzis\",\"title\":\"Dzisiaj\",\"subtitle\":\"3 zadania\",\"emoji\":\"📋\",\"exp_buttons\":\"Odśwież=refresh;Gotowe=done@collapse\",\"data\":\"lista-zadan\"}</string>
-    <string name="inline_brief_tap_and_collapse_4714b95d" formatted="false">Brief · kliknij i zwiń</string>
+    <string name="inline_brief_tap_and_collapse_4714b95d">Sterowanie światłem</string>
 <string name="inline_kind_brief_key_swiatlo_title_b1060427" formatted="false">{\"kind\":\"brief\",\"key\":\"swiatlo\",\"title\":\"Światło\",\"subtitle\":\"Dotknij, aby przełączyć\",\"emoji\":\"💡\",\"brief_tap\":\"callback+collapse\",\"data\":\"toggle-light\"}</string>
-    <string name="inline_attachment_62ed0464" formatted="false">Dodatek</string>
+    <string name="inline_attachment_62ed0464">Szczegóły utworu</string>
 <string name="inline_kind_attach_key_tekst_match_0c572898" formatted="false">{\"kind\":\"attach\",\"key\":\"tekst\",\"match_title\":\"Nazwa utworu\",\"exp_title\":\"Tekst piosenki\",\"exp_height\":\"96\"}</string>
-    <string name="inline_brief_pages_1142ee3d" formatted="false">Brief · strony</string>
+    <string name="inline_brief_pages_1142ee3d">Plan dnia</string>
 <string name="inline_kind_brief_key_plan_title_da_a6600a73" formatted="false">{\"kind\":\"brief\",\"key\":\"plan\",\"title\":\"Plan dnia\",\"emoji\":\"📋\",\"exp_pages\":[{\"exp_title\":\"Rano\",\"exp_body\":\"Przygotuj zadania\"},{\"exp_title\":\"Po południu\",\"exp_body\":\"Sprawdź postępy\"}],\"on_page\":\"callback\"}</string>
-    <string name="inline_batch_pill_and_brief_d2d72390" formatted="false">Pakiet · pigułka i Brief</string>
+    <string name="inline_batch_pill_and_brief_d2d72390">Pigułka i karta razem</string>
 <string name="inline_action_batch_entries_key_sta_c182c240" formatted="false">{\"action\":\"batch\",\"entries\":[{\"key\":\"status\",\"text\":\"Gotowe\"},{\"kind\":\"brief\",\"key\":\"plan\",\"title\":\"Plan dnia\"}]}</string>
 <string name="inline_kind_option_key_ciche_title_06bca2c9" formatted="false">{\"kind\":\"option\",\"key\":\"ciche\",\"title\":\"Tryb cichy\",\"checked\":\"false\"}</string>
     <string name="inline_basics_779f6fda" formatted="false">Podstawy</string>
@@ -682,4 +682,40 @@
     <string name="review_test">Sprawdź przed testem</string>
     <string name="review_json">Nie udało się odczytać danych. Sprawdź format JSON.</string>
     <string name="warn_priority">Własna kolejność zastępuje zwykły priorytet. Usuń ją, aby użyć priorytetu.</string>
+    <string name="builder_shape_wide">Szeroka</string>
+    <string name="builder_shape_square">Kwadratowa</string>
+    <string name="builder_shape_empty_preview">Tytuł karty</string>
+    <string name="brief_shape_preview">Podgląd wybranego kształtu</string>
+    <string name="brief_shape_unsupported">Ta wersja Essentials pokazuje tylko szerokie karty we własnym układzie.</string>
+    <string name="template_group_phone">Na wyspie</string>
+    <string name="template_group_brief">W Brief</string>
+    <string name="template_group_other">Więcej pomysłów</string>
+    <string name="template_intro">Szablon wypełnia formularz. Nie tworzy profilu Taskera i niczego nie wysyła.</string>
+    <string name="template_live_battery">Bateria telefonu</string>
+    <string name="template_live_battery_desc">Pokazuje aktualny poziom baterii po uruchomieniu zadania.</string>
+    <string name="template_brief_battery">Kwadratowa karta baterii</string>
+    <string name="template_brief_battery_desc">Pokazuje baterię telefonu. Wyślij drugą kwadratową kartę, żeby zobaczyć je obok siebie.</string>
+    <string name="template_room_climate">Temperatura w pokoju</string>
+    <string name="template_room_climate_desc" formatted="false">Podstaw odczyt z czujnika do %room_temp, np. z Home Assistant.</string>
+    <string name="template_next_bus">Najbliższy odjazd</string>
+    <string name="template_next_bus_desc" formatted="false">Podstaw numer linii i czas do odjazdu z rozkładu lub API: %bus_line i %bus_minutes.</string>
+    <string name="template_laundry">Pranie gotowe</string>
+    <string name="template_laundry_desc">Wyślij po końcu prania. Przycisk „Gotowe” usuwa kartę.</string>
+    <string name="template_flashlight_desc">W Taskerze przypisz dotknięciu włączanie i wyłączanie latarki.</string>
+    <string name="template_timer_desc">Przykładowe odliczanie. Odświeżaj je z minutnika w Taskerze.</string>
+    <string name="template_low_battery_desc">Użyj tej pigułki w profilu niskiego poziomu baterii.</string>
+    <string name="template_buttons_desc">Podepnij przyciski pod zadania Taskera, np. odświeżenie listy.</string>
+    <string name="template_pages_desc">Pokazuje osobne strony na rano i popołudnie.</string>
+    <string name="template_light_desc">W Taskerze podepnij dotknięcie strony karty pod sterowanie światłem.</string>
+    <string name="template_note_desc">Zostaw krótką notatkę na wyspie.</string>
+    <string name="template_stream_desc">Pokaż przyciski po starcie transmisji i podepnij je pod profil Taskera.</string>
+    <string name="template_music_desc">Pokaż dodatkową treść w odtwarzaczu przy pasującym utworze.</string>
+    <string name="template_switch_desc">Połącz przełącznik z zadaniem, które zmienia ustawienie.</string>
+    <string name="template_batch_desc">Wyślij pigułkę i kartę jedną akcją Taskera.</string>
+    <string name="template_remove_desc">Usuwa pigułkę latarki, ale nie wyłącza samej latarki.</string>
+    <string name="template_live_battery_json" formatted="false">{\"key\":\"battery_live\",\"emoji\":\"🔋\",\"text\":\"%BATT%\",\"line_start\":\"Bateria telefonu\"}</string>
+    <string name="template_brief_battery_json" formatted="false">{\"kind\":\"brief\",\"key\":\"brief_battery\",\"title\":\"%BATT%\",\"subtitle\":\"Bateria telefonu\",\"emoji\":\"🔋\",\"shape\":\"square\",\"page\":false}</string>
+    <string name="template_room_climate_json" formatted="false">{\"kind\":\"brief\",\"key\":\"room_climate\",\"title\":\"%room_temp °C\",\"subtitle\":\"Temperatura w pokoju\",\"emoji\":\"🌡️\",\"shape\":\"square\",\"page\":false}</string>
+    <string name="template_next_bus_json" formatted="false">{\"kind\":\"brief\",\"key\":\"next_bus\",\"title\":\"%bus_line\",\"subtitle\":\"Najbliższy odjazd\",\"trailing_text\":\"%bus_minutes min\",\"emoji\":\"🚌\",\"shape\":\"wide\",\"page\":false}</string>
+    <string name="template_laundry_json" formatted="false">{\"kind\":\"brief\",\"key\":\"laundry_done\",\"title\":\"Pranie gotowe\",\"subtitle\":\"Można rozwiesić\",\"emoji\":\"🧺\",\"shape\":\"wide\",\"exp_buttons\":[{\"label\":\"Gotowe\",\"id\":\"done\",\"actions\":\"remove\"}]}</string>
 </resources>

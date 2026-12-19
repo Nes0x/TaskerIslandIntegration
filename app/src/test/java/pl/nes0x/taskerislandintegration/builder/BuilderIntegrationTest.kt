@@ -55,6 +55,47 @@ class BuilderIntegrationTest {
         assertEquals(text, JSONArray(saved["exp_pages"]).getJSONObject(0).getString("exp_title"))
     }
 
+    @Test fun newTemplatesLoadInBothLanguagesAndTaskerCanResolveTheirVariables() {
+        val expected = mapOf(
+            R.string.template_live_battery_json to "battery_live",
+            R.string.template_brief_battery_json to "brief_battery",
+            R.string.template_room_climate_json to "room_climate",
+            R.string.template_next_bus_json to "next_bus",
+            R.string.template_laundry_json to "laundry_done",
+        )
+        val resolved = mapOf("%BATT" to "73", "%room_temp" to "21.4", "%bus_line" to "147", "%bus_minutes" to "6")
+        for (locale in listOf("en", "pl")) {
+            val localized = context.createConfigurationContext(android.content.res.Configuration(context.resources.configuration).apply {
+                setLocale(java.util.Locale.forLanguageTag(locale))
+            })
+            for ((resource, key) in expected) {
+                val state = BuilderState()
+                state.importJson(localized, localized.getString(resource))
+                assertEquals(key, state.buildConfiguration()["key"])
+                assertTrue(state.errors(localized).joinToString(), state.errors(localized).isEmpty())
+                val intent = PluginProtocol.createConfigurationIntent(localized, TaskerBlock.IslandAction, state.buildConfiguration())
+                    .setAction(TaskerPluginConstants.ACTION_FIRE_SETTING)
+                val bundle = requireNotNull(intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE))
+                TaskerPlugin.Host.getSettingVariableReplaceKeys(bundle).forEach { replacement ->
+                    val original = requireNotNull(bundle.getString(replacement))
+                    val value = resolved.entries.fold(original) { current, (variable, replacementValue) ->
+                        current.replace(variable, replacementValue)
+                    }
+                    bundle.putString(replacement, value)
+                }
+                PluginProtocol.execute(localized, intent)
+                val entry = IslandStore.load(context, state.mode).single { it["key"] == key }
+                when (key) {
+                    "battery_live" -> assertEquals("73%", entry["text"])
+                    "brief_battery" -> { assertEquals("73%", entry["title"]); assertEquals("square", entry["shape"]) }
+                    "room_climate" -> { assertEquals("21.4 °C", entry["title"]); assertEquals("square", entry["shape"]) }
+                    "next_bus" -> { assertEquals("6 min", entry["trailing_text"]); assertEquals("wide", entry["shape"]) }
+                    "laundry_done" -> assertEquals("remove", SurfaceButton.parse(entry.stringValue("exp_buttons")).single().actions)
+                }
+            }
+        }
+    }
+
     @Test fun corruptSnapshotCannotPartiallyReplaceAnExistingDraft() {
         val bundle = Bundle()
         val source = BuilderViewModel()

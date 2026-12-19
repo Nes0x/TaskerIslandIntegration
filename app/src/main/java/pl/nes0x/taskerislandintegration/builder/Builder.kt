@@ -250,6 +250,8 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, onSel
     }
     Text(modeDescription(builderState.mode), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     OutlinedButton(onClick = { onSelect("templates") }, modifier = Modifier.fillMaxWidth()) {
+        PluginIcon("items", Modifier.size(20.dp))
+        Spacer(Modifier.width(8.dp))
         Text(context.getString(R.string.inline_start_with_a_template_db97a523))
     }
     ExpandablePanel(context.getString(R.string.inline_more_ways_to_start_025aa8ea)) {
@@ -328,11 +330,6 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
         }
     }
     if (!allowOpen && builderState.requestsAppOpening(configuration)) IntegrationButton()
-    if (builderState.mode == "brief" && rules.cardSurface) {
-        ExpandablePanel(context.getString(R.string.inline_provider_card_preview_sdk), initiallyExpanded = true) {
-            SurfaceBody(configuration.surfaceKey("card"), "card", configuration, info = IslandBridge.previewHostInfo)
-        }
-    }
     if (builderState.mode in VIEW && rules.surface) {
         ExpandablePanel(context.getString(R.string.inline_view_preview_29c42fe5), initiallyExpanded = true) {
             SurfaceBody(configuration.surfaceKey(builderState.mode), builderState.mode, configuration, info = IslandBridge.previewHostInfo) { gesture, actions, identifier, value ->
@@ -391,21 +388,4 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
             Text(setupDetails, style = MaterialTheme.typography.bodySmall)
         }
     }
-}
-
-@Composable
-private fun TemplateDialog(onDismiss: () -> Unit, onLoad: (String) -> Unit) {
-    val context = LocalContext.current
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(context.getString(R.string.inline_templates_319428a4)) },
-        text = {
-            Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
-                PRESETS.forEach { (label, json) ->
-                    TextButton(onClick = { onLoad(context.getString(json)) }, modifier = Modifier.fillMaxWidth()) { Text(context.getString(label)) }
-                }
-            }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(context.getString(R.string.inline_close_573daf18)) } },
-    )
 }

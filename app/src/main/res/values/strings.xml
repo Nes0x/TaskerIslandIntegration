@@ -270,13 +270,13 @@
     <string name="inline_subtitle_34dc44cc" formatted="false">Subtitle</string>
     <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Text shown below the card title.</string>
     <string name="inline_card_shape_sdk">Card shape</string>
-    <string name="inline_card_shape_help_sdk">Choose wide or square. Older Essentials versions show a wide card.</string>
-    <string name="inline_draw_card_content">Draw card content in Tasker</string>
-    <string name="inline_draw_card_content_help">Use provider-rendered title, subtitle, icon and optional progress. Requires a host with Brief card shape support.</string>
+    <string name="inline_card_shape_help_sdk">This changes the card in Brief, not the page it opens. Essentials can show a lone square as wide or use the shape set in its Brief settings. Older versions only show wide cards.</string>
+    <string name="inline_draw_card_content">Custom card content</string>
+    <string name="inline_draw_card_content_help">Let the add-on draw the card and show a progress bar. This needs a version of Essentials that supports card shapes.</string>
     <string name="inline_provider_card_preview_sdk">Provider-rendered card preview</string>
     <string name="inline_card_tap_action_sdk">Card tap action</string>
     <string name="inline_card_tap_action_help_sdk">Optional action that replaces opening the card page when tapped. Requires a host with Brief card shape support. Callback sends the Brief card tapped event to Tasker; the host collapses the island after handling the action.</string>
-    <string name="inline_brief_row_appearance_97c7870d" formatted="false">Brief row appearance</string>
+    <string name="inline_brief_row_appearance_97c7870d" formatted="false">Brief card appearance</string>
     <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">Emoji on the left of the card, such as 📅.</string>
     <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">Paste a Base64-encoded PNG to replace the emoji on the left of the card.</string>
     <string name="inline_right_side_text_f1472daa" formatted="false">Right-side text</string>
@@ -309,7 +309,7 @@
     <string name="inline_shift_the_timing_of_the_puls_4043ddc9" formatted="false">Shift the timing of the pulse relative to its period, e.g. to align it better with music.</string>
     <string name="inline_moving_lights_4ef8d08f" formatted="false">Moving lights</string>
     <string name="inline_turn_off_to_keep_the_glow_st_6a1b5c50" formatted="false">Turn off to keep the glow stationary.</string>
-    <string name="inline_option_16dc3084" formatted="false">Option</string>
+    <string name="inline_option_16dc3084">Quiet mode switch</string>
     <string name="inline_switch_label_9130c3fb" formatted="false">Switch label</string>
     <string name="inline_switch_label_up_to_48_charac_b2559b2e" formatted="false">Text shown beside the switch.</string>
     <string name="inline_fallback_title_6b7d6ad9" formatted="false">Fallback title</string>
@@ -395,15 +395,15 @@
 <string name="inline_key_stream_emoji_exp_emoji_e_2d7cd996" formatted="false">{\"key\":\"stream\",\"emoji\":\"🎥\",\"exp_emoji\":\"🎥\",\"exp_title\":\"Stream\",\"exp_body\":\"The stream has started!\",\"exp_height\":\"140\",\"priority_override\":\"15\",\"expand\":\"true\",\"dismissible\":\"true\",\"expire_s\":\"3600\",\"exp_buttons\":\"Watch=youtube@remove;Later=later@collapse;Close=@remove\"}</string>
     <string name="inline_note_04cdd747" formatted="false">Note</string>
 <string name="inline_key_notatka_emoji_text_note_df08918e" formatted="false">{\"key\":\"notatka\",\"emoji\":\"📝\",\"text\":\"Note\",\"exp_title\":\"Quick note\",\"exp_input\":\"Type here...\",\"exp_input_button\":\"Save\"}</string>
-    <string name="inline_brief_buttons_ecea4a88" formatted="false">Brief · buttons</string>
+    <string name="inline_brief_buttons_ecea4a88">Checklist buttons</string>
 <string name="inline_kind_brief_key_dzis_title_to_3306e037" formatted="false">{\"kind\":\"brief\",\"key\":\"dzis\",\"title\":\"Today\",\"subtitle\":\"3 tasks\",\"emoji\":\"📋\",\"exp_buttons\":\"Refresh=refresh;Done=done@collapse\",\"data\":\"lista-zadan\"}</string>
-    <string name="inline_brief_tap_and_collapse_4714b95d" formatted="false">Brief · tap and collapse</string>
+    <string name="inline_brief_tap_and_collapse_4714b95d">Light control</string>
 <string name="inline_kind_brief_key_swiatlo_title_b1060427" formatted="false">{\"kind\":\"brief\",\"key\":\"swiatlo\",\"title\":\"Light\",\"subtitle\":\"Tap to toggle\",\"emoji\":\"💡\",\"brief_tap\":\"callback+collapse\",\"data\":\"toggle-light\"}</string>
-    <string name="inline_attachment_62ed0464" formatted="false">Attachment</string>
+    <string name="inline_attachment_62ed0464">Track details</string>
 <string name="inline_kind_attach_key_tekst_match_0c572898" formatted="false">{\"kind\":\"attach\",\"key\":\"tekst\",\"match_title\":\"Track title\",\"exp_title\":\"Lyrics\",\"exp_height\":\"96\"}</string>
-    <string name="inline_brief_pages_1142ee3d" formatted="false">Brief · pages</string>
+    <string name="inline_brief_pages_1142ee3d">Daily plan</string>
 <string name="inline_kind_brief_key_plan_title_da_a6600a73" formatted="false">{\"kind\":\"brief\",\"key\":\"plan\",\"title\":\"Daily plan\",\"emoji\":\"📋\",\"exp_pages\":[{\"exp_title\":\"Morning\",\"exp_body\":\"Prepare tasks\"},{\"exp_title\":\"Afternoon\",\"exp_body\":\"Check progress\"}],\"on_page\":\"callback\"}</string>
-    <string name="inline_batch_pill_and_brief_d2d72390" formatted="false">Batch · pill and Brief</string>
+    <string name="inline_batch_pill_and_brief_d2d72390">Pill and card together</string>
 <string name="inline_action_batch_entries_key_sta_c182c240" formatted="false">{\"action\":\"batch\",\"entries\":[{\"key\":\"status\",\"text\":\"Done\"},{\"kind\":\"brief\",\"key\":\"plan\",\"title\":\"Daily plan\"}]}</string>
 <string name="inline_kind_option_key_ciche_title_06bca2c9" formatted="false">{\"kind\":\"option\",\"key\":\"ciche\",\"title\":\"Silent mode\",\"checked\":\"false\"}</string>
     <string name="inline_basics_779f6fda" formatted="false">Basics</string>
@@ -680,4 +680,40 @@
     <string name="review_test">Review test</string>
     <string name="review_json">Could not read the configuration. Check the JSON format.</string>
     <string name="warn_priority">The custom order overrides priority. Clear the custom order to use priority.</string>
+    <string name="builder_shape_wide">Wide</string>
+    <string name="builder_shape_square">Square</string>
+    <string name="builder_shape_empty_preview">Card title</string>
+    <string name="brief_shape_preview">Preview of the selected shape</string>
+    <string name="brief_shape_unsupported">Your version of Essentials shows only wide cards and uses its own layout.</string>
+    <string name="template_group_phone">On the island</string>
+    <string name="template_group_brief">In Brief</string>
+    <string name="template_group_other">More ideas</string>
+    <string name="template_intro">A template fills the editor. It does not create a Tasker profile or send anything yet.</string>
+    <string name="template_live_battery">Phone battery</string>
+    <string name="template_live_battery_desc">Shows the current charge each time the task runs.</string>
+    <string name="template_brief_battery">Square battery card</string>
+    <string name="template_brief_battery_desc">Uses the phone’s battery level. Pair it with a second square to see both in Brief.</string>
+    <string name="template_room_climate">Room temperature</string>
+    <string name="template_room_climate_desc" formatted="false">Set %room_temp from a sensor, for example through Home Assistant.</string>
+    <string name="template_next_bus">Next departure</string>
+    <string name="template_next_bus_desc" formatted="false">Set %bus_line and %bus_minutes from a timetable or transit API.</string>
+    <string name="template_laundry">Laundry is done</string>
+    <string name="template_laundry_desc">Send when the washer finishes. The Done button removes the card.</string>
+    <string name="template_flashlight_desc">Handle a tap in Tasker to toggle the torch.</string>
+    <string name="template_timer_desc">Example countdown. Refresh it from a Tasker timer to show real progress.</string>
+    <string name="template_low_battery_desc">Use this sample with a low-battery profile.</string>
+    <string name="template_buttons_desc">Send button events to tasks such as refreshing or clearing a list.</string>
+    <string name="template_pages_desc">Show separate morning and afternoon pages.</string>
+    <string name="template_light_desc">Handle the Brief page tap in Tasker to toggle a light.</string>
+    <string name="template_note_desc">Keep a short note available on the island.</string>
+    <string name="template_stream_desc">Show buttons when a stream starts. Connect them to a Tasker profile.</string>
+    <string name="template_music_desc">Show extra content for a matching track in the player.</string>
+    <string name="template_switch_desc">Handle a switch event in Tasker to change a setting.</string>
+    <string name="template_batch_desc">Send a pill and a card in one Tasker action.</string>
+    <string name="template_remove_desc">Remove the flashlight pill, not the Android torch.</string>
+    <string name="template_live_battery_json" formatted="false">{\"key\":\"battery_live\",\"emoji\":\"🔋\",\"text\":\"%BATT%\",\"line_start\":\"Phone battery\"}</string>
+    <string name="template_brief_battery_json" formatted="false">{\"kind\":\"brief\",\"key\":\"brief_battery\",\"title\":\"%BATT%\",\"subtitle\":\"Phone battery\",\"emoji\":\"🔋\",\"shape\":\"square\",\"page\":false}</string>
+    <string name="template_room_climate_json" formatted="false">{\"kind\":\"brief\",\"key\":\"room_climate\",\"title\":\"%room_temp °C\",\"subtitle\":\"Room temperature\",\"emoji\":\"🌡️\",\"shape\":\"square\",\"page\":false}</string>
+    <string name="template_next_bus_json" formatted="false">{\"kind\":\"brief\",\"key\":\"next_bus\",\"title\":\"%bus_line\",\"subtitle\":\"Next departure\",\"trailing_text\":\"%bus_minutes min\",\"emoji\":\"🚌\",\"shape\":\"wide\",\"page\":false}</string>
+    <string name="template_laundry_json" formatted="false">{\"kind\":\"brief\",\"key\":\"laundry_done\",\"title\":\"Laundry is done\",\"subtitle\":\"Ready to hang\",\"emoji\":\"🧺\",\"shape\":\"wide\",\"exp_buttons\":[{\"label\":\"Done\",\"id\":\"done\",\"actions\":\"remove\"}]}</string>
 </resources>

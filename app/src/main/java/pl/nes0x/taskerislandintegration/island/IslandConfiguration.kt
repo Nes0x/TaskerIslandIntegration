@@ -3,6 +3,7 @@ package pl.nes0x.taskerislandintegration
 import android.content.Context
 import androidx.compose.ui.graphics.Color
 import androidx.core.graphics.toColorInt
+import com.sameerasw.island.sdk.IslandCardShape
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -62,11 +63,14 @@ fun IslandConfiguration.briefTap(): String = this["brief_tap"] ?: this["tap"] ?:
 fun IslandConfiguration.surfaceKey(kind: String): String =
     surfaceKeyFor(kind, stringValue("key"), stringValue("shape"))
 
+internal fun briefCardShape(value: String): String =
+    if (value.trim().equals(IslandCardShape.SQUARE, ignoreCase = true)) IslandCardShape.SQUARE else IslandCardShape.WIDE
+
 internal fun surfaceKeyFor(kind: String, key: String, shape: String = ""): String = when (kind) {
     "brief" -> com.sameerasw.island.sdk.IslandSurfaceKey.brief(key)
     "card" -> com.sameerasw.island.sdk.IslandSurfaceKey.card(
         key,
-        shape.ifBlank { com.sameerasw.island.sdk.IslandCardShape.WIDE },
+        briefCardShape(shape),
     )
     "attach" -> com.sameerasw.island.sdk.IslandSurfaceKey.attachment(key)
     else -> key

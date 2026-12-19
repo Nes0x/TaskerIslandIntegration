@@ -13,6 +13,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.sameerasw.island.sdk.IslandCardShape
 
 @Composable
 internal fun modeDescription(mode: String): String = when (mode) {
@@ -52,6 +53,11 @@ internal fun choiceLabel(field: BuilderField, value: String): String = when {
     field.type == BuilderFieldType.BOOL -> when (value) {
         "true" -> stringResource(R.string.builder_choice_yes)
         "false" -> stringResource(R.string.builder_choice_no)
+        else -> value
+    }
+    field.key == "shape" -> when (value.lowercase()) {
+        IslandCardShape.WIDE -> stringResource(R.string.builder_shape_wide)
+        IslandCardShape.SQUARE -> stringResource(R.string.builder_shape_square)
         else -> value
     }
     field.key == "action" -> actionLabel(value)
