@@ -60,3 +60,30 @@ private fun sampleField(key: String, value: String, sampleText: String, depth: I
         else -> null
     }
 }
+
+private val literalTextFields = setOf(
+    "text", "text2", "title", "subtitle", "trailing_text", "line_start", "line_end",
+    "exp_title", "exp_body", "exp_progress_label", "exp_input", "exp_input_button",
+    "emoji", "line_emoji", "trailing_emoji", "exp_emoji",
+)
+private val literalListFields = mapOf(
+    "compact_cells" to setOf("text", "emoji"),
+    "exp_pages" to setOf("exp_title", "exp_body", "exp_progress_label", "exp_emoji"),
+    "exp_rows" to setOf("label", "value"),
+    "exp_buttons" to setOf("label"),
+)
+
+/** Allow unresolved display text, never an unresolved target, action or typed value. */
+internal fun IslandConfiguration.canSendLiteralPreview(): Boolean =
+    stringValue("action").isBlank() && entries.all { (key, value) ->
+        !value.dynamic() || key in literalTextFields ||
+            literalListFields[key]?.let { allowed ->
+                runCatching {
+                    val array = JSONArray(value)
+                    (0 until array.length()).all { index ->
+                        val entry = array.getJSONObject(index)
+                        entry.keys().asSequence().all { name -> !entry.optString(name).dynamic() || name in allowed }
+                    }
+                }.getOrDefault(false)
+            } == true
+    }

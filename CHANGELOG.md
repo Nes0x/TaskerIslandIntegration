@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.5.0
+
+### New Features
+- Export matching battery and charging profiles that use the native Tasker plugin.
+- Choose system colors, a preset palette or a custom color for the app. Select custom colors or Tasker variables in supported fields.
+
+### Improvements
+- Search the bundled Material Rounded catalog in every icon slot, including expanded headers.
+- Review variable-based layouts with sample data or send a test with display variables left as written.
+- Browse templates by category and see clearer controls and delivery feedback in both editors.
+
+### Bug Fixes
+- Keep the builder footer next to the keyboard when editing text.
+- Apply the requested Brief card shape when Essentials supports it.
+
 ## 1.4.1
 
 ### Breaking Changes

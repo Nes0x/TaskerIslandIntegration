@@ -253,6 +253,26 @@ class BuilderUiTest {
         ui.runOnIdle { org.junit.Assert.assertEquals(before, IslandStore.load(ui.activity, "brief")) }
     }
 
+    @Test fun taskerEditorCanSaveLiteralTextWithoutChangingTheDraft() {
+        val key = "test_tasker_literal"
+        try {
+            ui.onNodeWithText("Item ID").performScrollTo().performTextReplacement(key)
+            ui.onNodeWithText("Card title").performScrollTo().performTextReplacement("Battery %BATT%")
+            ui.onNodeWithText("Export").performClick()
+            ui.onNodeWithText("Check before adding").performClick()
+            ui.onNodeWithText("Battery 75%").assertExists()
+            ui.runOnIdle { org.junit.Assert.assertFalse(IslandStore.load(ui.activity, "brief").any { it["key"] == key }) }
+            ui.onNodeWithText("Save anyway").performClick()
+            ui.runOnIdle {
+                org.junit.Assert.assertEquals("Battery %BATT%", IslandStore.load(ui.activity, "brief").single { it["key"] == key }["title"])
+            }
+            ui.onNodeWithText("Close").performClick()
+            ui.onNodeWithText("Save in Tasker").assertIsEnabled()
+        } finally {
+            ui.runOnIdle { IslandBridge.handle(ui.activity, mapOf("action" to "remove", "kind" to "brief", "key" to key)) }
+        }
+    }
+
     @Test fun partialUpdateDistinguishesUnchangedFromExplicitOff() {
         ui.onNodeWithText("Options").performClick()
         click("Updates and expiry")
