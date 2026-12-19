@@ -1,8 +1,6 @@
 name: Documentation & Validation
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, edited, ready_for_review]
-    branches: [main]
+  workflow_call:
   workflow_dispatch:
   push:
     branches: [main, 'private/**']
