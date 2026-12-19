@@ -270,7 +270,7 @@
     <string name="inline_subtitle_34dc44cc" formatted="false">Subtitle</string>
     <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Text shown below the card title.</string>
     <string name="inline_card_shape_sdk">Card shape</string>
-    <string name="inline_card_shape_help_sdk">This changes the card in Brief, not the page it opens. Essentials can show a lone square as wide or use the shape set in its Brief settings. Older versions only show wide cards.</string>
+    <string name="inline_card_shape_help_sdk">This changes the card in Brief, not the page that opens when you tap it. If the cards stay wide, open Essentials → Island → Brief → Sections → Edit and choose the square icon next to Tasker Island Integration. That choice applies to all cards from this add-on.</string>
     <string name="inline_draw_card_content">Custom card content</string>
     <string name="inline_draw_card_content_help">Let the add-on draw the card and show a progress bar. This needs a version of Essentials that supports card shapes.</string>
     <string name="inline_provider_card_preview_sdk">Provider-rendered card preview</string>
@@ -582,7 +582,7 @@
     <string name="licenses">Licenses</string>
     <string name="signature_detail">Signing certificate fingerprint\n%1$s</string>
     <string name="all_types">All item types</string>
-    <string name="test_in_tasker">Run this test in Tasker to fill in the variables.</string>
+    <string name="test_in_tasker">To see real values, choose “Save in Tasker” and run the task. Tasker fills in variables when the task runs.</string>
     <string name="send_token_note">Send Intent also needs the token from Settings → Access and integration.</string>
     <string name="compatibility">Other versions of Essentials</string>
     <string name="portable_explanation">Include timer and swipe actions in the export. They only work in compatible Nes0x versions.</string>
@@ -677,7 +677,7 @@
     <string name="warn_expire">Set an expiry time to use the expiry action.</string>
     <string name="warn_pages">Add at least two pages to use the page change action.</string>
     <string name="warn_input">Enter a text input hint to enable typing.</string>
-    <string name="review_test">Review test</string>
+    <string name="review_test">Check before adding</string>
     <string name="review_json">Could not read the configuration. Check the JSON format.</string>
     <string name="warn_priority">The custom order overrides priority. Clear the custom order to use priority.</string>
     <string name="builder_shape_wide">Wide</string>
@@ -716,4 +716,7 @@
     <string name="template_room_climate_json" formatted="false">{\"kind\":\"brief\",\"key\":\"room_climate\",\"title\":\"%room_temp °C\",\"subtitle\":\"Room temperature\",\"emoji\":\"🌡️\",\"shape\":\"square\",\"page\":false}</string>
     <string name="template_next_bus_json" formatted="false">{\"kind\":\"brief\",\"key\":\"next_bus\",\"title\":\"%bus_line\",\"subtitle\":\"Next departure\",\"trailing_text\":\"%bus_minutes min\",\"emoji\":\"🚌\",\"shape\":\"wide\",\"page\":false}</string>
     <string name="template_laundry_json" formatted="false">{\"kind\":\"brief\",\"key\":\"laundry_done\",\"title\":\"Laundry is done\",\"subtitle\":\"Ready to hang\",\"emoji\":\"🧺\",\"shape\":\"wide\",\"exp_buttons\":[{\"label\":\"Done\",\"id\":\"done\",\"actions\":\"remove\"}]}</string>
+    <string name="review_variables_export">This preview shows variable names. To see the real values, copy the configuration to Tasker and run the task.</string>
+    <string name="review_audio_unavailable">To try this attachment, connect to a version of Essentials that supports audio attachments.</string>
+    <string name="brief_shape_pair_hint">A lone square stretches out. To see two squares side by side, add two square cards with different IDs.</string>
 </resources>

@@ -102,7 +102,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Wyślij aktualny element na wyspę").assertDoesNotExist()
         composeRule.onNodeWithText("Dalej: eksport").performClick()
         composeRule.onNode(hasStateDescription("Krok 3 z 3 · Eksport")).assertExists()
-        composeRule.onNodeWithText("Sprawdź przed testem").assertExists()
+        composeRule.onNodeWithText("Sprawdź przed dodaniem").assertExists()
     }
 
     @Test
@@ -153,7 +153,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Polecenie").performClick()
         composeRule.onNodeWithText("Usuń wszystkie").performScrollTo().performClick()
         composeRule.onNodeWithText("Eksport").performClick()
-        composeRule.onNodeWithText("Sprawdź przed testem").performScrollTo().performClick()
+        composeRule.onNodeWithText("Sprawdź przed dodaniem").performScrollTo().performClick()
         composeRule.onNodeWithText("Liczba wpisów do usunięcia", substring = true).assertExists()
         composeRule.onNodeWithText("{", substring = true).assertDoesNotExist()
         composeRule.onNodeWithText("Anuluj").performClick()

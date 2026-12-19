@@ -272,7 +272,7 @@
     <string name="inline_subtitle_34dc44cc" formatted="false">Podtytuł</string>
     <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Tekst wyświetlany pod tytułem karty.</string>
     <string name="inline_card_shape_sdk">Kształt karty</string>
-    <string name="inline_card_shape_help_sdk">To kształt karty w Brief, a nie strony otwieranej po dotknięciu. Essentials może rozciągnąć pojedynczy kwadrat lub użyć kształtu z ustawień Brief. Starsze wersje pokazują tylko szerokie karty.</string>
+    <string name="inline_card_shape_help_sdk">Zmieniasz kształt karty w Podsumowaniu, nie strony otwieranej po dotknięciu. Jeśli karty nadal są szerokie, wejdź w Essentials → Wyspa → Podsumowanie → Sekcje → Edytuj i wybierz kwadrat przy Tasker Island Integration. To ustawienie dotyczy wszystkich kart dodatku.</string>
     <string name="inline_draw_card_content">Własna treść karty</string>
     <string name="inline_draw_card_content_help">Dodatek rysuje kartę i może pokazać pasek postępu. Działa w wersjach Essentials obsługujących kształty kart.</string>
     <string name="inline_provider_card_preview_sdk">Podgląd karty rysowanej przez integrację</string>
@@ -584,7 +584,7 @@
     <string name="licenses">Licencje</string>
     <string name="signature_detail">Odcisk certyfikatu podpisu\n%1$s</string>
     <string name="all_types">Wszystkie rodzaje</string>
-    <string name="test_in_tasker">Uruchom test w Taskerze, aby podstawić wartości zmiennych.</string>
+    <string name="test_in_tasker">Aby zobaczyć prawdziwe wartości, wybierz „Zapisz w Taskerze” i uruchom zadanie. Tasker uzupełni zmienne dopiero wtedy.</string>
     <string name="send_token_note">Do Send Intent dodaj też token z Ustawień → Dostęp i integracja.</string>
     <string name="compatibility">Inne wersje Essentials</string>
     <string name="portable_explanation">Dodaj do eksportu ustawienia czasu i akcje po przesunięciu. Działają tylko w zgodnych wersjach Nes0x.</string>
@@ -679,7 +679,7 @@
     <string name="warn_expire">Ustaw czas do usunięcia, aby użyć akcji po wygaśnięciu.</string>
     <string name="warn_pages">Dodaj co najmniej dwie strony, aby użyć akcji zmiany strony.</string>
     <string name="warn_input">Wpisz podpowiedź pola tekstowego, aby włączyć wpisywanie.</string>
-    <string name="review_test">Sprawdź przed testem</string>
+    <string name="review_test">Sprawdź przed dodaniem</string>
     <string name="review_json">Nie udało się odczytać danych. Sprawdź format JSON.</string>
     <string name="warn_priority">Własna kolejność zastępuje zwykły priorytet. Usuń ją, aby użyć priorytetu.</string>
     <string name="builder_shape_wide">Szeroka</string>
@@ -718,4 +718,7 @@
     <string name="template_room_climate_json" formatted="false">{\"kind\":\"brief\",\"key\":\"room_climate\",\"title\":\"%room_temp °C\",\"subtitle\":\"Temperatura w pokoju\",\"emoji\":\"🌡️\",\"shape\":\"square\",\"page\":false}</string>
     <string name="template_next_bus_json" formatted="false">{\"kind\":\"brief\",\"key\":\"next_bus\",\"title\":\"%bus_line\",\"subtitle\":\"Najbliższy odjazd\",\"trailing_text\":\"%bus_minutes min\",\"emoji\":\"🚌\",\"shape\":\"wide\",\"page\":false}</string>
     <string name="template_laundry_json" formatted="false">{\"kind\":\"brief\",\"key\":\"laundry_done\",\"title\":\"Pranie gotowe\",\"subtitle\":\"Można rozwiesić\",\"emoji\":\"🧺\",\"shape\":\"wide\",\"exp_buttons\":[{\"label\":\"Gotowe\",\"id\":\"done\",\"actions\":\"remove\"}]}</string>
+    <string name="review_variables_export">W podglądzie widać nazwy zmiennych. Aby zobaczyć prawdziwe wartości, skopiuj ustawienia do Taskera i uruchom zadanie.</string>
+    <string name="review_audio_unavailable">Żeby wypróbować ten dodatek do odtwarzacza, połącz się z wersją Essentials, która go obsługuje.</string>
+    <string name="brief_shape_pair_hint">Jedna kwadratowa karta zajmuje cały wiersz. Aby zobaczyć dwa kwadraty obok siebie, dodaj dwie kwadratowe karty z różnymi ID.</string>
 </resources>

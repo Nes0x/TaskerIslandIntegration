@@ -54,6 +54,8 @@ Brief layout. A lone square is widened when nothing else can share its row. If t
 draws the card, it uses the host's requested dimensions and shape, even if they differ
 from the exported preference. The editor preview shows the chosen shape, not the live layout.
 To verify on a device, send two Brief cards with different keys and `shape: square`.
+If both are wide, open **Island → Brief → Sections → Edit** in Essentials and check the shape
+next to **Tasker Island Integration**. That setting applies to all cards from the add-on.
 For a single card, open its page separately to verify that the page size is unchanged.
 The provider draws controls after the page opens, so automatic collapse can briefly animate.
 Updating content does not count as another tap. Recreating the page can repeat tap and shown
@@ -317,7 +319,9 @@ testing still require valid fields. The component picker explains each type and 
 Field and choice labels are translated; the original API keys and values remain in JSON. The approximate live preview is
 available below the form. The review step shows the final preview, warnings, Tasker events and
 JSON. Sending a test there publishes a real change after confirmation, including replacement,
-eviction or deletion. Use disposable keys for testing. Run variable-based tests in Tasker.
+eviction or deletion. Use disposable keys for testing. In the plugin editor, **Check before adding**
+is above **Save in Tasker** and opens even when you use a variable. This is a read-only preview
+when values are still unknown. Save the action and run the task in Tasker to substitute real values.
 
 Templates fill the editor, not the Tasker profile. Use **Phone battery** with Tasker's built-in
 `%BATT` variable or pair **Square battery card** with **Room temperature** in Brief. Set

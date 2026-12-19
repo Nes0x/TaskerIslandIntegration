@@ -122,6 +122,13 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
                     Text(stringResource(R.string.brief_shape_preview), style = MaterialTheme.typography.labelSmall)
                     BriefCardPreview(configuration)
                 }
+                if (IslandBridge.previewHostInfo?.supportsCardShapes != false) {
+                    Text(
+                        stringResource(R.string.brief_shape_pair_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 if (IslandBridge.previewHostInfo?.supportsCardShapes == false) {
                     Text(
                         stringResource(R.string.brief_shape_unsupported),
