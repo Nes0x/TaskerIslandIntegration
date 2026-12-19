@@ -34,6 +34,24 @@ Leave **Package** as `pl.nes0x.taskerislandintergration`. For Send Intent, leave
 
 </details>
 
+<details>
+<summary>Tasker plugin menus</summary>
+
+<table>
+  <tr>
+    <th>Actions</th>
+    <th>Events</th>
+    <th>States</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/tasker-actions.png" alt="Actions" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/tasker-events.png" alt="Events" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/tasker-states.png" alt="States" width="220"></td>
+  </tr>
+</table>
+
+</details>
+
 ## Requirements and installation
 
 You'll need Android 11 or later and a version of Essentials that supports Island apps. For the steps below, you'll also need Tasker.
