@@ -695,20 +695,20 @@
     <string name="builder_shape_empty_preview">Card title</string>
     <string name="brief_shape_preview">Preview of the selected shape</string>
     <string name="brief_shape_unsupported">Your version of Essentials shows only wide cards and uses its own layout.</string>
-    <string name="template_group_phone">On the island</string>
-    <string name="template_group_brief">In Brief</string>
-    <string name="template_group_other">More ideas</string>
-    <string name="template_intro">A template fills the editor. It does not create a Tasker profile or send anything yet.</string>
+    <string name="template_group_phone">Island</string>
+    <string name="template_group_brief">Brief cards</string>
+    <string name="template_group_other">Other</string>
+    <string name="template_intro">Pick an example to fill the editor. Nothing is sent.</string>
     <string name="template_live_battery">Phone battery</string>
-    <string name="template_live_battery_desc">Shows the current charge each time the task runs.</string>
+    <string name="template_live_battery_desc">Show the battery level when the task runs.</string>
     <string name="template_brief_battery">Square battery card</string>
-    <string name="template_brief_battery_desc">Uses the phone’s battery level. Pair it with a second square to see both in Brief.</string>
+    <string name="template_brief_battery_desc">Show the battery in Brief. Pair with another square card.</string>
     <string name="template_room_climate">Room temperature</string>
-    <string name="template_room_climate_desc" formatted="false">Set %room_temp from a sensor, for example through Home Assistant.</string>
+    <string name="template_room_climate_desc">Show a temperature from your own sensor.</string>
     <string name="template_next_bus">Next departure</string>
-    <string name="template_next_bus_desc" formatted="false">Set %bus_line and %bus_minutes from a timetable or transit API.</string>
+    <string name="template_next_bus_desc">Show a line number and wait time from your timetable.</string>
     <string name="template_laundry">Laundry is done</string>
-    <string name="template_laundry_desc">Send when the washer finishes. The Done button removes the card.</string>
+    <string name="template_laundry_desc">Show when the washer is done. Tap Done to remove it.</string>
     <string name="template_flashlight_desc">Handle a tap in Tasker to toggle the torch.</string>
     <string name="template_timer_desc">Example countdown. Refresh it from a Tasker timer to show real progress.</string>
     <string name="template_low_battery_desc">Use this sample with a low-battery profile.</string>
@@ -752,4 +752,22 @@
         <item quantity="one">%1$d icon</item>
         <item quantity="other">%1$d icons</item>
     </plurals>
+    <string name="template_profiles">Tasker profiles</string>
+    <string name="profile_intro">Choose a profile to save a file for Tasker.</string>
+    <string name="profile_battery">Live battery level</string>
+    <string name="profile_battery_desc">Updates the pill when the battery level changes.</string>
+    <string name="profile_charging">Charging indicator</string>
+    <string name="profile_charging_desc">Appears when you plug in. Disappears when you unplug.</string>
+    <string name="profile_charging_text">Charging</string>
+    <string name="profile_help">How do I import a profile?</string>
+    <string name="profile_import_step">In Tasker, touch and hold the Profiles tab, pick Import, then choose the file.</string>
+    <string name="profile_setup_step">For a file saved without a token, open each Island action and tap “Save in Tasker” in Export. Then enable the profile.</string>
+    <string name="profile_open_tasker">Open Tasker</string>
+    <string name="profile_private_warning">“Only for me” includes your API token so the profile can run after import. Save it on this device, do not share it, and delete the file after importing.</string>
+    <string name="profile_save_private">Only for me</string>
+    <string name="profile_save_shareable">Save without token</string>
+    <string name="profile_private_saved">Private file saved. Import it in Tasker, then delete the file.</string>
+    <string name="profile_private_local_only">Choose a folder on this device for a file with your token.</string>
+    <string name="profile_saved">File saved. Import it in Tasker.</string>
+    <string name="profile_save_failed">Could not save the profile file.</string>
 </resources>

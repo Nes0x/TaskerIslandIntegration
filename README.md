@@ -50,6 +50,8 @@ In either editor, **Check before adding** opens a preview above the main export 
 
 Tap the icon field to search the full Material Rounded catalog or enter your own symbol in **Custom**. The export screen keeps the preview, events, and JSON in separate sections.
 
+The **Tasker profiles** tab in the template picker saves sample battery and charging profiles for [import in Tasker](DOCS.md#sample-tasker-profiles).
+
 ## Screenshots
 
 ### Island in action

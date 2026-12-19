@@ -697,20 +697,20 @@
     <string name="builder_shape_empty_preview">Tytuł karty</string>
     <string name="brief_shape_preview">Podgląd wybranego kształtu</string>
     <string name="brief_shape_unsupported">Ta wersja Essentials pokazuje tylko szerokie karty we własnym układzie.</string>
-    <string name="template_group_phone">Na wyspie</string>
-    <string name="template_group_brief">W Brief</string>
-    <string name="template_group_other">Więcej pomysłów</string>
-    <string name="template_intro">Szablon wypełnia formularz. Nie tworzy profilu Taskera i niczego nie wysyła.</string>
+    <string name="template_group_phone">Wyspa</string>
+    <string name="template_group_brief">Karty Brief</string>
+    <string name="template_group_other">Pozostałe</string>
+    <string name="template_intro">Wybierz przykład, żeby uzupełnić formularz. Niczego jeszcze nie wysyłasz.</string>
     <string name="template_live_battery">Bateria telefonu</string>
-    <string name="template_live_battery_desc">Pokazuje aktualny poziom baterii po uruchomieniu zadania.</string>
+    <string name="template_live_battery_desc">Pokazuje poziom baterii po uruchomieniu zadania.</string>
     <string name="template_brief_battery">Kwadratowa karta baterii</string>
-    <string name="template_brief_battery_desc">Pokazuje baterię telefonu. Wyślij drugą kwadratową kartę, żeby zobaczyć je obok siebie.</string>
+    <string name="template_brief_battery_desc">Pokazuje baterię w Brief. Dodaj drugą kwadratową kartę, by były obok siebie.</string>
     <string name="template_room_climate">Temperatura w pokoju</string>
-    <string name="template_room_climate_desc" formatted="false">Podstaw odczyt z czujnika do %room_temp, np. z Home Assistant.</string>
+    <string name="template_room_climate_desc">Pokazuje temperaturę z Twojego czujnika.</string>
     <string name="template_next_bus">Najbliższy odjazd</string>
-    <string name="template_next_bus_desc" formatted="false">Podstaw numer linii i czas do odjazdu z rozkładu lub API: %bus_line i %bus_minutes.</string>
+    <string name="template_next_bus_desc">Pokazuje numer linii i czas do odjazdu z rozkładu.</string>
     <string name="template_laundry">Pranie gotowe</string>
-    <string name="template_laundry_desc">Wyślij po końcu prania. Przycisk „Gotowe” usuwa kartę.</string>
+    <string name="template_laundry_desc">Pokazuje koniec prania. „Gotowe” usuwa kartę.</string>
     <string name="template_flashlight_desc">W Taskerze przypisz dotknięciu włączanie i wyłączanie latarki.</string>
     <string name="template_timer_desc">Przykładowe odliczanie. Odświeżaj je z minutnika w Taskerze.</string>
     <string name="template_low_battery_desc">Użyj tej pigułki w profilu niskiego poziomu baterii.</string>
@@ -756,4 +756,22 @@
         <item quantity="many">%1$d ikon</item>
         <item quantity="other">%1$d ikon</item>
     </plurals>
+    <string name="template_profiles">Profile Taskera</string>
+    <string name="profile_intro">Wybierz profil, żeby zapisać plik do importu w Taskerze.</string>
+    <string name="profile_battery">Poziom baterii na żywo</string>
+    <string name="profile_battery_desc">Odświeża pigułkę, gdy zmienia się poziom baterii.</string>
+    <string name="profile_charging">Wskaźnik ładowania</string>
+    <string name="profile_charging_desc">Pojawia się po podłączeniu ładowarki i znika po odłączeniu.</string>
+    <string name="profile_charging_text">Ładowanie</string>
+    <string name="profile_help">Jak zaimportować profil?</string>
+    <string name="profile_import_step">W Taskerze przytrzymaj zakładkę „Profile”, wybierz „Importuj” i wskaż plik.</string>
+    <string name="profile_setup_step">Jeśli plik nie ma tokenu, otwórz każdą akcję wyspy i w sekcji „Eksport” stuknij „Zapisz w Taskerze”. Potem włącz profil.</string>
+    <string name="profile_open_tasker">Otwórz Taskera</string>
+    <string name="profile_private_warning">„Tylko dla mnie” zapisuje token API, żeby profil działał od razu po imporcie. Nie udostępniaj pliku i usuń go po imporcie.</string>
+    <string name="profile_save_private">Tylko dla mnie</string>
+    <string name="profile_save_shareable">Zapisz bez tokenu</string>
+    <string name="profile_private_saved">Prywatny plik zapisany. Zaimportuj go w Taskerze, a potem usuń.</string>
+    <string name="profile_private_local_only">Plik z tokenem zapisz w pamięci telefonu.</string>
+    <string name="profile_saved">Plik zapisany. Zaimportuj go w Taskerze.</string>
+    <string name="profile_save_failed">Nie udało się zapisać pliku profilu.</string>
 </resources>

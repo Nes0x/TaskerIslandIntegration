@@ -31,12 +31,14 @@ internal object PluginProtocol {
         "%ti_$name · ${context.getString(variableDescriptions.getValue(name))}"
     }
 
+    internal fun configurationBundle(block: TaskerBlock, configuration: IslandConfiguration) = Bundle().apply {
+        putString(BLOCK, block.name)
+        TaskerPlugin.Setting.setVariableReplaceKeys(this, TaskerFields.write(this, configuration))
+    }
+
     fun createConfigurationIntent(context: Context, block: TaskerBlock, configuration: IslandConfiguration): Intent {
         val configuredValues = if (configuration["token"].isNullOrBlank()) configuration + ("token" to IslandStore.token(context)) else configuration
-        val fields = Bundle().apply {
-            putString(BLOCK, block.name)
-            TaskerPlugin.Setting.setVariableReplaceKeys(this, TaskerFields.write(this, configuredValues))
-        }
+        val fields = configurationBundle(block, configuredValues)
         val query = IslandQueryType.from(configuration).takeIf { block == TaskerBlock.IslandQuery }
         val outputs = when {
             block == TaskerBlock.IslandQuery -> listOfNotNull(query?.output)

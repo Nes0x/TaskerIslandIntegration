@@ -54,6 +54,22 @@ class BuilderUiTest {
         ui.onNode(hasStateDescription("🎵")).assertDoesNotExist()
     }
 
+    @Test fun templateCategoriesSeparateProfilesFromFormExamples() {
+        click("Start with a template")
+        ui.onNodeWithText("Brief cards").assertIsSelected()
+        ui.onNodeWithText("Live battery level").assertDoesNotExist()
+        ui.onNodeWithText("Tasker profiles").performClick().assertIsSelected()
+        ui.onNodeWithText("Square battery card").assertDoesNotExist()
+        ui.onNodeWithText("Live battery level").assertExists()
+        ui.onNodeWithText("Charging indicator").assertExists()
+        ui.onNodeWithText("How do I import a profile?").performScrollTo().performClick()
+        ui.onNodeWithText("open each Island action", substring = true).assertExists()
+        ui.onNodeWithText("Live battery level").performScrollTo().performClick()
+        ui.onNodeWithText("Only for me").assertExists()
+        ui.onNodeWithText("Save without token").assertExists()
+        ui.onNodeWithText("includes your API token", substring = true).assertExists()
+    }
+
     @Test fun templatePickerLoadsTheSquareBriefExample() {
         click("Start with a template")
         click("Square battery card")
