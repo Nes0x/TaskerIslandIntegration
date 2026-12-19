@@ -71,6 +71,20 @@ class BuilderUiTest {
         ui.onNode(hasStateDescription("🎵")).assertDoesNotExist()
     }
 
+    @Test fun headerIconOffersMaterialSearchAndStillAcceptsEmoji() {
+        ui.onNodeWithText("Next: options").performClick()
+        click("View content")
+        click("Header icon")
+        ui.onNodeWithText("Search icons").performTextInput("battery full")
+        ui.onNodeWithContentDescription("Battery full").performClick()
+        ui.onNode(hasStateDescription("Selected icon")).assertExists()
+        click("Header icon")
+        ui.onNodeWithText("Custom").performClick()
+        ui.onNodeWithText("Emoji or Tasker variable").performTextInput("🎵")
+        ui.onNodeWithText("Use").performClick()
+        ui.onNode(hasStateDescription("🎵")).assertExists()
+    }
+
     @Test fun templateCategoriesSeparateProfilesFromFormExamples() {
         click("Start with a template")
         ui.onNodeWithText("Brief cards").assertIsSelected()

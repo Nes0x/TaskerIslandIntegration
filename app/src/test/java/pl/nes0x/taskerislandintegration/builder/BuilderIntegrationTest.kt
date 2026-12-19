@@ -28,6 +28,32 @@ class BuilderIntegrationTest {
         assertEquals(64, assets.getValue(requireNotNull(card.iconId)).width)
     }
 
+    @Test fun headerIconSurvivesTaskerAndASeparatePanelImage() {
+        val glyph = loadMaterialCatalog(context).single { "battery_full" in it.names }
+        val icon = requireNotNull(encodeMaterialGlyph(context, glyph))
+        val draft = BuilderRules("item", mapOf(
+            "key" to "battery",
+            "text" to "Battery",
+            "exp_icon_b64" to icon,
+            "exp_image_b64" to "%panel_image",
+            "exp_pages" to """[{"exp_emoji":"🎵"},{"exp_title":"Details"}]""",
+        ))
+        val bundle = Bundle()
+        val payload = draft.payload()
+        assertTrue(draft.visibleInForm("exp_emoji"))
+        assertFalse(draft.visibleInForm("exp_icon_b64"))
+        TaskerFields.write(bundle, payload)
+        bundle.putString("ti_field_exp_image_b64", icon)
+        val restored = IslandEntries.validateInput(context, TaskerFields.read(bundle))
+        assertEquals(64, decodeEmbeddedImage(restored.getValue("exp_icon_b64"), 64)?.width)
+        assertEquals(icon, restored["exp_image_b64"])
+        assertTrue(restored.hasExpanded())
+        val (emojiPage, inheritedPage) = requireNotNull(restored.expandedPages())
+        assertNull(restored.withPageDetails(emojiPage)["exp_icon_b64"])
+        assertEquals("🎵", restored.withPageDetails(emojiPage)["exp_emoji"])
+        assertEquals(icon, restored.withPageDetails(inheritedPage)["exp_icon_b64"])
+    }
+
     @Test fun materialCatalogShowsEveryGlyphOnceAndSearchesAliasesAndPolishTerms() {
         val catalog = loadMaterialCatalog(context)
         assertEquals(2_149, catalog.size)

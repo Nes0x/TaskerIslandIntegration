@@ -281,7 +281,7 @@ internal fun BuilderState.warnings(context: Context, allowOpen: Boolean, rules: 
     }
     if (payload.stringValue("exp_pages").isNotBlank() && "exp_pages" !in dynamic && payload.expandedPages() == null)
         warnings += context.getString(R.string.inline_exp_pages_requires_a_json_li_2f076d5e)
-    listOf("icon_b64", "line_icon_b64", "trailing_icon_b64", "exp_image_b64").forEach { fieldName ->
+    listOf("icon_b64", "line_icon_b64", "trailing_icon_b64", "exp_icon_b64", "exp_image_b64").forEach { fieldName ->
         if ((payload[fieldName] ?: "").length > 300_000) warnings += context.getString(R.string.inline_1_s_large_base64_data_reduce_793674a4, fieldLabel(fieldName))
     }
     if (payload.booleanValue("dismissible") && "remove" !in Gestures.tokens(payload.stringValue("on_dismiss"), allowOpen)) {

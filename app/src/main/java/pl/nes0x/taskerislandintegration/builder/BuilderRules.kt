@@ -13,7 +13,7 @@ internal fun String.dynamic() = taskerVariable.containsMatchIn(this)
 internal val surfaceFields = setOf("expanded_tap", "input_action", "input_clear", "on_shown", "on_hidden",
     "on_page", "expanded_timeout_s", "on_timeout", "expand", "page_header", "page_height", "brief_tap")
 private val cardContentFields = setOf(
-    "exp_emoji", "exp_title", "exp_body", "exp_image_b64", "exp_progress", "exp_progress_label",
+    "exp_emoji", "exp_icon_b64", "exp_title", "exp_body", "exp_image_b64", "exp_progress", "exp_progress_label",
     "exp_bg", "exp_text_color",
 )
 internal fun surfaceField(key: String) = key.startsWith("exp_") || key in surfaceFields

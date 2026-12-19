@@ -18,7 +18,12 @@ fun IslandConfiguration.integerOrNull(fieldName: String): Int? = this[fieldName]
 
 fun IslandConfiguration.hasExpanded(): Boolean = booleanValue("expanded") || keys.any { it.startsWith("exp_") && it != "exp_scrollable" }
 
-internal val pageFields = setOf("exp_emoji", "exp_title", "exp_body", "exp_progress", "exp_progress_label", "exp_rows", "exp_image_b64")
+internal val pageFields = setOf("exp_emoji", "exp_icon_b64", "exp_title", "exp_body", "exp_progress", "exp_progress_label", "exp_rows", "exp_image_b64")
+
+internal fun IslandConfiguration.withPageDetails(page: IslandConfiguration): IslandConfiguration {
+    val inherited = if ("exp_emoji" in page || "exp_icon_b64" in page) this - setOf("exp_emoji", "exp_icon_b64") else this
+    return inherited + page
+}
 
 /** Content overrides for tap-based pages in an expanded remote surface. */
 internal fun IslandConfiguration.expandedPages(): List<IslandConfiguration>? = parseArray("exp_pages") { array ->
