@@ -130,4 +130,9 @@ class BriefConfigurationTest {
             Gestures.tokens(" NONE, expand:MyTimer + IGNORE + EXPAND:mytimer, expand:MyTimer, open_app + tasker ", allowOpen = false),
         )
     }
+
+    @Test
+    fun emptySeparatorsDoNotChangeAuthorizedGestureActions() {
+        assertEquals(listOf("callback", "open_app", "ignore"), Gestures.tokens("Tasker, +,open,OPEN_APP,+ NONE", allowOpen = true))
+    }
 }
