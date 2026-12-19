@@ -183,10 +183,10 @@ class BuilderRulesTest {
     }
 
     @Test fun templatesSurviveRepeatedImports() {
-        for ((nameResource,jsonResource) in PRESETS) {
-            val name = context.getString(nameResource)
+        for (template in templateGroups.flatMap { it.templates }) {
+            val name = context.getString(template.title)
             val builderState = BuilderState()
-            val json = context.getString(jsonResource)
+            val json = context.getString(template.json)
             assertTrue(name, json.trimStart().startsWith("{"))
             try {
                 builderState.importJson(context, json)

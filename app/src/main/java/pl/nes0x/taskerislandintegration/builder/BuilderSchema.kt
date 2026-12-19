@@ -1,4 +1,6 @@
 package pl.nes0x.taskerislandintegration
+
+import com.sameerasw.island.sdk.IslandCardShape
 /**
  * Kreator JSON-a dla Taskera. Wszystko, co kreator wie o polach, jest w tablicy GROUPS poniżej
  * (to ten sam zestaw co w DOCS.md). Wynik to `json:{...}` w jednej linii, gotowy do wklejenia
@@ -104,7 +106,7 @@ internal val GROUPS: List<BuilderGroup> = listOf(
     BuilderGroup(R.string.inline_brief_row_appearance_97c7870d, setOf("brief"), false, listOf(
         BuilderField("emoji", R.string.inline_emoji_icon_85c7ffb2, BuilderFieldType.TEXT, R.string.inline_emoji_on_the_left_of_the_car_1ad4f821),
         BuilderField("icon_b64", R.string.inline_custom_icon_base64_9c5da66f, BuilderFieldType.MULTI, R.string.inline_paste_a_base64_encoded_png_t_6ae16077),
-        BuilderField("shape", R.string.inline_card_shape_sdk, BuilderFieldType.CHOICE, R.string.inline_card_shape_help_sdk, listOf("wide", "square")),
+        BuilderField("shape", R.string.inline_card_shape_sdk, BuilderFieldType.CHOICE, R.string.inline_card_shape_help_sdk, listOf(IslandCardShape.WIDE, IslandCardShape.SQUARE)),
         BuilderField("draws_content", R.string.inline_draw_card_content, BuilderFieldType.BOOL, R.string.inline_draw_card_content_help),
         BuilderField("trailing_text", R.string.inline_right_side_text_f1472daa, BuilderFieldType.TEXT, R.string.inline_right_text_up_to_16_characte_3c36940f),
         BuilderField("trailing_emoji", R.string.inline_right_side_emoji_icon_5a0b52f8, BuilderFieldType.TEXT, R.string.inline_right_icon_9b3054f4),
@@ -184,21 +186,6 @@ internal val GROUPS: List<BuilderGroup> = listOf(
     BuilderGroup(R.string.inline_option_expiry_5fe7e813, setOf("option"), false, listOf(
         gesture("on_expire", R.string.inline_on_expiry_60b5362b, R.string.inline_choose_an_action_when_the_sw_86b8114e),
     )),
-)
-
-internal val PRESETS: List<Pair<Int, Int>> = listOf(
-    R.string.inline_flashlight_70396801 to R.string.preset_flashlight,
-    R.string.inline_remove_flashlight_6aa7b454 to R.string.preset_remove_flashlight,
-    R.string.inline_battery_c7c51a33 to R.string.inline_key_bateria_emoji_text_15_to_ca465857,
-    R.string.inline_timer_077434ef to R.string.inline_key_pizza_emoji_text_12_00_l_9277fa38,
-    R.string.inline_stream_1a753dd5 to R.string.inline_key_stream_emoji_exp_emoji_e_2d7cd996,
-    R.string.inline_note_04cdd747 to R.string.inline_key_notatka_emoji_text_note_df08918e,
-    R.string.inline_brief_buttons_ecea4a88 to R.string.inline_kind_brief_key_dzis_title_to_3306e037,
-    R.string.inline_brief_tap_and_collapse_4714b95d to R.string.inline_kind_brief_key_swiatlo_title_b1060427,
-    R.string.inline_attachment_62ed0464 to R.string.inline_kind_attach_key_tekst_match_0c572898,
-    R.string.inline_brief_pages_1142ee3d to R.string.inline_kind_brief_key_plan_title_da_a6600a73,
-    R.string.inline_batch_pill_and_brief_d2d72390 to R.string.inline_action_batch_entries_key_sta_c182c240,
-    R.string.inline_option_16dc3084 to R.string.inline_kind_option_key_ciche_title_06bca2c9,
 )
 
 internal fun modeLabelResource(mode: String): Int? = MODES.firstOrNull { it.first == mode }?.second

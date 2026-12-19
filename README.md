@@ -38,11 +38,13 @@ You'll need Android 11 or later and a version of Essentials that supports Island
 
 ### Quick start: show your battery level
 
-1. In Tasker, create a task and add **Plugin → TaskerIslandIntegration → Island action (recommended)**.
+1. In Tasker, create a task and add **Plugin → TaskerIslandIntegration → Island action**.
 2. Open the action's settings with the pencil icon and choose **Pill**. Set **Item ID** to `battery` and enter `%BATT%` as the text.
 3. Go to **Next: options → Next: export → Save in Tasker** and run the task. Run it again to refresh the same pill. Tasker fills in `%BATT%` when the task runs.
 
-To make it interactive, set the pill's tap action to **Send event**. Then create a Tasker profile with **Island event (recommended)**, select **Tap** and filter it to the pill with ID `battery`. Link any task you want to run on tap. [More about events and filters](DOCS.md#tasker-plugin).
+To make it interactive, set the pill's tap action to **Send event**. Then create a Tasker profile with **Island event**, select **Tap** and filter it to the pill with ID `battery`. Link any task you want to run on tap. [More about events and filters](DOCS.md#tasker-plugin).
+
+Choose **Start with a template** in the editor for a ready-to-edit example. Phone battery uses a built-in Tasker variable. Room temperature and the next departure use data supplied by your own profile. [How Brief card shapes work](DOCS.md#brief-cards).
 
 ## Screenshots
 

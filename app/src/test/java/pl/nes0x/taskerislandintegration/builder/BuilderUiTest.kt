@@ -39,6 +39,18 @@ class BuilderUiTest {
         ui.onNodeWithText("Buttons").assertDoesNotExist()
     }
 
+    @Test fun templatePickerLoadsTheSquareBriefExample() {
+        click("Start with a template")
+        click("Square battery card")
+        ui.onNodeWithText("%BATT%").assertExists()
+        ui.onNodeWithText("Next: options").performClick()
+        click("Brief card appearance")
+        ui.onNodeWithText("Square").performScrollTo().assertIsSelected()
+        click("Wide")
+        ui.onNodeWithText("Wide").assertIsSelected()
+        ui.onNodeWithText("Preview of the selected shape").assertExists()
+    }
+
     @Test fun libraryReopensAfterSavingAndRecreatingEditor() {
         click("More ways to start")
         click("Library")

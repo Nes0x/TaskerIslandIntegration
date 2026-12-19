@@ -116,6 +116,20 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
             }) { selection ->
                 builderState.setField(field.key, selection)
             }
+            if (field.key == "shape") {
+                val configuration = rules.payload()
+                if (fieldValue.isNotBlank() && !fieldValue.dynamic() && fieldValue != "%") {
+                    Text(stringResource(R.string.brief_shape_preview), style = MaterialTheme.typography.labelSmall)
+                    BriefCardPreview(configuration)
+                }
+                if (IslandBridge.previewHostInfo?.supportsCardShapes == false) {
+                    Text(
+                        stringResource(R.string.brief_shape_unsupported),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
             if (field.key == "action") commandDescription(fieldValue)?.let {
                 Text(stringResource(it), style = MaterialTheme.typography.bodySmall)
             }

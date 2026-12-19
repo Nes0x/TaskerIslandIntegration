@@ -7,8 +7,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import com.sameerasw.island.sdk.IslandCardShape
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -23,7 +26,6 @@ private fun PreviewIcon(configuration: IslandConfiguration, prefix: String = "")
 internal fun ComponentPreview(mode: String, configuration: IslandConfiguration, includeSurface: Boolean) {
     if (mode == "action") return
     if (!includeSurface) Text(stringResource(R.string.preview_approximate), style = MaterialTheme.typography.labelSmall)
-    val title = configuration.stringValue("title").ifBlank { configuration.stringValue("text") }
     Card {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when (mode) {
@@ -49,24 +51,75 @@ internal fun ComponentPreview(mode: String, configuration: IslandConfiguration, 
                     }
                 }
                 "option" -> Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(title.ifBlank { IslandEntries.targetKey(configuration) }, Modifier.weight(1f))
+                    Text(configuration.stringValue("title").ifBlank { configuration.stringValue("text") }
+                        .ifBlank { IslandEntries.targetKey(configuration) }, Modifier.weight(1f))
                     Switch(configuration.booleanValue("checked"), null)
                 }
-                "brief" -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PreviewIcon(configuration)
-                    Column(Modifier.weight(1f)) { Text(title); Text(configuration.stringValue("subtitle")) }
-                    PreviewIcon(configuration, "trailing_")
-                    Text(configuration.stringValue("trailing_text"))
-                }
+                "brief" -> BriefCardPreview(configuration)
                 "attach" -> Text("♫ " + configuration.stringValue("match_title"))
             }
             val rules = BuilderRules(mode, configuration)
-            if (includeSurface && rules.cardSurface) {
-                SurfaceBody(configuration.surfaceKey("card"), "card", configuration, IslandBridge.previewHostInfo)
-            }
             if (includeSurface && rules.surface) {
                 SurfaceBody(configuration.surfaceKey(mode), mode, configuration, IslandBridge.previewHostInfo) { _, _, _, _ -> }
             }
         }
+    }
+}
+
+@Composable
+internal fun BriefCardPreview(configuration: IslandConfiguration) {
+    val host = IslandBridge.previewHostInfo
+    val isSquare = briefCardShape(configuration.stringValue("shape")) == IslandCardShape.SQUARE
+    val title = configuration.stringValue("title").ifBlank { configuration.stringValue("text") }
+    val shape = if (isSquare) Modifier.widthIn(max = 144.dp).fillMaxWidth().aspectRatio(1f)
+        else Modifier.fillMaxWidth().heightIn(min = 64.dp)
+    val drawn = configuration.booleanValue("draws_content")
+    Surface(
+        modifier = if (!isSquare && drawn) shape.height(80.dp) else shape,
+        shape = MaterialTheme.shapes.large,
+        color = if (drawn) {
+            if (host?.darkTheme == false) Color.White else Color.Black
+        } else MaterialTheme.colorScheme.surfaceContainerHighest,
+    ) {
+        if (drawn) {
+            SurfaceBody(configuration.surfaceKey("card"), "card", configuration, host)
+        } else if (isSquare) {
+            Column(
+                Modifier.padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                PreviewIcon(configuration)
+                BriefPreviewText(title, configuration.stringValue("subtitle"))
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    PreviewIcon(configuration, "trailing_")
+                    Text(configuration.stringValue("trailing_text"), style = MaterialTheme.typography.labelSmall)
+                }
+            }
+        } else {
+            Row(
+                Modifier.padding(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                PreviewIcon(configuration)
+                Column(Modifier.weight(1f)) { BriefPreviewText(title, configuration.stringValue("subtitle")) }
+                PreviewIcon(configuration, "trailing_")
+                Text(configuration.stringValue("trailing_text"), style = MaterialTheme.typography.labelSmall)
+            }
+        }
+    }
+}
+
+@Composable
+private fun BriefPreviewText(title: String, subtitle: String) {
+    Text(
+        title.ifBlank { stringResource(R.string.builder_shape_empty_preview) },
+        style = MaterialTheme.typography.titleSmall,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
+    if (subtitle.isNotBlank()) {
+        Text(subtitle, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }

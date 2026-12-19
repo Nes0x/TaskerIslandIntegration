@@ -38,7 +38,7 @@ legacy global broadcast, so any app can also read authentic callback extras incl
 | `title`, `text`, `subtitle` | Title up to 32 characters, falling back to text. Subtitle up to 120 characters |
 | `emoji`, `icon_b64`, `tone` | Left icon. Base64 overrides emoji. Tint with `accent`, `alert` or `none` |
 | `trailing_text`, `trailing_emoji`, `trailing_icon_b64`, `trailing_tone` | Right text up to 16 characters, optional icon and tint |
-| `shape` | `wide` (default) or `square`. Older hosts display a wide card |
+| `shape` | Preferred shape in Brief: `wide` (default) or `square`. This does not resize the page opened by a tap |
 | `draws_content` | Defaults to false. On a compatible host, Tasker renders the card using `exp_title`, `exp_body`, `exp_emoji`, `exp_image_b64`, `exp_progress` and related colors |
 | `card_tap` | Optional action that replaces opening the page on card tap. `callback` emits `%gesture=card_tap`; a handled action collapses the expanded island |
 | `page` | Defaults to true. False hides the page; `card_tap` can still handle taps |
@@ -49,7 +49,12 @@ legacy global broadcast, so any app can also read authentic callback extras incl
 
 Essentials draws the card row by default. `shape`, `draws_content` and `card_tap` require the
 host's `supportsCardShapes` capability. Older hosts safely receive the original wide template
-and retain the existing page-open behavior.
+and retain the existing page-open behavior. On a compatible host, the shape can still be overridden by Essentials'
+Brief layout. A lone square is widened when nothing else can share its row. If the add-on
+draws the card, it uses the host's requested dimensions and shape, even if they differ
+from the exported preference. The editor preview shows the chosen shape, not the live layout.
+To verify on a device, send two Brief cards with different keys and `shape: square`.
+For a single card, open its page separately to verify that the page size is unchanged.
 The provider draws controls after the page opens, so automatic collapse can briefly animate.
 Updating content does not count as another tap. Recreating the page can repeat tap and shown
 events. Existing cards using on_shown retain their default behavior.
@@ -232,9 +237,9 @@ The tested host does not propagate light and dark mode changes in HostInfo.
 
 ## Tasker plugin
 
-Use **Island action (recommended)** to create or update a pill, Brief card, audio attachment or switch, or choose Command to control existing entries. Use **Get information (recommended)** to query installation, connection, version, fork identity, active entry or active entry keys. **Custom JSON** and the four profile states remain separate.
+Use **Island action** to create or update a pill, Brief card, audio attachment or switch, or choose Command to control existing entries. Use **Get information** to query installation, connection, version, fork identity, active entry or active entry keys. **Custom JSON** and the four profile states remain separate.
 
-In **Profile → Event → Plugin → TaskerIslandIntegration → Island event (recommended)** choose an event type. Open **Filters** for optional exact matches by item type, item ID and button or switch ID. A blank field matches any value. Existing filters remain editable if you change the event. **Task variables → ?** lists the six outputs. The event type selector matches one event, or all forwarded events if Any event is selected. Event delivery depends on the configured actions and host support.
+In **Profile → Event → Plugin → TaskerIslandIntegration → Island event** choose an event type. Open **Filters** for optional exact matches by item type, item ID and button or switch ID. A blank field matches any value. Existing filters remain editable if you change the event. **Task variables → ?** lists the six outputs. The event type selector matches one event, or all forwarded events if Any event is selected. Event delivery depends on the configured actions and host support.
 
 | Event in Tasker | Gesture value | Meaning |
 | --- | --- | --- |
@@ -313,6 +318,12 @@ Field and choice labels are translated; the original API keys and values remain 
 available below the form. The review step shows the final preview, warnings, Tasker events and
 JSON. Sending a test there publishes a real change after confirmation, including replacement,
 eviction or deletion. Use disposable keys for testing. Run variable-based tests in Tasker.
+
+Templates fill the editor, not the Tasker profile. Use **Phone battery** with Tasker's built-in
+`%BATT` variable or pair **Square battery card** with **Room temperature** in Brief. Set
+`%room_temp` from your own sensor first. **Next departure** expects `%bus_line` and
+`%bus_minutes` from a timetable or API. Run **Laundry is done** from a washer notification
+or a home automation; its Done button removes the card.
 
 **Library** stores independent local copies of the active configuration. Enter a name, then
 choose **Save as new**. To revise one, open it, edit it and choose **Update**. The name field

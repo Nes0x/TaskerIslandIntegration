@@ -38,11 +38,13 @@ Potrzebujesz Androida 11 lub nowszego i wersji Essentials, która obsługuje apl
 
 ### Szybki start: wyświetl poziom baterii
 
-1. W Taskerze utwórz zadanie i dodaj akcję **Plugin → TaskerIslandIntegration → Akcja wyspy (zalecana)**.
+1. W Taskerze utwórz zadanie i dodaj akcję **Plugin → TaskerIslandIntegration → Akcja wyspy**.
 2. Otwórz ustawienia akcji ikoną ołówka i wybierz **Pigułka**. Jako **ID elementu** wpisz `battery`, a jako tekst `%BATT%`.
 3. Wybierz **Dalej: opcje → Dalej: eksport → Zapisz w Taskerze** i uruchom zadanie. Kolejne uruchomienie odświeży tę samą pigułkę. To Tasker podstawi poziom baterii w miejsce `%BATT%`.
 
-Chcesz, żeby pigułka reagowała na dotknięcie? Ustaw jej akcję dotknięcia na **Wyślij zdarzenie**. W Taskerze dodaj profil **Zdarzenie wyspy (zalecane)**, wybierz **Dotknięcie elementu**, a w **Filtrach** wskaż pigułkę o ID `battery`. Do profilu podepnij zadanie, które chcesz uruchamiać. [Więcej o zdarzeniach i filtrach (EN)](DOCS.md#tasker-plugin).
+Chcesz, żeby pigułka reagowała na dotknięcie? Ustaw jej akcję dotknięcia na **Wyślij zdarzenie**. W Taskerze dodaj profil **Zdarzenie wyspy**, wybierz **Dotknięcie elementu**, a w **Filtrach** wskaż pigułkę o ID `battery`. Do profilu podepnij zadanie, które chcesz uruchamiać. [Więcej o zdarzeniach i filtrach (EN)](DOCS.md#tasker-plugin).
+
+W kreatorze wybierz **Zacznij od szablonu**, żeby wczytać przykład. Bateria telefonu działa z wbudowaną zmienną Taskera. Temperatura w pokoju i najbliższy odjazd potrzebują danych z Twojego profilu. [Jak działają kształty kart Brief (EN)](DOCS.md#brief-cards).
 
 ## Zrzuty ekranu
 

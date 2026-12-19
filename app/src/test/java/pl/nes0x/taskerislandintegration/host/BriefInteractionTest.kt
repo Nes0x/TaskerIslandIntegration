@@ -321,13 +321,20 @@ class BriefInteractionTest {
         assertTrue(published?.briefCards?.single()?.drawsContent == true)
         assertEquals("card_tap:desk", published?.briefCards?.single()?.onTap?.target)
         assertEquals("card", IslandBridge.surfaceConfiguration("card.square.desk")?.first)
-        assertNull(IslandBridge.surfaceConfiguration("card.wide.desk"))
+        // The host may use its own shape or widen a lone square. Both valid surface keys must draw.
+        assertEquals("card", IslandBridge.surfaceConfiguration("card.wide.desk")?.first)
+        assertNull(IslandBridge.surfaceConfiguration("card.circle.desk"))
+        assertNull(IslandBridge.surfaceConfiguration("card.square.missing"))
         assertNull(IslandBridge.surfaceConfiguration(surfaceKey))
         IslandBridge.dispatch(application, "card_tap", "desk")
         shadowOf(Looper.getMainLooper()).idle()
         val callback = callbacks().single()
         assertEquals("brief", callback.getStringExtra("kind"))
         assertEquals("card_tap", callback.getStringExtra("gesture"))
+
+        send("""{"kind":"brief","key":"desk","merge":true,"shape":"wide"}""")
+        assertEquals("wide", published?.briefCards?.single()?.shape)
+        assertEquals("card", IslandBridge.surfaceConfiguration("card.square.desk")?.first)
 
         IslandBridge.updateHostInfo(HostInfo(ESSENTIALS, supportsAttachments = true))
         shadowOf(Looper.getMainLooper()).idle()

@@ -135,10 +135,7 @@ object HostPayloadFactory {
         allowOpen: Boolean = false,
     ): BriefCardPayload {
         val entryKey = configuration.stringValue("key").take(40)
-        val shape = configuration.stringValue("shape").lowercase()
-            .takeIf { it == IslandCardShape.WIDE || it == IslandCardShape.SQUARE }
-            .takeIf { supportsCardShapes }
-            ?: IslandCardShape.WIDE
+        val shape = if (supportsCardShapes) briefCardShape(configuration.stringValue("shape")) else IslandCardShape.WIDE
         return BriefCardPayload(
             key = entryKey,
             // host i tak przycina tytuł karty do 32 znaków, a tekst z prawej do 16
