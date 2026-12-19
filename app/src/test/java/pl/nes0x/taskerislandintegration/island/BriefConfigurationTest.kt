@@ -135,4 +135,9 @@ class BriefConfigurationTest {
     fun emptySeparatorsDoNotChangeAuthorizedGestureActions() {
         assertEquals(listOf("callback", "open_app", "ignore"), Gestures.tokens("Tasker, +,open,OPEN_APP,+ NONE", allowOpen = true))
     }
+
+    @Test
+    fun blankGestureListDoesNotAddAnyActions() {
+        assertTrue(Gestures.tokens(" , + ", allowOpen = true).isEmpty())
+    }
 }
