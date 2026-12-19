@@ -1,13 +1,20 @@
 package pl.nes0x.taskerislandintegration
 
 import android.app.Activity
+import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.core.view.WindowCompat
 
 enum class AppTheme(@androidx.annotation.StringRes val label: Int) {
@@ -16,9 +23,29 @@ enum class AppTheme(@androidx.annotation.StringRes val label: Int) {
     DARK(R.string.theme_dark);
 }
 
+internal enum class AppPalette(
+    @androidx.annotation.StringRes val label: Int,
+    val swatch: Color,
+    val hue: Float = 0f,
+    val saturationScale: Float = 1f,
+) {
+    FOREST(R.string.palette_forest, Color(0xFF54876A)),
+    OCEAN(R.string.palette_ocean, Color(0xFF477CB9), 214f),
+    LAVENDER(R.string.palette_lavender, Color(0xFF8968B5), 269f),
+    ROSE(R.string.palette_rose, Color(0xFFBA6689), 334f),
+    GRAPHITE(R.string.palette_graphite, Color(0xFF787878), saturationScale = 0f),
+    SYSTEM(R.string.palette_system, Color.Unspecified);
+
+    val isAvailable: Boolean get() = this != SYSTEM || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+}
+
 // The app and Tasker plugin share their appearance; configured island colors remain independent.
 @Composable
-internal fun Activity.IslandTheme(theme: AppTheme, content: @Composable () -> Unit) {
+internal fun Activity.IslandTheme(
+    theme: AppTheme,
+    palette: AppPalette = IslandStore.palette(this),
+    content: @Composable () -> Unit,
+) {
     val dark = when (theme) {
         AppTheme.SYSTEM -> isSystemInDarkTheme()
         AppTheme.LIGHT -> false
@@ -30,7 +57,10 @@ internal fun Activity.IslandTheme(theme: AppTheme, content: @Composable () -> Un
             isAppearanceLightNavigationBars = !dark
         }
     }
-    MaterialTheme(colorScheme = if (dark) forestDarkColors else forestLightColors, content = content)
+    val colors = if (palette == AppPalette.SYSTEM && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        if (dark) dynamicDarkColorScheme(this) else dynamicLightColorScheme(this)
+    } else remember(palette, dark) { appPaletteColors(palette, dark) }
+    MaterialTheme(colorScheme = colors, content = content)
 }
 
 private val forestDarkColors = darkColorScheme(
@@ -96,3 +126,45 @@ private val forestLightColors = lightColorScheme(
     inversePrimary = Color(0xFFA3DDB2),
     surfaceTint = Color(0xFF28613B),
 )
+
+internal fun appPaletteColors(palette: AppPalette, dark: Boolean): ColorScheme {
+    val base = if (dark) forestDarkColors else forestLightColors
+    if (palette == AppPalette.FOREST || palette == AppPalette.SYSTEM) return base
+
+    fun tone(color: Color): Color {
+        val high = maxOf(color.red, color.green, color.blue)
+        val low = minOf(color.red, color.green, color.blue)
+        if (high == low) return color
+        val initial = Color.hsv(palette.hue, (high - low) / high * palette.saturationScale, high)
+        val target = color.luminance()
+        val towards = if (initial.luminance() < target) Color.White else Color.Black
+        // Match the source's luminance so text and containers keep their contrast.
+        var lower = 0f
+        var upper = 1f
+        repeat(13) {
+            val mid = (lower + upper) / 2f
+            val luma = lerp(initial, towards, mid).luminance()
+            if ((towards == Color.White && luma < target) || (towards == Color.Black && luma > target)) lower = mid
+            else upper = mid
+        }
+        return lerp(initial, towards, (lower + upper) / 2f)
+    }
+
+    return base.copy(
+        primary = tone(base.primary), onPrimary = tone(base.onPrimary),
+        primaryContainer = tone(base.primaryContainer), onPrimaryContainer = tone(base.onPrimaryContainer),
+        secondary = tone(base.secondary), onSecondary = tone(base.onSecondary),
+        secondaryContainer = tone(base.secondaryContainer), onSecondaryContainer = tone(base.onSecondaryContainer),
+        tertiary = tone(base.tertiary), onTertiary = tone(base.onTertiary),
+        tertiaryContainer = tone(base.tertiaryContainer), onTertiaryContainer = tone(base.onTertiaryContainer),
+        background = tone(base.background), onBackground = tone(base.onBackground),
+        surface = tone(base.surface), onSurface = tone(base.onSurface),
+        surfaceVariant = tone(base.surfaceVariant), onSurfaceVariant = tone(base.onSurfaceVariant),
+        surfaceBright = tone(base.surfaceBright), surfaceDim = tone(base.surfaceDim),
+        surfaceContainerLowest = tone(base.surfaceContainerLowest), surfaceContainerLow = tone(base.surfaceContainerLow),
+        surfaceContainer = tone(base.surfaceContainer), surfaceContainerHigh = tone(base.surfaceContainerHigh),
+        surfaceContainerHighest = tone(base.surfaceContainerHighest), surfaceTint = tone(base.surfaceTint),
+        inverseSurface = tone(base.inverseSurface), inverseOnSurface = tone(base.inverseOnSurface),
+        inversePrimary = tone(base.inversePrimary), outline = tone(base.outline), outlineVariant = tone(base.outlineVariant),
+    )
+}

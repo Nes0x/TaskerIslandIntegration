@@ -56,6 +56,17 @@ class EnglishUiTest {
         composeRule.onNodeWithText("API token").assertExists()
     }
 
+    @Test fun paletteAndLightModeAreSavedSeparately() {
+        composeRule.onNodeWithText("Settings").performClick()
+        composeRule.onNodeWithText("Appearance").performClick()
+        composeRule.onNodeWithText("Ocean").performScrollTo().performClick()
+        composeRule.onNodeWithText("Light").performScrollTo().performClick()
+        composeRule.runOnIdle {
+            assertEquals(AppPalette.OCEAN, IslandStore.palette(composeRule.activity))
+            assertEquals(AppTheme.LIGHT, IslandStore.theme(composeRule.activity))
+        }
+    }
+
     @Test
     fun englishBriefTemplate() {
         composeRule.onNodeWithText("Open builder").performClick()

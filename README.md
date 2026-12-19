@@ -127,6 +127,9 @@ You can keep a compatible version of the original Essentials for basic use. Audi
 
 Check for new versions in **Settings → Updates**. Background checks are optional.
 
+
+Choose the app’s color scheme under **Settings → Appearance**, independently of light or dark mode. Color fields in the editor also offer a palette without removing hexadecimal input or Tasker variables.
+
 ## About this project
 
 I built this for myself while learning to work with Codex and GitHub Copilot. I put it on GitHub in case it saves someone else the same work. If something doesn't work, [open an issue](https://github.com/Nes0x/TaskerIslandIntegration/issues) and tell me what you tried.

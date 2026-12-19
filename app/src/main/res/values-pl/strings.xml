@@ -78,6 +78,17 @@
     <string name="main_about">O aplikacji</string>
     <string name="main_about_summary">Licencje i kod źródłowy</string>
     <string name="main_back_to_settings">Wstecz do ustawień</string>
+    <string name="appearance_palette">Kolorystyka</string>
+    <string name="palette_forest">Leśna</string>
+    <string name="palette_ocean">Ocean</string>
+    <string name="palette_lavender">Lawenda</string>
+    <string name="palette_rose">Róż</string>
+    <string name="palette_graphite">Grafit</string>
+    <string name="palette_system">Kolory systemu</string>
+    <string name="choose_form_color_for">Wybierz kolor: %1$s</string>
+    <string name="form_color_default">Domyślny</string>
+    <string name="form_color_host">Tło Essentials</string>
+    <string name="form_color_transparent">Przezroczyste</string>
     <string name="main_app_theme">Motyw aplikacji</string>
     <string name="main_api_token">Token API</string>
     <string name="main_api_token_description">Wtyczka Taskera dodaje token automatycznie. W Send Intent dodaj go ręcznie. Zmiana tokenu unieważnia zapisane akcje.</string>

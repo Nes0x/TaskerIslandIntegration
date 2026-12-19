@@ -219,4 +219,14 @@ class BuilderUiTest {
         ui.onNodeWithText("Basics · Card title · Use no more than 32 characters.").assertExists()
         ui.onNodeWithText("Save in Tasker").assertIsNotEnabled()
     }
+    @Test fun colorPickerFillsTheFieldWithoutRemovingManualInput() {
+        ui.onNodeWithText("Options").performClick()
+        click("Appearance and size")
+        ui.onNodeWithContentDescription("Choose color for View background color").performScrollTo().performClick()
+        ui.onNodeWithContentDescription("#1E88E5").performScrollTo().performClick()
+        ui.onNodeWithText("#1E88E5").assertExists()
+        ui.onNode(hasText("View background color") and hasSetTextAction()).performTextReplacement("%selected_color")
+        ui.onNodeWithText("%selected_color").assertExists()
+    }
+
 }

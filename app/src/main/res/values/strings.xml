@@ -78,6 +78,17 @@
     <string name="main_about">About</string>
     <string name="main_about_summary">Licenses and source</string>
     <string name="main_back_to_settings">Back to settings</string>
+    <string name="appearance_palette">Color scheme</string>
+    <string name="palette_forest">Forest</string>
+    <string name="palette_ocean">Ocean</string>
+    <string name="palette_lavender">Lavender</string>
+    <string name="palette_rose">Rose</string>
+    <string name="palette_graphite">Graphite</string>
+    <string name="palette_system">System colors</string>
+    <string name="choose_form_color_for">Choose color for %1$s</string>
+    <string name="form_color_default">Default</string>
+    <string name="form_color_host">Essentials background</string>
+    <string name="form_color_transparent">Transparent</string>
     <string name="main_app_theme">App theme</string>
     <string name="main_api_token">API token</string>
     <string name="main_api_token_description">Tasker adds the token automatically. For Send Intent, add it yourself. Changing it invalidates saved actions.</string>

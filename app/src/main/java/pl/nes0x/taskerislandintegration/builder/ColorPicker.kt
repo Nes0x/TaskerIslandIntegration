@@ -1,0 +1,111 @@
+package pl.nes0x.taskerislandintegration
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+
+private val formColorSwatches = listOf(
+    "#FFFFFF", "#E0E0E0", "#9E9E9E", "#455A64", "#212121", "#000000",
+    "#EF9A9A", "#E53935", "#AD1457", "#EC407A", "#7E57C2", "#512DA8",
+    "#90CAF9", "#1E88E5", "#283593", "#26C6DA", "#00838F", "#00897B",
+    "#A5D6A7", "#43A047", "#33691E", "#FDD835", "#FB8C00", "#795548",
+)
+
+@Composable
+internal fun FormColorButton(
+    label: String,
+    value: String,
+    backgroundField: Boolean,
+    onChoose: (String) -> Unit,
+) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    val current = colorOf(value)
+    val description = stringResource(R.string.choose_form_color_for, label)
+    IconButton(onClick = { open = true }, modifier = Modifier.semantics { contentDescription = description }) {
+        if (current != null) {
+            Surface(
+                modifier = Modifier.size(20.dp),
+                color = current, shape = CircleShape,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                content = {},
+            )
+        } else {
+            BuilderIcon("appearance", Modifier.size(20.dp))
+        }
+    }
+    if (open) FormColorDialog(
+        title = label, value = value, backgroundField = backgroundField,
+        onDismiss = { open = false },
+        onChoose = { onChoose(it); open = false },
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FormColorDialog(
+    title: String,
+    value: String,
+    backgroundField: Boolean,
+    onDismiss: () -> Unit,
+    onChoose: (String) -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = {
+            Column(
+                Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    formColorSwatches.forEach { hex ->
+                        val color = requireNotNull(colorOf(hex))
+                        val chosen = color == colorOf(value)
+                        Surface(
+                            onClick = { onChoose(hex) },
+                            modifier = Modifier.size(48.dp).semantics {
+                                contentDescription = hex
+                                selected = chosen
+                            },
+                            shape = MaterialTheme.shapes.medium,
+                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            border = if (chosen) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Surface(
+                                    Modifier.size(28.dp),
+                                    shape = CircleShape,
+                                    color = color,
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                                    content = {},
+                                )
+                            }
+                        }
+                    }
+                }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(value.isEmpty(), { onChoose("") }, { Text(stringResource(R.string.form_color_default)) })
+                    if (backgroundField) {
+                        FilterChip(value.equals("host", true), { onChoose("host") },
+                            { Text(stringResource(R.string.form_color_host)) })
+                        FilterChip(value.equals("transparent", true), { onChoose("transparent") },
+                            { Text(stringResource(R.string.form_color_transparent)) })
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.inline_close_573daf18)) } },
+    )
+}

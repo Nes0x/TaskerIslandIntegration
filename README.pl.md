@@ -127,6 +127,9 @@ Do podstawowych zastosowań możesz zostać przy zgodnej wersji oryginalnego Ess
 
 Nowe wersje sprawdzisz w **Ustawienia → Aktualizacje**. Sprawdzanie w tle jest opcjonalne.
 
+
+Kolorystykę aplikacji wybierzesz w **Ustawienia → Wygląd**, niezależnie od trybu jasnego lub ciemnego. W polach koloru nadal możesz wpisać kod HEX albo zmienną Taskera, także gdy jest dostępna paleta.
+
 ## O projekcie
 
 Zrobiłem ten dodatek dla siebie, ucząc się pracy z Codexem i GitHub Copilotem. Wrzuciłem go na GitHuba, bo może komuś oszczędzi kombinowania. Jeśli coś nie działa, [zgłoś problem](https://github.com/Nes0x/TaskerIslandIntegration/issues) i napisz, co udało Ci się sprawdzić.

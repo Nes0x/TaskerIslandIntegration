@@ -17,13 +17,18 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 
 @Composable
-internal fun HelpButton(title: String, detail: String) {
+internal fun HelpButton(title: String, detail: String, adjacent: Boolean = false) {
     if (detail.isBlank()) return
     var open by rememberSaveable { mutableStateOf(false) }
     val description = stringResource(R.string.help_for, title)
     IconButton(onClick = { open = true }) {
-        Text("?", Modifier.clearAndSetSemantics { contentDescription = description },
-            color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium)
+        Box(
+            modifier = if (adjacent) Modifier.fillMaxSize().padding(start = 6.dp) else Modifier,
+            contentAlignment = if (adjacent) Alignment.CenterStart else Alignment.Center,
+        ) {
+            Text("?", Modifier.clearAndSetSemantics { contentDescription = description },
+                color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium)
+        }
     }
     if (open) AlertDialog(
         onDismissRequest = { open = false },
