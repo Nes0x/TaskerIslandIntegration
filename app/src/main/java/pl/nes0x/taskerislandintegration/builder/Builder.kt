@@ -467,7 +467,11 @@ private fun BuilderPreviewOnlyDialog(
                     Text(stringResource(R.string.review_audio_unavailable))
                 }
                 if (mode == "action") Text(configurationSummary(mode, configuration))
-                else ComponentPreview(mode, preview, includeSurface = hasVariables, showCaption = !hasVariables)
+                else ComponentPreview(
+                    mode, preview,
+                    includeSurface = hasVariables && preview.keys.any { it.startsWith("exp_") && it != "exp_scrollable" },
+                    showCaption = !hasVariables,
+                )
             }
         },
         confirmButton = {
