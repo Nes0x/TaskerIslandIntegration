@@ -317,15 +317,15 @@ interactions and lifetime. Commands go straight to **Export**. Tap any step in t
 to jump directly to it, or use **Back** and **Next**. Android system Back also returns to the previous applicable step (commands skip Options); on Basics, Back returns to the island or leaves the Tasker editor. Your draft is retained and export and live
 testing still require valid fields. The component picker explains each type and displays an icon.
 Field and choice labels are translated; the original API keys and values remain in JSON.
-Choose an emoji in the icon fields, or search the complete bundled Material Icons Round catalog in a pill, preview line, or Brief card icon slot. English icon names and aliases are searchable, along with common Polish search terms. The catalog works offline. Material icons use the existing PNG fields; no changes to Tasker profiles
+Enter your own symbol in **Custom**, or search the complete bundled Material Icons Round catalog in a pill, preview line, or Brief card icon slot. English icon names and aliases are searchable, along with common Polish search terms. The catalog works offline. Material icons use the existing PNG fields; no changes to Tasker profiles
 or the Essentials SDK are required. The preview groups the compact and expanded content without
 repeating an icon-only preview line. Review details still distinguish sending a request from
 confirmation that Essentials displayed it. The approximate live preview is
 available below the form. The review step shows the final preview, warnings, Tasker events and
 JSON. Sending a test there publishes a real change after confirmation, including replacement,
 eviction or deletion. Use disposable keys for testing. In both editors, **Check before adding**
-is above the primary export button and opens even when you use a variable. This is a read-only preview
-when values are still unknown. Save the action and run the task in Tasker to substitute real values.
+is above the primary export button and opens even when you use a variable. When values are still unknown, the in-app preview uses sample values and neither saves nor sends anything.
+Save the action and run the task in Tasker to substitute real values.
 
 Templates fill the editor, not the Tasker profile. Use **Phone battery** with Tasker's built-in
 `%BATT` variable or pair **Square battery card** with **Room temperature** in Brief. Set

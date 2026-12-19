@@ -5,7 +5,6 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.util.Base64
-import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -39,23 +38,6 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.res.ResourcesCompat
 import java.io.ByteArrayOutputStream
 
-private data class EmojiChoice(@StringRes val label: Int, val emoji: String)
-
-private val sampleEmoji = listOf(
-    EmojiChoice(R.string.symbol_battery, "🔋"),
-    EmojiChoice(R.string.symbol_time, "⏱️"),
-    EmojiChoice(R.string.symbol_music, "🎵"),
-    EmojiChoice(R.string.symbol_note, "📝"),
-    EmojiChoice(R.string.symbol_temperature, "🌡️"),
-    EmojiChoice(R.string.symbol_transport, "🚌"),
-    EmojiChoice(R.string.symbol_laundry, "🧺"),
-    EmojiChoice(R.string.symbol_notification, "🔔"),
-    EmojiChoice(R.string.symbol_connection, "📶"),
-    EmojiChoice(R.string.symbol_switch, "🔘"),
-    EmojiChoice(R.string.symbol_refresh, "🔄"),
-    EmojiChoice(R.string.symbol_done, "✅"),
-)
-
 // Keep the existing PNG wire fields. Large header emoji and page images are separate slots.
 internal val symbolFields = mapOf(
     "emoji" to "icon_b64",
@@ -67,7 +49,7 @@ internal val symbolFields = mapOf(
 internal fun BuilderRules.visibleInForm(key: String) = active(key) ||
     symbolFields[key]?.let(::active) == true
 
-private enum class SymbolTab { MATERIAL, EMOJI, CUSTOM }
+private enum class SymbolTab { MATERIAL, CUSTOM }
 
 internal fun encodeMaterialGlyph(context: Context, glyph: MaterialGlyph): String? {
     val font = ResourcesCompat.getFont(context, R.font.material_icons_round) ?: return null
@@ -159,7 +141,7 @@ private fun SymbolCatalogDialog(
     onChoose: (String, String) -> Unit,
 ) {
     val context = LocalContext.current
-    var tab by rememberSaveable { mutableStateOf(if (supportsMaterial) SymbolTab.MATERIAL else SymbolTab.EMOJI) }
+    var tab by rememberSaveable { mutableStateOf(if (supportsMaterial) SymbolTab.MATERIAL else SymbolTab.CUSTOM) }
     var query by rememberSaveable { mutableStateOf("") }
     var custom by rememberSaveable { mutableStateOf(currentEmoji) }
     val catalog = remember(context, supportsMaterial) { if (supportsMaterial) loadMaterialCatalog(context) else emptyList() }
@@ -171,7 +153,8 @@ private fun SymbolCatalogDialog(
     }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
-            Modifier.padding(horizontal = 16.dp).widthIn(max = 600.dp).fillMaxWidth().fillMaxHeight(0.82f),
+            Modifier.padding(horizontal = 16.dp).widthIn(max = 600.dp).fillMaxWidth()
+                .then(if (tab == SymbolTab.MATERIAL) Modifier.fillMaxHeight(0.82f) else Modifier),
             shape = MaterialTheme.shapes.extraLarge,
             color = MaterialTheme.colorScheme.surfaceContainer,
         ) {
@@ -183,11 +166,11 @@ private fun SymbolCatalogDialog(
                     Text(label, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
                     TextButton(onClick = onDismiss) { Text(stringResource(R.string.inline_close_573daf18)) }
                 }
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (supportsMaterial) FilterChip(tab == SymbolTab.MATERIAL, { tab = SymbolTab.MATERIAL },
+                if (supportsMaterial) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(tab == SymbolTab.MATERIAL, { tab = SymbolTab.MATERIAL },
                         { Text(stringResource(R.string.symbol_material)) })
-                    FilterChip(tab == SymbolTab.EMOJI, { tab = SymbolTab.EMOJI }, { Text(stringResource(R.string.symbol_emoji)) })
-                    FilterChip(tab == SymbolTab.CUSTOM, { tab = SymbolTab.CUSTOM }, { Text(stringResource(R.string.symbol_custom_tab)) })
+                    FilterChip(tab == SymbolTab.CUSTOM, { tab = SymbolTab.CUSTOM },
+                        { Text(stringResource(R.string.symbol_custom_tab)) })
                 }
                 when (tab) {
                     SymbolTab.MATERIAL -> {
@@ -226,19 +209,10 @@ private fun SymbolCatalogDialog(
                             }
                         }
                     }
-                    SymbolTab.EMOJI -> LazyVerticalGrid(
-                        columns = GridCells.Adaptive(48.dp),
-                        modifier = Modifier.weight(1f),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    SymbolTab.CUSTOM -> Column(
+                        Modifier.verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        items(sampleEmoji, key = { it.emoji }) { symbol ->
-                            CatalogTile(stringResource(symbol.label), { onChoose(symbol.emoji, "") }) {
-                                Text(symbol.emoji, fontSize = 24.sp)
-                            }
-                        }
-                    }
-                    SymbolTab.CUSTOM -> Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         OutlinedTextField(
                             custom, { custom = it }, label = { Text(stringResource(R.string.symbol_custom_value)) },
                             singleLine = true, modifier = Modifier.fillMaxWidth(),

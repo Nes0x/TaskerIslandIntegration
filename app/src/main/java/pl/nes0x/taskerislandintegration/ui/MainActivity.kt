@@ -173,7 +173,7 @@ private fun IslandScreen(onCreate: () -> Unit) {
         } else {
             Text(pluralStringResource(R.plurals.saved_items_count, items.size, items.size), style = MaterialTheme.typography.titleMedium)
         }
-        items.forEach { (kind, item) ->
+        items.forEachIndexed { index, (kind, item) ->
             key(kind, item.stringValue("key")) {
                 val title = item.stringValue("title").ifBlank { item.stringValue("text") }.ifBlank { item.stringValue("key") }
                 Column(Modifier.fillMaxWidth()) {
@@ -192,7 +192,7 @@ private fun IslandScreen(onCreate: () -> Unit) {
                         },
                     )
                     if (IslandBridge.connected) VisibilityHelp(kind, item)
-                    HorizontalDivider()
+                    else if (index < items.lastIndex) HorizontalDivider()
                 }
             }
         }

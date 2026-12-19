@@ -584,7 +584,6 @@
     <string name="licenses">Licencje</string>
     <string name="signature_detail">Odcisk certyfikatu podpisu\n%1$s</string>
     <string name="all_types">Wszystkie rodzaje</string>
-    <string name="test_in_tasker">Aby zobaczyć prawdziwe wartości, wybierz „Zapisz w Taskerze” i uruchom zadanie. Tasker uzupełni zmienne dopiero wtedy.</string>
     <string name="send_token_note">Do Send Intent dodaj też token z Ustawień → Dostęp i integracja.</string>
     <string name="compatibility">Inne wersje Essentials</string>
     <string name="portable_explanation">Dodaj do eksportu ustawienia czasu i akcje po przesunięciu. Działają tylko w zgodnych wersjach Nes0x.</string>
@@ -718,26 +717,15 @@
     <string name="template_room_climate_json" formatted="false">{\"kind\":\"brief\",\"key\":\"room_climate\",\"title\":\"%room_temp °C\",\"subtitle\":\"Temperatura w pokoju\",\"emoji\":\"🌡️\",\"shape\":\"square\",\"page\":false}</string>
     <string name="template_next_bus_json" formatted="false">{\"kind\":\"brief\",\"key\":\"next_bus\",\"title\":\"%bus_line\",\"subtitle\":\"Najbliższy odjazd\",\"trailing_text\":\"%bus_minutes min\",\"emoji\":\"🚌\",\"shape\":\"wide\",\"page\":false}</string>
     <string name="template_laundry_json" formatted="false">{\"kind\":\"brief\",\"key\":\"laundry_done\",\"title\":\"Pranie gotowe\",\"subtitle\":\"Można rozwiesić\",\"emoji\":\"🧺\",\"shape\":\"wide\",\"exp_buttons\":[{\"label\":\"Gotowe\",\"id\":\"done\",\"actions\":\"remove\"}]}</string>
-    <string name="review_variables_export">W podglądzie widać nazwy zmiennych. Aby zobaczyć prawdziwe wartości, skopiuj ustawienia do Taskera i uruchom zadanie.</string>
     <string name="review_audio_unavailable">Żeby wypróbować ten dodatek do odtwarzacza, połącz się z wersją Essentials, która go obsługuje.</string>
     <string name="brief_shape_pair_hint">Jedna kwadratowa karta zajmuje cały wiersz. Aby zobaczyć dwa kwadraty obok siebie, dodaj dwie kwadratowe karty z różnymi ID.</string>
+    <string name="review_sample_value">Przykład</string>
+    <string name="review_sample_warning">Podgląd używa przykładowych danych. Prawdziwe wartości zobaczysz po uruchomieniu zadania w Taskerze.</string>
+    <string name="review_command_not_run">Tasker uzupełni zmienne po uruchomieniu zadania. Podgląd nie wykonuje tego polecenia.</string>
     <string name="symbol_material">Ikony Material</string>
-    <string name="symbol_emoji">Emoji</string>
     <string name="symbol_custom_value">Emoji lub zmienna Taskera</string>
     <string name="symbol_apply">Użyj</string>
     <string name="symbol_clear">Usuń ikonę</string>
-    <string name="symbol_battery">Bateria</string>
-    <string name="symbol_time">Minutnik</string>
-    <string name="symbol_music">Muzyka</string>
-    <string name="symbol_note">Notatka</string>
-    <string name="symbol_temperature">Temperatura</string>
-    <string name="symbol_transport">Autobus</string>
-    <string name="symbol_laundry">Pranie</string>
-    <string name="symbol_notification">Powiadomienie</string>
-    <string name="symbol_connection">Połączenie</string>
-    <string name="symbol_switch">Przełącznik</string>
-    <string name="symbol_refresh">Odświeżanie</string>
-    <string name="symbol_done">Gotowe</string>
     <string name="export_preview_section">Podgląd</string>
     <string name="review_sent_short">Wysłano do Essentials</string>
     <string name="review_saved_offline">Zapisano w aplikacji. Nie wysłano.</string>

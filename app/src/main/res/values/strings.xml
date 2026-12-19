@@ -582,7 +582,6 @@
     <string name="licenses">Licenses</string>
     <string name="signature_detail">Signing certificate fingerprint\n%1$s</string>
     <string name="all_types">All item types</string>
-    <string name="test_in_tasker">To see real values, choose “Save in Tasker” and run the task. Tasker fills in variables when the task runs.</string>
     <string name="send_token_note">Send Intent also needs the token from Settings → Access and integration.</string>
     <string name="compatibility">Other versions of Essentials</string>
     <string name="portable_explanation">Include timer and swipe actions in the export. They only work in compatible Nes0x versions.</string>
@@ -716,26 +715,15 @@
     <string name="template_room_climate_json" formatted="false">{\"kind\":\"brief\",\"key\":\"room_climate\",\"title\":\"%room_temp °C\",\"subtitle\":\"Room temperature\",\"emoji\":\"🌡️\",\"shape\":\"square\",\"page\":false}</string>
     <string name="template_next_bus_json" formatted="false">{\"kind\":\"brief\",\"key\":\"next_bus\",\"title\":\"%bus_line\",\"subtitle\":\"Next departure\",\"trailing_text\":\"%bus_minutes min\",\"emoji\":\"🚌\",\"shape\":\"wide\",\"page\":false}</string>
     <string name="template_laundry_json" formatted="false">{\"kind\":\"brief\",\"key\":\"laundry_done\",\"title\":\"Laundry is done\",\"subtitle\":\"Ready to hang\",\"emoji\":\"🧺\",\"shape\":\"wide\",\"exp_buttons\":[{\"label\":\"Done\",\"id\":\"done\",\"actions\":\"remove\"}]}</string>
-    <string name="review_variables_export">This preview shows variable names. To see the real values, copy the configuration to Tasker and run the task.</string>
     <string name="review_audio_unavailable">To try this attachment, connect to a version of Essentials that supports audio attachments.</string>
     <string name="brief_shape_pair_hint">A lone square stretches out. To see two squares side by side, add two square cards with different IDs.</string>
+    <string name="review_sample_value">Example</string>
+    <string name="review_sample_warning">This preview uses sample data. To see the real values, run the task in Tasker.</string>
+    <string name="review_command_not_run">Tasker fills in variables when the task runs. This command won’t run in the preview.</string>
     <string name="symbol_material">Material icons</string>
-    <string name="symbol_emoji">Emoji</string>
     <string name="symbol_custom_value">Emoji or Tasker variable</string>
     <string name="symbol_apply">Use</string>
     <string name="symbol_clear">Remove icon</string>
-    <string name="symbol_battery">Battery</string>
-    <string name="symbol_time">Timer</string>
-    <string name="symbol_music">Music</string>
-    <string name="symbol_note">Note</string>
-    <string name="symbol_temperature">Temperature</string>
-    <string name="symbol_transport">Bus</string>
-    <string name="symbol_laundry">Laundry</string>
-    <string name="symbol_notification">Notification</string>
-    <string name="symbol_connection">Connection</string>
-    <string name="symbol_switch">Switch</string>
-    <string name="symbol_refresh">Refresh</string>
-    <string name="symbol_done">Done</string>
     <string name="export_preview_section">Preview</string>
     <string name="review_sent_short">Sent to Essentials</string>
     <string name="review_saved_offline">Saved in the app. Not sent.</string>
