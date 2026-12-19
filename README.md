@@ -10,6 +10,8 @@ Essentials draws the Island. Tasker decides what to show and what happens when y
 
 ## What's new in 1.5.0
 
+The app and the Tasker editor are easier to navigate. Settings are grouped by purpose, templates are easier to find, and you can check what an element will look like before adding it.
+
 - Preview Tasker variables with sample data, or choose **Send anyway** to try their literal names on the Island.
 - Start from an example. The battery and charging templates can also save a ready-to-import Tasker profile.
 - Search Material icons in the builder, including expanded headers. Choose custom colors for the app and for fields that accept them.

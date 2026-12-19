@@ -10,6 +10,8 @@ Essentials wyświetla wyspę. W Taskerze ustawiasz, co ma się na niej pojawić 
 
 ## Co nowego w 1.5.0?
 
+Łatwiej się odnaleźć w aplikacji i w edytorze Taskera. Podobne opcje są teraz razem, szablony mają własne kategorie, a przed dodaniem elementu możesz sprawdzić, jak będzie wyglądał.
+
 - Sprawdź wygląd na przykładowych danych albo wybierz **Wyślij mimo to**, żeby zobaczyć na wyspie sam zapis zmiennych.
 - Zacznij od gotowego przykładu. Szablony baterii i ładowania mogą też zapisać profil do importu w Taskerze.
 - Wyszukuj ikony Material również w nagłówkach rozwiniętego widoku. Wybieraj własne kolory w motywie i w polach, które to umożliwiają.
