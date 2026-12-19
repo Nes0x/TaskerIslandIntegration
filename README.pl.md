@@ -50,6 +50,8 @@ W obu kreatorach przycisk **Sprawdź przed dodaniem** znajdziesz na dole, nad za
 
 Dotknij pola ikony, żeby przeszukać pełny katalog zaokrąglonych ikon Material lub wpisać własny znak w zakładce **Własne**. W eksporcie podgląd, zdarzenia i JSON mają osobne sekcje.
 
+W zakładce **Profile Taskera** w menu szablonów zapiszesz gotowe profile baterii i ładowania do [importu w Taskerze](DOCS.md#sample-tasker-profiles).
+
 ## Zrzuty ekranu
 
 ### Wyspa w praktyce

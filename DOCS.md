@@ -333,6 +333,20 @@ Templates fill the editor, not the Tasker profile. Use **Phone battery** with Ta
 `%bus_minutes` from a timetable or API. Run **Laundry is done** from a washer notification
 or a home automation; its Done button removes the card.
 
+### Sample Tasker profiles
+
+The **Tasker profiles** area in the template picker saves a single `.prf.xml` file.
+It does not read or replace your existing profiles. Use a separate project for testing.
+
+- **Live battery level** updates its pill on Tasker's Battery Changed event.
+- **Charging indicator** shows a different pill when power is connected and removes it when power is disconnected.
+
+In Tasker, touch and hold **Profiles**, choose **Import**, and select the file. The exports use
+the documented Send Intent command. Set the global variable `%TI_ISLAND_TOKEN` to the current
+API token from this app's **Access and integration** settings, then enable the profile.
+The sample files do not contain a token. Keep the token and backups carrying it private.
+You do not need to turn on access without a token or Tasker's external-access permission.
+
 **Library** stores independent local copies of the active configuration. Enter a name, then
 choose **Save as new**. To revise one, open it, edit it and choose **Update**. The name field
 also supplies the new name for **Rename**. Search and filter by kind, duplicate a record or

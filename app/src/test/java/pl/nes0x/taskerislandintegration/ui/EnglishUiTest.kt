@@ -60,6 +60,7 @@ class EnglishUiTest {
     fun englishBriefTemplate() {
         composeRule.onNodeWithText("Open builder").performClick()
         composeRule.onNodeWithText("Start with a template").performScrollTo().performClick()
+        composeRule.onNodeWithText("Brief cards").performClick()
         composeRule.onNodeWithText("Checklist buttons").performScrollTo().performClick()
         composeRule.onNodeWithText("Today").assertExists()
         composeRule.onNodeWithText("Next: options").performClick()

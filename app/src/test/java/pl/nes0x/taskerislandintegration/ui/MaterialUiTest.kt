@@ -82,6 +82,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
         composeRule.onNodeWithText("Zacznij od szablonu").performScrollTo().performClick()
         composeRule.onNodeWithText("Szablony").assertExists()
+        composeRule.onNodeWithText("Karty Brief").performClick()
         composeRule.onNodeWithText("Przyciski listy zadań").performScrollTo().performClick()
         composeRule.onNodeWithText("Dalej: opcje").performClick()
 
@@ -110,6 +111,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
         composeRule.onNodeWithText("Zacznij od szablonu").performScrollTo().performClick()
         composeRule.onNodeWithText("Szablony").assertExists()
+        composeRule.onNodeWithText("Karty Brief").performClick()
         composeRule.onNodeWithText("Przyciski listy zadań").performScrollTo().performClick()
         composeRule.onNodeWithText("Dzisiaj").assertExists()
         composeRule.onNodeWithText("Dalej: opcje").performClick()
@@ -133,6 +135,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
         composeRule.onNodeWithText("Zacznij od szablonu").performScrollTo().performClick()
         composeRule.onNodeWithText("Szablony").assertExists()
+        composeRule.onNodeWithText("Karty Brief").performClick()
         composeRule.onNodeWithText("Plan dnia").performScrollTo().performClick()
         composeRule.onNodeWithText("Dalej: opcje").performClick()
         composeRule.onNodeWithText("Dalej: eksport").performClick()

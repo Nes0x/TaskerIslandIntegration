@@ -211,7 +211,7 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
     when (dialog) {
         "library" -> LibraryDialog(builderState) { dialog = "" }
         "import" -> JsonDialog(builderState) { builderState.editingJson = null; dialog = "" }
-        "templates" -> TemplateDialog(onDismiss = { dialog = "" }) {
+        "templates" -> TemplateDialog(builderState.mode, onDismiss = { dialog = "" }) {
             builderState.load(context, it).also { result ->
                 if (!result.startsWith(context.getString(R.string.inline_invalid_json_959b6058))) {
                     dialog = ""
