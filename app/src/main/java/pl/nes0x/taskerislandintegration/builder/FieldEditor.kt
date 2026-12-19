@@ -312,10 +312,10 @@ internal fun ActionEditor(actions: String, allowed: List<String>, onChange: (Str
             modifier = Modifier.fillMaxWidth(),
         )
         ACTION_HELP.filterKeys { it in allowed }.forEach { (token, help) ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 FilterChip(selected = token in tokens, onClick = { onChange(toggleToken(actions, token)) },
-                    leadingIcon = { PluginIcon(commandIcon(token), Modifier.size(18.dp)) }, label = { Text(actionLabel(token)) })
-                HelpButton(actionLabel(token), context.getString(help))
+                    modifier = Modifier.weight(1f, fill = false), leadingIcon = { PluginIcon(commandIcon(token), Modifier.size(18.dp)) }, label = { Text(actionLabel(token)) })
+                HelpButton(actionLabel(token), context.getString(help), adjacent = true)
             }
         }
     } else if (tokens.size > 1 || tokens.any { it !in setOf("callback", "collapse", "ignore") }) {
