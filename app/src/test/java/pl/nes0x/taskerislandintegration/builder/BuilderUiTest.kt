@@ -39,13 +39,15 @@ class BuilderUiTest {
         ui.onNodeWithText("Buttons").assertDoesNotExist()
     }
 
-    @Test fun symbolPickerLetsYouReplaceAMaterialIconWithAnEmoji() {
+    @Test fun symbolPickerKeepsManualEmojiWithoutASeparateTab() {
         click("Icon")
         ui.onNodeWithText("Search icons").performTextInput("battery full")
         ui.onNodeWithContentDescription("Battery full").performClick()
         click("Icon")
-        ui.onNodeWithText("Emoji").performClick()
-        ui.onNodeWithContentDescription("Music").performClick()
+        ui.onNodeWithText("Emoji").assertDoesNotExist()
+        ui.onNodeWithText("Custom").performClick()
+        ui.onNodeWithText("Emoji or Tasker variable").performTextInput("🎵")
+        ui.onNodeWithText("Use").performClick()
         ui.onNode(hasStateDescription("🎵")).assertExists()
         click("Icon")
         ui.onNodeWithText("Remove icon").performClick()
@@ -167,13 +169,19 @@ class BuilderUiTest {
         ui.onNodeWithText("Tasker variable").performTextReplacement("%showpage")
         ui.onNodeWithText("Buttons").assertExists()
         ui.onNodeWithText("Export").performClick()
+        ui.onNodeWithText("Basics").performClick()
+        ui.onNodeWithText("Card title").performScrollTo().performTextReplacement("Battery %BATT%")
+        ui.onNodeWithText("Export").performClick()
         val before = ui.runOnIdle { IslandStore.load(ui.activity, "brief") }
         ui.onNodeWithText("Check before adding").assertIsDisplayed().assertIsEnabled().performClick()
-        ui.onNodeWithText("Tasker fills in variables when the task runs.", substring = true).assertExists()
+        ui.onNodeWithText("This preview uses sample data.", substring = true).assertExists()
+        ui.onNodeWithText("Battery 75%").assertExists()
         ui.onNodeWithText("Send command").assertDoesNotExist()
         ui.onNodeWithText("Save in app").assertDoesNotExist()
         ui.onNodeWithText("Close").performClick()
         ui.onNodeWithText("Save in Tasker").assertIsEnabled()
+        ui.onNodeWithText("Basics").performClick()
+        ui.onNodeWithText("Battery %BATT%").assertExists()
         ui.runOnIdle { org.junit.Assert.assertEquals(before, IslandStore.load(ui.activity, "brief")) }
     }
 

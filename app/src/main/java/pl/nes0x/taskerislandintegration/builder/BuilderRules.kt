@@ -7,8 +7,8 @@ import org.json.JSONObject
 internal const val ITEM_KEY_LIMIT = 40
 
 private val booleanValues = setOf("true", "false", "yes", "no", "tak", "nie", "0", "1")
-private val variable = Regex("%[A-Za-z][A-Za-z0-9_]*")
-internal fun String.dynamic() = variable.containsMatchIn(this)
+internal val taskerVariable = Regex("%[A-Za-z][A-Za-z0-9_]*")
+internal fun String.dynamic() = taskerVariable.containsMatchIn(this)
 
 internal val surfaceFields = setOf("expanded_tap", "input_action", "input_clear", "on_shown", "on_hidden",
     "on_page", "expanded_timeout_s", "on_timeout", "expand", "page_header", "page_height", "brief_tap")

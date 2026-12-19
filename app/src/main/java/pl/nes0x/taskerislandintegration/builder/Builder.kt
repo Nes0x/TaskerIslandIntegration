@@ -79,7 +79,7 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
     if (reviewing) {
         if (hasVariables || !supportsCurrentItem) {
             BuilderPreviewOnlyDialog(
-                builderState.mode, configuration, hasVariables, onSave != null,
+                builderState.mode, configuration, hasVariables,
                 close = { reviewing = false },
             )
         } else {
@@ -444,9 +444,12 @@ private fun BuilderPreviewOnlyDialog(
     mode: String,
     configuration: IslandConfiguration,
     hasVariables: Boolean,
-    inTasker: Boolean,
     close: () -> Unit,
 ) {
+    val example = stringResource(R.string.review_sample_value)
+    val preview = remember(configuration, hasVariables, example) {
+        if (hasVariables) configuration.withSampleValues(example) else configuration
+    }
     AlertDialog(
         onDismissRequest = close,
         title = { Text(stringResource(R.string.review_test)) },
@@ -456,12 +459,15 @@ private fun BuilderPreviewOnlyDialog(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 if (hasVariables) {
-                    Text(stringResource(if (inTasker) R.string.test_in_tasker else R.string.review_variables_export))
+                    Text(
+                        stringResource(if (mode == "action") R.string.review_command_not_run else R.string.review_sample_warning),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 } else {
                     Text(stringResource(R.string.review_audio_unavailable))
                 }
                 if (mode == "action") Text(configurationSummary(mode, configuration))
-                else ComponentPreview(mode, configuration, includeSurface = false)
+                else ComponentPreview(mode, preview, includeSurface = hasVariables, showCaption = !hasVariables)
             }
         },
         confirmButton = {

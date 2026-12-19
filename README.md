@@ -46,9 +46,9 @@ To make it interactive, set the pill's tap action to **Send event**. Then create
 
 Choose **Start with a template** in the editor for a ready-to-edit example. Phone battery uses a built-in Tasker variable. Room temperature and the next departure use data supplied by your own profile. [How Brief card shapes work](DOCS.md#brief-cards).
 
-In either editor, **Check before adding** opens a preview above the main export button. To see real variable values on the island, save the action and run the task.
+In either editor, **Check before adding** opens a preview above the main export button. If the action uses variables, the preview shows sample data. Save and run the task to see the real values.
 
-Tap the icon field to choose an emoji or search the full Material Rounded catalog. The export screen keeps the preview, events, and JSON in separate sections.
+Tap the icon field to search the full Material Rounded catalog or enter your own symbol in **Custom**. The export screen keeps the preview, events, and JSON in separate sections.
 
 ## Screenshots
 
