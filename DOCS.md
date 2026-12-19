@@ -1,8 +1,6 @@
 # Tasker Island Integration reference
 
-[Quick start](README.md)
-
-[Tasker plugin blocks and variables](README.md#tasker-plugin)
+[Quick start](README.md#quick-start-show-your-battery-level) · [Tasker blocks and filters](#tasker-plugin)
 
 ## Send and receive
 
@@ -282,7 +280,7 @@ Before updating, back up Tasker. In a copy of each affected task or profile, rep
 | Item expanded, Item collapsed | Island event → View appeared or View disappeared |
 | Item dismissed, Item expired, Expansion timed out | Island event → Dismissed by gesture, Entry expired or View timed out |
 
-Island action, Get information, Custom JSON, Island event and the four states keep their component names and [result variables](README.md#tasker-plugin). Existing Any island event profiles still match all gestures unless you select a filter. The published package and Essentials provider names retain the spelling `taskerislandintergration`. Install over the existing app with the same signing key to keep local data and the API token.
+Island action, Get information, Custom JSON, Island event and the four states keep their component names and result variables. Existing Any island event profiles still match all gestures unless you select a filter. The published package and Essentials provider names retain the spelling `taskerislandintergration`. Install over the existing app with the same signing key to keep local data and the API token.
 
 The localized action and event labels do not change the Send Intent JSON keys, values or callback broadcast contract. In the builder, Send event corresponds to callback; a visible view is not the same thing as a saved active entry.
 

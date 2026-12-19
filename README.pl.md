@@ -2,26 +2,13 @@
 
 [English](README.md) · **Polski**
 
-Pokaż poziom baterii z Taskera obok aparatu albo dodaj kilka przycisków na karcie Brief. Każdy przycisk może uruchamiać inne zadanie w Taskerze.
+Pokaż poziom baterii obok aparatu albo dodaj kartę z przyciskami, które uruchomią zadania w Taskerze. Tasker decyduje, co pokazać, a Essentials wyświetla to na wyspie.
 
-Essentials wyświetla wyspę. W Taskerze ustawiasz, co ma się na niej pojawić i co ma się stać po dotknięciu. Ten dodatek łączy obie aplikacje.
+[Strona projektu i przykłady](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=pl#demo)
 
-[Strona projektu i przykłady](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=pl#demo) · [Pełna dokumentacja (EN)](DOCS.md)
+## Aktualizacja z wersji starszej niż 1.4.1
 
-## Co nowego w 1.5.0?
-
-Łatwiej się odnaleźć w aplikacji i w edytorze Taskera. Podobne opcje są teraz razem, szablony mają własne kategorie, a przed dodaniem elementu możesz sprawdzić, jak będzie wyglądał.
-
-- Sprawdź wygląd na przykładowych danych albo wybierz **Wyślij mimo to**, żeby zobaczyć na wyspie sam zapis zmiennych.
-- Zacznij od gotowego przykładu. Szablony baterii i ładowania mogą też zapisać profil do importu w Taskerze.
-- Wyszukuj ikony Material również w nagłówkach rozwiniętego widoku. Wybieraj własne kolory w motywie i w polach, które to umożliwiają.
-- Dodatek jest dostosowany do Essentials 23.0, w tym do szerokich i kwadratowych kart w Podsumowaniu.
-
-### Aktualizacja z wersji starszej niż 1.4.1
-
-**Jeśli używasz starszych bloków Taskera, zrób kopię profili i [wymień te bloki przed aktualizacją](DOCS.md#updating-existing-profiles).** Po aktualizacji starych bloków nie da się uruchomić ani edytować. Jeśli korzystasz już z nowych bloków wtyczki, nie musisz ich wymieniać.
-
-Jeśli samodzielnie ustawiłeś **Send Intent** lub **Intent Received**, [popraw nazwy akcji SEND i TAPPED](DOCS.md#send-and-receive), jeśli nadal używasz starej pisowni. Zmień tylko pole **Action**. Zostaw **Package**, **Class**, dodatkowe pola i token bez zmian. Nie udostępniaj tokenu.
+**Jeśli korzystasz ze starych bloków wtyczki, zrób kopię profili i [wymień bloki przed aktualizacją (EN)](DOCS.md#updating-existing-profiles).** Po aktualizacji przestaną działać. Jeśli samodzielnie ustawiałeś **Send Intent** lub **Intent Received**, [sprawdź, co zmienić w polu Action (EN)](DOCS.md#send-and-receive). Nowych bloków wtyczki nie musisz wymieniać.
 
 <details>
 <summary>Dokładne wartości dla ręcznych intentów</summary>
@@ -35,49 +22,41 @@ W polu **Package** zostaw `pl.nes0x.taskerislandintergration`. W Send Intent w p
 
 </details>
 
-<details>
-<summary>Menu wtyczki w Taskerze</summary>
-
-<table>
-  <tr>
-    <th>Akcje</th>
-    <th>Zdarzenia</th>
-    <th>Stany</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="screenshots/tasker-actions.png" alt="Akcje" width="220"></td>
-    <td align="center" valign="top"><img src="screenshots/tasker-events.png" alt="Zdarzenia" width="220"></td>
-    <td align="center" valign="top"><img src="screenshots/tasker-states.png" alt="Stany" width="220"></td>
-  </tr>
-</table>
-
-</details>
-
 ## Wymagania i instalacja
 
-Potrzebujesz Androida 11 lub nowszego i wersji Essentials, która obsługuje aplikacje wyspy. Do przykładu poniżej potrzebujesz też Taskera.
+Potrzebujesz Androida 11 lub nowszego i wersji Essentials obsługującej aplikacje wyspy. Do przykładu poniżej potrzebujesz też Taskera. Do podstawowych zastosowań wystarczy zgodna wersja oryginalnego Essentials.
 
 1. [Pobierz APK](https://github.com/Nes0x/TaskerIslandIntegration/releases/latest) i zainstaluj aplikację.
-2. W Essentials otwórz **Island → Island apps**, włącz **TaskerIslandIntegration** i zatwierdź dostęp. Brief włącz tylko wtedy, gdy chcesz tam wyświetlać karty.
-3. Otwórz Tasker Island Integration i sprawdź połączenie na ekranie **Wyspa**.
+2. W Essentials otwórz **Wyspa → Aplikacje na wyspie**, włącz **TaskerIslandIntegration** i zatwierdź dostęp.
+3. Otwórz Tasker Island Integration. Na ekranie **Wyspa** sprawdź, czy widzisz napis **Essentials połączone**.
 
 ## Wtyczka Taskera
 
 ### Szybki start: wyświetl poziom baterii
 
-1. W Taskerze utwórz zadanie i dodaj akcję **Plugin → TaskerIslandIntegration → Akcja wyspy**.
-2. Otwórz ustawienia akcji ikoną ołówka i wybierz **Pigułka**. Jako **ID elementu** wpisz `battery`, a jako tekst `%BATT%`.
-3. Wybierz **Dalej: opcje → Dalej: eksport → Zapisz w Taskerze** i uruchom zadanie. Kolejne uruchomienie odświeży tę samą pigułkę. To Tasker podstawi poziom baterii w miejsce `%BATT%`.
+1. W zadaniu Taskera dodaj **Plugin → TaskerIslandIntegration → Akcja wyspy** i otwórz jej ustawienia.
+2. Wybierz **Pigułka**. W polu **ID elementu** wpisz `battery`, a w polu tekstu `%BATT%`.
+3. Wybierz **Dalej: opcje → Dalej: eksport → Zapisz w Taskerze** i uruchom zadanie. Tasker uzupełni prawdziwy procent baterii. Uruchom zadanie ponownie, żeby odświeżyć tę samą pigułkę.
 
-Chcesz, żeby pigułka reagowała na dotknięcie? Ustaw jej akcję dotknięcia na **Wyślij zdarzenie**. W Taskerze dodaj profil **Zdarzenie wyspy**, wybierz **Dotknięcie elementu**, a w **Filtrach** wskaż pigułkę o ID `battery`. Do profilu podepnij zadanie, które chcesz uruchamiać. [Więcej o zdarzeniach i filtrach (EN)](DOCS.md#tasker-plugin).
+Wolisz gotowy przykład? Wybierz **Zacznij od szablonu → Bateria telefonu**. Szablony baterii i ładowania mogą też zapisać [profil do importu w Taskerze (EN)](DOCS.md#sample-tasker-profiles).
 
-W kreatorze wybierz **Zacznij od szablonu**, żeby wczytać przykład. Bateria telefonu działa z wbudowaną zmienną Taskera. Temperatura w pokoju i najbliższy odjazd potrzebują danych z Twojego profilu. [Jak działają kształty kart Brief (EN)](DOCS.md#brief-cards).
+## Interaktywny kreator i biblioteka konfiguracji
 
-W obu kreatorach przycisk **Sprawdź przed dodaniem** znajdziesz na dole, nad zapisem lub kopiowaniem do Taskera. Jeśli akcja używa zmiennych, podgląd pokazuje dane przykładowe. Wybierz **Wyślij mimo to**, żeby wyświetlić dosłowny zapis, np. `%BATT%`. Jeśli zmienna ma ustawić np. liczbę lub akcję, uruchom zadanie w Taskerze. Tam też zobaczysz prawdziwe dane.
+**Sprawdź przed dodaniem** pokazuje podgląd. Jeśli Tasker jeszcze nie podał wartości, zobaczysz dane przykładowe. **Wyślij mimo to** pozwala przetestować wygląd z samym zapisem zmiennej, np. `%BATT%`, zamiast prawdziwego odczytu. [Instrukcja kreatora (EN)](DOCS.md#interactive-builder)
 
-Dotknij pola ikony, żeby przeszukać pełny katalog zaokrąglonych ikon Material lub wpisać własny znak w zakładce **Własne**. W eksporcie podgląd, zdarzenia i JSON mają osobne sekcje.
+**Nic nie widać na wyspie?** Otwórz w aplikacji **Nie widzisz elementu?** i sprawdź wskazane ustawienia Essentials. **Wysłano** nie oznacza, że element został wyświetlony. [Co oznaczają komunikaty (EN)](DOCS.md#delivery-and-sdk-limits)
 
-W zakładce **Profile Taskera** w menu szablonów zapiszesz gotowe profile baterii i ładowania do [importu w Taskerze](DOCS.md#sample-tasker-profiles).
+## Co nowego w 1.5.0?
+
+- Czytelniejszy kreator w aplikacji i w Taskerze oraz gotowe profile baterii i ładowania do importu.
+- Wyszukiwarka ikon Material i własne kolory w polach, które to umożliwiają. Kolor samej aplikacji zmienisz w **Ustawienia → Wygląd**.
+- Dostosowanie do Essentials 23.0, w tym do szerokich i kwadratowych kart w Podsumowaniu.
+
+[Historia zmian (EN)](CHANGELOG.md)
+
+## Zgodność z Essentials
+
+Włącz **Podsumowanie** w Essentials, jeśli chcesz wyświetlać tam karty. Jeśli kwadratowa karta jest szeroka, [sprawdź ustawienia Podsumowania (EN)](DOCS.md#brief-cards). Zobacz, [które funkcje zależą od wersji lub wymagają forka Nes0x (EN)](DOCS.md#island-sdk-compatibility).
 
 ## Zrzuty ekranu
 
@@ -125,27 +104,26 @@ W zakładce **Profile Taskera** w menu szablonów zapiszesz gotowe profile bater
 
 </details>
 
-## Interaktywny kreator i biblioteka konfiguracji
+<details>
+<summary>Menu wtyczki w Taskerze</summary>
 
-Ten sam kreator znajdziesz w aplikacji i w Taskerze. Możesz sprawdzić wygląd elementu, zapisać ustawienia na później albo wczytać konfigurację z pliku JSON. Do testów użyj nowego ID, żeby przypadkiem nie podmienić działającego elementu.
+<table>
+  <tr>
+    <th>Akcje</th>
+    <th>Zdarzenia</th>
+    <th>Stany</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/tasker-actions.png" alt="Akcje" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/tasker-events.png" alt="Zdarzenia" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/tasker-states.png" alt="Stany" width="220"></td>
+  </tr>
+</table>
 
-Nie widzisz elementu na wyspie? Otwórz w aplikacji sekcję **Nie widzisz elementu?** i sprawdź wskazane ustawienia Essentials. **Wysłano** oznacza, że polecenie wyszło z aplikacji, ale nie potwierdza, że Essentials wyświetliło element. [Instrukcja kreatora (EN)](DOCS.md#interactive-builder) · [Co oznaczają komunikaty (EN)](DOCS.md#delivery-and-sdk-limits)
-
-## Zgodność z Essentials
-
-Do podstawowych zastosowań możesz zostać przy zgodnej wersji oryginalnego Essentials. Dodatkowe elementy pod odtwarzaczem pojawią się tylko w wersjach, które je obsługują. Niektóre opcje, np. uruchomienie zadania po zamknięciu karty gestem lub po upływie czasu jej rozwinięcia, wymagają [wersji Essentials od Nes0x](https://github.com/Nes0x/essentials). [Szczegóły zgodności (EN)](DOCS.md#island-sdk-compatibility)
-
-Nowe wersje sprawdzisz w **Ustawienia → Aktualizacje**. Sprawdzanie w tle jest opcjonalne.
-
-
-Kolorystykę aplikacji wybierzesz w **Ustawienia → Wygląd**, niezależnie od trybu jasnego lub ciemnego. Wybierz gotową kolorystykę albo własny kolor. W polach obsługujących własne kolory możesz skorzystać z palety, wpisać kod HEX lub użyć zmiennej Taskera. [Czym różnią się kolory aplikacji od ustawień ikon w Essentials (EN)](DOCS.md#colors-and-appearance).
+</details>
 
 ## O projekcie
 
-Zrobiłem ten dodatek dla siebie, ucząc się pracy z Codexem i GitHub Copilotem. Wrzuciłem go na GitHuba, bo może komuś oszczędzi kombinowania. Jeśli coś nie działa, [zgłoś problem](https://github.com/Nes0x/TaskerIslandIntegration/issues) i napisz, co udało Ci się sprawdzić.
+Zrobiłem ten dodatek, ucząc się z Codexem i GitHub Copilotem. Jeśli coś nie działa, [zgłoś problem](https://github.com/Nes0x/TaskerIslandIntegration/issues) i napisz, co udało Ci się sprawdzić.
 
-[Historia zmian (EN)](CHANGELOG.md) · [Kompilacja (EN)](docs/DEVELOPMENT_GUIDE.md#build) · [Opis Send Intent i JSON (EN)](DOCS.md#send-and-receive) · [Polityka bezpieczeństwa (EN)](SECURITY.md)
-
-Do wydań dołączam archiwum kodu źródłowego i sumy kontrolne SHA-256.
-
-[GPL-3.0-only](LICENSE) · [Informacje o licencjach i kodzie źródłowym (EN)](app/src/main/assets/licenses/THIRD_PARTY_NOTICES.md) · [Testy PR-ów i kompilacja (EN)](docs/RELEASING.md#pr-readiness-and-build)
+[Pełna dokumentacja (EN)](DOCS.md) · [Kompilacja (EN)](docs/DEVELOPMENT_GUIDE.md#build) · [Polityka bezpieczeństwa (EN)](SECURITY.md) · [Licencja GPL-3.0-only](LICENSE) · [Licencje zewnętrzne (EN)](app/src/main/assets/licenses/THIRD_PARTY_NOTICES.md)
