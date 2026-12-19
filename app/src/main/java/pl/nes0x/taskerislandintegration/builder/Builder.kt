@@ -89,11 +89,15 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
     }
 
     Scaffold(
-        modifier = Modifier.fillMaxSize().imePadding(),
+        modifier = Modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         snackbarHost = { SnackbarHost(snackbars) },
         bottomBar = {
-            Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
+            // The footer owns the remaining keyboard space; Scaffold already reserves its full height.
+            Surface(
+                modifier = Modifier.imePadding(),
+                color = MaterialTheme.colorScheme.surfaceContainer,
+            ) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
                     if (builderState.step == 2) {
                         ReviewBeforeAddingButton(enabled = canExport) { reviewing = true }
@@ -121,7 +125,7 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
             }
         },
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding)) {
+        Column(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
             Column(
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),

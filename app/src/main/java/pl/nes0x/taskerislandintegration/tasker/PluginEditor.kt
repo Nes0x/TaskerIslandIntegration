@@ -3,6 +3,7 @@ package pl.nes0x.taskerislandintegration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.layout.*
@@ -45,6 +46,8 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
             } else previous["token"]?.let { state.setField("token", it) }
             draft.initialized = true
         }
+        // Match the standalone builder: deliver keyboard insets instead of letting the window pan.
+        if (block == TaskerBlock.IslandAction || block == TaskerBlock.Json) enableEdgeToEdge()
         setContent {
             IslandTheme(IslandStore.theme(this)) {
                 Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
