@@ -88,8 +88,8 @@ W zakładce **Profile Taskera** w menu szablonów zapiszesz gotowe profile bater
     <th>Widok rozwinięty</th>
   </tr>
   <tr>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002340.Tasker%20Island%20Integration~2.jpg" alt="Kompaktowa pigułka" width="160"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002326.Tasker%20Island%20Integration~2.jpg" alt="Widok rozwinięty" width="380"></td>
+    <td align="center" valign="top"><img src="screenshots/island-compact.png" alt="Pigułka transmisji na żywo" width="380"></td>
+    <td align="center" valign="top"><img src="screenshots/pl-island-expanded.png" alt="Rozwinięty widok transmisji na żywo" width="380"></td>
   </tr>
 </table>
 

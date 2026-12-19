@@ -88,7 +88,7 @@ The **Tasker profiles** tab in the template picker saves sample battery and char
     <th>Expanded view</th>
   </tr>
   <tr>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002340.Tasker%20Island%20Integration~2.jpg" alt="Compact pill" width="160"></td>
+    <td align="center" valign="top"><img src="screenshots/island-compact.png" alt="Live stream pill" width="380"></td>
     <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002326.Tasker%20Island%20Integration~2.jpg" alt="Expanded view" width="380"></td>
   </tr>
 </table>
