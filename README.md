@@ -127,4 +127,4 @@ I built this for myself while learning to work with Codex and GitHub Copilot. I 
 
 Releases include the corresponding source archive and SHA-256 checksums.
 
-[GPL-3.0-only](LICENSE) · [Third-party notices and corresponding source](app/src/main/assets/licenses/THIRD_PARTY_NOTICES.md)
+[GPL-3.0-only](LICENSE) · [Third-party notices and corresponding source](app/src/main/assets/licenses/THIRD_PARTY_NOTICES.md) · [PR checks and Build](docs/RELEASING.md#pr-readiness-and-build)
