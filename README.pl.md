@@ -46,6 +46,8 @@ Chcesz, żeby pigułka reagowała na dotknięcie? Ustaw jej akcję dotknięcia n
 
 W kreatorze wybierz **Zacznij od szablonu**, żeby wczytać przykład. Bateria telefonu działa z wbudowaną zmienną Taskera. Temperatura w pokoju i najbliższy odjazd potrzebują danych z Twojego profilu. [Jak działają kształty kart Brief (EN)](DOCS.md#brief-cards).
 
+W obu kreatorach przycisk **Sprawdź przed dodaniem** znajdziesz na dole, nad zapisem lub kopiowaniem do Taskera. Aby zobaczyć na wyspie prawdziwe wartości zmiennych, zapisz akcję i uruchom zadanie.
+
 ## Zrzuty ekranu
 
 ### Wyspa w praktyce

@@ -64,7 +64,7 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
         ?.let { context.getString(R.string.inline_field_too_long, it) }
     if (field.key == "token") return
     if (field.key in setOf("entries", "compact_cells", "exp_pages")) {
-        FieldTitle(label, help)
+        FieldTitle(label, help) { FormFieldIcon(field) }
         ObjectListEditor(field.key, fieldValue) { builderState.setField(field.key, it) }
         ExpandablePanel(stringResource(R.string.edit_list_text), initiallyExpanded = fieldValue.startsWith("%")) {
             OutlinedTextField(fieldValue, { builderState.setField(field.key, it) }, label = { Text(stringResource(R.string.json_or_variable)) }, maxLines = 6, modifier = Modifier.fillMaxWidth())
@@ -82,6 +82,7 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
             value = fieldValue,
             onValueChange = { builderState.setField(field.key, it) },
             label = { Text(label) },
+            leadingIcon = { FormFieldIcon(field) },
             isError = characterLimitError != null,
             supportingText = when {
                 characterLimitError != null -> { { Text(characterLimitError, color = MaterialTheme.colorScheme.error) } }
@@ -122,6 +123,13 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
                     Text(stringResource(R.string.brief_shape_preview), style = MaterialTheme.typography.labelSmall)
                     BriefCardPreview(configuration)
                 }
+                if (IslandBridge.previewHostInfo?.supportsCardShapes != false) {
+                    Text(
+                        stringResource(R.string.brief_shape_pair_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 if (IslandBridge.previewHostInfo?.supportsCardShapes == false) {
                     Text(
                         stringResource(R.string.brief_shape_unsupported),
@@ -135,7 +143,7 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
             }
         }
         BuilderFieldType.GESTURE -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            FieldTitle(label, help)
+            FieldTitle(label, help) { FormFieldIcon(field) }
             if (field.key == "brief_tap") {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("default" to context.getString(R.string.inline_show_page_e4d3a604), "callback" to context.getString(R.string.inline_send_and_show_7e8613c6), "callback+collapse" to context.getString(R.string.inline_send_and_collapse_b69d0e0d)).forEach { (actions, label) ->
@@ -182,7 +190,7 @@ internal fun BooleanField(field: BuilderField, value: String, rules: BuilderRule
     }
     var menu by remember { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.weight(1f)) { SwitchRow(label, checked) { onPick(it.toString()) } }
+        Box(Modifier.weight(1f)) { SwitchRow(label, checked, leadingIcon = { FormFieldIcon(field) }) { onPick(it.toString()) } }
         if (field.help != 0) HelpButton(label, stringResource(field.help))
         Box {
             val more = stringResource(R.string.more_for, label)
@@ -217,7 +225,9 @@ internal fun ChipsField(field: BuilderField, value: String, options: List<String
             stringResource(R.string.inline_uses_the_essentials_warning_bf001eab),
             stringResource(R.string.inline_keeps_the_original_icon_colo_50030151),
         ).joinToString("\n\n") else description
-        FieldTitle(if (field.key == "action") stringResource(R.string.choose_command) else stringResource(field.label), help)
+        FieldTitle(if (field.key == "action") stringResource(R.string.choose_command) else stringResource(field.label), help) {
+            FormFieldIcon(field)
+        }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             options.forEach { option ->
                 val icon = when {
@@ -285,7 +295,9 @@ internal fun ActionEditor(actions: String, allowed: List<String>, onChange: (Str
 private fun ButtonsEditor(builderState: BuilderState, rules: BuilderRules) {
     val context = LocalContext.current
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        FieldTitle(stringResource(R.string.inline_buttons_up_to_4_05d1d25c), stringResource(R.string.inline_add_buttons_to_the_view_each_15ca830d))
+        FieldTitle(stringResource(R.string.inline_buttons_up_to_4_05d1d25c), stringResource(R.string.inline_add_buttons_to_the_view_each_15ca830d)) {
+            PluginIcon("button", Modifier.size(20.dp))
+        }
         builderState.buttons.forEachIndexed { index, button ->
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -309,7 +321,9 @@ private fun ButtonsEditor(builderState: BuilderState, rules: BuilderRules) {
 private fun RowsEditor(builderState: BuilderState) {
     val context = LocalContext.current
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        FieldTitle(stringResource(R.string.inline_information_rows_4ab5aef4), stringResource(R.string.inline_label_and_value_rows_the_bui_0b06aaea))
+        FieldTitle(stringResource(R.string.inline_information_rows_4ab5aef4), stringResource(R.string.inline_label_and_value_rows_the_bui_0b06aaea)) {
+            PluginIcon("items", Modifier.size(20.dp))
+        }
         builderState.rows.forEachIndexed { index, row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 OutlinedTextField(row.label, { builderState.rows[index] = row.copy(label = it) }, label = { Text(context.getString(R.string.inline_label_39d86997)) }, singleLine = true, modifier = Modifier.weight(1f))

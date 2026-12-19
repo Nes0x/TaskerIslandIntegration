@@ -114,7 +114,7 @@ class BuilderUiTest {
         ui.onNodeWithText("Send current item to the island").assertDoesNotExist()
         ui.onNodeWithText("Next: export").performClick()
         ui.onNode(hasStateDescription("Step 3 of 3 · Export")).assertExists()
-        ui.onNodeWithText("Review test").assertExists()
+        ui.onNodeWithText("Check before adding").assertExists()
     }
 
     @Test fun clipboardRoundTrip() {
@@ -154,9 +154,14 @@ class BuilderUiTest {
         ui.onNodeWithText("Tasker variable").performTextReplacement("%showpage")
         ui.onNodeWithText("Buttons").assertExists()
         ui.onNodeWithText("Export").performClick()
-        ui.onNodeWithText("Review test").assertIsNotEnabled()
-        ui.onNodeWithText("Run this test in Tasker to fill in the variables.").assertExists()
+        val before = ui.runOnIdle { IslandStore.load(ui.activity, "brief") }
+        ui.onNodeWithText("Check before adding").assertIsDisplayed().assertIsEnabled().performClick()
+        ui.onNodeWithText("Tasker fills in variables when the task runs.", substring = true).assertExists()
+        ui.onNodeWithText("Send command").assertDoesNotExist()
+        ui.onNodeWithText("Save in app").assertDoesNotExist()
+        ui.onNodeWithText("Close").performClick()
         ui.onNodeWithText("Save in Tasker").assertIsEnabled()
+        ui.runOnIdle { org.junit.Assert.assertEquals(before, IslandStore.load(ui.activity, "brief")) }
     }
 
     @Test fun partialUpdateDistinguishesUnchangedFromExplicitOff() {

@@ -28,7 +28,7 @@ class EnglishUiTest {
             composeRule.onNodeWithText("Open builder").performClick()
             composeRule.onNodeWithText("Next: options").performClick()
             composeRule.onNodeWithText("Next: export").performClick()
-            composeRule.onNodeWithText("Review test").performScrollTo().performClick()
+            composeRule.onNodeWithText("Check before adding").performClick()
             composeRule.onNodeWithText("Only the local list changes", substring = true).assertExists()
             composeRule.runOnIdle { assertEquals(0, IslandStore.load(composeRule.activity, "item").size) }
             composeRule.onNodeWithText("Save in app").performClick()

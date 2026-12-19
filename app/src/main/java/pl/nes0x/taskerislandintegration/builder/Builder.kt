@@ -35,8 +35,9 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
     val configuration = if (builderState.mode == "item" && !builderState.portable) host.compatible(draft) else draft
     val errors = builderState.errors(context, rules)
     val overlongFields = rules.overlongFields()
-    val canTest = errors.isEmpty() && builderState.unsupported.isEmpty() && configuration.values.none { it.dynamic() } &&
-        (builderState.mode != "attach" || IslandBridge.previewHostInfo?.supportsAttachments == true)
+    val hasVariables = configuration.values.any { it.dynamic() }
+    val supportsCurrentItem = builderState.mode != "attach" || IslandBridge.previewHostInfo?.supportsAttachments == true
+    val canTest = errors.isEmpty() && builderState.unsupported.isEmpty() && !hasVariables && supportsCurrentItem
     val configurationJson by lazy(LazyThreadSafetyMode.NONE) { builderState.json(configuration) }
     val compact by lazy(LazyThreadSafetyMode.NONE) { configurationJson.toString().replace("\\/", "/") }
     val canExport = errors.isEmpty() && builderState.unsupported.isEmpty()
@@ -76,7 +77,16 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
     }
 
     var reviewing by remember { mutableStateOf(false) }
-    if (reviewing) CommandDialog(configuration) { reviewing = false }
+    if (reviewing) {
+        if (hasVariables || !supportsCurrentItem) {
+            BuilderPreviewOnlyDialog(
+                builderState.mode, configuration, hasVariables, onSave != null,
+                close = { reviewing = false },
+            )
+        } else {
+            CommandDialog(configuration) { reviewing = false }
+        }
+    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize().imePadding(),
@@ -84,23 +94,29 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
         snackbarHost = { SnackbarHost(snackbars) },
         bottomBar = {
             Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    if (previousStep != null) TextButton(onClick = { goTo(previousStep) }) { Text(context.getString(R.string.inline_back_bd6aff21)) }
-                    Button(
-                        modifier = Modifier.weight(1f).heightIn(min = 52.dp),
-                        enabled = builderState.step != 2 || canExport,
-                        onClick = {
-                            when {
-                                nextStep != null -> goTo(nextStep)
-                                onSave != null -> onSave(configuration)
-                                else -> copy(extra = true)
-                            }
-                        },
-                    ) { Text(nextLabel) }
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                    if (builderState.step == 2) {
+                        ReviewBeforeAddingButton(enabled = canExport) { reviewing = true }
+                        Spacer(Modifier.height(6.dp))
+                    }
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (previousStep != null) TextButton(onClick = { goTo(previousStep) }) { Text(context.getString(R.string.inline_back_bd6aff21)) }
+                        Button(
+                            modifier = Modifier.weight(1f).heightIn(min = 52.dp),
+                            enabled = builderState.step != 2 || canExport,
+                            onClick = {
+                                when {
+                                    nextStep != null -> goTo(nextStep)
+                                    onSave != null -> onSave(configuration)
+                                    else -> copy(extra = true)
+                                }
+                            },
+                        ) { Text(nextLabel) }
+                    }
                 }
             }
         },
@@ -171,8 +187,8 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                 when (builderState.step) {
                     0 -> BuilderBasics(builderState, rules, onSelect = { dialog = it })
                     1 -> BuilderOptions(builderState, rules)
-                    2 -> BuilderExport(builderState, rules, configuration, configurationJson.toString(2), canExport, canTest, onSave != null, onJsonCopy = { copy(extra = false) }) {
-                        reviewing = true
+                    2 -> BuilderExport(builderState, rules, configuration, configurationJson.toString(2), canExport, canTest, onSave != null) {
+                        copy(extra = false)
                     }
                 }
                 if (builderState.step != 2 && builderState.mode != "action") {
@@ -312,7 +328,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
 }
 
 @Composable
-private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, configuration: IslandConfiguration, pretty: String, canExport: Boolean, canTest: Boolean, plugin: Boolean, onJsonCopy: () -> Unit, onTest: () -> Unit) {
+private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, configuration: IslandConfiguration, pretty: String, canExport: Boolean, canTest: Boolean, plugin: Boolean, onJsonCopy: () -> Unit) {
     val context = LocalContext.current
     val allowOpen = openingAllowed()
     val warnings = builderState.warnings(context, allowOpen, rules)
@@ -345,10 +361,6 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
     ComponentPreview(builderState.mode, configuration, false)
     if (builderState.mode != "action" && IslandBridge.connected && canTest)
         VisibilityHelp(builderState.mode, configuration)
-    OutlinedButton(onClick = onTest, enabled = canTest, modifier = Modifier.fillMaxWidth()) { Text(context.getString(R.string.review_test)) }
-    if (!canTest && canExport && configuration.values.any { it.dynamic() }) {
-        Text(stringResource(R.string.test_in_tasker), style = MaterialTheme.typography.bodySmall)
-    }
     if (!plugin && !IslandStore.allowUnauthenticatedAccess(context)) {
         Text(stringResource(R.string.send_token_note), style = MaterialTheme.typography.bodySmall)
     }
@@ -388,4 +400,45 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
             Text(setupDetails, style = MaterialTheme.typography.bodySmall)
         }
     }
+}
+
+@Composable
+private fun ReviewBeforeAddingButton(enabled: Boolean, onClick: () -> Unit) {
+    OutlinedButton(onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
+        Text(
+            stringResource(R.string.review_test),
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        )
+    }
+}
+
+@Composable
+private fun BuilderPreviewOnlyDialog(
+    mode: String,
+    configuration: IslandConfiguration,
+    hasVariables: Boolean,
+    inTasker: Boolean,
+    close: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = close,
+        title = { Text(stringResource(R.string.review_test)) },
+        text = {
+            Column(
+                Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                if (hasVariables) {
+                    Text(stringResource(if (inTasker) R.string.test_in_tasker else R.string.review_variables_export))
+                } else {
+                    Text(stringResource(R.string.review_audio_unavailable))
+                }
+                if (mode == "action") Text(configurationSummary(mode, configuration))
+                else ComponentPreview(mode, configuration, includeSurface = false)
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = close) { Text(stringResource(R.string.inline_close_573daf18)) }
+        },
+    )
 }

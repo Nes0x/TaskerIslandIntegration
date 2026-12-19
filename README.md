@@ -46,6 +46,8 @@ To make it interactive, set the pill's tap action to **Send event**. Then create
 
 Choose **Start with a template** in the editor for a ready-to-edit example. Phone battery uses a built-in Tasker variable. Room temperature and the next departure use data supplied by your own profile. [How Brief card shapes work](DOCS.md#brief-cards).
 
+In either editor, **Check before adding** opens a preview above the main export button. To see real variable values on the island, save the action and run the task.
+
 ## Screenshots
 
 ### Island in action
