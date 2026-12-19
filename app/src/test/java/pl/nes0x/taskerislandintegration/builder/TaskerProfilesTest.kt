@@ -22,8 +22,7 @@ class TaskerProfilesTest {
     @Test fun batteryExportIncludesTheBatteryEventAndUsesTheNativeIslandAction() {
         val document = TaskerProfile.BATTERY.document(context)
         assertFalse(document.contains(IslandStore.token(context)))
-        assertTrue(TaskerProfile.BATTERY.exportFilename(privateExport = false).endsWith(".prf.xml"))
-        assertFalse(document.contains("<Project"))
+        assertTrue(TaskerProfile.BATTERY.file.endsWith(".prf.xml"))
         val root = document.root()
         val profile = root.element("Profile")
         assertEquals("203", profile.element("Event").text("code"))
@@ -59,16 +58,21 @@ class TaskerProfilesTest {
 
     private fun Element.text(tag: String): String = element(tag).textContent
 
+    @Test fun bothProfilesReuseTheMatchingGalleryTemplate() {
+        for (profile in TaskerProfile.entries) {
+            assertTrue(templateGroups.flatMap { it.templates }.any {
+                it.json == profile.templateJson && it.title == profile.templateTitle && it.icon == profile.icon
+            })
+            val expected = parseConfiguration(context, context.getString(profile.templateJson)) - "key" - "kind"
+            val actual = profile.document(context).root().element("Task").payload() - "key" - "kind"
+            assertEquals(expected, actual)
+            assertFalse(profile.document(context, credential = IslandStore.token(context)).contains("<Project"))
+        }
+    }
+
     @Test fun privateProfileAuthorizesBothNativeActionsOnThisDevice() {
         val token = IslandStore.token(context)
         val root = TaskerProfile.CHARGING.document(context, credential = token).root()
-        val project = root.element("Project")
-        assertEquals("proj0", project.getAttribute("sr"))
-        assertTrue(TaskerProfile.CHARGING.exportFilename(privateExport = true).endsWith(".prj.xml"))
-        assertTrue(TaskerProfile.CHARGING.exportFilename(privateExport = false).endsWith(".prf.xml"))
-        assertEquals(root.element("Profile").text("id"), project.text("pids"))
-        assertEquals(listOf(root.element("Task").text("id"), root.element("Task", 1).text("id")),
-            project.text("tids").split(','))
         for (index in 0..1) {
             val configuration = root.element("Task", index).payload(expectedCredential = token)
             assertTrue(IslandStore.isAuthorized(context, configuration["token"]))

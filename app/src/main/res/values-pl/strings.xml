@@ -716,6 +716,8 @@
     <string name="template_intro">Wybierz przykład, żeby uzupełnić formularz. Niczego jeszcze nie wysyłasz.</string>
     <string name="template_live_battery">Bateria telefonu</string>
     <string name="template_live_battery_desc">Pokazuje poziom baterii po uruchomieniu zadania.</string>
+    <string name="template_charging_desc">Pokazuje pigułkę ładowania. Profil w Taskerze dodaje ją po podłączeniu i usuwa po odłączeniu ładowarki.</string>
+    <string name="template_charging_json" formatted="false">{\"key\":\"charging_example\",\"emoji\":\"⚡\",\"text\":\"Ładowanie\"}</string>
     <string name="template_brief_battery">Kwadratowa karta baterii</string>
     <string name="template_brief_battery_desc">Pokazuje baterię w Brief. Dodaj drugą kwadratową kartę, by były obok siebie.</string>
     <string name="template_room_climate">Temperatura w pokoju</string>
@@ -775,17 +777,15 @@
     <string name="profile_battery_desc">Odświeża pigułkę, gdy zmienia się poziom baterii.</string>
     <string name="profile_charging">Wskaźnik ładowania</string>
     <string name="profile_charging_desc">Pojawia się po podłączeniu ładowarki i znika po odłączeniu.</string>
-    <string name="profile_charging_text">Ładowanie</string>
     <string name="profile_help">Jak zaimportować profil?</string>
-    <string name="profile_import_step">Plik bez tokenu (.prf.xml): przytrzymaj zakładkę „Profile” i wybierz „Importuj”.</string>
+    <string name="profile_import_step">Przytrzymaj zakładkę „Profile” w Taskerze i wybierz „Importuj”. Nie używaj importu z paska projektów.</string>
     <string name="profile_setup_step">Jeśli plik nie ma tokenu, otwórz każdą akcję wyspy i w sekcji „Eksport” stuknij „Zapisz w Taskerze”. Potem włącz profil.</string>
     <string name="profile_open_tasker">Otwórz Taskera</string>
-    <string name="profile_private_warning">„Tylko dla mnie” zapisuje projekt Taskera z Twoim tokenem API. Nie udostępniaj pliku i usuń go po imporcie.</string>
+    <string name="profile_private_warning">„Tylko dla mnie” zapisuje token API, żeby profil działał od razu po imporcie. Nie udostępniaj pliku i usuń go po imporcie.</string>
     <string name="profile_save_private">Tylko dla mnie</string>
     <string name="profile_save_shareable">Zapisz bez tokenu</string>
-    <string name="profile_private_saved">Projekt zapisany. Zaimportuj go z paska projektów Taskera, a potem usuń plik.</string>
+    <string name="profile_private_saved">Plik zapisany. Przytrzymaj „Profile” w Taskerze i wybierz „Importuj”. Po imporcie usuń plik.</string>
     <string name="profile_private_local_only">Plik z tokenem zapisz w pamięci telefonu.</string>
-    <string name="profile_saved">Plik zapisany. Zaimportuj go w Taskerze.</string>
+    <string name="profile_saved">Plik zapisany. Przytrzymaj „Profile” w Taskerze i wybierz „Importuj”.</string>
     <string name="profile_save_failed">Nie udało się zapisać pliku profilu.</string>
-    <string name="profile_project_import_step">Plik „Tylko dla mnie” (.prj.xml): w Taskerze przytrzymaj ikonę domu lub zakładkę projektu i wybierz „Importuj”.</string>
 </resources>

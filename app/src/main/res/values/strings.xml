@@ -714,6 +714,8 @@
     <string name="template_intro">Pick an example to fill the editor. Nothing is sent.</string>
     <string name="template_live_battery">Phone battery</string>
     <string name="template_live_battery_desc">Show the battery level when the task runs.</string>
+    <string name="template_charging_desc">Show a charging pill. Its Tasker profile adds it on plug-in and removes it on unplug.</string>
+    <string name="template_charging_json" formatted="false">{\"key\":\"charging_example\",\"emoji\":\"⚡\",\"text\":\"Charging\"}</string>
     <string name="template_brief_battery">Square battery card</string>
     <string name="template_brief_battery_desc">Show the battery in Brief. Pair with another square card.</string>
     <string name="template_room_climate">Room temperature</string>
@@ -771,17 +773,15 @@
     <string name="profile_battery_desc">Updates the pill when the battery level changes.</string>
     <string name="profile_charging">Charging indicator</string>
     <string name="profile_charging_desc">Appears when you plug in. Disappears when you unplug.</string>
-    <string name="profile_charging_text">Charging</string>
     <string name="profile_help">How do I import a profile?</string>
-    <string name="profile_import_step">File without a token (.prf.xml): hold the Profiles tab and choose Import.</string>
+    <string name="profile_import_step">Hold the Profiles tab in Tasker and choose Import. Do not import from the project bar.</string>
     <string name="profile_setup_step">For a file saved without a token, open each Island action and tap “Save in Tasker” in Export. Then enable the profile.</string>
     <string name="profile_open_tasker">Open Tasker</string>
-    <string name="profile_private_warning">“Only for me” saves a Tasker project with your API token. Do not share the file and delete it after importing.</string>
+    <string name="profile_private_warning">“Only for me” includes your API token so the profile can run after import. Save it on this device, do not share it, and delete the file after importing.</string>
     <string name="profile_save_private">Only for me</string>
     <string name="profile_save_shareable">Save without token</string>
-    <string name="profile_private_saved">Private project saved. Import it from Tasker’s project bar, then delete the file.</string>
+    <string name="profile_private_saved">Private file saved. In Tasker, hold Profiles and choose Import. Delete the file after importing.</string>
     <string name="profile_private_local_only">Choose a folder on this device for a file with your token.</string>
-    <string name="profile_saved">File saved. Import it in Tasker.</string>
+    <string name="profile_saved">File saved. In Tasker, hold Profiles and choose Import.</string>
     <string name="profile_save_failed">Could not save the profile file.</string>
-    <string name="profile_project_import_step">Private file (.prj.xml): in Tasker, hold the Home icon or a project tab and choose Import.</string>
 </resources>

@@ -28,19 +28,18 @@ internal enum class TaskerProfile(
     @StringRes val title: Int,
     @StringRes val description: Int,
     @DrawableRes val icon: Int,
+    @StringRes val templateTitle: Int,
+    @StringRes val templateJson: Int,
 ) {
     BATTERY(
         "tasker-island-battery.prf.xml", R.string.profile_battery, R.string.profile_battery_desc,
-        R.drawable.ic_template_battery,
+        R.drawable.ic_template_battery, R.string.template_live_battery, R.string.template_live_battery_json,
     ),
     CHARGING(
         "tasker-island-charging.prf.xml", R.string.profile_charging, R.string.profile_charging_desc,
-        R.drawable.ic_plugin_action,
+        R.drawable.ic_plugin_action, R.string.profile_charging, R.string.template_charging_json,
     ),
 }
-
-internal fun TaskerProfile.exportFilename(privateExport: Boolean): String =
-    if (privateExport) file.removeSuffix(".prf.xml") + "-private.prj.xml" else file
 
 private const val SUB_BUNDLE = "net.dinglisch.android.tasker.subbundled"
 private val islandActionEditor = pl.nes0x.taskerislandintergration.EditIslandAction::class.java.name
@@ -53,7 +52,7 @@ internal fun taskerPluginActionCode(packageName: String, editActivity: String): 
 private fun String.xmlText(): String = replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 /**
- * Generate a shareable profile or a private Tasker project, never a backup or restore file.
+ * Generate an individual Tasker profile, never a backup or restore file.
  * Shareable profiles never include credentials. Only the explicit private export supplies one.
  */
 internal fun TaskerProfile.document(context: Context, credential: String? = null): String {
@@ -63,10 +62,9 @@ internal fun TaskerProfile.document(context: Context, credential: String? = null
     val exitId = profileId + 2
     val charging = this == TaskerProfile.CHARGING
     val key = if (charging) "tasker_starter_charging" else "tasker_starter_battery"
-    val show = mapOf(
-        "kind" to "item", "key" to key,
-        "text" to if (charging) context.getString(R.string.profile_charging_text) else "%BATT%",
-    )
+    // Keep imported profiles on their established keys, but use the matching gallery example.
+    val show = parseConfiguration(context, context.getString(templateJson)) +
+        mapOf("kind" to "item", "key" to key)
     val remove = mapOf("action" to "remove", "kind" to "item", "key" to key)
 
     return buildString {
@@ -85,14 +83,6 @@ internal fun TaskerProfile.document(context: Context, credential: String? = null
             appendLine("""    <Event sr="con0" ve="2"><code>203</code></Event>""")
         }
         appendLine("  </Profile>")
-        if (credential != null) {
-            val taskIds = if (charging) "$enterId,$exitId" else enterId.toString()
-            appendLine("""  <Project sr="proj0" ve="2">""")
-            appendLine("    <cdate>1764547200000</cdate>")
-            appendLine("    <name>${profileName.xmlText()}</name>")
-            appendLine("    <pids>$profileId</pids><tids>$taskIds</tids>")
-            appendLine("  </Project>")
-        }
         appendTask(context, enterId, "$profileName - Show", show, credential)
         if (charging) appendTask(context, exitId, "$profileName - Remove", remove, credential)
         appendLine("</TaskerData>")
@@ -193,8 +183,8 @@ internal fun TaskerProfileList() {
         status = 0
         choice = null
         try {
-            if (withCredential) writePrivate.launch(profile.exportFilename(privateExport = true))
-            else writeShareable.launch(profile.exportFilename(privateExport = false))
+            if (withCredential) writePrivate.launch(profile.file.removeSuffix(".prf.xml") + "-private.prf.xml")
+            else writeShareable.launch(profile.file)
         } catch (_: ActivityNotFoundException) {
             pending = null
             pendingPrivate = false
@@ -204,12 +194,12 @@ internal fun TaskerProfileList() {
 
     TemplateCaption(R.string.profile_intro)
     for (profile in TaskerProfile.entries) {
-        TemplateRow(profile.title, profile.description, profile.icon) { choice = profile }
+        TemplateRow(profile.templateTitle, profile.description, profile.icon) { choice = profile }
     }
     choice?.let { profile ->
         AlertDialog(
             onDismissRequest = { choice = null },
-            title = { Text(stringResource(profile.title)) },
+            title = { Text(stringResource(profile.templateTitle)) },
             text = { Text(stringResource(R.string.profile_private_warning)) },
             confirmButton = {
                 TextButton(onClick = { save(profile, withCredential = true) }) {
@@ -229,7 +219,6 @@ internal fun TaskerProfileList() {
             MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
     )
     ExpandablePanel(stringResource(R.string.profile_help), icon = "info", card = true) {
-        Text(stringResource(R.string.profile_project_import_step))
         Text(stringResource(R.string.profile_import_step))
         Text(stringResource(R.string.profile_setup_step))
         val launch = remember(context) { context.packageManager.getLaunchIntentForPackage(TASKER_PACKAGE) }
