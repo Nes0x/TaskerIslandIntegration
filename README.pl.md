@@ -15,6 +15,7 @@ Essentials wyświetla wyspę. W Taskerze ustawiasz, co ma się na niej pojawić 
 - Sprawdź wygląd na przykładowych danych albo wybierz **Wyślij mimo to**, żeby zobaczyć na wyspie sam zapis zmiennych.
 - Zacznij od gotowego przykładu. Szablony baterii i ładowania mogą też zapisać profil do importu w Taskerze.
 - Wyszukuj ikony Material również w nagłówkach rozwiniętego widoku. Wybieraj własne kolory w motywie i w polach, które to umożliwiają.
+- Dodatek jest dostosowany do Essentials 23.0, w tym do szerokich i kwadratowych kart w Podsumowaniu.
 
 ### Aktualizacja z wersji starszej niż 1.4.1
 
@@ -137,7 +138,7 @@ Do podstawowych zastosowań możesz zostać przy zgodnej wersji oryginalnego Ess
 Nowe wersje sprawdzisz w **Ustawienia → Aktualizacje**. Sprawdzanie w tle jest opcjonalne.
 
 
-Kolorystykę aplikacji wybierzesz w **Ustawienia → Wygląd**, niezależnie od trybu jasnego lub ciemnego. Wybierz gotową kolorystykę albo własny kolor. W formularzach możesz też skorzystać z palety, wpisać kod HEX lub użyć zmiennej Taskera.
+Kolorystykę aplikacji wybierzesz w **Ustawienia → Wygląd**, niezależnie od trybu jasnego lub ciemnego. Wybierz gotową kolorystykę albo własny kolor. W polach obsługujących własne kolory możesz skorzystać z palety, wpisać kod HEX lub użyć zmiennej Taskera. [Czym różnią się kolory aplikacji od ustawień ikon w Essentials (EN)](DOCS.md#colors-and-appearance).
 
 ## O projekcie
 

@@ -7,6 +7,7 @@
 - Choose system colors, a preset palette or a custom color for the app. Select custom colors or Tasker variables in supported fields.
 
 ### Improvements
+- Updated for Essentials 23.0, including wide and square layouts in Brief.
 - Search the bundled Material Rounded catalog in every icon slot, including expanded headers.
 - Review variable-based layouts with sample data or send a test with display variables left as written.
 - Find your way around the app and Tasker editor more easily with grouped settings, clearer sections, categorized templates and simpler feedback.

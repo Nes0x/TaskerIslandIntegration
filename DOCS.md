@@ -313,7 +313,7 @@ At SDK revision `f154a29`, `IslandHostHandle.publish` and `request` return no ex
 
 In **Basics**, choose a template to get started, then select a component, enter a unique key and
 fill in the primary content. **More ways to start** contains the library and JSON import.
-The recommended **Island action** and standalone builder let you choose the component or command. **Options** groups appearance,
+**Island action** and standalone builder let you choose the component or command. **Options** groups appearance,
 interactions and lifetime. Commands go straight to **Export**. Tap any step in the step bar
 to jump directly to it, or use **Back** and **Next**. Android system Back also returns to the previous applicable step (commands skip Options); on Basics, Back returns to the island or leaves the Tasker editor. Your draft is retained and export and live
 testing still require valid fields. The component picker explains each type and displays an icon.
@@ -331,6 +331,12 @@ Templates fill the editor, not the Tasker profile. Use **Phone battery** with Ta
 `%room_temp` from your own sensor first. **Next departure** expects `%bus_line` and
 `%bus_minutes` from a timetable or API. Run **Laundry is done** from a washer notification
 or a home automation; its Done button removes the card.
+
+### Colors and appearance
+
+Use **Settings → Appearance** to change the add-on's palette. The theme can follow system colors on supported Android versions or use a preset or custom color. It does not change Essentials' theme.
+
+For fields that accept a color, such as expanded text, accent or background, choose from the palette, enter HEX or use a Tasker variable. When the task runs, the variable must resolve to a valid value for that field. For SDK icon tint options, **Accent** instead follows the active Essentials theme, **Warning** uses its alert color and **Original colors** keeps the icon's original color. Those tint options do not accept arbitrary HEX colors.
 
 ### Sample Tasker profiles
 
