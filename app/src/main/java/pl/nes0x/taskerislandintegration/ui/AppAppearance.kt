@@ -34,7 +34,8 @@ internal enum class AppPalette(
     LAVENDER(R.string.palette_lavender, Color(0xFF8968B5), 269f),
     ROSE(R.string.palette_rose, Color(0xFFBA6689), 334f),
     GRAPHITE(R.string.palette_graphite, Color(0xFF787878), saturationScale = 0f),
-    SYSTEM(R.string.palette_system, Color.Unspecified);
+    SYSTEM(R.string.palette_system, Color.Unspecified),
+    CUSTOM(R.string.palette_custom, Color.Unspecified);
 
     val isAvailable: Boolean get() = this != SYSTEM || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 }
@@ -44,6 +45,7 @@ internal enum class AppPalette(
 internal fun Activity.IslandTheme(
     theme: AppTheme,
     palette: AppPalette = IslandStore.palette(this),
+    customColor: String = IslandStore.customPaletteColor(this),
     content: @Composable () -> Unit,
 ) {
     val dark = when (theme) {
@@ -59,7 +61,9 @@ internal fun Activity.IslandTheme(
     }
     val colors = if (palette == AppPalette.SYSTEM && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         if (dark) dynamicDarkColorScheme(this) else dynamicLightColorScheme(this)
-    } else remember(palette, dark) { appPaletteColors(palette, dark) }
+    } else remember(palette, dark, customColor) {
+        appPaletteColors(palette, dark, pickerHexColor(customColor, allowAlpha = false))
+    }
     MaterialTheme(colorScheme = colors, content = content)
 }
 
@@ -127,31 +131,36 @@ private val forestLightColors = lightColorScheme(
     surfaceTint = Color(0xFF28613B),
 )
 
-internal fun appPaletteColors(palette: AppPalette, dark: Boolean): ColorScheme {
+internal fun appPaletteColors(palette: AppPalette, dark: Boolean, customColor: Color? = null): ColorScheme {
     val base = if (dark) forestDarkColors else forestLightColors
     if (palette == AppPalette.FOREST || palette == AppPalette.SYSTEM) return base
+
+    val seed = customColor?.copy(alpha = 1f).takeIf { palette == AppPalette.CUSTOM }
+    val hue = seed?.let(::colorHsv)?.get(0) ?: palette.hue
+    val sat = seed?.let(::colorHsv)?.get(1) ?: palette.saturationScale
 
     fun tone(color: Color): Color {
         val high = maxOf(color.red, color.green, color.blue)
         val low = minOf(color.red, color.green, color.blue)
         if (high == low) return color
-        val initial = Color.hsv(palette.hue, (high - low) / high * palette.saturationScale, high)
-        val target = color.luminance()
-        val towards = if (initial.luminance() < target) Color.White else Color.Black
-        // Match the source's luminance so text and containers keep their contrast.
-        var lower = 0f
-        var upper = 1f
-        repeat(13) {
-            val mid = (lower + upper) / 2f
-            val luma = lerp(initial, towards, mid).luminance()
-            if ((towards == Color.White && luma < target) || (towards == Color.Black && luma > target)) lower = mid
-            else upper = mid
-        }
-        return lerp(initial, towards, (lower + upper) / 2f)
+        val initial = Color.hsv(hue, (high - low) / high * sat, high)
+        return colorAtLuminance(initial, color.luminance())
     }
 
+    val primary = if (seed != null) {
+        val containerLuminance = tone(base.surfaceContainerHighest).luminance()
+        val target = if (dark) ((containerLuminance + 0.05f) * 4.65f - 0.05f).coerceIn(0f, 1f)
+            else ((containerLuminance + 0.05f) / 4.65f - 0.05f).coerceIn(0f, 1f)
+        if (dark && seed.luminance() < target || !dark && seed.luminance() > target)
+            colorAtLuminance(seed, target)
+        else seed
+    } else tone(base.primary)
+    val onPrimary = if (seed != null) {
+        if (primary.luminance() > 0.179f) Color.Black else Color.White
+    } else tone(base.onPrimary)
+
     return base.copy(
-        primary = tone(base.primary), onPrimary = tone(base.onPrimary),
+        primary = primary, onPrimary = onPrimary,
         primaryContainer = tone(base.primaryContainer), onPrimaryContainer = tone(base.onPrimaryContainer),
         secondary = tone(base.secondary), onSecondary = tone(base.onSecondary),
         secondaryContainer = tone(base.secondaryContainer), onSecondaryContainer = tone(base.onSecondaryContainer),
@@ -167,4 +176,18 @@ internal fun appPaletteColors(palette: AppPalette, dark: Boolean): ColorScheme {
         inverseSurface = tone(base.inverseSurface), inverseOnSurface = tone(base.inverseOnSurface),
         inversePrimary = tone(base.inversePrimary), outline = tone(base.outline), outlineVariant = tone(base.outlineVariant),
     )
+}
+
+
+private fun colorAtLuminance(initial: Color, target: Float): Color {
+    val towards = if (initial.luminance() < target) Color.White else Color.Black
+    var lower = 0f
+    var upper = 1f
+    repeat(13) {
+        val mid = (lower + upper) / 2f
+        val luma = lerp(initial, towards, mid).luminance()
+        if ((towards == Color.White && luma < target) || (towards == Color.Black && luma > target)) lower = mid
+        else upper = mid
+    }
+    return lerp(initial, towards, (lower + upper) / 2f)
 }

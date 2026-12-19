@@ -57,17 +57,38 @@ class BuilderUiTest {
     @Test fun templateCategoriesSeparateProfilesFromFormExamples() {
         click("Start with a template")
         ui.onNodeWithText("Brief cards").assertIsSelected()
-        ui.onNodeWithText("Live battery level").assertDoesNotExist()
+        ui.onNodeWithText("Phone battery").assertDoesNotExist()
         ui.onNodeWithText("Tasker profiles").performClick().assertIsSelected()
         ui.onNodeWithText("Square battery card").assertDoesNotExist()
-        ui.onNodeWithText("Live battery level").assertExists()
+        ui.onNodeWithText("Phone battery").assertExists()
         ui.onNodeWithText("Charging indicator").assertExists()
         ui.onNodeWithText("How do I import a profile?").performScrollTo().performClick()
         ui.onNodeWithText("open each Island action", substring = true).assertExists()
-        ui.onNodeWithText("Live battery level").performScrollTo().performClick()
+        ui.onNodeWithText("Phone battery").performScrollTo().performClick()
         ui.onNodeWithText("Only for me").assertExists()
         ui.onNodeWithText("Save without token").assertExists()
         ui.onNodeWithText("includes your API token", substring = true).assertExists()
+    }
+
+    @Test fun batteryTemplateCanBeUsedWithoutSavingAProfile() {
+        click("Start with a template")
+        ui.onNodeWithText("Island").performClick()
+        click("Phone battery")
+        ui.onNodeWithText("Save a Tasker profile too?").assertExists()
+        ui.onNodeWithText("Not now").performClick()
+        ui.onNodeWithText("%BATT%").assertExists()
+        ui.onNodeWithText("Only for me").assertDoesNotExist()
+    }
+
+    @Test fun chargingTemplateOffersTheRealProfileExportChoices() {
+        click("Start with a template")
+        ui.onNodeWithText("Island").performClick()
+        click("Charging indicator")
+        ui.onNodeWithText("Save a Tasker profile too?").assertExists()
+        ui.onNodeWithText("Save profile file").performClick()
+        ui.onNodeWithText("Charging indicator").assertExists()
+        ui.onNodeWithText("Only for me").assertExists()
+        ui.onNodeWithText("Save without token").assertExists()
     }
 
     @Test fun templatePickerLoadsTheSquareBriefExample() {
@@ -227,6 +248,23 @@ class BuilderUiTest {
         ui.onNodeWithText("#1E88E5").assertExists()
         ui.onNode(hasText("View background color") and hasSetTextAction()).performTextReplacement("%selected_color")
         ui.onNodeWithText("%selected_color").assertExists()
+    }
+
+    @Test fun customFormColorAndTaskerVariableUseTheSameField() {
+        ui.onNodeWithText("Options").performClick()
+        click("Appearance and size")
+        fun openPicker() = ui.onNodeWithContentDescription("Choose color for View background color").performScrollTo().performClick()
+        openPicker()
+        ui.onNodeWithText("Custom color").performScrollTo().performClick()
+        ui.onNode(hasText("HEX color") and hasSetTextAction()).performScrollTo().performTextReplacement("#6B053A85")
+        ui.onNodeWithText("Use color").performClick()
+        ui.onNodeWithText("#6B053A85").assertExists()
+
+        openPicker()
+        ui.onNodeWithText("Tasker variable").performScrollTo().performClick()
+        ui.onNode(hasText("Tasker variable") and hasSetTextAction()).performTextReplacement("%card_color")
+        ui.onNodeWithText("Use variable").performClick()
+        ui.onNodeWithText("%card_color").assertExists()
     }
 
 }

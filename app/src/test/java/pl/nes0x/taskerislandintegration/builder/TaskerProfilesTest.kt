@@ -58,6 +58,18 @@ class TaskerProfilesTest {
 
     private fun Element.text(tag: String): String = element(tag).textContent
 
+    @Test fun bothProfilesReuseTheMatchingGalleryTemplate() {
+        for (profile in TaskerProfile.entries) {
+            assertTrue(templateGroups.flatMap { it.templates }.any {
+                it.json == profile.templateJson && it.title == profile.templateTitle && it.icon == profile.icon
+            })
+            val expected = parseConfiguration(context, context.getString(profile.templateJson)) - "key" - "kind"
+            val actual = profile.document(context).root().element("Task").payload() - "key" - "kind"
+            assertEquals(expected, actual)
+            assertFalse(profile.document(context, credential = IslandStore.token(context)).contains("<Project"))
+        }
+    }
+
     @Test fun privateProfileAuthorizesBothNativeActionsOnThisDevice() {
         val token = IslandStore.token(context)
         val root = TaskerProfile.CHARGING.document(context, credential = token).root()

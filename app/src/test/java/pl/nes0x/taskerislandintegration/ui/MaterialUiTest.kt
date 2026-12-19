@@ -157,7 +157,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Usuń wszystkie").performScrollTo().performClick()
         composeRule.onNodeWithText("Eksport").performClick()
         composeRule.onNodeWithText("Sprawdź przed dodaniem").performClick()
-        composeRule.onNodeWithText("Liczba wpisów do usunięcia", substring = true).assertExists()
+        composeRule.onNodeWithText("listy dla Essentials - ", substring = true).assertExists()
         composeRule.onNodeWithText("{", substring = true).assertDoesNotExist()
         composeRule.onNodeWithText("Anuluj").performClick()
         composeRule.onNodeWithText("Usuń wszystkie · Wszystkie rodzaje").assertExists()

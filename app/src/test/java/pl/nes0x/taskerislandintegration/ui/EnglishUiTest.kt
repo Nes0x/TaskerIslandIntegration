@@ -3,6 +3,8 @@ package pl.nes0x.taskerislandintegration
 import pl.nes0x.taskerislandintergration.MainActivity
 
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performClick
@@ -64,6 +66,18 @@ class EnglishUiTest {
         composeRule.runOnIdle {
             assertEquals(AppPalette.OCEAN, IslandStore.palette(composeRule.activity))
             assertEquals(AppTheme.LIGHT, IslandStore.theme(composeRule.activity))
+        }
+    }
+
+    @Test fun customAppPaletteIsSavedAndRemainsOpaque() {
+        composeRule.onNodeWithText("Settings").performClick()
+        composeRule.onNodeWithText("Appearance").performClick()
+        composeRule.onNodeWithText("Custom").performScrollTo().performClick()
+        composeRule.onNode(hasText("HEX color") and hasSetTextAction()).performScrollTo().performTextReplacement("#AF125C")
+        composeRule.onNodeWithText("Use color").performClick()
+        composeRule.runOnIdle {
+            assertEquals(AppPalette.CUSTOM, IslandStore.palette(composeRule.activity))
+            assertEquals("#AF125C", IslandStore.customPaletteColor(composeRule.activity))
         }
     }
 

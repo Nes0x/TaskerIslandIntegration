@@ -3,6 +3,7 @@ package pl.nes0x.taskerislandintegration
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import android.content.ClipData
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.rememberScrollState
@@ -208,15 +209,38 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
         } },
         dismissButton = { TextButton(onClick = { dialog = "" }) { Text(context.getString(R.string.inline_cancel_369629f8)) } },
     )
+    var profileOffer by rememberSaveable { mutableStateOf<TaskerProfile?>(null) }
+    var exportProfile by rememberSaveable { mutableStateOf<TaskerProfile?>(null) }
+    profileOffer?.let { profile ->
+        AlertDialog(
+            onDismissRequest = { profileOffer = null },
+            title = { Text(stringResource(R.string.profile_offer_title)) },
+            text = { Text(stringResource(R.string.profile_offer_description)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    profileOffer = null
+                    exportProfile = profile
+                }) { Text(stringResource(R.string.profile_offer_save)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { profileOffer = null }) { Text(stringResource(R.string.profile_offer_skip)) }
+            },
+        )
+    }
+    exportProfile?.let { profile ->
+        TaskerProfileSaveDialog(profile, close = { exportProfile = null }, onResult = { notify(context.getString(it)) })
+    }
+
     when (dialog) {
         "library" -> LibraryDialog(builderState) { dialog = "" }
         "import" -> JsonDialog(builderState) { builderState.editingJson = null; dialog = "" }
-        "templates" -> TemplateDialog(builderState.mode, onDismiss = { dialog = "" }) {
-            builderState.load(context, it).also { result ->
+        "templates" -> TemplateDialog(builderState.mode, onDismiss = { dialog = "" }) { json, profile ->
+            builderState.load(context, json).also { result ->
                 if (!result.startsWith(context.getString(R.string.inline_invalid_json_959b6058))) {
                     dialog = ""
                     goTo(0)
                     if (builderState.unsupported.isNotEmpty()) notify(result)
+                    else profileOffer = profile
                 }
             }
         }

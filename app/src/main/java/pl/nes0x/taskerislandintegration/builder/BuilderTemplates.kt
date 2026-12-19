@@ -28,6 +28,7 @@ internal data class TemplateGroup(@StringRes val title: Int, val templates: List
 internal val templateGroups = listOf(
     TemplateGroup(R.string.template_group_phone, listOf(
         BuilderTemplate(R.string.template_live_battery, R.string.template_live_battery_desc, R.drawable.ic_template_battery, R.string.template_live_battery_json),
+        BuilderTemplate(R.string.profile_charging, R.string.template_charging_desc, R.drawable.ic_plugin_action, R.string.template_charging_json),
         BuilderTemplate(R.string.inline_flashlight_70396801, R.string.template_flashlight_desc, R.drawable.ic_plugin_tap, R.string.preset_flashlight),
         BuilderTemplate(R.string.inline_timer_077434ef, R.string.template_timer_desc, R.drawable.ic_plugin_time, R.string.inline_key_pizza_emoji_text_12_00_l_9277fa38),
         BuilderTemplate(R.string.inline_battery_c7c51a33, R.string.template_low_battery_desc, R.drawable.ic_template_battery, R.string.inline_key_bateria_emoji_text_15_to_ca465857),
@@ -53,7 +54,7 @@ internal val templateGroups = listOf(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun TemplateDialog(mode: String, onDismiss: () -> Unit, onLoad: (String) -> Unit) {
+internal fun TemplateDialog(mode: String, onDismiss: () -> Unit, onLoad: (String, TaskerProfile?) -> Unit) {
     var selected by rememberSaveable { mutableIntStateOf(if (mode == "brief") 1 else 0) }
     val sections = templateGroups.map { it.title } + R.string.template_profiles
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
@@ -90,7 +91,9 @@ internal fun TemplateDialog(mode: String, onDismiss: () -> Unit, onLoad: (String
                             TemplateCaption(R.string.template_intro)
                             templateGroups[selected].templates.forEach { template ->
                                 val json = stringResource(template.json)
-                                TemplateRow(template.title, template.description, template.icon) { onLoad(json) }
+                                TemplateRow(template.title, template.description, template.icon) {
+                                    onLoad(json, TaskerProfile.entries.firstOrNull { it.templateJson == template.json })
+                                }
                             }
                         }
                     }

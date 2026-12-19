@@ -65,6 +65,17 @@ object IslandStore {
 
     internal fun setPalette(context: Context, palette: AppPalette) = preferencesFor(context).edit { putString("palette", palette.name) }
 
+    internal fun customPaletteColor(context: Context): String =
+        preferencesFor(context).getString("custom_palette_color", null) ?: "#54876A"
+
+    internal fun setCustomPaletteColor(context: Context, color: String) {
+        val safe = pickerHexColor(color, allowAlpha = false) ?: return
+        preferencesFor(context).edit {
+            putString("custom_palette_color", colorHex(safe))
+            putString("palette", AppPalette.CUSTOM.name)
+        }
+    }
+
     /** Bezpiecznik: dopóki false, NIC w tym kodzie nie otwiera aplikacji (open_app zamienia się w callback). */
     fun allowOpen(context: Context): Boolean = preferencesFor(context).getBoolean("allow_open", false)
     fun setAllowOpen(context: Context, enabled: Boolean) = preferencesFor(context).edit { putBoolean("allow_open", enabled) }
