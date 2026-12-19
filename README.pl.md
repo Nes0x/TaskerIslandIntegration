@@ -34,6 +34,24 @@ W polu **Package** zostaw `pl.nes0x.taskerislandintergration`. W Send Intent w p
 
 </details>
 
+<details>
+<summary>Menu wtyczki w Taskerze</summary>
+
+<table>
+  <tr>
+    <th>Akcje</th>
+    <th>Zdarzenia</th>
+    <th>Stany</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/tasker-actions.png" alt="Akcje" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/tasker-events.png" alt="Zdarzenia" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/tasker-states.png" alt="Stany" width="220"></td>
+  </tr>
+</table>
+
+</details>
+
 ## Wymagania i instalacja
 
 Potrzebujesz Androida 11 lub nowszego i wersji Essentials, która obsługuje aplikacje wyspy. Do przykładu poniżej potrzebujesz też Taskera.
