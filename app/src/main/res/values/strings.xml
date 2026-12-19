@@ -669,7 +669,7 @@
     <string name="impact_expand">After sending, the app will request expansion.</string>
     <string name="impact_peek">After sending, the app will request the line.</string>
     <string name="impact_expiry">Removal in</string>
-    <string name="impact_remove">Entries to remove from the app and its list for Essentials — %1$d. Projects and Tasker profiles will be kept.</string>
+    <string name="impact_remove">Entries to remove from the app and its list for Essentials - %1$d. Projects and Tasker profiles will be kept.</string>
     <string name="impact_resend">The app will send its current list to Essentials.</string>
     <string name="impact_open">Ask Essentials to open Tasker Island Integration.</string>
     <string name="impact_line">Request a brief look at the line. Wait 10 seconds between attempts.</string>

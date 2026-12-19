@@ -671,7 +671,7 @@
     <string name="impact_expand">Po wysłaniu aplikacja poprosi o rozwinięcie.</string>
     <string name="impact_peek">Po wysłaniu aplikacja poprosi o pokazanie linii.</string>
     <string name="impact_expiry">Usunięcie za</string>
-    <string name="impact_remove">Liczba wpisów do usunięcia z aplikacji i listy dla Essentials — %1$d. Projekty i profile Taskera zostaną zachowane.</string>
+    <string name="impact_remove">Liczba wpisów do usunięcia z aplikacji i listy dla Essentials - %1$d. Projekty i profile Taskera zostaną zachowane.</string>
     <string name="impact_resend">Aplikacja wyśle aktualną listę elementów do Essentials.</string>
     <string name="impact_open">Poproś Essentials o otwarcie Tasker Island Integration.</string>
     <string name="impact_line">Poproś o krótkie pokazanie linii. Między próbami odczekaj 10 s.</string>
