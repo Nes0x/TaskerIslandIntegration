@@ -61,7 +61,7 @@ fun SurfaceBody(
     val pages = remember(configuration["exp_pages"]) { configuration.expandedPages().orEmpty() }
     var pageIndex by remember(surfaceKey) { mutableIntStateOf(0) }
     val currentPage = pageIndex.coerceIn(0, pages.lastIndex.coerceAtLeast(0))
-    val details = pages.getOrNull(currentPage)?.let { configuration + it } ?: configuration
+    val details = pages.getOrNull(currentPage)?.let(configuration::withPageDetails) ?: configuration
     val horizontalPadding = with(density) {
         info?.expandedPaddingPx?.takeIf { it > 0 }?.toDp()?.coerceIn(8.dp, 32.dp) ?: 16.dp
     }
@@ -190,8 +190,11 @@ private fun BriefCardSurface(configuration: IslandConfiguration, shape: String, 
     val title = configuration.stringValue("exp_title")
         .ifBlank { configuration.stringValue("title").ifBlank { configuration.stringValue("text") } }
     val subtitle = configuration.stringValue("exp_body").ifBlank { configuration.stringValue("subtitle") }
+    val headerIcon = configuration.stringValue("exp_icon_b64")
     val imageData = configuration.stringValue("exp_image_b64").ifBlank { configuration.stringValue("icon_b64") }
-    val image = remember(imageData) { decodeEmbeddedImage(imageData, 256) }
+    val image = remember(headerIcon, imageData) {
+        decodeEmbeddedImage(headerIcon, 64) ?: decodeEmbeddedImage(imageData, 256)
+    }
     val emoji = configuration.stringValue("exp_emoji").ifBlank { configuration.stringValue("emoji") }
     val progress = configuration.integerOrNull("exp_progress")
     val progressLabel = configuration.stringValue("exp_progress_label")
@@ -272,7 +275,10 @@ private fun SurfaceDetails(kind: String, configuration: IslandConfiguration, for
     val showHeader = kind == "brief" && !configuration.stringValue("page_header").equals("false", true)
     val title = configuration.stringValue("exp_title").ifBlank { if (showHeader) configuration.stringValue("title").ifBlank { configuration.stringValue("text") } else "" }
     val body = configuration.stringValue("exp_body").ifBlank { if (showHeader) configuration.stringValue("subtitle") else "" }
-    configuration["exp_emoji"]?.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 40.sp) }
+    val headerIcon = configuration.stringValue("exp_icon_b64")
+    val headerBitmap = remember(headerIcon) { decodeEmbeddedImage(headerIcon, 64) }
+    if (headerBitmap != null) Image(headerBitmap.asImageBitmap(), null, Modifier.size(40.dp))
+    else configuration["exp_emoji"]?.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 40.sp) }
     if (title.isNotBlank()) Text(title, color = foregroundColor, fontSize = 20.sp, fontWeight = FontWeight.Bold)
     if (body.isNotBlank()) Text(body, color = foregroundColor.copy(alpha = 0.8f), fontSize = 15.sp)
 

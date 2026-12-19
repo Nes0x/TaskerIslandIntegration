@@ -38,16 +38,16 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.res.ResourcesCompat
 import java.io.ByteArrayOutputStream
 
-// Keep the existing PNG wire fields. Large header emoji and page images are separate slots.
+// Keep symbols and the full-size panel image in separate slots.
 internal val symbolFields = mapOf(
     "emoji" to "icon_b64",
     "line_emoji" to "line_icon_b64",
     "trailing_emoji" to "trailing_icon_b64",
-    "exp_emoji" to null,
+    "exp_emoji" to "exp_icon_b64",
 )
 
-internal fun BuilderRules.visibleInForm(key: String) = active(key) ||
-    symbolFields[key]?.let(::active) == true
+internal fun BuilderRules.visibleInForm(key: String) = key != "exp_icon_b64" &&
+    (active(key) || symbolFields[key]?.let(::active) == true)
 
 private enum class SymbolTab { MATERIAL, CUSTOM }
 

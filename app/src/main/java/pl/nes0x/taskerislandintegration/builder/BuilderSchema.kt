@@ -143,6 +143,7 @@ internal val GROUPS: List<BuilderGroup> = listOf(
     )),
     BuilderGroup(R.string.inline_view_content_13abc8d5, VIEW, false, listOf(
         BuilderField("exp_emoji", R.string.inline_large_emoji_icon_7f0e846f, BuilderFieldType.TEXT, R.string.inline_large_emoji_at_the_top_e4bcfc94),
+        BuilderField("exp_icon_b64", R.string.inline_large_emoji_icon_7f0e846f, BuilderFieldType.TEXT),
         BuilderField("exp_title", R.string.inline_view_title_d7efa07f, BuilderFieldType.TEXT, R.string.inline_bold_heading_in_the_larger_p_4b9d2e8b),
         BuilderField("exp_body", R.string.inline_view_description_91892d02, BuilderFieldType.MULTI, R.string.inline_main_panel_content_enter_a_l_f82f7981),
         BuilderField("exp_image_b64", R.string.inline_view_image_base64_abfd3d55, BuilderFieldType.MULTI, R.string.inline_base64_image_up_to_180_dp_hi_32e1fdce),

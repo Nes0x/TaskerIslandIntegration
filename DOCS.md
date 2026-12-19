@@ -39,7 +39,7 @@ legacy global broadcast, so any app can also read authentic callback extras incl
 | `emoji`, `icon_b64`, `tone` | Left icon. Base64 overrides emoji. Tint with `accent`, `alert` or `none` |
 | `trailing_text`, `trailing_emoji`, `trailing_icon_b64`, `trailing_tone` | Right text up to 16 characters, optional icon and tint |
 | `shape` | Preferred shape in Brief: `wide` (default) or `square`. This does not resize the page opened by a tap |
-| `draws_content` | Defaults to false. On a compatible host, Tasker renders the card using `exp_title`, `exp_body`, `exp_emoji`, `exp_image_b64`, `exp_progress` and related colors |
+| `draws_content` | Defaults to false. On a compatible host, Tasker renders the card using `exp_title`, `exp_body`, `exp_emoji`, `exp_icon_b64`, `exp_image_b64`, `exp_progress` and related colors |
 | `card_tap` | Optional action that replaces opening the page on card tap. `callback` emits `%gesture=card_tap`; a handled action collapses the expanded island |
 | `page` | Defaults to true. False hides the page; `card_tap` can still handle taps |
 | `brief_tap` | Actions on page creation. Defaults to `default`. Alias `tap`. Use `callback` for `%kind=brief` and `%gesture=tap`, or `callback+collapse` to close Brief afterward |
@@ -172,7 +172,8 @@ json:{"key":"music","compact_cells":[{"key":"track","emoji":"🎵","text":"Music
 
 | Field | Behavior |
 |---|---|
-| `exp_title`, `exp_body`, `exp_emoji`, `exp_image_b64` | Title, description, large emoji and Base64 image |
+| `exp_title`, `exp_body`, `exp_image_b64` | Title, description and full-size Base64 image |
+| `exp_icon_b64`, `exp_emoji` | Header icon (Base64 PNG) or emoji. A valid icon takes precedence. Selecting a Material icon does not replace the panel image. |
 | `exp_progress`, `exp_progress_label` | Progress from 0 to 100 and optional caption |
 | `exp_rows` | Up to 64 rows using `Label=Value;…` or an array such as `[{"label":"Wind","value":"12 km/h; gusts"}]` |
 | `exp_input`, `exp_input_button`, `input_action`, `input_clear` | Hint, button label (default OK), actions and clearing behavior. False keeps the text. The button and keyboard Done both send input with the typed `%value` on callback |
@@ -188,7 +189,7 @@ Use `@collapse` alone for just that action. The full form sets ID, value and act
 json:{"kind":"brief","key":"mode","title":"Mode","exp_buttons":[{"label":"Enable","id":"mode","value":"on","actions":"callback+collapse"},{"label":"Close","actions":"collapse"}]}
 ```
 
-Each page can override exp_title, exp_body, exp_emoji, exp_image_b64, exp_progress,
+Each page can override exp_title, exp_body, exp_emoji, exp_icon_b64, exp_image_b64, exp_progress,
 exp_progress_label and exp_rows. Buttons, input and colors are shared.
 
 ```text

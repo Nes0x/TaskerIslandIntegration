@@ -58,7 +58,7 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
             val rules = BuilderRules(kind, parseConfiguration(jsonObject))
             val keys = when (field) {
                 "compact_cells" -> listOf("key", "text", "emoji", "icon_b64", "tone", "solo_only")
-                "exp_pages" -> pageFields.toList()
+                "exp_pages" -> pageFields.filterNot { it == "exp_icon_b64" }
                 "exp_buttons" -> listOf("label", "id", "value", "actions")
                 "exp_rows" -> listOf("label", "value")
                 else -> rules.fields.keys.filter { rules.visibleInForm(it) && it !in setOf("token","peek","peek_ms","expand","entries") }

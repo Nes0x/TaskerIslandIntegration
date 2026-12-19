@@ -351,8 +351,8 @@
     <string name="inline_on_timeout_3ffa7150" formatted="false">Po upływie czasu</string>
     <string name="inline_choose_what_happens_when_the_e363762b" formatted="false">Wybierz, co ma się stać po zakończeniu odliczania widoku, np. zwinąć go lub wysłać zdarzenie do Taskera. Bez własnej akcji widok się zwinie.</string>
     <string name="inline_view_content_13abc8d5" formatted="false">Treść widoku</string>
-    <string name="inline_large_emoji_icon_7f0e846f">Emoji u góry</string>
-    <string name="inline_large_emoji_at_the_top_e4bcfc94" formatted="false">Duże emoji na górze.</string>
+    <string name="inline_large_emoji_icon_7f0e846f">Ikona u góry</string>
+    <string name="inline_large_emoji_at_the_top_e4bcfc94" formatted="false">Ikona lub emoji nad treścią rozwiniętego widoku.</string>
     <string name="inline_view_title_d7efa07f" formatted="false">Tytuł widoku</string>
     <string name="inline_bold_heading_in_the_larger_p_4b9d2e8b" formatted="false">Nagłówek większego panelu, wyświetlany pogrubionym tekstem.</string>
     <string name="inline_view_description_91892d02" formatted="false">Treść widoku</string>
