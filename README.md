@@ -76,22 +76,20 @@ The **Tasker profiles** tab in the template picker saves sample battery and char
 </table>
 
 <details>
-<summary>More screenshots</summary>
-
-### App interface
+<summary>App and builder</summary>
 
 <table>
   <tr>
     <th>Island</th>
+    <th>Templates</th>
     <th>Settings</th>
   </tr>
   <tr>
-    <td align="center" valign="top"><img src="screenshots/en-island.png" alt="Island" width="240"></td>
-    <td align="center" valign="top"><img src="screenshots/en-settings.png" alt="Settings" width="240"></td>
+    <td align="center" valign="top"><img src="screenshots/en-island.png" alt="Island" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/en-templates.png" alt="Templates" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/en-settings.png" alt="Settings" width="220"></td>
   </tr>
 </table>
-
-### Interactive builder
 
 <table>
   <tr>
@@ -103,21 +101,6 @@ The **Tasker profiles** tab in the template picker saves sample battery and char
     <td align="center" valign="top"><img src="screenshots/en-basics.png" alt="Basics" width="220"></td>
     <td align="center" valign="top"><img src="screenshots/en-options.png" alt="Options" width="220"></td>
     <td align="center" valign="top"><img src="screenshots/en-export.png" alt="Export and preview" width="220"></td>
-  </tr>
-</table>
-
-### Tasker plugin
-
-<table>
-  <tr>
-    <th>Actions</th>
-    <th>Events</th>
-    <th>States</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183411.Tasker.png" alt="Actions" width="240"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183314.Tasker.png" alt="Events" width="240"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183338.Tasker.png" alt="States" width="240"></td>
   </tr>
 </table>
 

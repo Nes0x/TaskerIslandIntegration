@@ -76,22 +76,20 @@ W zakładce **Profile Taskera** w menu szablonów zapiszesz gotowe profile bater
 </table>
 
 <details>
-<summary>Więcej zrzutów ekranu</summary>
-
-### Interfejs aplikacji
+<summary>Aplikacja i kreator</summary>
 
 <table>
   <tr>
     <th>Wyspa</th>
+    <th>Szablony</th>
     <th>Ustawienia</th>
   </tr>
   <tr>
-    <td align="center" valign="top"><img src="screenshots/pl-island.png" alt="Wyspa" width="240"></td>
-    <td align="center" valign="top"><img src="screenshots/pl-settings.png" alt="Ustawienia" width="240"></td>
+    <td align="center" valign="top"><img src="screenshots/pl-island.png" alt="Wyspa" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/pl-templates.png" alt="Szablony" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/pl-settings.png" alt="Ustawienia" width="220"></td>
   </tr>
 </table>
-
-### Interaktywny kreator
 
 <table>
   <tr>
@@ -103,21 +101,6 @@ W zakładce **Profile Taskera** w menu szablonów zapiszesz gotowe profile bater
     <td align="center" valign="top"><img src="screenshots/pl-basics.png" alt="Podstawy" width="220"></td>
     <td align="center" valign="top"><img src="screenshots/pl-options.png" alt="Opcje" width="220"></td>
     <td align="center" valign="top"><img src="screenshots/pl-export.png" alt="Eksport i podgląd" width="220"></td>
-  </tr>
-</table>
-
-### Wtyczka Taskera
-
-<table>
-  <tr>
-    <th>Akcje</th>
-    <th>Zdarzenia</th>
-    <th>Stany</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183411.Tasker.png" alt="Akcje" width="240"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183314.Tasker.png" alt="Zdarzenia" width="240"></td>
-    <td align="center" valign="top"><img src="screenshots/Screenshot_20261214-183338.Tasker.png" alt="Stany" width="240"></td>
   </tr>
 </table>
 
