@@ -13,6 +13,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -51,12 +53,14 @@ abstract class MainActivityBase : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             var theme by remember { mutableStateOf(IslandStore.theme(this)) }
-            IslandTheme(theme) {
+            var palette by remember { mutableStateOf(IslandStore.palette(this)) }
+            IslandTheme(theme, palette) {
                 Surface {
-                    ApplicationScreen(theme, builder.state, intent.getBooleanExtra(OPEN_INTEGRATION, false)) {
-                        theme = it
-                        IslandStore.setTheme(this, it)
-                    }
+                    ApplicationScreen(
+                        theme, palette, builder.state, intent.getBooleanExtra(OPEN_INTEGRATION, false),
+                        onThemeChange = { theme = it; IslandStore.setTheme(this, it) },
+                        onPaletteChange = { palette = it; IslandStore.setPalette(this, it) },
+                    )
                 }
             }
         }
@@ -65,7 +69,10 @@ abstract class MainActivityBase : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ApplicationScreen(theme: AppTheme, builder: BuilderState, openIntegration: Boolean, onThemeChange: (AppTheme) -> Unit) {
+private fun ApplicationScreen(
+    theme: AppTheme, palette: AppPalette, builder: BuilderState, openIntegration: Boolean,
+    onThemeChange: (AppTheme) -> Unit, onPaletteChange: (AppPalette) -> Unit,
+) {
     var tab by rememberSaveable { mutableIntStateOf(if (openIntegration) 2 else 0) }
     val destinations = listOf(R.string.main_tab_island, R.string.main_tab_builder, R.string.main_tab_settings)
     BackHandler(enabled = tab == 1 && builder.step == 0) { tab = 0 }
@@ -97,7 +104,7 @@ private fun ApplicationScreen(theme: AppTheme, builder: BuilderState, openIntegr
                     }
                     Box(Modifier.weight(1f)) { BuilderScreen(builder) }
                 }
-                2 -> SettingsScreen(theme, openIntegration, onThemeChange)
+                2 -> SettingsScreen(theme, palette, openIntegration, onThemeChange, onPaletteChange)
             }
         }
     }
@@ -214,7 +221,10 @@ private val settingsSections = listOf(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SettingsScreen(theme: AppTheme, openIntegration: Boolean, onThemeChange: (AppTheme) -> Unit) {
+private fun SettingsScreen(
+    theme: AppTheme, palette: AppPalette, openIntegration: Boolean,
+    onThemeChange: (AppTheme) -> Unit, onPaletteChange: (AppPalette) -> Unit,
+) {
     val context = LocalContext.current
     var savedToken by remember { mutableStateOf(IslandStore.token(context)) }
     var tokenChange by remember { mutableStateOf<String?>(null) }
@@ -262,6 +272,21 @@ private fun SettingsScreen(theme: AppTheme, openIntegration: Boolean, onThemeCha
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AppTheme.entries.forEach { option ->
                         FilterChip(selected = theme == option, onClick = { onThemeChange(option) }, label = { Text(stringResource(option.label)) })
+                    }
+                }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.appearance_palette), style = MaterialTheme.typography.titleMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AppPalette.entries.filter { it.isAvailable }.forEach { option ->
+                        val swatch = if (option.swatch != Color.Unspecified) option.swatch
+                            else MaterialTheme.colorScheme.primary
+                        FilterChip(
+                            selected = palette == option,
+                            onClick = { onPaletteChange(option) },
+                            label = { Text(stringResource(option.label)) },
+                            leadingIcon = { Box(Modifier.size(14.dp).background(swatch, CircleShape)) },
+                        )
                     }
                 }
             }
