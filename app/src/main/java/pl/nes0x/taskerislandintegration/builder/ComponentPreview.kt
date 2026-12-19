@@ -37,7 +37,11 @@ internal fun ComponentPreview(
                 "item" -> {
                     val showPill = !configuration.isDisabled("compact_visible")
                     if (showPill) {
-                        Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.inverseSurface) {
+                        Surface(
+                            shape = MaterialTheme.shapes.extraLarge,
+                            color = Color.Black,
+                            contentColor = Color.White,
+                        ) {
                             Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 val cells = configuration.compactCellConfigurations()
                                 if (cells == null) {
