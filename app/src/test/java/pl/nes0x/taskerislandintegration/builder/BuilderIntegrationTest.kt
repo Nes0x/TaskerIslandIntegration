@@ -18,13 +18,25 @@ class BuilderIntegrationTest {
     private val context get() = ApplicationProvider.getApplicationContext<Context>()
 
     @Test fun pickedMaterialIconUsesTheExistingHostAssetField() {
-        val icon = requireNotNull(encodeMaterialSymbol(context, R.drawable.ic_template_battery))
+        val glyph = loadMaterialCatalog(context).single { "battery_full" in it.names }
+        val icon = requireNotNull(encodeMaterialGlyph(context, glyph))
         val draft = BuilderRules("brief", mapOf("key" to "battery", "title" to "Battery", "icon_b64" to icon))
         assertTrue(draft.visibleInForm("emoji"))
         assertTrue(draft.errors(context).isEmpty())
         val assets = mutableMapOf<String, android.graphics.Bitmap>()
         val card = HostPayloadFactory.brief(draft.payload(), assets)
         assertEquals(64, assets.getValue(requireNotNull(card.iconId)).width)
+    }
+
+    @Test fun materialCatalogShowsEveryGlyphOnceAndSearchesAliasesAndPolishTerms() {
+        val catalog = loadMaterialCatalog(context)
+        assertEquals(2_149, catalog.size)
+        assertEquals(2_200, catalog.sumOf { it.names.size })
+        val plane = catalog.single { "airplanemode_active" in it.names }
+        assertEquals(listOf(plane), findMaterialGlyphs(catalog, "airplanemode on"))
+        assertTrue(findMaterialGlyphs(catalog, "żarówka").any { "lightbulb" in it.names })
+        assertTrue(findMaterialGlyphs(catalog, "bateria full").any { "battery_full" in it.names })
+        assertTrue(findMaterialGlyphs(catalog, "no_such_icon_xyz").isEmpty())
     }
 
     @Test fun projectsAreIndependentAndExcludeTokens() {

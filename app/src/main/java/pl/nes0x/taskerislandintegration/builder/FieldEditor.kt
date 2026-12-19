@@ -32,6 +32,7 @@ internal fun ExpandablePanel(
     initiallyExpanded: Boolean = false,
     icon: String? = null,
     card: Boolean = false,
+    showDivider: Boolean = !card,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val context = LocalContext.current
@@ -47,7 +48,7 @@ internal fun ExpandablePanel(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (icon != null) {
-                if (icon in setOf("peek", "query", "event", "json", "action")) {
+                if (icon in setOf("peek", "query", "event", "json", "action", "items")) {
                     PluginIcon(icon, Modifier.size(22.dp))
                 } else BuilderIcon(icon)
                 Spacer(Modifier.width(12.dp))
@@ -55,17 +56,24 @@ internal fun ExpandablePanel(
             Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
             Text(if (open) "−" else "+", Modifier.clearAndSetSemantics {}, color = MaterialTheme.colorScheme.primary)
         }
-        if (open) Column(Modifier.padding(start = inset, end = inset, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
-        if (!card) HorizontalDivider()
+        if (open) Column(Modifier.padding(start = inset, end = inset, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(if (card) 18.dp else 12.dp), content = content)
+        if (showDivider) HorizontalDivider()
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules: BuilderRules, quick: Boolean = false) {
+internal fun FieldEditor(
+    field: BuilderField,
+    builderState: BuilderState,
+    rules: BuilderRules,
+    quick: Boolean = false,
+    showFieldIcon: Boolean = true,
+) {
     val context = LocalContext.current
     val fieldValue = builderState.values[field.key] ?: ""
     val label = context.getString(field.label)
+    val leading: (@Composable () -> Unit)? = if (showFieldIcon) ({ FormFieldIcon(field) }) else null
     val help = field.help.takeIf { it != 0 }?.let(context::getString).orEmpty()
     val characterLimitError = rules.characterLimit(field.key)
         ?.takeIf { fieldValue.length > it && !fieldValue.dynamic() }
@@ -80,9 +88,9 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
         return
     }
     if (field.key in setOf("entries", "compact_cells", "exp_pages")) {
-        FieldTitle(label, help) { FormFieldIcon(field) }
+        FieldTitle(label, help, leadingIcon = leading)
         ObjectListEditor(field.key, fieldValue) { builderState.setField(field.key, it) }
-        ExpandablePanel(stringResource(R.string.edit_list_text), initiallyExpanded = fieldValue.startsWith("%")) {
+        ExpandablePanel(stringResource(R.string.edit_list_text), initiallyExpanded = fieldValue.startsWith("%"), showDivider = false) {
             OutlinedTextField(fieldValue, { builderState.setField(field.key, it) }, label = { Text(stringResource(R.string.json_or_variable)) }, maxLines = 6, modifier = Modifier.fillMaxWidth())
         }
         return
@@ -98,7 +106,7 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
             value = fieldValue,
             onValueChange = { builderState.setField(field.key, it) },
             label = { Text(label) },
-            leadingIcon = { FormFieldIcon(field) },
+            leadingIcon = leading,
             isError = characterLimitError != null,
             supportingText = when {
                 characterLimitError != null -> { { Text(characterLimitError, color = MaterialTheme.colorScheme.error) } }
@@ -118,7 +126,7 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
             } else null,
             modifier = Modifier.fillMaxWidth(),
         )
-        BuilderFieldType.BOOL -> BooleanField(field, fieldValue, rules) { builderState.setField(field.key, it) }
+        BuilderFieldType.BOOL -> BooleanField(field, fieldValue, rules, showFieldIcon) { builderState.setField(field.key, it) }
         BuilderFieldType.CHOICE -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             val action = builderState.values["action"]
             val options = when {
@@ -130,7 +138,7 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
                 if (field.key == "kind" && it.isEmpty()) {
                     if (action == "clear") stringResource(R.string.plugin_all) else stringResource(R.string.default_pill)
                 } else choiceLabel(field, it)
-            }) { selection ->
+            }, showFieldIcon = showFieldIcon) { selection ->
                 builderState.setField(field.key, selection)
             }
             if (field.key == "shape") {
@@ -159,7 +167,7 @@ internal fun FieldEditor(field: BuilderField, builderState: BuilderState, rules:
             }
         }
         BuilderFieldType.GESTURE -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            FieldTitle(label, help) { FormFieldIcon(field) }
+            FieldTitle(label, help, leadingIcon = leading)
             if (field.key == "brief_tap") {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("default" to context.getString(R.string.inline_show_page_e4d3a604), "callback" to context.getString(R.string.inline_send_and_show_7e8613c6), "callback+collapse" to context.getString(R.string.inline_send_and_collapse_b69d0e0d)).forEach { (actions, label) ->
@@ -188,7 +196,10 @@ internal fun commandDescription(action: String): Int? = when (action) {
 }
 
 @Composable
-internal fun BooleanField(field: BuilderField, value: String, rules: BuilderRules, onPick: (String) -> Unit) {
+internal fun BooleanField(
+    field: BuilderField, value: String, rules: BuilderRules,
+    showFieldIcon: Boolean = false, onPick: (String) -> Unit,
+) {
     val label = stringResource(field.label)
     val options = listOf("", "true", "false")
     // In a partial update an omitted flag leaves the previous value alone.
@@ -196,7 +207,7 @@ internal fun BooleanField(field: BuilderField, value: String, rules: BuilderRule
         ChipsField(field, value, options, {
             if (it.isEmpty() && rules.partialUpdate && field.key != "merge") stringResource(R.string.keep_current)
             else choiceLabel(field, it)
-        }, onPick)
+        }, showFieldIcon = showFieldIcon, onPick = onPick)
         return
     }
     val checked = when (field.key) {
@@ -206,7 +217,7 @@ internal fun BooleanField(field: BuilderField, value: String, rules: BuilderRule
     }
     var menu by remember { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.weight(1f)) { SwitchRow(label, checked, leadingIcon = { FormFieldIcon(field) }) { onPick(it.toString()) } }
+        Box(Modifier.weight(1f)) { SwitchRow(label, checked) { onPick(it.toString()) } }
         if (field.help != 0) HelpButton(label, stringResource(field.help))
         Box {
             val more = stringResource(R.string.more_for, label)
@@ -231,7 +242,10 @@ internal fun BooleanField(field: BuilderField, value: String, rules: BuilderRule
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun ChipsField(field: BuilderField, value: String, options: List<String>, label: @Composable (String) -> String, onPick: (String) -> Unit) {
+internal fun ChipsField(
+    field: BuilderField, value: String, options: List<String>, label: @Composable (String) -> String,
+    showFieldIcon: Boolean = false, onPick: (String) -> Unit,
+) {
     val context = LocalContext.current
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         val description = field.help.takeIf { it != 0 }?.let(context::getString).orEmpty()
@@ -241,9 +255,11 @@ internal fun ChipsField(field: BuilderField, value: String, options: List<String
             stringResource(R.string.inline_uses_the_essentials_warning_bf001eab),
             stringResource(R.string.inline_keeps_the_original_icon_colo_50030151),
         ).joinToString("\n\n") else description
-        FieldTitle(if (field.key == "action") stringResource(R.string.choose_command) else stringResource(field.label), help) {
-            FormFieldIcon(field)
-        }
+        FieldTitle(
+            if (field.key == "action") stringResource(R.string.choose_command) else stringResource(field.label),
+            help,
+            leadingIcon = if (showFieldIcon) ({ FormFieldIcon(field) }) else null,
+        )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             options.forEach { option ->
                 val icon = when {

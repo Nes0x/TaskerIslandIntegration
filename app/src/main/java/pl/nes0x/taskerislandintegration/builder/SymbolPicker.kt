@@ -3,10 +3,16 @@ package pl.nes0x.taskerislandintegration
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Paint
 import android.util.Base64
-import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -15,33 +21,39 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.core.content.res.ResourcesCompat
 import java.io.ByteArrayOutputStream
 
-private data class SymbolChoice(@StringRes val label: Int, val emoji: String, @DrawableRes val icon: Int)
+private data class EmojiChoice(@StringRes val label: Int, val emoji: String)
 
-private val symbols = listOf(
-    SymbolChoice(R.string.symbol_battery, "🔋", R.drawable.ic_template_battery),
-    SymbolChoice(R.string.symbol_time, "⏱️", R.drawable.ic_plugin_time),
-    SymbolChoice(R.string.symbol_music, "🎵", R.drawable.ic_plugin_attach),
-    SymbolChoice(R.string.symbol_note, "📝", R.drawable.ic_plugin_page),
-    SymbolChoice(R.string.symbol_temperature, "🌡️", R.drawable.ic_template_thermometer),
-    SymbolChoice(R.string.symbol_transport, "🚌", R.drawable.ic_template_bus),
-    SymbolChoice(R.string.symbol_laundry, "🧺", R.drawable.ic_template_washer),
-    SymbolChoice(R.string.symbol_notification, "🔔", R.drawable.ic_plugin_event),
-    SymbolChoice(R.string.symbol_connection, "📶", R.drawable.ic_plugin_connected),
-    SymbolChoice(R.string.symbol_switch, "🔘", R.drawable.ic_plugin_option),
-    SymbolChoice(R.string.symbol_refresh, "🔄", R.drawable.ic_plugin_refresh),
-    SymbolChoice(R.string.symbol_done, "✅", R.drawable.ic_plugin_installed),
+private val sampleEmoji = listOf(
+    EmojiChoice(R.string.symbol_battery, "🔋"),
+    EmojiChoice(R.string.symbol_time, "⏱️"),
+    EmojiChoice(R.string.symbol_music, "🎵"),
+    EmojiChoice(R.string.symbol_note, "📝"),
+    EmojiChoice(R.string.symbol_temperature, "🌡️"),
+    EmojiChoice(R.string.symbol_transport, "🚌"),
+    EmojiChoice(R.string.symbol_laundry, "🧺"),
+    EmojiChoice(R.string.symbol_notification, "🔔"),
+    EmojiChoice(R.string.symbol_connection, "📶"),
+    EmojiChoice(R.string.symbol_switch, "🔘"),
+    EmojiChoice(R.string.symbol_refresh, "🔄"),
+    EmojiChoice(R.string.symbol_done, "✅"),
 )
 
 // Keep the existing PNG wire fields. Large header emoji and page images are separate slots.
@@ -55,13 +67,18 @@ internal val symbolFields = mapOf(
 internal fun BuilderRules.visibleInForm(key: String) = active(key) ||
     symbolFields[key]?.let(::active) == true
 
-internal fun encodeMaterialSymbol(context: Context, @DrawableRes resource: Int): String? {
-    val drawable = ContextCompat.getDrawable(context, resource)?.mutate() ?: return null
+private enum class SymbolTab { MATERIAL, EMOJI, CUSTOM }
+
+internal fun encodeMaterialGlyph(context: Context, glyph: MaterialGlyph): String? {
+    val font = ResourcesCompat.getFont(context, R.font.material_icons_round) ?: return null
+    val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        typeface = font
+        color = 0xFF54876A.toInt()
+        textSize = 56f
+        textAlign = Paint.Align.CENTER
+    }
     val bitmap = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)
-    // Keep contrast in the editor even before the host applies its configured icon tint.
-    drawable.setTint(0xFF54876A.toInt())
-    drawable.setBounds(4, 4, 60, 60)
-    drawable.draw(Canvas(bitmap))
+    Canvas(bitmap).drawText(glyph.glyph, 32f, 32f - (paint.ascent() + paint.descent()) / 2f, paint)
     return ByteArrayOutputStream().use {
         if (bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) Base64.encodeToString(it.toByteArray(), Base64.NO_WRAP)
         else null
@@ -87,89 +104,165 @@ internal fun SymbolField(
         bitmap != null -> stringResource(R.string.symbol_selected_icon)
         else -> null
     }
-    Row(
-        Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = OutlinedTextFieldDefaults.shape,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        color = Color.Transparent,
     ) {
-        OutlinedButton(
-            onClick = { open = true },
-            modifier = Modifier.weight(1f).semantics { if (current != null) stateDescription = current },
+        Row(
+            Modifier.heightIn(min = 56.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (bitmap != null) {
-                Image(bitmap, contentDescription = null, modifier = Modifier.size(22.dp))
-                Spacer(Modifier.width(10.dp))
-            } else if (shownEmoji != null) {
-                Text(shownEmoji, modifier = Modifier.clearAndSetSemantics {})
-                Spacer(Modifier.width(10.dp))
-            }
-            Text(label, Modifier.weight(1f))
-            if (bitmap == null && shownEmoji == null) PluginIcon("items", Modifier.size(18.dp))
-        }
-        HelpButton(label, help)
-    }
-    if (!open) return
-    val context = LocalContext.current
-    var useMaterial by rememberSaveable { mutableStateOf(supportsMaterial) }
-    var typing by rememberSaveable { mutableStateOf(false) }
-    var custom by rememberSaveable { mutableStateOf(emoji) }
-    fun choose(newEmoji: String, newIcon: String = "") {
-        onChange(newEmoji, newIcon)
-        open = false
-    }
-    AlertDialog(
-        onDismissRequest = { open = false },
-        title = { Text(label) },
-        text = {
-            Column(
-                Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+            Row(
+                Modifier.weight(1f)
+                    .heightIn(min = 56.dp)
+                    .clickable(role = Role.Button, onClick = { open = true })
+                    .semantics { if (current != null) stateDescription = current }
+                    .padding(start = 12.dp, end = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                if (supportsMaterial) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(useMaterial, { useMaterial = true }, { Text(stringResource(R.string.symbol_material)) })
-                    FilterChip(!useMaterial, { useMaterial = false }, { Text(stringResource(R.string.symbol_emoji)) })
+                Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
+                    if (bitmap != null) Image(bitmap, contentDescription = null, modifier = Modifier.size(22.dp))
+                    else if (shownEmoji != null) Text(shownEmoji, Modifier.clearAndSetSemantics {})
+                    else BuilderIcon("image", Modifier.size(20.dp))
                 }
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    symbols.forEach { symbol ->
-                        val name = stringResource(symbol.label)
-                        FilledTonalIconButton(
-                            onClick = {
-                                if (supportsMaterial && useMaterial) {
-                                    encodeMaterialSymbol(context, symbol.icon)?.let { choose("", it) }
-                                } else choose(symbol.emoji)
-                            },
-                            modifier = Modifier.size(48.dp),
-                        ) {
-                            if (supportsMaterial && useMaterial) {
-                                Icon(painterResource(symbol.icon), contentDescription = name)
-                            } else {
-                                Text(symbol.emoji, Modifier.clearAndSetSemantics {
-                                    contentDescription = name
-                                })
+                Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+            }
+            HelpButton(label, help)
+        }
+    }
+    if (open) {
+        SymbolCatalogDialog(
+            label = label,
+            supportsMaterial = supportsMaterial,
+            currentEmoji = emoji,
+            canClear = emoji.isNotEmpty() || !image.isNullOrEmpty(),
+            onDismiss = { open = false },
+            onChoose = { newEmoji, newImage ->
+                onChange(newEmoji, newImage)
+                open = false
+            },
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SymbolCatalogDialog(
+    label: String,
+    supportsMaterial: Boolean,
+    currentEmoji: String,
+    canClear: Boolean,
+    onDismiss: () -> Unit,
+    onChoose: (String, String) -> Unit,
+) {
+    val context = LocalContext.current
+    var tab by rememberSaveable { mutableStateOf(if (supportsMaterial) SymbolTab.MATERIAL else SymbolTab.EMOJI) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var custom by rememberSaveable { mutableStateOf(currentEmoji) }
+    val catalog = remember(context, supportsMaterial) { if (supportsMaterial) loadMaterialCatalog(context) else emptyList() }
+    val glyphs = remember(catalog, query) { findMaterialGlyphs(catalog, query) }
+    val font = remember { FontFamily(Font(R.font.material_icons_round)) }
+    val grid = rememberLazyGridState()
+    LaunchedEffect(query, tab) {
+        if (tab == SymbolTab.MATERIAL && glyphs.isNotEmpty()) grid.scrollToItem(0)
+    }
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(
+            Modifier.padding(horizontal = 16.dp).widthIn(max = 600.dp).fillMaxWidth().fillMaxHeight(0.82f),
+            shape = MaterialTheme.shapes.extraLarge,
+            color = MaterialTheme.colorScheme.surfaceContainer,
+        ) {
+            Column(
+                Modifier.imePadding().padding(horizontal = 18.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(label, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.inline_close_573daf18)) }
+                }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (supportsMaterial) FilterChip(tab == SymbolTab.MATERIAL, { tab = SymbolTab.MATERIAL },
+                        { Text(stringResource(R.string.symbol_material)) })
+                    FilterChip(tab == SymbolTab.EMOJI, { tab = SymbolTab.EMOJI }, { Text(stringResource(R.string.symbol_emoji)) })
+                    FilterChip(tab == SymbolTab.CUSTOM, { tab = SymbolTab.CUSTOM }, { Text(stringResource(R.string.symbol_custom_tab)) })
+                }
+                when (tab) {
+                    SymbolTab.MATERIAL -> {
+                        OutlinedTextField(
+                            query, { query = it }, singleLine = true,
+                            label = { Text(stringResource(R.string.symbol_search)) },
+                            placeholder = { Text(stringResource(R.string.symbol_search_hint)) },
+                            leadingIcon = { PluginIcon("query", Modifier.size(20.dp)) },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        if (glyphs.isEmpty()) {
+                            Text(stringResource(R.string.symbol_no_matches), modifier = Modifier.weight(1f).padding(vertical = 12.dp),
+                                style = MaterialTheme.typography.bodyMedium)
+                        } else {
+                            Text(
+                                androidx.compose.ui.res.pluralStringResource(R.plurals.symbol_result_count, glyphs.size, glyphs.size),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            LazyVerticalGrid(
+                                columns = GridCells.Adaptive(48.dp),
+                                state = grid,
+                                modifier = Modifier.weight(1f),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                                contentPadding = PaddingValues(bottom = 6.dp),
+                            ) {
+                                items(glyphs, key = { it.codePoint }) { glyph ->
+                                    CatalogTile(
+                                        label = glyph.label,
+                                        onClick = { encodeMaterialGlyph(context, glyph)?.let { onChoose("", it) } },
+                                    ) {
+                                        Text(glyph.glyph, fontFamily = font, fontSize = 26.sp)
+                                    }
+                                }
                             }
                         }
                     }
-                }
-                ExpandablePanel(stringResource(R.string.symbol_custom), initiallyExpanded = typing) {
-                    OutlinedTextField(
-                        custom, { custom = it; typing = true },
-                        label = { Text(stringResource(R.string.symbol_custom_value)) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    TextButton(onClick = { choose(custom) }, enabled = custom.isNotBlank()) {
-                        Text(stringResource(R.string.symbol_apply))
+                    SymbolTab.EMOJI -> LazyVerticalGrid(
+                        columns = GridCells.Adaptive(48.dp),
+                        modifier = Modifier.weight(1f),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        items(sampleEmoji, key = { it.emoji }) { symbol ->
+                            CatalogTile(stringResource(symbol.label), { onChoose(symbol.emoji, "") }) {
+                                Text(symbol.emoji, fontSize = 24.sp)
+                            }
+                        }
+                    }
+                    SymbolTab.CUSTOM -> Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        OutlinedTextField(
+                            custom, { custom = it }, label = { Text(stringResource(R.string.symbol_custom_value)) },
+                            singleLine = true, modifier = Modifier.fillMaxWidth(),
+                        )
+                        Button(onClick = { onChoose(custom, "") }, enabled = custom.isNotBlank()) {
+                            Text(stringResource(R.string.symbol_apply))
+                        }
                     }
                 }
+                if (canClear) TextButton(onClick = { onChoose("", "") }) { Text(stringResource(R.string.symbol_clear)) }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = { open = false }) { Text(stringResource(R.string.inline_close_573daf18)) }
-        },
-        dismissButton = {
-            if (emoji.isNotEmpty() || !image.isNullOrEmpty()) {
-                TextButton(onClick = { choose("") }) { Text(stringResource(R.string.symbol_clear)) }
-            }
-        },
-    )
+        }
+    }
+}
+
+@Composable
+private fun CatalogTile(label: String, onClick: () -> Unit, content: @Composable () -> Unit) {
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.height(48.dp).semantics { contentDescription = label },
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
+        Box(Modifier.fillMaxSize().clearAndSetSemantics {}, contentAlignment = Alignment.Center) { content() }
+    }
 }

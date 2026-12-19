@@ -145,7 +145,7 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
             }
             Column(
                 Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 12.dp else 20.dp),
+                verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 16.dp else 24.dp),
             ) {
                 if (builderState.step == 2 && builderState.mode == "attach" && IslandBridge.previewHostInfo?.supportsAttachments != true) {
                     if (IslandBridge.connected) Text(stringResource(R.string.help_unsupported))
@@ -191,7 +191,7 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                     }
                 }
                 if (builderState.step != 2 && builderState.mode != "action") {
-                    ExpandablePanel(context.getString(R.string.inline_live_preview_approximate_bcee1a01)) {
+                    ExpandablePanel(context.getString(R.string.inline_live_preview_approximate_bcee1a01), icon = "peek", card = true) {
                         ComponentPreview(builderState.mode, configuration, true)
                     }
                 }
@@ -239,51 +239,69 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
 @Composable
 private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, onSelect: (String) -> Unit) {
     val context = LocalContext.current
-    FieldTitle(stringResource(R.string.inline_what_would_you_like_to_creat_0fafd524), stringResource(R.string.inline_fields_accept_tasker_variabl_9c6e5bab))
-    var showModes by remember { mutableStateOf(false) }
-    Box(Modifier.fillMaxWidth()) {
-        OutlinedButton(onClick = { showModes = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            BuilderIcon(builderState.mode)
-            Spacer(Modifier.width(12.dp))
-            Text(modeLabelResource(builderState.mode)?.let(context::getString) ?: builderState.mode, Modifier.weight(1f))
-            Text("⌄")
+    BuilderGroupSurface {
+        FieldTitle(stringResource(R.string.inline_what_would_you_like_to_creat_0fafd524), stringResource(R.string.inline_fields_accept_tasker_variabl_9c6e5bab))
+        var showModes by remember { mutableStateOf(false) }
+        Box(Modifier.fillMaxWidth()) {
+            OutlinedButton(onClick = { showModes = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                BuilderIcon(builderState.mode)
+                Spacer(Modifier.width(12.dp))
+                Text(modeLabelResource(builderState.mode)?.let(context::getString) ?: builderState.mode, Modifier.weight(1f))
+                Text("⌄")
+            }
+            DropdownMenu(expanded = showModes, onDismissRequest = { showModes = false }) {
+                MODES.forEach { (identifier, name) ->
+                    DropdownMenuItem(
+                        text = { Text(context.getString(name)) },
+                        leadingIcon = { BuilderIcon(identifier) },
+                        onClick = {
+                            showModes = false
+                            if (identifier != builderState.mode) {
+                                if (builderState.draft().isEmpty()) builderState.reset(identifier) else onSelect("mode/$identifier")
+                            }
+                        },
+                    )
+                }
+            }
         }
-        DropdownMenu(expanded = showModes, onDismissRequest = { showModes = false }) {
-            MODES.forEach { (identifier, name) ->
-                DropdownMenuItem(
-                    text = { Text(context.getString(name)) },
-                    leadingIcon = { BuilderIcon(identifier) },
-                    onClick = {
-                        showModes = false
-                        if (identifier != builderState.mode) {
-                            if (builderState.draft().isEmpty()) builderState.reset(identifier) else onSelect("mode/$identifier")
-                        }
-                    },
-                )
+        Text(modeDescription(builderState.mode), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        OutlinedButton(onClick = { onSelect("templates") }, modifier = Modifier.fillMaxWidth()) {
+            PluginIcon("items", Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(context.getString(R.string.inline_start_with_a_template_db97a523))
+        }
+        ExpandablePanel(context.getString(R.string.inline_more_ways_to_start_025aa8ea), showDivider = false) {
+            OutlinedButton(onClick = { onSelect("library") }, modifier = Modifier.fillMaxWidth()) {
+                Text(context.getString(R.string.inline_library_7fbb546c))
+            }
+            OutlinedButton(onClick = { onSelect("import") }, modifier = Modifier.fillMaxWidth()) {
+                Text(context.getString(R.string.inline_import_json_8fd15d8a))
             }
         }
     }
-    Text(modeDescription(builderState.mode), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    OutlinedButton(onClick = { onSelect("templates") }, modifier = Modifier.fillMaxWidth()) {
-        PluginIcon("items", Modifier.size(20.dp))
-        Spacer(Modifier.width(8.dp))
-        Text(context.getString(R.string.inline_start_with_a_template_db97a523))
-    }
-    ExpandablePanel(context.getString(R.string.inline_more_ways_to_start_025aa8ea)) {
-        OutlinedButton(onClick = { onSelect("library") }, modifier = Modifier.fillMaxWidth()) {
-            Text(context.getString(R.string.inline_library_7fbb546c))
-        }
-        OutlinedButton(onClick = { onSelect("import") }, modifier = Modifier.fillMaxWidth()) {
-            Text(context.getString(R.string.inline_import_json_8fd15d8a))
-        }
-    }
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    BuilderGroupSurface {
+        Text(stringResource(R.string.builder_content_section), style = MaterialTheme.typography.titleSmall)
         rules.schema.basic.filter { rules.visibleInForm(it.key) }.forEach { field ->
             key(builderState.mode, field.key) { FieldEditor(field, builderState, rules, quick = true) }
         }
     }
     if (rules.inputKeys.any { it != "kind" && it != "token" }) {
         TextButton(onClick = { onSelect("reset") }) { Text(context.getString(R.string.inline_clear_form_54b7be48)) }
+    }
+}
+
+@Composable
+private fun BuilderGroupSurface(content: @Composable ColumnScope.() -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
+        Column(
+            Modifier.padding(horizontal = 16.dp, vertical = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp),
+            content = content,
+        )
     }
 }
 
@@ -295,7 +313,12 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
         "brief" -> listOf("page")
         else -> emptyList()
     }
-    switches.forEach { field -> key(field) { FieldEditor(rules.fields.getValue(field), builderState, rules) } }
+    if (switches.isNotEmpty()) BuilderGroupSurface {
+        Text(stringResource(R.string.builder_visibility_section), style = MaterialTheme.typography.titleSmall)
+        switches.forEach { field ->
+            key(field) { FieldEditor(rules.fields.getValue(field), builderState, rules, showFieldIcon = false) }
+        }
+    }
     // Show appearance and interaction settings before optional automation details.
     rules.schema.groups.sortedBy { group ->
         group.title == R.string.inline_general_4847f71b || group.title == R.string.inline_updates_and_expiry_4c74f8c2
@@ -307,20 +330,21 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
                     if (group.title == R.string.inline_general_4847f71b) stringResource(R.string.tasker_data)
                     else context.getString(group.title),
                     icon = groupIcon(group),
+                    card = true,
                 ) {
-                    fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules) } }
+                    fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules, showFieldIcon = false) } }
                 }
             }
         }
     }
     if (builderState.mode == "item" && !IslandBridge.essentials.extended) {
-        ExpandablePanel(stringResource(R.string.compatibility), initiallyExpanded = builderState.portable) {
+        ExpandablePanel(stringResource(R.string.compatibility), initiallyExpanded = builderState.portable, card = true) {
             SwitchRow(stringResource(R.string.inline_target_nes0x_fork_0b0ef689), builderState.portable) { builderState.portable = it }
             Text(stringResource(R.string.portable_explanation))
         }
     }
     if (builderState.mode == "brief" && rules.surface) {
-        ExpandablePanel(context.getString(R.string.inline_advanced_card_tap_actions_3978858d), icon = "gesture") {
+        ExpandablePanel(context.getString(R.string.inline_advanced_card_tap_actions_3978858d), icon = "gesture", card = true) {
             ActionEditor(builderState.values["brief_tap"].orEmpty(), rules.actions("brief_tap")) { builderState.setField("brief_tap", it) }
         }
     }

@@ -41,7 +41,8 @@ class BuilderUiTest {
 
     @Test fun symbolPickerLetsYouReplaceAMaterialIconWithAnEmoji() {
         click("Icon")
-        ui.onNodeWithContentDescription("Battery").performClick()
+        ui.onNodeWithText("Search icons").performTextInput("battery full")
+        ui.onNodeWithContentDescription("Battery full").performClick()
         click("Icon")
         ui.onNodeWithText("Emoji").performClick()
         ui.onNodeWithContentDescription("Music").performClick()
@@ -101,7 +102,7 @@ class BuilderUiTest {
     }
 
     @Test fun characterLimitErrorsAppearAndClearAsTheValueChanges() {
-        ui.onNodeWithText("Card title").performTextInput("x".repeat(33))
+        ui.onNodeWithText("Card title").performScrollTo().performTextInput("x".repeat(33))
         ui.onNodeWithText("Use no more than 32 characters.").assertExists()
         ui.onNodeWithText("Card title").performTextReplacement("x".repeat(32))
         ui.onNodeWithText("Use no more than 32 characters.").assertDoesNotExist()
@@ -149,7 +150,7 @@ class BuilderUiTest {
 
     @Test fun fieldHelpIsOptionalAndDoesNotChangeTheDraft() {
         val detail = ui.activity.getString(R.string.inline_give_the_item_an_id_such_as_c006808f)
-        ui.onNodeWithText("Item ID").performTextReplacement("report")
+        ui.onNodeWithText("Item ID").performScrollTo().performTextReplacement("report")
         ui.onNodeWithText(detail).assertDoesNotExist()
         ui.onNodeWithContentDescription("Help for Item ID").performScrollTo().performClick()
         ui.onNodeWithText(detail).assertExists()
@@ -189,7 +190,7 @@ class BuilderUiTest {
     }
 
     @Test fun exportNamesTheFieldBlockingSave() {
-        ui.onNodeWithText("Card title").performTextReplacement("a".repeat(33))
+        ui.onNodeWithText("Card title").performScrollTo().performTextReplacement("a".repeat(33))
         ui.onNodeWithText("Export").performClick()
         ui.onNodeWithText("Basics · Card title · Use no more than 32 characters.").assertExists()
         ui.onNodeWithText("Save in Tasker").assertIsNotEnabled()
