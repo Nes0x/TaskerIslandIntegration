@@ -121,6 +121,9 @@ internal fun BuilderIcon(kind: String, modifier: Modifier = Modifier) {
             "attach" -> { line(9f, 18f, 9f, 5f); line(9f, 5f, 19f, 3f); line(19f, 3f, 19f, 16f); drawCircle(color, 3f * scale, p(6f, 18f)); drawCircle(color, 3f * scale, p(16f, 16f)) }
             "option" -> { rect(2f, 6f, 20f, 12f, 6f); drawCircle(color, 3.5f * scale, p(16f, 12f)) }
             "action" -> { line(4f, 12f, 20f, 12f); line(14f, 6f, 20f, 12f); line(14f, 18f, 20f, 12f) }
+            "shape" -> { rect(2f, 4f, 20f, 6f, 1.5f); rect(2f, 13f, 9f, 9f, 1.5f); rect(13f, 13f, 9f, 9f, 1.5f) }
+            "text" -> { line(5f, 5f, 19f, 5f); line(12f, 5f, 12f, 19f); line(8f, 19f, 16f, 19f) }
+            "image" -> { rect(3f, 4f, 18f, 16f); drawCircle(color, 1.4f * scale, p(8f, 9f)); line(4f, 18f, 13f, 10f); line(13f, 10f, 20f, 16f) }
             "appearance" -> { drawCircle(color, 8f * scale, p(12f, 12f), style = stroke); drawCircle(color, 2f * scale, p(12f, 12f)); line(12f, 2f, 12f, 6f) }
             "time" -> { drawCircle(color, 9f * scale, p(12f, 12f), style = stroke); line(12f, 6f, 12f, 12f); line(12f, 12f, 16f, 15f) }
             "gesture" -> { drawCircle(color, 5f * scale, p(12f, 8f), style = stroke); line(12f, 8f, 12f, 21f); line(12f, 21f, 19f, 15f) }
@@ -143,5 +146,36 @@ internal fun groupIcon(group: BuilderGroup): String {
         "tap" in keys || "card_tap" in keys || "expanded_tap" in keys -> "gesture"
         "key" in keys -> "settings"
         else -> "content"
+    }
+}
+
+@Composable
+internal fun FormFieldIcon(field: BuilderField) {
+    val name = when {
+        field.key == "key" -> "key"
+        field.key == "action" -> "action"
+        field.key == "kind" || field.key == "compact_cells" || field.key == "entries" -> "items"
+        field.key == "shape" || field.key == "placement" || field.key.endsWith("_columns") -> "shape"
+        field.key == "exp_pages" || field.key == "page" || field.key.startsWith("page_") -> "page"
+        field.key == "data" -> "json"
+        field.key == "exp_input" || field.key.startsWith("input_") -> "input"
+        field.key == "match_title" -> "attach"
+        field.key.contains("emoji") || field.key.endsWith("_b64") -> "image"
+        field.type == BuilderFieldType.COLOR || field.options == TONES -> "appearance"
+        field.type == BuilderFieldType.GESTURE -> when (field.key) {
+            "long_press" -> "long"
+            "on_expire", "on_timeout" -> "time"
+            else -> "tap"
+        }
+        field.key.endsWith("_ms") || field.key.endsWith("_s") -> "time"
+        field.type == BuilderFieldType.BOOL -> "option"
+        field.type == BuilderFieldType.BUTTONS -> "button"
+        field.type in setOf(BuilderFieldType.INT, BuilderFieldType.DECIMAL, BuilderFieldType.ROWS) -> "settings"
+        else -> "text"
+    }
+    if (name in setOf("shape", "text", "image", "appearance", "settings")) {
+        BuilderIcon(name, Modifier.size(20.dp))
+    } else {
+        PluginIcon(name, Modifier.size(20.dp))
     }
 }

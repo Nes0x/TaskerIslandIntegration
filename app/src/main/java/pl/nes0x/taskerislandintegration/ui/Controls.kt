@@ -38,20 +38,25 @@ internal fun HelpButton(title: String, detail: String) {
 }
 
 @Composable
-internal fun FieldTitle(label: String, help: String) {
+internal fun FieldTitle(label: String, help: String, leadingIcon: (@Composable () -> Unit)? = null) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        if (leadingIcon != null) {
+            leadingIcon()
+            Spacer(Modifier.width(8.dp))
+        }
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
         HelpButton(label, help)
     }
 }
 
 @Composable
-internal fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+internal fun SwitchRow(label: String, checked: Boolean, leadingIcon: (@Composable () -> Unit)? = null, onChange: (Boolean) -> Unit) {
     Row(
         Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(checked, role = Role.Switch, onValueChange = onChange),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        leadingIcon?.invoke()
         Text(label, Modifier.weight(1f))
         Switch(checked, onCheckedChange = null)
     }

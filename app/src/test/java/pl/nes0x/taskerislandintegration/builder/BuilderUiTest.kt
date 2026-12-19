@@ -155,7 +155,7 @@ class BuilderUiTest {
         ui.onNodeWithText("Buttons").assertExists()
         ui.onNodeWithText("Export").performClick()
         val before = ui.runOnIdle { IslandStore.load(ui.activity, "brief") }
-        ui.onNodeWithText("Check before adding").assertIsEnabled().performClick()
+        ui.onNodeWithText("Check before adding").assertIsDisplayed().assertIsEnabled().performClick()
         ui.onNodeWithText("Tasker fills in variables when the task runs.", substring = true).assertExists()
         ui.onNodeWithText("Send command").assertDoesNotExist()
         ui.onNodeWithText("Save in app").assertDoesNotExist()

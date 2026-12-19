@@ -153,7 +153,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Polecenie").performClick()
         composeRule.onNodeWithText("Usuń wszystkie").performScrollTo().performClick()
         composeRule.onNodeWithText("Eksport").performClick()
-        composeRule.onNodeWithText("Sprawdź przed dodaniem").performScrollTo().performClick()
+        composeRule.onNodeWithText("Sprawdź przed dodaniem").performClick()
         composeRule.onNodeWithText("Liczba wpisów do usunięcia", substring = true).assertExists()
         composeRule.onNodeWithText("{", substring = true).assertDoesNotExist()
         composeRule.onNodeWithText("Anuluj").performClick()

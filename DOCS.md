@@ -319,8 +319,8 @@ testing still require valid fields. The component picker explains each type and 
 Field and choice labels are translated; the original API keys and values remain in JSON. The approximate live preview is
 available below the form. The review step shows the final preview, warnings, Tasker events and
 JSON. Sending a test there publishes a real change after confirmation, including replacement,
-eviction or deletion. Use disposable keys for testing. In the plugin editor, **Check before adding**
-is above **Save in Tasker** and opens even when you use a variable. This is a read-only preview
+eviction or deletion. Use disposable keys for testing. In both editors, **Check before adding**
+is above the primary export button and opens even when you use a variable. This is a read-only preview
 when values are still unknown. Save the action and run the task in Tasker to substitute real values.
 
 Templates fill the editor, not the Tasker profile. Use **Phone battery** with Tasker's built-in

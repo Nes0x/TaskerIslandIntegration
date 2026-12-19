@@ -95,7 +95,7 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
         bottomBar = {
             Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
-                    if (builderState.step == 2 && onSave != null) {
+                    if (builderState.step == 2) {
                         ReviewBeforeAddingButton(enabled = canExport) { reviewing = true }
                         Spacer(Modifier.height(6.dp))
                     }
@@ -187,8 +187,8 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                 when (builderState.step) {
                     0 -> BuilderBasics(builderState, rules, onSelect = { dialog = it })
                     1 -> BuilderOptions(builderState, rules)
-                    2 -> BuilderExport(builderState, rules, configuration, configurationJson.toString(2), canExport, canTest, onSave != null, onJsonCopy = { copy(extra = false) }) {
-                        reviewing = true
+                    2 -> BuilderExport(builderState, rules, configuration, configurationJson.toString(2), canExport, canTest, onSave != null) {
+                        copy(extra = false)
                     }
                 }
                 if (builderState.step != 2 && builderState.mode != "action") {
@@ -328,7 +328,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
 }
 
 @Composable
-private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, configuration: IslandConfiguration, pretty: String, canExport: Boolean, canTest: Boolean, plugin: Boolean, onJsonCopy: () -> Unit, onTest: () -> Unit) {
+private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, configuration: IslandConfiguration, pretty: String, canExport: Boolean, canTest: Boolean, plugin: Boolean, onJsonCopy: () -> Unit) {
     val context = LocalContext.current
     val allowOpen = openingAllowed()
     val warnings = builderState.warnings(context, allowOpen, rules)
@@ -361,7 +361,6 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
     ComponentPreview(builderState.mode, configuration, false)
     if (builderState.mode != "action" && IslandBridge.connected && canTest)
         VisibilityHelp(builderState.mode, configuration)
-    if (!plugin) ReviewBeforeAddingButton(enabled = canExport, onClick = onTest)
     if (!plugin && !IslandStore.allowUnauthenticatedAccess(context)) {
         Text(stringResource(R.string.send_token_note), style = MaterialTheme.typography.bodySmall)
     }
