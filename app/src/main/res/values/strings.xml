@@ -768,6 +768,10 @@
         <item quantity="other">%1$d icons</item>
     </plurals>
     <string name="template_profiles">Tasker profiles</string>
+    <string name="profile_offer_title">Save a Tasker profile too?</string>
+    <string name="profile_offer_description">The template is ready in the editor. The optional profile includes the trigger and task.</string>
+    <string name="profile_offer_save">Save profile file</string>
+    <string name="profile_offer_skip">Not now</string>
     <string name="profile_intro">Choose a profile to save a file for Tasker.</string>
     <string name="profile_battery">Live battery level</string>
     <string name="profile_battery_desc">Updates the pill when the battery level changes.</string>

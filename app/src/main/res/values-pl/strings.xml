@@ -772,6 +772,10 @@
         <item quantity="other">%1$d ikon</item>
     </plurals>
     <string name="template_profiles">Profile Taskera</string>
+    <string name="profile_offer_title">Zapisać też profil do Taskera?</string>
+    <string name="profile_offer_description">Szablon jest już w kreatorze. Profil zawiera wyzwalacz i zadanie.</string>
+    <string name="profile_offer_save">Zapisz plik profilu</string>
+    <string name="profile_offer_skip">Nie teraz</string>
     <string name="profile_intro">Wybierz profil, żeby zapisać plik do importu w Taskerze.</string>
     <string name="profile_battery">Poziom baterii na żywo</string>
     <string name="profile_battery_desc">Odświeża pigułkę, gdy zmienia się poziom baterii.</string>

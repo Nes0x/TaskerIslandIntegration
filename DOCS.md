@@ -341,7 +341,7 @@ It does not read or replace your existing profiles. Use a separate project for t
 - **Live battery level** updates its pill on Tasker's Battery Changed event.
 - **Charging indicator** shows a different pill when power is connected and removes it when power is disconnected.
 
-Each profile uses the same content as its matching template in the editor: **Phone battery** or **Charging indicator**.
+Each profile uses the same content as its matching template in the editor: **Phone battery** or **Charging indicator**. Picking either template fills the editor first and offers to save the profile. Choosing **Not now** keeps only the template.
 
 In Tasker, touch and hold **Profiles**, choose **Import**, and select the file. The tasks use
 the native **Island action** plug-in, not Send Intent.

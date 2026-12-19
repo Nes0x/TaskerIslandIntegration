@@ -134,27 +134,26 @@ internal fun isLocalTaskerProfileDestination(uri: Uri): Boolean =
     )
 
 @Composable
-internal fun TaskerProfileList() {
+internal fun TaskerProfileSaveDialog(profile: TaskerProfile, close: () -> Unit, onResult: (Int) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var choice by rememberSaveable { mutableStateOf<TaskerProfile?>(null) }
-    var pending by rememberSaveable { mutableStateOf<TaskerProfile?>(null) }
+    var waitingForFile by rememberSaveable { mutableStateOf(false) }
     var pendingPrivate by rememberSaveable { mutableStateOf(false) }
-    var status by rememberSaveable { mutableIntStateOf(0) }
 
     fun finished(uri: Uri?, withCredential: Boolean) {
-        val profile = pending
-        val matchingRequest = pendingPrivate == withCredential
-        pending = null
-        pendingPrivate = false
-        if (uri == null || profile == null || !matchingRequest) return
+        if (!waitingForFile || pendingPrivate != withCredential) return
+        if (uri == null) {
+            close()
+            return
+        }
         if (withCredential && !isLocalTaskerProfileDestination(uri)) {
-            status = R.string.profile_private_local_only
+            onResult(R.string.profile_private_local_only)
+            close()
             return
         }
 
         scope.launch {
-            status = try {
+            val result = try {
                 withContext(Dispatchers.IO) {
                     requireNotNull(context.contentResolver.openOutputStream(uri)).bufferedWriter().use {
                         val credential = if (withCredential) IslandStore.token(context) else null
@@ -167,6 +166,8 @@ internal fun TaskerProfileList() {
             } catch (_: Exception) {
                 R.string.profile_save_failed
             }
+            onResult(result)
+            close()
         }
     }
 
@@ -177,41 +178,47 @@ internal fun TaskerProfileList() {
         finished(it, withCredential = true)
     }
 
-    fun save(profile: TaskerProfile, withCredential: Boolean) {
-        pending = profile
+    fun save(withCredential: Boolean) {
+        if (waitingForFile) return
+        waitingForFile = true
         pendingPrivate = withCredential
-        status = 0
-        choice = null
         try {
             if (withCredential) writePrivate.launch(profile.file.removeSuffix(".prf.xml") + "-private.prf.xml")
             else writeShareable.launch(profile.file)
         } catch (_: ActivityNotFoundException) {
-            pending = null
-            pendingPrivate = false
-            status = R.string.profile_save_failed
+            onResult(R.string.profile_save_failed)
+            close()
         }
     }
 
+    if (!waitingForFile) AlertDialog(
+        onDismissRequest = close,
+        title = { Text(stringResource(profile.templateTitle)) },
+        text = { Text(stringResource(R.string.profile_private_warning)) },
+        confirmButton = {
+            TextButton(onClick = { save(withCredential = true) }) { Text(stringResource(R.string.profile_save_private)) }
+        },
+        dismissButton = {
+            TextButton(onClick = { save(withCredential = false) }) { Text(stringResource(R.string.profile_save_shareable)) }
+        },
+    )
+}
+
+@Composable
+internal fun TaskerProfileList() {
+    val context = LocalContext.current
+    var choice by rememberSaveable { mutableStateOf<TaskerProfile?>(null) }
+    var status by rememberSaveable { mutableIntStateOf(0) }
+
     TemplateCaption(R.string.profile_intro)
     for (profile in TaskerProfile.entries) {
-        TemplateRow(profile.templateTitle, profile.description, profile.icon) { choice = profile }
+        TemplateRow(profile.templateTitle, profile.description, profile.icon) {
+            status = 0
+            choice = profile
+        }
     }
     choice?.let { profile ->
-        AlertDialog(
-            onDismissRequest = { choice = null },
-            title = { Text(stringResource(profile.templateTitle)) },
-            text = { Text(stringResource(R.string.profile_private_warning)) },
-            confirmButton = {
-                TextButton(onClick = { save(profile, withCredential = true) }) {
-                    Text(stringResource(R.string.profile_save_private))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { save(profile, withCredential = false) }) {
-                    Text(stringResource(R.string.profile_save_shareable))
-                }
-            },
-        )
+        TaskerProfileSaveDialog(profile, close = { choice = null }, onResult = { status = it })
     }
     if (status != 0) Text(
         stringResource(status), style = MaterialTheme.typography.bodyMedium,

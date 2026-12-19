@@ -70,6 +70,27 @@ class BuilderUiTest {
         ui.onNodeWithText("includes your API token", substring = true).assertExists()
     }
 
+    @Test fun batteryTemplateCanBeUsedWithoutSavingAProfile() {
+        click("Start with a template")
+        ui.onNodeWithText("Island").performClick()
+        click("Phone battery")
+        ui.onNodeWithText("Save a Tasker profile too?").assertExists()
+        ui.onNodeWithText("Not now").performClick()
+        ui.onNodeWithText("%BATT%").assertExists()
+        ui.onNodeWithText("Only for me").assertDoesNotExist()
+    }
+
+    @Test fun chargingTemplateOffersTheRealProfileExportChoices() {
+        click("Start with a template")
+        ui.onNodeWithText("Island").performClick()
+        click("Charging indicator")
+        ui.onNodeWithText("Save a Tasker profile too?").assertExists()
+        ui.onNodeWithText("Save profile file").performClick()
+        ui.onNodeWithText("Charging indicator").assertExists()
+        ui.onNodeWithText("Only for me").assertExists()
+        ui.onNodeWithText("Save without token").assertExists()
+    }
+
     @Test fun templatePickerLoadsTheSquareBriefExample() {
         click("Start with a template")
         click("Square battery card")

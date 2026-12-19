@@ -54,7 +54,7 @@ internal val templateGroups = listOf(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun TemplateDialog(mode: String, onDismiss: () -> Unit, onLoad: (String) -> Unit) {
+internal fun TemplateDialog(mode: String, onDismiss: () -> Unit, onLoad: (String, TaskerProfile?) -> Unit) {
     var selected by rememberSaveable { mutableIntStateOf(if (mode == "brief") 1 else 0) }
     val sections = templateGroups.map { it.title } + R.string.template_profiles
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
@@ -91,7 +91,9 @@ internal fun TemplateDialog(mode: String, onDismiss: () -> Unit, onLoad: (String
                             TemplateCaption(R.string.template_intro)
                             templateGroups[selected].templates.forEach { template ->
                                 val json = stringResource(template.json)
-                                TemplateRow(template.title, template.description, template.icon) { onLoad(json) }
+                                TemplateRow(template.title, template.description, template.icon) {
+                                    onLoad(json, TaskerProfile.entries.firstOrNull { it.templateJson == template.json })
+                                }
                             }
                         }
                     }
