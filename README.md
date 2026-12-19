@@ -15,6 +15,7 @@ The app and the Tasker editor are easier to navigate. Settings are grouped by pu
 - Preview Tasker variables with sample data, or choose **Send anyway** to try their literal names on the Island.
 - Start from an example. The battery and charging templates can also save a ready-to-import Tasker profile.
 - Search Material icons in the builder, including expanded headers. Choose custom colors for the app and for fields that accept them.
+- Updated for Essentials 23.0, including wide and square layouts in Brief.
 
 ### Updating from before 1.4.1
 
@@ -137,7 +138,7 @@ You can keep a compatible version of the original Essentials for basic use. Audi
 Check for new versions in **Settings → Updates**. Background checks are optional.
 
 
-Choose the app’s color scheme under **Settings → Appearance**, independently of light or dark mode. Choose a preset or any custom color. In the editor, color fields support a custom palette, HEX input, and Tasker variables.
+Choose the app’s color scheme under **Settings → Appearance**, independently of light or dark mode. Choose a preset or any custom color. In the editor, supported color fields accept custom colors, HEX codes or Tasker variables. [How app colors and Essentials tints differ](DOCS.md#colors-and-appearance).
 
 ## About this project
 

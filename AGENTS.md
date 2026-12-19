@@ -5,6 +5,7 @@ Check `git status -sb`, remotes and recent history against current `origin/main`
 Read the relevant [test map](docs/DEVELOPMENT_GUIDE.md#code-and-tests), tests and [Tasker contract](DOCS.md) before editing.
 
 - Preserve the application ID, manifest components, public actions, extras, saved profiles and JSON. Keep UI strings and both root READMEs aligned in English and Polish. Keep other documentation in English. Keep private profiles and tokens out of Git.
+- For UI work, follow [UI defaults](docs/DEVELOPMENT_GUIDE.md#ui-defaults): reuse the existing theme and components, group related settings, and use one meaningful Material-style icon where it helps navigation or explains a state. Avoid decorative duplicates and keep actions and required information readable without icons.
 - Keep host changes separate. Use the [reviewed SDK pin](config/essentials-sdk.toml) and follow the [SDK update procedure](docs/DEVELOPMENT_GUIDE.md#sdk-updates).
 
 ## Release notes
