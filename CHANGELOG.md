@@ -9,7 +9,7 @@
 ### Improvements
 - Search the bundled Material Rounded catalog in every icon slot, including expanded headers.
 - Review variable-based layouts with sample data or send a test with display variables left as written.
-- Browse templates by category and see clearer controls and delivery feedback in both editors.
+- Find your way around the app and Tasker editor more easily with grouped settings, clearer sections, categorized templates and simpler feedback.
 
 ### Bug Fixes
 - Keep the builder footer next to the keyboard when editing text.
