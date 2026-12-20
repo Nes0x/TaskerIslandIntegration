@@ -392,11 +392,11 @@
     <string name="inline_enter_a_text_color_e_g_fffff_7c2d3001" formatted="false">Pick a color or enter a code such as #FFFFFF for white.</string>
     <string name="inline_accent_color_6860f97f" formatted="false">Accent color</string>
     <string name="inline_item_progress_and_button_col_deee680d" formatted="false">Item, progress and button color, e.g. #FF5722.</string>
-    <string name="inline_gestures_fb680a14" formatted="false">Gestures</string>
-    <string name="inline_tap_1b5e4516" formatted="false">Tap</string>
-    <string name="inline_choose_what_happens_on_tap_b_220c63d0" formatted="false">Choose what happens when the item is tapped.</string>
+    <string name="inline_gestures_fb680a14" formatted="false">Island gestures</string>
+    <string name="inline_tap_1b5e4516" formatted="false">Tap the pill</string>
+    <string name="inline_choose_what_happens_on_tap_b_220c63d0" formatted="false">Choose what happens when you tap the pill. This does not change what tapping the line does.</string>
     <string name="inline_long_press_ce20c8c4" formatted="false">Long press</string>
-    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">Choose what happens when the item is held. An Essentials long-press action takes precedence.</string>
+    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">Choose what happens when you hold the item. On the pill, a long-press action set in Essentials takes priority.</string>
     <string name="inline_background_tap_00675d1c" formatted="false">Background tap</string>
     <string name="inline_action_on_tapping_the_expand_0ab620cc" formatted="false">Choose what happens when the expanded panel background is tapped.</string>
     <string name="inline_on_open_f551468d" formatted="false">On open</string>
@@ -826,6 +826,7 @@
     <string name="builder_brief_panel_options">Page shown when opening the card</string>
     <string name="builder_brief_custom_content">Custom card content</string>
     <string name="builder_pill_appearance">Pill appearance</string>
+    <string name="builder_line_tap_note">Tapping the line opens the expanded view if it’s enabled. It doesn’t run the pill’s tap action.</string>
     <string name="builder_panel_gestures">View gestures</string>
     <string name="builder_player_lighting">Lighting effects</string>
     <string name="builder_feedback_count">Feedback (%1$d)</string>

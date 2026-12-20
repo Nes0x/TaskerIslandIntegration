@@ -394,11 +394,11 @@
     <string name="inline_enter_a_text_color_e_g_fffff_7c2d3001" formatted="false">Wybierz kolor z palety albo wpisz kod, np. #FFFFFF dla białego.</string>
     <string name="inline_accent_color_6860f97f" formatted="false">Kolor akcentu</string>
     <string name="inline_item_progress_and_button_col_deee680d" formatted="false">Kolor elementu, paska postępu i przycisków, np. #FF5722.</string>
-    <string name="inline_gestures_fb680a14" formatted="false">Gesty</string>
-    <string name="inline_tap_1b5e4516" formatted="false">Dotknięcie pigułki lub linii</string>
-    <string name="inline_choose_what_happens_on_tap_b_220c63d0" formatted="false">Wybierz, co ma się stać po dotknięciu elementu.</string>
+    <string name="inline_gestures_fb680a14" formatted="false">Gesty na wyspie</string>
+    <string name="inline_tap_1b5e4516" formatted="false">Dotknięcie pigułki</string>
+    <string name="inline_choose_what_happens_on_tap_b_220c63d0" formatted="false">Wybierz, co ma się stać po dotknięciu pigułki. To ustawienie nie dotyczy linii.</string>
     <string name="inline_long_press_ce20c8c4" formatted="false">Dłuższe przytrzymanie</string>
-    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">Wybierz reakcję na przytrzymanie elementu. Akcja dłuższego przytrzymania ustawiona w Essentials ma pierwszeństwo.</string>
+    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">Wybierz, co ma się stać po przytrzymaniu elementu. Jeśli w Essentials jest ustawiona akcja przytrzymania pigułki, ma ona pierwszeństwo.</string>
     <string name="inline_background_tap_00675d1c" formatted="false">Dotknięcie tła widoku</string>
     <string name="inline_action_on_tapping_the_expand_0ab620cc" formatted="false">Wybierz reakcję na dotknięcie tła rozwiniętego panelu.</string>
     <string name="inline_on_open_f551468d" formatted="false">Gdy Essentials chce otworzyć element</string>
@@ -830,6 +830,7 @@
     <string name="builder_brief_panel_options">Strona po otwarciu karty</string>
     <string name="builder_brief_custom_content">Własna treść karty</string>
     <string name="builder_pill_appearance">Wygląd pigułki</string>
+    <string name="builder_line_tap_note">Dotknięcie linii otwiera widok rozwinięty, jeśli jest włączony. Nie uruchamia akcji przypisanej do pigułki.</string>
     <string name="builder_panel_gestures">Gesty w widoku</string>
     <string name="builder_player_lighting">Efekty świetlne</string>
     <string name="builder_feedback_count">Uwagi (%1$d)</string>

@@ -367,6 +367,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
         if (category == BuilderOptionCategory.PANEL && !hasPanelOptions(rules)) return@mapNotNull null
         val fields = group.fields.filter {
             it.key != "token" && it.key !in switches && it.key in rules.schema.advanced && rules.visibleInForm(it.key) &&
+                (it.key != "tap" || !draft.isDisabled("compact_visible")) &&
                 (builderState.portable || IslandBridge.essentials.extended || it.key !in extendedFields)
         }
         if (fields.isEmpty()) null else OptionGroupContent(group, fields)
@@ -448,6 +449,9 @@ private fun BuilderOptionGroup(
         ) {
             if (group.title == R.string.inline_pill_4b10a36b && fields.any { it.options == TONES }) {
                 BuilderHint(R.string.pill_text_colors_from_essentials)
+            }
+            if (group.title == R.string.inline_line_and_actions_after_sendi_9e9c5b1f) {
+                BuilderHint(R.string.builder_line_tap_note)
             }
             fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules, showFieldIcon = false) } }
         }

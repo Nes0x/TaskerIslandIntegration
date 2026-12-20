@@ -208,7 +208,7 @@ class BuilderUiTest {
     }
 
     @Test fun tappingStepsPreservesDraftAndShowsReview() {
-        ui.onNodeWithText("Card title").performScrollTo().performTextInput("My card")
+        ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextInput("My card")
         ui.onNodeWithText("Export").performClick()
         ui.onNode(hasStateDescription("Step 3 of 3 · Export")).assertExists()
         ui.onNodeWithText("Basics").performClick()
@@ -220,15 +220,15 @@ class BuilderUiTest {
     }
 
     @Test fun characterLimitErrorsAppearAndClearAsTheValueChanges() {
-        ui.onNodeWithText("Card title").performScrollTo().performTextInput("x".repeat(33))
+        ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextInput("x".repeat(33))
         ui.onNodeWithText("Use no more than 32 characters.").assertExists()
-        ui.onNodeWithText("Card title").performTextReplacement("x".repeat(32))
+        ui.onNode(hasText("Card title") and hasSetTextAction()).performTextReplacement("x".repeat(32))
         ui.onNodeWithText("Use no more than 32 characters.").assertDoesNotExist()
         ui.onNodeWithText("Up to 32 characters in the card row.").assertDoesNotExist()
     }
 
     @Test fun systemBackInTaskerEditorPreservesDraft() {
-        ui.onNodeWithText("Card title").performScrollTo().performTextInput("Back test")
+        ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextInput("Back test")
         ui.onNodeWithText("Export").performClick()
         ui.runOnIdle { ui.activity.onBackPressedDispatcher.onBackPressed() }
         ui.onNode(hasStateDescription("Step 2 of 3 · Options")).assertExists()
@@ -240,7 +240,7 @@ class BuilderUiTest {
     @Test fun wizardShowsPreviewFeedbackAndTestAtEveryStep() {
         ui.onNode(hasStateDescription("Step 1 of 3 · Basics")).assertExists()
         ui.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
-        ui.onNodeWithText("Card title").performScrollTo().performTextInput("Demo card")
+        ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextInput("Demo card")
         inlinePreviewText("Demo card").assertExists()
         ui.onNodeWithText("Send current item to the island").assertDoesNotExist()
         ui.onNodeWithText("Preview").performClick()
@@ -263,6 +263,23 @@ class BuilderUiTest {
         ui.onNodeWithText("Preview").assertExists()
         ui.onNodeWithText("Feedback (", substring = true).assertExists()
         ui.onNodeWithText("Check before adding").assertExists()
+    }
+
+    @Test fun islandGesturesSeparatePillTapFromLineBehavior() {
+        click("More ways to start")
+        click("Import JSON")
+        ui.onNodeWithText("JSON / json:").performTextReplacement(
+            """{"kind":"item","text":"Status","tap":"ignore","line_start":"Line"}""",
+        )
+        ui.onNodeWithText("Import").performClick()
+        ui.onNodeWithText("Options").performClick()
+        click("Pill")
+        ui.onNodeWithText("Tap the pill").assertDoesNotExist()
+        click("Island gestures")
+        ui.onNodeWithText("Tap the pill").assertExists()
+        ui.onNodeWithText("Long press").assertExists()
+        click(ui.activity.getString(R.string.inline_line_and_actions_after_sendi_9e9c5b1f))
+        ui.onNodeWithText(ui.activity.getString(R.string.builder_line_tap_note)).assertExists()
     }
 
     @Test fun inlinePreviewShowsTheRequestedLineWithoutDuplicatingThePill() {
@@ -322,7 +339,7 @@ class BuilderUiTest {
         ui.onNodeWithText("Buttons").assertExists()
         ui.onNodeWithText("Export").performClick()
         ui.onNodeWithText("Basics").performClick()
-        ui.onNodeWithText("Card title").performScrollTo().performTextReplacement("Battery %BATT%")
+        ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextReplacement("Battery %BATT%")
         ui.onNodeWithText("Export").performClick()
         val before = ui.runOnIdle { IslandStore.load(ui.activity, "brief") }
         ui.onNodeWithText("Check before adding").assertIsDisplayed().assertIsEnabled().performClick()
@@ -341,7 +358,7 @@ class BuilderUiTest {
         val key = "test_tasker_literal"
         try {
             ui.onNodeWithText("Item ID").performScrollTo().performTextReplacement(key)
-            ui.onNodeWithText("Card title").performScrollTo().performTextReplacement("Battery %BATT%")
+            ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextReplacement("Battery %BATT%")
             ui.onNodeWithText("Export").performClick()
             ui.onNodeWithText("Check before adding").performClick()
             ui.onNodeWithText("Battery 75%").assertExists()
@@ -371,7 +388,7 @@ class BuilderUiTest {
     }
 
     @Test fun exportNamesTheFieldBlockingSave() {
-        ui.onNodeWithText("Card title").performScrollTo().performTextReplacement("a".repeat(33))
+        ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextReplacement("a".repeat(33))
         ui.onNodeWithText("Export").performClick()
         ui.onNodeWithText("Save in Tasker").assertIsNotEnabled()
         ui.onNodeWithText("Feedback (", substring = true).performClick()
