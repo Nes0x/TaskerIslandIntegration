@@ -40,6 +40,11 @@ class BuilderState {
         }
     }
 
+    internal fun setVisibleField(key: String, value: String) {
+        setField(key, value)
+        builderLegacyAlias(mode, key)?.let(values::remove)
+    }
+
     var dialog by mutableStateOf("")
     var rejectedSource by mutableStateOf<String?>(null)
         private set
@@ -186,7 +191,12 @@ internal fun BuilderState.events(context: Context, allowOpen: Boolean, rules: Bu
     return callbackEvents
 }
 
-internal fun BuilderState.warnings(context: Context, allowOpen: Boolean, rules: BuilderRules = rules()): List<String> {
+internal fun BuilderState.warnings(
+    context: Context,
+    allowOpen: Boolean,
+    rules: BuilderRules = rules(),
+    includeVariableNote: Boolean = true,
+): List<String> {
     val payload = rules.payload()
     val warnings = mutableListOf<String>()
     fun fieldLabel(key: String) = rules.fields[key]?.label?.let(context::getString)
@@ -231,7 +241,7 @@ internal fun BuilderState.warnings(context: Context, allowOpen: Boolean, rules: 
     if (rules.surface && inactive.any { it in setOf("input_action","input_clear","exp_input_button") })
         warnings.add(context.getString(R.string.warn_input))
     val dynamic = payload.filterValues { it.dynamic() }.keys
-    if (dynamic.isNotEmpty()) warnings += context.getString(R.string.inline_conditional_on_tasker_variab_a56aa58f) + " · " + dynamic.joinToString(transform = ::fieldLabel)
+    if (includeVariableNote && dynamic.isNotEmpty()) warnings += context.getString(R.string.inline_conditional_on_tasker_variab_a56aa58f) + " · " + dynamic.joinToString(transform = ::fieldLabel)
     if ("priority" in inactive && "priority_override" in payload) warnings += context.getString(R.string.warn_priority)
     if (mode == "brief" && payload.hasBriefPage() && Gestures.tokens(payload.briefTap(), true).any { it in setOf("remove","clear","dismiss","collapse") } &&
         !(payload.briefTap().contains("collapse", true) && buttons.isNotEmpty()))

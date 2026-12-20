@@ -143,7 +143,9 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Strona po otwarciu karty").performScrollTo().performClick()
         composeRule.onNodeWithText("Przyciski").assertExists()
         composeRule.onNodeWithText("Dalej: eksport").performClick()
+        composeRule.onNodeWithText("Podgląd").performClick()
         composeRule.onNodeWithText("Odśwież").assertExists()
+        composeRule.onNodeWithText("Zamknij").performClick()
     }
 
     @Test
@@ -171,7 +173,9 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Strona po otwarciu karty").performScrollTo().performClick()
         composeRule.onNodeWithText("Przyciski").assertExists()
         composeRule.onNodeWithText("Dalej: eksport").performClick()
+        composeRule.onNodeWithText("Podgląd").performClick()
         composeRule.onNodeWithText("Odśwież").assertExists()
+        composeRule.onNodeWithText("Zamknij").performClick()
         composeRule.onNodeWithText("Kopiuj do Taskera").performClick()
         composeRule.runOnIdle {
             val clipboard = composeRule.activity.getSystemService(ClipboardManager::class.java)
@@ -194,6 +198,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Dalej: opcje").performClick()
         composeRule.onNodeWithText("Dalej: eksport").performClick()
 
+        composeRule.onNodeWithText("Podgląd").performClick()
         composeRule.onNodeWithText("Rano").assertExists()
         composeRule.onNodeWithText("Poprzednia").assertIsNotEnabled()
         composeRule.onNodeWithText("Następna").performScrollTo().performClick()

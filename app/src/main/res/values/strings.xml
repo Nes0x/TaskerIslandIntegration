@@ -304,7 +304,7 @@
     <string name="inline_draw_card_content">Custom card content</string>
     <string name="inline_draw_card_content_help">Let the add-on draw the card and show a progress bar. This needs a version of Essentials that supports card shapes.</string>
     <string name="inline_provider_card_preview_sdk">Custom card preview</string>
-    <string name="inline_card_tap_action_sdk">When you tap the card</string>
+    <string name="inline_card_tap_action_sdk">Instead of opening the card page</string>
     <string name="inline_card_tap_action_help_sdk">Choose what happens instead of opening the card page. Send event tells Tasker the card was tapped, then Essentials collapses the island. Requires support for card shapes.</string>
     <string name="inline_brief_row_appearance_97c7870d" formatted="false">Brief card appearance</string>
     <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">Emoji on the left of the card, such as 📅.</string>
@@ -468,7 +468,7 @@
     <string name="inline_import_json_8fd15d8a" formatted="false">Import JSON</string>
     <string name="inline_clear_form_54b7be48" formatted="false">Clear form</string>
     <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Include Nes0x features</string>
-    <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">Advanced card tap actions</string>
+    <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">More actions after opening the card page</string>
     <string name="inline_view_preview_29c42fe5">When expanded</string>
     <string name="inline_warnings_1_s_ccf2942d">Warnings (%1$s)</string>
     <string name="inline_events_sent_to_tasker_48afbac4" formatted="false">Events sent to Tasker</string>
@@ -828,4 +828,17 @@
     <string name="builder_pill_appearance">Pill appearance</string>
     <string name="builder_panel_gestures">View gestures</string>
     <string name="builder_player_lighting">Lighting effects</string>
+    <string name="builder_feedback_count">Feedback (%1$d)</string>
+    <string name="builder_feedback_title">Feedback and tips</string>
+    <string name="builder_feedback_none">Nothing to flag for this setup.</string>
+    <string name="builder_feedback_fix">Needs fixing</string>
+    <string name="builder_feedback_display">What might not appear</string>
+    <string name="builder_feedback_tips">Good to know</string>
+    <string name="builder_appearance_preview_note">This is a visual preview. Nothing is sent to Essentials.</string>
+    <string name="builder_feedback_open">See feedback</string>
+    <string name="symbol_source_emoji">Emoji</string>
+    <string name="symbol_source_image">Image</string>
+    <string name="symbol_image_value">Base64 image or variable</string>
+    <string name="symbol_image_help">Paste a Base64-encoded image or enter a Tasker variable that contains it.</string>
+    <string name="symbol_image_invalid">Couldn’t read this image. Check the Base64 or enter a Tasker variable.</string>
 </resources>

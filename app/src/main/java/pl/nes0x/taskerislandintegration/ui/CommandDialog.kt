@@ -113,15 +113,16 @@ internal fun CommandDialog(configuration: IslandConfiguration, literalPreviewMod
                     result?.followUp?.delivery == Delivery.FAILED) {
                     EssentialsButton()
                 } else if (result?.dispatch?.delivery == Delivery.SENT && command != null) {
-                    if (command.action == Action.SET && command.input.booleanValue("peek") &&
-                        !command.input.booleanValue("expand") && result?.followUp?.delivery == Delivery.SENT
-                    ) Text(stringResource(R.string.help_peek), style = MaterialTheme.typography.bodySmall)
                     when (command.action) {
                         Action.SET -> {
                             val entry = remember(command, IslandBridge.version) {
                                 IslandStore.load(context, command.target).firstOrNull { it["key"] == command.key }
                             }
-                            if (entry != null && result?.audioSkipped == false) VisibilityHelp(command.target, entry)
+                            if (entry != null && result?.audioSkipped == false) {
+                                val requestedLine = command.target == "item" && command.input.booleanValue("peek") &&
+                                    !command.input.booleanValue("expand") && !entry.isDisabled("line_visible") && entry.hasLineContent()
+                                VisibilityHelp(command.target, entry, afterSendLine = requestedLine)
+                            }
                         }
                         Action.EXPAND, Action.PEEK, Action.OPEN_APP -> {
                             ExpandablePanel(context.getString(R.string.help_no_effect)) {

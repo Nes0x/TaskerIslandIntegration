@@ -47,7 +47,7 @@ class BuilderUiTest {
         ui.onNodeWithText("JSON / json:").performTextReplacement("""{"kind":"brief","title":"Report","page":false}""")
         ui.onNodeWithText("Import").performClick()
         ui.onNodeWithText("Report").assertExists()
-        ui.onNodeWithText("On card tap").assertDoesNotExist()
+        ui.onNodeWithText("When the card page opens").assertDoesNotExist()
         click("Import JSON")
         ui.onNodeWithText("JSON / json:").performTextReplacement("""{"kind":"option"}""")
         ui.onNodeWithText("Cancel").performClick()
@@ -79,6 +79,7 @@ class BuilderUiTest {
         )
         ui.onNodeWithText("Import").performClick()
         ui.onNodeWithText("Export").performClick()
+        ui.onNodeWithText("Preview").performClick()
         ui.onNodeWithText("First pill label").assertExists()
         ui.onNodeWithText("Hidden third label").assertDoesNotExist()
     }
@@ -96,6 +97,24 @@ class BuilderUiTest {
         ui.onNodeWithText("Emoji or Tasker variable").performTextInput("🎵")
         ui.onNodeWithText("Use").performClick()
         ui.onNode(hasStateDescription("🎵")).assertExists()
+    }
+
+    @Test fun rightIconUsesOneFieldAndPreservesAnImageVariable() {
+        ui.onNodeWithText("Next: options").performClick()
+        click("Brief card")
+        click("Brief card appearance")
+        ui.onNodeWithText("Custom right icon").assertDoesNotExist()
+        click(ui.activity.getString(R.string.inline_right_side_emoji_icon_5a0b52f8))
+        ui.onNodeWithText("Custom").performClick()
+        click("Image")
+        ui.onNodeWithText("Base64 image or variable").performTextInput("%right_icon")
+        click("Use")
+        click(ui.activity.getString(R.string.inline_right_side_emoji_icon_5a0b52f8))
+        ui.onNodeWithText("%right_icon").assertExists()
+        ui.onNodeWithText("Close").performClick()
+        ui.onNodeWithText("Export").performClick()
+        click("Show JSON")
+        ui.onNodeWithText("\"trailing_icon_b64\": \"%right_icon\"", substring = true).assertExists()
     }
 
     @Test fun templateCategoriesSeparateProfilesFromFormExamples() {
@@ -152,6 +171,8 @@ class BuilderUiTest {
         click("Start with a template")
         click("Square battery card")
         ui.onNodeWithText("Export").performClick()
+        ui.onNodeWithText("Feedback (", substring = true).performClick()
+        ui.onNodeWithText("Good to know").assertExists()
         ui.onNodeWithText(ui.activity.getString(R.string.export_preview_tasker_values)).assertExists()
         ui.onNodeWithText(ui.activity.getString(R.string.brief_shape_pair_hint)).assertExists()
     }
@@ -212,14 +233,27 @@ class BuilderUiTest {
         ui.onNodeWithText("Back test").assertExists()
     }
 
-    @Test fun wizardShowsProgressAndKeepsLiveTestInReview() {
+    @Test fun wizardShowsPreviewFeedbackAndTestAtEveryStep() {
         ui.onNode(hasStateDescription("Step 1 of 3 · Basics")).assertExists()
+        ui.onNodeWithText("Card title").performScrollTo().performTextInput("Demo card")
         ui.onNodeWithText("Send current item to the island").assertDoesNotExist()
+        ui.onNodeWithText("Preview").performClick()
+        ui.onNodeWithText(ui.activity.getString(R.string.builder_appearance_preview_note)).assertExists()
+        ui.onNodeWithText("Close").performClick()
+        ui.onNodeWithText("Check before adding").assertExists()
         ui.onNodeWithText("Next: options").performClick()
         ui.onNode(hasStateDescription("Step 2 of 3 · Options")).assertExists()
         ui.onNodeWithText("Send current item to the island").assertDoesNotExist()
+        ui.onNodeWithText("Preview").assertExists()
+        ui.onNodeWithText("Check before adding").performClick()
+        ui.onNodeWithText("Cancel").performClick()
+        ui.onNodeWithText("Feedback (", substring = true).performClick()
+        ui.onNodeWithText("Feedback and tips").assertExists()
+        ui.onNodeWithText("Close").performClick()
         ui.onNodeWithText("Next: export").performClick()
         ui.onNode(hasStateDescription("Step 3 of 3 · Export")).assertExists()
+        ui.onNodeWithText("Preview").assertExists()
+        ui.onNodeWithText("Feedback (", substring = true).assertExists()
         ui.onNodeWithText("Check before adding").assertExists()
     }
 
@@ -314,8 +348,10 @@ class BuilderUiTest {
     @Test fun exportNamesTheFieldBlockingSave() {
         ui.onNodeWithText("Card title").performScrollTo().performTextReplacement("a".repeat(33))
         ui.onNodeWithText("Export").performClick()
-        ui.onNodeWithText("Basics · Card title · Use no more than 32 characters.").assertExists()
         ui.onNodeWithText("Save in Tasker").assertIsNotEnabled()
+        ui.onNodeWithText("Feedback (", substring = true).performClick()
+        ui.onNodeWithText("Needs fixing").assertExists()
+        ui.onNodeWithText("Basics · Card title · Use no more than 32 characters.").assertExists()
     }
     @Test fun colorPickerFillsTheFieldWithoutRemovingManualInput() {
         ui.onNodeWithText("Options").performClick()
