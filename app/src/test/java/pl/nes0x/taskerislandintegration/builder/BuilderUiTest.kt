@@ -239,7 +239,7 @@ class BuilderUiTest {
 
     @Test fun wizardShowsPreviewFeedbackAndTestAtEveryStep() {
         ui.onNode(hasStateDescription("Step 1 of 3 · Basics")).assertExists()
-        ui.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
+        inlinePreviewText(ui.activity.getString(R.string.builder_shape_empty_preview)).assertIsDisplayed()
         ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextInput("Demo card")
         inlinePreviewText("Demo card").assertExists()
         ui.onNodeWithText("Send current item to the island").assertDoesNotExist()

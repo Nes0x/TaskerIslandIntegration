@@ -186,7 +186,16 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                     BuilderInlinePreview(builderState.mode, configuration)
                 }
                 when (builderState.step) {
-                    0 -> BuilderBasics(builderState, rules, onSelect = { dialog = it })
+                    0 -> BuilderBasics(
+                        builderState, rules,
+                        onSelect = { dialog = it },
+                        onChangeMode = { mode ->
+                            if (builderState.draft().isEmpty()) {
+                                builderState.reset(mode)
+                                goTo(0)
+                            } else dialog = "mode/$mode"
+                        },
+                    )
                     1 -> BuilderOptions(builderState, rules)
                     2 -> BuilderExport(builderState, rules, configuration, configurationJson.toString(2), canExport, onSave != null) {
                         copy(extra = false)
@@ -259,6 +268,7 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                 Button(onClick = {
                     builderState.reset(builderState.mode)
                     dialog = ""
+                    goTo(0)
                 }) { Text(stringResource(R.string.inline_clear_7c4091b8)) }
             },
         )
@@ -267,7 +277,12 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, onSelect: (String) -> Unit) {
+private fun BuilderBasics(
+    builderState: BuilderState,
+    rules: BuilderRules,
+    onSelect: (String) -> Unit,
+    onChangeMode: (String) -> Unit,
+) {
     val context = LocalContext.current
     BuilderGroupSurface {
         FieldTitle(stringResource(R.string.inline_what_would_you_like_to_creat_0fafd524), stringResource(R.string.inline_fields_accept_tasker_variabl_9c6e5bab))
@@ -286,9 +301,7 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, onSel
                         leadingIcon = { BuilderIcon(identifier) },
                         onClick = {
                             showModes = false
-                            if (identifier != builderState.mode) {
-                                if (builderState.draft().isEmpty()) builderState.reset(identifier) else onSelect("mode/$identifier")
-                            }
+                            if (identifier != builderState.mode) onChangeMode(identifier)
                         },
                     )
                 }
