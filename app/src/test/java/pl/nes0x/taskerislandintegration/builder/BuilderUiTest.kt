@@ -148,6 +148,14 @@ class BuilderUiTest {
         ui.onNodeWithText("Preview of the selected shape").assertExists()
     }
 
+    @Test fun squarePreviewExplainsTaskerVariablesAndHostLayout() {
+        click("Start with a template")
+        click("Square battery card")
+        ui.onNodeWithText("Export").performClick()
+        ui.onNodeWithText(ui.activity.getString(R.string.export_preview_tasker_values)).assertExists()
+        ui.onNodeWithText(ui.activity.getString(R.string.brief_shape_pair_hint)).assertExists()
+    }
+
     @Test fun libraryReopensAfterSavingAndRecreatingEditor() {
         click("More ways to start")
         click("Library")
