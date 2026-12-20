@@ -56,9 +56,11 @@ internal fun collectBuilderFeedback(
             if (field == null) {
                 add(error)
             } else {
-                val basic = field in rules.schema.basic
-                val group = if (basic) R.string.inline_basics_779f6fda else rules.schema.groups.first { field in it.fields }.title
-                val label = context.getString(field.label)
+                val visibleKey = builderAliasTarget(builderState.mode, field.key) ?: field.key
+                val visibleField = rules.fields.getValue(visibleKey)
+                val basic = visibleField in rules.schema.basic
+                val group = if (basic) R.string.inline_basics_779f6fda else rules.schema.groups.first { visibleField in it.fields }.title
+                val label = context.getString(visibleField.label)
                 val limit = rules.characterLimit(field.key)?.takeIf { field.key in overlongFields }
                 val reason = if (limit == null) context.getString(R.string.inline_check_field_1_s_7c59a4e9, label)
                     else "$label · " + context.getString(R.string.inline_field_too_long, limit)

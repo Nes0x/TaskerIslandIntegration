@@ -47,7 +47,7 @@ class BuilderUiTest {
         ui.onNodeWithText("JSON / json:").performTextReplacement("""{"kind":"brief","title":"Report","page":false}""")
         ui.onNodeWithText("Import").performClick()
         ui.onNodeWithText("Report").assertExists()
-        ui.onNodeWithText("On card tap").assertDoesNotExist()
+        ui.onNodeWithText("When the card page opens").assertDoesNotExist()
         click("Import JSON")
         ui.onNodeWithText("JSON / json:").performTextReplacement("""{"kind":"option"}""")
         ui.onNodeWithText("Cancel").performClick()

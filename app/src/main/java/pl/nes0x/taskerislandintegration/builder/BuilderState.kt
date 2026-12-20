@@ -40,6 +40,11 @@ class BuilderState {
         }
     }
 
+    internal fun setVisibleField(key: String, value: String) {
+        setField(key, value)
+        builderLegacyAlias(mode, key)?.let(values::remove)
+    }
+
     var dialog by mutableStateOf("")
     var rejectedSource by mutableStateOf<String?>(null)
         private set

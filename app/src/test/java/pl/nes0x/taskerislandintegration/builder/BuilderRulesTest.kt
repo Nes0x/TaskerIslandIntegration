@@ -37,6 +37,34 @@ class BuilderRulesTest {
         assertEquals(section("brief", "page_header"), section("brief", "page_height"))
     }
 
+    @Test fun visualEditorCombinesLegacyTitleAndBriefHeightWithoutChangingUntouchedKeys() {
+        val state = BuilderState()
+        state.importJson(context, """{"kind":"brief","text":"Legacy title","exp_height":180}""")
+        val rules = state.rules()
+        assertTrue(rules.visibleInForm("title"))
+        assertTrue(rules.visibleInForm("page_height"))
+        assertFalse(rules.visibleInForm("text"))
+        assertFalse(rules.visibleInForm("exp_height"))
+        assertEquals("Legacy title", state.values.builderFieldValue("brief", "title"))
+        assertEquals("180", state.values.builderFieldValue("brief", "page_height"))
+        assertEquals("Legacy title", state.buildConfiguration()["text"])
+        assertEquals("180", state.buildConfiguration()["exp_height"])
+
+        state.setVisibleField("title", "New title")
+        state.setVisibleField("page_height", "200")
+        assertEquals("New title", state.buildConfiguration()["title"])
+        assertEquals("200", state.buildConfiguration()["page_height"])
+        assertFalse("text" in state.values)
+        assertFalse("exp_height" in state.values)
+
+        state.importJson(context, """{"kind":"option","text":"Legacy switch label"}""")
+        assertEquals("Legacy switch label", state.values.builderFieldValue("option", "title"))
+        assertFalse(state.rules().visibleInForm("text"))
+        state.setVisibleField("title", "New switch label")
+        assertEquals("New switch label", state.buildConfiguration()["title"])
+        assertFalse("text" in state.values)
+    }
+
     @Test fun optionsNestUnderTheirComponentAndHideDisabledPanels() {
         assertEquals(BuilderOptionCategory.PILL, builderOptionCategory(R.string.inline_custom_pill_layout_417b4a21))
         assertEquals(BuilderOptionCategory.BRIEF, builderOptionCategory(R.string.inline_brief_tap_and_page_e1639034))

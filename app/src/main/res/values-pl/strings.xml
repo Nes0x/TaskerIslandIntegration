@@ -306,7 +306,7 @@
     <string name="inline_draw_card_content">Własna treść karty</string>
     <string name="inline_draw_card_content_help">Dodatek sam wyświetla zawartość karty, np. pasek postępu. Wymaga Essentials z obsługą kształtów kart.</string>
     <string name="inline_provider_card_preview_sdk">Podgląd własnej karty</string>
-    <string name="inline_card_tap_action_sdk">Akcja po dotknięciu karty</string>
+    <string name="inline_card_tap_action_sdk">Zamiast otwierania strony</string>
     <string name="inline_card_tap_action_help_sdk">Wybierz, co ma się stać zamiast otwarcia karty. „Wyślij zdarzenie” powiadamia Taskera, a Essentials zwija wyspę. Wymaga obsługi kształtów kart.</string>
     <string name="inline_brief_row_appearance_97c7870d" formatted="false">Wygląd karty Brief</string>
     <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">Emoji po lewej stronie karty, np. 📅.</string>
@@ -470,7 +470,7 @@
     <string name="inline_import_json_8fd15d8a" formatted="false">Importuj JSON</string>
     <string name="inline_clear_form_54b7be48" formatted="false">Wyczyść formularz</string>
     <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Uwzględnij funkcje Nes0x</string>
-    <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">Dodatkowe akcje po dotknięciu karty</string>
+    <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">Więcej akcji po otwarciu strony</string>
     <string name="inline_view_preview_29c42fe5">Po rozwinięciu</string>
     <string name="inline_warnings_1_s_ccf2942d">Uwagi (%1$s)</string>
     <string name="inline_events_sent_to_tasker_48afbac4" formatted="false">Zdarzenia do Taskera</string>

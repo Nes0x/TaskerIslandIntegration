@@ -362,9 +362,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
             it.key != "token" && it.key !in switches && it.key in rules.schema.advanced && rules.visibleInForm(it.key) &&
                 (builderState.portable || IslandBridge.essentials.extended || it.key !in extendedFields)
         }
-        val advancedBriefTap = builderState.mode == "brief" && rules.surface && group.title == R.string.inline_brief_tap_and_page_e1639034
-        if (fields.isEmpty() && !advancedBriefTap) null
-        else OptionGroupContent(group, fields, advancedBriefTap)
+        if (fields.isEmpty()) null else OptionGroupContent(group, fields)
     }
     val shownCategories = mutableSetOf<BuilderOptionCategory>()
     groups.forEach { content ->
@@ -405,7 +403,6 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
 private data class OptionGroupContent(
     val group: BuilderGroup,
     val fields: List<BuilderField>,
-    val advancedBriefTap: Boolean,
 )
 
 @Composable
@@ -416,7 +413,7 @@ private fun BuilderOptionGroup(
     nested: Boolean,
     showDivider: Boolean = false,
 ) {
-    val (group, fields, advancedBriefTap) = content
+    val (group, fields) = content
     val title = when (group.title) {
         R.string.inline_general_4847f71b -> R.string.tasker_data
         R.string.inline_pill_4b10a36b -> R.string.builder_pill_appearance
@@ -446,16 +443,6 @@ private fun BuilderOptionGroup(
                 BuilderHint(R.string.pill_text_colors_from_essentials)
             }
             fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules, showFieldIcon = false) } }
-            if (advancedBriefTap) {
-                ExpandablePanel(
-                    stringResource(R.string.inline_advanced_card_tap_actions_3978858d),
-                    icon = "action",
-                    showDivider = false,
-                    nested = true,
-                ) {
-                    ActionEditor(builderState.values["brief_tap"].orEmpty(), rules.actions("brief_tap")) { builderState.setField("brief_tap", it) }
-                }
-            }
         }
     }
 }

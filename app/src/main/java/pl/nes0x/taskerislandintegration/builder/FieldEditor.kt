@@ -86,7 +86,7 @@ internal fun FieldEditor(
     showFieldIcon: Boolean = true,
 ) {
     val context = LocalContext.current
-    val fieldValue = builderState.values[field.key] ?: ""
+    val fieldValue = builderState.values.builderFieldValue(builderState.mode, field.key)
     val label = context.getString(field.label)
     val leading: (@Composable () -> Unit)? = if (showFieldIcon) ({ FormFieldIcon(field) }) else null
     val help = field.help.takeIf { it != 0 }?.let(context::getString).orEmpty()
@@ -127,7 +127,7 @@ internal fun FieldEditor(
     when (field.type) {
         BuilderFieldType.TEXT, BuilderFieldType.MULTI, BuilderFieldType.INT, BuilderFieldType.DECIMAL, BuilderFieldType.COLOR -> OutlinedTextField(
             value = fieldValue,
-            onValueChange = { builderState.setField(field.key, it) },
+            onValueChange = { builderState.setVisibleField(field.key, it) },
             label = { Text(label) },
             leadingIcon = leading,
             isError = characterLimitError != null,
@@ -201,10 +201,18 @@ internal fun FieldEditor(
                     }
                 }
             }
-            if (!quick || field.key != "brief_tap") ActionEditor(fieldValue, rules.actions(field.key)) { builderState.setField(field.key, it) }
-            else if (fieldValue.isNotBlank() && fieldValue !in listOf("default", "callback", "callback+collapse")) {
-                Text(context.getString(R.string.inline_custom_action_c1beb7c4) + actionSummary(fieldValue), style = MaterialTheme.typography.bodySmall)
-            }
+            if (quick && field.key == "brief_tap") {
+                val custom = fieldValue.isNotBlank() && fieldValue !in listOf("default", "callback", "callback+collapse")
+                ExpandablePanel(
+                    stringResource(R.string.inline_advanced_card_tap_actions_3978858d),
+                    initiallyExpanded = custom,
+                    icon = "action",
+                    nested = true,
+                    showDivider = false,
+                ) {
+                    ActionEditor(fieldValue, rules.actions(field.key)) { builderState.setField(field.key, it) }
+                }
+            } else ActionEditor(fieldValue, rules.actions(field.key)) { builderState.setField(field.key, it) }
         }
         BuilderFieldType.BUTTONS -> if (!fieldValue.dynamic()) ButtonsEditor(builderState, rules)
         BuilderFieldType.ROWS -> if (!fieldValue.dynamic()) RowsEditor(builderState)

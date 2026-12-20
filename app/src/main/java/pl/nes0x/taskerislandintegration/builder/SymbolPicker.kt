@@ -49,7 +49,7 @@ internal val symbolFields = mapOf(
 // Essentials consumes the icon tint but not the text tint. Preserve imported wire fields.
 internal val essentialsTextTintFields = setOf("text_tone", "text2_tone")
 internal fun BuilderRules.visibleInForm(key: String) = key !in symbolFields.values && key !in essentialsTextTintFields &&
-    (active(key) || symbolFields[key]?.let(::active) == true)
+    builderAliasTarget(mode, key) == null && (active(key) || symbolFields[key]?.let(::active) == true)
 
 private enum class SymbolTab { MATERIAL, CUSTOM }
 private enum class CustomSymbolSource { TEXT, IMAGE }
