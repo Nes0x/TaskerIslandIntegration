@@ -17,6 +17,10 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import org.junit.Assert.assertEquals
@@ -34,6 +38,13 @@ import org.robolectric.annotation.GraphicsMode
 class MaterialUiTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<MainActivity>()
+
+    @Test
+    fun horizontalSwipesEnterAndLeaveTheBuilder() {
+        composeRule.onRoot().performTouchInput { swipeLeft() }
+        composeRule.onNodeWithTag("builder_form").assertIsDisplayed().performTouchInput { swipeRight() }
+        composeRule.onNodeWithTag("main_navigation").assertIsDisplayed()
+    }
 
     @Test
     @Config(qualifiers = "pl-w320dp-h568dp-night")

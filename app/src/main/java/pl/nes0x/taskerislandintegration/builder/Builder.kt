@@ -36,7 +36,7 @@ private val builderNavigationShape = RoundedCornerShape(24.dp)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> Unit)? = null) {
+fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = null, onSave: ((IslandConfiguration) -> Unit)? = null) {
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
@@ -208,7 +208,7 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                                     }
                                     BuilderFeedbackButton(feedback) { dialog = "feedback" }
                                 }
-                                if (hasPreview && previewExpanded) {
+                                androidx.compose.animation.AnimatedVisibility(visible = hasPreview && previewExpanded) {
                                     BuilderPreviewDetails(builderState.mode, configuration, rules.surface,
                                         detailsMaxHeight, canTest = canExport) { reviewing = true }
                                 }
@@ -221,7 +221,17 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                 }
                 Column(
                     Modifier.weight(1f).fillMaxWidth().testTag("builder_form")
-                        .builderStepSwipe(previousStep, nextStep, enabled = dialog.isEmpty() && !reviewing, onStep = ::goTo)
+                        .builderStepSwipe(
+                            previousStep ?: onBoundary?.let { -1 },
+                            nextStep ?: onBoundary?.let { -2 },
+                            enabled = dialog.isEmpty() && !reviewing,
+                        ) { target ->
+                            when (target) {
+                                -1 -> if (previewExpanded) previewExpanded = false else onBoundary?.invoke(0)
+                                -2 -> onBoundary?.invoke(2)
+                                else -> goTo(target)
+                            }
+                        }
                         .verticalScroll(scroll).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 16.dp else 24.dp),
                 ) {

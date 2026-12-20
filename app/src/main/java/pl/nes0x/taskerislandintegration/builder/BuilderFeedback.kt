@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.*
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
@@ -232,15 +234,25 @@ internal fun BuilderFeedbackButton(feedback: BuilderFeedback, onFeedback: () -> 
         }
     }
     val highlight = if (feedback.problems.isNotEmpty()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
-    OutlinedButton(
+    val label = stringResource(R.string.builder_feedback_count, feedback.count)
+    val symbol = when {
+        feedback.problems.isNotEmpty() || feedback.results.any { it.attention } -> "warning"
+        feedback.display.isNotEmpty() || feedback.tips.isNotEmpty() -> "info"
+        feedback.results.isNotEmpty() -> "installed"
+        else -> "info"
+    }
+    IconButton(
         onClick = onFeedback,
-        modifier = Modifier.widthIn(max = 112.dp),
-        contentPadding = PaddingValues(horizontal = 9.dp),
-        colors = ButtonDefaults.outlinedButtonColors(containerColor = highlight.copy(alpha = pulse.value * 0.30f)),
+        modifier = Modifier.semantics { text = AnnotatedString(label) },
+        colors = IconButtonDefaults.iconButtonColors(containerColor = highlight.copy(alpha = pulse.value * 0.22f)),
     ) {
-        Text(stringResource(R.string.builder_feedback_count, feedback.count),
-            style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center,
-            maxLines = 1, overflow = TextOverflow.Ellipsis)
+        BadgedBox(badge = {
+            if (feedback.count > 0) Badge(Modifier.clearAndSetSemantics {}, containerColor = highlight) {
+                Text(feedback.count.toString())
+            }
+        }) {
+            PluginIcon(symbol, Modifier.size(21.dp), tint = if (feedback.count > 0) highlight else MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 
