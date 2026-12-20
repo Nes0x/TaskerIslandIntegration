@@ -15,6 +15,7 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.rememberScrollState
@@ -62,10 +63,13 @@ abstract class MainActivityBase : ComponentActivity() {
             var theme by remember { mutableStateOf(IslandStore.theme(this)) }
             var palette by remember { mutableStateOf(IslandStore.palette(this)) }
             var customColor by remember { mutableStateOf(IslandStore.customPaletteColor(this)) }
-            IslandTheme(theme, palette, customColor) {
+            var reduceMotion by remember { mutableStateOf(IslandStore.reduceMotion(this)) }
+            IslandTheme(theme, palette, customColor, reduceMotion = reduceMotion) {
                 Surface {
                     ApplicationScreen(
                         theme, palette, customColor, builder.state, intent.getBooleanExtra(OPEN_INTEGRATION, false),
+                        reduceMotion = reduceMotion,
+                        onReduceMotionChange = { reduceMotion = it; IslandStore.setReduceMotion(this, it) },
                         onThemeChange = { theme = it; IslandStore.setTheme(this, it) },
                         onPaletteChange = { palette = it; IslandStore.setPalette(this, it) },
                         onCustomColorChange = {
@@ -74,6 +78,7 @@ abstract class MainActivityBase : ComponentActivity() {
                             IslandStore.setCustomPaletteColor(this, it)
                         },
                     )
+                    if (!intent.getBooleanExtra(OPEN_INTEGRATION, false)) WhatsNewOnUpdate()
                 }
             }
         }
@@ -84,6 +89,7 @@ abstract class MainActivityBase : ComponentActivity() {
 @Composable
 private fun ApplicationScreen(
     theme: AppTheme, palette: AppPalette, customColor: String, builder: BuilderState, openIntegration: Boolean,
+    reduceMotion: Boolean, onReduceMotionChange: (Boolean) -> Unit,
     onThemeChange: (AppTheme) -> Unit, onPaletteChange: (AppPalette) -> Unit, onCustomColorChange: (String) -> Unit,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(if (openIntegration) 2 else 0) }
@@ -112,11 +118,12 @@ private fun ApplicationScreen(
             if (tab != 1) FloatingAppNavigation(selected = tab, onSelect = { tab = it })
         },
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
+        Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).appPageMotion(tab)) {
             when (tab) {
                 0 -> IslandScreen(onCreate = { tab = 1 })
                 1 -> BuilderScreen(builder, onBoundary = { tab = it })
-                2 -> SettingsScreen(sectionState, theme, palette, customColor, onThemeChange, onPaletteChange, onCustomColorChange)
+                2 -> SettingsScreen(sectionState, theme, palette, customColor, reduceMotion, onReduceMotionChange,
+                    onThemeChange, onPaletteChange, onCustomColorChange)
             }
         }
     }
@@ -285,6 +292,7 @@ private val settingsSections = listOf(
 private fun SettingsScreen(
     sectionState: androidx.compose.runtime.MutableState<String?>,
     theme: AppTheme, palette: AppPalette, customColor: String,
+    reduceMotion: Boolean, onReduceMotionChange: (Boolean) -> Unit,
     onThemeChange: (AppTheme) -> Unit, onPaletteChange: (AppPalette) -> Unit, onCustomColorChange: (String) -> Unit,
 ) {
     val context = LocalContext.current
@@ -298,7 +306,7 @@ private fun SettingsScreen(
     var section by sectionState
     BackHandler(enabled = section != null) { section = null }
     Column(
-        Modifier.fillMaxSize().imePadding()
+        Modifier.fillMaxSize().imePadding().appPageMotion(settingsSections.indexOfFirst { it.id == section } + 1)
             .verticalScroll(key(section) { rememberScrollState() }).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -362,6 +370,13 @@ private fun SettingsScreen(
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.appearance_reduce_motion)) },
+                supportingContent = { Text(stringResource(R.string.appearance_reduce_motion_description)) },
+                trailingContent = { Switch(checked = reduceMotion, onCheckedChange = null) },
+                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
+                modifier = Modifier.toggleable(value = reduceMotion, role = Role.Switch, onValueChange = onReduceMotionChange),
+            )
             if (chooseCustom) CustomColorDialog(
                 initial = seed, title = stringResource(R.string.color_custom), allowAlpha = false,
                 onDismiss = { chooseCustom = false },
@@ -429,6 +444,7 @@ private fun SettingsScreen(
         }
         if (section == "updates") UpdatePanel()
         if (section == "about") {
+            WhatsNewAboutButton()
             Text(stringResource(R.string.main_copyright))
             Text(stringResource(R.string.main_gpl_notice))
             Text("https://github.com/Nes0x/TaskerIslandIntegration")

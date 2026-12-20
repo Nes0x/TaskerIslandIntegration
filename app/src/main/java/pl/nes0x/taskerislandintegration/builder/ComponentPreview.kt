@@ -3,7 +3,6 @@ package pl.nes0x.taskerislandintegration
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.animation.animateContentSize
 import com.sameerasw.island.sdk.IslandItemPayload
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -283,7 +282,7 @@ private fun PreviewStrip(configuration: IslandConfiguration, draft: IslandItemPa
             }.filter { it.first.compactVisible && it.first.compact.any { cell -> !cell.soloOnly } }
             .sortedByDescending { it.first.priority }.toList()
     }
-    Layout(modifier = Modifier.animateContentSize().padding(horizontal = 10.dp, vertical = 6.dp), content = {
+    Layout(modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp), content = {
         PreviewCells(draft, assets, false)
         siblings.forEach { (item, icons) -> PreviewCells(item, icons, true) }
     }) { children, constraints ->
