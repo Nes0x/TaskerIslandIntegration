@@ -33,6 +33,7 @@ import kotlinx.coroutines.launch
 
 private val builderSteps = listOf(R.string.inline_basics_779f6fda, R.string.inline_options_783f05fb, R.string.inline_export_b1c93ae4)
 private val builderNavigationShape = RoundedCornerShape(24.dp)
+private val builderFooterShape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -140,7 +141,7 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
     }
 
     Scaffold(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize().testTag("builder_screen")
             .builderStepSwipe(
                 previousStep ?: onBoundary?.let { -1 },
                 nextStep ?: onBoundary?.let { -2 },
@@ -161,14 +162,22 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
         },
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
-            // The footer owns the remaining keyboard space; Scaffold reserves its full height.
-            Box(
-                Modifier.fillMaxWidth().imePadding().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp),
-                contentAlignment = Alignment.Center,
+            // Paint through the navigation inset, while keeping only the actions above it or the IME.
+            Surface(
+                modifier = Modifier.fillMaxWidth().testTag("builder_footer"),
+                shape = builderFooterShape,
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                shadowElevation = 4.dp,
             ) {
-                FloatingNavigationSurface(Modifier.testTag("builder_footer")) {
+                Box(
+                    Modifier.windowInsetsPadding(
+                        WindowInsets.navigationBars.union(WindowInsets.displayCutout).union(WindowInsets.ime)
+                            .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+                    ).fillMaxWidth(),
+                    contentAlignment = Alignment.Center,
+                ) {
                     Row(
-                        Modifier.fillMaxWidth().padding(6.dp),
+                        Modifier.widthIn(max = FloatingNavigationMaxWidth).fillMaxWidth().padding(6.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {

@@ -9,6 +9,7 @@ import pl.nes0x.taskerislandintergration.MainActivity
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -338,7 +339,9 @@ class BuilderUiTest {
         ui.onNodeWithText(lineHint).assertExists()
     }
 
-    @Test fun inlinePreviewShowsTheRequestedLineWithoutDuplicatingThePill() {
+    @Test
+    @Config(qualifiers = "en-w320dp-h640dp-night")
+    fun inlinePreviewFitsBothThePillAndTheConfiguredLine() {
         click("More ways to start")
         click("Import JSON")
         ui.onNodeWithText("JSON / json:").performTextReplacement(
@@ -348,7 +351,13 @@ class BuilderUiTest {
         ui.onNodeWithText("Options").performClick()
 
         inlinePreviewText("Line sample").assertIsDisplayed()
-        inlinePreviewText("Pill sample").assertDoesNotExist()
+        inlinePreviewText("Pill sample").assertIsDisplayed()
+        val pill = ui.onNodeWithTag("builder_preview_pill", useUnmergedTree = true)
+            .assertIsDisplayed().getUnclippedBoundsInRoot()
+        val line = ui.onNodeWithTag("builder_preview_line", useUnmergedTree = true)
+            .assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue(pill.width > pill.height)
+        assertTrue(pill.right < line.left)
 
         ui.onNodeWithTag("builder_inline_preview").performClick()
         ui.onNode(hasText("Pill sample") and hasAnyAncestor(hasTestTag("builder_preview_details"))).performScrollTo().assertIsDisplayed()
