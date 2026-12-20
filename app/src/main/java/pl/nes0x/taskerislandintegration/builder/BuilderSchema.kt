@@ -78,7 +78,6 @@ internal val GROUPS: List<BuilderGroup> = listOf(
         BuilderField("icon_b64", R.string.inline_custom_icon_base64_9c5da66f, BuilderFieldType.MULTI, R.string.inline_paste_a_base64_encoded_png_t_82e09814),
         BuilderField("text", R.string.inline_pill_text_90f6dd87, BuilderFieldType.TEXT, R.string.inline_short_information_next_to_th_e7c1793d),
         BuilderField("text2", R.string.inline_second_text_d894398a, BuilderFieldType.TEXT, R.string.inline_additional_pill_text_up_to_3_a2f9b007),
-        BuilderField("tone", R.string.inline_default_icon_tint_ae20abe1, BuilderFieldType.CHOICE, R.string.inline_set_the_default_icon_tint_ov_0569cecf, TONES),
         BuilderField("text_tone", R.string.inline_first_text_tint_3709e10c, BuilderFieldType.CHOICE, R.string.inline_for_compatible_essentials_ve_9fd58503, TONES),
         BuilderField("text2_tone", R.string.inline_second_text_tint_a463a002, BuilderFieldType.CHOICE, R.string.inline_for_compatible_essentials_ve_9fd58503, TONES),
         BuilderField("icon_tone", R.string.inline_pill_icon_tint_30bdc967, BuilderFieldType.CHOICE, R.string.inline_set_the_pill_icon_tint_indep_ecbb8961, TONES),
@@ -86,7 +85,6 @@ internal val GROUPS: List<BuilderGroup> = listOf(
         BuilderField("text2_solo_only", R.string.inline_second_text_only_when_alone_7e7a4923, BuilderFieldType.BOOL, R.string.inline_show_the_second_text_only_wh_c2d8656b),
         BuilderField("icon_solo_only", R.string.inline_icon_only_when_alone_e2c02312, BuilderFieldType.BOOL, R.string.inline_show_the_icon_only_when_this_20c56881),
         BuilderField("compact_visible", R.string.inline_show_pill_809940d5, BuilderFieldType.BOOL, R.string.inline_turn_off_to_keep_this_item_o_5e45c902),
-        BuilderField("accent", R.string.inline_accent_color_6860f97f, BuilderFieldType.COLOR, R.string.inline_item_progress_and_button_col_deee680d),
     )),
     BuilderGroup(R.string.builder_pill_position_priority, ITEM, false, listOf(
         BuilderField("placement", R.string.inline_placement_33536f11, BuilderFieldType.CHOICE, R.string.inline_pinned_positioned_closer_to_e3302980, listOf("dynamic", "pinned")),
@@ -106,6 +104,10 @@ internal val GROUPS: List<BuilderGroup> = listOf(
         BuilderField("line_end", R.string.inline_line_end_1df16211, BuilderFieldType.TEXT, R.string.inline_extra_information_on_the_rig_77f09187),
         BuilderField("peek", R.string.inline_peek_after_sending_e2133952, BuilderFieldType.BOOL, R.string.inline_request_a_brief_line_display_b5f31c09),
         BuilderField("peek_ms", R.string.inline_line_duration_ms_ab1c9a18, BuilderFieldType.INT, R.string.inline_1000_8000_ms_1_8_seconds_ent_2b831722),
+    )),
+    BuilderGroup(R.string.builder_shared_colors, ITEM, false, listOf(
+        BuilderField("tone", R.string.inline_default_icon_tint_ae20abe1, BuilderFieldType.CHOICE, R.string.inline_set_the_default_icon_tint_ov_0569cecf, TONES),
+        BuilderField("accent", R.string.inline_accent_color_6860f97f, BuilderFieldType.COLOR, R.string.inline_item_progress_and_button_col_deee680d),
     )),
     BuilderGroup(R.string.inline_brief_card_ad60bbee, setOf("brief"), true, listOf(
         BuilderField("title", R.string.inline_card_title_a29b34d2, BuilderFieldType.TEXT, R.string.inline_up_to_32_characters_in_the_c_e6ff7677),

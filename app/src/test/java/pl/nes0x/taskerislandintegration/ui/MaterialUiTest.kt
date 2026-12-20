@@ -15,6 +15,7 @@ import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -68,15 +69,22 @@ class MaterialUiTest {
     fun polishBuilderExplainsPillAndUsesTranslatedChoices() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
         composeRule.onNodeWithText("Mały element obok aparatu", substring = true).assertExists()
+        composeRule.onNodeWithText("Więcej sposobów rozpoczęcia").performScrollTo().performClick()
+        composeRule.onNodeWithText("Importuj JSON").performScrollTo().performClick()
+        composeRule.onNodeWithText("JSON / json:").performTextReplacement("""{"kind":"item","emoji":"⚡"}""")
+        composeRule.onNodeWithText("Importuj").performClick()
         composeRule.onNodeWithText("Opcje").performClick()
         composeRule.onNodeWithText("Pigułka").performScrollTo().performClick()
         composeRule.onNodeWithText("Wygląd pigułki").performScrollTo().performClick()
-        composeRule.onNodeWithText("Kolor ikon linii i własnego układu").performScrollTo().assertExists()
+        composeRule.onNodeWithText("Kolor ikon linii i własnego układu").assertDoesNotExist()
+        composeRule.onNodeWithText("Kolor ikony pigułki").performScrollTo().assertExists()
         composeRule.onNodeWithText("Akcent wyspy").assertExists()
         composeRule.onNodeWithText("Kolor pierwszego tekstu").assertDoesNotExist()
-        composeRule.onNodeWithText("Kolor tekstu ustala Essentials", substring = true).assertExists()
+        composeRule.onNodeWithText("Kolor tekstu pigułki ustala Essentials.").assertExists()
         composeRule.onNodeWithText("tone").assertDoesNotExist()
         composeRule.onNodeWithText("accent").assertDoesNotExist()
+        composeRule.onNodeWithText("Wspólne kolory").performScrollTo().performClick()
+        composeRule.onNodeWithText("Kolor ikon linii i własnego układu").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Podstawy").performClick()
         composeRule.onNode(hasStateDescription("Krok 1 z 3 · Podstawy")).assertExists()
     }

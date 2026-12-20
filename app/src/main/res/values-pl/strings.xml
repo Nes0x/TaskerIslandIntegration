@@ -255,7 +255,7 @@
     <string name="inline_second_text_d894398a" formatted="false">Drugi tekst</string>
     <string name="inline_additional_pill_text_up_to_3_a2f9b007" formatted="false">Dodatkowy tekst pigułki. Jest dostępny, gdy ikona i pierwszy tekst nie zajmują obu komórek.</string>
     <string name="inline_default_icon_tint_ae20abe1" formatted="false">Kolor ikon linii i własnego układu</string>
-    <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">Kolor ikon linii i własnego układu, jeśli nie ustawisz ich osobno. Zwykła ikona pigułki ma osobne ustawienie.</string>
+    <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">Dotyczy ikony linii i ikon we własnym układzie pigułki, jeśli nie ustawisz im osobnych kolorów. Zwykła ikona pigułki ma własne ustawienie.</string>
     <string name="inline_first_text_tint_3709e10c" formatted="false">Kolor pierwszego tekstu</string>
     <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">Ustawienie dla zgodnych wersji Essentials. Obecna wersja wyświetla tekst w kolorze swojego motywu, więc ta opcja może nie zmienić wyglądu.</string>
     <string name="inline_second_text_tint_a463a002" formatted="false">Kolor drugiego tekstu</string>
@@ -822,11 +822,12 @@
     <string name="line_hint_add_content">Linia nie ma treści. Dodaj tekst linii, tekst pigułki albo ikonę.</string>
     <string name="line_hint_host_controls">Żeby linia mogła się pojawić, włącz w Essentials „Podgląd w jednym wierszu”.</string>
     <string name="line_preview_label">Podgląd linii</string>
-    <string name="pill_text_colors_from_essentials">Kolor tekstu ustala Essentials. Poniższe opcje zmieniają ikony, nie tekst ani tło.</string>
+    <string name="pill_text_colors_from_essentials">Kolor tekstu pigułki ustala Essentials.</string>
     <string name="pill_icon_chip_hint">Jeśli ikona korzysta z akcentu wyspy, kapsułka ma kolorowe tło i czarną ikonę. Wyłącz „Pokazuj jako kapsułkę” dla tego dodatku, żeby akcent trafił na ikonę.</string>
     <string name="tone_follows_essentials">Ikona przejmuje aktualny kolor wyspy. Może się zmieniać razem z muzyką.</string>
     <string name="export_save_does_not_run">Zapisujesz tylko ustawienia akcji. Uruchom zadanie w Taskerze, żeby wysłać element.</string>
     <string name="export_copy_does_not_send">Kopiowanie niczego nie wysyła. Aby od razu wypróbować element, wybierz „Sprawdź przed dodaniem”.</string>
+    <string name="builder_shared_colors">Wspólne kolory</string>
     <string name="builder_pill_options">Pigułka</string>
     <string name="builder_brief_options">Karta Brief</string>
     <string name="builder_expanded_options">Ustawienia widoku rozwiniętego</string>
