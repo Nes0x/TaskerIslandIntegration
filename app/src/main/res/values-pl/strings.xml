@@ -247,7 +247,7 @@
     <string name="inline_pill_text_90f6dd87" formatted="false">Tekst pigułki</string>
     <string name="inline_short_information_next_to_th_e7c1793d" formatted="false">Tekst obok aparatu, np. 85% albo zmienna %BATT z Taskera. Ikona zajmuje jedno z dwóch miejsc w pigułce.</string>
     <string name="inline_second_text_d894398a" formatted="false">Drugi tekst</string>
-    <string name="inline_additional_pill_text_up_to_3_a2f9b007" formatted="false">Drugi tekst pojawi się, jeśli ikona i pierwszy tekst nie zajmują już obu miejsc.</string>
+    <string name="inline_additional_pill_text_up_to_3_a2f9b007" formatted="false">Dodatkowy tekst pigułki. Jest dostępny, gdy ikona i pierwszy tekst nie zajmują obu komórek.</string>
     <string name="inline_default_icon_tint_ae20abe1" formatted="false">Kolor ikon</string>
     <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">Ustaw kolor ikon. Możesz go zmienić osobno dla ikony pigułki, linii i własnych komórek.</string>
     <string name="inline_first_text_tint_3709e10c" formatted="false">Kolor pierwszego tekstu</string>
@@ -635,9 +635,9 @@
     <string name="delivery_blocked">Otwieranie aplikacji jest wyłączone. Włącz je w ustawieniach integracji.</string>
     <string name="delivery_wrong_type">To polecenie nie działa dla tego rodzaju. Wybierz pigułkę.</string>
     <string name="delivery_brief_inactive">Ta strona Brief nie jest otwarta. Otwórz kartę i spróbuj ponownie.</string>
-    <string name="delivery_missing">Nie ma pigułki o tym ID. Sprawdź ID lub najpierw dodaj pigułkę.</string>
+    <string name="delivery_missing">Nie ma takiej pigułki. Sprawdź identyfikator lub najpierw ją zapisz.</string>
     <string name="delivery_no_line">Linia jest wyłączona. W opcjach pigułki włącz „Pokaż linię”.</string>
-    <string name="delivery_no_view">Ta pigułka nie ma panelu. Włącz „Widok rozwinięty” w opcjach pigułki.</string>
+    <string name="delivery_no_view">Ta pigułka nie ma czego rozwinąć. W opcjach włącz widok rozwinięty i dodaj treść.</string>
     <string name="delivery_saved">Zapisano w aplikacji.</string>
     <string name="delivery_no_match">Nie ma elementu do usunięcia.</string>
     <string name="delivery_removed">Usunięto z aplikacji (%1$d).</string>
@@ -803,5 +803,5 @@
     <string name="image_size_omitted">Pominięto obraz, bo był za duży.</string>
     <string name="image_size_variable_help">Jeśli obraz pochodzi ze zmiennej Taskera, zmniejsz go lub skompresuj w Taskerze przed uruchomieniem akcji.</string>
     <string name="tasker_size_title">Konfiguracja jest za duża</string>
-    <string name="tasker_size_reduce">Za dużo danych dla Taskera. Zmniejsz obrazy lub usuń część z nich i spróbuj ponownie.</string>
+    <string name="tasker_size_reduce">Za dużo danych do przesłania do Taskera. Użyj mniejszych obrazów lub zmniejsz ich liczbę i spróbuj ponownie.</string>
 </resources>

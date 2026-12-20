@@ -49,6 +49,16 @@ class MaterialUiTest {
     }
 
     @Test
+    @Config(qualifiers = "en")
+    fun englishDiagnosticsIdentifiesJsonAndRecentEvents() {
+        composeRule.onNodeWithText("Settings").performClick()
+        composeRule.onNodeWithText("Diagnostics").performScrollTo().performClick()
+        composeRule.onNodeWithText("Test with JSON").assertExists()
+        composeRule.onNodeWithText("Paste JSON").assertExists()
+        composeRule.onNodeWithText("Recent events").assertExists()
+    }
+
+    @Test
     fun polishBuilderExplainsPillAndUsesTranslatedChoices() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
         composeRule.onNodeWithText("Mały element obok aparatu", substring = true).assertExists()
