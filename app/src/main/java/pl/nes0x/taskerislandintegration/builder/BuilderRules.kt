@@ -6,6 +6,23 @@ import org.json.JSONObject
 
 internal const val ITEM_KEY_LIMIT = 40
 
+/** These old input keys remain valid; the visual editor displays their value in one field. */
+internal fun builderAliasTarget(mode: String, key: String): String? = when {
+    (mode == "brief" || mode == "option") && key == "text" -> "title"
+    mode == "brief" && key == "exp_height" -> "page_height"
+    else -> null
+}
+
+internal fun builderLegacyAlias(mode: String, key: String): String? = when {
+    (mode == "brief" || mode == "option") && key == "title" -> "text"
+    mode == "brief" && key == "page_height" -> "exp_height"
+    else -> null
+}
+
+internal fun IslandConfiguration.builderFieldValue(mode: String, key: String): String =
+    stringValue(key).ifBlank { builderLegacyAlias(mode, key)?.let { stringValue(it) }.orEmpty() }
+
+
 private val booleanValues = setOf("true", "false", "yes", "no", "tak", "nie", "0", "1")
 internal val taskerVariable = Regex("%[A-Za-z][A-Za-z0-9_]*")
 internal fun String.dynamic() = taskerVariable.containsMatchIn(this)
