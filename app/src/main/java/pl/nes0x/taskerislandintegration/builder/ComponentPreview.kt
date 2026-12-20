@@ -41,7 +41,11 @@ internal fun BuilderInlinePreview(mode: String, configuration: IslandConfigurati
             .clickable(onClickLabel = openLabel, role = Role.Button, onClick = onOpen),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Text(
                 stringResource(R.string.preview_approximate),
                 style = MaterialTheme.typography.labelSmall,

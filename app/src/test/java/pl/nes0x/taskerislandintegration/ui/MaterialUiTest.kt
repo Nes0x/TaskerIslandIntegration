@@ -45,6 +45,8 @@ class MaterialUiTest {
         tab("Ustawienia").performClick().assertIsSelected()
         tab("Kreator").performClick()
         bar.assertDoesNotExist()
+        composeRule.onNodeWithTag("builder_top_navigation").assertIsDisplayed()
+        composeRule.onNodeWithTag("builder_footer").assertIsDisplayed()
         composeRule.onNodeWithText("Wróć do wyspy").performClick()
         bar.assertIsDisplayed()
         tab("Wyspa").assertIsSelected()

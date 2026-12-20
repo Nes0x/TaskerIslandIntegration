@@ -4,7 +4,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -125,13 +124,7 @@ private fun FloatingAppNavigation(selected: Int, onSelect: (Int) -> Unit) {
             .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 8.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Surface(
-            modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth().testTag("main_navigation"),
-            shape = CircleShape,
-            color = colors.surfaceContainerHigh,
-            border = BorderStroke(1.dp, colors.outlineVariant),
-            shadowElevation = 4.dp,
-        ) {
+        FloatingNavigationSurface(modifier = Modifier.testTag("main_navigation")) {
             Row(
                 modifier = Modifier.fillMaxWidth().selectableGroup().padding(6.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
