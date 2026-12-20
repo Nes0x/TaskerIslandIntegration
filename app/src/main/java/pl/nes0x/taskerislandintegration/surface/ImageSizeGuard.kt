@@ -23,7 +23,7 @@ internal fun checkEmbeddedImages(configuration: IslandConfiguration, depth: Int 
                 omitted = true
                 ""
             }
-            key in imageContainers -> {
+            key in imageContainers && value.trimStart().startsWith("[") -> {
                 val list = try { JSONArray(value) } catch (_: JSONException) { null }
                 // Do not change validation or spend time traversing invalid, unbounded lists.
                 if (list == null || list.length() !in 1..23) return@mapValues value
