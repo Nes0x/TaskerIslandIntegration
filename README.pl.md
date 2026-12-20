@@ -42,7 +42,7 @@ Wolisz gotowy przykład? Wybierz **Zacznij od szablonu → Bateria telefonu**. S
 
 ## Interaktywny kreator i biblioteka konfiguracji
 
-W **Podglądzie** możesz wypróbować przyciski, wpisywanie tekstu i przechodzenie między stronami. Podgląd niczego nie wysyła. Opcja **Sprawdź przed dodaniem** pozwala przetestować zmianę po potwierdzeniu. Dla zmiennych Taskera pokazuje przykładowe dane. Po wybraniu **Wyślij mimo to** na wyspie może pojawić się nazwa zmiennej, np. `%BATT%`. Uruchom zadanie w Taskerze, aby zobaczyć aktualną wartość. [Instrukcja kreatora (EN)](DOCS.md#interactive-builder)
+Rozwiń pasek podglądu, żeby wypróbować przyciski, wpisywanie tekstu i przechodzenie między stronami. Podgląd niczego nie wysyła. Opcja **Sprawdź przed dodaniem** pozwala przetestować zmianę po potwierdzeniu. Dla zmiennych Taskera pokazuje przykładowe dane. Po wybraniu **Wyślij mimo to** na wyspie może pojawić się nazwa zmiennej, np. `%BATT%`. Uruchom zadanie w Taskerze, aby zobaczyć aktualną wartość. [Instrukcja kreatora (EN)](DOCS.md#interactive-builder)
 
 **Zmienne Taskera.** Przy opcjach wyboru dotknij **%**, a przy przełączniku wybierz **⋮ → Zmienna Taskera**. Pod polem zobaczysz, jakie wartości możesz ustawić. Na przykład w polu **Kształt karty** wpisz `%ksztalt`. W Taskerze przed akcją wtyczki dodaj akcję **Variable Set**. W polu **Name** wpisz `%ksztalt`, a w polu **To** wpisz `square` lub `wide`. Dla przełączników użyj `true` albo `false`.
 
@@ -54,7 +54,7 @@ W **Uwagach** znajdziesz rzeczy do poprawy, ograniczenia, wskazówki i ostatnie 
 
 ## Co nowego w 1.5.1?
 
-- Na każdym kroku masz podgląd i wszystkie uwagi pod ręką. Wybierz **Sprawdź przed dodaniem**, żeby wypróbować element na wyspie.
+- Na każdym kroku masz podgląd i wszystkie uwagi pod ręką. Rozwiń pasek podglądu i wybierz **Sprawdź przed dodaniem**, żeby wypróbować element na wyspie.
 - Ustawienia pigułki, linii i widoku rozwiniętego są w osobnych grupach. Podpowiedzi wyjaśniają, które opcje zależą od Essentials.
 - Przy zmiennych Taskera zobaczysz przykładowe wartości. Jeśli obraz jest za duży, dodatek może go pominąć i powie Ci, co się stało.
 

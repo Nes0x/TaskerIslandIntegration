@@ -3,24 +3,19 @@ package pl.nes0x.taskerislandintegration
 import android.content.Context
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.LocalContentColor
@@ -35,13 +30,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -226,14 +218,7 @@ internal fun collectBuilderFeedback(
 }
 
 @Composable
-internal fun BuilderToolsRow(
-    feedback: BuilderFeedback,
-    hasPreview: Boolean,
-    showInlinePreview: Boolean,
-    onFeedback: () -> Unit,
-    onPreview: () -> Unit,
-    onToggleInlinePreview: () -> Unit,
-) {
+internal fun BuilderFeedbackButton(feedback: BuilderFeedback, onFeedback: () -> Unit) {
     val pulse = remember { Animatable(0f) }
     var previous by remember { mutableStateOf(feedback) }
     LaunchedEffect(feedback) {
@@ -247,47 +232,15 @@ internal fun BuilderToolsRow(
         }
     }
     val highlight = if (feedback.problems.isNotEmpty()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
-    Row(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
+    OutlinedButton(
+        onClick = onFeedback,
+        modifier = Modifier.widthIn(max = 112.dp),
+        contentPadding = PaddingValues(horizontal = 9.dp),
+        colors = ButtonDefaults.outlinedButtonColors(containerColor = highlight.copy(alpha = pulse.value * 0.30f)),
     ) {
-        if (hasPreview) {
-            FilledTonalButton(
-                onClick = onPreview,
-                modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(horizontal = 8.dp),
-            ) {
-                PluginIcon("peek", Modifier.size(18.dp))
-                Spacer(Modifier.width(4.dp))
-                Text(stringResource(R.string.export_preview_section), textAlign = TextAlign.Center)
-            }
-            val toggleLabel = stringResource(
-                if (showInlinePreview) R.string.builder_hide_inline_preview else R.string.builder_show_inline_preview,
-            )
-            IconButton(
-                onClick = onToggleInlinePreview,
-                modifier = Modifier.size(48.dp).semantics { contentDescription = toggleLabel },
-            ) {
-                val color = MaterialTheme.colorScheme.onSurfaceVariant
-                Canvas(Modifier.size(20.dp)) {
-                    val middle = if (showInlinePreview) 0.35f else 0.65f
-                    val sides = 1f - middle
-                    val tip = Offset(size.width * 0.5f, size.height * middle)
-                    val stroke = 2.dp.toPx()
-                    drawLine(color, Offset(size.width * 0.25f, size.height * sides), tip, stroke, StrokeCap.Round)
-                    drawLine(color, tip, Offset(size.width * 0.75f, size.height * sides), stroke, StrokeCap.Round)
-                }
-            }
-        }
-        OutlinedButton(
-            onClick = onFeedback,
-            modifier = Modifier.weight(1f),
-            contentPadding = PaddingValues(horizontal = 8.dp),
-            colors = ButtonDefaults.outlinedButtonColors(containerColor = highlight.copy(alpha = pulse.value * 0.30f)),
-        ) {
-            Text(stringResource(R.string.builder_feedback_count, feedback.count), textAlign = TextAlign.Center)
-        }
+        Text(stringResource(R.string.builder_feedback_count, feedback.count),
+            style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center,
+            maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

@@ -341,10 +341,10 @@ testing still require valid fields. The component picker explains each type and 
 Field and choice labels are translated; the original API keys and values remain in JSON.
 Enter your own symbol in **Custom**, or search the complete bundled Material Icons Round catalog in a pill, preview line, Brief card or expanded header. English icon names and aliases are searchable, along with common Polish search terms. The catalog works offline. Material icons are sent as PNGs; existing Tasker profiles and the Essentials SDK do not need to change. The preview groups the compact and expanded content without
 repeating an icon-only preview line. Review details still distinguish sending a request from
-confirmation that Essentials displayed it. The small preview stays above the form as you scroll. Use the arrow beside **Preview** to hide or show it. Open **Preview** to try page navigation, text input and
+confirmation that Essentials displayed it. The small preview stays above the form as you scroll. Tap the bar to expand or collapse it in place. In the expanded bar, try page navigation, text input and
 buttons locally. The preview shows the page number even without an extra page change action.
 **Export** shows the Tasker events and JSON. **Feedback** lists problems and tips.
-In both editors, **Check before adding** sits above the primary export button.
+In both editors, expand the preview bar to find **Check before adding**. Commands without a preview show that action directly in the top navigation. Swipe across the form, or tap a step, to move between steps.
 Confirming a test can replace, evict or delete real entries. Use disposable keys for testing.
 You can also open the review when you use a variable. When values are still unknown, the preview uses samples. **Send anyway** sends the original display text to Essentials without substituting values. With Essentials disconnected, **Save anyway** saves it locally. Neither happens until you confirm. Variables in targets, commands or fields that require a typed value must be resolved by running the saved task in Tasker.
 

@@ -20,10 +20,11 @@ import pl.nes0x.taskerislandintergration.EditIslandAction
 class BuilderNavigationTest {
     @get:Rule val ui = createAndroidComposeRule<EditIslandAction>()
 
-    @Test fun previewCaptionSitsInsideTheRoundedTapTargetAndStillOpensThePreview() {
+    @Test fun previewCaptionSitsInsideTheRoundedTapTargetAndExpandsInPlace() {
         val preview = ui.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
         val caption = ui.onNode(
-            hasText(ui.activity.getString(R.string.preview_approximate)) and
+            (hasText(ui.activity.getString(R.string.preview_approximate)) or
+                hasText(ui.activity.getString(R.string.export_preview_section))) and
                 hasAnyAncestor(hasTestTag("builder_inline_preview")),
             useUnmergedTree = true,
         ).assertIsDisplayed()
@@ -33,11 +34,14 @@ class BuilderNavigationTest {
         assertTrue(captionBounds.top > targetBounds.top)
 
         preview.performClick()
-        ui.onNodeWithText(ui.activity.getString(R.string.inline_live_preview_approximate_bcee1a01)).assertIsDisplayed()
+        ui.onNodeWithTag("builder_preview_details").assertIsDisplayed()
+        ui.onNode(isDialog()).assertDoesNotExist()
+        ui.onNodeWithText("Check before adding").assertIsDisplayed()
     }
 
-    @Test fun previewStaysPinnedWhileTheFormScrollsAndCanBeHiddenAcrossSteps() {
+    @Test fun previewStaysPinnedWhileTheFormScrollsAndExpansionPersistsAcrossSteps() {
         val preview = ui.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
+        val details = ui.onNodeWithTag("builder_preview_details")
         val before = preview.getUnclippedBoundsInRoot()
         ui.onNode(hasText("Pill text") and hasSetTextAction()).performScrollTo().assertIsDisplayed()
 
@@ -45,21 +49,14 @@ class BuilderNavigationTest {
         assertTrue(form.config[SemanticsProperties.VerticalScrollAxisRange].value() > 0f)
         assertEquals(before, preview.assertIsDisplayed().getUnclippedBoundsInRoot())
         preview.performClick()
-        ui.onNodeWithText(ui.activity.getString(R.string.inline_live_preview_approximate_bcee1a01)).assertIsDisplayed()
-        ui.onNodeWithText("Close").performClick()
-
-        ui.onNodeWithContentDescription("Hide mini preview").assertIsDisplayed().performClick()
-        preview.assertDoesNotExist()
+        details.assertIsDisplayed()
         ui.onNodeWithText("Options").performClick()
-        preview.assertDoesNotExist()
-        ui.onNodeWithText("Preview").performClick()
-        ui.onNodeWithText(ui.activity.getString(R.string.inline_live_preview_approximate_bcee1a01)).assertIsDisplayed()
-        ui.onNodeWithText("Close").performClick()
-
-        ui.onNodeWithContentDescription("Show mini preview").assertIsDisplayed().performClick()
-        preview.assertIsDisplayed()
+        details.assertIsDisplayed()
+        preview.performClick()
+        details.assertDoesNotExist()
         ui.onNodeWithText("Export").performClick()
         preview.assertIsDisplayed()
+        details.assertDoesNotExist()
     }
 
     @Test fun floatingNavigationKeepsStepsAndActionsReachableOnANarrowScreen() {
@@ -77,18 +74,16 @@ class BuilderNavigationTest {
         step("Basics").assertIsDisplayed().assertIsSelected()
         step("Options").assertIsDisplayed().assertIsNotSelected()
         step("Export").assertIsDisplayed().assertIsNotSelected()
-        step("Preview").assertIsDisplayed()
+        ui.onNode(top and hasTestTag("builder_inline_preview")).assertIsDisplayed()
         ui.onNode(top and hasText("Feedback (", substring = true)).assertIsDisplayed()
-        assertTrue(
-            action("Check before adding").assertIsDisplayed().getUnclippedBoundsInRoot().bottom <
-                action("Next: options").assertIsDisplayed().getUnclippedBoundsInRoot().top
-        )
+        action("Check before adding").assertDoesNotExist()
         action("Next: options").performClick()
         step("Options").assertIsSelected()
         action("Back").assertIsDisplayed().performClick()
         step("Basics").assertIsSelected()
         step("Export").performClick().assertIsSelected()
         action("Save in Tasker").assertIsDisplayed()
-        action("Check before adding").assertIsDisplayed()
+        ui.onNodeWithTag("builder_inline_preview").performClick()
+        ui.onNode(top and hasText("Check before adding")).assertIsDisplayed()
     }
 }

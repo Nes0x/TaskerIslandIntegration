@@ -32,7 +32,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import kotlinx.coroutines.launch
 
 private val builderSteps = listOf(R.string.inline_basics_779f6fda, R.string.inline_options_783f05fb, R.string.inline_export_b1c93ae4)
-private val builderNavigationShape = RoundedCornerShape(28.dp)
+private val builderNavigationShape = RoundedCornerShape(24.dp)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -72,10 +72,16 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
         else -> if (onSave != null) context.getString(R.string.inline_save_in_tasker_c1017bcf) else context.getString(R.string.inline_copy_for_tasker_6c1fd501)
     }
     val scroll = rememberScrollState()
-    val openPreview = { dialog = "preview" }
     val hasPreview = builderState.mode != "action"
-    var showInlinePreview by rememberSaveable { mutableStateOf(true) }
+    var previewExpanded by rememberSaveable { mutableStateOf(false) }
     var reviewing by remember { mutableStateOf(false) }
+    LaunchedEffect(dialog) {
+        // A saved draft from the old UI may still point at its preview dialog.
+        if (dialog == "preview") {
+            dialog = ""
+            previewExpanded = true
+        }
+    }
 
     fun report(operation: BuilderOperation, resource: Int, attention: Boolean = false) {
         builderState.report(operation, listOf(context.getString(resource)), attention)
@@ -93,8 +99,9 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
 
     // The same step history applies to the standalone builder and Tasker plugin.
     // On the first step, leave Back to the surrounding activity/screen.
-    BackHandler(enabled = previousStep != null && dialog.isEmpty()) {
-        previousStep?.let(::goTo)
+    BackHandler(enabled = dialog.isEmpty() && !reviewing && (previousStep != null || hasPreview && previewExpanded)) {
+        if (hasPreview && previewExpanded) previewExpanded = false
+        else previousStep?.let(::goTo)
     }
 
     fun copy(extra: Boolean) {
@@ -141,90 +148,98 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                 Modifier.fillMaxWidth().imePadding().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                FloatingNavigationSurface(Modifier.testTag("builder_footer"), shape = builderNavigationShape) {
-                    Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp)) {
-                        ReviewBeforeAddingButton(enabled = canExport) { reviewing = true }
-                        Spacer(Modifier.height(4.dp))
-                        Row(
-                            Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            if (previousStep != null) {
-                                TextButton(
-                                    onClick = { goTo(previousStep) },
-                                    contentPadding = PaddingValues(horizontal = 12.dp),
-                                ) { Text(context.getString(R.string.inline_back_bd6aff21)) }
+                FloatingNavigationSurface(Modifier.testTag("builder_footer")) {
+                    Row(
+                        Modifier.fillMaxWidth().padding(6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (previousStep != null) {
+                            TextButton(onClick = { goTo(previousStep) }, contentPadding = PaddingValues(horizontal = 12.dp)) {
+                                Text(context.getString(R.string.inline_back_bd6aff21))
                             }
-                            Button(
-                                modifier = Modifier.weight(1f).heightIn(min = 52.dp),
-                                enabled = builderState.step != 2 || canExport,
-                                onClick = {
-                                    when {
-                                        nextStep != null -> goTo(nextStep)
-                                        onSave != null -> onSave(configuration)
-                                        else -> copy(extra = true)
-                                    }
-                                },
-                            ) { Text(nextLabel, textAlign = TextAlign.Center) }
                         }
+                        Button(
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                            enabled = builderState.step != 2 || canExport,
+                            onClick = {
+                                when {
+                                    nextStep != null -> goTo(nextStep)
+                                    onSave != null -> onSave(configuration)
+                                    else -> copy(extra = true)
+                                }
+                            },
+                        ) { Text(nextLabel, textAlign = TextAlign.Center) }
                     }
                 }
             }
         },
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
-            Box(
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Column(
-                    Modifier.widthIn(max = FloatingNavigationMaxWidth).fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+        BoxWithConstraints(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
+            // Reserve room for the form even when the pinned preview is open.
+            val detailsMaxHeight = (maxHeight * 0.44f).coerceIn(0.dp, 280.dp)
+            Column(Modifier.fillMaxSize()) {
+                Box(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    FloatingNavigationSurface(Modifier.testTag("builder_top_navigation"), shape = builderNavigationShape) {
-                        Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp)) {
-                            val progress = context.getString(
-                                R.string.inline_step_1_s_of_2_s_3_s_fcf6c614,
-                                stepPosition + 1, steps.size, context.getString(builderSteps[builderState.step]),
-                            )
-                            BuilderStepTabs(steps, builderState.step, progress, onSelect = ::goTo)
-                            BuilderToolsRow(
-                                feedback,
-                                hasPreview = hasPreview,
-                                showInlinePreview = showInlinePreview,
-                                onFeedback = { dialog = "feedback" },
-                                onPreview = openPreview,
-                                onToggleInlinePreview = { showInlinePreview = !showInlinePreview },
-                            )
+                    Column(Modifier.widthIn(max = FloatingNavigationMaxWidth).fillMaxWidth()) {
+                        FloatingNavigationSurface(Modifier.testTag("builder_top_navigation"), shape = builderNavigationShape) {
+                            Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp)) {
+                                val progress = context.getString(
+                                    R.string.inline_step_1_s_of_2_s_3_s_fcf6c614,
+                                    stepPosition + 1, steps.size, context.getString(builderSteps[builderState.step]),
+                                )
+                                BuilderStepTabs(steps, builderState.step, progress, onSelect = ::goTo)
+                                HorizontalDivider(
+                                    Modifier.padding(horizontal = 8.dp),
+                                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
+                                )
+                                Row(
+                                    Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    if (hasPreview) {
+                                        BuilderPreviewRow(builderState.mode, configuration, previewExpanded,
+                                            onToggle = { previewExpanded = !previewExpanded }, modifier = Modifier.weight(1f))
+                                    } else {
+                                        ReviewBeforeAddingButton(enabled = canExport, modifier = Modifier.weight(1f)) { reviewing = true }
+                                    }
+                                    BuilderFeedbackButton(feedback) { dialog = "feedback" }
+                                }
+                                if (hasPreview && previewExpanded) {
+                                    BuilderPreviewDetails(builderState.mode, configuration, rules.surface,
+                                        detailsMaxHeight, canTest = canExport) { reviewing = true }
+                                }
+                            }
+                        }
+                        BuilderFeedbackHighlight(feedback, enabled = dialog.isEmpty() && !reviewing) {
+                            dialog = "feedback"
                         }
                     }
-                    if (hasPreview && showInlinePreview) {
-                        BuilderInlinePreview(builderState.mode, configuration, onOpen = openPreview)
-                    }
-                    BuilderFeedbackHighlight(feedback, enabled = dialog.isEmpty() && !reviewing) {
-                        dialog = "feedback"
-                    }
                 }
-            }
-            Column(
-                Modifier.weight(1f).fillMaxWidth().testTag("builder_form").verticalScroll(scroll).padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 16.dp else 24.dp),
-            ) {
-                when (builderState.step) {
-                    0 -> BuilderBasics(
-                        builderState, rules,
-                        onSelect = { dialog = it },
-                        onChangeMode = { mode ->
-                            if (builderState.draft().isEmpty()) {
-                                builderState.reset(mode)
-                                goTo(0)
-                            } else dialog = "mode/$mode"
-                        },
-                    )
-                    1 -> BuilderOptions(builderState, rules)
-                    2 -> BuilderExport(builderState, rules, configuration, configurationJson.toString(2), canExport, onSave != null) {
-                        copy(extra = false)
+                Column(
+                    Modifier.weight(1f).fillMaxWidth().testTag("builder_form")
+                        .builderStepSwipe(previousStep, nextStep, enabled = dialog.isEmpty() && !reviewing, onStep = ::goTo)
+                        .verticalScroll(scroll).padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 16.dp else 24.dp),
+                ) {
+                    when (builderState.step) {
+                        0 -> BuilderBasics(
+                            builderState, rules,
+                            onSelect = { dialog = it },
+                            onChangeMode = { mode ->
+                                if (builderState.draft().isEmpty()) {
+                                    builderState.reset(mode)
+                                    goTo(0)
+                                } else dialog = "mode/$mode"
+                            },
+                        )
+                        1 -> BuilderOptions(builderState, rules)
+                        2 -> BuilderExport(builderState, rules, configuration, configurationJson.toString(2), canExport, onSave != null) {
+                            copy(extra = false)
+                        }
                     }
                 }
             }
@@ -269,11 +284,6 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
             feedback, builderState, connectionHelp = !supportsCurrentItem && !IslandBridge.connected,
             integrationHelp = !allowOpen && builderState.requestsAppOpening(configuration),
             onCorrectJson = { dialog = "import" }, close = { dialog = "" },
-        )
-        "preview" -> BuilderAppearanceDialog(
-            builderState.mode, configuration, rules.surface,
-            onFeedback = if (feedback.count > 0) ({ dialog = "feedback" }) else null,
-            close = { dialog = "" },
         )
         "library" -> LibraryDialog(builderState) { dialog = "" }
         "import" -> JsonDialog(builderState) { builderState.editingJson = null; dialog = "" }
@@ -574,52 +584,14 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
 }
 
 @Composable
-private fun BuilderAppearanceDialog(
-    mode: String,
-    configuration: IslandConfiguration,
-    hasSurface: Boolean,
-    onFeedback: (() -> Unit)?,
-    close: () -> Unit,
-) {
-    val context = LocalContext.current
-    var previewEvent by remember(mode) { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = close,
-        title = { Text(stringResource(R.string.inline_live_preview_approximate_bcee1a01)) },
-        text = {
-            Column(
-                Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
-            ) {
-                BuilderHint(R.string.builder_appearance_preview_note)
-                ComponentPreview(mode, configuration, includeSurface = false, showCaption = false)
-                if (mode in VIEW && hasSurface) {
-                    Text(stringResource(R.string.inline_view_preview_29c42fe5), style = MaterialTheme.typography.labelLarge)
-                    SurfaceBody(configuration.surfaceKey(mode), mode, configuration, info = IslandBridge.previewHostInfo) { gesture, actions, identifier, value ->
-                        previewEvent = listOfNotNull(
-                            IslandEventFilter.fromGesture(gesture)?.let { context.getString(it.label) } ?: gesture,
-                            identifier.takeIf { it.isNotBlank() }, value.takeIf { it.isNotBlank() },
-                            actions.takeIf { it.isNotBlank() }?.let { actionSummary(context, it) },
-                        ).joinToString(" · ")
-                    }
-                    if (previewEvent.isNotBlank()) Text(previewEvent, style = MaterialTheme.typography.bodySmall)
-                }
-            }
-        },
-        confirmButton = { TextButton(onClick = close) { Text(stringResource(R.string.inline_close_573daf18)) } },
-        dismissButton = {
-            if (onFeedback != null) TextButton(onClick = onFeedback) { Text(stringResource(R.string.builder_feedback_open)) }
-        },
-    )
-}
-
-@Composable
-private fun ReviewBeforeAddingButton(enabled: Boolean, onClick: () -> Unit) {
-    OutlinedButton(onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
-        Text(
-            stringResource(R.string.review_test),
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-        )
+internal fun ReviewBeforeAddingButton(enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    FilledTonalButton(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = 10.dp),
+    ) {
+        Text(stringResource(R.string.review_test), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelMedium)
     }
 }
 
