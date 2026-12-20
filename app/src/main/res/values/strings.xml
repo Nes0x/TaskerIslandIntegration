@@ -233,7 +233,13 @@
     <string name="inline_give_the_item_an_id_such_as_c006808f" formatted="false">Give the item a name, such as battery. Reuse it to update the same item.</string>
     <string name="inline_extra_data_for_tasker_123b51b4" formatted="false">Extra data for Tasker</string>
     <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">Enter a task name or other text. Tasker receives it as %data in events sent by this item.</string>
-    <string name="inline_updates_and_expiry_4c74f8c2" formatted="false">Saving and removing items</string>
+    <string name="inline_updates_and_expiry_4c74f8c2" formatted="false">Automatic removal</string>
+    <string name="builder_update_item">Updating an item</string>
+    <string name="builder_pill_position_priority">Position and order</string>
+    <string name="builder_brief_page">Brief card page</string>
+    <string name="builder_view_pages">View pages</string>
+    <string name="builder_view_input">Text input</string>
+    <string name="builder_view_events">View events</string>
     <string name="inline_remove_after_s_529b2163" formatted="false">Remove after (s)</string>
     <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">Remove the saved item after this many seconds. When updating an item, enter 0 to stop automatic removal or leave it blank to keep the current timer.</string>
     <string name="inline_update_supplied_fields_only_a1da7613" formatted="false">Update only the fields you fill in</string>

@@ -43,13 +43,13 @@ internal fun groupConflicts(group: Int, draft: IslandConfiguration, rules: Build
         }
         R.string.inline_expansion_timer_23431f0c ->
             if (inactive("on_timeout") && draft.integerOrNull("expanded_timeout_s") == 0) add(R.string.warn_timer)
-        R.string.inline_view_content_13abc8d5 -> {
+        R.string.builder_view_pages ->
             if (inactive("on_page") && !draft.stringValue("exp_pages").dynamic()) add(R.string.warn_pages)
+        R.string.builder_view_input ->
             if (listOf("input_action", "exp_input_button").any(::inactive)) add(R.string.warn_input)
-        }
-        R.string.inline_gestures_fb680a14, R.string.inline_view_gestures_and_lifecycle_3603f4ee -> {
+        R.string.inline_gestures_fb680a14 ->
             if (inactive("on_dismiss") && !draft.stringValue("dismissible").dynamic()) add(R.string.warn_swipe)
+        R.string.inline_updates_and_expiry_4c74f8c2 ->
             if (inactive("on_expire") && !draft.stringValue("expire_s").dynamic()) add(R.string.warn_expire)
-        }
     }
 }

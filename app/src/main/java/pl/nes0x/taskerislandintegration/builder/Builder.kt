@@ -372,30 +372,42 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
         }
         visibilityConflict(builderState.mode, draft)?.let { BuilderHint(it) }
     }
+    if (!openingAllowed() && builderState.requestsAppOpening(rules.payload())) {
+        BuilderHint(R.string.inline_open_app_falls_back_to_callb_cbf1e6f1)
+        IntegrationButton()
+    }
     // Show appearance and interaction settings before optional automation details.
     rules.schema.groups.sortedBy { group ->
-        group.title == R.string.inline_general_4847f71b || group.title == R.string.inline_updates_and_expiry_4c74f8c2
+        group.title in setOf(R.string.inline_general_4847f71b, R.string.inline_updates_and_expiry_4c74f8c2, R.string.builder_update_item)
     }.forEach { group ->
         val fields = group.fields.filter { it.key != "token" && it.key !in switches && it.key in rules.schema.advanced && rules.visibleInForm(it.key) && (builderState.portable || IslandBridge.essentials.extended || it.key !in extendedFields) }
         val guidance = groupConflicts(group.title, draft, rules)
-        if (fields.isNotEmpty() || guidance.isNotEmpty()) {
+        val advancedBriefTap = builderState.mode == "brief" && rules.surface && group.title == R.string.inline_brief_tap_and_page_e1639034
+        if (fields.isNotEmpty() || guidance.isNotEmpty() || advancedBriefTap) {
             key(builderState.mode, group.title) {
                 ExpandablePanel(
                     if (group.title == R.string.inline_general_4847f71b) stringResource(R.string.tasker_data)
                     else context.getString(group.title),
-                    icon = groupIcon(group),
+                    icon = when (group.title) {
+                        R.string.builder_update_item -> "action"
+                        R.string.builder_pill_position_priority -> "pill"
+                        R.string.builder_brief_page, R.string.builder_view_pages -> "items"
+                        R.string.builder_view_input -> "edit"
+                        R.string.builder_view_events -> "event"
+                        else -> groupIcon(group)
+                    },
                     card = true,
                 ) {
                     guidance.forEach { BuilderHint(it) }
                     if (group.title == R.string.inline_pill_4b10a36b && fields.any { it.options == TONES }) {
                         BuilderHint(R.string.pill_text_colors_from_essentials)
                     }
-                    val relevantToGestures = group.title in setOf(R.string.inline_gestures_fb680a14, R.string.inline_view_gestures_and_lifecycle_3603f4ee)
-                    if (relevantToGestures && builderState.requestsAppOpening(rules.payload()) && !openingAllowed()) {
-                        BuilderHint(R.string.inline_open_app_falls_back_to_callb_cbf1e6f1)
-                        IntegrationButton()
-                    }
                     fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules, showFieldIcon = false) } }
+                    if (advancedBriefTap) {
+                        ExpandablePanel(stringResource(R.string.inline_advanced_card_tap_actions_3978858d), showDivider = false) {
+                            ActionEditor(draft["brief_tap"].orEmpty(), rules.actions("brief_tap")) { builderState.setField("brief_tap", it) }
+                        }
+                    }
                 }
             }
         }
@@ -404,11 +416,6 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
         ExpandablePanel(stringResource(R.string.compatibility), initiallyExpanded = builderState.portable, card = true) {
             SwitchRow(stringResource(R.string.inline_target_nes0x_fork_0b0ef689), builderState.portable) { builderState.portable = it }
             Text(stringResource(R.string.portable_explanation))
-        }
-    }
-    if (builderState.mode == "brief" && rules.surface) {
-        ExpandablePanel(context.getString(R.string.inline_advanced_card_tap_actions_3978858d), icon = "gesture", card = true) {
-            ActionEditor(builderState.values["brief_tap"].orEmpty(), rules.actions("brief_tap")) { builderState.setField("brief_tap", it) }
         }
     }
 }

@@ -235,7 +235,13 @@
     <string name="inline_give_the_item_an_id_such_as_c006808f" formatted="false">Nadaj elementowi nazwę, np. bateria. Użyj jej ponownie, aby zaktualizować ten sam element.</string>
     <string name="inline_extra_data_for_tasker_123b51b4" formatted="false">Dodatkowe dane dla Taskera</string>
     <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">Wpisz np. nazwę zadania lub własny tekst. Tasker otrzyma go w zmiennej %data przy zdarzeniach wysyłanych przez element.</string>
-    <string name="inline_updates_and_expiry_4c74f8c2" formatted="false">Zapisywanie i usuwanie</string>
+    <string name="inline_updates_and_expiry_4c74f8c2" formatted="false">Automatyczne usuwanie</string>
+    <string name="builder_update_item">Aktualizacja elementu</string>
+    <string name="builder_pill_position_priority">Położenie i kolejność</string>
+    <string name="builder_brief_page">Strona karty Brief</string>
+    <string name="builder_view_pages">Strony widoku</string>
+    <string name="builder_view_input">Wpisywanie tekstu</string>
+    <string name="builder_view_events">Zdarzenia widoku</string>
     <string name="inline_remove_after_s_529b2163" formatted="false">Usuń po tylu sekundach</string>
     <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">Po tylu sekundach element zostanie usunięty. Przy aktualizacji wpisz 0, żeby wyłączyć licznik, albo zostaw puste pole, żeby nic nie zmieniać.</string>
     <string name="inline_update_supplied_fields_only_a1da7613" formatted="false">Zmień tylko uzupełnione pola</string>

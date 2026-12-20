@@ -21,6 +21,22 @@ class BuilderRulesTest {
         assertEquals(R.string.line_hint_host_controls, afterSendLineHint(mapOf("peek" to "true", "text" to "%status")))
     }
 
+    @Test fun optionsGroupSettingsByWhatTheyChange() {
+        fun section(mode: String, key: String) = modeSchema(mode).groups.single { group -> group.fields.any { it.key == key } }.title
+        for (mode in listOf("item", "brief", "attach", "option")) {
+            assertEquals(R.string.builder_update_item, section(mode, "merge"))
+            assertEquals(section(mode, "expire_s"), section(mode, "on_expire"))
+        }
+        for (mode in listOf("item", "brief", "attach")) {
+            assertEquals(section(mode, "exp_input"), section(mode, "input_action"))
+            assertEquals(section(mode, "exp_pages"), section(mode, "on_page"))
+            assertEquals(section(mode, "on_shown"), section(mode, "on_hidden"))
+        }
+        assertEquals(section("item", "placement"), section("item", "priority"))
+        assertEquals(section("item", "dismissible"), section("item", "on_dismiss"))
+        assertEquals(section("brief", "page_header"), section("brief", "page_height"))
+    }
+
     @Test fun onlyTheLastExplicitAfterSendChoiceStaysEnabled() {
         val state = BuilderState()
         state.setField("expanded", "true")
@@ -54,9 +70,9 @@ class BuilderRulesTest {
 
     @Test fun guidePointsToTheControlForAnExpiryActionWithoutATimer() {
         val fields = mapOf("on_expire" to "callback", "expire_s" to "0")
-        assertEquals(listOf(R.string.warn_expire), groupConflicts(R.string.inline_gestures_fb680a14, fields, BuilderRules("item", fields)))
+        assertEquals(listOf(R.string.warn_expire), groupConflicts(R.string.inline_updates_and_expiry_4c74f8c2, fields, BuilderRules("item", fields)))
         val dynamic = fields + ("expire_s" to "%duration")
-        assertTrue(groupConflicts(R.string.inline_gestures_fb680a14, dynamic, BuilderRules("item", dynamic)).isEmpty())
+        assertTrue(groupConflicts(R.string.inline_updates_and_expiry_4c74f8c2, dynamic, BuilderRules("item", dynamic)).isEmpty())
     }
 
     @Test fun unavailablePillTextTintsStayInSavedDataButNotInTheForm() {
