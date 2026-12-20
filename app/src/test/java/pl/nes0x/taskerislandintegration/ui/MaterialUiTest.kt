@@ -6,6 +6,7 @@ import android.content.ClipboardManager
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
@@ -57,7 +58,11 @@ class MaterialUiTest {
         tab("Kreator").performClick()
         bar.assertDoesNotExist()
         composeRule.onNodeWithTag("builder_top_navigation").assertIsDisplayed()
-        composeRule.onNodeWithTag("builder_footer").assertIsDisplayed()
+        val footer = composeRule.onNodeWithTag("builder_footer").assertIsDisplayed().getUnclippedBoundsInRoot()
+        val root = composeRule.onRoot().getUnclippedBoundsInRoot()
+        assertEquals(root.bottom, footer.bottom)
+        assertEquals(root.left, footer.left)
+        assertEquals(root.right, footer.right)
         composeRule.onNodeWithText("Wróć do wyspy").performClick()
         bar.assertIsDisplayed()
         tab("Wyspa").assertIsSelected()
