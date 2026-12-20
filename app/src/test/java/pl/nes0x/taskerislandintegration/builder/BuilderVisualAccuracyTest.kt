@@ -6,6 +6,7 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -36,20 +37,27 @@ class BuilderVisualAccuracyTest {
         ui.onNodeWithText("Import").performClick()
     }
 
+    private fun showShapePreview() {
+        ui.onNodeWithText("Options").performClick()
+        click("Brief card")
+        click("Brief card appearance")
+        ui.onNodeWithTag("builder_shape_preview").performScrollTo()
+    }
+
     private fun previewBounds(text: String) = ui.onNode(
-        hasText(text) and hasAnyAncestor(hasTestTag("builder_inline_preview")),
+        hasText(text) and hasAnyAncestor(hasTestTag("builder_shape_preview")),
         useUnmergedTree = true,
     ).getUnclippedBoundsInRoot()
 
     @Test fun wideCardPreviewShowsSubtitleBesideTheTitle() {
         importBrief("wide")
-        ui.onNodeWithText("Options").performClick()
+        showShapePreview()
         assertTrue(previewBounds("Weather").right < previewBounds("Rain").left)
     }
 
     @Test fun squareCardPreviewShowsTrailingTextAboveTheTitle() {
         importBrief("square")
-        ui.onNodeWithText("Options").performClick()
+        showShapePreview()
         val title = previewBounds("Weather")
         assertTrue(previewBounds("Now").bottom < title.top)
         assertTrue(title.bottom < previewBounds("Rain").top)
