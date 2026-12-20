@@ -63,6 +63,8 @@ class BuilderVisualAccuracyTest {
         val hint = ui.activity.getString(R.string.brief_shape_pair_hint)
         ui.onNodeWithText(hint).assertDoesNotExist()
         click("Square")
+        ui.onNodeWithText(hint).assertDoesNotExist()
+        ui.onNodeWithText("Feedback (", substring = true).performClick()
         ui.onNodeWithText(hint).performScrollTo().assertIsDisplayed()
     }
 }

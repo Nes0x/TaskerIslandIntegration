@@ -34,6 +34,8 @@ class EnglishUiTest {
             composeRule.onNodeWithText(composeRule.activity.getString(R.string.review_offline)).assertExists()
             composeRule.runOnIdle { assertEquals(0, IslandStore.load(composeRule.activity, "item").size) }
             composeRule.onNodeWithText("Save in app").performClick()
+            composeRule.onNodeWithText("Feedback (", substring = true).performClick()
+            composeRule.onNodeWithText("Recent results").assertExists()
             composeRule.onNodeWithText("Saved in the app. Not sent.", substring = true).assertExists()
             composeRule.onNodeWithText("Sent to Essentials", substring = true).assertDoesNotExist()
             composeRule.runOnIdle { assertEquals(1, IslandStore.load(composeRule.activity, "item").size) }

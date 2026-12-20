@@ -35,17 +35,28 @@ class BuilderRulesTest {
         assertEquals(R.string.line_hint_host_controls, afterSendLineHint(mapOf("peek" to "true", "text" to "%status")))
     }
 
-    @Test fun feedbackPulseSignalsNewEntriesButNotRemovalOrReordering() {
+    @Test fun feedbackHighlightIgnoresTipsAndResolvedOrReorderedProblems() {
         val empty = BuilderFeedback(emptyList(), emptyList(), emptyList())
-        val initial = empty.copy(tips = listOf("Tip", "Another tip"))
-        assertFalse(empty.hasNewEntriesSince(null))
-        assertTrue(initial.hasNewEntriesSince(null))
-        assertFalse(initial.hasNewEntriesSince(initial))
-        assertFalse(initial.copy(tips = initial.tips.reversed()).hasNewEntriesSince(initial))
-        assertFalse(empty.hasNewEntriesSince(initial))
-        // Replacement and escalation are worth signaling even when the count stays the same.
-        assertTrue(initial.copy(tips = listOf("Tip", "New tip")).hasNewEntriesSince(initial))
-        assertTrue(initial.copy(problems = listOf("Tip"), tips = listOf("Another tip")).hasNewEntriesSince(initial))
+        val tips = empty.copy(tips = listOf("Tip", "Another tip"))
+        org.junit.Assert.assertNull(tips.newHighlight(empty))
+        val initial = tips.copy(problems = listOf("First", "Second"))
+        val highlight = BuilderHighlight("First", attention = true)
+        assertEquals(highlight, initial.newHighlight(tips))
+        org.junit.Assert.assertNull(initial.copy(problems = initial.problems.reversed()).newHighlight(initial))
+        org.junit.Assert.assertNull(tips.newHighlight(initial))
+        assertFalse(tips.contains(highlight))
+        assertTrue(initial.contains(highlight))
+    }
+
+    @Test fun feedbackHighlightsNewOperationResultsButNotAnOlderReceiptAfterClearing() {
+        val empty = BuilderFeedback(emptyList(), emptyList(), emptyList())
+        val old = BuilderOperationFeedback(1, listOf("Copied"), attention = false)
+        val urgent = BuilderOperationFeedback(2, listOf("Could not send", "Try a smaller image"), attention = true)
+        val afterCopy = empty.copy(results = listOf(old))
+        val afterFailure = empty.copy(results = listOf(urgent, old))
+        assertEquals(BuilderHighlight("Could not send", true, 2), afterFailure.newHighlight(afterCopy))
+        org.junit.Assert.assertNull(afterCopy.newHighlight(afterFailure))
+        assertEquals(2, afterFailure.count)
     }
 
     @Test fun eventListsKeepPillGesturesOutOfLineOnlyConfigurations() {

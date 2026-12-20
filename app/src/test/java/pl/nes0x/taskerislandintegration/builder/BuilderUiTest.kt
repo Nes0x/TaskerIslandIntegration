@@ -279,7 +279,7 @@ class BuilderUiTest {
         ui.onNodeWithText("Check before adding").performClick()
         ui.onNodeWithText("Cancel").performClick()
         ui.onNodeWithText("Feedback (", substring = true).performClick()
-        ui.onNodeWithText("Feedback and tips").assertExists()
+        ui.onNodeWithText("Feedback").assertExists()
         ui.onNodeWithText("Close").performClick()
         ui.onNodeWithText("Next: export").performClick()
         ui.onNode(hasStateDescription("Step 3 of 3 · Export")).assertExists()
@@ -303,7 +303,10 @@ class BuilderUiTest {
         ui.onNodeWithText("Tap the pill").assertExists()
         ui.onNodeWithText("Long press").assertExists()
         click(ui.activity.getString(R.string.inline_line_and_actions_after_sendi_9e9c5b1f))
-        ui.onNodeWithText(ui.activity.getString(R.string.builder_line_tap_note)).assertExists()
+        val lineHint = ui.activity.getString(R.string.builder_line_tap_note)
+        ui.onNodeWithText(lineHint).assertDoesNotExist()
+        ui.onNodeWithText("Feedback (", substring = true).performClick()
+        ui.onNodeWithText(lineHint).assertExists()
     }
 
     @Test fun inlinePreviewShowsTheRequestedLineWithoutDuplicatingThePill() {
@@ -423,6 +426,9 @@ class BuilderUiTest {
             ui.runOnIdle {
                 org.junit.Assert.assertEquals("Battery %BATT%", IslandStore.load(ui.activity, "brief").single { it["key"] == key }["title"])
             }
+            ui.onNodeWithText("Feedback (", substring = true).performClick()
+            ui.onNodeWithText("Recent results").assertExists()
+            ui.onNodeWithText(ui.activity.getString(R.string.review_saved_offline)).assertExists()
             ui.onNodeWithText("Close").performClick()
             ui.onNodeWithText("Save in Tasker").assertIsEnabled()
         } finally {

@@ -38,9 +38,15 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
     val input = builderState.editingJson ?: builderState.rejectedSource ?: remember { builderState.json().toString(2) }
     var error by remember { mutableStateOf("") }
     var discard by remember { mutableStateOf(false) }
+    fun reportError(failure: Throwable) {
+        error = failure.message?.takeIf(String::isNotBlank) ?: context.getString(R.string.builder_document_failed)
+        // Keep the correction next to the active editor, and a short record in Feedback later.
+        builderState.report(BuilderOperation.DOCUMENT, listOf(context.getString(R.string.builder_document_failed)), attention = true)
+    }
     fun edit(value: String) {
         builderState.editingJson = value
         error = ""
+        builderState.clearFeedback(BuilderOperation.DOCUMENT)
         discard = false
     }
     fun export(): String {
@@ -57,7 +63,7 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (failure: Exception) {
-                error = failure.message.orEmpty()
+                reportError(failure)
             }
         }
     }
@@ -68,6 +74,7 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
             withContext(Dispatchers.IO) {
                 requireNotNull(context.contentResolver.openOutputStream(uri)).bufferedWriter().use { it.write(document) }
             }
+            builderState.report(BuilderOperation.DOCUMENT, listOf(context.getString(R.string.builder_document_saved)))
         }
     }
     val read = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -87,13 +94,16 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
                 TextButton(onClick = { clipboard.primaryClip?.getItemAt(0)?.text?.let { edit(it.toString()) } }) { Text(context.getString(R.string.inline_paste_2e1acf23)) }
                 for (prefix in listOf("", "json:")) TextButton(onClick = {
                     runCatching { clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.app_name), prefix + export())) }
-                        .onFailure { error = it.message.orEmpty() }
+                        .onSuccess { builderState.report(BuilderOperation.DOCUMENT, listOf(context.getString(
+                            if (prefix.isEmpty()) R.string.inline_json_copied_4e2e2521 else R.string.inline_tasker_extra_copied_7bd412db,
+                        ))) }
+                        .onFailure(::reportError)
                 }) { Text(if (prefix.isEmpty()) context.getString(R.string.inline_copy_9aafa61c) else context.getString(R.string.builder_send_intent_button)) }
             }
             FlowRow {
                 TextButton(onClick = { read.launch(arrayOf("*/*")) }) { Text(context.getString(R.string.inline_open_file_18ec11d2)) }
                 TextButton(onClick = {
-                    runCatching { pending = export(); write.launch("island.json") }.onFailure { error = it.message.orEmpty() }
+                    runCatching { pending = export(); write.launch("island.json") }.onFailure(::reportError)
                 }) { Text(context.getString(R.string.inline_save_file_14bfef85)) }
             }
             if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
@@ -112,9 +122,11 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
                 builderState.values.remove("token")
                 if (token != null) builderState.values["token"] = token
                 builderState.projectIdentifier = identifier
+                builderState.clearFeedback(BuilderOperation.DOCUMENT)
+                builderState.clearFeedback(BuilderOperation.IMPORT)
                 close()
             }.onFailure {
-                error = it.message.orEmpty()
+                reportError(it)
                 discard = error.startsWith(context.getString(R.string.inline_unsupported_fields_8f387403))
             }
         }) { Text(if (discard) context.getString(R.string.inline_skip_these_fields_46bfbaba) else context.getString(R.string.inline_import_580ed47d)) }
@@ -132,7 +144,16 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
     var deleting by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf("") }
     fun change(action: () -> Unit) {
-        runCatching { action(); projects = library.list(); error = "" }.onFailure { error = it.message.orEmpty() }
+        runCatching {
+            action()
+            projects = library.list()
+            error = ""
+            builderState.clearFeedback(BuilderOperation.LIBRARY)
+        }.onFailure {
+            val message = context.getString(R.string.builder_library_failed)
+            error = it.message?.takeIf(String::isNotBlank) ?: message
+            builderState.report(BuilderOperation.LIBRARY, listOf(message), attention = true)
+        }
     }
     fun load(json: String, identifier: String?) = change {
         val token = builderState.values["token"]

@@ -45,6 +45,35 @@ class BuilderState {
         builderLegacyAlias(mode, key)?.let(values::remove)
     }
 
+    internal val operationFeedback = mutableStateMapOf<BuilderOperation, BuilderOperationFeedback>()
+    private var feedbackSequence = 0L
+
+    internal fun report(
+        operation: BuilderOperation,
+        messages: List<String>,
+        attention: Boolean = false,
+    ) {
+        operationFeedback[operation] = BuilderOperationFeedback(++feedbackSequence, messages, attention)
+    }
+
+    internal fun clearFeedback(operation: BuilderOperation) {
+        operationFeedback.remove(operation)
+    }
+
+    internal var testCommand by mutableStateOf<IslandCommand?>(null)
+        private set
+    internal var testResult by mutableStateOf<CommandResult?>(null)
+    internal var testSequence by mutableStateOf(0L)
+        private set
+
+    internal fun reportTest(context: Context, command: IslandCommand, result: CommandResult?) {
+        testCommand = command.takeIf { result != null }
+        testResult = result
+        testSequence = ++feedbackSequence
+        if (result == null) report(BuilderOperation.TEST, listOf(context.getString(R.string.review_failed)), attention = true)
+        else clearFeedback(BuilderOperation.TEST)
+    }
+
     var dialog by mutableStateOf("")
     var rejectedSource by mutableStateOf<String?>(null)
         private set

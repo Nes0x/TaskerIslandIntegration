@@ -108,15 +108,23 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
         saveWithoutImages = null
     }
 
+    private fun reportSaveSize() {
+        if (block == TaskerBlock.IslandAction || draft.state.graphicalJson) {
+            draft.state.report(BuilderOperation.SAVE, listOf(getString(R.string.tasker_size_reduce)), attention = true)
+        } else {
+            saveNotice = R.string.tasker_size_reduce
+        }
+    }
+
     private fun finishSave(configuration: IslandConfiguration) {
         // Check the whole result, including structured Tasker variable metadata, before finish().
         if (configuration.values.sumOf { it.length.toLong() } > MAX_TASKER_RESULT_BYTES / 2) {
-            saveNotice = R.string.tasker_size_reduce
+            reportSaveSize()
             return
         }
         val intent = PluginProtocol.createConfigurationIntent(this, block, configuration + ("token" to IslandStore.token(this)))
         if (!with(PluginProtocol) { intent.fitsTaskerResultBudget() }) {
-            saveNotice = R.string.tasker_size_reduce
+            reportSaveSize()
             return
         }
         setResult(RESULT_OK, intent)

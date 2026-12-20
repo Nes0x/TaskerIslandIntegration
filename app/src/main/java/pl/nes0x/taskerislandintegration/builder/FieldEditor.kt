@@ -17,7 +17,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.sameerasw.island.sdk.IslandCardShape
 
 private fun tokensOf(fieldValue: String): List<String> = fieldValue.split("+", ",").map { it.trim() }.filter { it.isNotEmpty() }
 
@@ -106,9 +105,6 @@ internal fun FieldEditor(
     if (field.key in setOf("entries", "compact_cells", "exp_pages")) {
         FieldTitle(label, help, leadingIcon = leading)
         ObjectListEditor(field.key, fieldValue) { builderState.setField(field.key, it) }
-        if (remember(field.key, fieldValue) { checkEmbeddedImages(mapOf(field.key to fieldValue)).omitted }) {
-            Text(stringResource(R.string.image_size_field_warning), style = MaterialTheme.typography.bodySmall)
-        }
         ListTextEditor(field.key, fieldValue) { builderState.setField(field.key, it) }
         return
     }
@@ -125,12 +121,7 @@ internal fun FieldEditor(
             label = { Text(label) },
             leadingIcon = leading,
             isError = characterLimitError != null,
-            supportingText = when {
-                characterLimitError != null -> { { Text(characterLimitError, color = MaterialTheme.colorScheme.error) } }
-                field.key in embeddedImageFields && fieldValue.exceedsEmbeddedImageLimit() ->
-                    { { Text(stringResource(R.string.image_size_field_warning)) } }
-                else -> variableSupport(field.key, fieldValue)
-            },
+            supportingText = variableSupport(field.key, fieldValue),
             singleLine = field.type != BuilderFieldType.MULTI,
             minLines = if (field.type == BuilderFieldType.MULTI) 2 else 1,
             trailingIcon = if (help.isNotEmpty() || field.type == BuilderFieldType.COLOR) {
@@ -167,22 +158,6 @@ internal fun FieldEditor(
                 if (fieldValue.isNotBlank() && !fieldValue.dynamic() && fieldValue != "%") {
                     Text(stringResource(R.string.brief_shape_preview), style = MaterialTheme.typography.labelSmall)
                     BriefCardPreview(configuration)
-                }
-                if (briefCardShape(fieldValue) == IslandCardShape.SQUARE &&
-                    IslandBridge.previewHostInfo?.supportsCardShapes != false
-                ) {
-                    Text(
-                        stringResource(R.string.brief_shape_pair_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                if (IslandBridge.previewHostInfo?.supportsCardShapes == false) {
-                    Text(
-                        stringResource(R.string.brief_shape_unsupported),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
                 }
             }
             if (field.key == "action") commandDescription(fieldValue)?.let {
@@ -310,19 +285,8 @@ internal fun ChipsField(
                 })
             }
         }
-        val toneHint = when {
-            field.key == "icon_tone" && (value.isBlank() || value == "accent") -> R.string.pill_icon_chip_hint
-            field.options == TONES && value == "accent" -> R.string.tone_follows_essentials
-            else -> null
-        }
-        toneHint?.let { hint ->
-            Text(stringResource(hint), style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
         if (value.isNotEmpty() && value !in options) {
-            if (field.key == "kind" && value in field.options) {
-                Text(stringResource(R.string.unsupported_target, choiceLabel(field, value)), color = MaterialTheme.colorScheme.error)
-            } else {
+            if (field.key != "kind" || value !in field.options) {
                 OutlinedTextField(
                     value, onPick, label = { Text(stringResource(R.string.inline_tasker_variable_69a258e5)) },
                     supportingText = { Text(choiceVariableHint(field, options)) },

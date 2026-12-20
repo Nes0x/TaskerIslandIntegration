@@ -853,10 +853,14 @@
     <string name="builder_panel_gestures">Gesty w widoku</string>
     <string name="builder_player_lighting">Efekty świetlne</string>
     <string name="builder_feedback_count">Uwagi (%1$d)</string>
-    <string name="builder_feedback_title">Uwagi i wskazówki</string>
+    <string name="builder_feedback_title">Uwagi</string>
     <string name="builder_feedback_none">Nie ma uwag do tej konfiguracji.</string>
     <string name="builder_feedback_fix">Do poprawy</string>
-    <string name="builder_feedback_display">Co może się nie pokazać</string>
+    <string name="builder_feedback_display">Co może nie zadziałać</string>
+    <string name="builder_document_failed">Nie udało się użyć tego pliku lub JSON-u. Spróbuj ponownie w sekcji Importuj JSON.</string>
+    <string name="builder_document_saved">Zapisano plik JSON.</string>
+    <string name="builder_library_failed">Nie udało się zmienić biblioteki. Otwórz ją i spróbuj ponownie.</string>
+    <string name="builder_feedback_results">Ostatnie wyniki</string>
     <string name="builder_feedback_tips">Warto wiedzieć</string>
     <string name="builder_inline_full_preview_hint">Otwórz „Podgląd”, żeby zobaczyć cały widok.</string>
     <string name="builder_appearance_preview_note">Możesz tu wypróbować przyciski i pola. Podgląd niczego nie wysyła do Taskera ani do Essentials.</string>
