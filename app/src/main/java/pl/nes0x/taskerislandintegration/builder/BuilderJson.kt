@@ -83,7 +83,7 @@ internal object BuilderJson {
                 if (limit != null) require(entry.optString("label").isNotBlank()) { location + "label" }
                 val allowed = if (key == "entries") {
                     require(path.isEmpty() && !entry.has("entries") && !entry.has("action")) { location }
-                    val kind = entry.optString("kind", "item")
+                    val kind = parseConfiguration(entry).normalizedKind()
                     if (kind.dynamic()) continue
                     modeSchema(kind).fields.keys + "kind" + (if (kind == "brief") setOf("tap") else emptySet())
                 } else members.getValue(key)

@@ -299,6 +299,37 @@ class BuilderUiTest {
         ui.onNode(hasText("Line sample") and hasAnyAncestor(isDialog())).assertIsDisplayed()
     }
 
+    @Test fun previewReportsPageNumberWithoutAnExtraActionAndNeverPublishes() {
+        click("More ways to start")
+        click("Import JSON")
+        ui.onNodeWithText("JSON / json:").performTextReplacement(
+            """{"kind":"brief","key":"preview","title":"Header","page_header":0,"exp_pages":[{"exp_title":"First"},{"exp_body":"Second"}]}""",
+        )
+        ui.onNodeWithText("Import").performClick()
+        val before = ui.runOnIdle { IslandBridge.version }
+        ui.onNodeWithText("Preview").performClick()
+        ui.onNodeWithText("Next").performScrollTo().performClick()
+        ui.onNodeWithText("Second").assertExists()
+        ui.onNodeWithText("Page changed · 2").assertExists()
+        ui.onAllNodes(hasText("Header") and hasAnyAncestor(isDialog())).assertCountEquals(1)
+        ui.runOnIdle { assertEquals(before, IslandBridge.version) }
+    }
+
+    @Test
+    @Config(qualifiers = "en-w320dp-h640dp-night")
+    fun offlineAudioReviewIncludesPanelContent() {
+        click("More ways to start")
+        click("Import JSON")
+        ui.onNodeWithText("JSON / json:").performTextReplacement(
+            """{"kind":"attach","exp_title":"Audio panel","exp_body":"Lyrics"}""",
+        )
+        ui.onNodeWithText("Import").performClick()
+        inlinePreviewText(ui.activity.getString(R.string.preview_audio_fallback)).assertExists()
+        ui.onNodeWithText("Check before adding").performClick()
+        ui.onNode(hasText("Lyrics") and hasAnyAncestor(isDialog())).assertExists()
+        ui.onNodeWithText("Save in app").assertDoesNotExist()
+    }
+
     @Test fun clipboardRoundTrip() {
         val clip = ui.activity.getSystemService(android.content.ClipboardManager::class.java)
         ui.runOnIdle {

@@ -36,7 +36,7 @@ internal object IslandEntries {
         return normalized
     }
 
-    fun targetKind(context: Context, raw: IslandConfiguration): String = raw.stringValue("kind").trim().lowercase().ifEmpty { "item" }.also {
+    fun targetKind(context: Context, raw: IslandConfiguration): String = raw.normalizedKind().also {
         require(it in kinds) { context.getString(R.string.inline_unknown_type_1_s_3e255b07, it) }
     }
 
@@ -110,9 +110,14 @@ internal object IslandEntries {
         val updated = LinkedHashMap(previous)
         updated.putAll(input)
         // Raw SEND and legacy bundles can include inactive fields alongside an explicit shutdown.
-        if ((kind == "item" && input.isDisabled("expanded")) || (kind == "brief" && input.isDisabled("page"))) {
+        if (kind == "item" && input.isDisabled("expanded")) updated.keys.removeAll(::surfaceField)
+        if (kind == "brief" && input.isDisabled("page")) {
+            // The card can still draw its own content, including fields inherited by a merge.
+            val card = if ("draws_content" in input) updated else previous
+            val content = if (card.booleanValue("draws_content")) card.filterKeys { it in cardContentFields } else emptyMap()
             updated.keys.removeAll(::surfaceField)
-            if (kind == "brief") updated.remove("tap")
+            updated.putAll(content)
+            updated.remove("tap")
         }
         updated.keys.removeAll(commandFields)
         updated["key"] = key

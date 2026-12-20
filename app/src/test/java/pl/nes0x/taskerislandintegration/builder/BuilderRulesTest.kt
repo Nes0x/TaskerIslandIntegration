@@ -225,6 +225,139 @@ class BuilderRulesTest {
         assertTrue(state.errors(context).isEmpty())
     }
 
+    @Test fun flagsUseTheSameAliasesInValidationPreviewAndPublication() {
+        for (off in listOf("0", "no", "NIE", " false ")) {
+            val rules = BuilderRules("item", mapOf(
+                "compact_visible" to off, "line_visible" to off, "expanded" to off,
+                "peek" to "yes", "exp_title" to "Hidden", "text" to "Hidden",
+            ))
+            assertTrue(rules.errors(context).isEmpty())
+            assertFalse(rules.active("peek"))
+            assertFalse(rules.surface)
+            val item = HostPayloadFactory.item(rules.payload(), mutableMapOf())
+            assertFalse(item.compactVisible)
+            assertNull(item.line)
+            assertNull(item.expanded)
+            assertFalse(HostPayloadFactory.attachment(mapOf("moving_lights" to off)).movingLights)
+            assertFalse(BuilderRules("brief", mapOf("page" to off)).surface)
+        }
+        for (on in listOf("1", "yes", "TAK", " true ")) {
+            assertTrue(BuilderRules("item", mapOf("expanded" to on)).surface)
+        }
+        assertTrue(BuilderRules("item", mapOf("expanded" to "maybe")).errors(context).isNotEmpty())
+    }
+
+    @Test fun batchUsesTheSameKindAndLegacyFieldsAsSingleImports() {
+        val state = BuilderState()
+        state.importJson(context, """{"action":"batch","entries":[{"kind":" BRIEF ","tap":"callback","title":"Test"},{"kind":"","text":"Pill"}]}""")
+        val entries = state.json().getJSONArray("entries")
+        assertEquals("brief", entries.getJSONObject(0).getString("kind"))
+        assertEquals("callback", entries.getJSONObject(0).getString("brief_tap"))
+        assertEquals("Test", entries.getJSONObject(0).getString("title"))
+        assertEquals("Pill", entries.getJSONObject(1).getString("text"))
+        assertTrue(state.errors(context).isEmpty())
+        for (invalid in listOf("""{"kind":"future"}""", """{"peek":true}""", """{"action":"remove"}""", """{"kind":"brief","unknown":1}""")) {
+            state.setField("entries", "[{},$invalid]")
+            assertTrue(invalid, state.errors(context).isNotEmpty())
+        }
+    }
+
+    @Test fun pageShutdownExportsNewContentOnlyForExplicitCustomDrawing() {
+        val raw = mapOf("merge" to "true", "page" to "false", "exp_body" to "New", "exp_input" to "Hidden")
+        assertFalse("exp_body" in BuilderRules("brief", raw).payload())
+        val rules = BuilderRules("brief", raw + ("draws_content" to "true"))
+        assertEquals("New", rules.payload()["exp_body"])
+        assertFalse("exp_input" in rules.payload())
+        assertFalse("exp_body" in BuilderRules("brief", raw + ("draws_content" to "false")).payload())
+    }
+
+    @Test fun numericLimitsMatchTheHostAndRespectInactiveFields() {
+        fun check(mode: String, key: String, min: Int, max: Int, other: IslandConfiguration = emptyMap()) {
+            fun errors(value: String) = BuilderRules(mode, other + (key to value)).errors(context, runtime = true)
+            for (value in listOf(min, max)) assertTrue("$mode/$key = $value", errors("$value").isEmpty())
+            for (value in listOf("${min - 1}", "${max + 1}", "NaN", "Infinity", "%pending")) {
+                assertTrue("$mode/$key = $value", errors(value).isNotEmpty())
+            }
+        }
+        check("brief", "page_height", 80, 640)
+        check("item", "exp_height", 80, 640)
+        check("attach", "exp_height", 40, 240)
+        check("attach", "beat_ms", 250, 2000)
+        check("item", "expanded_timeout_s", 0, 86400, mapOf("expanded" to "true"))
+        check("item", "peek_ms", 1000, 8000, mapOf("peek" to "true"))
+        check("action", "peek_ms", 1000, 8000, mapOf("action" to "peek"))
+        assertTrue(BuilderRules("action", mapOf("action" to "peek", "peek_ms" to "0")).errors(context).isEmpty())
+        val hidden = mapOf("expand" to "true", "peek" to "true", "text" to "Hi")
+        assertEquals(R.string.line_hint_host_controls, afterSendLineHint(hidden))
+        assertTrue(BuilderRules("item", hidden + mapOf("expanded" to "true", "peek_ms" to "10")).errors(context).isEmpty())
+    }
+
+    @Test fun hiddenForkSettingsCannotBlockExportOrChangeTheDraft() {
+        val state = BuilderState()
+        state.importJson(context, """{"expanded":true,"expanded_timeout_s":99999,"on_timeout":"callback"}""")
+        val draft = state.rules()
+        for (publisher in Publisher.entries) {
+            val host = EssentialsHost(publisher, "test", 76)
+            val rules = draft.forExport(host, portable = false)
+            assertEquals(host.extended, "expanded_timeout_s" in rules.payload())
+            assertEquals(host.extended, rules.errors(context).isNotEmpty())
+            assertEquals(host.extended, "timeout" in state.events(context, false, rules))
+            assertSame(draft, draft.forExport(host, portable = true))
+        }
+        assertEquals("99999", state.values["expanded_timeout_s"])
+    }
+
+    @Test fun dependentControlsFollowContentAndKeepUnknownTaskerLists() {
+        val page = """[{"exp_title":"Page"}]"""
+        val progress = """[{"exp_progress":0}]"""
+        fun visible(pages: String) = BuilderRules("brief", mapOf("exp_pages" to pages)).active("exp_progress_label")
+        assertFalse(visible(page))
+        assertTrue(visible(progress))
+        assertTrue(visible(" %pages "))
+        val empty = BuilderRules("brief", mapOf("exp_buttons" to "[]"))
+        assertFalse(empty.active("exp_button_columns"))
+        assertFalse(empty.pluginEvents(context, false, false).any { it.startsWith("button") })
+        val state = BuilderState()
+        state.importJson(context, """{"kind":"brief","exp_buttons":" %buttons ","exp_rows":" %rows "}""")
+        assertTrue(state.buttons.isEmpty())
+        assertTrue(state.rows.isEmpty())
+        assertTrue(state.rules().active("exp_button_columns"))
+        assertTrue(state.errors(context).isEmpty())
+        assertTrue(state.rules().errors(context, runtime = true).isNotEmpty())
+        assertFalse(BuilderRules("attach", mapOf("merge" to "true", "beat_ms" to "")).active("beat_offset_ms"))
+    }
+
+    @Test fun buttonsAndGesturesCheckEachActionWithoutBreakingLegacyAliases() {
+        fun rules(actions: String) = BuilderRules("brief", mapOf(
+            "exp_buttons" to """[{"label":"A","id":"a"},{"label":"B","actions":"$actions"}]""",
+        ))
+        assertTrue(rules("tasker+expand:MyKey+open+none").errors(context, runtime = true).isEmpty())
+        val issue = context.getString(R.string.invalid_button_action, 2)
+        assertEquals(listOf(issue), rules("callback+typo").errors(context))
+        assertEquals(listOf(issue), rules("expand:").errors(context))
+        assertTrue(rules("%action").errors(context).isEmpty())
+        assertEquals(listOf(issue), rules("%action").errors(context, runtime = true))
+        assertTrue(BuilderRules("item", mapOf("tap" to "%action+typo")).errors(context).isNotEmpty())
+        assertTrue(BuilderRules("item", mapOf("tap" to "%action")).errors(context, runtime = true).isNotEmpty())
+        assertTrue(BuilderRules("action", mapOf("action" to "dismiss", "kind" to "ATTACH")).errors(context).isNotEmpty())
+    }
+
+    @Test fun sdkTruncationIsExplainedWithoutRejectingExistingValues() {
+        fun check(mode: String, key: String, limit: Int, warning: Int, value: (String) -> String = { it }) {
+            val state = BuilderState()
+            state.reset(mode)
+            val message = context.getString(warning)
+            state.setField(key, value("X".repeat(limit)))
+            assertFalse(message in state.warnings(context, false))
+            state.setField(key, value("X".repeat(limit + 1)))
+            assertTrue(message in state.warnings(context, false))
+            assertTrue(state.rules().errors(context, runtime = true).isEmpty())
+        }
+        check("attach", "match_title", 120, R.string.warn_track_title_limit)
+        check("item", "compact_cells", 32, R.string.warn_cell_text_limit) { """[{"text":"$it"}]""" }
+        check("option", "text", 48, R.string.warn_switch_title_limit)
+    }
+
     @Test fun commandsHaveSeparateArguments() {
         val raw = mapOf("kind" to "item", "key" to "a", "peek_ms" to "1500", "entries" to "[{}]")
         val cases = mapOf("clear" to setOf("kind"), "batch" to setOf("entries"), "republish" to emptySet(),

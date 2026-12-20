@@ -234,10 +234,11 @@ internal fun commandDescription(action: String): Int? = when (action) {
 
 @Composable
 internal fun BooleanField(
-    field: BuilderField, value: String, rules: BuilderRules,
+    field: BuilderField, rawValue: String, rules: BuilderRules,
     showFieldIcon: Boolean = false, onPick: (String) -> Unit,
 ) {
     val label = stringResource(field.label)
+    val value = rawValue.flagValue()?.toString() ?: rawValue
     val options = listOf("", "true", "false")
     // In a partial update an omitted flag leaves the previous value alone.
     if (value !in options || (rules.partialUpdate && field.key != "merge")) {

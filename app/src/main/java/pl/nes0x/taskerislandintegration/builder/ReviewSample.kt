@@ -27,7 +27,7 @@ private fun sampleField(key: String, value: String, sampleText: String, depth: I
         key.endsWith("emoji") -> "•"
         key in previewLists && depth < 3 -> {
             if (!value.trimStart().startsWith("[")) {
-                if (key == "exp_rows" && !taskerVariable.matches(value.trim())) {
+                if (key == "exp_rows" && !BuilderJson.isVariable(value)) {
                     taskerVariable.replace(value) { sampleText }
                 } else null
             } else try {
@@ -37,11 +37,8 @@ private fun sampleField(key: String, value: String, sampleText: String, depth: I
                     val keys = item.keys().asSequence().toList()
                     for (name in keys) {
                         val original = item.opt(name)
-                        val text = when (original) {
-                            is String -> original
-                            is JSONArray -> original.toString()
-                            else -> continue
-                        }
+                        if (original !is String && original !is JSONArray) continue
+                        val text = original.toString()
                         val sample = sampleField(name, text, sampleText, depth + 1)
                         when {
                             sample == null -> item.remove(name)

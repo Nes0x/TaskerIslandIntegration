@@ -40,22 +40,21 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
         change(if (list.isEmpty()) "" else JSONArray(list).toString())
     }
     items.forEachIndexed { index, jsonObject ->
-        val kind = jsonObject.optString("kind", "item")
+        val entry = remember(raw, index) { parseConfiguration(jsonObject) }
+        val kind = entry.normalizedKind()
         ExpandablePanel("#${index + 1} · " + jsonObject.optString("key", jsonObject.optString("exp_title", jsonObject.optString("text")))) {
             if (field == "entries") {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     IslandEntries.kinds.forEach { identifier ->
                         FilterChip(kind == identifier, {
                             if (identifier != kind) update {
-                                val current = parseConfiguration(jsonObject)
-                                val common = current.filterKeys { it in modeSchema(identifier).fields }
+                                val common = entry.filterKeys { it in modeSchema(identifier).fields }
                                 this[index] = BuilderJson.encode(common, jsonObject).put("kind", identifier)
                             }
                         }, { Text(modeLabelResource(identifier)?.let(context::getString) ?: identifier) })
                     }
                 }
             }
-            val entry = parseConfiguration(jsonObject)
             val rules = BuilderRules(kind, entry)
             val keys = when (field) {
                 "compact_cells" -> listOf("key", "text", "emoji", "tone", "solo_only")

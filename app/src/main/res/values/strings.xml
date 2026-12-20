@@ -150,6 +150,12 @@
     <string name="builder_choice_original_colors">Original icon color</string>
     <string name="builder_choice_dynamic">Dynamic</string>
     <string name="builder_choice_pinned">Pinned</string>
+    <string name="preview_audio_fallback">When no track title matches</string>
+    <string name="preview_audio_track">For the track “%1$s”</string>
+    <string name="warn_track_title_limit">Essentials uses only the first 120 characters of the track title.</string>
+    <string name="warn_cell_text_limit">Essentials shows up to 32 characters of text in each pill cell.</string>
+    <string name="warn_switch_title_limit">Essentials shows up to 48 characters of the switch label.</string>
+    <string name="invalid_button_action">Check the actions for button %1$d.</string>
     <string name="preview_approximate">Approximate preview</string>
     <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
     <plurals name="saved_items_count">
@@ -270,9 +276,9 @@
     <string name="inline_placement_33536f11" formatted="false">Placement</string>
     <string name="inline_pinned_positioned_closer_to_e3302980" formatted="false">Pinned: positioned closer to the camera. Dynamic: Essentials chooses placement based on other items and available space.</string>
     <string name="inline_priority_b6bcf758" formatted="false">Priority</string>
-    <string name="inline_determines_which_items_take_85049037" formatted="false">Determines which items take priority when space is limited. Lower numbers have higher priority. The Essentials user order takes precedence.</string>
+    <string name="inline_determines_which_items_take_85049037" formatted="false">Essentials uses values from 11 to 100. Lower numbers come first. The default is 30. Your order in Essentials takes priority.</string>
     <string name="inline_override_priority_87440d88" formatted="false">Override priority</string>
-    <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">Use e.g. 15 to temporarily override the Essentials user order. Lower numbers have higher priority.</string>
+    <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">Enter a priority from 11 to 100 to override your order in Essentials. Lower numbers come first.</string>
     <string name="inline_allow_swipe_dismissal_777a228b" formatted="false">Close by swiping</string>
     <string name="inline_allow_swiping_away_the_expan_b3eab170" formatted="false">Swipe to close the panel. The item stays saved unless you also set a Remove item action.</string>
     <string name="inline_custom_pill_layout_417b4a21" formatted="false">Custom pill layout</string>
@@ -300,12 +306,12 @@
     <string name="inline_subtitle_34dc44cc" formatted="false">Subtitle</string>
     <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Extra text on the card. Its position depends on the card shape.</string>
     <string name="inline_card_shape_sdk">Card shape</string>
-    <string name="inline_card_shape_help_sdk">This changes the card in Brief, not the page it opens. If cards stay wide, go to Essentials → Island → Brief → Sections → Edit and choose the square icon for this add-on. That choice applies to all its cards.</string>
+    <string name="inline_card_shape_help_sdk">The shape applies only to the card in Brief. Essentials may widen a single square card. To change the layout for all cards from this add-on, go to Island → Brief → Sections → Edit in Essentials.</string>
     <string name="inline_draw_card_content">Custom card content</string>
-    <string name="inline_draw_card_content_help">Let the add-on draw the card and show a progress bar. This needs a version of Essentials that supports card shapes.</string>
+    <string name="inline_draw_card_content_help">Show a custom title, description, image or progress bar on the card, even when its page is off. Essentials must support card shapes.</string>
     <string name="inline_provider_card_preview_sdk">Custom card preview</string>
     <string name="inline_card_tap_action_sdk">Instead of opening the card page</string>
-    <string name="inline_card_tap_action_help_sdk">Choose what happens instead of opening the card page. Send event tells Tasker the card was tapped, then Essentials collapses the island. Requires support for card shapes.</string>
+    <string name="inline_card_tap_action_help_sdk">On versions of Essentials that support card shapes, tapping the card runs this action instead of opening the page. Choose “Send event” to notify Tasker and close Brief.</string>
     <string name="inline_brief_row_appearance_97c7870d" formatted="false">Brief card appearance</string>
     <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">Emoji on the left of the card, such as 📅.</string>
     <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">Paste a Base64-encoded PNG to replace the emoji on the left of the card.</string>
@@ -323,19 +329,19 @@
     <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">Used when the card title is blank.</string>
     <string name="inline_brief_tap_and_page_e1639034" formatted="false">Opening the Brief card</string>
     <string name="inline_enable_card_page_f5236807" formatted="false">Open a page when tapped</string>
-    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">Turn this on to open a page with content when you tap the card. If it is off, the card still shows information and can run a tap action you set.</string>
+    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">Add a page with space for buttons, input and more details. Turning the page off keeps the card visible.</string>
     <string name="inline_on_card_tap_20bf2d80" formatted="false">When the card page opens</string>
-    <string name="inline_choose_what_happens_after_th_fd3d32e2" formatted="false">Choose what happens after the card page opens: show it, notify Tasker, or notify Tasker and collapse Brief.</string>
+    <string name="inline_choose_what_happens_after_th_fd3d32e2" formatted="false">Choose whether to notify Tasker when the page opens. To use buttons or enter text, keep the page open.</string>
     <string name="inline_use_card_header_6f6bc2ae" formatted="false">Use card header</string>
     <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">Use the card title or subtitle when a page has no title or description.</string>
     <string name="inline_initial_page_height_6063e6cf" formatted="false">Starting page height</string>
-    <string name="inline_80_640_dp_essentials_adjusts_5f63a9e2" formatted="false">Essentials may adjust this after the page loads. Range: 80 to 640 dp.</string>
+    <string name="inline_80_640_dp_essentials_adjusts_5f63a9e2" formatted="false">Enter 80–640 dp. The page starts at 240 dp with custom content or 96 dp without it. Essentials may resize it after opening.</string>
     <string name="inline_attachment_below_player_aa9133c0" formatted="false">Attachment below player</string>
     <string name="inline_track_title_710fdcc4" formatted="false">Track title</string>
-    <string name="inline_enter_the_track_title_this_p_d37e1ca3" formatted="false">Enter the track that should show this panel. Leave it blank to use this panel when no other one matches.</string>
+    <string name="inline_enter_the_track_title_this_p_d37e1ca3" formatted="false">Enter the full track title. Essentials ignores case and spaces at the ends. Leave it blank to show this panel when no attachment matches.</string>
     <string name="inline_glow_period_ms_961be7f2" formatted="false">Time between pulses (ms)</string>
-    <string name="inline_glow_cycle_duration_250_2000_7bb0c50e" formatted="false">Glow cycle duration: 250–2000 ms. A smaller value produces faster pulsing.</string>
-    <string name="inline_glow_beat_offset_ms_5158d448" formatted="false">Glow beat offset (ms)</string>
+    <string name="inline_glow_cycle_duration_250_2000_7bb0c50e" formatted="false">Enter 250–2000 ms. Shorter intervals make the glow pulse faster.</string>
+    <string name="inline_glow_beat_offset_ms_5158d448" formatted="false">Pulse offset (ms)</string>
     <string name="inline_shift_the_timing_of_the_puls_4043ddc9" formatted="false">Shifts when the glow pulses. Set a pulse period first. Essentials also needs to know the current position in the track.</string>
     <string name="inline_moving_lights_4ef8d08f" formatted="false">Moving lights</string>
     <string name="inline_turn_off_to_keep_the_glow_st_6a1b5c50" formatted="false">Turn off the moving spots of light. The glow can still pulse to the beat.</string>
@@ -351,7 +357,7 @@
     <string name="inline_enable_a_larger_panel_that_c_707d4205" formatted="false">Enable a larger panel that can open on a pill tap or command. Add text, images, progress and buttons.</string>
     <string name="inline_expansion_timer_23431f0c" formatted="false">How long the panel stays open</string>
     <string name="inline_expanded_duration_s_ad7ba371" formatted="false">Expanded view timer (s)</string>
-    <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">Run the action below after this many seconds. Leave blank to use the Essentials timer. Enter 0 to turn the timer off.</string>
+    <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">Enter 1–86400 seconds. Leave blank to use the Essentials timer or enter 0 to turn it off. When time runs out, the panel closes unless you choose another action.</string>
     <string name="inline_on_timeout_3ffa7150" formatted="false">When the timer ends</string>
     <string name="inline_choose_what_happens_when_the_e363762b" formatted="false">Choose what happens when time runs out. If you do not pick an action, the panel collapses.</string>
     <string name="inline_view_content_13abc8d5" formatted="false">View content</string>
@@ -366,30 +372,30 @@
     <string name="inline_progress_118079a6" formatted="false">Progress (%)</string>
     <string name="inline_progress_bar_value_from_0_to_7621c58a" formatted="false">Progress bar value from 0 to 100, e.g. battery level or task progress.</string>
     <string name="inline_progress_label_a36c45bf" formatted="false">Progress label</string>
-    <string name="inline_label_above_the_bar_requires_4c476414" formatted="false">Shown above the bar when you set a progress value.</string>
+    <string name="inline_label_above_the_bar_requires_4c476414" formatted="false">This label appears above the bar on pages that show progress.</string>
     <string name="inline_information_rows_4ab5aef4" formatted="false">Information rows</string>
     <string name="inline_add_label_value_pairs_e_g_te_cb3c65b2" formatted="false">Add a label and a value, for example Temperature: 21°C.</string>
     <string name="inline_content_pages_53b5dc3e" formatted="false">Content pages</string>
     <string name="inline_add_up_to_eight_pages_naviga_21b619ee" formatted="false">Add up to eight pages navigated with buttons. Each can have its own title, text, image, progress, emoji and rows.</string>
     <string name="inline_on_page_change_7379ea04" formatted="false">On page change</string>
-    <string name="inline_choose_an_action_after_navig_43ecda10" formatted="false">Choose an action to run when the page changes. The Tasker plugin receives the page number in %ti_value.</string>
+    <string name="inline_choose_an_action_after_navig_43ecda10" formatted="false">The Tasker plugin receives the new page number in %ti_value, starting at 1. Choose “Send event” to also send it in %value via TAPPED.</string>
     <string name="inline_text_input_hint_a53d35df" formatted="false">Text input hint</string>
     <string name="inline_enter_e_g_add_a_note_to_add_efe524e6" formatted="false">Enter a hint, such as Add a note, to show a text field. The Tasker plugin receives the submitted text in %ti_value.</string>
     <string name="inline_text_input_button_label_84b9995c" formatted="false">Text input button label</string>
-    <string name="inline_input_button_label_defaults_9395f8b7" formatted="false">Text on the input button.</string>
+    <string name="inline_input_button_label_defaults_9395f8b7" formatted="false">Leave blank to use “OK”. The button and the Done key both submit the text.</string>
     <string name="inline_clear_after_sending_8c515041" formatted="false">Clear after sending</string>
     <string name="inline_the_input_is_cleared_after_s_072ed98b" formatted="false">Choose whether to clear the text after submission.</string>
     <string name="inline_buttons_b1d42693" formatted="false">Buttons</string>
     <string name="inline_view_buttons_1f4ed7db" formatted="false">View buttons</string>
     <string name="inline_buttons_per_row_ac89fb42" formatted="false">Buttons per row</string>
-    <string name="inline_defaults_to_2_on_brief_pages_2e7d66f2" formatted="false">Choose how many buttons appear in each row.</string>
+    <string name="inline_defaults_to_2_on_brief_pages_2e7d66f2" formatted="false">Choose the maximum number of buttons per row. The default is two on Brief pages and four on other panels.</string>
     <string name="inline_appearance_and_size_aecf0745" formatted="false">Appearance and size</string>
     <string name="inline_height_dp_84464c55" formatted="false">Height (dp)</string>
     <string name="inline_initial_view_height_80_640_d_b38c6afc" formatted="false">Initial view height: 80–640 dp, or 40–240 dp for audio attachments. A separate Brief page height takes precedence.</string>
     <string name="inline_view_background_color_ede0b3f6" formatted="false">View background color</string>
     <string name="inline_enter_a_color_such_as_101820_f4aa76c7" formatted="false">Pick a color or enter a code such as #101820. Essentials background uses the island colors.</string>
     <string name="inline_view_text_color_13568e9e" formatted="false">View text color</string>
-    <string name="inline_enter_a_text_color_e_g_fffff_7c2d3001" formatted="false">Pick a color or enter a code such as #FFFFFF for white.</string>
+    <string name="inline_enter_a_text_color_e_g_fffff_7c2d3001" formatted="false">Leave blank for automatic contrast with the background. To set your own color, choose one or enter a code such as #FFFFFF.</string>
     <string name="inline_accent_color_6860f97f" formatted="false">Accent color</string>
     <string name="inline_item_progress_and_button_col_deee680d" formatted="false">Item, progress and button color, e.g. #FF5722.</string>
     <string name="inline_gestures_fb680a14" formatted="false">Island gestures</string>
@@ -410,7 +416,7 @@
     <string name="inline_on_expiry_60b5362b" formatted="false">After automatic removal</string>
     <string name="inline_choose_an_action_when_the_it_e1f477a3" formatted="false">Choose what to do when the timer removes the item, such as notifying Tasker.</string>
     <string name="inline_on_text_submission_6d936e18" formatted="false">On text submission</string>
-    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">Choose what happens when the input is submitted.</string>
+    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">The Tasker plugin always receives the submitted text in %ti_value. Choose “Send event” to also send it in %value via TAPPED.</string>
     <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Panel gestures and events</string>
     <string name="inline_action_on_tapping_the_panel_811fb927" formatted="false">Choose what happens when the panel background is tapped.</string>
     <string name="inline_run_an_action_when_the_panel_9e2026cf" formatted="false">Run an action when the panel loads. It may run again if Essentials recreates the view.</string>
@@ -447,7 +453,7 @@
     <string name="inline_json_copied_4e2e2521" formatted="false">JSON copied.</string>
     <string name="inline_back_bd6aff21" formatted="false">Back</string>
     <string name="inline_step_1_s_of_2_s_3_s_fcf6c614">Step %1$s of %2$s · %3$s</string>
-    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Export and test skip settings that require Essentials by Nes0x (22.1-beta.3 or later). Your draft keeps them.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Export and testing skip the timer and swipe actions that require the Nes0x version of Essentials. Your draft keeps these settings.</string>
     <string name="inline_unsupported_fields_8f387403" formatted="false">Unsupported fields</string>
     <string name="inline_correct_json_03f12043" formatted="false">Correct JSON</string>
     <string name="inline_skip_these_fields_46bfbaba" formatted="false">Skip these fields</string>
@@ -515,13 +521,10 @@
     <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Enter progress from 0 to 100.</string>
     <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Enter a duration from 0 to 86400 seconds.</string>
     <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Enable the expanded view to set a timer.</string>
-    <string name="inline_on_timeout_will_not_run_when_27b13b88" formatted="false">The timer is off. Its action will not run.</string>
     <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">Set the height between %1$s and %2$s dp.</string>
     <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">Set the page height between 80 and 640 dp.</string>
     <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">Use one or two cells with different IDs. Otherwise the pill uses its standard layout.</string>
-    <string name="inline_a_pill_fits_two_cells_the_ic_85d1fcef" formatted="false">The icon and first text fill the pill. The second text will be hidden.</string>
     <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">The page closes before you can use the buttons. Choose Show page to keep it open.</string>
-    <string name="inline_with_both_peek_and_expand_pe_f18a199c" formatted="false">Opening the panel skips the line preview.</string>
     <string name="inline_expand_requires_an_expanded_90862851" formatted="false">Enable the expanded view to open the panel.</string>
     <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">Only the settings you entered will change.</string>
     <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: invalid color “%2$s”.</string>
@@ -551,7 +554,6 @@
     <string name="inline_field_too_long">Use no more than %1$d characters.</string>
     <string name="inline_check_lists_1d93df50" formatted="false">Check the list values</string>
     <string name="inline_payload_too_large_for_ipc_561879e4" formatted="false">Too much data to send. Reduce image sizes or split the group.</string>
-    <string name="inline_any_event_b5b6af4f" formatted="false">Any event</string>
     <string name="inline_collapse_46838b30" formatted="false">Collapse</string>
     <string name="inline_expand_a5bc43ba" formatted="false">Expand</string>
     <string name="inline_expanded_aeea3495" formatted="false">Expanded</string>
@@ -694,26 +696,26 @@
     <string name="warn_panel_only">The pill and line are off. If the expanded view is enabled, you can request it with a command.</string>
     <string name="warn_both_hidden">Both pill and line are hidden. Enable at least one in Options.</string>
     <string name="warn_hidden">The pill is hidden. Enable “Show pill” to see it by the camera.</string>
-    <string name="warn_expand_priority">Both options are on. The add-on asks Essentials to expand the view, not show the line.</string>
+    <string name="warn_expand_priority">Both options are on. Opening the panel takes priority over showing the line.</string>
     <string name="after_send_choose_one">After sending, you can show the line or open the expanded view, not both.</string>
     <string name="after_send_variable_conflict">If Tasker turns both options on, the add-on asks Essentials to expand the view, not show the line.</string>
     <string name="warn_slots">The icon and first text fill both slots. Remove one to show the second text.</string>
     <string name="warn_cells">Custom cells replace the standard pill text and icon. Remove the cells to restore them.</string>
     <string name="warn_expanded">Expanded content will be skipped. Enable the expanded view to use it.</string>
-    <string name="warn_timer">Zero disables the timer. Enter a duration to run the timeout action.</string>
+    <string name="warn_timer">The timer is off. Clear the duration or enter 1–86400 seconds to use this action.</string>
     <string name="warn_swipe">Turn on Close by swiping to use this action.</string>
     <string name="warn_long_press">A long press action set in Essentials takes priority.</string>
     <string name="warn_tone">Essentials controls pill text color. It does not use text tints from the add-on.</string>
     <string name="warn_brief_card_tap_replaces_page">On supported versions of Essentials, the card runs its tap action instead of opening the page.</string>
     <string name="warn_brief_card_tap_unsupported">This version of Essentials doesn’t support custom tap actions on Brief cards.</string>
-    <string name="warn_page">The card page is off. Turn it on to show what you added to that page.</string>
+    <string name="warn_page">The page is off. Turn it on to use page controls and actions.</string>
     <string name="warn_emoji">The image replaces the emoji. Remove the image to use the emoji.</string>
     <string name="warn_expire">Set a removal timer. Without it, this action will not run.</string>
     <string name="warn_pages">Add at least two pages to use the page change action.</string>
     <string name="warn_input">Enter a prompt to add a text field to the panel.</string>
     <string name="review_test">Check before adding</string>
     <string name="review_json">Could not read the configuration. Check the JSON format.</string>
-    <string name="warn_priority">The custom order overrides priority. Clear the custom order to use priority.</string>
+    <string name="warn_priority">Clear the priority override to use the regular priority.</string>
     <string name="builder_shape_wide">Wide</string>
     <string name="builder_shape_square">Square</string>
     <string name="builder_shape_empty_preview">Card title</string>
@@ -840,7 +842,7 @@
     <string name="builder_feedback_display">What might not appear</string>
     <string name="builder_feedback_tips">Good to know</string>
     <string name="builder_inline_full_preview_hint">Open Preview to see the full view.</string>
-    <string name="builder_appearance_preview_note">This is a visual preview. Nothing is sent to Essentials.</string>
+    <string name="builder_appearance_preview_note">Try the controls here. The preview sends nothing to Tasker or Essentials.</string>
     <string name="builder_feedback_open">See feedback</string>
     <string name="symbol_source_emoji">Emoji</string>
     <string name="symbol_source_image">Image</string>

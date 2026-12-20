@@ -30,10 +30,10 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
     val snackbars = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     var dialog by builderState::dialog
-    val rules = builderState.rules()
-    val draft = rules.payload()
     val host = IslandBridge.essentials
-    val configuration = if (builderState.mode == "item" && !builderState.portable) host.compatible(draft) else draft
+    val draft = builderState.rules()
+    val rules = draft.forExport(host, builderState.portable)
+    val configuration = rules.payload()
     val errors = builderState.errors(context, rules)
     val overlongFields = rules.overlongFields()
     val hasVariables = configuration.values.any { it.dynamic() }
@@ -49,8 +49,7 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
     val feedback = collectBuilderFeedback(
         context, builderState, rules, configuration, allowOpen, errors, overlongFields,
         attachmentNotice = attachmentNotice,
-        skipsExtendedFields = !builderState.portable && !host.extended &&
-            builderState.mode == "item" && draft.keys.any { it in extendedFields },
+        skipsExtendedFields = draft.payload().keys.any { it in extendedFields && it !in configuration },
     )
     val steps = if (builderState.mode == "action") listOf(0, 2) else listOf(0, 1, 2)
     val previousStep = steps.getOrNull(steps.indexOf(builderState.step) - 1)
@@ -369,7 +368,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
         }
         if (builderState.mode == "item") {
             if (rules.surface && !draft.isDisabled("line_visible")) BuilderHint(R.string.after_send_choose_one)
-            if (afterSendLineHint(draft) == R.string.line_hint_enable_after_send) {
+            if (afterSendLineHint(draft, rules) == R.string.line_hint_enable_after_send) {
                 BuilderHint(R.string.line_hint_enable_after_send)
             }
         }
@@ -606,7 +605,7 @@ private fun BuilderPreviewOnlyDialog(
                 else if (hasVariables) {
                     if (!attachmentUnavailable) Text(stringResource(R.string.review_literal_unavailable))
                     BuilderSamplePreview(mode, configuration)
-                } else ComponentPreview(mode, configuration, includeSurface = false)
+                } else ComponentPreview(mode, configuration, includeSurface = true)
             }
         },
         confirmButton = {
@@ -623,8 +622,7 @@ internal fun BuilderSamplePreview(mode: String, configuration: IslandConfigurati
         mode, preview,
         // A Brief card already previews its title. Only show its second surface
         // here when it has separate content. A pill can explicitly enable an empty panel.
-        includeSurface = (mode == "item" && preview.booleanValue("expanded")) ||
-            preview.keys.any { it.startsWith("exp_") && it != "exp_scrollable" },
+        includeSurface = preview.hasExpanded(),
         showCaption = false,
     )
 }

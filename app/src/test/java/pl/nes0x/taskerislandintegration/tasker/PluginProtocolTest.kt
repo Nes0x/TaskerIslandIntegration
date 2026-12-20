@@ -86,6 +86,18 @@ class PluginProtocolTest {
         })
     }
 
+    @Test fun commandSubstitutionCannotBroadenAScopedClear() {
+        runBlock(TaskerBlock.IslandAction, "key" to "keep")
+        runBlock(TaskerBlock.IslandAction, "kind" to "brief", "key" to "drop")
+        val state = BuilderState()
+        state.importJson(application, """{"action":"%Command","kind":"brief"}""")
+        val intent = config(TaskerBlock.IslandAction, *state.buildConfiguration().toList().toTypedArray())
+        intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE)!!.putString("ti_field_action", " CLEAR ")
+        PluginProtocol.execute(application, intent)
+        assertTrue(IslandStore.load(application, "brief").isEmpty())
+        assertEquals("keep", IslandStore.load(application, "item").single()["key"])
+    }
+
     @Test fun offlineActionReportsLocalAcceptanceSeparatelyFromDelivery() {
         val result = runBlock(TaskerBlock.IslandAction, "key" to "offline", "text" to "private")!!
         assertEquals("offline", result.getString("%ti_delivery"))

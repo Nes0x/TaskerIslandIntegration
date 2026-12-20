@@ -18,6 +18,14 @@ class ButtonContrastTest {
     }
 
     @Test
+    fun customCardAndPanelTextFollowTheVisibleBackground() {
+        val auto = emptyMap<String, String>()
+        assertEquals(Color.Black, auto.surfaceTextColor(Color.White, Color.Black))
+        assertEquals(Color.White, auto.surfaceTextColor(Color.Black, Color.White))
+        assertEquals(Color.White, auto.surfaceTextColor(Color.Transparent, islandBackdrop(null)))
+    }
+
+    @Test
     fun whiteAndMintAccentsUseDarkLabels() {
         assertEquals(Color.Black, contrastingButtonText(Color.White, Color.Black))
         assertEquals(Color.Black, contrastingButtonText(Color(0xFF80CBC4), Color.Black))

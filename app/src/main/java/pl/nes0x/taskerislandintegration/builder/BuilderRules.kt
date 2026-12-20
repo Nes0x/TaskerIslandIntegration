@@ -22,18 +22,8 @@ internal fun builderLegacyAlias(mode: String, key: String): String? = when {
 internal fun IslandConfiguration.builderFieldValue(mode: String, key: String): String =
     stringValue(key).ifBlank { builderLegacyAlias(mode, key)?.let { stringValue(it) }.orEmpty() }
 
-
-private val booleanValues = setOf("true", "false", "yes", "no", "tak", "nie", "0", "1")
 internal val taskerVariable = Regex("%[A-Za-z][A-Za-z0-9_]*")
 internal fun String.dynamic() = taskerVariable.containsMatchIn(this)
-
-internal val surfaceFields = setOf("expanded_tap", "input_action", "input_clear", "on_shown", "on_hidden",
-    "on_page", "expanded_timeout_s", "on_timeout", "expand", "page_header", "page_height", "brief_tap")
-private val cardContentFields = setOf(
-    "exp_emoji", "exp_icon_b64", "exp_title", "exp_body", "exp_image_b64", "exp_progress", "exp_progress_label",
-    "exp_bg", "exp_text_color",
-)
-internal fun surfaceField(key: String) = key.startsWith("exp_") || key in surfaceFields
 
 internal class BuilderRules(val mode: String, private val raw: IslandConfiguration) {
     val schema = modeSchema(mode)
@@ -44,18 +34,30 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
     val partialUpdate get() = patch
     private val line = !raw.isDisabled("line_visible")
     private val icon = hasValue("emoji") || hasValue("icon_b64")
-    private val standard = !raw.isDisabled("compact_visible") && (!hasValue("compact_cells") || raw.stringValue("compact_cells").startsWith("%"))
-    private val second = !(icon && hasValue("text")) || listOf("emoji","icon_b64","text").any { raw.stringValue(it).dynamic() }
+    private val standard = !raw.isDisabled("compact_visible") &&
+        (!hasValue("compact_cells") || BuilderJson.isVariable(raw.stringValue("compact_cells")))
+    private val trailing = hasValue("trailing_text") || hasValue("trailing_icon_b64") || hasValue("trailing_emoji")
+    private val buttons by lazy(LazyThreadSafetyMode.NONE) { SurfaceButton.parse(raw.stringValue("exp_buttons")) }
+    val hasButtons get() = BuilderJson.isVariable(raw.stringValue("exp_buttons")) || buttons.isNotEmpty()
+    private val pages by lazy(LazyThreadSafetyMode.NONE) { raw.expandedPages() }
+    private fun inherited(key: String) = patch && key !in raw
+    private val unknownPages = inherited("exp_pages") || BuilderJson.isVariable(raw.stringValue("exp_pages"))
+    private val hasPageProgress get() = unknownPages || pages.orEmpty().any { "exp_progress" in it }
+    private val second = !icon || !hasValue("text") ||
+        listOf("emoji", "icon_b64", "text").any { raw.stringValue(it).dynamic() }
     val surface = when (mode) {
         "brief" -> raw.hasBriefPage()
         "attach" -> true
         "item" -> !raw.isDisabled("expanded") && (canBeEnabled("expanded") || raw.hasExpanded() || patch)
         else -> false
     }
-    val cardSurface get() = mode == "brief" && canBeEnabled("draws_content")
+    val cardSurface = mode == "brief" && canBeEnabled("draws_content")
+
+    private val action = raw.stringValue("action").normalizedChoice()
 
     private fun command(key: String): Boolean {
-        val action = raw.stringValue("action")
+        // Keep the supplied arguments until Tasker resolves a variable command.
+        if (action.dynamic()) return true
         return when (key) {
             "action", "token" -> true
             "kind" -> action in setOf("clear", "remove", "collapse", "dismiss", "keep_alive", "open_app")
@@ -75,7 +77,7 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
             "text" -> if (mode == "item") standard else !hasValue("title") || patch || raw.stringValue("title").dynamic()
             "exp_height" -> mode != "brief" || !hasValue("page_height")
             "priority" -> !hasValue("priority_override") || patch
-            "tone" -> mode == "item" || icon || hasValue("trailing_text") || hasValue("trailing_icon_b64") || hasValue("trailing_emoji") || patch
+            "tone" -> mode == "item" || icon || trailing || patch
             "icon_b64" -> mode != "item" || standard
             "emoji" -> (mode != "item" || standard) && (!hasValue("icon_b64") || raw.stringValue("icon_b64").dynamic())
             "text2" -> standard && second
@@ -86,16 +88,17 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
             "compact_cells" -> !raw.isDisabled("compact_visible")
             "line_emoji" -> !hasValue("line_icon_b64") || raw.stringValue("line_icon_b64").dynamic()
             "trailing_emoji" -> !hasValue("trailing_icon_b64") || raw.stringValue("trailing_icon_b64").dynamic()
-            "trailing_tone" -> patch || hasValue("trailing_text") || hasValue("trailing_icon_b64") || hasValue("trailing_emoji")
-            "peek", "peek_ms" -> line && !(surface && raw.booleanValue("expand")) && (key == "peek" || canBeEnabled("peek"))
-            "on_dismiss" -> canBeEnabled("dismissible") || (patch && "dismissible" !in raw)
+            "trailing_tone" -> trailing || patch
+            "peek" -> line && !(surface && raw.booleanValue("expand"))
+            "peek_ms" -> active("peek") && canBeEnabled("peek")
+            "on_dismiss" -> canBeEnabled("dismissible") || inherited("dismissible")
             "on_timeout" -> raw.integerOrNull("expanded_timeout_s") != 0
-            "on_expire" -> raw.stringValue("expire_s").dynamic() || (raw.stringValue("expire_s").toLongOrNull() ?: 0) > 0 || (patch && "expire_s" !in raw)
-            "on_page" -> raw.stringValue("exp_pages").startsWith("%") || raw.expandedPages().orEmpty().size > 1 || (patch && "exp_pages" !in raw)
+            "on_expire" -> raw.stringValue("expire_s").dynamic() || (raw.stringValue("expire_s").trim().toLongOrNull() ?: 0) > 0 || inherited("expire_s")
+            "on_page" -> unknownPages || pages.orEmpty().size > 1
             "input_action", "input_clear", "exp_input_button" -> "exp_input" in raw || patch
-            "exp_button_columns" -> hasValue("exp_buttons") || patch
-            "exp_progress_label" -> hasValue("exp_progress") || hasValue("exp_pages") || patch
-            "beat_offset_ms" -> hasValue("beat_ms") || patch
+            "exp_button_columns" -> inherited("exp_buttons") || hasButtons
+            "exp_progress_label" -> hasValue("exp_progress") || inherited("exp_progress") || (surface && hasPageProgress)
+            "beat_offset_ms" -> hasValue("beat_ms") || inherited("beat_ms")
             "accent" -> mode == "item" || surface || cardSurface
             else -> true
         }
@@ -134,13 +137,24 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
 
     val inputKeys get() = raw.keys
 
+    fun forExport(host: EssentialsHost, portable: Boolean): BuilderRules =
+        if (mode == "item" && !portable && !host.extended && raw.keys.any { it in extendedFields })
+            BuilderRules(mode, host.compatible(raw))
+        else this
+
     // A rules instance belongs to one draft. Validation, preview and export share its JSON.
     private val normalized by lazy(LazyThreadSafetyMode.NONE) { buildPayload() }
     fun payload(): IslandConfiguration = normalized
 
     private fun buildPayload(): IslandConfiguration {
         val result = raw.filterKeys(::active).toMutableMap()
-        if (mode !in setOf("action", "item")) result["kind"] = mode
+        if (mode == "action") {
+            if ("action" in result) result["action"] = action
+            result["kind"]?.let { result["kind"] = it.normalizedChoice() }
+            if (action == "batch" && "entries" in result) normalizedBatch?.let { result["entries"] = it.toString() }
+            return result
+        }
+        if (mode != "item") result["kind"] = mode
         // The line inherits legacy compact content even when the pill is custom.
         if (mode == "item" && !standard && line) {
             if (!hasValue("line_start") && hasValue("text")) result["line_start"] = raw.stringValue("text")
@@ -160,75 +174,103 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
                 result["compact_cells"] = array.toString()
             }
         }
-        if (result["action"] == "batch" && result.stringValue("entries").trimStart().startsWith("[")) {
-            normalizeBatch(result.stringValue("entries"))?.let { result["entries"] = it }
-        }
         return result
     }
 
-    private fun normalizeBatch(value: String): String? = runCatching {
+    private val normalizedBatch: JSONArray? by lazy(LazyThreadSafetyMode.NONE) {
+        runCatching { normalizeBatch(raw.stringValue("entries")) }.getOrNull()
+    }
+
+    private fun normalizeBatch(value: String): JSONArray {
         val array = JSONArray(value)
         require(array.length() in 1..23)
         for (index in 0 until array.length()) {
             val jsonObject = array.getJSONObject(index)
             val entry = parseConfiguration(jsonObject).toMutableMap()
             require(entry.stringValue("action").isBlank() && !entry.booleanValue("expand") && !entry.booleanValue("peek") && "token" !in entry)
-            if (entry.stringValue("kind").dynamic()) continue
-            val kind = entry.stringValue("kind").trim().lowercase().ifBlank { "item" }
+            val kind = entry.normalizedKind()
+            if (kind.dynamic()) continue
+            require(kind in IslandEntries.kinds)
             if (kind == "brief") entry.normalizeBriefTap()
             val rules = BuilderRules(kind, entry)
             require(entry.keys.all { it == "kind" || it in rules.fields })
             array.put(index, BuilderJson.encode(rules.payload(), jsonObject))
         }
-        array.toString()
-    }.getOrNull()
+        return array
+    }
 
-    private fun validBatch(context: Context, configuration: IslandConfiguration, runtime: Boolean): Boolean = runCatching {
-        val array = JSONArray(requireNotNull(normalizeBatch(configuration.stringValue("entries"))))
+    private fun validBatch(context: Context, runtime: Boolean): Boolean {
+        val array = normalizedBatch ?: return false
         for (index in 0 until array.length()) {
             val entry = parseConfiguration(array.getJSONObject(index))
-            if (!runtime && entry.stringValue("kind").dynamic()) continue
-            val rules = BuilderRules(IslandEntries.targetKind(context, entry), entry)
-            require(rules.errors(context, runtime).isEmpty())
+            val kind = entry.normalizedKind()
+            if (kind.dynamic()) {
+                if (runtime) return false
+                continue
+            }
+            if (BuilderRules(kind, entry).errors(context, runtime).isNotEmpty()) return false
         }
-        if (runtime || !configuration.stringValue("entries").dynamic()) IslandEntries.batch(context, configuration, 0) { emptyList() }
-    }.isSuccess
+        return true
+    }
+
+    private fun validActions(value: String, runtime: Boolean, cardTap: Boolean = false): Boolean =
+        Gestures.tokens(value, allowOpen = true).all { token ->
+            when {
+                token.dynamic() -> !runtime
+                token == "default" -> !cardTap
+                token.startsWith("expand:") -> token.substringAfter(':').isNotBlank()
+                else -> token in ACTION_HELP
+            }
+        }
+
+    private fun validInteger(key: String, value: String): Boolean {
+        if (key == "expire_s") return value.trim().toLongOrNull()?.let { it >= 0 } == true
+        val number = value.trim().toIntOrNull() ?: return false
+        return when (key) {
+            "expanded_timeout_s" -> number in 0..86400
+            "exp_progress" -> number in 0..100
+            "peek_ms" -> number == 0 || number in 1000..8000
+            "page_height", "exp_height" -> if (mode == "attach") number in 40..240 else number in 80..640
+            else -> true
+        }
+    }
 
     fun errors(context: Context, runtime: Boolean = false): List<String> = buildList {
         val configuration = payload()
         fun invalid(fieldName: String) { add(context.getString(R.string.inline_check_field_1_s_7c59a4e9, fieldName)) }
-        if (mode == "action" && configuration.stringValue("action").isBlank()) invalid("action")
+        if (mode == "action" && action.isBlank()) invalid("action")
         if (configuration["action"] == "batch" && configuration.stringValue("entries").isBlank()) invalid("entries")
-        if (configuration["action"] in setOf("collapse","dismiss","keep_alive") && configuration["kind"] in setOf("option","attach")) invalid("kind")
-        if (runtime && configuration.stringValue("action").dynamic()) invalid("action")
+        if (action in setOf("collapse", "dismiss", "keep_alive") && configuration.normalizedKind() in setOf("option", "attach")) {
+            invalid("kind")
+        }
         overlongFields(runtime).forEach(::invalid)
         if (mode != "action" && (runtime || !configuration.stringValue("key").dynamic())) {
             runCatching { IslandEntries.validateKey(context, mode, IslandEntries.targetKey(configuration)) }.onFailure { add(it.message.orEmpty()) }
         }
-        for ((fieldName,fieldValue) in configuration) {
+        for ((fieldName, fieldValue) in configuration) {
             val field = fields[fieldName] ?: continue
             if (fieldName == "kind" && configuration["action"] == "clear" && fieldValue.isBlank()) continue
             if (fieldValue.isEmpty() && (configuration.booleanValue("merge") || field.type != BuilderFieldType.CHOICE)) continue
-            if (fieldValue.dynamic() && !fieldValue.trimStart().startsWith("[")) {
-                if (runtime && (fieldName in BuilderJson.lists || field.type !in setOf(BuilderFieldType.TEXT, BuilderFieldType.MULTI, BuilderFieldType.GESTURE))) invalid(fieldName)
+            // Validate literal parts of structured lists and action chains even when other parts are variables.
+            if (fieldName in BuilderJson.lists && BuilderJson.isVariable(fieldValue)) {
+                if (runtime) invalid(fieldName)
+                continue
+            }
+            if (fieldName !in BuilderJson.lists && field.type != BuilderFieldType.GESTURE && fieldValue.dynamic()) {
+                if (runtime && field.type !in setOf(BuilderFieldType.TEXT, BuilderFieldType.MULTI)) invalid(fieldName)
                 continue
             }
             val valid = when (field.type) {
-                BuilderFieldType.INT -> when (fieldName) {
-                    "expire_s" -> fieldValue.toLongOrNull()?.let { it >= 0 } == true
-                    "expanded_timeout_s" -> configuration.integerOrNull(fieldName) in 0..86400
-                    "exp_progress" -> configuration.integerOrNull(fieldName) in 0..100
-                    "peek_ms" -> configuration.integerOrNull(fieldName) == 0 || configuration.integerOrNull(fieldName) in 1000..8000
-                    "page_height", "exp_height" -> configuration.integerOrNull(fieldName) in (if (mode == "attach") 40..240 else 80..640)
-                    else -> configuration.integerOrNull(fieldName) != null
-                }
+                BuilderFieldType.INT -> validInteger(fieldName, fieldValue)
                 BuilderFieldType.DECIMAL -> fieldValue.toFloatOrNull()?.let { it.isFinite() && (fieldName != "beat_ms" || it in 250f..2000f) } == true
-                BuilderFieldType.BOOL -> fieldValue.lowercase() in booleanValues
+                BuilderFieldType.BOOL -> fieldValue.flagValue() != null
                 BuilderFieldType.CHOICE -> fieldValue.lowercase() in field.options
-                BuilderFieldType.GESTURE -> {
-                    val actions = Gestures.tokens(fieldValue, true)
-                    actions.all { it in ACTION_HELP || (it.startsWith("expand:") && it.length > 7) } &&
-                        (fieldName != "card_tap" || "default" !in actions)
+                BuilderFieldType.GESTURE -> validActions(fieldValue, runtime, cardTap = fieldName == "card_tap")
+                BuilderFieldType.BUTTONS -> {
+                    buttons.forEachIndexed { index, button ->
+                        if (!validActions(button.actions, runtime)) add(context.getString(R.string.invalid_button_action, index + 1))
+                    }
+                    continue
                 }
                 BuilderFieldType.COLOR -> (fieldName == "exp_bg" && fieldValue.equals("host", true)) || parseColorValue(fieldValue) != null
                 else -> when (fieldName) {
@@ -236,12 +278,12 @@ internal class BuilderRules(val mode: String, private val raw: IslandConfigurati
                         val tone = cell.stringValue("tone")
                         val solo = cell.stringValue("solo_only")
                         (tone.isBlank() || tone in TONES || (!runtime && tone.dynamic())) &&
-                            (solo.isBlank() || solo.lowercase() in booleanValues || (!runtime && solo.dynamic()))
+                            (solo.isBlank() || solo.flagValue() != null || (!runtime && solo.dynamic()))
                     } == true
-                    "exp_pages" -> configuration.expandedPages()?.all { page ->
+                    "exp_pages" -> pages?.all { page ->
                         "exp_progress" !in page || (!runtime && page.stringValue("exp_progress").dynamic()) || page.integerOrNull("exp_progress") in 0..100
                     } == true
-                    "entries" -> validBatch(context, configuration, runtime)
+                    "entries" -> validBatch(context, runtime)
                     else -> true
                 }
             }
@@ -279,12 +321,12 @@ internal fun BuilderRules.pluginEvents(context: Context, allowOpen: Boolean, ext
         if (actions.dynamic() || action.target == "${Gesture.CARD_TAP.wire}:preview") add(Gesture.CARD_TAP.wire)
     }
     if (surface) {
-        if (mode == "brief") add("tap · " + context.getString(R.string.inline_any_event_b5b6af4f))
+        if (mode == "brief") add(context.getString(R.string.inline_tap_when_the_card_page_opens_cb44317a))
         add("shown")
         add("hidden")
         add("expanded_tap")
         if ("exp_input" in configuration) add("input · %ti_value")
-        if ("exp_buttons" in configuration) add("button · %ti_id · %ti_value")
+        if (hasButtons) add("button · %ti_id · %ti_value")
         if (active("on_page")) add("page · %ti_value")
     }
     if (active("on_expire")) add("expire")
