@@ -42,7 +42,7 @@ Wolisz gotowy przykład? Wybierz **Zacznij od szablonu → Bateria telefonu**. S
 
 ## Interaktywny kreator i biblioteka konfiguracji
 
-**Sprawdź przed dodaniem** pokazuje podgląd na przykładzie. Jeśli wybierzesz **Wyślij mimo to**, zamiast prawdziwego odczytu może pojawić się na wyspie nazwa zmiennej, np. `%BATT%`. Żeby pokazać aktualną wartość, uruchom zadanie w Taskerze. [Instrukcja kreatora (EN)](DOCS.md#interactive-builder)
+W **Podglądzie** możesz wypróbować przyciski, wpisywanie tekstu i przechodzenie między stronami. Podgląd niczego nie wysyła. Opcja **Sprawdź przed dodaniem** pozwala przetestować zmianę po potwierdzeniu. Dla zmiennych Taskera pokazuje przykładowe dane. Po wybraniu **Wyślij mimo to** na wyspie może pojawić się nazwa zmiennej, np. `%BATT%`. Uruchom zadanie w Taskerze, aby zobaczyć aktualną wartość. [Instrukcja kreatora (EN)](DOCS.md#interactive-builder)
 
 **Nic nie widać na wyspie?** Otwórz w aplikacji **Nie widzisz elementu?** i sprawdź wskazane ustawienia Essentials. **Wysłano** nie oznacza, że element został wyświetlony. [Co oznaczają komunikaty (EN)](DOCS.md#delivery-and-sdk-limits)
 
@@ -57,6 +57,8 @@ Wolisz gotowy przykład? Wybierz **Zacznij od szablonu → Bateria telefonu**. S
 ## Zgodność z Essentials
 
 Włącz **Podsumowanie** w Essentials, jeśli chcesz wyświetlać tam karty. Jeśli kwadratowa karta jest szeroka, [sprawdź ustawienia Podsumowania (EN)](DOCS.md#brief-cards). Zobacz, [które funkcje zależą od wersji lub wymagają forka Nes0x (EN)](DOCS.md#island-sdk-compatibility).
+
+Po włączeniu opcji **Własna treść karty** możesz wyświetlić na karcie tytuł, obraz lub pasek postępu nawet przy wyłączonej stronie. Przyciski i pole tekstowe wymagają włączonej strony.
 
 ## Zrzuty ekranu
 

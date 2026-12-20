@@ -223,6 +223,21 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Rano").assertExists()
     }
 
+    @Test
+    @Config(qualifiers = "pl-w320dp-h640dp-notnight")
+    fun audioPreviewDistinguishesTheFallbackFromAnExactTrackOnANarrowScreen() {
+        composeRule.onNodeWithText("Otwórz kreator").performClick()
+        composeRule.onNodeWithText("Pigułka").performScrollTo().performClick()
+        composeRule.onNodeWithText("Dodatek audio").performClick()
+        composeRule.onNodeWithText("Gdy żaden tytuł utworu nie pasuje").performScrollTo().assertIsDisplayed()
+        composeRule.onNode(hasText("Dopasuj do tytułu utworu") and hasSetTextAction())
+            .performScrollTo().performTextReplacement("Deszcz")
+        composeRule.onNodeWithText("Dla utworu „Deszcz”").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Sprawdź przed dodaniem").performClick()
+        composeRule.onNodeWithText(composeRule.activity.getString(R.string.review_audio_unavailable)).assertExists()
+        composeRule.onNodeWithText("Zamknij").performClick()
+    }
+
     @Test fun polishClearConfirmationShowsScopeWithoutRawJson() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
         composeRule.onNodeWithText("Pigułka").performScrollTo().performClick()

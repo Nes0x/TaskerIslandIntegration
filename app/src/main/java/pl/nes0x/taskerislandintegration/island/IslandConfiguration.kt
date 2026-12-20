@@ -11,12 +11,29 @@ import org.json.JSONObject
 typealias IslandConfiguration = Map<String, String>
 
 fun IslandConfiguration.stringValue(fieldName: String): String = this[fieldName] ?: ""
-private val enabledValues = setOf("true", "1", "yes", "tak")
-fun IslandConfiguration.booleanValue(fieldName: String): Boolean = this[fieldName]?.trim()?.lowercase() in enabledValues
-internal fun IslandConfiguration.isDisabled(fieldName: String) = stringValue(fieldName).trim().equals("false", true)
+internal fun String.flagValue(): Boolean? = when (trim().lowercase()) {
+    "true", "1", "yes", "tak" -> true
+    "false", "0", "no", "nie" -> false
+    else -> null
+}
+
+fun IslandConfiguration.booleanValue(fieldName: String): Boolean = this[fieldName]?.flagValue() == true
+internal fun IslandConfiguration.isDisabled(fieldName: String) = this[fieldName]?.flagValue() == false
 fun IslandConfiguration.integerOrNull(fieldName: String): Int? = this[fieldName]?.trim()?.toIntOrNull()
 
 fun IslandConfiguration.hasExpanded(): Boolean = booleanValue("expanded") || keys.any { it.startsWith("exp_") && it != "exp_scrollable" }
+
+internal fun String.normalizedChoice() = trim().let { if (it.dynamic()) it else it.lowercase() }
+
+internal fun IslandConfiguration.normalizedKind() = stringValue("kind").normalizedChoice().ifEmpty { "item" }
+
+private val surfaceFields = setOf("expanded_tap", "input_action", "input_clear", "on_shown", "on_hidden",
+    "on_page", "expanded_timeout_s", "on_timeout", "expand", "page_header", "page_height", "brief_tap")
+internal val cardContentFields = setOf(
+    "exp_emoji", "exp_icon_b64", "exp_title", "exp_body", "exp_image_b64", "exp_progress", "exp_progress_label",
+    "exp_bg", "exp_text_color",
+)
+internal fun surfaceField(key: String) = key.startsWith("exp_") || key in surfaceFields
 
 internal val pageFields = setOf("exp_emoji", "exp_icon_b64", "exp_title", "exp_body", "exp_progress", "exp_progress_label", "exp_rows", "exp_image_b64")
 

@@ -310,6 +310,33 @@ class BriefInteractionTest {
     }
 
     @Test
+    fun pageShutdownKeepsCustomCardDetailsAcrossDirectAndBatchedUpdates() {
+        IslandBridge.updateHostInfo(HostInfo(ESSENTIALS, supportsCardShapes = true))
+        shadowOf(Looper.getMainLooper()).idle()
+        send("""{"kind":"brief","key":"desk","draws_content":true,"page":false,"exp_title":"Title","exp_progress":10,"exp_bg":"#123456","exp_buttons":"OK=ok"}""")
+        fun card() = requireNotNull(IslandBridge.surfaceConfiguration("card.wide.desk")).second
+        assertNull(published?.briefCards?.single()?.pageHeightDp)
+        assertEquals("Title", card()["exp_title"])
+        assertFalse("exp_buttons" in card())
+
+        send("""{"kind":"brief","key":"desk","merge":true,"page":true,"exp_input":"Note","on_shown":"callback"}""")
+        assertNotNull(IslandBridge.surfaceConfiguration(surfaceKey))
+        send("""{"kind":"brief","key":"desk","merge":true,"page":false,"exp_title":"Hidden page"}""")
+        assertEquals("Title", card()["exp_title"])
+        send("""{"action":"batch","entries":[{"kind":"brief","key":"desk","merge":true,"page":false,"draws_content":true,"exp_progress":80}]}""")
+        assertNull(IslandBridge.surfaceConfiguration(surfaceKey))
+        assertEquals("Title", card()["exp_title"])
+        assertEquals("#123456", card()["exp_bg"])
+        assertEquals("80", card()["exp_progress"])
+        assertFalse("exp_input" in card())
+        assertFalse("on_shown" in card())
+
+        send("""{"kind":"brief","key":"desk","merge":true,"page":false,"draws_content":false}""")
+        assertNull(IslandBridge.surfaceConfiguration("card.wide.desk"))
+        assertFalse(IslandStore.load(application, "brief").single().keys.any(::surfaceField))
+    }
+
+    @Test
     fun briefCardShapeCapabilityRepublishesAndResolvesItsSurface() {
         send("""{"kind":"brief","key":"desk","page":false,"shape":"square","draws_content":true,"card_tap":"callback","title":"Desk"}""")
         assertEquals("wide", published?.briefCards?.single()?.shape)

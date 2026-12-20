@@ -29,7 +29,7 @@ class BuilderState {
 
     fun setField(fieldName: String, fieldValue: String) {
         if (fieldValue.isEmpty()) values.remove(fieldName) else values[fieldName] = fieldValue
-        if (mode == "item" && fieldValue == "true") {
+        if (mode == "item" && fieldValue.flagValue() == true) {
             val other = when (fieldName) {
                 "peek" -> "expand"
                 "expand" -> "peek"
@@ -113,8 +113,10 @@ class BuilderState {
         val jsonObject = BuilderJson.parse(text)
         val importedValues = parseConfiguration(jsonObject).toMutableMap()
         val newMode = BuilderJson.mode(context, importedValues)
-        if (newMode == "action" && !importedValues.stringValue("action").dynamic()) importedValues["action"] = importedValues.stringValue("action").trim().lowercase()
-        if (newMode != "action") importedValues.remove("kind")
+        if (newMode == "action") {
+            importedValues["action"] = importedValues.stringValue("action").normalizedChoice()
+            importedValues["kind"]?.let { importedValues["kind"] = it.normalizedChoice() }
+        } else importedValues.remove("kind")
         if (newMode == "brief") importedValues.normalizeBriefTap()
         val rules = BuilderRules(newMode, importedValues)
         val unknown = (importedValues.keys - rules.fields.keys).toMutableList()
@@ -130,11 +132,11 @@ class BuilderState {
         original = jsonObject
         unsupported = unknown
         values.putAll(importedValues.filterKeys { it in rules.fields })
-        if (parsedButtons.isNotEmpty() && !importedValues.stringValue("exp_buttons").matches(Regex("%[A-Za-z0-9_]+%?"))) {
+        if (parsedButtons.isNotEmpty() && !BuilderJson.isVariable(importedValues.stringValue("exp_buttons"))) {
             values.remove("exp_buttons")
             buttons.addAll(parsedButtons)
         }
-        if (parsedRows.isNotEmpty() && !importedValues.stringValue("exp_rows").matches(Regex("%[A-Za-z0-9_]+%?"))) {
+        if (parsedRows.isNotEmpty() && !BuilderJson.isVariable(importedValues.stringValue("exp_rows"))) {
             values.remove("exp_rows")
             rows.addAll(parsedRows.map { BuilderRow(it.first, it.second) })
         }
@@ -202,7 +204,7 @@ internal fun BuilderState.warnings(
     fun fieldLabel(key: String) = rules.fields[key]?.label?.let(context::getString)
         ?: if (key == "button") context.getString(R.string.inline_buttons_b1d42693) else key
     val inactive = rules.inputKeys - payload.keys - "token"
-    fun off(key: String) = values[key]?.trim().equals("false", true)
+    fun off(key: String) = values.isDisabled(key)
     fun on(key: String) = values.booleanValue(key)
     if (mode == "item") {
         if (off("compact_visible")) warnings.add(context.getString(when {
@@ -252,9 +254,13 @@ internal fun BuilderState.warnings(
     val dynamic = payload.filterValues { it.dynamic() }.keys
     if (includeVariableNote && dynamic.isNotEmpty()) warnings += context.getString(R.string.inline_conditional_on_tasker_variab_a56aa58f) + " · " + dynamic.joinToString(transform = ::fieldLabel)
     if ("priority" in inactive && "priority_override" in payload) warnings += context.getString(R.string.warn_priority)
-    if (mode == "brief" && payload.hasBriefPage() && Gestures.tokens(payload.briefTap(), true).any { it in setOf("remove","clear","dismiss","collapse") } &&
-        !(payload.briefTap().contains("collapse", true) && buttons.isNotEmpty()))
-        warnings += context.getString(R.string.inline_this_action_closes_the_page_8835fa87)
+    if (mode == "brief" && payload.hasBriefPage()) {
+        val closesPage = Gestures.tokens(payload.briefTap(), true).any { it in setOf("remove", "clear", "dismiss", "collapse") }
+        if (closesPage) warnings += context.getString(
+            if (buttons.isEmpty()) R.string.inline_this_action_closes_the_page_8835fa87
+            else R.string.inline_the_card_collapses_on_tap_fo_d6c58147
+        )
+    }
     fun checkActions(key: String, value: String) {
         val tokens = Gestures.tokens(value, true)
         val ignored = tokens.filter { it !in rules.actions(key) && !it.startsWith("expand:") && !it.dynamic() }
@@ -282,22 +288,22 @@ internal fun BuilderState.warnings(
     payload.integerOrNull("expanded_timeout_s")?.let { if (it !in 0..86400) warnings += context.getString(R.string.inline_expanded_timeout_s_must_be_b_249a65b7) }
     if (payload.integerOrNull("expanded_timeout_s")?.let { it > 0 } == true && !payload.hasExpanded())
         warnings += context.getString(R.string.inline_expanded_timeout_s_requires_84f3daa1)
-    if (payload.integerOrNull("expanded_timeout_s") == 0 && payload.stringValue("on_timeout").isNotBlank())
-        warnings += context.getString(R.string.inline_on_timeout_will_not_run_when_27b13b88)
     payload.integerOrNull("exp_height")?.let {
         val range = if (mode == "attach") 40..240 else 80..640
         if (it !in range) warnings += context.getString(R.string.inline_exp_height_must_be_1_s_2_s_d_b54aa468, range.first, range.last)
     }
     payload.integerOrNull("page_height")?.let { if (it !in 80..640) warnings += context.getString(R.string.inline_page_height_will_be_limited_b86464b6) }
+    val cells = payload.compactCellConfigurations()
     if (mode == "item" && payload.stringValue("compact_cells").isNotBlank() &&
-        "compact_cells" !in dynamic && payload.compactCellConfigurations() == null)
+        "compact_cells" !in dynamic && cells == null)
         warnings += context.getString(R.string.inline_compact_cells_requires_a_jso_a214bca0)
-    if (mode == "item" && payload.compactCellConfigurations() == null && payload.stringValue("icon_b64").ifBlank { payload.stringValue("emoji") }.isNotBlank() && payload.stringValue("text").isNotBlank() && payload.stringValue("text2").isNotBlank())
-        warnings += context.getString(R.string.inline_a_pill_fits_two_cells_the_ic_85d1fcef)
-    if (mode == "brief" && payload.hasBriefPage() && payload.briefTap().contains("collapse", true) && buttons.isNotEmpty())
-        warnings += context.getString(R.string.inline_the_card_collapses_on_tap_fo_d6c58147)
-    if (payload.booleanValue("peek") && payload.booleanValue("expand"))
-        warnings += context.getString(R.string.inline_with_both_peek_and_expand_pe_f18a199c)
+    fun tooLong(value: String, limit: Int) = value.length > limit && !value.dynamic()
+    if (cells.orEmpty().any { tooLong(it.stringValue("text"), 32) })
+        warnings += context.getString(R.string.warn_cell_text_limit)
+    if (tooLong(payload.stringValue("match_title"), 120))
+        warnings += context.getString(R.string.warn_track_title_limit)
+    if (mode == "option" && payload.stringValue("title").isBlank() && tooLong(payload.stringValue("text"), 48))
+        warnings += context.getString(R.string.warn_switch_title_limit)
     if (mode == "item" && payload.booleanValue("expand") && !payload.hasExpanded())
         warnings += context.getString(R.string.inline_expand_requires_an_expanded_90862851)
     if (payload.booleanValue("merge")) warnings += context.getString(R.string.inline_merge_updates_only_supplied_b342f200)
@@ -321,8 +327,7 @@ internal fun BuilderState.warnings(
 
 internal fun BuilderState.requestsAppOpening(payload: IslandConfiguration): Boolean {
     if (mode == "action") return payload["action"] == "open_app"
-    val gestures = GROUPS.flatMap { it.fields }.filter { it.type == BuilderFieldType.GESTURE }
-        .map { payload.stringValue(it.key) }
-    val buttonActions = if ("exp_buttons" in payload) buttons.map { it.actions } else emptyList()
-    return (gestures + buttonActions).any { "open_app" in Gestures.tokens(it, true) }
+    fun opensApp(actions: String) = "open_app" in Gestures.tokens(actions, true)
+    return payload.any { (key, value) -> modeSchema(mode).fields[key]?.type == BuilderFieldType.GESTURE && opensApp(value) } ||
+        ("exp_buttons" in payload && buttons.any { opensApp(it.actions) })
 }

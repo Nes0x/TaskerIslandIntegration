@@ -69,10 +69,10 @@ fun SurfaceBody(
     val previewFrame = if (preview != null) expandedPreviewFrame(info) else null
     val corner = previewFrame?.corner ?: with(density) { (info?.cornerPx ?: 0).toDp() }
     val top = if (kind == "attach" || preview != null) 0.dp else with(density) { (info?.cameraClearancePx ?: 0).toDp() }
-    val hostBackground = if (info?.darkTheme == false) Color.White else Color.Black
+    val hostBackground = islandBackdrop(info)
     // The host draws the Island backdrop. Paint over it only when a custom color was selected.
     val backgroundColor = panelBackground(configuration["exp_bg"])
-    val foregroundColor = colorOf(configuration["exp_text_color"]) ?: contrastingButtonText(backgroundColor, hostBackground)
+    val foregroundColor = configuration.surfaceTextColor(backgroundColor, hostBackground)
     val customAccent = colorOf(configuration["accent"])
     val accent = customAccent ?: info?.let { Color(it.accent) } ?: Color.White
     val buttonFill = panelButtonFill(accent, customAccent)
@@ -140,7 +140,7 @@ fun SurfaceBody(
         if (pages.size > 1) {
             fun changePage(index: Int) {
                 pageIndex = index
-                if (preview == null || "on_page" in latestConfiguration) performGestureActions("page", latestConfiguration.stringValue("on_page"), value = (index + 1).toString())
+                performGestureActions("page", latestConfiguration.stringValue("on_page"), value = (index + 1).toString())
             }
             Row(
                 Modifier.fillMaxWidth(),
@@ -168,7 +168,7 @@ fun SurfaceBody(
             var value by remember(surfaceKey) { mutableStateOf("") }
             fun submit() {
                 performGestureActions("input", latestConfiguration["input_action"] ?: "callback", value = value)
-                if (!latestConfiguration.stringValue("input_clear").equals("false", true)) value = ""
+                if (!latestConfiguration.isDisabled("input_clear")) value = ""
             }
             if (preview == null) {
                 DisposableEffect(surfaceKey) {
@@ -189,7 +189,7 @@ fun SurfaceBody(
                 Button(
                     onClick = ::submit,
                     colors = actions,
-                ) { Text(configuration["exp_input_button"] ?: "OK") }
+                ) { Text(configuration.stringValue("exp_input_button").ifBlank { "OK" }) }
             }
         }
 
@@ -217,10 +217,9 @@ fun SurfaceBody(
 @Composable
 private fun BriefCardSurface(configuration: IslandConfiguration, shape: String, info: HostInfo?) {
     val vertical = shape == IslandCardShape.SQUARE
-    val foreground = colorOf(configuration["exp_text_color"])
-        ?: if (info?.darkTheme == false) Color.Black else Color.White
-    val accent = colorOf(configuration["accent"]) ?: info?.let { Color(it.accent) } ?: Color.White
     val background = panelBackground(configuration["exp_bg"])
+    val foreground = configuration.surfaceTextColor(background, islandBackdrop(info))
+    val accent = colorOf(configuration["accent"]) ?: info?.let { Color(it.accent) } ?: Color.White
     val title = configuration.stringValue("exp_title")
         .ifBlank { configuration.stringValue("title").ifBlank { configuration.stringValue("text") } }
     val subtitle = configuration.stringValue("exp_body").ifBlank { configuration.stringValue("subtitle") }
@@ -334,6 +333,11 @@ private fun BriefCardText(
     }
 }
 
+internal fun islandBackdrop(info: HostInfo?) = if (info?.darkTheme == false) Color.White else Color.Black
+
+internal fun IslandConfiguration.surfaceTextColor(background: Color, backdrop: Color) =
+    colorOf(this["exp_text_color"]) ?: contrastingButtonText(background, backdrop)
+
 internal fun panelBackground(value: String?): Color = colorOf(value) ?: Color.Transparent
 
 /** Built-in Island panels use a subtle background, not a solid white button. */
@@ -349,7 +353,7 @@ internal fun contrastingButtonText(fill: Color, backdrop: Color): Color {
 
 @Composable
 private fun SurfaceDetails(kind: String, configuration: IslandConfiguration, foregroundColor: Color, accent: Color) {
-    val showHeader = kind == "brief" && !configuration.stringValue("page_header").equals("false", true)
+    val showHeader = kind == "brief" && !configuration.isDisabled("page_header")
     val title = configuration.stringValue("exp_title").ifBlank { if (showHeader) configuration.stringValue("title").ifBlank { configuration.stringValue("text") } else "" }
     val body = configuration.stringValue("exp_body").ifBlank { if (showHeader) configuration.stringValue("subtitle") else "" }
     val headerIcon = configuration.stringValue("exp_icon_b64")

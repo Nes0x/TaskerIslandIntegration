@@ -121,20 +121,23 @@ internal fun ComponentPreview(
                     }
                 }
                 "option" -> Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(configuration.stringValue("title").ifBlank { configuration.stringValue("text") }
-                        .ifBlank { IslandEntries.targetKey(configuration) }, Modifier.weight(1f),
-                        maxLines = if (compact) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis)
-                    Switch(configuration.booleanValue("checked"), null)
+                    val option = HostPayloadFactory.option(configuration + ("key" to IslandEntries.targetKey(configuration)))
+                    Text(option.title, Modifier.weight(1f), maxLines = if (compact) 1 else Int.MAX_VALUE,
+                        overflow = TextOverflow.Ellipsis)
+                    Switch(option.checked, null)
                 }
                 "brief" -> if (compact && configuration.booleanValue("draws_content")) FullPreviewHint()
                     else BriefCardPreview(configuration, compact)
-                "attach" -> Text(
-                    "♫ " + configuration.stringValue("match_title"),
-                    maxLines = if (compact) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis,
-                )
+                "attach" -> {
+                    val track = HostPayloadFactory.attachment(configuration).matchTitle.orEmpty()
+                    Text(
+                        if (track.isBlank()) stringResource(R.string.preview_audio_fallback)
+                        else stringResource(R.string.preview_audio_track, track),
+                        maxLines = if (compact) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
-            val rules = BuilderRules(mode, configuration)
-            if (includeSurface && rules.surface) {
+            if (includeSurface && BuilderRules(mode, configuration).surface) {
                 SurfaceBody(configuration.surfaceKey(mode), mode, configuration, IslandBridge.previewHostInfo) { _, _, _, _ -> }
             }
         }
@@ -160,9 +163,7 @@ internal fun BriefCardPreview(configuration: IslandConfiguration, compact: Boole
     Surface(
         modifier = if (!isSquare && card.drawsContent) shape.height(80.dp) else shape,
         shape = MaterialTheme.shapes.large,
-        color = if (card.drawsContent) {
-            if (host?.darkTheme == false) Color.White else Color.Black
-        } else MaterialTheme.colorScheme.surfaceContainerHighest,
+        color = if (card.drawsContent) islandBackdrop(host) else MaterialTheme.colorScheme.surfaceContainerHighest,
     ) {
         if (card.drawsContent) {
             SurfaceBody(configuration.surfaceKey("card"), "card", configuration, host)

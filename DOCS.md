@@ -10,7 +10,8 @@ Use **System → Send Intent** with action `pl.nes0x.taskerislandintegration.SEN
 `pl.nes0x.taskerislandintergration`, class `pl.nes0x.taskerislandintergration.SendReceiver`
 and target **Broadcast Receiver**. Supply individual `name:value` extras or one `json:{…}` Extra.
 JSON accepts numbers, booleans and arrays and overrides individual extras. Use `true`, `1`,
-`yes` or `tak` to enable flags and `false` to disable defaults.
+`yes` or `tak` to enable flags and `false`, `0`, `no` or `nie` to disable them. These values
+are case-insensitive. Omit a flag to use its default or keep its current value on a merge.
 The app generates an API token on first use; examples omit it for readability. Include it as a
 separate `token` extra or top-level JSON field. Plugin actions save the current token
 automatically, but actions saved before token authentication must be edited and saved again.
@@ -37,7 +38,7 @@ legacy global broadcast, so any app can also read authentic callback extras incl
 | `emoji`, `icon_b64`, `tone` | Left icon. Base64 overrides emoji. Tint with `accent`, `alert` or `none` |
 | `trailing_text`, `trailing_emoji`, `trailing_icon_b64`, `trailing_tone` | Right text up to 16 characters, optional icon and tint |
 | `shape` | Preferred shape in Brief: `wide` (default) or `square`. This does not resize the page opened by a tap |
-| `draws_content` | Defaults to false. On a compatible host, Tasker renders the card using `exp_title`, `exp_body`, `exp_emoji`, `exp_icon_b64`, `exp_image_b64`, `exp_progress` and related colors |
+| `draws_content` | Defaults to false. On a compatible host, the add-on renders the card using `exp_title`, `exp_body`, `exp_emoji`, `exp_icon_b64`, `exp_image_b64`, `exp_progress` and related colors |
 | `card_tap` | Optional action that replaces opening the page on card tap. `callback` emits `%gesture=card_tap`; a handled action collapses the expanded island |
 | `page` | Defaults to true. False hides the page; `card_tap` can still handle taps |
 | `brief_tap` | Actions on page creation. Defaults to `default`. Alias `tap`. Use `callback` for `%kind=brief` and `%gesture=tap`, or `callback+collapse` to close Brief afterward |
@@ -92,8 +93,11 @@ Set `brief_tap:callback` to receive an event when the page opens.
 
 Store up to six items, four cards, one attachment and twelve options. Newest entries come first.
 
-In an update or a batch, `expanded:false` on a pill and `page:false` on a Brief card
-clear the corresponding view fields, including fields sent in that same update.
+In an update or a batch, `expanded:false` clears the pill panel and `page:false` clears Brief
+page controls and actions, including those sent in the same update. A custom Brief card can
+still display its own content. Include `draws_content:true` with `page:false` to set the
+card title, description, images, progress and colors using the shared `exp_*` fields.
+When merging, disabling only the page keeps the existing custom card content.
 The builder checks the 64-row limit for both arrays and shorthand. Existing profiles with
 longer shorthand lists still display the first 64 rows.
 A hidden line skips automatic `peek` even if `line_visible:false` came from an earlier update. Allowing a line only makes it available: turn on **Show line after sending** (or run `peek`) to request it. Essentials decides whether to render the line, based on its presentation settings and whether another view is already open. The add-on can confirm it sent the request, not that it appeared on screen.
@@ -189,6 +193,10 @@ Use `@collapse` alone to collapse without sending the TAPPED intent. Any button 
 json:{"kind":"brief","key":"mode","title":"Mode","exp_buttons":[{"label":"Enable","id":"mode","value":"on","actions":"callback+collapse"},{"label":"Close","actions":"collapse"}]}
 ```
 
+The builder checks action names in both button formats. A variable in an action defers
+validation of that action until Tasker substitutes its value. Unknown action names or an
+empty `expand:` target prevent the update.
+
 Each page can override exp_title, exp_body, exp_emoji, exp_icon_b64, exp_image_b64, exp_progress,
 exp_progress_label and exp_rows. Buttons, input and colors are shared.
 
@@ -199,7 +207,8 @@ json:{"kind":"brief","key":"plan","title":"Daily plan","exp_pages":[{"exp_title"
 ## Attachments and options
 
 `kind:attach` appears below the expanded player when attachments are enabled.
-`match_title` matches the track title. Leave it blank for a fallback when no attachment matches the current track.
+Essentials compares the full track title with `match_title`, ignoring case and surrounding spaces.
+The SDK receives up to 120 characters. Leave it blank for a fallback when no attachment matches the current track.
 Height defaults to 72 dp. Use `beat_ms` for the glow period (250–2000 ms),
 `beat_offset_ms` to shift the pulse (requires the playback position). Use `moving_lights:false` to stop the moving spots; the glow can still pulse.
 A new attachment replaces the previous one.
@@ -222,7 +231,8 @@ The schema alone cannot identify extensions.
 | Brief `shape`, `draws_content`, `card_tap` | The active host reports `supportsCardShapes` |
 | `dismissible`, `expire_s`, `on_expire` | Independent of the three fork extensions |
 
-Older or unrecognized builds use the basic feature set. The builder hides the three extensions.
+Older or unrecognized builds use the basic feature set. The builder hides the three extensions and skips them in validation when exporting
+for these hosts. The draft keeps the settings for portable export.
 Host publication filters them even for direct intents and batch entries. Saved Tasker profiles
 remain unchanged. Approve access again after changing host signatures.
 
@@ -321,11 +331,12 @@ testing still require valid fields. The component picker explains each type and 
 Field and choice labels are translated; the original API keys and values remain in JSON.
 Enter your own symbol in **Custom**, or search the complete bundled Material Icons Round catalog in a pill, preview line, Brief card or expanded header. English icon names and aliases are searchable, along with common Polish search terms. The catalog works offline. Material icons are sent as PNGs; existing Tasker profiles and the Essentials SDK do not need to change. The preview groups the compact and expanded content without
 repeating an icon-only preview line. Review details still distinguish sending a request from
-confirmation that Essentials displayed it. The approximate live preview is
-available below the form. The review step shows the final preview, warnings, Tasker events and
-JSON. Sending a test there publishes a real change after confirmation, including replacement,
-eviction or deletion. Use disposable keys for testing. In both editors, **Check before adding**
-is above the primary export button and opens even when you use a variable. When values are still unknown, the preview uses samples. **Send anyway** sends the original display text to Essentials without substituting values. With Essentials disconnected, **Save anyway** saves it locally. Neither happens until you confirm. Variables in targets, commands or fields that require a typed value must be resolved by running the saved task in Tasker.
+confirmation that Essentials displayed it. The small preview scrolls with the form. Open **Preview** to try page navigation, text input and
+buttons locally. The preview shows the page number even without an extra page change action.
+**Export** shows the Tasker events and JSON. **Feedback** lists problems and tips.
+In both editors, **Check before adding** sits above the primary export button.
+Confirming a test can replace, evict or delete real entries. Use disposable keys for testing.
+You can also open the review when you use a variable. When values are still unknown, the preview uses samples. **Send anyway** sends the original display text to Essentials without substituting values. With Essentials disconnected, **Save anyway** saves it locally. Neither happens until you confirm. Variables in targets, commands or fields that require a typed value must be resolved by running the saved task in Tasker.
 
 Templates fill the editor, not the Tasker profile. Use **Phone battery** with Tasker's built-in
 `%BATT` variable or pair **Square battery card** with **Room temperature** in Brief. Set
@@ -379,7 +390,7 @@ attach the current token automatically.
   A merge with explicit shutdown also removes previous surface fields. Missing patch fields
   normally retain their values. Use the text editor for explicit empty strings.
 * A Brief page defaults to enabled. Disabling it removes page interactions. To keep buttons
-  usable avoid collapse, dismissal or removal in the card tap action. Input actions require
+  usable, leave the card tap override blank and avoid closing the page in `brief_tap`. Input actions require
   an input. Page actions require multiple pages except for conditional or partial updates.
 * Original and unrecognized hosts omit fork timer and dismissal fields by default. Choose
   **Other versions of Essentials → Include Nes0x features** to prepare a portable configuration. Publication still checks the

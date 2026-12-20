@@ -81,7 +81,7 @@ internal fun collectBuilderFeedback(
             }
         }
     }.filter(String::isNotBlank).distinct()
-    val lineHint = if (builderState.mode == "item") afterSendLineHint(draft) else null
+    val lineHint = if (builderState.mode == "item") afterSendLineHint(draft, rules) else null
     val display = buildList {
         attachmentNotice?.let { add(it) }
         if (skipsExtendedFields) add(context.getString(R.string.inline_export_and_test_skip_unsuppo_911281cb))

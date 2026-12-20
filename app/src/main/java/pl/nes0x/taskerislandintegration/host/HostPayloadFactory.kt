@@ -101,7 +101,7 @@ object HostPayloadFactory {
         return IslandItemPayload(
             key = entryKey,
             compact = compact,
-            compactVisible = configuration["compact_visible"]?.lowercase() != "false",
+            compactVisible = !configuration.isDisabled("compact_visible"),
             placement = if (configuration["placement"]?.lowercase() == "pinned") IslandPlacement.PINNED else IslandPlacement.DYNAMIC,
             priority = configuration.integerOrNull("priority") ?: 30,
             priorityOverride = configuration.integerOrNull("priority_override"),
@@ -172,6 +172,6 @@ object HostPayloadFactory {
         heightDp = (configuration.integerOrNull("exp_height") ?: 72).coerceIn(40, 240),
         beatMs = configuration.stringValue("beat_ms").toFloatOrNull()?.takeIf { it.isFinite() }?.coerceIn(250f, 2000f),
         beatOffsetMs = configuration.stringValue("beat_offset_ms").toFloatOrNull()?.takeIf { it.isFinite() },
-        movingLights = configuration["moving_lights"]?.lowercase() != "false",
+        movingLights = !configuration.isDisabled("moving_lights"),
     )
 }
