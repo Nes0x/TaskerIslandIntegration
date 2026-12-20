@@ -123,6 +123,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Zamknij").performClick()
         composeRule.onNodeWithText("tone").assertDoesNotExist()
         composeRule.onNodeWithText("accent").assertDoesNotExist()
+        composeRule.onNodeWithTag("builder_options_back").performScrollTo().performClick()
         composeRule.onNodeWithText("Wspólne kolory").performScrollTo().performClick()
         composeRule.onNodeWithText("Kolor ikon linii i własnego układu").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Podstawy").performClick()
