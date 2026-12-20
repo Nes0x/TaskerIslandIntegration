@@ -447,7 +447,7 @@ private fun BuilderOptionGroup(
             stringResource(title),
             icon = when (group.title) {
                 R.string.builder_update_item -> "refresh"
-                R.string.inline_pill_4b10a36b -> "appearance"
+                R.string.inline_pill_4b10a36b, R.string.builder_shared_colors -> "appearance"
                 R.string.builder_pill_position_priority -> "shape"
                 R.string.inline_brief_tap_and_page_e1639034, R.string.builder_panel_gestures -> "tap"
                 R.string.builder_brief_page, R.string.builder_view_pages -> "page"

@@ -47,6 +47,22 @@ class BuilderRulesTest {
         assertEquals("callback", rules.payload().stringValue("tap"))
     }
 
+    @Test fun sharedColorsStayOutsidePillAndKeepTheirPayloadKeys() {
+        val rules = BuilderRules("item", mapOf(
+            "emoji" to "!", "tone" to "accent", "icon_tone" to "none",
+            "line_tone" to "alert", "accent" to "#122334",
+        ))
+        val groups = rules.schema.groups
+        assertEquals(setOf("tone", "accent"), groups.single { it.title == R.string.builder_shared_colors }.fields.map { it.key }.toSet())
+        assertNull(builderOptionCategory(R.string.builder_shared_colors))
+        assertTrue(groups.single { it.title == R.string.inline_pill_4b10a36b }.fields.any { it.key == "icon_tone" })
+        assertTrue(groups.single { it.title == R.string.inline_line_and_actions_after_sendi_9e9c5b1f }.fields.any { it.key == "line_tone" })
+        assertEquals("accent", rules.payload().stringValue("tone"))
+        assertEquals("none", rules.payload().stringValue("icon_tone"))
+        assertEquals("alert", rules.payload().stringValue("line_tone"))
+        assertEquals("#122334", rules.payload().stringValue("accent"))
+    }
+
     @Test fun optionsGroupSettingsByWhatTheyChange() {
         fun section(mode: String, key: String) = modeSchema(mode).groups.single { group -> group.fields.any { it.key == key } }.title
         for (mode in listOf("item", "brief", "attach", "option")) {
