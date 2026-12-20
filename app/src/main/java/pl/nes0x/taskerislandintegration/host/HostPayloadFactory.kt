@@ -46,7 +46,7 @@ object HostPayloadFactory {
         configuration: IslandConfiguration, key: String, iconId: String?,
     ): List<IslandCellPayload> = buildList(2) {
         if (iconId != null) add(IslandCellPayload(
-            key = "$key.icon", iconId = iconId, tone = tone(configuration["icon_tone"] ?: "none"),
+            key = "$key.icon", iconId = iconId, tone = tone(configuration["icon_tone"]?.takeIf { it.isNotBlank() } ?: defaultPillIconTone(configuration.stringValue("icon_b64"))),
             soloOnly = configuration.booleanValue("icon_solo_only"),
         ))
         val textTone = configuration["text_tone"] ?: configuration["tone"]
@@ -78,7 +78,8 @@ object HostPayloadFactory {
                 key = if (suffix.isBlank()) "$entryKey.cell.$index" else "$entryKey.key.$suffix",
                 text = text,
                 iconId = icon,
-                tone = tone(cell["tone"] ?: configuration["tone"] ?: if (text == null) "none" else "accent"),
+                tone = tone(cell["tone"]?.takeIf { it.isNotBlank() } ?: configuration["tone"]?.takeIf { it.isNotBlank() }
+                    ?: if (text == null) defaultPillIconTone(cell.stringValue("icon_b64")) else "accent"),
                 soloOnly = cell.booleanValue("solo_only"),
             )
         }.orEmpty()

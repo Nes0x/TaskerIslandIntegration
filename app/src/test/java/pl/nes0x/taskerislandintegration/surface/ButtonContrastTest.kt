@@ -8,6 +8,16 @@ import org.junit.Test
 
 class ButtonContrastTest {
     @Test
+    fun defaultButtonUsesSubtleIslandFillInsteadOfSolidWhite() {
+        val fill = panelButtonFill(Color.White, customAccent = null)
+        assertEquals(Color.White.copy(alpha = 0.2f), fill)
+        assertEquals(Color.White, contrastingButtonText(fill, Color.Black))
+        val musicAccent = Color(0xFFFF9966)
+        assertEquals(musicAccent.copy(alpha = 0.2f), panelButtonFill(musicAccent, customAccent = null))
+        assertEquals(musicAccent, panelButtonFill(Color.White, customAccent = musicAccent))
+    }
+
+    @Test
     fun whiteAndMintAccentsUseDarkLabels() {
         assertEquals(Color.Black, contrastingButtonText(Color.White, Color.Black))
         assertEquals(Color.Black, contrastingButtonText(Color(0xFF80CBC4), Color.Black))

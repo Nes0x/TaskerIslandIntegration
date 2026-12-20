@@ -71,6 +71,18 @@ class BuilderUiTest {
         ui.onNode(hasStateDescription("🎵")).assertDoesNotExist()
     }
 
+    @Test fun pillPreviewDoesNotShowTheTextThatWouldOccupyAThirdSlot() {
+        click("More ways to start")
+        click("Import JSON")
+        ui.onNodeWithText("JSON / json:").performTextReplacement(
+            """{"kind":"item","emoji":"⚡","text":"First pill label","text2":"Hidden third label"}""",
+        )
+        ui.onNodeWithText("Import").performClick()
+        ui.onNodeWithText("Export").performClick()
+        ui.onNodeWithText("First pill label").assertExists()
+        ui.onNodeWithText("Hidden third label").assertDoesNotExist()
+    }
+
     @Test fun headerIconOffersMaterialSearchAndStillAcceptsEmoji() {
         ui.onNodeWithText("Next: options").performClick()
         click("View content")

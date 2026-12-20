@@ -252,7 +252,7 @@
     <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">For compatible Essentials versions. The current version uses its theme\'s text color, so this setting may not affect appearance.</string>
     <string name="inline_second_text_tint_a463a002" formatted="false">Second text tint</string>
     <string name="inline_pill_icon_tint_30bdc967" formatted="false">Pill icon tint</string>
-    <string name="inline_set_the_pill_icon_tint_indep_ecbb8961" formatted="false">Set a separate tint for the pill icon.</string>
+    <string name="inline_set_the_pill_icon_tint_indep_ecbb8961" formatted="false">Material icons use the Island accent by default. Emoji and pasted images keep their original colors.</string>
     <string name="inline_first_text_only_when_alone_1b92ca7b" formatted="false">First text only when alone</string>
     <string name="inline_show_the_first_text_only_whe_27c2d82b" formatted="false">Show the first text only when this item is displayed alone on the island.</string>
     <string name="inline_second_text_only_when_alone_7e7a4923" formatted="false">Second text only when alone</string>

@@ -19,13 +19,20 @@ import androidx.compose.ui.unit.dp
 private fun PreviewIcon(configuration: IslandConfiguration, prefix: String = "", tone: String? = "none") {
     val encoded = configuration.stringValue(prefix + "icon_b64")
     val emoji = configuration.stringValue(prefix + "emoji")
-    val image = remember(encoded, emoji) { HostPayloadFactory.iconBitmap(emoji, encoded)?.asImageBitmap() }
+    val bitmap = remember(encoded, emoji) { HostPayloadFactory.iconBitmap(emoji, encoded) }
+    PreviewBitmap(bitmap, tone)
+}
+
+@Composable
+private fun PreviewBitmap(bitmap: android.graphics.Bitmap?, tone: String?) {
+    if (bitmap == null) return
+    val image = remember(bitmap) { bitmap.asImageBitmap() }
     val tint = when (tone?.lowercase()) {
         "none" -> null
         "alert" -> MaterialTheme.colorScheme.error
-        else -> IslandBridge.previewHostInfo?.let { Color(it.accent) } ?: MaterialTheme.colorScheme.primary
+        else -> IslandBridge.previewHostInfo?.let { Color(it.accent) } ?: Color.White
     }
-    if (image != null) Image(image, null, Modifier.size(24.dp), colorFilter = tint?.let { ColorFilter.tint(it) })
+    Image(image, null, Modifier.size(24.dp), colorFilter = tint?.let { ColorFilter.tint(it) })
 }
 
 @Composable
@@ -41,39 +48,39 @@ internal fun ComponentPreview(
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when (mode) {
                 "item" -> {
-                    val showPill = !configuration.isDisabled("compact_visible")
+                    // Use the same slot limit, image fallback and tint as the payload sent to Essentials.
+                    val (item, assets) = remember(configuration) {
+                        val bitmaps = mutableMapOf<String, android.graphics.Bitmap>()
+                        HostPayloadFactory.item(configuration, bitmaps) to bitmaps
+                    }
+                    val showPill = item.compactVisible
                     if (showPill) {
                         Surface(
                             shape = MaterialTheme.shapes.extraLarge,
                             color = Color.Black,
                             contentColor = Color.White,
                         ) {
-                            Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                val cells = configuration.compactCellConfigurations()
-                                if (cells == null) {
-                                    PreviewIcon(configuration, tone = configuration["icon_tone"] ?: "none")
-                                    Text(listOf(configuration.stringValue("text"), configuration.stringValue("text2")).filter { it.isNotBlank() }.joinToString(" ").ifBlank {
-                                        if (configuration.stringValue("emoji").isBlank() && configuration.stringValue("icon_b64").isBlank()) "•" else ""
-                                    })
-                                } else cells.forEach { cell ->
-                                    val text = cell.stringValue("text")
-                                    PreviewIcon(cell, tone = cell["tone"] ?: configuration["tone"] ?: if (text.isBlank()) "none" else "accent")
-                                    Text(text)
+                            Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                item.compact.forEach { cell ->
+                                    PreviewBitmap(cell.iconId?.let(assets::get), cell.tone)
+                                    cell.text?.let { Text(it) }
                                 }
                             }
                         }
                     }
-                    val lineStart = configuration.stringValue("line_start").ifBlank { configuration.stringValue("text") }
-                    val lineEnd = configuration.stringValue("line_end")
-                    val explicitLineIcon = configuration.stringValue("line_emoji").isNotBlank() ||
-                        configuration.stringValue("line_icon_b64").isNotBlank()
-                    val distinctLineIcon = explicitLineIcon && listOf("emoji", "icon_b64").any {
-                        configuration.stringValue("line_$it") != configuration.stringValue(it)
-                    }
-                    val distinctLineText = lineStart.isNotBlank() && lineStart != configuration.stringValue("text") ||
-                        lineEnd.isNotBlank()
+                    val line = item.line
+                    val distinctLineIcon = line?.iconId?.let(assets::get) != null &&
+                        listOf("emoji", "icon_b64").any {
+                            configuration.stringValue("line_$it").isNotBlank() &&
+                                configuration.stringValue("line_$it") != configuration.stringValue(it)
+                        }
+                    val distinctLineText = line != null && (line.start.isNotBlank() &&
+                        line.start != configuration.stringValue("text") || line.end.isNotBlank())
                     val requestsLine = configuration.booleanValue("peek") && !configuration.booleanValue("expand")
-                    if (!configuration.isDisabled("line_visible") && configuration.hasLineContent() &&
+                    if (line != null && (line.iconId != null || line.start.isNotBlank() || line.end.isNotBlank()) &&
                         (requestsLine || !showPill || distinctLineText || distinctLineIcon)
                     ) {
                         Text(stringResource(R.string.line_preview_label), style = MaterialTheme.typography.labelSmall)
@@ -83,9 +90,9 @@ internal fun ComponentPreview(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
-                                PreviewIcon(configuration, if (explicitLineIcon) "line_" else "", configuration["line_tone"] ?: configuration["tone"])
-                                if (lineStart.isNotBlank()) Text(lineStart, Modifier.weight(1f, fill = false))
-                                if (lineEnd.isNotBlank()) Text(lineEnd)
+                                PreviewBitmap(line.iconId?.let(assets::get), line.tone)
+                                if (line.start.isNotBlank()) Text(line.start, Modifier.weight(1f, fill = false))
+                                if (line.end.isNotBlank()) Text(line.end)
                             }
                         }
                     }

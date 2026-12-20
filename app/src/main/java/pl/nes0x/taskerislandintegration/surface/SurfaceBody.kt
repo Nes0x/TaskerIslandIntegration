@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
@@ -50,11 +51,21 @@ fun SurfaceBody(
     val corner = with(density) { (info?.cornerPx ?: 0).toDp() }
     val top = if (kind == "attach" || preview != null) 0.dp else with(density) { (info?.cameraClearancePx ?: 0).toDp() }
     val hostBackground = if (info?.darkTheme == false) Color.White else Color.Black
-    val transparent = kind == "attach" || configuration.stringValue("exp_bg").equals("host", true)
-    val backgroundColor = colorOf(configuration["exp_bg"]) ?: if (transparent) Color.Transparent else Color.Black
+    // The host draws the Island backdrop. Paint over it only when a custom color was selected.
+    val backgroundColor = panelBackground(configuration["exp_bg"])
     val foregroundColor = colorOf(configuration["exp_text_color"]) ?: contrastingButtonText(backgroundColor, hostBackground)
-    val accent = colorOf(configuration["accent"]) ?: info?.let { Color(it.accent) } ?: Color(0xFF80CBC4)
-    val buttonText = contrastingButtonText(accent, backgroundColor.compositeOver(hostBackground))
+    val customAccent = colorOf(configuration["accent"])
+    val accent = customAccent ?: info?.let { Color(it.accent) } ?: Color.White
+    val buttonFill = panelButtonFill(accent, customAccent)
+    val buttonBackdrop = backgroundColor.compositeOver(hostBackground)
+    val buttonText = contrastingButtonText(buttonFill, buttonBackdrop)
+    val disabledFill = buttonFill.copy(alpha = buttonFill.alpha * 0.6f)
+    val actions = ButtonDefaults.buttonColors(
+        containerColor = buttonFill,
+        contentColor = buttonText,
+        disabledContainerColor = disabledFill,
+        disabledContentColor = contrastingButtonText(disabledFill, buttonBackdrop).copy(alpha = 0.6f),
+    )
     val latestConfiguration by rememberUpdatedState(configuration)
     val noRipple = remember { MutableInteractionSource() }
     val key = configuration.stringValue("key")
@@ -95,6 +106,7 @@ fun SurfaceBody(
             .wrapContentHeight(align = Alignment.Top, unbounded = true)
             .then(hostEffects)
             .clip(RoundedCornerShape(corner))
+            .background(if (preview != null) hostBackground else Color.Transparent)
             .background(backgroundColor)
             .clickable(interactionSource = noRipple, indication = null) {
                 performGestureActions("expanded_tap", latestConfiguration["expanded_tap"] ?: "callback")
@@ -116,13 +128,13 @@ fun SurfaceBody(
                 Button(
                     onClick = { changePage(currentPage - 1) },
                     enabled = currentPage > 0,
-                    colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = buttonText),
+                    colors = actions,
                 ) { Text(stringResource(R.string.page_previous)) }
                 Text("${currentPage + 1} / ${pages.size}", color = foregroundColor)
                 Button(
                     onClick = { changePage(currentPage + 1) },
                     enabled = currentPage < pages.lastIndex,
-                    colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = buttonText),
+                    colors = actions,
                 ) { Text(stringResource(R.string.page_next)) }
             }
         }
@@ -154,7 +166,7 @@ fun SurfaceBody(
                 )
                 Button(
                     onClick = ::submit,
-                    colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = buttonText),
+                    colors = actions,
                 ) { Text(configuration["exp_input_button"] ?: "OK") }
             }
         }
@@ -172,7 +184,7 @@ fun SurfaceBody(
                         onClick = { performGestureActions("button", button.actions, button.identifier, button.value) },
                         modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = buttonText),
+                        colors = actions,
                     ) { Text(button.label, maxLines = 2, overflow = TextOverflow.Ellipsis) }
                 }
             }
@@ -185,17 +197,35 @@ private fun BriefCardSurface(configuration: IslandConfiguration, shape: String, 
     val vertical = shape == IslandCardShape.SQUARE
     val foreground = colorOf(configuration["exp_text_color"])
         ?: if (info?.darkTheme == false) Color.Black else Color.White
-    val accent = colorOf(configuration["accent"]) ?: info?.let { Color(it.accent) } ?: Color(0xFF80CBC4)
-    val background = colorOf(configuration["exp_bg"]) ?: Color.Transparent
+    val accent = colorOf(configuration["accent"]) ?: info?.let { Color(it.accent) } ?: Color.White
+    val background = panelBackground(configuration["exp_bg"])
     val title = configuration.stringValue("exp_title")
         .ifBlank { configuration.stringValue("title").ifBlank { configuration.stringValue("text") } }
     val subtitle = configuration.stringValue("exp_body").ifBlank { configuration.stringValue("subtitle") }
     val headerIcon = configuration.stringValue("exp_icon_b64")
-    val imageData = configuration.stringValue("exp_image_b64").ifBlank { configuration.stringValue("icon_b64") }
-    val image = remember(headerIcon, imageData) {
-        decodeEmbeddedImage(headerIcon, 64) ?: decodeEmbeddedImage(imageData, 256)
+    val panelImage = configuration.stringValue("exp_image_b64")
+    val standardIcon = configuration.stringValue("icon_b64")
+    val standardEmoji = configuration.stringValue("emoji")
+    val detailsIcon = remember(headerIcon, panelImage) {
+        decodeEmbeddedImage(headerIcon, 64)?.let { it to headerIcon } ?: decodeEmbeddedImage(panelImage, 256)?.let { it to panelImage }
     }
-    val emoji = configuration.stringValue("exp_emoji").ifBlank { configuration.stringValue("emoji") }
+    val regularIcon = remember(standardIcon, standardEmoji, detailsIcon == null) {
+        if (detailsIcon == null) HostPayloadFactory.iconBitmap(standardEmoji, standardIcon) else null
+    }
+    val headerEmoji = configuration.stringValue("exp_emoji")
+    val showHeaderEmoji = detailsIcon == null && headerEmoji.isNotBlank()
+    val iconFilter = when {
+        detailsIcon != null -> if (detailsIcon.second.isMaterialIcon()) ColorFilter.tint(accent) else null
+        else -> briefIconFilter(configuration["tone"]?.takeIf { it.isNotBlank() } ?: defaultPillIconTone(standardIcon), accent)
+    }
+    val mainIcon = if (showHeaderEmoji) null else detailsIcon?.first ?: regularIcon
+    val trailingImage = configuration.stringValue("trailing_icon_b64")
+    val trailingEmoji = configuration.stringValue("trailing_emoji")
+    val trailingBitmap = remember(trailingImage, trailingEmoji) { HostPayloadFactory.iconBitmap(trailingEmoji, trailingImage) }
+    val trailingText = configuration.stringValue("trailing_text").take(16)
+    val trailingFilter = briefIconFilter(
+        configuration["trailing_tone"]?.takeIf { it.isNotBlank() } ?: defaultPillIconTone(trailingImage), accent,
+    )
     val progress = configuration.integerOrNull("exp_progress")
     val progressLabel = configuration.stringValue("exp_progress_label")
 
@@ -209,9 +239,10 @@ private fun BriefCardSurface(configuration: IslandConfiguration, shape: String, 
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
             ) {
-                image?.let { Image(it.asImageBitmap(), null, Modifier.size(36.dp).clip(RoundedCornerShape(8.dp))) }
-                    ?: emoji.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 28.sp) }
+                mainIcon?.let { Image(it.asImageBitmap(), null, Modifier.size(36.dp).clip(RoundedCornerShape(8.dp)), colorFilter = iconFilter) }
+                if (showHeaderEmoji) Text(headerEmoji, fontSize = 28.sp)
                 BriefCardText(title, subtitle, progress, progressLabel, accent, foreground, Modifier.fillMaxWidth(), vertical)
+                BriefTrailing(trailingBitmap, trailingText, foreground, trailingFilter)
             }
         } else {
             Row(
@@ -219,11 +250,29 @@ private fun BriefCardSurface(configuration: IslandConfiguration, shape: String, 
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                image?.let { Image(it.asImageBitmap(), null, Modifier.size(32.dp).clip(RoundedCornerShape(8.dp))) }
-                    ?: emoji.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 24.sp) }
+                mainIcon?.let { Image(it.asImageBitmap(), null, Modifier.size(32.dp).clip(RoundedCornerShape(8.dp)), colorFilter = iconFilter) }
+                if (showHeaderEmoji) Text(headerEmoji, fontSize = 24.sp)
                 BriefCardText(title, subtitle, progress, progressLabel, accent, foreground, Modifier.weight(1f), vertical)
+                BriefTrailing(trailingBitmap, trailingText, foreground, trailingFilter)
             }
         }
+    }
+}
+
+@Composable
+private fun briefIconFilter(tone: String?, accent: Color): ColorFilter? = when (tone?.lowercase()) {
+    "none" -> null
+    "alert" -> ColorFilter.tint(MaterialTheme.colorScheme.error)
+    else -> ColorFilter.tint(accent)
+}
+
+@Composable
+private fun BriefTrailing(bitmap: android.graphics.Bitmap?, text: String, foreground: Color, tint: ColorFilter?) {
+    if (bitmap == null && text.isBlank()) return
+    Row(Modifier.widthIn(max = 86.dp), horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        bitmap?.let { Image(it.asImageBitmap(), null, Modifier.size(16.dp), colorFilter = tint) }
+        if (text.isNotBlank()) Text(text, color = foreground, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -263,6 +312,12 @@ private fun BriefCardText(
     }
 }
 
+internal fun panelBackground(value: String?): Color = colorOf(value) ?: Color.Transparent
+
+/** Built-in Island panels use a subtle background, not a solid white button. */
+internal fun panelButtonFill(accent: Color, customAccent: Color?): Color =
+    customAccent ?: accent.copy(alpha = accent.alpha * 0.2f)
+
 internal fun contrastingButtonText(fill: Color, backdrop: Color): Color {
     val luminance = fill.compositeOver(backdrop).luminance()
     val contrastWithBlack = (luminance + 0.05f) / 0.05f
@@ -277,7 +332,10 @@ private fun SurfaceDetails(kind: String, configuration: IslandConfiguration, for
     val body = configuration.stringValue("exp_body").ifBlank { if (showHeader) configuration.stringValue("subtitle") else "" }
     val headerIcon = configuration.stringValue("exp_icon_b64")
     val headerBitmap = remember(headerIcon) { decodeEmbeddedImage(headerIcon, 64) }
-    if (headerBitmap != null) Image(headerBitmap.asImageBitmap(), null, Modifier.size(40.dp))
+    if (headerBitmap != null) Image(
+        headerBitmap.asImageBitmap(), null, Modifier.size(40.dp),
+        colorFilter = if (headerIcon.isMaterialIcon()) ColorFilter.tint(accent) else null,
+    )
     else configuration["exp_emoji"]?.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 40.sp) }
     if (title.isNotBlank()) Text(title, color = foregroundColor, fontSize = 20.sp, fontWeight = FontWeight.Bold)
     if (body.isNotBlank()) Text(body, color = foregroundColor.copy(alpha = 0.8f), fontSize = 15.sp)
