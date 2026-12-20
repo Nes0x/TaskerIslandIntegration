@@ -88,7 +88,18 @@ private fun ApplicationScreen(
 ) {
     var tab by rememberSaveable { mutableIntStateOf(if (openIntegration) 2 else 0) }
     BackHandler(enabled = tab == 2 || tab == 1 && builder.step == 0) { tab = 0 }
+    val sectionState = rememberSaveable { mutableStateOf(if (openIntegration) "api" else null) }
+    val section = sectionState.value
+    val nextSection = settingsSections.indexOfFirst { it.id == section } + 1
     Scaffold(
+        modifier = when (tab) {
+            0 -> Modifier.builderStepSwipe(null, 1, true) { tab = it }
+            2 -> Modifier.builderStepSwipe(-1, nextSection.takeIf { it < settingsSections.size }, true) {
+                if (it >= 0) sectionState.value = settingsSections[it].id
+                else if (section != null) sectionState.value = null else tab = 1
+            }
+            else -> Modifier
+        },
         topBar = {
             if (tab != 1) TopAppBar(
                 title = { Text(if (tab == 0) "Tasker Island" else stringResource(R.string.main_tab_settings)) },
@@ -98,16 +109,11 @@ private fun ApplicationScreen(
             if (tab != 1) FloatingAppNavigation(selected = tab, onSelect = { tab = it })
         },
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).builderStepSwipe(null, 1, tab == 0) { tab = it }) {
+        Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
             when (tab) {
                 0 -> IslandScreen(onCreate = { tab = 1 })
-                1 -> Column(Modifier.fillMaxSize()) {
-                    if (builder.step == 0) TextButton(onClick = { tab = 0 }, modifier = Modifier.padding(horizontal = 12.dp)) {
-                        Text(stringResource(R.string.main_back_to_island))
-                    }
-                    Box(Modifier.weight(1f)) { BuilderScreen(builder, onBoundary = { tab = it }) }
-                }
-                2 -> SettingsScreen({ tab = 1 }, theme, palette, customColor, openIntegration, onThemeChange, onPaletteChange, onCustomColorChange)
+                1 -> BuilderScreen(builder, onBoundary = { tab = it })
+                2 -> SettingsScreen(sectionState, theme, palette, customColor, onThemeChange, onPaletteChange, onCustomColorChange)
             }
         }
     }
@@ -274,8 +280,8 @@ private val settingsSections = listOf(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SettingsScreen(
-    onPrevious: () -> Unit,
-    theme: AppTheme, palette: AppPalette, customColor: String, openIntegration: Boolean,
+    sectionState: androidx.compose.runtime.MutableState<String?>,
+    theme: AppTheme, palette: AppPalette, customColor: String,
     onThemeChange: (AppTheme) -> Unit, onPaletteChange: (AppPalette) -> Unit, onCustomColorChange: (String) -> Unit,
 ) {
     val context = LocalContext.current
@@ -286,14 +292,11 @@ private fun SettingsScreen(
     var allowUnauthenticated by remember { mutableStateOf(IslandStore.allowUnauthenticatedAccess(context)) }
     var json by rememberSaveable { mutableStateOf("") }
     var status by rememberSaveable { mutableStateOf("") }
-    var section by rememberSaveable { mutableStateOf(if (openIntegration) "api" else null) }
+    var section by sectionState
     BackHandler(enabled = section != null) { section = null }
     Column(
         Modifier.fillMaxSize().imePadding()
-            .builderStepSwipe(-1, settingsSections.indexOfFirst { it.id == section }.plus(1).takeIf { it < settingsSections.size }, true) {
-                if (it >= 0) section = settingsSections[it].id
-                else if (section != null) section = null else onPrevious()
-            }.verticalScroll(key(section) { rememberScrollState() }).padding(16.dp),
+            .verticalScroll(key(section) { rememberScrollState() }).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (section == null) {

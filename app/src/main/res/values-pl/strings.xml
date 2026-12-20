@@ -896,5 +896,5 @@
     <string name="symbol_image_value">Obraz Base64 lub zmienna</string>
     <string name="symbol_image_help" formatted="false">Wklej obraz w formacie Base64 albo wpisz np. %ikona. W Taskerze przypisz tej zmiennej obraz zakodowany w Base64.</string>
     <string name="symbol_image_invalid">Nie udało się odczytać obrazu. Sprawdź Base64 lub wpisz zmienną Taskera.</string>
-    <string name="main_navigation_tip">Nowe gesty · Przesuń w lewo, by otworzyć kreator i przechodzić do kolejnych kroków. Przesuń w prawo, by wrócić.</string>
+    <string name="main_navigation_tip">Nowe gesty · Przesuń w lewo w dowolnym miejscu ekranu, aby otworzyć kreator i przechodzić przez kroki. Przesuń w prawo, aby wrócić.</string>
 </resources>

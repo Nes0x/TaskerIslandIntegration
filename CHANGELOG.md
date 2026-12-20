@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Swipe through the app and builder, including settings sections.
+- Swipe across the full screen, including cards, buttons, the pinned preview and the footer. The keyboard no longer disables navigation across the screen.
 - See active pills alongside the draft when space permits. Expand the pinned preview to interact with the card.
 - Open feedback from a compact icon showing the message count.
 

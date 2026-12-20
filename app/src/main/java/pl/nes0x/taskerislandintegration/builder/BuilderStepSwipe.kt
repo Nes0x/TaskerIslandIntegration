@@ -2,9 +2,6 @@ package pl.nes0x.taskerislandintegration
 
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
@@ -19,7 +16,6 @@ import kotlin.math.abs
 
 private const val HorizontalDominance = 1.5f
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun Modifier.builderStepSwipe(
     previousStep: Int?,
@@ -29,24 +25,33 @@ internal fun Modifier.builderStepSwipe(
 ): Modifier {
     val navigate by rememberUpdatedState(onStep)
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    if (!enabled || WindowInsets.isImeVisible || (previousStep == null && nextStep == null)) return this
+    if (!enabled || (previousStep == null && nextStep == null)) return this
     return pointerInput(previousStep, nextStep, rtl) {
-        val minimumDistance = maxOf(64.dp.toPx(), viewConfiguration.touchSlop * 3f)
+        val minimumDistance = maxOf(48.dp.toPx(), viewConfiguration.touchSlop * 3f)
         awaitEachGesture {
-            // Observe after children and the form scroller so their gestures always win.
-            val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Final)
-            if (down.isConsumed || down.type != PointerType.Touch) return@awaitEachGesture
+            // Clickable children claim down/up even for a drag. Only consumed motion
+            // belongs to a slider, text selection or another child scroller.
+            val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Main)
+            if (down.type != PointerType.Touch) return@awaitEachGesture
+            var horizontal = false
             while (true) {
-                val event = awaitPointerEvent(PointerEventPass.Final)
-                val change = event.changes.singleOrNull { it.id == down.id } ?: return@awaitEachGesture
-                if (change.isConsumed || event.changes.any { it.id != down.id && it.pressed }) return@awaitEachGesture
-
+                val event = awaitPointerEvent(PointerEventPass.Main)
+                val change = event.changes.singleOrNull() ?: return@awaitEachGesture
+                if (change.id != down.id) return@awaitEachGesture
                 val delta = change.position - down.position
-                if (abs(delta.y) >= viewConfiguration.touchSlop && abs(delta.y) >= abs(delta.x)) return@awaitEachGesture
                 if (!change.pressed) {
-                    builderSwipeTarget(delta.x, delta.y, minimumDistance, previousStep, nextStep, rtl)?.let(navigate)
+                    if (horizontal) {
+                        change.consume()
+                        builderSwipeTarget(delta.x, delta.y, minimumDistance, previousStep, nextStep, rtl)?.let(navigate)
+                    }
                     return@awaitEachGesture
                 }
+                if (change.isConsumed) return@awaitEachGesture
+                if (!horizontal) {
+                    if (abs(delta.y) >= viewConfiguration.touchSlop && abs(delta.y) >= abs(delta.x)) return@awaitEachGesture
+                    horizontal = abs(delta.x) > viewConfiguration.touchSlop && abs(delta.x) > abs(delta.y) * HorizontalDominance
+                }
+                if (horizontal) change.consume()
             }
         }
     }
