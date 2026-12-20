@@ -860,8 +860,17 @@
     <string name="builder_document_failed">Nie udało się użyć tego pliku lub JSON-u. Spróbuj ponownie w sekcji Importuj JSON.</string>
     <string name="builder_document_saved">Zapisano plik JSON.</string>
     <string name="builder_library_failed">Nie udało się zmienić biblioteki. Otwórz ją i spróbuj ponownie.</string>
+    <string name="builder_feedback_topic_line">Linia</string>
+    <string name="builder_feedback_topic_colors">Kolory ikon</string>
+    <string name="builder_feedback_topic_gestures">Gesty</string>
+    <string name="builder_feedback_topic_id">ID elementu</string>
+    <string name="builder_feedback_topic_tasker">Zmienne Taskera</string>
+    <string name="builder_feedback_topic_export">Eksport</string>
+    <string name="builder_feedback_topic_brief">Karta Brief</string>
+    <string name="builder_feedback_topic_image">Obrazy</string>
     <string name="builder_feedback_results">Ostatnie wyniki</string>
     <string name="builder_feedback_tips">Warto wiedzieć</string>
+    <string name="builder_inline_open_preview">Otwórz pełny podgląd</string>
     <string name="builder_inline_full_preview_hint">Otwórz „Podgląd”, żeby zobaczyć cały widok.</string>
     <string name="builder_appearance_preview_note">Możesz tu wypróbować przyciski i pola. Podgląd niczego nie wysyła do Taskera ani do Essentials.</string>
     <string name="builder_feedback_open">Zobacz uwagi</string>

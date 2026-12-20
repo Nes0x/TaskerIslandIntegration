@@ -48,6 +48,14 @@ class BuilderRulesTest {
         assertTrue(initial.contains(highlight))
     }
 
+    @Test fun feedbackButtonPulsesForNewEntriesEvenWhenTheCountStaysTheSame() {
+        val original = BuilderFeedback(emptyList(), emptyList(), listOf("Tip", "Another"))
+        val replacement = original.copy(tips = listOf("Tip", "New"))
+        assertTrue(replacement.hasNewEntriesSince(original))
+        assertFalse(original.copy(tips = original.tips.reversed()).hasNewEntriesSince(original))
+        assertFalse(original.copy(tips = listOf("Tip")).hasNewEntriesSince(original))
+    }
+
     @Test fun feedbackHighlightsNewOperationResultsButNotAnOlderReceiptAfterClearing() {
         val empty = BuilderFeedback(emptyList(), emptyList(), emptyList())
         val old = BuilderOperationFeedback(1, listOf("Copied"), attention = false)

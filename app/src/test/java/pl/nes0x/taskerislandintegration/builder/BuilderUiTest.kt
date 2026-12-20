@@ -31,6 +31,7 @@ class BuilderUiTest {
 
     private fun inlinePreviewText(text: String) = ui.onNode(
         hasText(text) and hasAnyAncestor(hasTestTag("builder_inline_preview")),
+        useUnmergedTree = true,
     )
 
     @Test fun builderWindowsUseResizeInsteadOfDefaultKeyboardPanning() {
@@ -315,6 +316,21 @@ class BuilderUiTest {
         ui.onNodeWithText("Preview").assertExists()
         ui.onNodeWithText("Feedback (", substring = true).assertExists()
         ui.onNodeWithText("Check before adding").assertExists()
+    }
+
+    @Test fun tappingTheInlinePreviewOpensTheSameLocalDialogOnEveryStep() {
+        val preview = ui.onNode(hasTestTag("builder_inline_preview"))
+        val title = ui.activity.getString(R.string.inline_live_preview_approximate_bcee1a01)
+        val before = ui.runOnIdle { IslandBridge.version }
+        for (step in listOf("Basics", "Options", "Export")) {
+            ui.onNodeWithText(step).performClick()
+            preview.performScrollTo().performClick()
+            ui.onNode(hasText(title) and hasAnyAncestor(isDialog())).assertExists()
+            ui.onNodeWithText("Close").performClick()
+        }
+        ui.onNodeWithText("Preview").performClick()
+        ui.onNode(hasText(title) and hasAnyAncestor(isDialog())).assertExists()
+        ui.runOnIdle { assertEquals(before, IslandBridge.version) }
     }
 
     @Test fun islandGesturesSeparatePillTapFromLineBehavior() {

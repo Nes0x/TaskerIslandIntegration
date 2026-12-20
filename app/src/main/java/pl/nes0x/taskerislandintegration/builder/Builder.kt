@@ -60,6 +60,7 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
         else -> if (onSave != null) context.getString(R.string.inline_save_in_tasker_c1017bcf) else context.getString(R.string.inline_copy_for_tasker_6c1fd501)
     }
     val scroll = rememberScrollState()
+    val openPreview = { dialog = "preview" }
     var reviewing by remember { mutableStateOf(false) }
 
     fun report(operation: BuilderOperation, resource: Int, attention: Boolean = false) {
@@ -177,7 +178,7 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                     feedback,
                     hasPreview = builderState.mode != "action",
                     onFeedback = { dialog = "feedback" },
-                    onPreview = { dialog = "preview" },
+                    onPreview = openPreview,
                 )
                 BuilderFeedbackHighlight(feedback, enabled = dialog.isEmpty() && !reviewing) {
                     dialog = "feedback"
@@ -188,7 +189,7 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                 verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 16.dp else 24.dp),
             ) {
                 if (builderState.mode != "action") {
-                    BuilderInlinePreview(builderState.mode, configuration)
+                    BuilderInlinePreview(builderState.mode, configuration, onOpen = openPreview)
                 }
                 when (builderState.step) {
                     0 -> BuilderBasics(
