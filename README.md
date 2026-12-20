@@ -4,7 +4,7 @@
 
 Show your phone's battery level next to the camera, or put buttons on a card that run Tasker tasks when tapped. Tasker decides what to show; Essentials displays it.
 
-[Project site and examples](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=en#demo)
+[Project site and examples](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=en)
 
 ## Updating from before 1.4.1
 
