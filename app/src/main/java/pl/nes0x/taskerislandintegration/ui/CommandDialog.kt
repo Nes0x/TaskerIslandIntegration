@@ -60,7 +60,8 @@ internal fun CommandDialog(configuration: IslandConfiguration, literalPreviewMod
     val parsed = remember(context, images) { runCatching { IslandCommand.parse(context, images.configuration) } }
     val command = parsed.getOrNull()
     val connection = currentConnection()
-    val changesEntries = command?.action in setOf(Action.SET, Action.BATCH, Action.CLEAR, Action.REMOVE)
+    val removesEntries = command?.action in setOf(Action.CLEAR, Action.REMOVE)
+    val changesEntries = removesEntries || command?.action in setOf(Action.SET, Action.BATCH)
     val blocked = command?.action == Action.OPEN_APP && !openingAllowed()
     val currentTargetIssue = remember(command, IslandBridge.version) {
         command?.takeIf { it.action in setOf(Action.PEEK, Action.EXPAND) }?.let {
@@ -103,7 +104,9 @@ internal fun CommandDialog(configuration: IslandConfiguration, literalPreviewMod
                         Text(remember(command, IslandBridge.version, connection) {
                             command.impact(context, System.currentTimeMillis(), connection == Connection.CONNECTED) { IslandStore.load(context, it) }
                         })
-                        if (connection != Connection.CONNECTED) Text(context.getString(R.string.review_offline))
+                        if (connection != Connection.CONNECTED) {
+                            Text(stringResource(if (removesEntries) R.string.review_offline_remove else R.string.review_offline))
+                        }
                     }
                 }
                 if (command != null && result == null && !blocked && connection != Connection.CONNECTED) {
@@ -148,7 +151,7 @@ internal fun CommandDialog(configuration: IslandConfiguration, literalPreviewMod
                 literalPreviewMode != null -> context.getString(
                     if (connection == Connection.CONNECTED) R.string.review_send_literal else R.string.review_save_literal,
                 )
-                command.action == Action.CLEAR || command.action == Action.REMOVE -> context.getString(R.string.main_remove)
+                removesEntries -> context.getString(R.string.main_remove)
                 connection != Connection.CONNECTED -> context.getString(R.string.review_save)
                 else -> context.getString(R.string.review_send)
             }) }

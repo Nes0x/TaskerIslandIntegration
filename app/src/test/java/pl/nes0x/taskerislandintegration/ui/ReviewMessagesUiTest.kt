@@ -1,0 +1,60 @@
+package pl.nes0x.taskerislandintegration
+
+import androidx.annotation.StringRes
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import pl.nes0x.taskerislandintergration.MainActivity
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "en")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class ReviewMessagesUiTest {
+    @get:Rule val ui = createAndroidComposeRule<MainActivity>()
+
+    @Test fun offlineRemoveExplainsRemovalInsteadOfSaving() {
+        openReview("""{"action":"remove","key":"existing"}""")
+        assertOfflineRemoval()
+    }
+
+    @Test fun offlineClearExplainsRemovalInsteadOfSaving() {
+        openReview("""{"action":"clear"}""")
+        assertOfflineRemoval()
+    }
+
+    @Test fun unsupportedAttachmentWithVariableExplainsBothLimits() {
+        openReview("""{"kind":"attach","key":"test_audio","match_title":"%track"}""")
+
+        text(R.string.review_sample_warning).assertExists()
+        text(R.string.review_audio_unavailable).assertExists()
+        text(R.string.review_literal_unavailable).assertDoesNotExist()
+        text(R.string.review_send_literal).assertDoesNotExist()
+        text(R.string.review_save_literal).assertDoesNotExist()
+    }
+
+    private fun text(@StringRes id: Int) = ui.onNodeWithText(ui.activity.getString(id))
+
+    private fun assertOfflineRemoval() {
+        text(R.string.review_offline_remove).assertExists()
+        text(R.string.review_offline).assertDoesNotExist()
+        text(R.string.main_remove).assertExists()
+    }
+
+    private fun openReview(json: String) {
+        ui.onNodeWithText("Open builder").performClick()
+        text(R.string.inline_more_ways_to_start_025aa8ea).performScrollTo().performClick()
+        ui.onNodeWithText("Import JSON").performScrollTo().performClick()
+        ui.onNodeWithText("JSON / json:").performTextReplacement(json)
+        ui.onNodeWithText("Import").performClick()
+        text(R.string.inline_export_b1c93ae4).performClick()
+        text(R.string.review_test).performClick()
+    }
+}

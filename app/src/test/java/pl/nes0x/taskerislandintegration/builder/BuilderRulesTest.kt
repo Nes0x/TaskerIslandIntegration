@@ -34,6 +34,19 @@ class BuilderRulesTest {
         assertTrue(initial.copy(problems = listOf("Tip"), tips = listOf("Another tip")).hasNewEntriesSince(initial))
     }
 
+    @Test fun eventListsKeepPillGesturesOutOfLineOnlyConfigurations() {
+        val state = BuilderState()
+        state.setField("tap", "callback")
+        state.setField("line_start", "Status")
+        assertTrue("tap" in state.events(context, false))
+        state.setField("compact_visible", "false")
+        val rules = state.rules()
+        assertFalse("tap" in state.events(context, false, rules))
+        assertFalse("tap" in rules.pluginEvents(context, false, false))
+        assertTrue("long" in rules.pluginEvents(context, false, false))
+        assertEquals("callback", rules.payload().stringValue("tap"))
+    }
+
     @Test fun optionsGroupSettingsByWhatTheyChange() {
         fun section(mode: String, key: String) = modeSchema(mode).groups.single { group -> group.fields.any { it.key == key } }.title
         for (mode in listOf("item", "brief", "attach", "option")) {

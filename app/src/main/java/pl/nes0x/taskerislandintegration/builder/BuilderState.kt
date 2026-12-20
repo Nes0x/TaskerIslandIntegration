@@ -162,7 +162,7 @@ internal fun BuilderState.events(context: Context, allowOpen: Boolean, rules: Bu
     fun fires(field: String, default: String = "") = callback(payload[field] ?: default)
     val callbackEvents = mutableListOf<String>()
     if (mode == "item") {
-        if (fires("tap", if (expandable) "default" else "callback")) callbackEvents += "tap"
+        if (!payload.isDisabled("compact_visible") && fires("tap", if (expandable) "default" else "callback")) callbackEvents += "tap"
         if (fires("long_press", "callback")) callbackEvents += context.getString(R.string.inline_long_unavailable_if_essentia_003c8b1c)
         if (fires("on_open", "callback")) callbackEvents += "open"
     }
@@ -205,9 +205,11 @@ internal fun BuilderState.warnings(
     fun off(key: String) = values[key]?.trim().equals("false", true)
     fun on(key: String) = values.booleanValue(key)
     if (mode == "item") {
-        if (off("compact_visible")) warnings.add(if (off("line_visible") && !rules.surface)
-            context.getString(R.string.warn_both_hidden)
-            else context.getString(R.string.warn_hidden))
+        if (off("compact_visible")) warnings.add(context.getString(when {
+            !off("line_visible") -> R.string.warn_hidden
+            rules.surface -> R.string.warn_panel_only
+            else -> R.string.warn_both_hidden
+        }))
         if ("expand" in inactive && on("expand")) warnings.add(Delivery.NO_VIEW.message(context))
         if ("peek" in inactive && on("peek")) warnings.add(if (off("line_visible")) Delivery.NO_LINE.message(context)
             else context.getString(R.string.warn_expand_priority))
@@ -230,6 +232,13 @@ internal fun BuilderState.warnings(
                 it.equals("square", ignoreCase = true) || it.dynamic()
             })) {
             warnings.add(context.getString(R.string.brief_shape_unsupported))
+        }
+        if (payload.stringValue("card_tap").isNotBlank()) {
+            if (IslandBridge.previewHostInfo?.supportsCardShapes == false) {
+                warnings.add(context.getString(R.string.warn_brief_card_tap_unsupported))
+            } else if (payload.hasBriefPage()) {
+                warnings.add(context.getString(R.string.warn_brief_card_tap_replaces_page))
+            }
         }
         if (!payload.hasBriefPage() && inactive.any(::surfaceField))
             warnings.add(context.getString(R.string.warn_page))
@@ -292,7 +301,6 @@ internal fun BuilderState.warnings(
     if (mode == "item" && payload.booleanValue("expand") && !payload.hasExpanded())
         warnings += context.getString(R.string.inline_expand_requires_an_expanded_90862851)
     if (payload.booleanValue("merge")) warnings += context.getString(R.string.inline_merge_updates_only_supplied_b342f200)
-    if ("exp_buttons" in payload && buttons.any { it.label.isNotBlank() && it.actions.isBlank() }) warnings += context.getString(R.string.inline_a_button_without_actions_doe_70658b93)
     listOf("accent", "exp_bg", "exp_text_color").forEach { key ->
         payload[key]?.let { value ->
             if (!value.dynamic() && parseColorValue(value) == null && !(key == "exp_bg" && value.equals("host", true))) {

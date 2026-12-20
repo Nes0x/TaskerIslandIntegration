@@ -265,6 +265,7 @@ internal fun BuilderRules.pluginEvents(context: Context, allowOpen: Boolean, ext
     if (mode == "item") {
         for (gesture in Gesture.entries) {
             if (gesture == Gesture.EXPANDED_TAP || gesture == Gesture.CARD_TAP) continue
+            if (gesture == Gesture.TAP && configuration.isDisabled("compact_visible")) continue
             if (gesture == Gesture.DISMISS && (!extended || !active("on_dismiss"))) continue
             if (gesture == Gesture.TIMEOUT && (!extended || configuration.stringValue("on_timeout").isBlank())) continue
             val actions = configuration[gesture.field] ?: Gestures.default(gesture, surface)

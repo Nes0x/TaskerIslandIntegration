@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.sameerasw.island.sdk.IslandCardShape
 
 private fun tokensOf(fieldValue: String): List<String> = fieldValue.split("+", ",").map { it.trim() }.filter { it.isNotEmpty() }
 
@@ -173,7 +174,9 @@ internal fun FieldEditor(
                     Text(stringResource(R.string.brief_shape_preview), style = MaterialTheme.typography.labelSmall)
                     BriefCardPreview(configuration)
                 }
-                if (IslandBridge.previewHostInfo?.supportsCardShapes != false) {
+                if (briefCardShape(fieldValue) == IslandCardShape.SQUARE &&
+                    IslandBridge.previewHostInfo?.supportsCardShapes != false
+                ) {
                     Text(
                         stringResource(R.string.brief_shape_pair_hint),
                         style = MaterialTheme.typography.bodySmall,

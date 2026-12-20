@@ -21,14 +21,19 @@ internal fun afterSendLineHint(draft: IslandConfiguration): Int? = when {
 }
 
 internal fun visibilityConflict(mode: String, draft: IslandConfiguration): Int? = when {
-    mode == "item" && draft.isDisabled("compact_visible") && draft.isDisabled("line_visible") ->
-        R.string.warn_both_hidden
+    mode == "item" && draft.isDisabled("compact_visible") && draft.isDisabled("line_visible") &&
+        !BuilderRules(mode, draft).surface -> R.string.warn_both_hidden
     mode == "item" && draft.isDisabled("expanded") && draft.any { (key, value) ->
         value.isNotBlank() && (key == "expand" && draft.booleanValue(key) || key.startsWith("exp_"))
     } -> R.string.warn_expanded
-    mode == "brief" && draft.isDisabled("page") && draft.any { (key, value) ->
-        value.isNotBlank() && key.startsWith("exp_")
-    } -> R.string.warn_page
+    mode == "brief" && draft.isDisabled("page") -> {
+        val rules = BuilderRules(mode, draft)
+        R.string.warn_page.takeIf {
+            draft.any { (key, value) ->
+                value.isNotBlank() && key in rules.fields && surfaceField(key) && !rules.active(key)
+            }
+        }
+    }
     else -> null
 }
 

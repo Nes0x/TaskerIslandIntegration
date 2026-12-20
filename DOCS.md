@@ -156,11 +156,11 @@ pill action such as expand can bypass provider request limits.
 | `solo_only`, `text2_solo_only`, `icon_solo_only` | Show the corresponding field only when alone |
 | `compact_visible` | False hides the pill while keeping line and expanded view available |
 | `placement`, `priority`, `priority_override` | Dynamic or pinned. Lower numbers rank higher, default 30. User ordering overrides priority. An override can temporarily take precedence |
-| `line_visible`, `line_start`, `line_end`, `line_emoji`, `line_icon_b64` | False disables custom line text. Defaults to the pill text and icon. Up to 120 characters per side |
-| `peek`, `peek_ms`, `expand` | Request after sending. Expansion requires a view and takes precedence over peek |
+| `line_visible`, `line_start`, `line_end`, `line_emoji`, `line_icon_b64` | False disables the entire line. When enabled, it can reuse the pill text and icon. Up to 120 characters per side |
+| `peek`, `peek_ms`, `expand` | Request after sending. Expansion requires a view and takes precedence over peek. A blank line duration uses 5 seconds; 0 uses the host duration |
 | `dismissible` | Allow swipe dismissal. On compatible forks `on_dismiss` can run actions such as `callback+remove` |
 | `expanded` | True enables an empty view. Providing content through exp_* fields also enables it |
-| `expanded_timeout_s`, `on_timeout` | Expanded duration in seconds (1–86400) and timeout action. Blank uses the host setting, 0 disables the timer. A blank action collapses the view |
+| `expanded_timeout_s`, `on_timeout` | View timer in seconds (1–86400). A blank time uses the host setting, and 0 disables the timer. When it ends, the host collapses the view by default or runs the configured timeout action instead |
 
 Combine a music icon and label in the first cell and show a count in the second.
 
@@ -176,14 +176,14 @@ json:{"key":"music","compact_cells":[{"key":"track","emoji":"🎵","text":"Music
 | `exp_icon_b64`, `exp_emoji` | Header icon (Base64 PNG) or emoji. A valid icon takes precedence. Selecting a Material icon does not replace the panel image. |
 | `exp_progress`, `exp_progress_label` | Progress from 0 to 100 and optional caption |
 | `exp_rows` | Up to 64 rows using `Label=Value;…` or an array such as `[{"label":"Wind","value":"12 km/h; gusts"}]` |
-| `exp_input`, `exp_input_button`, `input_action`, `input_clear` | Hint, button label (default OK), actions and clearing behavior. False keeps the text. The button and keyboard Done both send input with the typed `%value` on callback |
-| `exp_pages`, `on_page` | 1–8 pages. Navigation with `on_page:callback` sends page and a one-based page number |
+| `exp_input`, `exp_input_button`, `input_action`, `input_clear` | Hint, button label (default OK), actions and clearing behavior. False keeps the text. The button and keyboard Done both send an Island event to the Tasker plugin with the typed `%ti_value`. The `callback` action also sends a TAPPED intent with `%value` |
+| `exp_pages`, `on_page` | 1–8 pages. A change sends the Tasker plugin an event with the one-based page number in `%ti_value`. With `on_page:callback`, the TAPPED intent also includes `%value` |
 | `exp_buttons`, `exp_button_columns` | Up to four buttons. Defaults to two per row in Brief and up to four elsewhere |
 | `exp_height` | Initial height 80–640 dp or 40–240 dp for attachments |
 | `exp_bg`, `exp_text_color`, `accent` | Colors such as `#101820`. Background also accepts `transparent` or `host` to show Essentials behind the content. Text defaults to a contrasting color. Buttons use the accent with automatic contrast. Connected previews use the host accent |
 
 The short form `Label=id@action1@action2` adds a callback automatically when an ID is present.
-Use `@collapse` alone for just that action. The full form sets ID, value and actions independently.
+Use `@collapse` alone to collapse without sending the TAPPED intent. Any button still sends the native Tasker plugin event with `%ti_id` and `%ti_value`. The full form sets ID, value and actions independently.
 
 ```text
 json:{"kind":"brief","key":"mode","title":"Mode","exp_buttons":[{"label":"Enable","id":"mode","value":"on","actions":"callback+collapse"},{"label":"Close","actions":"collapse"}]}
@@ -199,14 +199,13 @@ json:{"kind":"brief","key":"plan","title":"Daily plan","exp_pages":[{"exp_title"
 ## Attachments and options
 
 `kind:attach` appears below the expanded player when attachments are enabled.
-`match_title` matches the track title. Leave it blank for a fallback when no app matches.
+`match_title` matches the track title. Leave it blank for a fallback when no attachment matches the current track.
 Height defaults to 72 dp. Use `beat_ms` for the glow period (250–2000 ms),
-`beat_offset_ms` for the offset and `moving_lights:false` to stop movement.
+`beat_offset_ms` to shift the pulse (requires the playback position). Use `moving_lights:false` to stop the moving spots; the glow can still pulse.
 A new attachment replaces the previous one.
 
 `kind:option` creates a switch in Essentials provider settings. Title accepts 48 characters
-and falls back to text or key. `checked` defaults to false. Changes persist and send
-`%gesture=option`, the key in `%id` and the state in `%value`.
+and falls back to text or key. `checked` defaults to false. Changes persist and send an event with the key and state: `%ti_gesture`, `%ti_id` and `%ti_value` for the plugin, or `%gesture`, `%id` and `%value` in the TAPPED intent.
 
 ## Island SDK compatibility
 
