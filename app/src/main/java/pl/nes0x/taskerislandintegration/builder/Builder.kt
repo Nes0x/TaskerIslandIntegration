@@ -182,6 +182,9 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                 Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 16.dp else 24.dp),
             ) {
+                if (builderState.mode != "action") {
+                    BuilderInlinePreview(builderState.mode, configuration)
+                }
                 when (builderState.step) {
                     0 -> BuilderBasics(builderState, rules, onSelect = { dialog = it })
                     1 -> BuilderOptions(builderState, rules)

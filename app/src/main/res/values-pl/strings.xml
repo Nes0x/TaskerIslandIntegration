@@ -838,6 +838,7 @@
     <string name="builder_feedback_fix">Do poprawy</string>
     <string name="builder_feedback_display">Co może się nie pokazać</string>
     <string name="builder_feedback_tips">Warto wiedzieć</string>
+    <string name="builder_inline_full_preview_hint">Otwórz „Podgląd”, żeby zobaczyć cały widok.</string>
     <string name="builder_appearance_preview_note">To podgląd wyglądu. Niczego nie wysyła do Essentials.</string>
     <string name="builder_feedback_open">Zobacz uwagi</string>
     <string name="symbol_source_emoji">Emoji</string>

@@ -29,6 +29,10 @@ class BuilderUiTest {
 
     private fun click(label: String) = ui.onNodeWithText(label).performScrollTo().performClick()
 
+    private fun inlinePreviewText(text: String) = ui.onNode(
+        hasText(text) and hasAnyAncestor(hasTestTag("builder_inline_preview")),
+    )
+
     @Test fun builderWindowsUseResizeInsteadOfDefaultKeyboardPanning() {
         val context = ui.activity
         for (activity in listOf(MainActivity::class.java, EditIslandAction::class.java, EditJson::class.java)) {
@@ -46,12 +50,12 @@ class BuilderUiTest {
         click("Import JSON")
         ui.onNodeWithText("JSON / json:").performTextReplacement("""{"kind":"brief","title":"Report","page":false}""")
         ui.onNodeWithText("Import").performClick()
-        ui.onNodeWithText("Report").assertExists()
+        ui.onNode(hasText("Report") and hasSetTextAction()).assertExists()
         ui.onNodeWithText("When the card page opens").assertDoesNotExist()
         click("Import JSON")
         ui.onNodeWithText("JSON / json:").performTextReplacement("""{"kind":"option"}""")
         ui.onNodeWithText("Cancel").performClick()
-        ui.onNodeWithText("Report").assertExists()
+        ui.onNode(hasText("Report") and hasSetTextAction()).assertExists()
         ui.onNodeWithText("Next: options").performClick()
         ui.onNodeWithText("Buttons").assertDoesNotExist()
     }
@@ -80,7 +84,7 @@ class BuilderUiTest {
         ui.onNodeWithText("Import").performClick()
         ui.onNodeWithText("Export").performClick()
         ui.onNodeWithText("Preview").performClick()
-        ui.onNodeWithText("First pill label").assertExists()
+        ui.onNode(hasText("First pill label") and hasAnyAncestor(isDialog())).assertExists()
         ui.onNodeWithText("Hidden third label").assertDoesNotExist()
     }
 
@@ -139,7 +143,7 @@ class BuilderUiTest {
         click("Phone battery")
         ui.onNodeWithText("Save a Tasker profile too?").assertExists()
         ui.onNodeWithText("Not now").performClick()
-        ui.onNodeWithText("%BATT%").assertExists()
+        ui.onNode(hasText("%BATT%") and hasSetTextAction()).assertExists()
         ui.onNodeWithText("Only for me").assertDoesNotExist()
     }
 
@@ -157,7 +161,7 @@ class BuilderUiTest {
     @Test fun templatePickerLoadsTheSquareBriefExample() {
         click("Start with a template")
         click("Square battery card")
-        ui.onNodeWithText("%BATT%").assertExists()
+        ui.onNode(hasText("%BATT%") and hasSetTextAction()).assertExists()
         ui.onNodeWithText("Next: options").performClick()
         click("Brief card")
         click("Brief card appearance")
@@ -208,11 +212,11 @@ class BuilderUiTest {
         ui.onNodeWithText("Export").performClick()
         ui.onNode(hasStateDescription("Step 3 of 3 · Export")).assertExists()
         ui.onNodeWithText("Basics").performClick()
-        ui.onNodeWithText("My card").assertExists()
+        ui.onNode(hasText("My card") and hasSetTextAction()).assertExists()
         ui.onNodeWithText("Options").performClick()
         ui.onNode(hasStateDescription("Step 2 of 3 · Options")).assertExists()
         ui.onNodeWithText("Basics").performClick()
-        ui.onNodeWithText("My card").assertExists()
+        ui.onNode(hasText("My card") and hasSetTextAction()).assertExists()
     }
 
     @Test fun characterLimitErrorsAppearAndClearAsTheValueChanges() {
@@ -230,12 +234,14 @@ class BuilderUiTest {
         ui.onNode(hasStateDescription("Step 2 of 3 · Options")).assertExists()
         ui.runOnIdle { ui.activity.onBackPressedDispatcher.onBackPressed() }
         ui.onNode(hasStateDescription("Step 1 of 3 · Basics")).assertExists()
-        ui.onNodeWithText("Back test").assertExists()
+        ui.onNode(hasText("Back test") and hasSetTextAction()).assertExists()
     }
 
     @Test fun wizardShowsPreviewFeedbackAndTestAtEveryStep() {
         ui.onNode(hasStateDescription("Step 1 of 3 · Basics")).assertExists()
+        ui.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
         ui.onNodeWithText("Card title").performScrollTo().performTextInput("Demo card")
+        inlinePreviewText("Demo card").assertExists()
         ui.onNodeWithText("Send current item to the island").assertDoesNotExist()
         ui.onNodeWithText("Preview").performClick()
         ui.onNodeWithText(ui.activity.getString(R.string.builder_appearance_preview_note)).assertExists()
@@ -244,6 +250,7 @@ class BuilderUiTest {
         ui.onNodeWithText("Next: options").performClick()
         ui.onNode(hasStateDescription("Step 2 of 3 · Options")).assertExists()
         ui.onNodeWithText("Send current item to the island").assertDoesNotExist()
+        inlinePreviewText("Demo card").assertIsDisplayed()
         ui.onNodeWithText("Preview").assertExists()
         ui.onNodeWithText("Check before adding").performClick()
         ui.onNodeWithText("Cancel").performClick()
@@ -252,9 +259,27 @@ class BuilderUiTest {
         ui.onNodeWithText("Close").performClick()
         ui.onNodeWithText("Next: export").performClick()
         ui.onNode(hasStateDescription("Step 3 of 3 · Export")).assertExists()
+        inlinePreviewText("Demo card").assertIsDisplayed()
         ui.onNodeWithText("Preview").assertExists()
         ui.onNodeWithText("Feedback (", substring = true).assertExists()
         ui.onNodeWithText("Check before adding").assertExists()
+    }
+
+    @Test fun inlinePreviewShowsTheRequestedLineWithoutDuplicatingThePill() {
+        click("More ways to start")
+        click("Import JSON")
+        ui.onNodeWithText("JSON / json:").performTextReplacement(
+            """{"kind":"item","text":"Pill sample","line_start":"Line sample","peek":true}""",
+        )
+        ui.onNodeWithText("Import").performClick()
+        ui.onNodeWithText("Options").performClick()
+
+        inlinePreviewText("Line sample").assertIsDisplayed()
+        inlinePreviewText("Pill sample").assertDoesNotExist()
+
+        ui.onNodeWithText("Preview").performClick()
+        ui.onNode(hasText("Pill sample") and hasAnyAncestor(isDialog())).assertIsDisplayed()
+        ui.onNode(hasText("Line sample") and hasAnyAncestor(isDialog())).assertIsDisplayed()
     }
 
     @Test fun clipboardRoundTrip() {
@@ -266,7 +291,7 @@ class BuilderUiTest {
         click("Import JSON")
         ui.onNodeWithText("Paste").performClick()
         ui.onNodeWithText("Import").performClick()
-        ui.onNodeWithText("Café ☕").assertExists()
+        ui.onNode(hasText("Café ☕") and hasSetTextAction()).assertExists()
         click("Import JSON")
         ui.onNodeWithText(ui.activity.getString(R.string.builder_send_intent_button)).performClick()
         ui.runOnIdle {
@@ -308,7 +333,7 @@ class BuilderUiTest {
         ui.onNodeWithText("Close").performClick()
         ui.onNodeWithText("Save in Tasker").assertIsEnabled()
         ui.onNodeWithText("Basics").performClick()
-        ui.onNodeWithText("Battery %BATT%").assertExists()
+        ui.onNode(hasText("Battery %BATT%") and hasSetTextAction()).assertExists()
         ui.runOnIdle { org.junit.Assert.assertEquals(before, IslandStore.load(ui.activity, "brief")) }
     }
 

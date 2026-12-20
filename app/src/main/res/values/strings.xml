@@ -834,6 +834,7 @@
     <string name="builder_feedback_fix">Needs fixing</string>
     <string name="builder_feedback_display">What might not appear</string>
     <string name="builder_feedback_tips">Good to know</string>
+    <string name="builder_inline_full_preview_hint">Open Preview to see the full view.</string>
     <string name="builder_appearance_preview_note">This is a visual preview. Nothing is sent to Essentials.</string>
     <string name="builder_feedback_open">See feedback</string>
     <string name="symbol_source_emoji">Emoji</string>

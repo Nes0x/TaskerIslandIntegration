@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.sameerasw.island.sdk.IslandCardShape
@@ -36,11 +37,27 @@ private fun PreviewBitmap(bitmap: android.graphics.Bitmap?, tone: String?) {
 }
 
 @Composable
+internal fun BuilderInlinePreview(mode: String, configuration: IslandConfiguration) {
+    Column(
+        Modifier.fillMaxWidth().testTag("builder_inline_preview"),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(
+            stringResource(R.string.preview_approximate),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        ComponentPreview(mode, configuration, includeSurface = false, showCaption = false, compact = true)
+    }
+}
+
+@Composable
 internal fun ComponentPreview(
     mode: String,
     configuration: IslandConfiguration,
     includeSurface: Boolean,
     showCaption: Boolean = !includeSurface,
+    compact: Boolean = false,
 ) {
     if (mode == "action") return
     if (showCaption) Text(stringResource(R.string.preview_approximate), style = MaterialTheme.typography.labelSmall)
@@ -54,7 +71,11 @@ internal fun ComponentPreview(
                         HostPayloadFactory.item(configuration, bitmaps) to bitmaps
                     }
                     val showPill = item.compactVisible
-                    if (showPill) {
+                    val line = item.line
+                    val requestsLine = configuration.booleanValue("peek") && !configuration.booleanValue("expand")
+                    val hasLine = line != null && (line.iconId != null || line.start.isNotBlank() || line.end.isNotBlank())
+                    val previewPill = showPill && (!compact || !requestsLine || !hasLine)
+                    if (previewPill) {
                         Surface(
                             shape = MaterialTheme.shapes.extraLarge,
                             color = Color.Black,
@@ -66,12 +87,14 @@ internal fun ComponentPreview(
                             ) {
                                 item.compact.forEach { cell ->
                                     PreviewBitmap(cell.iconId?.let(assets::get), cell.tone)
-                                    cell.text?.let { Text(it) }
+                                    cell.text?.let {
+                                        if (compact) Text(it, Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        else Text(it)
+                                    }
                                 }
                             }
                         }
                     }
-                    val line = item.line
                     val distinctLineIcon = line?.iconId?.let(assets::get) != null &&
                         listOf("emoji", "icon_b64").any {
                             configuration.stringValue("line_$it").isNotBlank() &&
@@ -79,9 +102,8 @@ internal fun ComponentPreview(
                         }
                     val distinctLineText = line != null && (line.start.isNotBlank() &&
                         line.start != configuration.stringValue("text") || line.end.isNotBlank())
-                    val requestsLine = configuration.booleanValue("peek") && !configuration.booleanValue("expand")
-                    if (line != null && (line.iconId != null || line.start.isNotBlank() || line.end.isNotBlank()) &&
-                        (requestsLine || !showPill || distinctLineText || distinctLineIcon)
+                    if (line != null && hasLine &&
+                        (if (compact) !previewPill else requestsLine || !showPill || distinctLineText || distinctLineIcon)
                     ) {
                         Text(stringResource(R.string.line_preview_label), style = MaterialTheme.typography.labelSmall)
                         Surface(shape = MaterialTheme.shapes.extraLarge, color = Color.Black, contentColor = Color.White) {
@@ -91,19 +113,32 @@ internal fun ComponentPreview(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 PreviewBitmap(line.iconId?.let(assets::get), line.tone)
-                                if (line.start.isNotBlank()) Text(line.start, Modifier.weight(1f, fill = false))
-                                if (line.end.isNotBlank()) Text(line.end)
+                                if (line.start.isNotBlank()) Text(
+                                    line.start, Modifier.weight(1f, fill = false),
+                                    maxLines = if (compact) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis,
+                                )
+                                if (line.end.isNotBlank()) Text(
+                                    line.end, if (compact) Modifier.weight(1f, fill = false) else Modifier,
+                                    maxLines = if (compact) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis,
+                                )
                             }
                         }
+                    } else if (compact && !previewPill) {
+                        FullPreviewHint()
                     }
                 }
                 "option" -> Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(configuration.stringValue("title").ifBlank { configuration.stringValue("text") }
-                        .ifBlank { IslandEntries.targetKey(configuration) }, Modifier.weight(1f))
+                        .ifBlank { IslandEntries.targetKey(configuration) }, Modifier.weight(1f),
+                        maxLines = if (compact) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis)
                     Switch(configuration.booleanValue("checked"), null)
                 }
-                "brief" -> BriefCardPreview(configuration)
-                "attach" -> Text("♫ " + configuration.stringValue("match_title"))
+                "brief" -> if (compact && configuration.booleanValue("draws_content")) FullPreviewHint()
+                    else BriefCardPreview(configuration, compact)
+                "attach" -> Text(
+                    "♫ " + configuration.stringValue("match_title"),
+                    maxLines = if (compact) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis,
+                )
             }
             val rules = BuilderRules(mode, configuration)
             if (includeSurface && rules.surface) {
@@ -114,12 +149,17 @@ internal fun ComponentPreview(
 }
 
 @Composable
-internal fun BriefCardPreview(configuration: IslandConfiguration) {
+private fun FullPreviewHint() {
+    Text(stringResource(R.string.builder_inline_full_preview_hint), style = MaterialTheme.typography.bodySmall)
+}
+
+@Composable
+internal fun BriefCardPreview(configuration: IslandConfiguration, compact: Boolean = false) {
     val host = IslandBridge.previewHostInfo
     val isSquare = briefCardShape(configuration.stringValue("shape")) == IslandCardShape.SQUARE
     val title = configuration.stringValue("title").ifBlank { configuration.stringValue("text") }
-    val shape = if (isSquare) Modifier.widthIn(max = 144.dp).fillMaxWidth().aspectRatio(1f)
-        else Modifier.fillMaxWidth().heightIn(min = 64.dp)
+    val shape = if (isSquare) Modifier.widthIn(max = if (compact) 120.dp else 144.dp).fillMaxWidth().aspectRatio(1f)
+        else Modifier.fillMaxWidth().heightIn(min = if (compact) 48.dp else 64.dp)
     val drawn = configuration.booleanValue("draws_content")
     Surface(
         modifier = if (!isSquare && drawn) shape.height(80.dp) else shape,
