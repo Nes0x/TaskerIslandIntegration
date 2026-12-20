@@ -137,19 +137,22 @@ internal fun collectBuilderFeedback(
         }
     }.filterNot { it in problems }.distinct()
     val tips = buildList {
-        if (lineHint == R.string.line_hint_host_controls) add(context.getString(R.string.line_hint_host_controls))
+        if (lineHint == R.string.line_hint_host_controls || lineHint == R.string.line_hint_enable_after_send) {
+            add(context.getString(lineHint))
+        }
         if (builderState.mode == "item" && !draft.isDisabled("line_visible") &&
             (draft.keys.any { it.startsWith("line_") } || draft.booleanValue("peek"))
         ) {
             if (rules.surface) add(context.getString(R.string.after_send_choose_one))
-            if (lineHint == R.string.line_hint_enable_after_send) add(context.getString(lineHint))
             add(context.getString(R.string.builder_line_tap_note))
         }
         if (builderState.mode == "item" && !draft.isDisabled("compact_visible")) {
             if (configuration.stringValue("icon_tone") in setOf("", "accent") &&
                 listOf("emoji", "icon_b64").any { configuration.stringValue(it).isNotBlank() }
             ) add(context.getString(R.string.pill_icon_chip_hint))
-            if ("icon_tone" in draft) add(context.getString(R.string.pill_text_colors_from_essentials))
+            if (listOf("emoji", "icon_b64", "icon_tone", "text").any { configuration.stringValue(it).isNotBlank() }) {
+                add(context.getString(R.string.pill_text_colors_from_essentials))
+            }
         }
         if (rules.fields.values.any { it.options == TONES && it.key != "icon_tone" && configuration[it.key] == "accent" }) {
             add(context.getString(R.string.tone_follows_essentials))

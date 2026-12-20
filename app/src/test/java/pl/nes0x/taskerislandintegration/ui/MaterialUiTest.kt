@@ -80,7 +80,11 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Kolor ikony pigułki").performScrollTo().assertExists()
         composeRule.onNodeWithText("Akcent wyspy").assertExists()
         composeRule.onNodeWithText("Kolor pierwszego tekstu").assertDoesNotExist()
-        composeRule.onNodeWithText("Kolor tekstu pigułki ustala Essentials.").assertExists()
+        val textColorNote = composeRule.onNodeWithText("Kolor tekstu pigułki ustala Essentials.")
+        textColorNote.assertDoesNotExist()
+        composeRule.onNodeWithText("Uwagi (", substring = true).performClick()
+        textColorNote.assertExists()
+        composeRule.onNodeWithText("Zamknij").performClick()
         composeRule.onNodeWithText("tone").assertDoesNotExist()
         composeRule.onNodeWithText("accent").assertDoesNotExist()
         composeRule.onNodeWithText("Wspólne kolory").performScrollTo().performClick()
@@ -95,7 +99,10 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Opcje").performClick()
         composeRule.onNodeWithText("Zezwól na linię").assertExists()
         composeRule.onNodeWithText("Pokaż linię po wysłaniu").assertExists()
-        composeRule.onNodeWithText("Samo zezwolenie nie pokazuje linii", substring = true).assertExists()
+        val lineNote = composeRule.onNodeWithText("Samo zezwolenie nie pokazuje linii", substring = true)
+        lineNote.assertDoesNotExist()
+        composeRule.onNodeWithText("Uwagi (", substring = true).performClick()
+        lineNote.assertExists()
     }
 
     @Test
