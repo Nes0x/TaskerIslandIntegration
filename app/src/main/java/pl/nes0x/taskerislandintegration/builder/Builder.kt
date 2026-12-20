@@ -621,7 +621,10 @@ internal fun BuilderSamplePreview(mode: String, configuration: IslandConfigurati
     val preview = remember(configuration, example) { configuration.withSampleValues(example) }
     ComponentPreview(
         mode, preview,
-        includeSurface = preview.keys.any { it.startsWith("exp_") && it != "exp_scrollable" },
+        // A Brief card already previews its title. Only show its second surface
+        // here when it has separate content. A pill can explicitly enable an empty panel.
+        includeSurface = (mode == "item" && preview.booleanValue("expanded")) ||
+            preview.keys.any { it.startsWith("exp_") && it != "exp_scrollable" },
         showCaption = false,
     )
 }
