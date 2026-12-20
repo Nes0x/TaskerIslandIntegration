@@ -31,7 +31,7 @@ class EnglishUiTest {
             composeRule.onNodeWithText("Next: options").performClick()
             composeRule.onNodeWithText("Next: export").performClick()
             composeRule.onNodeWithText("Check before adding").performClick()
-            composeRule.onNodeWithText("Only the local list changes", substring = true).assertExists()
+            composeRule.onNodeWithText(composeRule.activity.getString(R.string.review_offline)).assertExists()
             composeRule.runOnIdle { assertEquals(0, IslandStore.load(composeRule.activity, "item").size) }
             composeRule.onNodeWithText("Save in app").performClick()
             composeRule.onNodeWithText("Saved in the app. Not sent.", substring = true).assertExists()
@@ -61,7 +61,7 @@ class EnglishUiTest {
     }
 
     @Test fun missingHostShowsInstallationBeforeSetupSteps() {
-        composeRule.onNodeWithText("Install Essentials", substring = true).assertExists()
+        composeRule.onNodeWithText(composeRule.activity.getString(R.string.essentials_not_found)).assertExists()
         composeRule.onNodeWithText("In Essentials, open", substring = true).assertDoesNotExist()
         composeRule.onNodeWithText("Open builder").assertExists()
     }

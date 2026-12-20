@@ -211,7 +211,7 @@ class BuilderUiTest {
         ui.onNodeWithText("Import").performClick()
         ui.onNodeWithText("Café ☕").assertExists()
         click("Import JSON")
-        ui.onNodeWithText("Send Intent").performClick()
+        ui.onNodeWithText(ui.activity.getString(R.string.builder_send_intent_button)).performClick()
         ui.runOnIdle {
             val text = clip.primaryClip!!.getItemAt(0).text.toString()
             org.junit.Assert.assertEquals("Café ☕", BuilderJson.parse(text).getString("title"))
@@ -230,9 +230,10 @@ class BuilderUiTest {
 
     @Test fun pageSwitchPreservesExplicitValuesAndVariables() {
         ui.onNodeWithText("Options").performClick()
-        ui.onNodeWithText("Enable card page").assertIsOn().performClick()
+        val pageLabel = ui.activity.getString(R.string.inline_enable_card_page_f5236807)
+        ui.onNodeWithText(pageLabel).assertIsOn().performClick()
         ui.onNodeWithText("Buttons").assertDoesNotExist()
-        ui.onNodeWithContentDescription("More options for Enable card page").performClick()
+        ui.onNodeWithContentDescription(ui.activity.getString(R.string.more_for, pageLabel)).performClick()
         ui.onNodeWithText("Tasker variable").performClick()
         ui.onNodeWithText("Tasker variable").performTextReplacement("%showpage")
         ui.onNodeWithText("Buttons").assertExists()
@@ -275,8 +276,8 @@ class BuilderUiTest {
 
     @Test fun partialUpdateDistinguishesUnchangedFromExplicitOff() {
         ui.onNodeWithText("Options").performClick()
-        click("Updates and expiry")
-        click("Update supplied fields only")
+        click(ui.activity.getString(R.string.inline_updates_and_expiry_4c74f8c2))
+        click(ui.activity.getString(R.string.inline_update_supplied_fields_only_a1da7613))
         ui.onNodeWithText("Keep current").assertIsSelected()
         click("No")
         ui.onNodeWithText("No").assertIsSelected()
