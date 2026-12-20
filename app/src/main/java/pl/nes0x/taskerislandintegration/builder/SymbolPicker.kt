@@ -64,7 +64,7 @@ internal fun encodeMaterialGlyph(context: Context, glyph: MaterialGlyph): String
     val bitmap = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)
     Canvas(bitmap).drawText(glyph.glyph, 32f, 32f - (paint.ascent() + paint.descent()) / 2f, paint)
     return ByteArrayOutputStream().use {
-        if (bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) Base64.encodeToString(it.toByteArray(), Base64.NO_WRAP)
+        if (bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) Base64.encodeToString(markMaterialIcon(it.toByteArray()), Base64.NO_WRAP)
         else null
     }
 }
