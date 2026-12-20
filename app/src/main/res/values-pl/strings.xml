@@ -752,7 +752,8 @@
     <string name="template_next_bus_json" formatted="false">{\"kind\":\"brief\",\"key\":\"next_bus\",\"title\":\"%bus_line\",\"subtitle\":\"Najbliższy odjazd\",\"trailing_text\":\"%bus_minutes min\",\"emoji\":\"🚌\",\"shape\":\"wide\",\"page\":false}</string>
     <string name="template_laundry_json" formatted="false">{\"kind\":\"brief\",\"key\":\"laundry_done\",\"title\":\"Pranie gotowe\",\"subtitle\":\"Można rozwiesić\",\"emoji\":\"🧺\",\"shape\":\"wide\",\"exp_buttons\":[{\"label\":\"Gotowe\",\"id\":\"done\",\"actions\":\"remove\"}]}</string>
     <string name="review_audio_unavailable">Żeby wypróbować ten dodatek do odtwarzacza, połącz się z wersją Essentials, która go obsługuje.</string>
-    <string name="brief_shape_pair_hint">Jedna kwadratowa karta zajmuje cały wiersz. Aby zobaczyć dwa kwadraty obok siebie, dodaj dwie kwadratowe karty z różnymi ID.</string>
+    <string name="export_preview_tasker_values">Ustaw zmienne w zadaniu Taskera przed akcją dodatku. „Wyślij mimo to” wysyła ich nazwy, nie wartości.</string>
+    <string name="brief_shape_pair_hint">Essentials rozciąga pojedynczą kwadratową kartę. Dodaj drugą kwadratową kartę z innym ID. Jeśli nadal są szerokie, wybierz kwadrat dla dodatku w Essentials → Wyspa → Podsumowanie → Sekcje → Edytuj.</string>
     <string name="review_sample_value">Przykład</string>
     <string name="review_sample_warning">Podgląd używa przykładowych danych. Prawdziwe wartości zobaczysz po uruchomieniu zadania w Taskerze.</string>
     <string name="review_send_literal">Wyślij mimo to</string>

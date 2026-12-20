@@ -397,19 +397,22 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
             BuilderOptionGroup(content, builderState, rules, nested = false)
         } else if (shownCategories.add(category)) {
             val (title, icon) = when (category) {
-                BuilderOptionCategory.PILL -> R.string.builder_pill_options to "pill"
-                BuilderOptionCategory.BRIEF -> R.string.builder_brief_options to "card"
+                BuilderOptionCategory.PILL -> R.string.builder_pill_options to "item"
+                BuilderOptionCategory.BRIEF -> R.string.builder_brief_options to "brief"
                 BuilderOptionCategory.PANEL -> when (builderState.mode) {
-                    "brief" -> if (rules.surface) R.string.builder_brief_panel_options to "card"
-                        else R.string.builder_brief_custom_content to "card"
-                    "attach" -> R.string.inline_attachment_below_player_aa9133c0 to "music"
+                    "brief" -> if (rules.surface) R.string.builder_brief_panel_options to "brief"
+                        else R.string.builder_brief_custom_content to "brief"
+                    "attach" -> R.string.inline_attachment_below_player_aa9133c0 to "attach"
                     else -> R.string.builder_expanded_options to "peek"
                 }
             }
             key(builderState.mode, category) {
                 ExpandablePanel(stringResource(title), icon = icon, card = true) {
-                    groups.filter { builderOptionCategory(it.group.title) == category }.forEach {
-                        BuilderOptionGroup(it, builderState, rules, nested = true)
+                    val subgroups = groups.filter { builderOptionCategory(it.group.title) == category }
+                    Column(verticalArrangement = Arrangement.spacedBy(22.dp)) {
+                        subgroups.forEachIndexed { index, subgroup ->
+                            BuilderOptionGroup(subgroup, builderState, rules, nested = true, showDivider = index < subgroups.lastIndex)
+                        }
                     }
                 }
             }
@@ -431,7 +434,13 @@ private data class OptionGroupContent(
 )
 
 @Composable
-private fun BuilderOptionGroup(content: OptionGroupContent, builderState: BuilderState, rules: BuilderRules, nested: Boolean) {
+private fun BuilderOptionGroup(
+    content: OptionGroupContent,
+    builderState: BuilderState,
+    rules: BuilderRules,
+    nested: Boolean,
+    showDivider: Boolean = false,
+) {
     val (group, fields, guidance, advancedBriefTap) = content
     val title = when (group.title) {
         R.string.inline_general_4847f71b -> R.string.tasker_data
@@ -442,11 +451,21 @@ private fun BuilderOptionGroup(content: OptionGroupContent, builderState: Builde
     key(builderState.mode, group.title) {
         ExpandablePanel(
             stringResource(title),
-            icon = if (nested) null else when (group.title) {
-                R.string.builder_update_item -> "action"
+            icon = when (group.title) {
+                R.string.builder_update_item -> "refresh"
+                R.string.inline_pill_4b10a36b -> "appearance"
+                R.string.builder_pill_position_priority -> "shape"
+                R.string.inline_brief_tap_and_page_e1639034, R.string.builder_panel_gestures -> "tap"
+                R.string.builder_brief_page, R.string.builder_view_pages -> "page"
+                R.string.builder_view_input -> "input"
+                R.string.inline_buttons_b1d42693 -> "button"
+                R.string.builder_view_events -> "event"
+                R.string.inline_attachment_below_player_aa9133c0 -> "appearance"
                 else -> groupIcon(group)
             },
             card = !nested,
+            showDivider = showDivider,
+            nested = nested,
         ) {
             guidance.forEach { BuilderHint(it) }
             if (group.title == R.string.inline_pill_4b10a36b && fields.any { it.options == TONES }) {
@@ -454,7 +473,12 @@ private fun BuilderOptionGroup(content: OptionGroupContent, builderState: Builde
             }
             fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules, showFieldIcon = false) } }
             if (advancedBriefTap) {
-                ExpandablePanel(stringResource(R.string.inline_advanced_card_tap_actions_3978858d), showDivider = false) {
+                ExpandablePanel(
+                    stringResource(R.string.inline_advanced_card_tap_actions_3978858d),
+                    icon = "action",
+                    showDivider = false,
+                    nested = true,
+                ) {
                     ActionEditor(builderState.values["brief_tap"].orEmpty(), rules.actions("brief_tap")) { builderState.setField("brief_tap", it) }
                 }
             }
@@ -490,6 +514,12 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
             card = true,
         ) {
             ComponentPreview(builderState.mode, configuration, includeSurface = false, showCaption = false)
+            if (configuration.values.any { it.dynamic() }) {
+                BuilderHint(R.string.export_preview_tasker_values)
+            }
+            if (builderState.mode == "brief" && configuration.stringValue("shape") == "square") {
+                BuilderHint(R.string.brief_shape_pair_hint)
+            }
             if (builderState.mode in VIEW && rules.surface) {
                 Text(stringResource(R.string.inline_view_preview_29c42fe5), style = MaterialTheme.typography.labelLarge)
                 SurfaceBody(configuration.surfaceKey(builderState.mode), builderState.mode, configuration, info = IslandBridge.previewHostInfo) { gesture, actions, identifier, value ->

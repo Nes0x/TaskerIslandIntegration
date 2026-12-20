@@ -33,6 +33,7 @@ internal fun ExpandablePanel(
     icon: String? = null,
     card: Boolean = false,
     showDivider: Boolean = !card,
+    nested: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val context = LocalContext.current
@@ -40,7 +41,11 @@ internal fun ExpandablePanel(
     val panelModifier = if (card) {
         Modifier.clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainer)
     } else Modifier
-    val inset = if (card) 14.dp else 4.dp
+    val inset = when {
+        card -> 14.dp
+        nested -> 8.dp
+        else -> 4.dp
+    }
     Column(Modifier.fillMaxWidth().then(panelModifier)) {
         Row(
             Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = if (open) context.getString(R.string.inline_collapse_46838b30) else context.getString(R.string.inline_expand_a5bc43ba)) { open = !open }
@@ -48,16 +53,26 @@ internal fun ExpandablePanel(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (icon != null) {
-                if (icon in setOf("peek", "query", "event", "json", "action", "items")) {
-                    PluginIcon(icon, Modifier.size(22.dp))
+                val size = if (nested) 18.dp else 22.dp
+                if (icon in setOf("peek", "query", "event", "json", "action", "items", "page", "input", "button", "tap", "refresh")) {
+                    PluginIcon(icon, Modifier.size(size))
+                } else if (nested) {
+                    BuilderIcon(icon, Modifier.size(size))
                 } else BuilderIcon(icon)
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(if (nested) 10.dp else 12.dp))
             }
             Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
             Text(if (open) "−" else "+", Modifier.clearAndSetSemantics {}, color = MaterialTheme.colorScheme.primary)
         }
-        if (open) Column(Modifier.padding(start = inset, end = inset, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(if (card) 18.dp else 12.dp), content = content)
-        if (showDivider) HorizontalDivider()
+        if (open) Column(
+            Modifier.padding(start = inset, end = inset, top = if (nested) 6.dp else 0.dp, bottom = if (nested) 20.dp else 16.dp),
+            verticalArrangement = Arrangement.spacedBy(if (card || nested) 18.dp else 12.dp),
+            content = content,
+        )
+        if (showDivider) {
+            if (nested) HorizontalDivider(Modifier.padding(horizontal = inset), color = MaterialTheme.colorScheme.outlineVariant)
+            else HorizontalDivider()
+        }
     }
 }
 
