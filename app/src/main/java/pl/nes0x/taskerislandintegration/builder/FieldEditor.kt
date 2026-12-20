@@ -102,6 +102,12 @@ internal fun FieldEditor(
         }
         return
     }
+    if (field.key == "exp_image_b64") {
+        SymbolField(label, help, "", fieldValue, imageOnly = true) { _, image ->
+            builderState.setVisibleField(field.key, image)
+        }
+        return
+    }
     if (field.key in setOf("entries", "compact_cells", "exp_pages")) {
         FieldTitle(label, help, leadingIcon = leading)
         ObjectListEditor(field.key, fieldValue) { builderState.setField(field.key, it) }

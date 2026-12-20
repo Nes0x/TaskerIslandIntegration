@@ -46,6 +46,8 @@ W **Podglądzie** możesz wypróbować przyciski, wpisywanie tekstu i przechodze
 
 **Zmienne Taskera.** Przy opcjach wyboru dotknij **%**, a przy przełączniku wybierz **⋮ → Zmienna Taskera**. Pod polem zobaczysz, jakie wartości możesz ustawić. Na przykład w polu **Kształt karty** wpisz `%ksztalt`. W Taskerze przed akcją wtyczki dodaj akcję **Variable Set**. W polu **Name** wpisz `%ksztalt`, a w polu **To** wpisz `square` lub `wide`. Dla przełączników użyj `true` albo `false`.
 
+Ikonę lub obraz w panelu możesz wybrać z pliku, dodać z linku HTTPS albo pobrać ze zmiennej Taskera z obrazem w Base64. Aplikacja nie tworzy osobnego pliku w Pobranych.
+
 W **Uwagach** znajdziesz rzeczy do poprawy, ograniczenia, wskazówki i ostatnie wyniki. Dotknij krótkiego komunikatu u góry, żeby zobaczyć szczegóły.
 
 **Nic nie widać na wyspie?** Otwórz w aplikacji **Nie widzisz elementu?** i sprawdź wskazane ustawienia Essentials. **Wysłano** nie oznacza, że element został wyświetlony. [Co oznaczają komunikaty (EN)](DOCS.md#delivery-and-sdk-limits)

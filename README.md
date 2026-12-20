@@ -46,6 +46,8 @@ Prefer a ready-made example? Choose **Start with a template → Phone battery**.
 
 **Tasker variables.** Tap **%** for a choice or use **⋮ → Tasker variable** for a switch. The hint shows the values Tasker accepts. For example, enter `%shape` under **Card shape**. Before the plugin action, use **Variable Set** in Tasker with **Name** `%shape` and **To** `square` or `wide`. For switches, use `true` or `false`.
 
+For an icon or panel image, choose an image file, use a direct HTTPS link, or provide a Tasker variable containing the image as Base64. The app does not create a separate downloaded file.
+
 **Feedback** groups what needs fixing, what might not work, tips and recent results. Tap a short message at the top to open the full details.
 
 **Nothing on the Island?** Open **Can't see the item?** in the app to check the Essentials settings. **Sent** doesn't mean Essentials displayed the item. [What the status means](DOCS.md#delivery-and-sdk-limits)

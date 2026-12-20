@@ -111,6 +111,9 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
                             }
                         }
                     }
+                    key == "exp_image_b64" -> SymbolField(label, help, "", value, imageOnly = true) { _, image ->
+                        updateField(image)
+                    }
                     key in BuilderJson.lists -> {
                         FieldTitle(label, help)
                         ObjectListEditor(key, value, rules, ::updateField)

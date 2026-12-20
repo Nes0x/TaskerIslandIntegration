@@ -77,16 +77,17 @@ internal fun SymbolField(
     help: String,
     emoji: String,
     image: String?,
+    imageOnly: Boolean = false,
     onChange: (emoji: String, image: String) -> Unit,
 ) {
     var open by rememberSaveable { mutableStateOf(false) }
-    val supportsMaterial = image != null
+    val supportsMaterial = image != null && !imageOnly
     val bitmap = remember(image) { image?.let { decodeEmbeddedImage(it, 64)?.asImageBitmap() } }
     val shownEmoji = emoji.takeIf { image.isNullOrEmpty() && it.isNotBlank() && !it.dynamic() }
     val current = when {
         shownEmoji != null -> shownEmoji
         image?.dynamic() == true || emoji.dynamic() -> stringResource(R.string.inline_tasker_variable_69a258e5)
-        bitmap != null -> stringResource(R.string.symbol_selected_icon)
+        bitmap != null -> stringResource(if (imageOnly) R.string.image_source_selected else R.string.symbol_selected_icon)
         else -> null
     }
     Surface(
@@ -122,6 +123,7 @@ internal fun SymbolField(
         SymbolCatalogDialog(
             label = label,
             supportsMaterial = supportsMaterial,
+            imageOnly = imageOnly,
             currentEmoji = emoji,
             currentImage = image.orEmpty(),
             canClear = emoji.isNotEmpty() || !image.isNullOrEmpty(),
@@ -139,6 +141,7 @@ internal fun SymbolField(
 private fun SymbolCatalogDialog(
     label: String,
     supportsMaterial: Boolean,
+    imageOnly: Boolean,
     currentEmoji: String,
     currentImage: String,
     canClear: Boolean,
@@ -153,11 +156,8 @@ private fun SymbolCatalogDialog(
     var query by rememberSaveable { mutableStateOf("") }
     var custom by rememberSaveable { mutableStateOf(currentEmoji) }
     var source by rememberSaveable {
-        mutableStateOf(if (ownImage.isNotBlank()) CustomSymbolSource.IMAGE else CustomSymbolSource.TEXT)
+        mutableStateOf(if (imageOnly || ownImage.isNotBlank()) CustomSymbolSource.IMAGE else CustomSymbolSource.TEXT)
     }
-    // A pasted image can be large: do not put the unfinished text in Android's saved-state bundle.
-    var customImage by remember { mutableStateOf(ownImage) }
-    var invalidImage by remember { mutableStateOf(false) }
     val catalog = remember(context, supportsMaterial) { if (supportsMaterial) loadMaterialCatalog(context) else emptyList() }
     val glyphs = remember(catalog, query) { findMaterialGlyphs(catalog, query) }
     val font = remember { FontFamily(Font(R.font.material_icons_round)) }
@@ -245,30 +245,9 @@ private fun SymbolCatalogDialog(
                                 Text(stringResource(R.string.symbol_apply))
                             }
                         } else {
-                            val tooLarge = customImage.exceedsEmbeddedImageLimit()
-                            OutlinedTextField(
-                                customImage, { customImage = it; invalidImage = false },
-                                label = { Text(stringResource(R.string.symbol_image_value)) },
-                                isError = tooLarge || invalidImage,
-                                supportingText = {
-                                    Text(stringResource(when {
-                                        tooLarge -> R.string.image_size_field_warning
-                                        invalidImage -> R.string.symbol_image_invalid
-                                        else -> R.string.symbol_image_help
-                                    }))
-                                },
-                                minLines = 2,
-                                maxLines = 3,
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                            Button(
-                                enabled = customImage.isNotBlank() && !tooLarge,
-                                onClick = {
-                                    val image = customImage.trim()
-                                    if (image.dynamic() || decodeEmbeddedImage(image, 64) != null) onChoose("", image)
-                                    else invalidImage = true
-                                },
-                            ) { Text(stringResource(R.string.symbol_apply)) }
+                            ImageSourceEditor(ownImage, maxSide = if (imageOnly) 512 else 96) {
+                                onChoose("", it)
+                            }
                         }
                     }
                 }

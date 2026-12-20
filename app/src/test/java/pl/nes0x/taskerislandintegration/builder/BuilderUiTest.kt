@@ -111,6 +111,11 @@ class BuilderUiTest {
         click(ui.activity.getString(R.string.inline_right_side_emoji_icon_5a0b52f8))
         ui.onNodeWithText("Custom").performClick()
         click("Image")
+        ui.onNodeWithText("Choose image file").assertExists()
+        click("From the web")
+        ui.onNodeWithText("Direct image link").assertExists()
+        ui.onNodeWithText("Search the web").assertExists()
+        click("From a Tasker variable")
         ui.onNodeWithText("Base64 image or variable").performTextInput("%right_icon")
         click("Use")
         click(ui.activity.getString(R.string.inline_right_side_emoji_icon_5a0b52f8))
@@ -119,6 +124,25 @@ class BuilderUiTest {
         ui.onNodeWithText("Export").performClick()
         click("Show JSON")
         ui.onNodeWithText("\"trailing_icon_b64\": \"%right_icon\"", substring = true).assertExists()
+    }
+
+    @Test fun expandedPanelImageSharesThePickerAndUsesTheExistingTaskerField() {
+        ui.onNodeWithText("Next: options").performClick()
+        click("Page shown when opening the card")
+        click("View content")
+        click("Panel image")
+        ui.onNodeWithText("Choose image file").assertExists()
+        click("From the web")
+        ui.onNodeWithText("Direct image link").performTextInput("http://example.com/photo.jpg")
+        click("Use image from link")
+        ui.onNodeWithText("Use a direct HTTPS image link.").assertExists()
+        click("From a Tasker variable")
+        ui.onNodeWithText("Base64 image or variable").performTextInput("%panel_photo")
+        click("Use")
+        ui.onNode(hasStateDescription("Tasker variable")).assertExists()
+        ui.onNodeWithText("Export").performClick()
+        click("Show JSON")
+        ui.onNodeWithText("\"exp_image_b64\": \"%panel_photo\"", substring = true).assertExists()
     }
 
     @Test fun templateCategoriesSeparateProfilesFromFormExamples() {
