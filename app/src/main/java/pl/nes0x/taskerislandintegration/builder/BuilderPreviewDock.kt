@@ -58,7 +58,7 @@ internal fun BuilderPreviewRow(
                 overflow = TextOverflow.Ellipsis,
             )
             if (showThumbnail) {
-                Box(Modifier.weight(1f, fill = false).widthIn(max = 92.dp).heightIn(max = 47.dp).clip(MaterialTheme.shapes.small)) {
+                Box(Modifier.weight(1f, fill = false).widthIn(max = 320.dp).heightIn(max = 47.dp).clip(MaterialTheme.shapes.small)) {
                     ComponentPreview(mode, configuration, includeSurface = false, showCaption = false, compact = true)
                 }
             }

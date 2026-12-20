@@ -12,6 +12,8 @@ Use Material 3 and test dynamic color, dark mode, accessible labels, scalable te
 
 ## UI defaults
 
+Use the shared swipe detector after child controls have handled their pointer events. Verify the app boundaries separately from Tasker editors, where swipes stay within the form. Keep the draft first in both preview sizes and measure saved pills before placement. Check the feedback icon and count with increased font size.
+
 [English screenshots](../README.md#screenshots) · [Polish screenshots](../README.pl.md#zrzuty-ekranu). Use the app's Settings, template menu and Basics, Options and Export screens as references. Match the same Jetpack Compose Material 3 components in the app and the Tasker editor.
 
 - **Layout:** Reuse [the shared builder](../app/src/main/java/pl/nes0x/taskerislandintegration/builder/Builder.kt) and [field editors](../app/src/main/java/pl/nes0x/taskerislandintegration/builder/FieldEditor.kt). Group related controls in rounded surfaces, with more space between groups than within a group. Keep basic choices visible and fold advanced options into labeled sections. Match icon fields to other outlined text fields. Use short status text and put optional help beside its control; keep required warnings and confirmations visible.

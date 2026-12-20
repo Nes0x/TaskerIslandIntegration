@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Swipe through the app and builder, including settings sections.
+- See active pills alongside the draft when space permits. Expand the pinned preview to interact with the card.
+- Open feedback from a compact icon showing the message count.
+
 ## 1.5.1
 
 ### Improvements

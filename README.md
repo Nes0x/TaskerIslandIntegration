@@ -48,7 +48,9 @@ Expand the preview bar to try buttons, text input and page navigation without se
 
 For an icon or panel image, choose an image file, use a direct HTTPS link, or provide a Tasker variable containing the image as Base64. The app does not create a separate downloaded file.
 
-**Feedback** groups what needs fixing, what might not work, tips and recent results. Tap a short message at the top to open the full details.
+Swipe left from the Island to open the builder. Swipe between steps or continue past Export to Settings. Swipe right to go back. The pinned preview shows other active pills when they fit.
+
+The **Feedback** icon shows the message count and groups what needs fixing, what might not work, tips and recent results. Tap a short message at the top to open the full details.
 
 **Nothing on the Island?** Open **Can't see the item?** in the app to check the Essentials settings. **Sent** doesn't mean Essentials displayed the item. [What the status means](DOCS.md#delivery-and-sdk-limits)
 

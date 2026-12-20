@@ -1,6 +1,10 @@
 package pl.nes0x.taskerislandintegration
 
 import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.animation.animateContentSize
+import com.sameerasw.island.sdk.IslandItemPayload
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -59,18 +63,7 @@ internal fun ComponentPreview(
                             color = Color.Black,
                             contentColor = Color.White,
                         ) {
-                            Row(Modifier.padding(horizontal = if (compact) 8.dp else 16.dp, vertical = 6.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            ) {
-                                item.compact.forEach { cell ->
-                                    PreviewBitmap(cell.iconId?.let(assets::get), cell.tone, size = if (compact) 18.dp else 24.dp)
-                                    cell.text?.let {
-                                        if (compact) Text(it, Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                        else Text(it)
-                                    }
-                                }
-                            }
+                            PreviewStrip(configuration, item, assets)
                         }
                     }
                     val distinctLineIcon = line?.iconId?.let(assets::get) != null &&
@@ -86,11 +79,11 @@ internal fun ComponentPreview(
                         if (!compact) Text(stringResource(R.string.line_preview_label), style = MaterialTheme.typography.labelSmall)
                         Surface(shape = MaterialTheme.shapes.extraLarge, color = Color.Black, contentColor = Color.White) {
                             Row(
-                                Modifier.padding(horizontal = if (compact) 8.dp else 16.dp, vertical = 6.dp),
+                                Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
-                                PreviewBitmap(line.iconId?.let(assets::get), line.tone, size = if (compact) 18.dp else 24.dp)
+                                PreviewBitmap(line.iconId?.let(assets::get), line.tone, size = 20.dp)
                                 if (line.start.isNotBlank()) Text(
                                     line.start, Modifier.weight(1f, fill = false),
                                     maxLines = if (compact) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis,
@@ -183,7 +176,7 @@ internal fun BriefCardPreview(configuration: IslandConfiguration, compact: Boole
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                PreviewBitmap(card.iconId?.let(assets::get), card.tone, size = if (compact) 18.dp else 24.dp)
+                PreviewBitmap(card.iconId?.let(assets::get), card.tone, size = 20.dp)
                 val hasSubtitle = !card.subtitle.isNullOrBlank() && !compact
                 BriefPreviewTitle(card.title, Modifier.weight(1f, fill = !hasSubtitle))
                 if (!compact) {
@@ -218,4 +211,58 @@ private fun BriefPreviewSubtitle(text: String, modifier: Modifier = Modifier, ma
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
     )
+}
+
+
+/** Measure the draft first. A saved pill joins the strip only when its whole row fits. */
+@Composable
+private fun PreviewStrip(configuration: IslandConfiguration, draft: IslandItemPayload, assets: Map<String, android.graphics.Bitmap>) {
+    val context = LocalContext.current
+    val siblings = remember(IslandBridge.version, configuration["key"]) {
+        val now = System.currentTimeMillis()
+        IslandStore.load(context, "item").asSequence()
+            .filter { it["key"] != configuration["key"] && IslandEntries.isLive(it, now) }
+            .take(5).map { fields ->
+                val icons = mutableMapOf<String, android.graphics.Bitmap>()
+                HostPayloadFactory.item(fields, icons) to icons
+            }.filter { it.first.compactVisible && it.first.compact.any { cell -> !cell.soloOnly } }
+            .sortedByDescending { it.first.priority }.toList()
+    }
+    Layout(modifier = Modifier.animateContentSize().padding(horizontal = 10.dp, vertical = 6.dp), content = {
+        PreviewCells(draft, assets, false)
+        siblings.forEach { (item, icons) -> PreviewCells(item, icons, true) }
+    }) { children, constraints ->
+        val gap = 10.dp.roundToPx()
+        val first = children.first().measure(constraints.copy(minWidth = 0))
+        val visible = mutableListOf(first)
+        var width = first.width
+        for (child in children.drop(1)) {
+            val next = child.measure(constraints.copy(minWidth = 0, maxWidth = androidx.compose.ui.unit.Constraints.Infinity))
+            if (width + gap + next.width > constraints.maxWidth) continue
+            visible += next
+            width += gap + next.width
+        }
+        val height = visible.maxOf { it.height }
+        layout(width, height) {
+            var x = 0
+            visible.forEach {
+                it.placeRelative(x, (height - it.height) / 2)
+                x += it.width + gap
+            }
+        }
+    }
+}
+
+@Composable
+private fun PreviewCells(item: IslandItemPayload, assets: Map<String, android.graphics.Bitmap>, sibling: Boolean) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        item.compact.forEach { cell ->
+            if (sibling && cell.soloOnly) return@forEach
+            PreviewBitmap(cell.iconId?.let(assets::get), cell.tone, size = 20.dp)
+            cell.text?.let {
+                Text(it, if (sibling) Modifier else Modifier.weight(1f, fill = false),
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    }
 }
