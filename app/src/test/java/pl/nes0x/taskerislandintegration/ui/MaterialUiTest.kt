@@ -11,6 +11,9 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -31,6 +34,21 @@ import org.robolectric.annotation.GraphicsMode
 class MaterialUiTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<MainActivity>()
+
+    @Test
+    @Config(qualifiers = "pl-w320dp-h568dp-night")
+    fun floatingNavigationKeepsLabelsAndSelectionOnASmallScreen() {
+        val bar = composeRule.onNodeWithTag("main_navigation")
+        fun tab(label: String) = composeRule.onNode(hasText(label) and hasAnyAncestor(hasTestTag("main_navigation")))
+        bar.assertIsDisplayed()
+        tab("Wyspa").assertIsSelected()
+        tab("Ustawienia").performClick().assertIsSelected()
+        tab("Kreator").performClick()
+        bar.assertDoesNotExist()
+        composeRule.onNodeWithText("Wróć do wyspy").performClick()
+        bar.assertIsDisplayed()
+        tab("Wyspa").assertIsSelected()
+    }
 
     @Test
     fun settingsShowOnlyTheSelectedCategory() {
