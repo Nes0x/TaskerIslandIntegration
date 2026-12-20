@@ -361,7 +361,7 @@ class BuilderUiTest {
             .assertIsDisplayed().getUnclippedBoundsInRoot()
         val line = ui.onNodeWithTag("builder_preview_line", useUnmergedTree = true)
             .assertIsDisplayed().getUnclippedBoundsInRoot()
-        assertTrue(pill.width > pill.height)
+        assertTrue(pill.right - pill.left > pill.bottom - pill.top)
         assertTrue(pill.right < line.left)
 
         ui.onNodeWithTag("builder_inline_preview").performClick()

@@ -42,12 +42,12 @@ class BuilderNavigationTest {
     @Test fun blankPillStaysLandscapeInBothPreviewSizes() {
         val pill = ui.onNodeWithTag("builder_preview_pill", useUnmergedTree = true)
         val compact = pill.assertIsDisplayed().getUnclippedBoundsInRoot()
-        assertTrue(compact.width > compact.height)
+        assertTrue(compact.right - compact.left > compact.bottom - compact.top)
 
         ui.onNodeWithTag("builder_inline_preview").performClick()
         val expanded = pill.assertIsDisplayed().getUnclippedBoundsInRoot()
-        assertEquals(compact.width, expanded.width)
-        assertEquals(compact.height, expanded.height)
+        assertEquals(compact.right - compact.left, expanded.right - expanded.left)
+        assertEquals(compact.bottom - compact.top, expanded.bottom - expanded.top)
     }
 
     @Test fun previewStaysPinnedWhileTheFormScrollsAndExpansionPersistsAcrossSteps() {
