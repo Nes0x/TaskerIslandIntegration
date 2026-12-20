@@ -360,7 +360,9 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
     if (switches.isNotEmpty()) BuilderGroupSurface {
         Text(stringResource(R.string.builder_visibility_section), style = MaterialTheme.typography.titleSmall)
         switches.forEach { field ->
-            if (rules.visibleInForm(field)) {
+            // Expansion suppresses peek in the payload, not the choice in the editor.
+            val canChooseLine = field == "peek" && !draft.isDisabled("line_visible")
+            if (canChooseLine || rules.visibleInForm(field)) {
                 key(field) { FieldEditor(rules.fields.getValue(field), builderState, rules, showFieldIcon = false) }
             }
         }
