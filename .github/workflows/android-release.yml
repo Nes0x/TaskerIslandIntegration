@@ -64,9 +64,12 @@ jobs:
       contents: read
 
   compatibility:
-    needs: pr-scope
+    needs: [pr-scope, security]
     if: github.event_name == 'pull_request' && needs.pr-scope.outputs.compatibility == 'true'
     uses: ./.github/workflows/compatibility.yml
+    with:
+      tasker_wrapper_validated: true
+      pinned_sdk_ci_required: ${{ needs.pr-scope.outputs.android == 'true' }}
     permissions:
       contents: read
 
@@ -104,10 +107,10 @@ jobs:
           PYTHON
 
   plan:
-    needs: pr-scope
+    needs: [pr-scope, security]
     if: >-
       always() && !cancelled() && github.repository == 'Nes0x/TaskerIslandIntegration' &&
-      ((github.event_name == 'pull_request' && needs.pr-scope.result == 'success' && needs.pr-scope.outputs.android == 'true') ||
+      ((github.event_name == 'pull_request' && needs.pr-scope.result == 'success' && needs.security.result == 'success' && needs.pr-scope.outputs.android == 'true') ||
        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -135,9 +138,9 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Validate project and release tooling
+      - name: Verify the Gradle wrapper
         if: github.event_name == 'workflow_dispatch'
-        run: bash scripts/verify.sh static
+        uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - name: Plan version and tested APK reuse
         id: candidate
         env:
@@ -145,6 +148,10 @@ jobs:
           MODE: ${{ inputs.release_mode || 'build' }}
           VERSION_CODE: ${{ vars.VERSION_CODE }}
         run: python3 .github/scripts/release_candidate.py
+      - name: Validate project and release tooling
+        # The candidate is selected only from a green full PR or main CI run.
+        if: github.event_name == 'workflow_dispatch' && steps.candidate.outputs.artifact == ''
+        run: bash scripts/verify.sh static
 
   release:
     needs: plan
@@ -201,10 +208,6 @@ jobs:
           java-version: '21'
           problem-matcher: true
 
-      - &wrapper
-        name: Verify the Gradle wrapper
-        uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-
       - &gradle
         name: Cache Gradle dependencies
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
@@ -235,12 +238,15 @@ jobs:
           VERSION_CODE: ${{ needs.plan.outputs.code }}
         run: python3 scripts/ci_gradle.py bash ./gradlew --no-daemon --build-cache -PessentialsDir=../essentials :app:assembleRelease
 
-      - name: Identify the source tree tested by the PR
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+      - name: Identify the built source tree
+        if: >-
+          needs.plan.outputs.artifact == '' &&
+          ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+           (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
         id: tree
         run: echo "sha=$(git -C project rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
 
-      - name: Upload reusable PR APK
+      - name: Upload reusable unsigned APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.tree.outputs.sha != ''
         with:
@@ -317,7 +323,6 @@ jobs:
       - *verify-sdk
 
       - *java
-      - *wrapper
       - *gradle
       - *android
 

@@ -55,23 +55,11 @@ def check_version(tasker, mode, version, code, tags):
             raise ValueError(f"Android version code must be at least {minimum} after {tag}.")
 
 
-def candidate(repo, parents, tree, code, minimum, request=api):
-    if len(parents) != 2:
-        return None
-    workflow = "android-release.yml" if repo == "Nes0x/TaskerIslandIntegration" else "fork-release.yml"
-    head = parents[1]
-    runs = request(f"actions/workflows/{workflow}/runs?event=pull_request&head_sha={head}")["workflow_runs"]
-    if not runs:
-        return None
-    run = max(runs, key=lambda r: r["run_number"])
-    if (run["event"] != "pull_request" or run["head_sha"] != head
-            or (run.get("head_repository") or {}).get("full_name") != repo
-            or run["conclusion"] != "success" or run["run_number"] <= minimum):
-        return None
+def verified_artifact(run, tree, code, required, request):
     base = f"actions/runs/{run['id']}"
     jobs = request(base + "/jobs")["jobs"]
     passed = {job["name"] for job in jobs if job["conclusion"] == "success"}
-    if not {"release", "debug", "emulator"} <= passed:
+    if not required <= passed:
         return None
     name = f"verified-apk-{tree}-{code}"
     artifacts = request(base + "/artifacts")["artifacts"]
@@ -83,6 +71,45 @@ def candidate(repo, parents, tree, code, minimum, request=api):
     if not re.fullmatch(r"sha256:[a-f0-9]{64}", digest):
         return None
     return run["run_number"], artifact["id"], digest[7:]
+
+
+def eligible(run, repo, event, head, minimum):
+    return (run["event"] == event and run["head_sha"] == head
+            and (run.get("head_repository") or {}).get("full_name") == repo
+            and run["conclusion"] == "success" and run["run_number"] > minimum)
+
+
+def candidate(repo, parents, tree, code, minimum, request=api):
+    if len(parents) != 2:
+        return None
+    tasker = repo == "Nes0x/TaskerIslandIntegration"
+    workflow = "android-release.yml" if tasker else "fork-release.yml"
+    head = parents[1]
+    runs = request(f"actions/workflows/{workflow}/runs?event=pull_request&head_sha={head}")["workflow_runs"]
+    if not runs:
+        return None
+    run = max(runs, key=lambda r: r["run_number"])
+    if not eligible(run, repo, "pull_request", head, minimum):
+        return None
+    required = {"release", "debug", "emulator"}
+    if tasker:
+        required.add("PR CI gate")
+    return verified_artifact(run, tree, code, required, request)
+
+
+def main_candidate(repo, head, tree, code, minimum, request=api):
+    # A previous Build on the exact trusted main commit may have done the full
+    # fallback build. It is not reusable if it only repackaged another run.
+    endpoint = "actions/workflows/android-release.yml/runs"
+    runs = request(f"{endpoint}?branch=main&event=workflow_dispatch&status=success&head_sha={head}")["workflow_runs"]
+    for run in sorted(runs, key=lambda item: item["run_number"], reverse=True):
+        if (eligible(run, repo, "workflow_dispatch", head, minimum)
+                and run.get("head_branch") == "main"
+                and (run.get("display_title") or "").startswith("Android · build · ")):
+            result = verified_artifact(run, tree, code, {"plan", "release", "debug", "emulator"}, request)
+            if result:
+                return result
+    return None
 
 
 def main():
@@ -99,12 +126,17 @@ def main():
         if outputs["number"] <= minimum:
             raise ValueError("Use a new workflow run to advance the build number.")
         parents = git("show", "-s", "--format=%P", "HEAD").split()
-        result = candidate(repo, parents, git("rev-parse", "HEAD^{tree}"), code, minimum)
+        tree = git("rev-parse", "HEAD^{tree}")
+        result = candidate(repo, parents, tree, code, minimum)
+        source = "PR"
+        if not result and tasker:
+            result = main_candidate(repo, os.environ["GITHUB_SHA"], tree, code, minimum)
+            source = "main"
         if result:
             outputs.update(zip(("number", "artifact", "digest"), result))
-            print(f"Reusing tested PR build {result[0]}.")
+            print(f"Reusing tested {source} build {result[0]}.")
         else:
-            print("No matching verified PR artifact. Build and test main.")
+            print("No matching verified APK. Build and test main.")
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:
         for key, value in outputs.items():
             print(f"{key}={value}", file=out)

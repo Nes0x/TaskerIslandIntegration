@@ -14,6 +14,14 @@ on:
         description: Companion branch, tag or SHA to test
         type: string
         default: main
+      tasker_wrapper_validated:
+        description: The calling workflow already verified its Tasker wrapper on the exact checkout
+        type: boolean
+        default: false
+      pinned_sdk_ci_required:
+        description: The calling workflow requires a full build and tests with the pinned SDK
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -36,11 +44,32 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Nes0x/essentials
-          ref: ${{ inputs.companion_ref || (github.event_name == 'pull_request' && steps.sdk-pin.outputs.revision) || 'main' }}
+          ref: ${{ inputs.companion_ref || 'main' }}
           path: essentials
           persist-credentials: false
 
+      - name: Record both revisions
+        run: |
+          echo "Essentials: $(git -C essentials rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          echo "TaskerIslandIntegration: $(git -C TaskerIslandIntegration rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Check whether PR CI already tests the same SDK inputs
+        if: github.event_name == 'pull_request' && inputs.pinned_sdk_ci_required
+        id: sdk-check
+        env:
+          PINNED_SDK: ${{ steps.sdk-pin.outputs.revision }}
+        run: |
+          set -euo pipefail
+          if [[ "$(git -C essentials rev-parse HEAD)" != "$PINNED_SDK" ]]; then
+            git -C essentials fetch --no-tags --depth=1 origin "$PINNED_SDK"
+          fi
+          same=$(python3 TaskerIslandIntegration/scripts/sdk_ci_inputs.py essentials "$PINNED_SDK")
+          echo "same=$same" >> "$GITHUB_OUTPUT"
+          if [[ "$same" == true ]]; then
+            echo "Both SDKs have the same build inputs; the pinned Android CI covers them." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Set up Java 21
+        if: steps.sdk-check.outputs.same != 'true'
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
@@ -48,9 +77,11 @@ jobs:
           problem-matcher: true
 
       - name: Verify the Gradle wrapper
+        if: steps.sdk-check.outputs.same != 'true' && !inputs.tasker_wrapper_validated
         uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - name: Cache Gradle dependencies
+        if: steps.sdk-check.outputs.same != 'true'
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           cache-cleanup: never
@@ -59,6 +90,7 @@ jobs:
 
 
       - name: Install Android SDK Platform 37.1
+        if: steps.sdk-check.outputs.same != 'true'
         shell: bash
         run: |
           cli=$(mktemp -d)
@@ -72,11 +104,8 @@ jobs:
           printf 'y\n' | "$cli/cmdline-tools/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
             'platforms;android-37.1' 'build-tools;36.0.0' 'platform-tools'
 
-      - name: Record both revisions
-        run: |
-          echo "Essentials: $(git -C essentials rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
-          echo "TaskerIslandIntegration: $(git -C TaskerIslandIntegration rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - name: Restore Robolectric Android runtime cache
+        if: steps.sdk-check.outputs.same != 'true'
         id: robolectric-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -86,6 +115,7 @@ jobs:
             robolectric-v1-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Test Tasker with Essentials
+        if: steps.sdk-check.outputs.same != 'true'
         working-directory: TaskerIslandIntegration
         env:
           JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2 -Dmaven.repo.local=${{ runner.temp }}/robolectric-maven
@@ -95,19 +125,19 @@ jobs:
 
       - name: Save Robolectric Android runtime cache
         # Internal PR caches are isolated by GitHub to the pull request merge ref.
-        if: success() && (github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) && steps.robolectric-cache.outputs.cache-hit != 'true'
+        if: success() && steps.sdk-check.outputs.same != 'true' && (github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) && steps.robolectric-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/robolectric-maven/org/robolectric
           key: ${{ steps.robolectric-cache.outputs.cache-primary-key }}
 
       - name: Summarize unit tests
-        if: always()
+        if: always() && steps.sdk-check.outputs.same != 'true'
         working-directory: TaskerIslandIntegration
         run: python3 scripts/summarize_tests.py
 
       - name: Upload compatibility test reports
-        if: always()
+        if: always() && steps.sdk-check.outputs.same != 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android-compatibility-test-reports-0

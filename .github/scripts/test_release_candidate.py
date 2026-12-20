@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from release_candidate import candidate, check_version, version_inputs
+from release_candidate import candidate, check_version, main_candidate, version_inputs
 
 
 class ReleaseCandidateTest(unittest.TestCase):
@@ -32,6 +32,8 @@ class ReleaseCandidateTest(unittest.TestCase):
     def test_tasker_version_input(self):
         self.repo = self.run["head_repository"]["full_name"] = "Nes0x/TaskerIslandIntegration"
         self.artifact["name"] = "verified-apk-tree-3"
+        self.assertIsNone(self.select(code=3))
+        self.jobs.append(dict(name="PR CI gate", conclusion="success"))
         self.assertEqual(self.select(code=3), (12, 67, "a"*64))
         self.assertIsNone(self.select(code=4))
 
@@ -48,6 +50,29 @@ class ReleaseCandidateTest(unittest.TestCase):
             job["conclusion"] = "skipped"
             self.assertIsNone(self.select())
             job["conclusion"] = "success"
+
+    def test_only_a_green_build_on_the_exact_main_revision_is_reused(self):
+        self.repo = "Nes0x/TaskerIslandIntegration"
+        self.run.update(event="workflow_dispatch", head_sha="main-sha", head_branch="main",
+                        display_title="Android · build · run 12 · main",
+                        head_repository=dict(full_name=self.repo))
+        self.jobs.append(dict(name="plan", conclusion="success"))
+
+        def select():
+            return main_candidate(self.repo, "main-sha", "tree", 82, 11, self.request)
+
+        self.assertEqual(select(), (12, 67, "a"*64))
+        for key, invalid in (("head_sha", "old"), ("head_branch", "other"),
+                             ("display_title", "Android · stable · main"),
+                             ("head_repository", dict(full_name="another/fork")),
+                             ("conclusion", "failure"), ("event", "pull_request")):
+            with self.subTest(key=key):
+                previous = self.run[key]
+                self.run[key] = invalid
+                self.assertIsNone(select())
+                self.run[key] = previous
+        self.jobs[1]["conclusion"] = "skipped"
+        self.assertIsNone(select())
 
     def test_invalid_artifact(self):
         self.artifact["expired"] = True

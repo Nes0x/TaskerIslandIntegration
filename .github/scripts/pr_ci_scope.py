@@ -5,8 +5,8 @@ import re
 import subprocess
 
 
-ANDROID_PATHS = ["app/**", "gradle/**", "*.gradle.kts", "gradle.properties", "gradlew*", "scripts/ci_gradle.py", "scripts/test_emulator.sh", "scripts/summarize_tests.py", "scripts/release_notes.py", ".github/scripts/release_candidate.py", ".github/workflows/android-release.yml", "config/essentials-sdk.toml", "scripts/sdk_revision.py", "scripts/sync_essentials.py"]
-COMPATIBILITY_PATHS = ["app/**", "!app/src/main/assets/licenses/**", "config/essentials-sdk.toml", "gradle/**", "*.gradle.kts", "gradle.properties", "gradlew*", "scripts/ci_gradle.py", "scripts/test_ci_gradle.py", ".github/workflows/compatibility.yml"]
+ANDROID_PATHS = ["app/**", "gradle/**", "*.gradle.kts", "gradle.properties", "gradlew*", "scripts/ci_gradle.py", "scripts/test_emulator.sh", "scripts/summarize_tests.py", "scripts/release_notes.py", ".github/scripts/release_candidate.py", ".github/workflows/android-release.yml", "config/essentials-sdk.toml", "scripts/sdk_revision.py", "scripts/sync_essentials.py", "scripts/sdk_ci_inputs.py"]
+COMPATIBILITY_PATHS = ["app/**", "!app/src/main/assets/licenses/**", "config/essentials-sdk.toml", "gradle/**", "*.gradle.kts", "gradle.properties", "gradlew*", "scripts/ci_gradle.py", "scripts/test_ci_gradle.py", "scripts/sdk_ci_inputs.py", ".github/workflows/compatibility.yml", ".github/workflows/android-release.yml"]
 
 
 def matches(path, patterns):
