@@ -4,7 +4,11 @@ import pl.nes0x.taskerislandintergration.MainActivity
 
 import android.content.ClipboardManager
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasStateDescription
@@ -91,13 +95,13 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
         composeRule.onNodeWithText("Opcje").performClick()
         composeRule.onNodeWithText("Ustawienia widoku rozwiniętego").assertDoesNotExist()
-        composeRule.onNodeWithText("Widok rozwinięty").performClick()
+        composeRule.onNodeWithText("Widok rozwinięty").performScrollTo().performClick()
 
         val line = composeRule.onNodeWithText("Pokaż linię po wysłaniu")
         val expand = composeRule.onNodeWithText("Rozwiń po wysłaniu")
         line.performScrollTo().performClick().assertIsOn()
         expand.performScrollTo().performClick().assertIsOn()
-        line.assertIsOff().performClick().assertIsOn()
+        line.assertIsOff().performScrollTo().performClick().assertIsOn()
         expand.assertIsOff()
 
         composeRule.onNodeWithText("Przyciski").assertDoesNotExist()
@@ -121,8 +125,9 @@ class MaterialUiTest {
     @Test
     fun commandBackSkipsOptions() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
-        composeRule.onNodeWithText("Pigułka").performClick()
+        composeRule.onNodeWithText("Pigułka").performScrollTo().performClick()
         composeRule.onNodeWithText("Polecenie").performClick()
+        composeRule.onNodeWithTag("builder_inline_preview").assertDoesNotExist()
         composeRule.onNodeWithText("Eksport").performClick()
         composeRule.onNode(hasStateDescription("Krok 2 z 2 · Eksport")).assertExists()
         composeRule.runOnIdle { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
@@ -151,6 +156,7 @@ class MaterialUiTest {
     @Test
     fun reviewStepProvidesLiveTestAfterGuidedSetup() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
+        composeRule.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
         composeRule.onNode(hasStateDescription("Krok 1 z 3 · Podstawy")).assertExists()
         composeRule.onNodeWithText("Wyślij aktualny element na wyspę").assertDoesNotExist()
         composeRule.onNodeWithText("Dalej: opcje").performClick()
@@ -168,7 +174,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Szablony").assertExists()
         composeRule.onNodeWithText("Karty Brief").performClick()
         composeRule.onNodeWithText("Przyciski listy zadań").performScrollTo().performClick()
-        composeRule.onNodeWithText("Dzisiaj").assertExists()
+        composeRule.onNode(hasText("Dzisiaj") and hasSetTextAction()).assertExists()
         composeRule.onNodeWithText("Dalej: opcje").performClick()
         composeRule.onNodeWithText("Strona po otwarciu karty").performScrollTo().performClick()
         composeRule.onNodeWithText("Przyciski").assertExists()
@@ -211,7 +217,7 @@ class MaterialUiTest {
 
     @Test fun polishClearConfirmationShowsScopeWithoutRawJson() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
-        composeRule.onNodeWithText("Pigułka").performClick()
+        composeRule.onNodeWithText("Pigułka").performScrollTo().performClick()
         composeRule.onNodeWithText("Polecenie").performClick()
         composeRule.onNodeWithText("Usuń wszystkie").performScrollTo().performClick()
         composeRule.onNodeWithText("Eksport").performClick()

@@ -122,9 +122,11 @@ json:{"action":"batch","entries":[{"key":"status","text":"Ready","merge":true},{
 
 ## Gestures and actions
 
-Essentials delegates `tap`, `long_press` and `on_open` on items. A tap expands an item with a view
-or sends a callback without one. A host long-press assignment takes precedence. Background
-taps (`expanded_tap`) and text submissions (`input_action`) default to callback. Buttons run their own actions.
+**Island gestures** controls `tap`, `long_press` and `on_open`. Tapping the pill expands an item
+with a view or sends a callback without one, unless you choose another action. Tapping the line
+opens the expanded view if available; the SDK does not expose a separate line tap action for providers.
+The Essentials long-press assignment on the pill takes precedence over the item’s action.
+Background taps (`expanded_tap`) and text submissions (`input_action`) default to callback. Buttons run their own actions.
 
 On supported forks, `on_timeout` runs when the expanded timer ends and can send `%gesture=timeout`.
 With `dismissible:true`, swiping can run `on_dismiss` and send `%gesture=dismiss`.

@@ -105,7 +105,7 @@ class EnglishUiTest {
         composeRule.onNodeWithText("Start with a template").performScrollTo().performClick()
         composeRule.onNodeWithText("Brief cards").performClick()
         composeRule.onNodeWithText("Checklist buttons").performScrollTo().performClick()
-        composeRule.onNodeWithText("Today").assertExists()
+        composeRule.onNode(hasText("Today") and hasSetTextAction()).assertExists()
         composeRule.onNodeWithText("Next: options").performClick()
         composeRule.onNodeWithText("Page shown when opening the card").performScrollTo().performClick()
         composeRule.onNodeWithText("Buttons").assertExists()

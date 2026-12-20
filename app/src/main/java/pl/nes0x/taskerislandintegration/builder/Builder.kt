@@ -182,8 +182,20 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                 Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 16.dp else 24.dp),
             ) {
+                if (builderState.mode != "action") {
+                    BuilderInlinePreview(builderState.mode, configuration)
+                }
                 when (builderState.step) {
-                    0 -> BuilderBasics(builderState, rules, onSelect = { dialog = it })
+                    0 -> BuilderBasics(
+                        builderState, rules,
+                        onSelect = { dialog = it },
+                        onChangeMode = { mode ->
+                            if (builderState.draft().isEmpty()) {
+                                builderState.reset(mode)
+                                goTo(0)
+                            } else dialog = "mode/$mode"
+                        },
+                    )
                     1 -> BuilderOptions(builderState, rules)
                     2 -> BuilderExport(builderState, rules, configuration, configurationJson.toString(2), canExport, onSave != null) {
                         copy(extra = false)
@@ -256,6 +268,7 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                 Button(onClick = {
                     builderState.reset(builderState.mode)
                     dialog = ""
+                    goTo(0)
                 }) { Text(stringResource(R.string.inline_clear_7c4091b8)) }
             },
         )
@@ -264,7 +277,12 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, onSelect: (String) -> Unit) {
+private fun BuilderBasics(
+    builderState: BuilderState,
+    rules: BuilderRules,
+    onSelect: (String) -> Unit,
+    onChangeMode: (String) -> Unit,
+) {
     val context = LocalContext.current
     BuilderGroupSurface {
         FieldTitle(stringResource(R.string.inline_what_would_you_like_to_creat_0fafd524), stringResource(R.string.inline_fields_accept_tasker_variabl_9c6e5bab))
@@ -283,9 +301,7 @@ private fun BuilderBasics(builderState: BuilderState, rules: BuilderRules, onSel
                         leadingIcon = { BuilderIcon(identifier) },
                         onClick = {
                             showModes = false
-                            if (identifier != builderState.mode) {
-                                if (builderState.draft().isEmpty()) builderState.reset(identifier) else onSelect("mode/$identifier")
-                            }
+                            if (identifier != builderState.mode) onChangeMode(identifier)
                         },
                     )
                 }
@@ -364,6 +380,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
         if (category == BuilderOptionCategory.PANEL && !hasPanelOptions(rules)) return@mapNotNull null
         val fields = group.fields.filter {
             it.key != "token" && it.key !in switches && it.key in rules.schema.advanced && rules.visibleInForm(it.key) &&
+                (it.key != "tap" || !draft.isDisabled("compact_visible")) &&
                 (builderState.portable || IslandBridge.essentials.extended || it.key !in extendedFields)
         }
         if (fields.isEmpty()) null else OptionGroupContent(group, fields)
@@ -445,6 +462,9 @@ private fun BuilderOptionGroup(
         ) {
             if (group.title == R.string.inline_pill_4b10a36b && fields.any { it.options == TONES }) {
                 BuilderHint(R.string.pill_text_colors_from_essentials)
+            }
+            if (group.title == R.string.inline_line_and_actions_after_sendi_9e9c5b1f) {
+                BuilderHint(R.string.builder_line_tap_note)
             }
             fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules, showFieldIcon = false) } }
         }

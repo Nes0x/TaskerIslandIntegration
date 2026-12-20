@@ -58,7 +58,7 @@ internal enum class BuilderOptionCategory { PILL, BRIEF, PANEL }
 
 internal fun builderOptionCategory(group: Int): BuilderOptionCategory? = when (group) {
     R.string.inline_pill_4b10a36b, R.string.inline_custom_pill_layout_417b4a21,
-    R.string.builder_pill_position_priority, R.string.inline_gestures_fb680a14 -> BuilderOptionCategory.PILL
+    R.string.builder_pill_position_priority -> BuilderOptionCategory.PILL
     R.string.inline_brief_row_appearance_97c7870d,
     R.string.inline_brief_tap_and_page_e1639034 -> BuilderOptionCategory.BRIEF
     R.string.inline_expansion_timer_23431f0c, R.string.inline_view_content_13abc8d5,

@@ -21,6 +21,19 @@ class BuilderRulesTest {
         assertEquals(R.string.line_hint_host_controls, afterSendLineHint(mapOf("peek" to "true", "text" to "%status")))
     }
 
+    @Test fun feedbackPulseSignalsNewEntriesButNotRemovalOrReordering() {
+        val empty = BuilderFeedback(emptyList(), emptyList(), emptyList())
+        val initial = empty.copy(tips = listOf("Tip", "Another tip"))
+        assertFalse(empty.hasNewEntriesSince(null))
+        assertTrue(initial.hasNewEntriesSince(null))
+        assertFalse(initial.hasNewEntriesSince(initial))
+        assertFalse(initial.copy(tips = initial.tips.reversed()).hasNewEntriesSince(initial))
+        assertFalse(empty.hasNewEntriesSince(initial))
+        // Replacement and escalation are worth signaling even when the count stays the same.
+        assertTrue(initial.copy(tips = listOf("Tip", "New tip")).hasNewEntriesSince(initial))
+        assertTrue(initial.copy(problems = listOf("Tip"), tips = listOf("Another tip")).hasNewEntriesSince(initial))
+    }
+
     @Test fun optionsGroupSettingsByWhatTheyChange() {
         fun section(mode: String, key: String) = modeSchema(mode).groups.single { group -> group.fields.any { it.key == key } }.title
         for (mode in listOf("item", "brief", "attach", "option")) {

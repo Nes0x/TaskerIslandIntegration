@@ -1,6 +1,8 @@
 package pl.nes0x.taskerislandintegration
 
 import android.content.Context
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -20,6 +22,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -30,6 +37,12 @@ internal data class BuilderFeedback(
     val tips: List<String>,
 ) {
     val count get() = problems.size + display.size + tips.size
+
+    fun hasNewEntriesSince(previous: BuilderFeedback?): Boolean =
+        if (previous == null) count > 0 else
+            problems.any { it !in previous.problems } ||
+                display.any { it !in previous.display } ||
+                tips.any { it !in previous.tips }
 }
 
 internal fun collectBuilderFeedback(
@@ -98,6 +111,21 @@ internal fun collectBuilderFeedback(
 
 @Composable
 internal fun BuilderToolsRow(feedback: BuilderFeedback, hasPreview: Boolean, onFeedback: () -> Unit, onPreview: () -> Unit) {
+    var previousFeedback by remember { mutableStateOf<BuilderFeedback?>(null) }
+    val pulse = remember { Animatable(0f) }
+    LaunchedEffect(feedback) {
+        val hasNewFeedback = feedback.hasNewEntriesSince(previousFeedback)
+        previousFeedback = feedback
+        pulse.snapTo(0f)
+        if (hasNewFeedback) {
+            // Pulse the background only; keep the label readable and the tap target still.
+            repeat(2) {
+                pulse.animateTo(1f, tween(durationMillis = 200))
+                pulse.animateTo(0f, tween(durationMillis = 360))
+            }
+        }
+    }
+    val highlight = if (feedback.problems.isNotEmpty()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (hasPreview) {
             FilledTonalButton(
@@ -114,8 +142,14 @@ internal fun BuilderToolsRow(feedback: BuilderFeedback, hasPreview: Boolean, onF
             onClick = onFeedback,
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(horizontal = 12.dp),
-            colors = if (feedback.problems.isNotEmpty()) ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)
-                else ButtonDefaults.outlinedButtonColors(),
+            colors = if (feedback.problems.isNotEmpty()) {
+                ButtonDefaults.outlinedButtonColors(
+                    containerColor = highlight.copy(alpha = pulse.value * 0.24f),
+                    contentColor = highlight,
+                )
+            } else {
+                ButtonDefaults.outlinedButtonColors(containerColor = highlight.copy(alpha = pulse.value * 0.24f))
+            },
         ) {
             Text(stringResource(R.string.builder_feedback_count, feedback.count))
         }
