@@ -51,7 +51,7 @@
     <string name="plugin_event_view_description">Zdarzenie może powtórzyć się po ponownym otwarciu widoku. Zamknięcie widoku nie usuwa elementu.</string>
     <string name="plugin_event_dismiss_description">Widok zamknięto gestem. Sam element może nadal być zapisany.</string>
     <string name="plugin_event_timeout_description">Skończył się czas wyświetlania. Sam element może nadal być zapisany.</string>
-    <string name="plugin_event_expire_description">Element wygasł i został usunięty.</string>
+    <string name="plugin_event_expire_description">Element usunięto po upływie ustawionego czasu.</string>
     <string name="plugin_event_any_description">Uruchamia zadanie, gdy zdarzenie pasuje do ustawionych filtrów.</string>
     <string name="plugin_query_prompt">Co chcesz sprawdzić?</string>
     <string name="plugin_choose_query">Wybierz, co chcesz sprawdzić</string>
@@ -177,7 +177,7 @@
     <string name="event_card_tap">Dotknięcie karty Brief</string>
     <string name="event_long">Przytrzymanie elementu</string>
     <string name="event_background_tap">Dotknięcie tła widoku</string>
-    <string name="event_open">Polecenie otwarcia z Essentials</string>
+    <string name="event_open">Próba otwarcia z Essentials</string>
     <string name="event_button">Naciśnięcie przycisku</string>
     <string name="event_input">Zatwierdzenie tekstu</string>
     <string name="event_page">Zmiana strony</string>
@@ -186,7 +186,7 @@
     <string name="event_hidden">Zniknięcie widoku</string>
     <string name="event_dismiss">Zamknięcie gestem</string>
     <string name="event_timeout">Upłynął czas wyświetlania</string>
-    <string name="event_expire">Upłynął czas ważności elementu</string>
+    <string name="event_expire">Usunięcie po czasie</string>
     <string name="plugin_installedstate">Essentials zainstalowane</string>
     <string name="plugin_connectedstate">Połączenie z Essentials</string>
     <string name="plugin_forkstate">Zainstalowany Essentials od Nes0x</string>
@@ -237,7 +237,7 @@
     <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">Wpisz np. nazwę zadania lub własny tekst. Tasker otrzyma go w zmiennej %data przy zdarzeniach wysyłanych przez element.</string>
     <string name="inline_updates_and_expiry_4c74f8c2" formatted="false">Zapisywanie i usuwanie</string>
     <string name="inline_remove_after_s_529b2163" formatted="false">Usuń po tylu sekundach</string>
-    <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">Po tym czasie element zniknie z zapisanych. Przy aktualizacji wpisz 0, żeby nie usuwać go po czasie. Puste pole zachowuje poprzedni czas.</string>
+    <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">Po tylu sekundach element zostanie usunięty. Przy aktualizacji wpisz 0, żeby wyłączyć licznik, albo zostaw puste pole, żeby nic nie zmieniać.</string>
     <string name="inline_update_supplied_fields_only_a1da7613" formatted="false">Zmień tylko uzupełnione pola</string>
     <string name="inline_enable_to_change_only_the_su_bf9e0dce" formatted="false">Włącz, żeby reszta ustawień została bez zmian. Wyłącz, żeby zastąpić cały element.</string>
     <string name="inline_emoji_icon_85c7ffb2">Ikona</string>
@@ -267,8 +267,8 @@
     <string name="inline_pinned_positioned_closer_to_e3302980" formatted="false">Przypięta: bliżej kamery. Dynamiczna: miejsce dobiera Essentials na podstawie innych elementów i dostępnej przestrzeni.</string>
     <string name="inline_priority_b6bcf758" formatted="false">Priorytet wyświetlania</string>
     <string name="inline_determines_which_items_take_85049037" formatted="false">Gdy brakuje miejsca, niższy numer daje pierwszeństwo. Własna kolejność w Essentials może to zmienić.</string>
-    <string name="inline_override_priority_87440d88" formatted="false">Tymczasowe pierwszeństwo</string>
-    <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">Użyj np. 15, aby nadać elementowi chwilowo wyższy priorytet niż wynika z kolejności ustawionej w Essentials. Niższa liczba oznacza wyższy priorytet.</string>
+    <string name="inline_override_priority_87440d88" formatted="false">Zmień pierwszeństwo</string>
+    <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">Wpisz np. 15. Niższa liczba daje pigułce pierwszeństwo, gdy brakuje miejsca obok aparatu.</string>
     <string name="inline_allow_swipe_dismissal_777a228b" formatted="false">Zamykanie gestem</string>
     <string name="inline_allow_swiping_away_the_expan_b3eab170" formatted="false">Przesuń po widoku, żeby go zamknąć. Element zostaje zapisany, chyba że dodasz akcję „Usuń element”.</string>
     <string name="inline_custom_pill_layout_417b4a21" formatted="false">Własny układ pigułki</string>
@@ -346,7 +346,7 @@
     <string name="inline_expanded_view_ef24362a" formatted="false">Widok rozwinięty</string>
     <string name="inline_enable_a_larger_panel_that_c_707d4205" formatted="false">Włącz panel z tekstem, obrazem i przyciskami. Możesz go otworzyć dotknięciem pigułki albo poleceniem.</string>
     <string name="inline_expansion_timer_23431f0c" formatted="false">Czas wyświetlania panelu</string>
-    <string name="inline_expanded_duration_s_ad7ba371" formatted="false">Automatyczne zwinięcie (s)</string>
+    <string name="inline_expanded_duration_s_ad7ba371" formatted="false">Po ilu sekundach?</string>
     <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">Po tylu sekundach wykona się akcja ustawiona poniżej. Puste pole używa czasu z Essentials. 0 wyłącza odliczanie.</string>
     <string name="inline_on_timeout_3ffa7150" formatted="false">Po upływie czasu</string>
     <string name="inline_choose_what_happens_when_the_e363762b" formatted="false">Wybierz, co ma się stać po upływie czasu. Bez własnej akcji panel się zwinie.</string>
@@ -395,8 +395,8 @@
     <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">Wybierz reakcję na przytrzymanie elementu. Akcja dłuższego przytrzymania ustawiona w Essentials ma pierwszeństwo.</string>
     <string name="inline_background_tap_00675d1c" formatted="false">Dotknięcie tła widoku</string>
     <string name="inline_action_on_tapping_the_expand_0ab620cc" formatted="false">Wybierz reakcję na dotknięcie tła rozwiniętego panelu.</string>
-    <string name="inline_on_open_f551468d" formatted="false">Polecenie otwarcia z Essentials</string>
-    <string name="inline_action_when_essentials_deleg_5265c3e8" formatted="false">Wybierz reakcję, gdy Essentials przekaże polecenie otwarcia elementu. To inne zdarzenie niż pojawienie się widoku.</string>
+    <string name="inline_on_open_f551468d" formatted="false">Gdy Essentials chce otworzyć element</string>
+    <string name="inline_action_when_essentials_deleg_5265c3e8" formatted="false">Ta akcja działa, gdy Essentials próbuje otworzyć element. Sam widok nie musi się pojawić.</string>
     <string name="inline_on_swipe_dismissal_6808316f" formatted="false">Po zamknięciu gestem</string>
     <string name="inline_choose_what_happens_after_th_024927e0" formatted="false">Wybierz reakcję po zamknięciu rozwiniętego widoku gestem. Bez akcji usunięcia element pozostaje zapisany i może wrócić na wyspę.</string>
     <string name="inline_on_shown_f06d50ae" formatted="false">Po pojawieniu się widoku</string>
@@ -406,7 +406,7 @@
     <string name="inline_on_expiry_60b5362b" formatted="false">Po automatycznym usunięciu</string>
     <string name="inline_choose_an_action_when_the_it_e1f477a3" formatted="false">Wybierz akcję wykonywaną po upływie czasu ważności elementu, np. powiadomienie Taskera.</string>
     <string name="inline_on_text_submission_6d936e18" formatted="false">Po zatwierdzeniu tekstu</string>
-    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">Wybierz reakcję na zatwierdzenie tekstu.</string>
+    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">Wybierz, co ma się stać po zatwierdzeniu tekstu.</string>
     <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Gesty i zdarzenia widoku</string>
     <string name="inline_action_on_tapping_the_panel_811fb927" formatted="false">Wybierz reakcję na dotknięcie tła panelu.</string>
     <string name="inline_run_an_action_when_the_panel_9e2026cf" formatted="false">Wykonaj akcję po wczytaniu panelu. Może wykonać się ponownie, jeśli Essentials ponownie utworzy widok.</string>
@@ -469,8 +469,8 @@
     <string name="inline_warnings_1_s_ccf2942d">Uwagi (%1$s)</string>
     <string name="inline_events_sent_to_tasker_48afbac4" formatted="false">Zdarzenia do Taskera</string>
     <string name="inline_tasker_plugin_3f4a6469" formatted="false">Wtyczka Taskera</string>
-    <string name="inline_configuration_details_6695a488" formatted="false">Szczegóły konfiguracji</string>
-    <string name="inline_active_fields_681a355f" formatted="false">Pola uwzględnione w danych</string>
+    <string name="inline_configuration_details_6695a488" formatted="false">Dane dla Taskera</string>
+    <string name="inline_active_fields_681a355f" formatted="false">Co trafi do Taskera</string>
     <string name="inline_show_json_ab3dcc66" formatted="false">Pokaż JSON</string>
     <string name="inline_copy_json_only_a917d7f1" formatted="false">Kopiuj sam JSON</string>
     <string name="inline_set_up_tasker_df0571ea" formatted="false">Konfiguracja Taskera</string>
@@ -489,8 +489,8 @@
     <string name="inline_add_page_7e5fe9d0" formatted="false">Dodaj stronę</string>
     <string name="inline_add_button_b49ead73" formatted="false">Dodaj przycisk</string>
     <string name="inline_add_row_2a03a950" formatted="false">Dodaj wiersz</string>
-    <string name="inline_enter_button_labels_94db1118" formatted="false">Uzupełnij etykiety przycisków</string>
-    <string name="inline_enter_row_labels_f4c628a6" formatted="false">Uzupełnij etykiety wierszy</string>
+    <string name="inline_enter_button_labels_94db1118" formatted="false">Wpisz nazwy przycisków</string>
+    <string name="inline_enter_row_labels_f4c628a6" formatted="false">Wpisz nazwy wierszy</string>
     <string name="inline_loaded_b73f304a" formatted="false">Wczytano.</string>
     <string name="inline_skipped_fields_5f56df1f" formatted="false">Pominięto pola</string>
     <string name="inline_invalid_json_1_s_af89acca">Błędny JSON: %1$s</string>
@@ -500,7 +500,7 @@
     <string name="inline_input_value_entered_text_653cec3f" formatted="false">input: %value = wpisany tekst</string>
     <string name="inline_empty_cbd61297" formatted="false">(puste)</string>
     <string name="inline_page_value_page_number_5ecf6eb0" formatted="false">page · %value = numer strony</string>
-    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker uzupełni te wartości</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker wstawi te wartości przy uruchomieniu zadania</string>
     <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Akcja zamknie stronę zaraz po otwarciu.</string>
     <string name="inline_no_effect_a38d35e3" formatted="false">Bez efektu</string>
     <string name="inline_review_action_order_58d95e93" formatted="false">Sprawdź kolejność akcji</string>
@@ -571,7 +571,7 @@
     <string name="inline_hide_action_options_190deb30" formatted="false">Ukryj opcje akcji</string>
     <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Wszystkie akcje i kolejność</string>
     <string name="inline_actions_in_execution_order_ebbdeaae" formatted="false">Lista akcji w kolejności wykonania</string>
-    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">Połącz akcje znakiem +. Przykład  callback+expand:timer</string>
+    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">Połącz akcje znakiem +, np. callback+expand:timer.</string>
     <string name="inline_buttons_up_to_4_05d1d25c" formatted="false">Przyciski (maks. 4)</string>
     <string name="inline_add_buttons_to_the_view_each_15ca830d" formatted="false">Dodaj przyciski do widoku. Każdy może wykonać własną akcję. Jeśli wybierzesz wysłanie zdarzenia, Tasker otrzyma identyfikator przycisku (%id) i opcjonalną wartość (%value).</string>
     <string name="inline_button_label_e19d60a5" formatted="false">Napis na przycisku</string>
@@ -625,13 +625,13 @@
     <string name="edit_list_text">Edytuj jako tekst</string>
     <string name="json_or_variable">JSON lub zmienna Taskera</string>
     <string name="list_variable">%1$s ze zmiennej</string>
-    <string name="variable_delivery_description">Czy udało się przekazać polecenie do Essentials</string>
-    <string name="variable_feedback_description">Co zapisano, wysłano lub pominięto</string>
-    <string name="delivery_sent">Wysłano do Essentials. Nie ma potwierdzenia, że polecenie zadziałało.</string>
+    <string name="variable_delivery_description">Czy polecenie wysłano do Essentials</string>
+    <string name="variable_feedback_description">Co udało się zrobić, a co pominięto</string>
+    <string name="delivery_sent">Wysłano do Essentials. Sprawdź na wyspie, czy zadziałało.</string>
     <string name="delivery_offline">Nie wysłano. Brak połączenia z Essentials.</string>
-    <string name="delivery_pending">Polecenie czeka na wysłanie.</string>
+    <string name="delivery_pending">Czeka na wysłanie.</string>
     <string name="delivery_cancelled">Nie wysłano. Zmienił się element lub połączenie. Spróbuj ponownie.</string>
-    <string name="delivery_failed">Nie udało się potwierdzić wysyłki. Sprawdź połączenie z Essentials.</string>
+    <string name="delivery_failed">Nie wiadomo, czy polecenie dotarło. Sprawdź połączenie z Essentials.</string>
     <string name="delivery_blocked">Otwieranie aplikacji jest wyłączone. Włącz je w ustawieniach integracji.</string>
     <string name="delivery_wrong_type">To polecenie nie działa dla tego rodzaju. Wybierz pigułkę.</string>
     <string name="delivery_brief_inactive">Ta strona Brief nie jest otwarta. Otwórz kartę i spróbuj ponownie.</string>
@@ -639,12 +639,12 @@
     <string name="delivery_no_line">Linia jest wyłączona. W opcjach pigułki włącz „Pokaż linię”.</string>
     <string name="delivery_no_view">Ta pigułka nie ma czego rozwinąć. W opcjach włącz widok rozwinięty i dodaj treść.</string>
     <string name="delivery_saved">Zapisano w aplikacji.</string>
-    <string name="delivery_no_match">Nie ma elementu do usunięcia.</string>
+    <string name="delivery_no_match">Nie znaleziono elementu do usunięcia.</string>
     <string name="delivery_removed">Usunięto z aplikacji (%1$d).</string>
     <string name="delivery_resync">Po połączeniu aplikacja ponownie wyśle aktualną listę.</string>
-    <string name="delivery_follow_up">Dodatkowe polecenie</string>
+    <string name="delivery_follow_up">Po wysłaniu</string>
     <string name="delivery_no_audio">Pominięto panel pod odtwarzaczem. Sprawdź, czy Twoja wersja Essentials obsługuje dodatki do muzyki.</string>
-    <string name="delivery_no_extensions">Pominięto ustawienia czasu rozwinięcia lub akcji po przesunięciu. Wymagają wersji Essentials od Nes0x (22.1-beta.3 lub nowszej).</string>
+    <string name="delivery_no_extensions">Pominięto czas wyświetlania lub akcję po zamknięciu gestem. Te opcje działają w Essentials od Nes0x, od wersji 22.1-beta.3.</string>
     <string name="connection_approval">Brakuje zgody na połączenie. W Essentials wybierz Wyspa → Aplikacje na wyspie, włącz Tasker Island Integration i potwierdź dostęp.</string>
     <string name="connection_verify">Nie można potwierdzić zapisanej zgody. Sprawdź źródło instalacji Essentials. Jeśli jej ufasz, przyznaj dostęp ponownie w sekcji Aplikacje na wyspie.</string>
     <string name="connection_disconnected">Dostęp jest przyznany, ale nie ma połączenia. W Essentials sprawdź, czy wyspa działa i czy dodatek jest włączony w „Aplikacjach na wyspie”.</string>
@@ -777,10 +777,10 @@
     </plurals>
     <string name="template_profiles">Profile Taskera</string>
     <string name="profile_offer_title">Zapisać też profil do Taskera?</string>
-    <string name="profile_offer_description">Szablon jest już w kreatorze. Profil dodaje gotowe zadanie i określa, kiedy ma się uruchamiać.</string>
+    <string name="profile_offer_description">Szablon jest już w kreatorze. Profil doda zadanie w Taskerze i ustawi, kiedy ma się uruchomić.</string>
     <string name="profile_offer_save">Zapisz plik profilu</string>
     <string name="profile_offer_skip">Nie teraz</string>
-    <string name="profile_intro">Wybierz profil, zapisz plik i zaimportuj go w Taskerze.</string>
+    <string name="profile_intro">Zapisz profil i zaimportuj go w Taskerze.</string>
     <string name="profile_battery">Poziom baterii na żywo</string>
     <string name="profile_battery_desc">Odświeża pigułkę, gdy zmienia się poziom baterii.</string>
     <string name="profile_charging">Wskaźnik ładowania</string>
