@@ -1,13 +1,11 @@
 package pl.nes0x.taskerislandintegration
 
-import android.content.Context
 import androidx.compose.ui.graphics.Color
 import androidx.core.graphics.toColorInt
 import com.sameerasw.island.sdk.IslandCardShape
 import org.json.JSONArray
-import org.json.JSONObject
 
-/** Cała konfiguracja elementu to mapa tekstów (extras z Taskera albo pola z JSON-a). */
+/** Lossless wire fields for Tasker, merge patches and stored profiles. */
 typealias IslandConfiguration = Map<String, String>
 
 fun IslandConfiguration.stringValue(fieldName: String): String = this[fieldName] ?: ""
@@ -44,7 +42,7 @@ internal fun IslandConfiguration.withPageDetails(page: IslandConfiguration): Isl
 
 /** Content overrides for tap-based pages in an expanded remote surface. */
 internal fun IslandConfiguration.expandedPages(): List<IslandConfiguration>? = parseArray("exp_pages") { array ->
-    require(array.length() in 1..8)
+    require(array.length() in 1..ConfigurationJson.PAGE_LIMIT)
     (0 until array.length()).map { index ->
         parseConfiguration(array.getJSONObject(index)).also { page ->
             require(page.isNotEmpty() && page.keys.all { it in pageFields })
@@ -57,7 +55,7 @@ private inline fun IslandConfiguration.parseArray(
 ): List<IslandConfiguration>? {
     val value = this[key]?.takeIf { it.isNotBlank() } ?: return null
     return try {
-        parse(JSONArray(value))
+        parse(ConfigurationJson.array(value))
     } catch (_: org.json.JSONException) {
         null
     } catch (_: IllegalArgumentException) {
@@ -66,7 +64,7 @@ private inline fun IslandConfiguration.parseArray(
 }
 
 fun IslandConfiguration.compactCellConfigurations(): List<IslandConfiguration>? = parseArray("compact_cells") { array ->
-    require(array.length() in 1..2)
+    require(array.length() in 1..ConfigurationJson.CELL_LIMIT)
     val cells = (0 until array.length()).map { parseConfiguration(array.getJSONObject(it)) }
     require(cells.all { it.stringValue("text").isNotBlank() || it.stringValue("emoji").isNotBlank() || it.stringValue("icon_b64").isNotBlank() })
     val keys = cells.map { it.stringValue("key").trim().take(18) }.filter { it.isNotEmpty() }
@@ -111,28 +109,17 @@ fun pairs(raw: String, firstField: String, secondField: String): List<Pair<Strin
     if (trimmedInput.isEmpty()) return emptyList()
     if (trimmedInput.startsWith("[")) {
         return runCatching {
-            val entries = JSONArray(trimmedInput)
-            (0 until entries.length().coerceAtMost(BuilderJson.ROWS_LIMIT)).map { index ->
+            val entries = ConfigurationJson.array(trimmedInput)
+            (0 until entries.length().coerceAtMost(ConfigurationJson.ROWS_LIMIT)).map { index ->
                 val jsonObject = entries.getJSONObject(index)
                 jsonObject.optString(firstField) to jsonObject.optString(secondField)
             }
         }.getOrDefault(emptyList())
     }
     return shorthandEntries(trimmedInput)
-        .take(BuilderJson.ROWS_LIMIT).map {
+        .take(ConfigurationJson.ROWS_LIMIT).map {
         it.substringBefore("=") to it.substringAfter("=")
     }.toList()
 }
 
 internal fun shorthandEntries(text: String) = text.splitToSequence(';').map { it.trim() }.filter { it.isNotEmpty() }
-
-fun parseConfiguration(context: Context, text: String): IslandConfiguration {
-    require(text.length <= IslandEntries.MAX_REQUEST_CHARS) { context.getString(R.string.inline_payload_too_large_for_ipc_19cbeff0) }
-    return parseConfiguration(BuilderJson.parse(text))
-}
-
-internal fun parseConfiguration(jsonObject: JSONObject): IslandConfiguration {
-    val configuration = LinkedHashMap<String, String>()
-    jsonObject.keys().forEach { configuration[it] = if (jsonObject.isNull(it)) "" else jsonObject.get(it).toString() }
-    return configuration
-}

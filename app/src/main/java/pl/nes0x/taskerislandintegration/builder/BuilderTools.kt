@@ -25,7 +25,7 @@ internal fun Reader.readDocument(context: Context): String = buildString {
     while (true) {
         val count = read(buffer)
         if (count < 0) break
-        require(length + count <= BuilderJson.MAX_DOCUMENT_CHARS) { context.getString(R.string.inline_file_too_large_dc04ba32) }
+        require(length + count <= ConfigurationJson.MAX_DOCUMENT_CHARS) { context.getString(R.string.inline_file_too_large_dc04ba32) }
         append(buffer, 0, count)
     }
 }
@@ -50,8 +50,8 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
         discard = false
     }
     fun export(): String {
-        val jsonObject = BuilderJson.parse(input)
-        BuilderJson.checkLists(parseConfiguration(jsonObject))
+        val jsonObject = ConfigurationJson.parse(input)
+        ListValidator.checkLists(parseConfiguration(jsonObject))
         jsonObject.remove("token")
         return jsonObject.toString()
     }
@@ -220,7 +220,7 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
                 Text(stringResource(R.string.inline_saved_island_entries_0316348b))
                 islandMatches.forEach { (kind, entries) ->
                     entries.forEach { item ->
-                        TextButton(onClick = { load(BuilderJson.encode(item + ("kind" to kind)).toString(), null) }) {
+                        TextButton(onClick = { load(ConfigurationJson.encode(item + ("kind" to kind)).toString(), null) }) {
                             Text((modeLabelResource(kind)?.let(context::getString) ?: kind) + " · " + item.stringValue("key"))
                         }
                     }

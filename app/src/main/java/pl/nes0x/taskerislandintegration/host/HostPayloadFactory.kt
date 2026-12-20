@@ -6,13 +6,8 @@ import android.graphics.Paint
 import androidx.core.graphics.createBitmap
 import com.sameerasw.island.sdk.*
 
-/** IslandConfiguration (mapa tekstów) -> payloady SDK. Czysta zamiana danych, bez efektów ubocznych. */
+/** SDK mapping shared by local previews and the Binder publisher. */
 object HostPayloadFactory {
-    private fun tone(toneName: String?) = when (toneName?.lowercase()) {
-        "alert" -> IslandTone.ALERT
-        "none" -> IslandTone.NONE
-        else -> IslandTone.ACCENT
-    }
 
     // The full feed is sent in one Binder transaction.
     private const val ICON_SIZE = 64
@@ -33,99 +28,70 @@ object HostPayloadFactory {
         return bitmap
     }
 
-    private fun MutableMap<String, Bitmap>.addIcon(
-        id: String, configuration: IslandConfiguration, prefix: String = "",
-    ): String? {
-        val image = iconBitmap(configuration.stringValue("${prefix}emoji"), configuration.stringValue("${prefix}icon_b64"))
-            ?: return null
+    private val Tone.sdkValue get() = when (this) {
+        Tone.ALERT -> IslandTone.ALERT
+        Tone.NONE -> IslandTone.NONE
+        Tone.ACCENT -> IslandTone.ACCENT
+    }
+
+    private fun MutableMap<String, Bitmap>.addIcon(id: String, icon: EntryIcon?): String? {
+        icon ?: return null
+        val image = iconBitmap(icon.emoji, icon.image) ?: return null
         put(id, image)
         return id
     }
 
-    private fun standardCells(
-        configuration: IslandConfiguration, key: String, iconId: String?,
-    ): List<IslandCellPayload> = buildList(2) {
-        if (iconId != null) add(IslandCellPayload(
-            key = "$key.icon", iconId = iconId, tone = tone(configuration["icon_tone"]?.takeIf { it.isNotBlank() } ?: defaultPillIconTone(configuration.stringValue("icon_b64"))),
-            soloOnly = configuration.booleanValue("icon_solo_only"),
-        ))
-        val textTone = configuration["text_tone"] ?: configuration["tone"]
-        val first = configuration.stringValue("text")
-        if (first.isNotBlank()) add(IslandCellPayload(
-            key = "$key.text", text = first.take(32), tone = tone(textTone),
-            soloOnly = configuration.booleanValue("solo_only"),
-        ))
-        val second = configuration.stringValue("text2")
-        if (size < 2 && second.isNotBlank()) add(IslandCellPayload(
-            key = "$key.text2", text = second.take(32), tone = tone(configuration["text2_tone"] ?: textTone),
-            soloOnly = configuration.booleanValue("text2_solo_only"),
-        ))
-        if (isEmpty()) add(IslandCellPayload(key = "$key.text", text = "•", tone = tone(configuration["tone"])))
+    private fun PillCell.payload(iconId: String?): IslandCellPayload? {
+        if (iconId == null && text == null) return null
+        return IslandCellPayload(key = key, text = text, iconId = iconId, tone = tone.sdkValue, soloOnly = soloOnly)
     }
 
-    fun item(configuration: IslandConfiguration, assets: MutableMap<String, Bitmap>, allowOpen: Boolean = false, reportDismiss: Boolean = false): IslandItemPayload {
-        val entryKey = configuration.stringValue("key").take(40)
-        // A custom layout may still inherit the standard icon for its line.
-        val iconIdentifier by lazy(LazyThreadSafetyMode.NONE) {
-            assets.addIcon("i.$entryKey", configuration)
-        }
-        val customCells = configuration.compactCellConfigurations()?.mapIndexedNotNull { index, cell ->
-            val icon = assets.addIcon("cell.$entryKey.$index", cell)
-            val text = cell.stringValue("text").take(32).takeIf { it.isNotBlank() }
-            if (icon == null && text == null) return@mapIndexedNotNull null
-            val suffix = cell.stringValue("key").trim().take(18)
-            IslandCellPayload(
-                key = if (suffix.isBlank()) "$entryKey.cell.$index" else "$entryKey.key.$suffix",
-                text = text,
-                iconId = icon,
-                tone = tone(cell["tone"]?.takeIf { it.isNotBlank() } ?: configuration["tone"]?.takeIf { it.isNotBlank() }
-                    ?: if (text == null) defaultPillIconTone(cell.stringValue("icon_b64")) else "accent"),
-                soloOnly = cell.booleanValue("solo_only"),
-            )
-        }.orEmpty()
-
-        val compact = customCells.ifEmpty { standardCells(configuration, entryKey, iconIdentifier) }
-        val line = if (configuration.isDisabled("line_visible")) null else IslandLinePayload(
-            start = configuration.stringValue("line_start").ifBlank { configuration.stringValue("text") }.take(120),
-            end = configuration.stringValue("line_end").take(120),
-            iconId = assets.addIcon("l.$entryKey", configuration, "line_") ?: iconIdentifier,
-            tone = tone(configuration["line_tone"] ?: configuration["tone"]),
+    private fun Pill.interactions(allowOpen: Boolean, reportDismiss: Boolean): IslandInteractionsPayload {
+        fun actionFor(gesture: Gesture) = action(gesture)?.let { Gestures.hostAction(it, key, gesture, allowOpen) }
+        val fallback = dismissible && reportDismiss && action(Gesture.DISMISS) == null
+        return IslandInteractionsPayload(
+            onTap = actionFor(Gesture.TAP),
+            onLongPress = actionFor(Gesture.LONG_PRESS),
+            onExpandedTap = actionFor(Gesture.EXPANDED_TAP),
+            onOpen = actionFor(Gesture.OPEN),
+            onDismiss = if (fallback) Gestures.hostAction("callback", key, Gesture.DISMISS) else actionFor(Gesture.DISMISS),
         )
-        val expandable = configuration.hasExpanded()
-        val expandedTimeoutMilliseconds = configuration["expanded_timeout_s"]?.trim()?.toLongOrNull()
-            ?.coerceIn(0L, 86_400L)?.times(1000L)
+    }
 
-        // Każdy gest ma jawną akcję. Nic nie zostaje "domyślne po stronie hosta" (poza tapem w rozwijalnym elemencie).
-        fun actionsForGesture(gesture: Gesture) = configuration[gesture.field] ?: Gestures.default(gesture, expandable)
-
-        return IslandItemPayload(
-            key = entryKey,
+    fun item(
+        configuration: IslandConfiguration,
+        assets: MutableMap<String, Bitmap>,
+        allowOpen: Boolean = false,
+        reportDismiss: Boolean = false,
+    ): IslandItemPayload = with(Pill.Builder(configuration).build()) {
+        // The line may inherit the standard icon even with a custom compact layout.
+        val iconId by lazy(LazyThreadSafetyMode.NONE) { assets.addIcon("i.$key", fallbackCells.first().icon) }
+        val compact = cells.mapIndexedNotNull { index, cell ->
+            cell.payload(assets.addIcon("cell.$key.$index", cell.icon))
+        }.ifEmpty {
+            fallbackCells.mapNotNull { it.payload(if (it.icon != null) iconId else null) }.take(2)
+        }.ifEmpty {
+            listOf(IslandCellPayload(key = "$key.text", text = "•", tone = tone.sdkValue))
+        }
+        IslandItemPayload(
+            key = key,
             compact = compact,
-            compactVisible = !configuration.isDisabled("compact_visible"),
-            placement = if (configuration["placement"]?.lowercase() == "pinned") IslandPlacement.PINNED else IslandPlacement.DYNAMIC,
-            priority = configuration.integerOrNull("priority") ?: 30,
-            priorityOverride = configuration.integerOrNull("priority_override"),
-            line = line,
-            expanded = if (expandable) IslandExpandedPayload(
-                heightDp = (configuration.integerOrNull("exp_height") ?: 240).coerceIn(80, 640),
-                scrollable = configuration.booleanValue("exp_scrollable"),
-            ) else null,
-            accent = parseColorValue(configuration["accent"]),
-            dismissible = configuration.booleanValue("dismissible"),
-            expandedTimeoutMs = expandedTimeoutMilliseconds,
-            onExpandedTimeout = configuration.stringValue("on_timeout")
-                .takeIf { it.isNotBlank() && expandedTimeoutMilliseconds != 0L }
-                ?.let { Gestures.hostAction(it, entryKey, Gesture.TIMEOUT, allowOpen) },
-            interactions = IslandInteractionsPayload(
-                onTap = Gestures.hostAction(actionsForGesture(Gesture.TAP), entryKey, Gesture.TAP, allowOpen),
-                onLongPress = Gestures.hostAction(actionsForGesture(Gesture.LONG_PRESS), entryKey, Gesture.LONG_PRESS, allowOpen),
-                onExpandedTap = Gestures.hostAction(actionsForGesture(Gesture.EXPANDED_TAP), entryKey, Gesture.EXPANDED_TAP, allowOpen),
-                onOpen = Gestures.hostAction(actionsForGesture(Gesture.OPEN), entryKey, Gesture.OPEN, allowOpen),
-                onDismiss = if (configuration.booleanValue("dismissible")) {
-                    configuration["on_dismiss"]?.let { Gestures.hostAction(it, entryKey, Gesture.DISMISS, allowOpen) }
-                        ?: if (reportDismiss) Gestures.hostAction("callback", entryKey, Gesture.DISMISS) else null
-                } else null,
-            ),
+            compactVisible = compactVisible,
+            placement = if (pinned) IslandPlacement.PINNED else IslandPlacement.DYNAMIC,
+            priority = priority,
+            priorityOverride = priorityOverride,
+            line = line?.let {
+                IslandLinePayload(
+                    start = it.start, end = it.end, tone = it.tone.sdkValue,
+                    iconId = assets.addIcon("l.$key", it.icon) ?: iconId,
+                )
+            },
+            expanded = expanded?.let { IslandExpandedPayload(heightDp = it.heightDp, scrollable = it.scrollable) },
+            accent = accent,
+            dismissible = dismissible,
+            expandedTimeoutMs = timeoutMs,
+            onExpandedTimeout = action(Gesture.TIMEOUT)?.let { Gestures.hostAction(it, key, Gesture.TIMEOUT, allowOpen) },
+            interactions = interactions(allowOpen, reportDismiss),
         )
     }
 
@@ -134,44 +100,31 @@ object HostPayloadFactory {
         assets: MutableMap<String, Bitmap>,
         supportsCardShapes: Boolean = false,
         allowOpen: Boolean = false,
-    ): BriefCardPayload {
-        val entryKey = configuration.stringValue("key").take(40)
-        val shape = if (supportsCardShapes) briefCardShape(configuration.stringValue("shape")) else IslandCardShape.WIDE
-        return BriefCardPayload(
-            key = entryKey,
-            // host i tak przycina tytuł karty do 32 znaków, a tekst z prawej do 16
-            title = configuration.stringValue("title").ifBlank { configuration.stringValue("text") }.take(32),
-            subtitle = configuration.stringValue("subtitle").take(120),
-            iconId = assets.addIcon("b.$entryKey", configuration),
-            tone = tone(configuration["tone"]),
-            trailingIconId = assets.addIcon("bt.$entryKey", configuration, "trailing_"),
-            trailingText = configuration.stringValue("trailing_text").take(16).ifBlank { null },
-            trailingTone = tone(configuration["trailing_tone"] ?: configuration["tone"]),
-            // Strona domyślnie zawsze jest: tap w kartę otwiera stronę, a nie aplikację. Wyłączasz przez page:false.
-            pageHeightDp = if (!configuration.hasBriefPage()) null
-                else (configuration.integerOrNull("page_height") ?: configuration.integerOrNull("exp_height") ?: (if (configuration.hasExpanded()) 240 else 96)).coerceIn(80, 640),
-            shape = shape,
-            drawsContent = supportsCardShapes && configuration.booleanValue("draws_content"),
-            onTap = if (supportsCardShapes) {
-                configuration.stringValue("card_tap").takeIf { it.isNotBlank() }
-                    ?.let { Gestures.hostAction(it, entryKey, Gesture.CARD_TAP, allowOpen) }
-            } else null,
+    ): BriefCardPayload = with(BriefCard(configuration)) {
+        BriefCardPayload(
+            key = key,
+            title = title,
+            subtitle = subtitle,
+            iconId = assets.addIcon("b.$key", icon),
+            tone = tone.sdkValue,
+            trailingIconId = assets.addIcon("bt.$key", trailingIcon),
+            trailingText = trailingText,
+            trailingTone = trailingTone.sdkValue,
+            pageHeightDp = pageHeightDp,
+            shape = if (supportsCardShapes) shape else IslandCardShape.WIDE,
+            drawsContent = supportsCardShapes && drawsContent,
+            onTap = tap?.takeIf { supportsCardShapes }?.let { Gestures.hostAction(it, key, Gesture.CARD_TAP, allowOpen) },
         )
     }
 
-    fun option(configuration: IslandConfiguration) = IslandOptionPayload(
-        key = configuration.stringValue("key").take(64),
-        title = configuration.stringValue("title").ifBlank { configuration.stringValue("text") }.ifBlank { configuration.stringValue("key") }.take(48),
-        checked = configuration.booleanValue("checked"),
-    )
+    fun option(configuration: IslandConfiguration) = with(IslandOption(configuration)) {
+        IslandOptionPayload(key = key, title = title, checked = checked)
+    }
 
-    fun attachment(configuration: IslandConfiguration) = IslandAttachmentPayload(
-        key = configuration.stringValue("key").take(40),
-        anchor = IslandAnchor.MEDIA,
-        matchTitle = configuration["match_title"]?.take(120),
-        heightDp = (configuration.integerOrNull("exp_height") ?: 72).coerceIn(40, 240),
-        beatMs = configuration.stringValue("beat_ms").toFloatOrNull()?.takeIf { it.isFinite() }?.coerceIn(250f, 2000f),
-        beatOffsetMs = configuration.stringValue("beat_offset_ms").toFloatOrNull()?.takeIf { it.isFinite() },
-        movingLights = !configuration.isDisabled("moving_lights"),
-    )
+    fun attachment(configuration: IslandConfiguration) = with(MediaAttachment(configuration)) {
+        IslandAttachmentPayload(
+            key = key, anchor = IslandAnchor.MEDIA, matchTitle = matchTitle, heightDp = heightDp,
+            beatMs = beatMs, beatOffsetMs = beatOffsetMs, movingLights = movingLights,
+        )
+    }
 }

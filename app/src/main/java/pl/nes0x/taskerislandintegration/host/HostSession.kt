@@ -23,13 +23,23 @@ internal class HostSession(
     private val note: (String) -> Unit,
     private val lastMessage: () -> String?,
 ) {
-    private var host: IslandHostHandle? = null
-    private var appContext: Context? = null
-    private var activeBriefPage: String? = null
-    var connected by mutableStateOf(false)
-        private set
-    var previewHostInfo by mutableStateOf<HostInfo?>(null)
-        private set
+    /** A connection owns the requests and page that belong to this particular Binder lifetime. */
+    private class Connection(val handle: IslandHostHandle, val context: Context, initial: HostInfo) {
+        var info by mutableStateOf(initial)
+        var activeBriefPage: String? = null
+        val pending = mutableSetOf<Dispatch>()
+
+        fun close(main: Handler) {
+            pending.forEach { it.delivery = Delivery.CANCELLED }
+            pending.clear()
+            main.removeCallbacksAndMessages(handle)
+            HostLaunchActivityBase.cancelOpen()
+        }
+    }
+
+    private var connection by mutableStateOf<Connection?>(null)
+    val connected get() = connection != null
+    val previewHostInfo get() = connection?.info
 
     internal var essentials by mutableStateOf(EssentialsHost(Publisher.ABSENT, "", 0))
         private set
@@ -45,12 +55,14 @@ internal class HostSession(
     ) {
         main.post {
             if (!stillAuthorized()) return@post
-            appContext = context.applicationContext
-            if (host !== handle) resetRequests()
-            host = handle
-            previewHostInfo = hostInformation
+            val previous = connection
+            if (previous != null && previous.handle === handle) {
+                previous.info = hostInformation
+            } else {
+                previous?.close(main)
+                connection = Connection(handle, context.applicationContext, hostInformation)
+            }
             essentials = identify(context, hostInformation.hostPackage)
-            connected = true
             PluginProtocol.refreshStates(context, hostChanged = true)
             note(context.getString(R.string.host_connected))
             republish(context.applicationContext)
@@ -59,10 +71,11 @@ internal class HostSession(
 
     fun updateHostInfo(hostInformation: HostInfo) {
         main.post {
-            if (host == null || previewHostInfo?.hostPackage != hostInformation.hostPackage) return@post
+            val active = connection ?: return@post
+            if (active.info.hostPackage != hostInformation.hostPackage) return@post
             val attachmentsChanged = previewHostInfo?.supportsAttachments != hostInformation.supportsAttachments
             val cardShapesChanged = previewHostInfo?.supportsCardShapes != hostInformation.supportsCardShapes
-            previewHostInfo = hostInformation
+            active.info = hostInformation
             val previous = essentials
             currentContext()?.let(::refreshHost)
             if (attachmentsChanged || cardShapesChanged || previous != essentials) currentContext()?.let(republish)
@@ -73,24 +86,12 @@ internal class HostSession(
         main.post(::clearConnection)
     }
 
-    private val pending = mutableSetOf<Dispatch>()
-
-    private fun resetRequests() {
-        pending.forEach { it.delivery = Delivery.CANCELLED }
-        pending.clear()
-        host?.let { main.removeCallbacksAndMessages(it) }
-        activeBriefPage = null
-        HostLaunchActivityBase.cancelOpen()
-    }
-
     private fun clearConnection() {
-        if (host == null) return
-        resetRequests()
-        host = null
-        previewHostInfo = null
+        val active = connection ?: return
+        active.close(main)
+        connection = null
         currentContext()?.let(::refreshHost)
-        appContext?.let { note(it.getString(R.string.host_disconnected)) }
-        connected = false
+        note(active.context.getString(R.string.host_disconnected))
         currentContext()?.let { PluginProtocol.refreshStates(it, hostChanged = true) }
     }
 
@@ -104,7 +105,7 @@ internal class HostSession(
     }
 
     private inline fun sendToHost(action: IslandHostHandle.() -> Unit): Delivery {
-        val handle = host ?: return Delivery.OFFLINE
+        val handle = connection?.handle ?: return Delivery.OFFLINE
         return try {
             handle.action()
             Delivery.SENT
@@ -119,22 +120,22 @@ internal class HostSession(
     }
 
     private fun transmissionFailed(): Delivery {
-        val message = appContext?.let { Delivery.FAILED.message(it) } ?: return Delivery.FAILED
+        val message = connection?.context?.let { Delivery.FAILED.message(it) } ?: return Delivery.FAILED
         if (lastMessage() != message) note(message)
         return Delivery.FAILED
     }
 
-    fun briefPageShown(surfaceKey: String) { activeBriefPage = surfaceKey }
+    fun briefPageShown(surfaceKey: String) { connection?.activeBriefPage = surfaceKey }
 
     fun briefPageHidden(surfaceKey: String) {
-        if (activeBriefPage == surfaceKey) activeBriefPage = null
+        if (connection?.activeBriefPage == surfaceKey) connection?.activeBriefPage = null
     }
 
     fun closeSurface(kind: String, surfaceKey: String, dismiss: Boolean = false): Delivery {
         if (!connected) return Delivery.OFFLINE
         return when (kind) {
             // The windowless entry point closes Brief without launching the app UI.
-            "brief" -> if (activeBriefPage == surfaceKey) sendToHost { openApp(surfaceKey) }
+            "brief" -> if (connection?.activeBriefPage == surfaceKey) sendToHost { openApp(surfaceKey) }
                 else Delivery.BRIEF_INACTIVE
             "item" -> sendToHost { if (dismiss) dismiss(surfaceKey) else collapse(surfaceKey) }
             else -> Delivery.WRONG_TYPE
@@ -150,19 +151,19 @@ internal class HostSession(
     }
 
     fun closeActiveBrief() {
-        activeBriefPage?.let { closeSurface("brief", it) }
+        connection?.activeBriefPage?.let { closeSurface("brief", it) }
     }
 
     fun expand(key: String) = sendToHost { expand(key) }
 
     fun afterPublication(isCurrent: () -> Boolean, request: IslandHostHandle.() -> Unit): Dispatch {
-        val handle = host ?: return Dispatch(Delivery.OFFLINE)
+        val active = connection ?: return Dispatch(Delivery.OFFLINE)
         val dispatch = Dispatch(Delivery.PENDING)
-        pending.add(dispatch)
+        active.pending.add(dispatch)
         main.postDelayed({
-            pending.remove(dispatch)
-            dispatch.delivery = if (host === handle && isCurrent()) sendToHost(request) else Delivery.CANCELLED
-        }, handle, 300)
+            active.pending.remove(dispatch)
+            dispatch.delivery = if (connection === active && isCurrent()) sendToHost(request) else Delivery.CANCELLED
+        }, active.handle, 300)
         return dispatch
     }
 

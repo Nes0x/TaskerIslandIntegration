@@ -390,6 +390,6 @@ private fun RowsEditor(builderState: BuilderState) {
             MoveControls(index, builderState.rows.size) { builderState.rows.add(it, builderState.rows.removeAt(index)) }
             TextButton(onClick = { builderState.rows.removeAt(index) }) { Text(context.getString(R.string.inline_remove_row_9ed817e8)) }
         }
-        OutlinedButton(enabled = builderState.rows.size < BuilderJson.ROWS_LIMIT, onClick = { builderState.rows.add(BuilderRow()) }) { Text(context.getString(R.string.inline_add_row_8184648e)) }
+        OutlinedButton(enabled = builderState.rows.size < ConfigurationJson.ROWS_LIMIT, onClick = { builderState.rows.add(BuilderRow()) }) { Text(context.getString(R.string.inline_add_row_8184648e)) }
     }
 }

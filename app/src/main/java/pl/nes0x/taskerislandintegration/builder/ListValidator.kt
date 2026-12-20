@@ -1,49 +1,10 @@
 package pl.nes0x.taskerislandintegration
 
-import com.google.gson.GsonBuilder
-import com.google.gson.JsonObject
-import com.google.gson.Strictness
-import org.json.JSONArray
-import org.json.JSONObject
-
-internal object BuilderJson {
-    const val ROWS_LIMIT = 64
-    const val MAX_DOCUMENT_CHARS = 1_000_000
-    private val wholeVariable = Regex("%[A-Za-z][A-Za-z0-9_]*%?")
-    fun isVariable(value: String) = wholeVariable.matches(value.trim())
-    private val gson = GsonBuilder().setStrictness(Strictness.STRICT).create()
-    val lists = setOf("entries", "exp_pages", "compact_cells", "exp_buttons", "exp_rows")
-
-    fun parse(text: String): JSONObject {
-        val source = text.trim().removePrefix("json:").trim()
-        require(source.length <= MAX_DOCUMENT_CHARS)
-        val root = requireNotNull(gson.fromJson(source, JsonObject::class.java))
-        return JSONObject(root.toString())
-    }
-
-    fun encode(configuration: IslandConfiguration, original: JSONObject = JSONObject()): JSONObject {
-        val result = JSONObject()
-        configuration.forEach { (key, value) ->
-            if (key == "token" || key == "_exp") return@forEach
-            val previous = original.opt(key)
-            when {
-                key in lists && value.trimStart().startsWith("[") -> {
-                    val array = runCatching { JSONArray(value) }.getOrNull()
-                    if (array != null) {
-                        if (key == "entries") for (index in 0 until array.length()) array.optJSONObject(index)?.remove("token")
-                        result.put(key, array)
-                    } else result.put(key, value)
-                }
-                previous != null && previous.toString() == value -> result.put(key, previous)
-                else -> result.put(key, value)
-            }
-        }
-        return result
-    }
-
-    fun mode(context: android.content.Context, configuration: IslandConfiguration) =
+internal fun configurationMode(context: android.content.Context, configuration: IslandConfiguration) =
         if (configuration.stringValue("action").isNotBlank()) "action" else IslandEntries.targetKind(context, configuration)
 
+/** Validate nested shapes independently of serialization and field visibility. */
+internal object ListValidator {
     private val members = mapOf(
         "exp_buttons" to setOf("label", "id", "value", "actions"),
         "exp_rows" to setOf("label", "value"),
@@ -59,12 +20,12 @@ internal object BuilderJson {
     fun cleanLists(
         configuration: MutableMap<String, String>, unknown: MutableList<String>, path: String, runtime: Boolean = false,
     ) {
-        for (key in lists) {
+        for (key in ConfigurationJson.lists) {
             val value = configuration.stringValue(key).trim()
-            if (value.isBlank() || isVariable(value)) continue
+            if (value.isBlank() || ConfigurationJson.isVariable(value)) continue
             val limit = when (key) {
                 "exp_buttons" -> SurfaceButton.LIMIT
-                "exp_rows" -> ROWS_LIMIT
+                "exp_rows" -> ConfigurationJson.ROWS_LIMIT
                 else -> null
             }
             if (limit != null && !value.startsWith("[")) {
@@ -74,7 +35,7 @@ internal object BuilderJson {
                 }
                 continue
             }
-            val array = JSONArray(value)
+            val array = ConfigurationJson.array(value)
             if (limit != null) require(array.length() <= limit) { key }
             for (index in 0 until array.length()) {
                 val entry = array.getJSONObject(index)
@@ -94,7 +55,7 @@ internal object BuilderJson {
                 if (key == "entries" || key == "exp_pages") {
                     val child = parseConfiguration(entry).toMutableMap()
                     cleanLists(child, unknown, location, runtime)
-                    array.put(index, encode(child, entry))
+                    array.put(index, ConfigurationJson.encode(child, entry))
                 }
             }
             configuration[key] = array.toString()

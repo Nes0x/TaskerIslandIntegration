@@ -1,6 +1,5 @@
 package pl.nes0x.taskerislandintegration
 
-import org.json.JSONArray
 import org.json.JSONObject
 
 data class SurfaceButton(
@@ -16,7 +15,7 @@ data class SurfaceButton(
             if (!raw.trimStart().startsWith("[")) {
                 return pairs(raw, "label", "id").map { (label, identifier) -> legacy(label, identifier) }.take(LIMIT)
             }
-            val entries = runCatching { JSONArray(raw) }.getOrNull() ?: return emptyList()
+            val entries = runCatching { ConfigurationJson.array(raw) }.getOrNull() ?: return emptyList()
             return (0 until entries.length()).mapNotNull { index ->
                 val entry = entries.optJSONObject(index) ?: return@mapNotNull null
                 val button = legacy(entry.optString("label"), entry.optString("id"))
@@ -35,12 +34,7 @@ data class SurfaceButton(
             return SurfaceButton(label, identifier, actions)
         }
 
-        fun encode(buttons: List<SurfaceButton>): String {
-            val entries = JSONArray()
-            buttons.filter { it.label.isNotBlank() }.take(LIMIT).forEach {
-                entries.put(JSONObject().put("label", it.label).put("id", it.identifier).put("actions", it.actions).put("value", it.value))
-            }
-            return if (entries.length() == 0) "" else entries.toString()
-        }
+        fun encode(buttons: List<SurfaceButton>): String =
+            ConfigurationJson.buttons(buttons.filter { it.label.isNotBlank() }.take(LIMIT))
     }
 }

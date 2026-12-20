@@ -401,7 +401,7 @@ class BuilderUiTest {
         ui.onNodeWithText(ui.activity.getString(R.string.builder_send_intent_button)).performClick()
         ui.runOnIdle {
             val text = clip.primaryClip!!.getItemAt(0).text.toString()
-            org.junit.Assert.assertEquals("Café ☕", BuilderJson.parse(text).getString("title"))
+            org.junit.Assert.assertEquals("Café ☕", ConfigurationJson.parse(text).getString("title"))
         }
     }
 

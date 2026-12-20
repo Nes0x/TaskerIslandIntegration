@@ -85,20 +85,24 @@ fun SurfaceBody(
         disabledContainerColor = disabledFill,
         disabledContentColor = contrastingButtonText(disabledFill, buttonBackdrop).copy(alpha = 0.6f),
     )
-    val latestConfiguration by rememberUpdatedState(configuration)
+    val controls = remember(configuration, kind) { SurfaceControls(configuration, kind == "brief") }
+    val latest by rememberUpdatedState(controls)
     val noRipple = remember { MutableInteractionSource() }
-    val key = configuration.stringValue("key")
+    val key = controls.key
     val pages = remember(configuration["exp_pages"]) { configuration.expandedPages().orEmpty() }
     var pageIndex by remember(surfaceKey) { mutableIntStateOf(0) }
     val currentPage = pageIndex.coerceIn(0, pages.lastIndex.coerceAtLeast(0))
-    val details = pages.getOrNull(currentPage)?.let(configuration::withPageDetails) ?: configuration
+    val details = remember(configuration, currentPage, controls.showHeader) {
+        val fields = pages.getOrNull(currentPage)?.let(configuration::withPageDetails) ?: configuration
+        SurfaceContent(fields, controls.showHeader)
+    }
     val horizontalPadding = previewFrame?.horizontalPadding ?: with(density) {
         info?.expandedPaddingPx?.takeIf { it > 0 }?.toDp()?.coerceIn(8.dp, 32.dp) ?: 16.dp
     }
 
     fun performGestureActions(gesture: String, actions: String, identifier: String = "", value: String = "") {
         if (preview != null) preview(gesture, actions, identifier, value)
-        else IslandBridge.performGestureActions(context, surfaceKey, kind, key, gesture, actions, identifier, value, latestConfiguration.stringValue("data"))
+        else IslandBridge.performGestureActions(context, surfaceKey, kind, key, gesture, actions, identifier, value, latest.data)
     }
 
     if (preview == null) {
@@ -106,12 +110,12 @@ fun SurfaceBody(
             if (kind == "brief") IslandBridge.briefPageShown(surfaceKey)
             onDispose {
                 if (kind == "brief") IslandBridge.briefPageHidden(surfaceKey)
-                performGestureActions("hidden", latestConfiguration.stringValue("on_hidden"))
+                performGestureActions("hidden", latest.onHidden)
             }
         }
         LaunchedEffect(surfaceKey) {
-            if (kind == "brief") performGestureActions("tap", latestConfiguration.briefTap())
-            performGestureActions("shown", latestConfiguration.stringValue("on_shown"))
+            if (kind == "brief") performGestureActions("tap", latest.briefTap)
+            performGestureActions("shown", latest.onShown)
         }
     }
 
@@ -131,7 +135,7 @@ fun SurfaceBody(
             .background(if (preview != null) hostBackground else Color.Transparent)
             .background(backgroundColor)
             .clickable(interactionSource = noRipple, indication = null) {
-                performGestureActions("expanded_tap", latestConfiguration["expanded_tap"] ?: "callback")
+                performGestureActions("expanded_tap", latest.onTap)
             }
             .padding(horizontal = horizontalPadding, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -140,7 +144,7 @@ fun SurfaceBody(
         if (pages.size > 1) {
             fun changePage(index: Int) {
                 pageIndex = index
-                performGestureActions("page", latestConfiguration.stringValue("on_page"), value = (index + 1).toString())
+                performGestureActions("page", latest.onPage, value = (index + 1).toString())
             }
             Row(
                 Modifier.fillMaxWidth(),
@@ -161,14 +165,14 @@ fun SurfaceBody(
             }
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            SurfaceDetails(kind, details, foregroundColor, accent)
+            SurfaceDetails(details, foregroundColor, accent)
         }
 
-        configuration["exp_input"]?.let { hint ->
+        controls.inputHint?.let { hint ->
             var value by remember(surfaceKey) { mutableStateOf("") }
             fun submit() {
-                performGestureActions("input", latestConfiguration["input_action"] ?: "callback", value = value)
-                if (!latestConfiguration.isDisabled("input_clear")) value = ""
+                performGestureActions("input", latest.inputAction, value = value)
+                if (latest.clearInput) value = ""
             }
             if (preview == null) {
                 DisposableEffect(surfaceKey) {
@@ -189,13 +193,13 @@ fun SurfaceBody(
                 Button(
                     onClick = ::submit,
                     colors = actions,
-                ) { Text(configuration.stringValue("exp_input_button").ifBlank { "OK" }) }
+                ) { Text(controls.inputButton) }
             }
         }
 
-        val buttons = remember(configuration["exp_buttons"]) { SurfaceButton.parse(configuration.stringValue("exp_buttons")) }
+        val buttons = controls.buttons
         if (buttons.isNotEmpty()) {
-            val columns = (configuration.integerOrNull("exp_button_columns") ?: if (kind == "brief") 2 else 4).coerceIn(1, 4)
+            val columns = controls.columns
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 maxItemsInEachRow = columns,
@@ -220,11 +224,11 @@ private fun BriefCardSurface(configuration: IslandConfiguration, shape: String, 
     val background = panelBackground(configuration["exp_bg"])
     val foreground = configuration.surfaceTextColor(background, islandBackdrop(info))
     val accent = colorOf(configuration["accent"]) ?: info?.let { Color(it.accent) } ?: Color.White
-    val title = configuration.stringValue("exp_title")
-        .ifBlank { configuration.stringValue("title").ifBlank { configuration.stringValue("text") } }
-    val subtitle = configuration.stringValue("exp_body").ifBlank { configuration.stringValue("subtitle") }
-    val headerIcon = configuration.stringValue("exp_icon_b64")
-    val panelImage = configuration.stringValue("exp_image_b64")
+    val content = remember(configuration) { SurfaceContent(configuration, showHeader = true) }
+    val title = content.title
+    val subtitle = content.body
+    val headerIcon = content.icon.image
+    val panelImage = content.image
     val standardIcon = configuration.stringValue("icon_b64")
     val standardEmoji = configuration.stringValue("emoji")
     val detailsIcon = remember(headerIcon, panelImage) {
@@ -233,7 +237,7 @@ private fun BriefCardSurface(configuration: IslandConfiguration, shape: String, 
     val regularIcon = remember(standardIcon, standardEmoji, detailsIcon == null) {
         if (detailsIcon == null) HostPayloadFactory.iconBitmap(standardEmoji, standardIcon) else null
     }
-    val headerEmoji = configuration.stringValue("exp_emoji")
+    val headerEmoji = content.icon.emoji
     val showHeaderEmoji = detailsIcon == null && headerEmoji.isNotBlank()
     val iconFilter = when {
         detailsIcon != null -> if (detailsIcon.second.isMaterialIcon()) ColorFilter.tint(accent) else null
@@ -247,8 +251,8 @@ private fun BriefCardSurface(configuration: IslandConfiguration, shape: String, 
     val trailingFilter = briefIconFilter(
         configuration["trailing_tone"]?.takeIf { it.isNotBlank() } ?: defaultPillIconTone(trailingImage), accent,
     )
-    val progress = configuration.integerOrNull("exp_progress")
-    val progressLabel = configuration.stringValue("exp_progress_label")
+    val progress = content.progress
+    val progressLabel = content.progressLabel
 
     Box(
         Modifier.fillMaxSize().background(background).padding(if (vertical) 10.dp else 12.dp),
@@ -352,21 +356,20 @@ internal fun contrastingButtonText(fill: Color, backdrop: Color): Color {
 }
 
 @Composable
-private fun SurfaceDetails(kind: String, configuration: IslandConfiguration, foregroundColor: Color, accent: Color) {
-    val showHeader = kind == "brief" && !configuration.isDisabled("page_header")
-    val title = configuration.stringValue("exp_title").ifBlank { if (showHeader) configuration.stringValue("title").ifBlank { configuration.stringValue("text") } else "" }
-    val body = configuration.stringValue("exp_body").ifBlank { if (showHeader) configuration.stringValue("subtitle") else "" }
-    val headerIcon = configuration.stringValue("exp_icon_b64")
+private fun SurfaceDetails(content: SurfaceContent, foregroundColor: Color, accent: Color) {
+    val title = content.title
+    val body = content.body
+    val headerIcon = content.icon.image
     val headerBitmap = remember(headerIcon) { decodeEmbeddedImage(headerIcon, 64) }
     if (headerBitmap != null) Image(
         headerBitmap.asImageBitmap(), null, Modifier.size(40.dp),
         colorFilter = if (headerIcon.isMaterialIcon()) ColorFilter.tint(accent) else null,
     )
-    else configuration["exp_emoji"]?.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 40.sp) }
+    else content.icon.emoji.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 40.sp) }
     if (title.isNotBlank()) Text(title, color = foregroundColor, fontSize = 20.sp, fontWeight = FontWeight.Bold)
     if (body.isNotBlank()) Text(body, color = foregroundColor.copy(alpha = 0.8f), fontSize = 15.sp)
 
-    val image = configuration.stringValue("exp_image_b64")
+    val image = content.image
     if (image.isNotBlank()) {
         val bitmap = remember(image) { decodeEmbeddedImage(image, 1024) }
         bitmap?.let {
@@ -374,8 +377,8 @@ private fun SurfaceDetails(kind: String, configuration: IslandConfiguration, for
         }
     }
 
-    configuration.integerOrNull("exp_progress")?.let { progress ->
-        configuration["exp_progress_label"]?.takeIf { it.isNotBlank() }?.let { Text(it, color = foregroundColor.copy(alpha = 0.8f), fontSize = 13.sp) }
+    content.progress?.let { progress ->
+        content.progressLabel.takeIf { it.isNotBlank() }?.let { Text(it, color = foregroundColor.copy(alpha = 0.8f), fontSize = 13.sp) }
         LinearProgressIndicator(
             progress = { progress.coerceIn(0, 100) / 100f },
             modifier = Modifier.fillMaxWidth(),
@@ -384,7 +387,7 @@ private fun SurfaceDetails(kind: String, configuration: IslandConfiguration, for
         )
     }
 
-    val rows = remember(configuration["exp_rows"]) { pairs(configuration.stringValue("exp_rows"), "label", "value") }
+    val rows = content.rows
     rows.forEach { (label, value) ->
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(label, Modifier.weight(1f), color = foregroundColor.copy(alpha = 0.7f), fontSize = 14.sp)

@@ -59,7 +59,7 @@ class PluginProtocolTest {
         val raw = """{"expanded":true,"exp_progress":5,"exp_pages":[{"exp_image_b64":"$image","exp_title":"%title"}],
             "compact_cells":[{"icon_b64":"$image"},{"text":"Keep"}]}"""
         val checked = checkTaskerEditorImages(TaskerBlock.Json, mapOf("json" to raw))
-        val json = BuilderJson.parse(checked.configuration.getValue("json"))
+        val json = ConfigurationJson.parse(checked.configuration.getValue("json"))
         assertTrue(checked.omitted)
         assertEquals(true, json.get("expanded"))
         assertEquals(5, json.get("exp_progress"))

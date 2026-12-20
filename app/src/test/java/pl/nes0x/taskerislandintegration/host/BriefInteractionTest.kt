@@ -548,6 +548,41 @@ class BriefInteractionTest {
     }
 
     @Test
+    fun upgradingFromOriginalToFork231RestoresExtensionsWithoutReplayingRequests() {
+        fun attach(publisher: Publisher, code: Long) {
+            val handle = IslandHostHandle::class.java.getConstructor(IIslandHost::class.java).newInstance(host)
+            IslandBridge.attach(application, handle, HostInfo(ESSENTIALS, supportsCardShapes = true),
+                identify = { _, _ -> EssentialsHost(publisher, "23.1", code) })
+            shadowOf(Looper.getMainLooper()).idle()
+        }
+
+        attach(Publisher.ORIGINAL, 80)
+        val result = submit(
+            "key" to "timer", "text" to "Ready", "peek" to "true", "expanded" to "true",
+            "expanded_timeout_s" to "5", "on_timeout" to "callback", "dismissible" to "true",
+            "on_dismiss" to "callback+remove",
+        )
+        assertTrue(result.extensionsSkipped)
+        val original = requireNotNull(published).items.single()
+        assertNull(original.expandedTimeoutMs)
+        assertNull(original.interactions.onDismiss)
+
+        attach(Publisher.NES0X, 84)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(350))
+        assertEquals(Delivery.CANCELLED, result.followUp?.delivery)
+        assertTrue(requests.isEmpty())
+        val restored = requireNotNull(published).items.single()
+        assertEquals(original.compact, restored.compact)
+        assertEquals(5_000L, restored.expandedTimeoutMs)
+        assertEquals("timeout:timer", restored.onExpandedTimeout?.target)
+        assertEquals("dismiss:timer", restored.interactions.onDismiss?.target)
+        IslandBridge.dispatch(application, "dismiss", "timer")
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("dismiss", callbacks().single().getStringExtra("gesture"))
+        assertTrue(requireNotNull(published).items.isEmpty())
+    }
+
+    @Test
     fun replacingHostCancelsPendingRequestsButKeepsEntries() {
         send("""{"key":"timer","text":"Ready","peek":true}""")
         IslandBridge.briefPageShown(surfaceKey)

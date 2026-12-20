@@ -29,9 +29,9 @@ Folders group code by feature. Preserve component names referenced by the manife
 | Folder | Responsibility | Tests |
 |---|---|---|
 | `tasker/` | Plugin protocol, editors, SEND and TAPPED | PluginProtocolTest, PluginEditorTest |
-| `island/` | Commands, state, gestures and orchestration through IslandBridge | IslandEntriesTest, BriefConfigurationTest |
+| `island/` | Wire format, typed entries, commands and publication through IslandBridge | ConfigurationJsonTest, PillTest, IslandEntriesTest, BriefConfigurationTest |
 | `host/` | Binder session, Essentials service and SDK payloads | EssentialsHostTest, BriefInteractionTest |
-| `builder/` | Form, rules, field editors and preview | BuilderRulesTest, BuilderMatrixTest, BuilderUiTest |
+| `builder/` | Form, field policies, validators, editors and preview | BuilderRulesTest, BuilderMatrixTest, BuilderUiTest |
 | `storage/` | Preferences, library and draft recovery | BuilderIntegrationTest, BriefInteractionTest |
 | `surface/` | Remote views, buttons and images | ButtonContrastTest, BriefInteractionTest |
 | `updates/` | Stable GitHub releases, settings and scheduled notifications | StableReleaseTest, UpdateNotificationsTest |
@@ -67,7 +67,7 @@ Record both SHAs and test an existing profile on the previous and new hosts. Use
 
 BuilderSchema supplies field types and groups. BuilderState retains edits. BuilderRules.active
 controls field visibility and payload inclusion. BuilderRules.errors blocks submission.
-BuilderState.warnings provides context. BuilderJson validates a temporary copy before import.
+BuilderState.warnings provides context. ConfigurationJson reads and writes the wire format. ListValidator checks a private copy before import. ConfigurationValidator checks scalar fields and BatchValidator verifies complete batches.
 BuilderLibrary uses a separate private preference file. BuilderRecovery keeps images outside the
 saved-state bundle. TaskerFields splits dynamic strings from JSON structure for versioned bundles.
 PluginProtocol revalidates after replacement. Keep legacy bundle tests when extending the schema.
@@ -102,6 +102,14 @@ unknown signature and disconnected host. Use a disposable device for commands an
 Run scripts/test_emulator.sh only on a disposable emulator with the debug APK installed.
 For an upgrade test, install the previous debug build first and pass the new APK path as the first argument. The script checks that a stored entry survives and that its original token still authorizes removal.
 Verify both TAPPED and plugin profiles on a device with Tasker. Record these separately from JVM results.
+
+## Data flow
+
+SEND and plugin input keep their original field names until validation. CommandExecutor applies validated commands. IslandEntries resolves partial updates and deadlines. IslandBridge publishes the current feed and emits callbacks. A HostSession connection owns its pending requests and active Brief page. Changing capabilities on the same connection preserves valid requests. Replacing the Binder cancels them.
+
+HostPayloadFactory maps typed entries to the SDK for both preview and publication. Pill.Builder resolves standard and custom cells, line inheritance, gestures and timeouts. Bitmap decoding happens in the adapter so a failed image can yield its slot to the next text. Remote content is loaded by surface key on demand.
+
+ConfigurationJson uses strict Gson parsing for complete input documents and the Android JSON tree for editable fields. It accepts legacy arrays from string extras. Private list storage preserves string fields and absolute expiry. Public export preserves unchanged scalar types, restores nested arrays and strips credentials and private deadlines. See the [architecture rules](../AGENTS.md#architecture).
 
 ## State and performance
 
