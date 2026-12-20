@@ -84,8 +84,8 @@ class BuilderUiTest {
         )
         ui.onNodeWithText("Import").performClick()
         ui.onNodeWithText("Export").performClick()
-        ui.onNodeWithText("Preview").performClick()
-        ui.onNode(hasText("First pill label") and hasAnyAncestor(isDialog())).assertExists()
+        ui.onNodeWithTag("builder_inline_preview").performClick()
+        ui.onNode(hasText("First pill label") and hasAnyAncestor(hasTestTag("builder_preview_details"))).assertExists()
         ui.onNodeWithText("Hidden third label").assertDoesNotExist()
     }
 
@@ -291,46 +291,31 @@ class BuilderUiTest {
     }
 
     @Test fun wizardShowsPreviewFeedbackAndTestAtEveryStep() {
-        ui.onNode(hasStateDescription("Step 1 of 3 · Basics")).assertExists()
-        inlinePreviewText(ui.activity.getString(R.string.builder_shape_empty_preview)).assertIsDisplayed()
+        val preview = ui.onNodeWithTag("builder_inline_preview")
+        val details = ui.onNodeWithTag("builder_preview_details")
+        val review = ui.onNodeWithText("Check before adding")
+        inlinePreviewText(ui.activity.getString(R.string.builder_shape_empty_preview)).assertExists()
         ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextInput("Demo card")
         inlinePreviewText("Demo card").assertExists()
-        ui.onNodeWithText("Send current item to the island").assertDoesNotExist()
-        ui.onNodeWithText("Preview").performClick()
-        ui.onNodeWithText(ui.activity.getString(R.string.builder_appearance_preview_note)).assertExists()
-        ui.onNodeWithText("Close").performClick()
-        ui.onNodeWithText("Check before adding").assertExists()
-        ui.onNodeWithText("Next: options").performClick()
-        ui.onNode(hasStateDescription("Step 2 of 3 · Options")).assertExists()
-        ui.onNodeWithText("Send current item to the island").assertDoesNotExist()
-        inlinePreviewText("Demo card").assertIsDisplayed()
-        ui.onNodeWithText("Preview").assertExists()
-        ui.onNodeWithText("Check before adding").performClick()
-        ui.onNodeWithText("Cancel").performClick()
-        ui.onNodeWithText("Feedback (", substring = true).performClick()
-        ui.onNodeWithText("Feedback").assertExists()
-        ui.onNodeWithText("Close").performClick()
-        ui.onNodeWithText("Next: export").performClick()
-        ui.onNode(hasStateDescription("Step 3 of 3 · Export")).assertExists()
-        inlinePreviewText("Demo card").assertIsDisplayed()
-        ui.onNodeWithText("Preview").assertExists()
-        ui.onNodeWithText("Feedback (", substring = true).assertExists()
-        ui.onNodeWithText("Check before adding").assertExists()
-    }
 
-    @Test fun tappingTheInlinePreviewOpensTheSameLocalDialogOnEveryStep() {
-        val preview = ui.onNode(hasTestTag("builder_inline_preview"))
-        val title = ui.activity.getString(R.string.inline_live_preview_approximate_bcee1a01)
-        val before = ui.runOnIdle { IslandBridge.version }
         for (step in listOf("Basics", "Options", "Export")) {
             ui.onNodeWithText(step).performClick()
-            preview.assertIsDisplayed().performClick()
-            ui.onNode(hasText(title) and hasAnyAncestor(isDialog())).assertExists()
+            preview.assertIsDisplayed()
+            review.assertDoesNotExist()
+            preview.performClick()
+            details.assertExists()
+            review.assertIsDisplayed().assertIsEnabled()
+            ui.onNode(isDialog()).assertDoesNotExist()
+            preview.performClick()
+            details.assertDoesNotExist()
+            ui.onNodeWithText("Feedback (", substring = true).performClick()
+            ui.onNodeWithText("Feedback").assertExists()
             ui.onNodeWithText("Close").performClick()
         }
-        ui.onNodeWithText("Preview").performClick()
-        ui.onNode(hasText(title) and hasAnyAncestor(isDialog())).assertExists()
-        ui.runOnIdle { assertEquals(before, IslandBridge.version) }
+        preview.performClick()
+        review.performClick()
+        ui.onNodeWithText("Cancel").performClick()
+        details.assertExists()
     }
 
     @Test fun islandGesturesSeparatePillTapFromLineBehavior() {
@@ -365,9 +350,9 @@ class BuilderUiTest {
         inlinePreviewText("Line sample").assertIsDisplayed()
         inlinePreviewText("Pill sample").assertDoesNotExist()
 
-        ui.onNodeWithText("Preview").performClick()
-        ui.onNode(hasText("Pill sample") and hasAnyAncestor(isDialog())).assertIsDisplayed()
-        ui.onNode(hasText("Line sample") and hasAnyAncestor(isDialog())).assertIsDisplayed()
+        ui.onNodeWithTag("builder_inline_preview").performClick()
+        ui.onNode(hasText("Pill sample") and hasAnyAncestor(hasTestTag("builder_preview_details"))).performScrollTo().assertIsDisplayed()
+        ui.onNode(hasText("Line sample") and hasAnyAncestor(hasTestTag("builder_preview_details"))).performScrollTo().assertIsDisplayed()
     }
 
     @Test fun previewReportsPageNumberWithoutAnExtraActionAndNeverPublishes() {
@@ -378,11 +363,11 @@ class BuilderUiTest {
         )
         ui.onNodeWithText("Import").performClick()
         val before = ui.runOnIdle { IslandBridge.version }
-        ui.onNodeWithText("Preview").performClick()
+        ui.onNodeWithTag("builder_inline_preview").performClick()
         ui.onNodeWithText("Next").performScrollTo().performClick()
         ui.onNodeWithText("Second").assertExists()
         ui.onNodeWithText("Page changed · 2").assertExists()
-        ui.onAllNodes(hasText("Header") and hasAnyAncestor(isDialog())).assertCountEquals(1)
+        ui.onAllNodes(hasText("Header") and hasAnyAncestor(hasTestTag("builder_preview_details"))).assertCountEquals(1)
         ui.runOnIdle { assertEquals(before, IslandBridge.version) }
     }
 
@@ -396,6 +381,7 @@ class BuilderUiTest {
         )
         ui.onNodeWithText("Import").performClick()
         inlinePreviewText(ui.activity.getString(R.string.preview_audio_fallback)).assertExists()
+        ui.onNodeWithTag("builder_inline_preview").performClick()
         ui.onNodeWithText("Check before adding").performClick()
         ui.onNode(hasText("Lyrics") and hasAnyAncestor(isDialog())).assertExists()
         ui.onNodeWithText("Save in app").assertDoesNotExist()
@@ -445,6 +431,7 @@ class BuilderUiTest {
         ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextReplacement("Battery %BATT%")
         ui.onNodeWithText("Export").performClick()
         val before = ui.runOnIdle { IslandStore.load(ui.activity, "brief") }
+        ui.onNodeWithTag("builder_inline_preview").performClick()
         ui.onNodeWithText("Check before adding").assertIsDisplayed().assertIsEnabled().performClick()
         ui.onNodeWithText("This preview uses sample data.", substring = true).assertExists()
         ui.onNodeWithText("Battery 75%").assertExists()
@@ -463,6 +450,7 @@ class BuilderUiTest {
             ui.onNodeWithText("Item ID").performScrollTo().performTextReplacement(key)
             ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextReplacement("Battery %BATT%")
             ui.onNodeWithText("Export").performClick()
+            ui.onNodeWithTag("builder_inline_preview").performClick()
             ui.onNodeWithText("Check before adding").performClick()
             ui.onNodeWithText("Battery 75%").assertExists()
             ui.runOnIdle { org.junit.Assert.assertFalse(IslandStore.load(ui.activity, "brief").any { it["key"] == key }) }

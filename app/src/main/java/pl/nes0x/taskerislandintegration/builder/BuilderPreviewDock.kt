@@ -1,0 +1,114 @@
+package pl.nes0x.taskerislandintegration
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+
+@Composable
+internal fun BuilderPreviewRow(
+    mode: String,
+    configuration: IslandConfiguration,
+    expanded: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val label = stringResource(if (expanded) R.string.builder_collapse_preview else R.string.builder_expand_preview)
+    val state = stringResource(if (expanded) R.string.builder_preview_expanded else R.string.builder_preview_collapsed)
+    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    BoxWithConstraints(
+        modifier.heightIn(min = 48.dp)
+            .testTag("builder_inline_preview")
+            .clip(MaterialTheme.shapes.medium)
+            .clickable(onClickLabel = label, role = Role.Button, onClick = onToggle)
+            .semantics { stateDescription = state }
+            .padding(start = 8.dp, end = 6.dp, top = 3.dp, bottom = 3.dp),
+    ) {
+        // Keep the label and affordance usable at large font sizes; trim the artwork first.
+        val showThumbnail = !expanded && maxWidth >= 148.dp && LocalDensity.current.fontScale <= 1.3f
+        Row(
+            Modifier.fillMaxWidth().align(Alignment.CenterStart),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(if (showThumbnail) R.string.export_preview_section else R.string.preview_approximate),
+                modifier = if (showThumbnail) Modifier else Modifier.weight(1f, fill = false),
+                style = MaterialTheme.typography.labelLarge,
+                color = color,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (showThumbnail) {
+                Box(Modifier.weight(1f, fill = false).widthIn(max = 92.dp).heightIn(max = 47.dp).clip(MaterialTheme.shapes.small)) {
+                    ComponentPreview(mode, configuration, includeSurface = false, showCaption = false, compact = true)
+                }
+            }
+            Canvas(Modifier.size(16.dp)) {
+                val point = if (expanded) 0.35f else 0.65f
+                val side = 1f - point
+                val middle = Offset(size.width * 0.5f, size.height * point)
+                val width = 2.dp.toPx()
+                drawLine(color, Offset(size.width * 0.25f, size.height * side), middle, width, StrokeCap.Round)
+                drawLine(color, middle, Offset(size.width * 0.75f, size.height * side), width, StrokeCap.Round)
+            }
+        }
+    }
+}
+
+@Composable
+internal fun BuilderPreviewDetails(
+    mode: String,
+    configuration: IslandConfiguration,
+    hasSurface: Boolean,
+    detailsMaxHeight: Dp,
+    canTest: Boolean,
+    onTest: () -> Unit,
+) {
+    val context = LocalContext.current
+    var previewEvent by remember(mode) { mutableStateOf("") }
+    Column(
+        Modifier.fillMaxWidth().testTag("builder_preview_details").padding(horizontal = 8.dp, vertical = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Column(
+            Modifier.fillMaxWidth().heightIn(max = detailsMaxHeight).testTag("builder_preview_scroll")
+                .verticalScroll(rememberScrollState()).padding(vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(stringResource(R.string.builder_appearance_preview_note),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            ComponentPreview(mode, configuration, includeSurface = false, showCaption = false)
+            if (mode in VIEW && hasSurface) {
+                Text(stringResource(R.string.inline_view_preview_29c42fe5), style = MaterialTheme.typography.labelLarge)
+                SurfaceBody(configuration.surfaceKey(mode), mode, configuration, info = IslandBridge.previewHostInfo) { gesture, actions, identifier, value ->
+                    previewEvent = listOfNotNull(
+                        IslandEventFilter.fromGesture(gesture)?.let { context.getString(it.label) } ?: gesture,
+                        identifier.takeIf { it.isNotBlank() }, value.takeIf { it.isNotBlank() },
+                        actions.takeIf { it.isNotBlank() }?.let { actionSummary(context, it) },
+                    ).joinToString(" · ")
+                }
+                if (previewEvent.isNotBlank()) Text(previewEvent, style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        ReviewBeforeAddingButton(enabled = canTest, onClick = onTest)
+    }
+}

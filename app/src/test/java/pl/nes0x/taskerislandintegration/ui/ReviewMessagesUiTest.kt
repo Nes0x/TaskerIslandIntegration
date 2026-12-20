@@ -2,6 +2,7 @@ package pl.nes0x.taskerislandintegration
 
 import androidx.annotation.StringRes
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -31,7 +32,7 @@ class ReviewMessagesUiTest {
     }
 
     @Test fun unsupportedAttachmentWithVariableExplainsBothLimits() {
-        openReview("""{"kind":"attach","key":"test_audio","match_title":"%track"}""")
+        openReview("""{"kind":"attach","key":"test_audio","match_title":"%track"}""", hasPreview = true)
 
         text(R.string.review_sample_warning).assertExists()
         text(R.string.review_audio_unavailable).assertExists()
@@ -48,13 +49,14 @@ class ReviewMessagesUiTest {
         text(R.string.main_remove).assertExists()
     }
 
-    private fun openReview(json: String) {
+    private fun openReview(json: String, hasPreview: Boolean = false) {
         ui.onNodeWithText("Open builder").performClick()
         text(R.string.inline_more_ways_to_start_025aa8ea).performScrollTo().performClick()
         ui.onNodeWithText("Import JSON").performScrollTo().performClick()
         ui.onNodeWithText("JSON / json:").performTextReplacement(json)
         ui.onNodeWithText("Import").performClick()
         text(R.string.inline_export_b1c93ae4).performClick()
+        if (hasPreview) ui.onNodeWithTag("builder_inline_preview").performClick()
         text(R.string.review_test).performClick()
     }
 }

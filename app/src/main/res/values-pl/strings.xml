@@ -870,10 +870,11 @@
     <string name="builder_feedback_topic_image">Obrazy</string>
     <string name="builder_feedback_results">Ostatnie wyniki</string>
     <string name="builder_feedback_tips">Warto wiedzieć</string>
-    <string name="builder_hide_inline_preview">Ukryj mały podgląd</string>
-    <string name="builder_show_inline_preview">Pokaż mały podgląd</string>
-    <string name="builder_inline_open_preview">Otwórz pełny podgląd</string>
-    <string name="builder_inline_full_preview_hint">Otwórz „Podgląd”, żeby zobaczyć cały widok.</string>
+    <string name="builder_expand_preview">Rozwiń podgląd</string>
+    <string name="builder_collapse_preview">Zwiń podgląd</string>
+    <string name="builder_preview_expanded">Rozwinięty</string>
+    <string name="builder_preview_collapsed">Zwinięty</string>
+    <string name="builder_inline_full_preview_hint">Rozwiń podgląd, żeby zobaczyć cały widok.</string>
     <string name="builder_appearance_preview_note">Możesz tu wypróbować przyciski i pola. Podgląd niczego nie wysyła do Taskera ani do Essentials.</string>
     <string name="builder_feedback_open">Zobacz uwagi</string>
     <string name="symbol_source_emoji">Emoji</string>

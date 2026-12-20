@@ -5,6 +5,7 @@ import pl.nes0x.taskerislandintergration.MainActivity
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performClick
@@ -30,6 +31,7 @@ class EnglishUiTest {
             composeRule.onNodeWithText("Open builder").performClick()
             composeRule.onNodeWithText("Next: options").performClick()
             composeRule.onNodeWithText("Next: export").performClick()
+            composeRule.onNodeWithTag("builder_inline_preview").performClick()
             composeRule.onNodeWithText("Check before adding").performClick()
             composeRule.onNodeWithText(composeRule.activity.getString(R.string.review_offline)).assertExists()
             composeRule.runOnIdle { assertEquals(0, IslandStore.load(composeRule.activity, "item").size) }
@@ -51,6 +53,7 @@ class EnglishUiTest {
             composeRule.onNodeWithText("Item ID").performScrollTo().performTextReplacement(key)
             composeRule.onNodeWithText("Pill text").performScrollTo().performTextReplacement("%BATT%")
             composeRule.onNodeWithText("Export").performClick()
+            composeRule.onNodeWithTag("builder_inline_preview").performClick()
             composeRule.onNodeWithText("Check before adding").performClick()
             composeRule.onNodeWithText("75%").assertExists()
             composeRule.onNodeWithText("Save anyway").performClick()
@@ -112,7 +115,7 @@ class EnglishUiTest {
         composeRule.onNodeWithText("Page shown when opening the card").performScrollTo().performClick()
         composeRule.onNodeWithText("Buttons").assertExists()
         composeRule.onNodeWithText("Next: export").performClick()
-        composeRule.onNodeWithText("Preview").performClick()
+        composeRule.onNodeWithTag("builder_inline_preview").performClick()
         composeRule.onNodeWithText("Refresh").assertExists()
     }
 

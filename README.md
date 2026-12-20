@@ -42,7 +42,7 @@ Prefer a ready-made example? Choose **Start with a template → Phone battery**.
 
 ## Interactive builder and configuration library
 
-**Preview** lets you try buttons, text input and page navigation without sending anything. **Check before adding** lets you test a real change after confirmation. For Tasker variables, it shows sample data. If you choose **Send anyway**, the island may show a variable name such as `%BATT%`. Run the task in Tasker to see the current value. [Builder guide](DOCS.md#interactive-builder)
+Expand the preview bar to try buttons, text input and page navigation without sending anything. **Check before adding** lets you test a real change after confirmation. For Tasker variables, it shows sample data. If you choose **Send anyway**, the island may show a variable name such as `%BATT%`. Run the task in Tasker to see the current value. [Builder guide](DOCS.md#interactive-builder)
 
 **Tasker variables.** Tap **%** for a choice or use **⋮ → Tasker variable** for a switch. The hint shows the values Tasker accepts. For example, enter `%shape` under **Card shape**. Before the plugin action, use **Variable Set** in Tasker with **Name** `%shape` and **To** `square` or `wide`. For switches, use `true` or `false`.
 
@@ -54,7 +54,7 @@ For an icon or panel image, choose an image file, use a direct HTTPS link, or pr
 
 ## What's new in 1.5.1
 
-- See a preview and all warnings from any step. Use **Check before adding** to try the item on the Island.
+- See a preview and all warnings from any step. Expand the preview bar and choose **Check before adding** to try the item on the Island.
 - Find settings for the pill, line and expanded view in separate groups, with clearer hints about what Essentials controls.
 - See examples of values to use with Tasker variables. If an image is too large to send, the add-on can skip it and tell you what happened.
 

@@ -184,9 +184,10 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Strona po otwarciu karty").performScrollTo().performClick()
         composeRule.onNodeWithText("Przyciski").assertExists()
         composeRule.onNodeWithText("Dalej: eksport").performClick()
-        composeRule.onNodeWithText("Podgląd").performClick()
+        composeRule.onNodeWithTag("builder_inline_preview").performClick()
         composeRule.onNodeWithText("Odśwież").assertExists()
-        composeRule.onNodeWithText("Zamknij").performClick()
+        composeRule.onNodeWithTag("builder_inline_preview").performClick()
+        composeRule.onNodeWithTag("builder_preview_details").assertDoesNotExist()
     }
 
     @Test
@@ -200,6 +201,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Wyślij aktualny element na wyspę").assertDoesNotExist()
         composeRule.onNodeWithText("Dalej: eksport").performClick()
         composeRule.onNode(hasStateDescription("Krok 3 z 3 · Eksport")).assertExists()
+        composeRule.onNodeWithTag("builder_inline_preview").performClick()
         composeRule.onNodeWithText("Sprawdź przed dodaniem").assertExists()
     }
 
@@ -231,9 +233,10 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Strona po otwarciu karty").performScrollTo().performClick()
         composeRule.onNodeWithText("Przyciski").assertExists()
         composeRule.onNodeWithText("Dalej: eksport").performClick()
-        composeRule.onNodeWithText("Podgląd").performClick()
+        composeRule.onNodeWithTag("builder_inline_preview").performClick()
         composeRule.onNodeWithText("Odśwież").assertExists()
-        composeRule.onNodeWithText("Zamknij").performClick()
+        composeRule.onNodeWithTag("builder_inline_preview").performClick()
+        composeRule.onNodeWithTag("builder_preview_details").assertDoesNotExist()
         composeRule.onNodeWithText("Kopiuj do Taskera").performClick()
         composeRule.runOnIdle {
             val clipboard = composeRule.activity.getSystemService(ClipboardManager::class.java)
@@ -256,7 +259,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Dalej: opcje").performClick()
         composeRule.onNodeWithText("Dalej: eksport").performClick()
 
-        composeRule.onNodeWithText("Podgląd").performClick()
+        composeRule.onNodeWithTag("builder_inline_preview").performClick()
         composeRule.onNodeWithText("Rano").assertExists()
         composeRule.onNodeWithText("Poprzednia").assertIsNotEnabled()
         composeRule.onNodeWithText("Następna").performScrollTo().performClick()
@@ -277,6 +280,7 @@ class MaterialUiTest {
         composeRule.onNode(hasText("Dopasuj do tytułu utworu") and hasSetTextAction())
             .performScrollTo().performTextReplacement("Deszcz")
         composeRule.onNodeWithText("Dla utworu „Deszcz”").assertIsDisplayed()
+        composeRule.onNodeWithTag("builder_inline_preview").performClick()
         composeRule.onNodeWithText("Sprawdź przed dodaniem").performClick()
         composeRule.onNodeWithText(composeRule.activity.getString(R.string.review_audio_unavailable)).assertExists()
         composeRule.onNodeWithText("Zamknij").performClick()
