@@ -221,12 +221,15 @@ internal fun collectBuilderFeedback(
 
 @Composable
 internal fun BuilderFeedbackButton(feedback: BuilderFeedback, onFeedback: () -> Unit) {
+    val animate = LocalAppMotionEnabled.current
     val pulse = remember { Animatable(0f) }
     var previous by remember { mutableStateOf(feedback) }
-    LaunchedEffect(feedback) {
+    LaunchedEffect(feedback, animate) {
         val added = feedback.hasNewEntriesSince(previous)
         previous = feedback
-        if (added) {
+        if (!animate) {
+            pulse.snapTo(0f)
+        } else if (added) {
             pulse.animateTo(1f, tween(150))
             pulse.animateTo(0f, tween(450))
         } else if (pulse.value != 0f) {
@@ -244,7 +247,7 @@ internal fun BuilderFeedbackButton(feedback: BuilderFeedback, onFeedback: () -> 
     IconButton(
         onClick = onFeedback,
         modifier = Modifier.semantics { text = AnnotatedString(label) },
-        colors = IconButtonDefaults.iconButtonColors(containerColor = highlight.copy(alpha = pulse.value * 0.22f)),
+        colors = IconButtonDefaults.iconButtonColors(containerColor = highlight.copy(alpha = if (animate) pulse.value * 0.22f else 0f)),
     ) {
         BadgedBox(badge = {
             if (feedback.count > 0) Badge(Modifier.clearAndSetSemantics {}, containerColor = highlight) {

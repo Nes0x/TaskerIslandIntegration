@@ -3,6 +3,7 @@ package pl.nes0x.taskerislandintegration
 import pl.nes0x.taskerislandintergration.MainActivity
 
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithTag
@@ -112,7 +113,11 @@ class EnglishUiTest {
         composeRule.onNodeWithText("Checklist buttons").performScrollTo().performClick()
         composeRule.onNode(hasText("Today") and hasSetTextAction()).assertExists()
         composeRule.onNodeWithText("Next: options").performClick()
+        val otherSection = composeRule.activity.getString(R.string.builder_update_item)
+        composeRule.onNodeWithText(otherSection).assertExists()
         composeRule.onNodeWithText("Page shown when opening the card").performScrollTo().performClick()
+        composeRule.onNodeWithTag("builder_options_back").assertIsDisplayed()
+        composeRule.onNodeWithText(otherSection).assertDoesNotExist()
         composeRule.onNodeWithText("Buttons").assertExists()
         composeRule.onNodeWithText("Next: export").performClick()
         composeRule.onNodeWithTag("builder_inline_preview").performClick()

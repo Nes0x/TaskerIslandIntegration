@@ -47,7 +47,9 @@ internal fun ExpandablePanel(
         nested -> 8.dp
         else -> 4.dp
     }
-    Column(Modifier.fillMaxWidth().then(panelModifier)) {
+    // The top-level panel also covers its nested sections so only one resize runs at a time.
+    val expansion = if (nested) Modifier else Modifier.appExpansionMotion()
+    Column(Modifier.fillMaxWidth().then(panelModifier).then(expansion)) {
         Row(
             Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = if (open) context.getString(R.string.inline_collapse_46838b30) else context.getString(R.string.inline_expand_a5bc43ba)) { open = !open }
                 .semantics { stateDescription = if (open) context.getString(R.string.inline_expanded_aeea3495) else context.getString(R.string.inline_collapsed_3f545724) }.heightIn(min = 58.dp).padding(horizontal = inset, vertical = 12.dp),
@@ -55,11 +57,7 @@ internal fun ExpandablePanel(
         ) {
             if (icon != null) {
                 val size = if (nested) 18.dp else 22.dp
-                if (icon in setOf("peek", "query", "event", "json", "action", "items", "page", "input", "button", "tap", "refresh")) {
-                    PluginIcon(icon, Modifier.size(size))
-                } else if (nested) {
-                    BuilderIcon(icon, Modifier.size(size))
-                } else BuilderIcon(icon)
+                BuilderSectionIcon(icon, Modifier.size(size))
                 Spacer(Modifier.width(if (nested) 10.dp else 12.dp))
             }
             Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)

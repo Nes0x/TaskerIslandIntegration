@@ -49,6 +49,11 @@ object IslandStore {
     fun setAllowUnauthenticatedAccess(context: Context, enabled: Boolean) =
         preferencesFor(context).edit { putBoolean("allow_unauthenticated", enabled) }
 
+    internal fun reduceMotion(context: Context): Boolean = preferencesFor(context).getBoolean("reduce_motion", false)
+
+    internal fun setReduceMotion(context: Context, enabled: Boolean) =
+        preferencesFor(context).edit { putBoolean("reduce_motion", enabled) }
+
     fun theme(context: Context): AppTheme {
         val saved = preferencesFor(context).getString("theme", null)
         return AppTheme.entries.firstOrNull { it.name == saved } ?: AppTheme.DARK

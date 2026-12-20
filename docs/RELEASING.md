@@ -33,6 +33,10 @@ The generator groups bullets and removes duplicates across PRs regardless of cas
 
 Review the summary against the linked diff. Language and formatting checks cannot establish meaning, translation quality or factual accuracy. Missing PRs, direct commits and malformed sections appear in the preview and block release modes. Correct the PR body or supply a complete English replacement in `release_notes` using `##` category headings, without the outer heading. Use real newlines or literal `\n`. The replacement applies only to that run. Preview it with `build` first. The summary contains the comparison link and diagnostics. The signed artifact contains `release-notes.md`.
 
+## In-app release highlights
+
+Update the release name, minimum version code, and localized highlights in `WhatsNewState.kt`, `WhatsNew.kt`, and `whats_new_strings.xml` when preparing a release with a What's new screen. The screen does not use build numbers alone: development builds can override the numerical version without changing the displayed release. Only installed releases with matching bundled highlights can show the screen.
+
 ## Verification and reuse
 
 - `plan` runs static checks and resolves the Gradle version and build number. Keep the workflow path to preserve run numbering.

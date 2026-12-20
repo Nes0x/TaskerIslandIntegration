@@ -73,6 +73,14 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
         else -> if (onSave != null) context.getString(R.string.inline_save_in_tasker_c1017bcf) else context.getString(R.string.inline_copy_for_tasker_6c1fd501)
     }
     val scroll = rememberScrollState()
+    val optionsListScroll = key(builderState.mode) { rememberScrollState() }
+    var focusedOption by rememberSaveable(builderState.mode) { mutableStateOf<String?>(null) }
+    val activeOption = focusedOption.takeIf { builderState.step == 1 }
+    val formScroll = when {
+        activeOption != null -> key(activeOption) { rememberScrollState() }
+        builderState.step == 1 -> optionsListScroll
+        else -> scroll
+    }
     val hasPreview = builderState.mode != "action"
     var previewExpanded by rememberSaveable { mutableStateOf(false) }
     var reviewing by remember { mutableStateOf(false) }
@@ -94,6 +102,7 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
     }
 
     fun goTo(step: Int) {
+        focusedOption = null
         builderState.step = step
         scope.launch { scroll.scrollTo(0) }
     }
@@ -101,8 +110,11 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
     // The same step history applies to the standalone builder and Tasker plugin.
     // On the first step, leave Back to the surrounding activity/screen.
     BackHandler(enabled = dialog.isEmpty() && !reviewing && (previousStep != null || hasPreview && previewExpanded)) {
-        if (hasPreview && previewExpanded) previewExpanded = false
-        else previousStep?.let(::goTo)
+        when {
+            activeOption != null -> focusedOption = null
+            hasPreview && previewExpanded -> previewExpanded = false
+            else -> previousStep?.let(::goTo)
+        }
     }
 
     fun copy(extra: Boolean) {
@@ -150,7 +162,7 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                 when (target) {
                     -1 -> if (previewExpanded) previewExpanded = false else onBoundary?.invoke(0)
                     -2 -> onBoundary?.invoke(2)
-                    else -> goTo(target)
+                    else -> if (activeOption != null && target == previousStep) focusedOption = null else goTo(target)
                 }
             },
         topBar = {
@@ -182,7 +194,10 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         if (previousStep != null) {
-                            TextButton(onClick = { goTo(previousStep) }, contentPadding = PaddingValues(horizontal = 12.dp)) {
+                            TextButton(
+                                onClick = { if (activeOption != null) focusedOption = null else goTo(previousStep) },
+                                contentPadding = PaddingValues(horizontal = 12.dp),
+                            ) {
                                 Text(context.getString(R.string.inline_back_bd6aff21))
                             }
                         }
@@ -235,9 +250,11 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                                     }
                                     BuilderFeedbackButton(feedback) { dialog = "feedback" }
                                 }
-                                androidx.compose.animation.AnimatedVisibility(visible = hasPreview && previewExpanded) {
-                                    BuilderPreviewDetails(builderState.mode, configuration, rules.surface,
-                                        detailsMaxHeight, canTest = canExport) { reviewing = true }
+                                Box(Modifier.fillMaxWidth().appExpansionMotion()) {
+                                    if (hasPreview && previewExpanded) {
+                                        BuilderPreviewDetails(builderState.mode, configuration, rules.surface,
+                                            detailsMaxHeight, canTest = canExport) { reviewing = true }
+                                    }
                                 }
                             }
                         }
@@ -248,7 +265,8 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                 }
                 Column(
                     Modifier.weight(1f).fillMaxWidth().testTag("builder_form")
-                        .verticalScroll(scroll).padding(16.dp),
+                        .appPageMotion(builderState.step * 2 + if (activeOption != null) 1 else 0)
+                        .verticalScroll(formScroll).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 16.dp else 24.dp),
                 ) {
                     when (builderState.step) {
@@ -262,7 +280,7 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                                 } else dialog = "mode/$mode"
                             },
                         )
-                        1 -> BuilderOptions(builderState, rules)
+                        1 -> BuilderOptions(builderState, rules, activeOption, onFocus = { focusedOption = it })
                         2 -> BuilderExport(builderState, rules, configuration, configurationJson.toString(2), canExport, onSave != null) {
                             copy(extra = false)
                         }
@@ -428,7 +446,7 @@ private fun BuilderBasics(
 }
 
 @Composable
-private fun BuilderGroupSurface(content: @Composable ColumnScope.() -> Unit) {
+internal fun BuilderGroupSurface(content: @Composable ColumnScope.() -> Unit) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
@@ -439,117 +457,6 @@ private fun BuilderGroupSurface(content: @Composable ColumnScope.() -> Unit) {
             verticalArrangement = Arrangement.spacedBy(18.dp),
             content = content,
         )
-    }
-}
-
-@Composable
-private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
-    val context = LocalContext.current
-    val draft = builderState.values
-    val switches = when (builderState.mode) {
-        "item" -> listOf("expanded", "compact_visible", "line_visible", "peek", "expand")
-        "brief" -> listOf("page")
-        else -> emptyList()
-    }
-    if (switches.isNotEmpty()) BuilderGroupSurface {
-        Text(stringResource(R.string.builder_visibility_section), style = MaterialTheme.typography.titleSmall)
-        switches.forEach { field ->
-            // Expansion suppresses peek in the payload, not the choice in the editor.
-            val canChooseLine = field == "peek" && !draft.isDisabled("line_visible")
-            if (canChooseLine || rules.visibleInForm(field)) {
-                key(field) { FieldEditor(rules.fields.getValue(field), builderState, rules, showFieldIcon = false) }
-            }
-        }
-    }
-    val groups = rules.schema.groups.sortedBy { group ->
-        group.title in setOf(R.string.inline_general_4847f71b, R.string.inline_updates_and_expiry_4c74f8c2, R.string.builder_update_item)
-    }.mapNotNull { group ->
-        val category = builderOptionCategory(group.title)
-        if (category == BuilderOptionCategory.PANEL && !hasPanelOptions(rules)) return@mapNotNull null
-        val fields = group.fields.filter {
-            it.key != "token" && it.key !in switches && it.key in rules.schema.advanced && rules.visibleInForm(it.key) &&
-                (it.key != "tap" || !draft.isDisabled("compact_visible")) &&
-                (builderState.portable || IslandBridge.essentials.extended || it.key !in extendedFields)
-        }
-        if (fields.isEmpty()) null else OptionGroupContent(group, fields)
-    }
-    val shownCategories = mutableSetOf<BuilderOptionCategory>()
-    groups.forEach { content ->
-        val category = builderOptionCategory(content.group.title)
-        if (category == null) {
-            BuilderOptionGroup(content, builderState, rules, nested = false)
-        } else if (shownCategories.add(category)) {
-            val (title, icon) = when (category) {
-                BuilderOptionCategory.PILL -> R.string.builder_pill_options to "item"
-                BuilderOptionCategory.BRIEF -> R.string.builder_brief_options to "brief"
-                BuilderOptionCategory.PANEL -> when (builderState.mode) {
-                    "brief" -> if (rules.surface) R.string.builder_brief_panel_options to "brief"
-                        else R.string.builder_brief_custom_content to "brief"
-                    "attach" -> R.string.inline_attachment_below_player_aa9133c0 to "attach"
-                    else -> R.string.builder_expanded_options to "peek"
-                }
-            }
-            key(builderState.mode, category) {
-                ExpandablePanel(stringResource(title), icon = icon, card = true) {
-                    val subgroups = groups.filter { builderOptionCategory(it.group.title) == category }
-                    Column(verticalArrangement = Arrangement.spacedBy(22.dp)) {
-                        subgroups.forEachIndexed { index, subgroup ->
-                            BuilderOptionGroup(subgroup, builderState, rules, nested = true, showDivider = index < subgroups.lastIndex)
-                        }
-                    }
-                }
-            }
-        }
-    }
-    if (builderState.mode == "item" && !IslandBridge.essentials.extended) {
-        ExpandablePanel(stringResource(R.string.compatibility), initiallyExpanded = builderState.portable, card = true) {
-            SwitchRow(stringResource(R.string.inline_target_nes0x_fork_0b0ef689), builderState.portable) { builderState.portable = it }
-            Text(stringResource(R.string.portable_explanation))
-        }
-    }
-}
-
-private data class OptionGroupContent(
-    val group: BuilderGroup,
-    val fields: List<BuilderField>,
-)
-
-@Composable
-private fun BuilderOptionGroup(
-    content: OptionGroupContent,
-    builderState: BuilderState,
-    rules: BuilderRules,
-    nested: Boolean,
-    showDivider: Boolean = false,
-) {
-    val (group, fields) = content
-    val title = when (group.title) {
-        R.string.inline_general_4847f71b -> R.string.tasker_data
-        R.string.inline_pill_4b10a36b -> R.string.builder_pill_appearance
-        R.string.inline_attachment_below_player_aa9133c0 -> R.string.builder_player_lighting
-        else -> group.title
-    }
-    key(builderState.mode, group.title) {
-        ExpandablePanel(
-            stringResource(title),
-            icon = when (group.title) {
-                R.string.builder_update_item -> "refresh"
-                R.string.inline_pill_4b10a36b, R.string.builder_shared_colors -> "appearance"
-                R.string.builder_pill_position_priority -> "shape"
-                R.string.inline_brief_tap_and_page_e1639034, R.string.builder_panel_gestures -> "tap"
-                R.string.builder_brief_page, R.string.builder_view_pages -> "page"
-                R.string.builder_view_input -> "input"
-                R.string.inline_buttons_b1d42693 -> "button"
-                R.string.builder_view_events -> "event"
-                R.string.inline_attachment_below_player_aa9133c0 -> "appearance"
-                else -> groupIcon(group)
-            },
-            card = !nested,
-            showDivider = showDivider,
-            nested = nested,
-        ) {
-            fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules, showFieldIcon = false) } }
-        }
     }
 }
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title">Co nowego</string>
+    <string name="whats_new_version">Wersja %1$s</string>
+    <string name="whats_new_preview">Podgląd w kreatorze</string>
+    <string name="whats_new_preview_body">Rozwiń podgląd u góry bez wychodzenia z ustawień. Możesz tam wypróbować przyciski, zanim cokolwiek wyślesz.</string>
+    <string name="whats_new_navigation">Prostsze opcje i płynniejsze przejścia</string>
+    <string name="whats_new_navigation_body">Sekcje z kilkoma ustawieniami otwierają się osobno. Animacje wyłączysz w Ustawieniach: Wygląd → Ogranicz animacje.</string>
+    <string name="whats_new_images">Więcej sposobów dodawania obrazów</string>
+    <string name="whats_new_images_body">Wybierz obraz z plików, z linku do obrazu albo ze zmiennej Taskera. Obraz z linku nie trafi do folderu Pobrane.</string>
+    <string name="whats_new_done">Gotowe</string>
+</resources>

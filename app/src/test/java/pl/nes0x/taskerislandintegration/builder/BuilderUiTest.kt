@@ -286,7 +286,8 @@ class BuilderUiTest {
     @Test fun systemBackInTaskerEditorPreservesDraft() {
         ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextInput("Back test")
         ui.onNodeWithText("Export").performClick()
-        ui.runOnIdle { ui.activity.onBackPressedDispatcher.onBackPressed() }
+        val dispatcher = ui.activity.onBackPressedDispatcher
+        ui.runOnIdle { dispatcher.onBackPressed() }
         ui.onNode(hasStateDescription("Step 2 of 3 · Options")).assertExists()
         ui.runOnIdle { ui.activity.onBackPressedDispatcher.onBackPressed() }
         ui.onNode(hasStateDescription("Step 1 of 3 · Basics")).assertExists()
@@ -321,6 +322,27 @@ class BuilderUiTest {
         details.assertExists()
     }
 
+    @Test fun lineOptionsHaveTheirOwnPageAndAndroidBackKeepsTheDraft() {
+        click("More ways to start")
+        click("Import JSON")
+        ui.onNodeWithText("JSON / json:").performTextReplacement(
+            """{"kind":"item","text":"Status","line_visible":true,"line_start":"Starting line"}""",
+        )
+        ui.onNodeWithText("Import").performClick()
+        ui.onNodeWithText("Options").performClick()
+        val lineSettings = ui.activity.getString(R.string.inline_line_and_actions_after_sendi_9e9c5b1f)
+        click(lineSettings)
+        ui.onNodeWithTag("builder_options_back").assertIsDisplayed()
+        ui.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
+        ui.onNodeWithText("Island gestures").assertDoesNotExist()
+        ui.onNode(hasText("Starting line") and hasSetTextAction()).performScrollTo().performTextReplacement("Updated line")
+        ui.runOnIdle { ui.activity.onBackPressedDispatcher.onBackPressed() }
+        ui.onNodeWithTag("builder_options_back").assertDoesNotExist()
+        ui.onNodeWithText("Island gestures").assertExists()
+        click(lineSettings)
+        ui.onNode(hasText("Updated line") and hasSetTextAction()).performScrollTo().assertIsDisplayed()
+    }
+
     @Test fun islandGesturesSeparatePillTapFromLineBehavior() {
         click("More ways to start")
         click("Import JSON")
@@ -331,9 +353,11 @@ class BuilderUiTest {
         ui.onNodeWithText("Options").performClick()
         click("Pill")
         ui.onNodeWithText("Tap the pill").assertDoesNotExist()
+        ui.onNodeWithTag("builder_options_back").performScrollTo().performClick()
         click("Island gestures")
         ui.onNodeWithText("Tap the pill").assertExists()
         ui.onNodeWithText("Long press").assertExists()
+        ui.onNodeWithTag("builder_options_back").performScrollTo().performClick()
         click(ui.activity.getString(R.string.inline_line_and_actions_after_sendi_9e9c5b1f))
         val lineHint = ui.activity.getString(R.string.builder_line_tap_note)
         ui.onNodeWithText(lineHint).assertDoesNotExist()
@@ -485,6 +509,7 @@ class BuilderUiTest {
     @Test fun partialUpdateDistinguishesUnchangedFromExplicitOff() {
         ui.onNodeWithText("Options").performClick()
         click(ui.activity.getString(R.string.builder_update_item))
+        ui.onNodeWithTag("builder_options_back").assertDoesNotExist()
         click(ui.activity.getString(R.string.inline_update_supplied_fields_only_a1da7613))
         ui.onNodeWithText("Keep current").assertIsSelected()
         click("No")
