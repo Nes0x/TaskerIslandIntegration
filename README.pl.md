@@ -48,11 +48,11 @@ W **Podglądzie** możesz wypróbować przyciski, wpisywanie tekstu i przechodze
 
 **Nic nie widać na wyspie?** Otwórz w aplikacji **Nie widzisz elementu?** i sprawdź wskazane ustawienia Essentials. **Wysłano** nie oznacza, że element został wyświetlony. [Co oznaczają komunikaty (EN)](DOCS.md#delivery-and-sdk-limits)
 
-## Co nowego w 1.5.0?
+## Co nowego w 1.5.1?
 
-- Czytelniejszy kreator w aplikacji i w Taskerze oraz gotowe profile baterii i ładowania do importu.
-- Wyszukiwarka ikon Material i własne kolory w polach, które to umożliwiają. Kolor samej aplikacji zmienisz w **Ustawienia → Wygląd**.
-- Dostosowanie do Essentials 23.0, w tym do szerokich i kwadratowych kart w Podsumowaniu.
+- Na każdym kroku masz podgląd i wszystkie uwagi pod ręką. Wybierz **Sprawdź przed dodaniem**, żeby wypróbować element na wyspie.
+- Ustawienia pigułki, linii i widoku rozwiniętego są w osobnych grupach. Podpowiedzi wyjaśniają, które opcje zależą od Essentials.
+- Przy zmiennych Taskera zobaczysz przykładowe wartości. Jeśli obraz jest za duży, dodatek może go pominąć i powie Ci, co się stało.
 
 [Historia zmian (EN)](CHANGELOG.md)
 
