@@ -337,6 +337,21 @@ class BriefInteractionTest {
     }
 
     @Test
+    fun mixedBriefShapesStayIndependentWhenOneCardChanges() {
+        IslandBridge.updateHostInfo(HostInfo(ESSENTIALS, supportsAttachments = true, supportsCardShapes = true))
+        shadowOf(Looper.getMainLooper()).idle()
+        send("""{"kind":"brief","key":"battery","shape":"square","title":"75%"}""")
+        send("""{"kind":"brief","key":"plan","shape":"wide","title":"Plan"}""")
+        fun shapes() = requireNotNull(published).briefCards.associate { it.key to it.shape }
+        val mixed = mapOf("battery" to "square", "plan" to "wide")
+        assertEquals(mixed, shapes())
+        send("""{"kind":"brief","key":"battery","merge":true,"title":"76%"}""")
+        assertEquals(mixed, shapes())
+        send("""{"kind":"brief","key":"plan","merge":true,"shape":"square"}""")
+        assertEquals(mixed + ("plan" to "square"), shapes())
+    }
+
+    @Test
     fun briefCardShapeCapabilityRepublishesAndResolvesItsSurface() {
         send("""{"kind":"brief","key":"desk","page":false,"shape":"square","draws_content":true,"card_tap":"callback","title":"Desk"}""")
         assertEquals("wide", published?.briefCards?.single()?.shape)

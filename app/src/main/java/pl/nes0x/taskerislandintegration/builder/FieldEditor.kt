@@ -94,11 +94,6 @@ internal fun FieldEditor(
     val characterLimitError = rules.characterLimit(field.key)
         ?.takeIf { fieldValue.length > it && !fieldValue.dynamic() }
         ?.let { context.getString(R.string.inline_field_too_long, it) }
-    val imageHint = if (field.key !in embeddedImageFields) null else when {
-        fieldValue.exceedsEmbeddedImageLimit() -> R.string.image_size_field_warning
-        BuilderJson.isVariable(fieldValue) -> R.string.image_size_variable_help
-        else -> null
-    }
     if (field.key == "token") return
     if (field.key in symbolFields) {
         val imageKey = symbolFields[field.key]
@@ -114,15 +109,13 @@ internal fun FieldEditor(
         if (remember(field.key, fieldValue) { checkEmbeddedImages(mapOf(field.key to fieldValue)).omitted }) {
             Text(stringResource(R.string.image_size_field_warning), style = MaterialTheme.typography.bodySmall)
         }
-        ExpandablePanel(stringResource(R.string.edit_list_text), initiallyExpanded = fieldValue.startsWith("%"), showDivider = false) {
-            OutlinedTextField(fieldValue, { builderState.setField(field.key, it) }, label = { Text(stringResource(R.string.json_or_variable)) }, maxLines = 6, modifier = Modifier.fillMaxWidth())
-        }
+        ListTextEditor(field.key, fieldValue) { builderState.setField(field.key, it) }
         return
     }
     if ((field.type == BuilderFieldType.BUTTONS && builderState.buttons.isEmpty()) ||
         (field.type == BuilderFieldType.ROWS && builderState.rows.isEmpty())) {
-        ExpandablePanel(stringResource(R.string.list_variable, label), initiallyExpanded = fieldValue.startsWith("%")) {
-            OutlinedTextField(fieldValue, { builderState.setField(field.key, it) }, label = { Text(context.getString(R.string.inline_tasker_variable_69a258e5)) }, modifier = Modifier.fillMaxWidth())
+        ListTextEditor(field.key, fieldValue, stringResource(R.string.list_variable, label)) {
+            builderState.setField(field.key, it)
         }
     }
     when (field.type) {
@@ -134,8 +127,9 @@ internal fun FieldEditor(
             isError = characterLimitError != null,
             supportingText = when {
                 characterLimitError != null -> { { Text(characterLimitError, color = MaterialTheme.colorScheme.error) } }
-                imageHint != null -> { { Text(stringResource(imageHint)) } }
-                else -> null
+                field.key in embeddedImageFields && fieldValue.exceedsEmbeddedImageLimit() ->
+                    { { Text(stringResource(R.string.image_size_field_warning)) } }
+                else -> variableSupport(field.key, fieldValue)
             },
             singleLine = field.type != BuilderFieldType.MULTI,
             minLines = if (field.type == BuilderFieldType.MULTI) 2 else 1,
@@ -155,7 +149,7 @@ internal fun FieldEditor(
         )
         BuilderFieldType.BOOL -> BooleanField(field, fieldValue, rules, showFieldIcon) { builderState.setField(field.key, it) }
         BuilderFieldType.CHOICE -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            val action = builderState.values["action"]
+            val action = builderState.values["action"]?.normalizedChoice()
             val options = when {
                 field.key == "action" -> field.options
                 field.key == "kind" && action in setOf("collapse", "dismiss", "keep_alive") -> listOf("", "item", "brief")
@@ -311,7 +305,7 @@ internal fun ChipsField(
             }
             if (field.key != "action") {
                 val variable = stringResource(R.string.inline_tasker_variable_69a258e5)
-                FilterChip(value.dynamic(), { if (!value.dynamic()) onPick("%") }, {
+                FilterChip(value == "%" || value.dynamic(), { if (!value.dynamic()) onPick("%") }, {
                     Text("%", Modifier.clearAndSetSemantics { contentDescription = variable })
                 })
             }
@@ -329,7 +323,11 @@ internal fun ChipsField(
             if (field.key == "kind" && value in field.options) {
                 Text(stringResource(R.string.unsupported_target, choiceLabel(field, value)), color = MaterialTheme.colorScheme.error)
             } else {
-                OutlinedTextField(value, onPick, label = { Text(context.getString(R.string.inline_tasker_variable_69a258e5)) })
+                OutlinedTextField(
+                    value, onPick, label = { Text(stringResource(R.string.inline_tasker_variable_69a258e5)) },
+                    supportingText = { Text(choiceVariableHint(field, options)) },
+                    singleLine = true, modifier = Modifier.fillMaxWidth(),
+                )
             }
         }
     }
@@ -354,7 +352,12 @@ internal fun ActionEditor(actions: String, allowed: List<String>, onChange: (Str
             value = actions,
             onValueChange = onChange,
             label = { Text(context.getString(R.string.inline_actions_in_execution_order_ebbdeaae)) },
-            supportingText = { Text(context.getString(R.string.inline_join_actions_with_example_ca_00da97d2)) },
+            supportingText = {
+                Column {
+                    Text(stringResource(R.string.inline_join_actions_with_example_ca_00da97d2))
+                    if (actions == "%" || actions.dynamic()) Text(allowed.joinToString(", "))
+                }
+            },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -380,9 +383,12 @@ private fun ButtonsEditor(builderState: BuilderState, rules: BuilderRules) {
         builderState.buttons.forEachIndexed { index, button ->
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    OutlinedTextField(button.label, { builderState.buttons[index] = button.copy(label = it) }, label = { Text(context.getString(R.string.inline_button_label_e19d60a5)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(button.identifier, { builderState.buttons[index] = button.copy(identifier = it) }, label = { Text(context.getString(R.string.inline_identifier_id_6787905b)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(button.value, { builderState.buttons[index] = button.copy(value = it) }, label = { Text(context.getString(R.string.inline_value_value_optional_eb60c812)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(button.label, { builderState.buttons[index] = button.copy(label = it) }, label = { Text(context.getString(R.string.inline_button_label_e19d60a5)) },
+                        supportingText = variableSupport("label", button.label), singleLine = true, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(button.identifier, { builderState.buttons[index] = button.copy(identifier = it) }, label = { Text(context.getString(R.string.inline_identifier_id_6787905b)) },
+                        supportingText = variableSupport("id", button.identifier), singleLine = true, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(button.value, { builderState.buttons[index] = button.copy(value = it) }, label = { Text(context.getString(R.string.inline_value_value_optional_eb60c812)) },
+                        supportingText = variableSupport("value", button.value), singleLine = true, modifier = Modifier.fillMaxWidth())
                     ActionEditor(button.actions, rules.actions("button")) { builderState.buttons[index] = button.copy(actions = it) }
                     MoveControls(index, builderState.buttons.size) { builderState.buttons.add(it, builderState.buttons.removeAt(index)) }
                     TextButton(onClick = { builderState.buttons.removeAt(index) }) { Text(context.getString(R.string.inline_remove_button_c6cfa41e)) }
@@ -405,8 +411,10 @@ private fun RowsEditor(builderState: BuilderState) {
         }
         builderState.rows.forEachIndexed { index, row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                OutlinedTextField(row.label, { builderState.rows[index] = row.copy(label = it) }, label = { Text(context.getString(R.string.inline_label_39d86997)) }, singleLine = true, modifier = Modifier.weight(1f))
-                OutlinedTextField(row.value, { builderState.rows[index] = row.copy(value = it) }, label = { Text(context.getString(R.string.inline_value_c0a60e09)) }, singleLine = true, modifier = Modifier.weight(1f))
+                OutlinedTextField(row.label, { builderState.rows[index] = row.copy(label = it) }, label = { Text(context.getString(R.string.inline_label_39d86997)) },
+                    supportingText = variableSupport("label", row.label), singleLine = true, modifier = Modifier.weight(1f))
+                OutlinedTextField(row.value, { builderState.rows[index] = row.copy(value = it) }, label = { Text(context.getString(R.string.inline_value_c0a60e09)) },
+                    supportingText = variableSupport("value", row.value), singleLine = true, modifier = Modifier.weight(1f))
             }
             MoveControls(index, builderState.rows.size) { builderState.rows.add(it, builderState.rows.removeAt(index)) }
             TextButton(onClick = { builderState.rows.removeAt(index) }) { Text(context.getString(R.string.inline_remove_row_9ed817e8)) }

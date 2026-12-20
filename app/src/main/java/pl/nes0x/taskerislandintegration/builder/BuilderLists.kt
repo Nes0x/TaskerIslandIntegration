@@ -20,6 +20,21 @@ internal fun MoveControls(index: Int, size: Int, move: (Int) -> Unit) {
 }
 
 @Composable
+internal fun ListTextEditor(
+    key: String, value: String, variableTitle: String? = null, onChange: (String) -> Unit,
+) {
+    val title = variableTitle ?: stringResource(R.string.edit_list_text)
+    ExpandablePanel(title, initiallyExpanded = value.startsWith("%"), showDivider = variableTitle != null) {
+        OutlinedTextField(
+            value, onChange,
+            label = { Text(stringResource(if (variableTitle != null) R.string.inline_tasker_variable_69a258e5 else R.string.json_or_variable)) },
+            supportingText = { Text(stringResource(R.string.variable_list_hint, "%$key", listVariableExample(key))) },
+            maxLines = 6, modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+@Composable
 internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? = null, change: (String) -> Unit) {
     val context = LocalContext.current
     val items = remember(raw) {
@@ -99,9 +114,7 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
                     key in BuilderJson.lists -> {
                         FieldTitle(label, help)
                         ObjectListEditor(key, value, rules, ::updateField)
-                        ExpandablePanel(stringResource(R.string.edit_list_text), initiallyExpanded = value.startsWith("%")) {
-                            OutlinedTextField(value, ::updateField, label = { Text(stringResource(R.string.json_or_variable)) }, modifier = Modifier.fillMaxWidth())
-                        }
+                        ListTextEditor(key, value, onChange = ::updateField)
                     }
                     key == "actions" || definition?.type == BuilderFieldType.GESTURE -> {
                         FieldTitle(label, help)
@@ -111,6 +124,7 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
                     definition?.type == BuilderFieldType.CHOICE ->
                         ChipsField(definition, value, listOf("") + definition.options, { choiceLabel(definition, it) }, onPick = ::updateField)
                     else -> OutlinedTextField(value, ::updateField, label = { Text(label) },
+                        supportingText = variableSupport(key, value),
                         trailingIcon = if (help.isNotEmpty()) { { HelpButton(label, help) } } else null,
                         modifier = Modifier.fillMaxWidth())
                 }

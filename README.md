@@ -44,6 +44,8 @@ Prefer a ready-made example? Choose **Start with a template → Phone battery**.
 
 **Preview** lets you try buttons, text input and page navigation without sending anything. **Check before adding** lets you test a real change after confirmation. For Tasker variables, it shows sample data. If you choose **Send anyway**, the island may show a variable name such as `%BATT%`. Run the task in Tasker to see the current value. [Builder guide](DOCS.md#interactive-builder)
 
+**Tasker variables.** Tap **%** for a choice or use **⋮ → Tasker variable** for a switch. The hint shows the values Tasker accepts. For example, enter `%shape` under **Card shape**. Before the plugin action, use **Variable Set** in Tasker with **Name** `%shape` and **To** `square` or `wide`. For switches, use `true` or `false`.
+
 **Nothing on the Island?** Open **Can't see the item?** in the app to check the Essentials settings. **Sent** doesn't mean Essentials displayed the item. [What the status means](DOCS.md#delivery-and-sdk-limits)
 
 ## What's new in 1.5.0
@@ -57,6 +59,8 @@ Prefer a ready-made example? Choose **Start with a template → Phone battery**.
 ## Essentials compatibility
 
 Turn on **Brief** in Essentials if you want to show cards there. If a square card looks wide, [check the Brief layout](DOCS.md#brief-cards). For features that depend on the Essentials version or the Nes0x fork, see [compatibility details](DOCS.md#island-sdk-compatibility).
+
+To show a square card and a wide card together, give each a different ID and choose the shape in each Tasker action. Reusing an ID updates that card. Choosing a shape for the add-on in Essentials overrides both choices.
 
 With **Custom card content** enabled, you can show a title, an image or progress on the card even when its page is off. Buttons and text input need the page.
 
