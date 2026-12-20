@@ -822,4 +822,12 @@
     <string name="tone_follows_essentials">Ikona przejmuje aktualny kolor wyspy. Może się zmieniać razem z muzyką.</string>
     <string name="export_save_does_not_run">Zapisujesz tylko ustawienia akcji. Uruchom zadanie w Taskerze, żeby wysłać element.</string>
     <string name="export_copy_does_not_send">Kopiowanie niczego nie wysyła. Aby od razu wypróbować element, wybierz „Sprawdź przed dodaniem”.</string>
+    <string name="builder_pill_options">Pigułka</string>
+    <string name="builder_brief_options">Karta Brief</string>
+    <string name="builder_expanded_options">Ustawienia widoku rozwiniętego</string>
+    <string name="builder_brief_panel_options">Strona po otwarciu karty</string>
+    <string name="builder_brief_custom_content">Własna treść karty</string>
+    <string name="builder_pill_appearance">Wygląd pigułki</string>
+    <string name="builder_panel_gestures">Gesty w widoku</string>
+    <string name="builder_player_lighting">Efekty świetlne</string>
 </resources>

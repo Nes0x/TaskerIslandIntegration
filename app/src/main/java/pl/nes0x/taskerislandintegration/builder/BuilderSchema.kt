@@ -86,6 +86,7 @@ internal val GROUPS: List<BuilderGroup> = listOf(
         BuilderField("text2_solo_only", R.string.inline_second_text_only_when_alone_7e7a4923, BuilderFieldType.BOOL, R.string.inline_show_the_second_text_only_wh_c2d8656b),
         BuilderField("icon_solo_only", R.string.inline_icon_only_when_alone_e2c02312, BuilderFieldType.BOOL, R.string.inline_show_the_icon_only_when_this_20c56881),
         BuilderField("compact_visible", R.string.inline_show_pill_809940d5, BuilderFieldType.BOOL, R.string.inline_turn_off_to_keep_this_item_o_5e45c902),
+        BuilderField("accent", R.string.inline_accent_color_6860f97f, BuilderFieldType.COLOR, R.string.inline_item_progress_and_button_col_deee680d),
     )),
     BuilderGroup(R.string.builder_pill_position_priority, ITEM, false, listOf(
         BuilderField("placement", R.string.inline_placement_33536f11, BuilderFieldType.CHOICE, R.string.inline_pinned_positioned_closer_to_e3302980, listOf("dynamic", "pinned")),
@@ -175,7 +176,12 @@ internal val GROUPS: List<BuilderGroup> = listOf(
         BuilderField("exp_buttons", R.string.inline_view_buttons_1f4ed7db, BuilderFieldType.BUTTONS),
         BuilderField("exp_button_columns", R.string.inline_buttons_per_row_ac89fb42, BuilderFieldType.CHOICE, R.string.inline_defaults_to_2_on_brief_pages_2e7d66f2, listOf("1", "2", "3", "4")),
     )),
-    BuilderGroup(R.string.inline_appearance_and_size_aecf0745, VIEW, false, listOf(
+    BuilderGroup(R.string.inline_appearance_and_size_aecf0745, ITEM, false, listOf(
+        BuilderField("exp_height", R.string.inline_height_dp_84464c55, BuilderFieldType.INT, R.string.inline_initial_view_height_80_640_d_b38c6afc),
+        BuilderField("exp_bg", R.string.inline_view_background_color_ede0b3f6, BuilderFieldType.COLOR, R.string.inline_enter_a_color_such_as_101820_f4aa76c7),
+        BuilderField("exp_text_color", R.string.inline_view_text_color_13568e9e, BuilderFieldType.COLOR, R.string.inline_enter_a_text_color_e_g_fffff_7c2d3001),
+    )),
+    BuilderGroup(R.string.inline_appearance_and_size_aecf0745, setOf("brief", "attach"), false, listOf(
         BuilderField("exp_height", R.string.inline_height_dp_84464c55, BuilderFieldType.INT, R.string.inline_initial_view_height_80_640_d_b38c6afc),
         BuilderField("exp_bg", R.string.inline_view_background_color_ede0b3f6, BuilderFieldType.COLOR, R.string.inline_enter_a_color_such_as_101820_f4aa76c7),
         BuilderField("exp_text_color", R.string.inline_view_text_color_13568e9e, BuilderFieldType.COLOR, R.string.inline_enter_a_text_color_e_g_fffff_7c2d3001),
@@ -184,22 +190,25 @@ internal val GROUPS: List<BuilderGroup> = listOf(
     BuilderGroup(R.string.inline_gestures_fb680a14, ITEM, false, listOf(
         gesture("tap", R.string.inline_tap_1b5e4516, R.string.inline_choose_what_happens_on_tap_b_220c63d0),
         gesture("long_press", R.string.inline_long_press_ce20c8c4, R.string.inline_action_when_holding_the_item_7aa0610b),
+        gesture("on_open", R.string.inline_on_open_f551468d, R.string.inline_action_when_essentials_deleg_5265c3e8),
+    )),
+    BuilderGroup(R.string.builder_panel_gestures, ITEM, false, listOf(
         gesture("expanded_tap", R.string.inline_background_tap_00675d1c, R.string.inline_action_on_tapping_the_expand_0ab620cc),
         BuilderField("dismissible", R.string.inline_allow_swipe_dismissal_777a228b, BuilderFieldType.BOOL, R.string.inline_allow_swiping_away_the_expan_b3eab170),
         gesture("on_dismiss", R.string.inline_on_swipe_dismissal_6808316f, R.string.inline_choose_what_happens_after_th_024927e0),
     )),
     BuilderGroup(R.string.builder_view_events, ITEM, false, listOf(
-        gesture("on_open", R.string.inline_on_open_f551468d, R.string.inline_action_when_essentials_deleg_5265c3e8),
         gesture("on_shown", R.string.inline_on_shown_f06d50ae, R.string.inline_run_an_action_when_the_expan_9cde9b7d),
         gesture("on_hidden", R.string.inline_on_hidden_f8a79b7e, R.string.inline_run_an_action_when_the_expan_0c7310b3),
     )),
-    BuilderGroup(R.string.inline_gestures_fb680a14, setOf("brief", "attach"), false, listOf(
+    BuilderGroup(R.string.builder_panel_gestures, setOf("brief", "attach"), false, listOf(
         gesture("expanded_tap", R.string.inline_background_tap_00675d1c, R.string.inline_action_on_tapping_the_panel_811fb927),
     )),
     BuilderGroup(R.string.builder_view_events, setOf("brief", "attach"), false, listOf(
         gesture("on_shown", R.string.inline_on_shown_f06d50ae, R.string.inline_run_an_action_when_the_panel_9e2026cf),
         gesture("on_hidden", R.string.inline_on_hidden_f8a79b7e, R.string.inline_run_an_action_when_the_panel_a6dfb0b0),
     )),
+)
 
 internal fun modeLabelResource(mode: String): Int? = MODES.firstOrNull { it.first == mode }?.second
 

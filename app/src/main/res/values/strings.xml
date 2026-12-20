@@ -818,4 +818,12 @@
     <string name="tone_follows_essentials">This follows the current color of the Island. It can change with the music.</string>
     <string name="export_save_does_not_run">Saving here configures the action. Run the task in Tasker to send the element.</string>
     <string name="export_copy_does_not_send">Copying does not send anything. To try it now, use “Check before adding”.</string>
+    <string name="builder_pill_options">Pill</string>
+    <string name="builder_brief_options">Brief card</string>
+    <string name="builder_expanded_options">Expanded view settings</string>
+    <string name="builder_brief_panel_options">Page shown when opening the card</string>
+    <string name="builder_brief_custom_content">Custom card content</string>
+    <string name="builder_pill_appearance">Pill appearance</string>
+    <string name="builder_panel_gestures">View gestures</string>
+    <string name="builder_player_lighting">Lighting effects</string>
 </resources>

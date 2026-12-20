@@ -376,37 +376,40 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
         BuilderHint(R.string.inline_open_app_falls_back_to_callb_cbf1e6f1)
         IntegrationButton()
     }
-    // Show appearance and interaction settings before optional automation details.
-    rules.schema.groups.sortedBy { group ->
+    val groups = rules.schema.groups.sortedBy { group ->
         group.title in setOf(R.string.inline_general_4847f71b, R.string.inline_updates_and_expiry_4c74f8c2, R.string.builder_update_item)
-    }.forEach { group ->
-        val fields = group.fields.filter { it.key != "token" && it.key !in switches && it.key in rules.schema.advanced && rules.visibleInForm(it.key) && (builderState.portable || IslandBridge.essentials.extended || it.key !in extendedFields) }
+    }.mapNotNull { group ->
+        val category = builderOptionCategory(group.title)
+        if (category == BuilderOptionCategory.PANEL && !hasPanelOptions(rules)) return@mapNotNull null
+        val fields = group.fields.filter {
+            it.key != "token" && it.key !in switches && it.key in rules.schema.advanced && rules.visibleInForm(it.key) &&
+                (builderState.portable || IslandBridge.essentials.extended || it.key !in extendedFields)
+        }
         val guidance = groupConflicts(group.title, draft, rules)
         val advancedBriefTap = builderState.mode == "brief" && rules.surface && group.title == R.string.inline_brief_tap_and_page_e1639034
-        if (fields.isNotEmpty() || guidance.isNotEmpty() || advancedBriefTap) {
-            key(builderState.mode, group.title) {
-                ExpandablePanel(
-                    if (group.title == R.string.inline_general_4847f71b) stringResource(R.string.tasker_data)
-                    else context.getString(group.title),
-                    icon = when (group.title) {
-                        R.string.builder_update_item -> "action"
-                        R.string.builder_pill_position_priority -> "pill"
-                        R.string.builder_brief_page, R.string.builder_view_pages -> "items"
-                        R.string.builder_view_input -> "edit"
-                        R.string.builder_view_events -> "event"
-                        else -> groupIcon(group)
-                    },
-                    card = true,
-                ) {
-                    guidance.forEach { BuilderHint(it) }
-                    if (group.title == R.string.inline_pill_4b10a36b && fields.any { it.options == TONES }) {
-                        BuilderHint(R.string.pill_text_colors_from_essentials)
-                    }
-                    fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules, showFieldIcon = false) } }
-                    if (advancedBriefTap) {
-                        ExpandablePanel(stringResource(R.string.inline_advanced_card_tap_actions_3978858d), showDivider = false) {
-                            ActionEditor(draft["brief_tap"].orEmpty(), rules.actions("brief_tap")) { builderState.setField("brief_tap", it) }
-                        }
+        if (fields.isEmpty() && guidance.isEmpty() && !advancedBriefTap) null
+        else OptionGroupContent(group, fields, guidance, advancedBriefTap)
+    }
+    val shownCategories = mutableSetOf<BuilderOptionCategory>()
+    groups.forEach { content ->
+        val category = builderOptionCategory(content.group.title)
+        if (category == null) {
+            BuilderOptionGroup(content, builderState, rules, nested = false)
+        } else if (shownCategories.add(category)) {
+            val (title, icon) = when (category) {
+                BuilderOptionCategory.PILL -> R.string.builder_pill_options to "pill"
+                BuilderOptionCategory.BRIEF -> R.string.builder_brief_options to "card"
+                BuilderOptionCategory.PANEL -> when (builderState.mode) {
+                    "brief" -> if (rules.surface) R.string.builder_brief_panel_options to "card"
+                        else R.string.builder_brief_custom_content to "card"
+                    "attach" -> R.string.inline_attachment_below_player_aa9133c0 to "music"
+                    else -> R.string.builder_expanded_options to "peek"
+                }
+            }
+            key(builderState.mode, category) {
+                ExpandablePanel(stringResource(title), icon = icon, card = true) {
+                    groups.filter { builderOptionCategory(it.group.title) == category }.forEach {
+                        BuilderOptionGroup(it, builderState, rules, nested = true)
                     }
                 }
             }
@@ -416,6 +419,45 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
         ExpandablePanel(stringResource(R.string.compatibility), initiallyExpanded = builderState.portable, card = true) {
             SwitchRow(stringResource(R.string.inline_target_nes0x_fork_0b0ef689), builderState.portable) { builderState.portable = it }
             Text(stringResource(R.string.portable_explanation))
+        }
+    }
+}
+
+private data class OptionGroupContent(
+    val group: BuilderGroup,
+    val fields: List<BuilderField>,
+    val guidance: List<Int>,
+    val advancedBriefTap: Boolean,
+)
+
+@Composable
+private fun BuilderOptionGroup(content: OptionGroupContent, builderState: BuilderState, rules: BuilderRules, nested: Boolean) {
+    val (group, fields, guidance, advancedBriefTap) = content
+    val title = when (group.title) {
+        R.string.inline_general_4847f71b -> R.string.tasker_data
+        R.string.inline_pill_4b10a36b -> R.string.builder_pill_appearance
+        R.string.inline_attachment_below_player_aa9133c0 -> R.string.builder_player_lighting
+        else -> group.title
+    }
+    key(builderState.mode, group.title) {
+        ExpandablePanel(
+            stringResource(title),
+            icon = if (nested) null else when (group.title) {
+                R.string.builder_update_item -> "action"
+                else -> groupIcon(group)
+            },
+            card = !nested,
+        ) {
+            guidance.forEach { BuilderHint(it) }
+            if (group.title == R.string.inline_pill_4b10a36b && fields.any { it.options == TONES }) {
+                BuilderHint(R.string.pill_text_colors_from_essentials)
+            }
+            fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules, showFieldIcon = false) } }
+            if (advancedBriefTap) {
+                ExpandablePanel(stringResource(R.string.inline_advanced_card_tap_actions_3978858d), showDivider = false) {
+                    ActionEditor(builderState.values["brief_tap"].orEmpty(), rules.actions("brief_tap")) { builderState.setField("brief_tap", it) }
+                }
+            }
         }
     }
 }

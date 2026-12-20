@@ -37,6 +37,19 @@ class BuilderRulesTest {
         assertEquals(section("brief", "page_header"), section("brief", "page_height"))
     }
 
+    @Test fun optionsNestUnderTheirComponentAndHideDisabledPanels() {
+        assertEquals(BuilderOptionCategory.PILL, builderOptionCategory(R.string.inline_custom_pill_layout_417b4a21))
+        assertEquals(BuilderOptionCategory.BRIEF, builderOptionCategory(R.string.inline_brief_tap_and_page_e1639034))
+        for (group in listOf(R.string.inline_buttons_b1d42693, R.string.builder_view_pages, R.string.builder_view_input)) {
+            assertEquals(BuilderOptionCategory.PANEL, builderOptionCategory(group))
+        }
+        assertFalse(hasPanelOptions(BuilderRules("item", mapOf("expanded" to "false", "exp_title" to "Stored"))))
+        assertTrue(hasPanelOptions(BuilderRules("item", mapOf("expanded" to "true"))))
+        assertFalse(hasPanelOptions(BuilderRules("brief", mapOf("page" to "false"))))
+        assertTrue(hasPanelOptions(BuilderRules("brief", mapOf("page" to "false", "draws_content" to "true"))))
+        assertTrue(hasPanelOptions(BuilderRules("attach", emptyMap())))
+    }
+
     @Test fun onlyTheLastExplicitAfterSendChoiceStaysEnabled() {
         val state = BuilderState()
         state.setField("expanded", "true")
