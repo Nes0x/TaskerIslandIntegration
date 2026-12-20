@@ -123,9 +123,9 @@ internal fun placementHint(context: Context, kind: String, entry: IslandConfigur
 }
 
 @Composable
-internal fun VisibilityHelp(kind: String, entry: IslandConfiguration) {
+internal fun VisibilityHelp(kind: String, entry: IslandConfiguration, afterSendLine: Boolean = false) {
     val context = LocalContext.current
-    ExpandablePanel(context.getString(R.string.help_missing), icon = "query", card = true) {
+    ExpandablePanel(context.getString(R.string.help_missing), initiallyExpanded = afterSendLine, icon = "query", card = true) {
         if (kind == "attach" && IslandBridge.previewHostInfo?.supportsAttachments == false) {
             Text(context.getString(R.string.help_unsupported))
         } else {
@@ -135,7 +135,7 @@ internal fun VisibilityHelp(kind: String, entry: IslandConfiguration) {
                 Text(placementHint(context, kind, entry))
             }
             if (kind == "item" && !entry.isDisabled("line_visible") && entry.hasLineContent()) {
-                Text(context.getString(if (entry.booleanValue("peek") && !entry.booleanValue("expand"))
+                Text(context.getString(if (afterSendLine || entry.booleanValue("peek") && !entry.booleanValue("expand"))
                     R.string.help_peek else R.string.line_hint_enable_after_send), style = MaterialTheme.typography.bodySmall)
             }
             if (kind == "brief" && !entry.hasBriefPage()) {

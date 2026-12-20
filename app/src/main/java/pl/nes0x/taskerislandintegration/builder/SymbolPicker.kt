@@ -48,10 +48,11 @@ internal val symbolFields = mapOf(
 
 // Essentials consumes the icon tint but not the text tint. Preserve imported wire fields.
 internal val essentialsTextTintFields = setOf("text_tone", "text2_tone")
-internal fun BuilderRules.visibleInForm(key: String) = key != "exp_icon_b64" && key !in essentialsTextTintFields &&
+internal fun BuilderRules.visibleInForm(key: String) = key !in symbolFields.values && key !in essentialsTextTintFields &&
     (active(key) || symbolFields[key]?.let(::active) == true)
 
 private enum class SymbolTab { MATERIAL, CUSTOM }
+private enum class CustomSymbolSource { TEXT, IMAGE }
 
 internal fun encodeMaterialGlyph(context: Context, glyph: MaterialGlyph): String? {
     val font = ResourcesCompat.getFont(context, R.font.material_icons_round) ?: return null
@@ -122,6 +123,7 @@ internal fun SymbolField(
             label = label,
             supportsMaterial = supportsMaterial,
             currentEmoji = emoji,
+            currentImage = image.orEmpty(),
             canClear = emoji.isNotEmpty() || !image.isNullOrEmpty(),
             onDismiss = { open = false },
             onChoose = { newEmoji, newImage ->
@@ -138,14 +140,24 @@ private fun SymbolCatalogDialog(
     label: String,
     supportsMaterial: Boolean,
     currentEmoji: String,
+    currentImage: String,
     canClear: Boolean,
     onDismiss: () -> Unit,
     onChoose: (String, String) -> Unit,
 ) {
     val context = LocalContext.current
-    var tab by rememberSaveable { mutableStateOf(if (supportsMaterial) SymbolTab.MATERIAL else SymbolTab.CUSTOM) }
+    val ownImage = remember(currentImage) { currentImage.takeUnless { it.isMaterialIcon() }.orEmpty() }
+    var tab by rememberSaveable {
+        mutableStateOf(if (supportsMaterial && ownImage.isBlank()) SymbolTab.MATERIAL else SymbolTab.CUSTOM)
+    }
     var query by rememberSaveable { mutableStateOf("") }
     var custom by rememberSaveable { mutableStateOf(currentEmoji) }
+    var source by rememberSaveable {
+        mutableStateOf(if (ownImage.isNotBlank()) CustomSymbolSource.IMAGE else CustomSymbolSource.TEXT)
+    }
+    // A pasted image can be large: do not put the unfinished text in Android's saved-state bundle.
+    var customImage by remember { mutableStateOf(ownImage) }
+    var invalidImage by remember { mutableStateOf(false) }
     val catalog = remember(context, supportsMaterial) { if (supportsMaterial) loadMaterialCatalog(context) else emptyList() }
     val glyphs = remember(catalog, query) { findMaterialGlyphs(catalog, query) }
     val font = remember { FontFamily(Font(R.font.material_icons_round)) }
@@ -215,12 +227,47 @@ private fun SymbolCatalogDialog(
                         Modifier.verticalScroll(rememberScrollState()),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        OutlinedTextField(
-                            custom, { custom = it }, label = { Text(stringResource(R.string.symbol_custom_value)) },
-                            singleLine = true, modifier = Modifier.fillMaxWidth(),
-                        )
-                        Button(onClick = { onChoose(custom, "") }, enabled = custom.isNotBlank()) {
-                            Text(stringResource(R.string.symbol_apply))
+                        if (supportsMaterial) {
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilterChip(source == CustomSymbolSource.TEXT, { source = CustomSymbolSource.TEXT },
+                                    { Text(stringResource(R.string.symbol_source_emoji)) })
+                                FilterChip(source == CustomSymbolSource.IMAGE, { source = CustomSymbolSource.IMAGE },
+                                    { Text(stringResource(R.string.symbol_source_image)) })
+                            }
+                        }
+                        if (source == CustomSymbolSource.TEXT) {
+                            OutlinedTextField(
+                                custom, { custom = it }, label = { Text(stringResource(R.string.symbol_custom_value)) },
+                                singleLine = true, modifier = Modifier.fillMaxWidth(),
+                            )
+                            Button(onClick = { onChoose(custom, "") }, enabled = custom.isNotBlank()) {
+                                Text(stringResource(R.string.symbol_apply))
+                            }
+                        } else {
+                            val tooLarge = customImage.exceedsEmbeddedImageLimit()
+                            OutlinedTextField(
+                                customImage, { customImage = it; invalidImage = false },
+                                label = { Text(stringResource(R.string.symbol_image_value)) },
+                                isError = tooLarge || invalidImage,
+                                supportingText = {
+                                    Text(stringResource(when {
+                                        tooLarge -> R.string.image_size_field_warning
+                                        invalidImage -> R.string.symbol_image_invalid
+                                        else -> R.string.symbol_image_help
+                                    }))
+                                },
+                                minLines = 2,
+                                maxLines = 3,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            Button(
+                                enabled = customImage.isNotBlank() && !tooLarge,
+                                onClick = {
+                                    val image = customImage.trim()
+                                    if (image.dynamic() || decodeEmbeddedImage(image, 64) != null) onChoose("", image)
+                                    else invalidImage = true
+                                },
+                            ) { Text(stringResource(R.string.symbol_apply)) }
                         }
                     }
                 }

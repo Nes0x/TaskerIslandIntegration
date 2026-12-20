@@ -828,4 +828,17 @@
     <string name="builder_pill_appearance">Pill appearance</string>
     <string name="builder_panel_gestures">View gestures</string>
     <string name="builder_player_lighting">Lighting effects</string>
+    <string name="builder_feedback_count">Feedback (%1$d)</string>
+    <string name="builder_feedback_title">Feedback and tips</string>
+    <string name="builder_feedback_none">Nothing to flag for this setup.</string>
+    <string name="builder_feedback_fix">Needs fixing</string>
+    <string name="builder_feedback_display">What might not appear</string>
+    <string name="builder_feedback_tips">Good to know</string>
+    <string name="builder_appearance_preview_note">This is a visual preview. Nothing is sent to Essentials.</string>
+    <string name="builder_feedback_open">See feedback</string>
+    <string name="symbol_source_emoji">Emoji</string>
+    <string name="symbol_source_image">Image</string>
+    <string name="symbol_image_value">Base64 image or variable</string>
+    <string name="symbol_image_help">Paste a Base64-encoded image or enter a Tasker variable that contains it.</string>
+    <string name="symbol_image_invalid">Couldn’t read this image. Check the Base64 or enter a Tasker variable.</string>
 </resources>

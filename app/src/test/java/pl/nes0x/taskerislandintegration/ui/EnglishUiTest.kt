@@ -110,6 +110,7 @@ class EnglishUiTest {
         composeRule.onNodeWithText("Page shown when opening the card").performScrollTo().performClick()
         composeRule.onNodeWithText("Buttons").assertExists()
         composeRule.onNodeWithText("Next: export").performClick()
+        composeRule.onNodeWithText("Preview").performClick()
         composeRule.onNodeWithText("Refresh").assertExists()
     }
 

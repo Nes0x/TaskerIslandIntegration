@@ -832,4 +832,17 @@
     <string name="builder_pill_appearance">Wygląd pigułki</string>
     <string name="builder_panel_gestures">Gesty w widoku</string>
     <string name="builder_player_lighting">Efekty świetlne</string>
+    <string name="builder_feedback_count">Uwagi (%1$d)</string>
+    <string name="builder_feedback_title">Uwagi i wskazówki</string>
+    <string name="builder_feedback_none">Nie ma uwag do tej konfiguracji.</string>
+    <string name="builder_feedback_fix">Do poprawy</string>
+    <string name="builder_feedback_display">Co może się nie pokazać</string>
+    <string name="builder_feedback_tips">Warto wiedzieć</string>
+    <string name="builder_appearance_preview_note">To podgląd wyglądu. Niczego nie wysyła do Essentials.</string>
+    <string name="builder_feedback_open">Zobacz uwagi</string>
+    <string name="symbol_source_emoji">Emoji</string>
+    <string name="symbol_source_image">Obraz</string>
+    <string name="symbol_image_value">Obraz Base64 lub zmienna</string>
+    <string name="symbol_image_help">Wklej obraz zapisany jako Base64 albo wpisz zmienną Taskera, która go zawiera.</string>
+    <string name="symbol_image_invalid">Nie udało się odczytać obrazu. Sprawdź Base64 lub wpisz zmienną Taskera.</string>
 </resources>
