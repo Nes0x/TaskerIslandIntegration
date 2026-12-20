@@ -14,18 +14,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.sameerasw.island.sdk.IslandCardShape
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 @Composable
-private fun PreviewIcon(configuration: IslandConfiguration, prefix: String = "", tone: String? = "none") {
-    val encoded = configuration.stringValue(prefix + "icon_b64")
-    val emoji = configuration.stringValue(prefix + "emoji")
-    val bitmap = remember(encoded, emoji) { HostPayloadFactory.iconBitmap(emoji, encoded) }
-    PreviewBitmap(bitmap, tone)
-}
-
-@Composable
-private fun PreviewBitmap(bitmap: android.graphics.Bitmap?, tone: String?) {
+private fun PreviewBitmap(bitmap: android.graphics.Bitmap?, tone: String?, size: Dp = 24.dp) {
     if (bitmap == null) return
     val image = remember(bitmap) { bitmap.asImageBitmap() }
     val tint = when (tone?.lowercase()) {
@@ -33,7 +26,7 @@ private fun PreviewBitmap(bitmap: android.graphics.Bitmap?, tone: String?) {
         "alert" -> MaterialTheme.colorScheme.error
         else -> IslandBridge.previewHostInfo?.let { Color(it.accent) } ?: Color.White
     }
-    Image(image, null, Modifier.size(24.dp), colorFilter = tint?.let { ColorFilter.tint(it) })
+    Image(image, null, Modifier.size(size), colorFilter = tint?.let { ColorFilter.tint(it) })
 }
 
 @Composable
@@ -156,32 +149,41 @@ private fun FullPreviewHint() {
 @Composable
 internal fun BriefCardPreview(configuration: IslandConfiguration, compact: Boolean = false) {
     val host = IslandBridge.previewHostInfo
-    val isSquare = briefCardShape(configuration.stringValue("shape")) == IslandCardShape.SQUARE
-    val title = configuration.stringValue("title").ifBlank { configuration.stringValue("text") }
+    // Use the preferred shape in the editor even when the host may override it.
+    val (card, assets) = remember(configuration) {
+        val bitmaps = mutableMapOf<String, android.graphics.Bitmap>()
+        HostPayloadFactory.brief(configuration, bitmaps, supportsCardShapes = true) to bitmaps
+    }
+    val isSquare = card.shape == IslandCardShape.SQUARE
     val shape = if (isSquare) Modifier.widthIn(max = if (compact) 120.dp else 144.dp).fillMaxWidth().aspectRatio(1f)
         else Modifier.fillMaxWidth().heightIn(min = if (compact) 48.dp else 64.dp)
-    val drawn = configuration.booleanValue("draws_content")
     Surface(
-        modifier = if (!isSquare && drawn) shape.height(80.dp) else shape,
+        modifier = if (!isSquare && card.drawsContent) shape.height(80.dp) else shape,
         shape = MaterialTheme.shapes.large,
-        color = if (drawn) {
+        color = if (card.drawsContent) {
             if (host?.darkTheme == false) Color.White else Color.Black
         } else MaterialTheme.colorScheme.surfaceContainerHighest,
     ) {
-        if (drawn) {
+        if (card.drawsContent) {
             SurfaceBody(configuration.surfaceKey("card"), "card", configuration, host)
         } else if (isSquare) {
             Column(
-                Modifier.padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
-                horizontalAlignment = Alignment.CenterHorizontally,
+                Modifier.fillMaxSize().padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                PreviewIcon(configuration, tone = configuration["tone"])
-                BriefPreviewText(title, configuration.stringValue("subtitle"))
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    PreviewIcon(configuration, "trailing_", configuration["trailing_tone"])
-                    Text(configuration.stringValue("trailing_text"), style = MaterialTheme.typography.labelSmall)
+                BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
+                    PreviewBitmap(card.iconId?.let(assets::get), card.tone, size = minOf(maxWidth, maxHeight))
+                    Row(
+                        Modifier.align(Alignment.TopEnd),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        PreviewBitmap(card.trailingIconId?.let(assets::get), card.trailingTone, size = 16.dp)
+                        card.trailingText?.let { BriefPreviewSubtitle(it, maxLines = 1) }
+                    }
                 }
+                BriefPreviewTitle(card.title)
+                card.subtitle?.takeIf { it.isNotBlank() }?.let { BriefPreviewSubtitle(it, maxLines = 1) }
             }
         } else {
             Row(
@@ -189,24 +191,37 @@ internal fun BriefCardPreview(configuration: IslandConfiguration, compact: Boole
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                PreviewIcon(configuration, tone = configuration["tone"])
-                Column(Modifier.weight(1f)) { BriefPreviewText(title, configuration.stringValue("subtitle")) }
-                PreviewIcon(configuration, "trailing_", configuration["trailing_tone"])
-                Text(configuration.stringValue("trailing_text"), style = MaterialTheme.typography.labelSmall)
+                PreviewBitmap(card.iconId?.let(assets::get), card.tone)
+                val hasSubtitle = !card.subtitle.isNullOrBlank()
+                BriefPreviewTitle(card.title, Modifier.weight(1f, fill = !hasSubtitle))
+                card.subtitle?.takeIf { it.isNotBlank() }?.let {
+                    BriefPreviewSubtitle(it, Modifier.weight(1f), maxLines = 2)
+                }
+                PreviewBitmap(card.trailingIconId?.let(assets::get), card.trailingTone, size = 16.dp)
+                card.trailingText?.let { BriefPreviewSubtitle(it, maxLines = 1) }
             }
         }
     }
 }
 
 @Composable
-private fun BriefPreviewText(title: String, subtitle: String) {
+private fun BriefPreviewTitle(title: String, modifier: Modifier = Modifier) {
     Text(
         title.ifBlank { stringResource(R.string.builder_shape_empty_preview) },
+        modifier = modifier,
         style = MaterialTheme.typography.titleSmall,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )
-    if (subtitle.isNotBlank()) {
-        Text(subtitle, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-    }
+}
+
+@Composable
+private fun BriefPreviewSubtitle(text: String, modifier: Modifier = Modifier, maxLines: Int) {
+    Text(
+        text,
+        modifier = modifier,
+        style = MaterialTheme.typography.bodySmall,
+        maxLines = maxLines,
+        overflow = TextOverflow.Ellipsis,
+    )
 }

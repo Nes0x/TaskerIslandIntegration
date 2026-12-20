@@ -106,6 +106,7 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
             } else {
                 BuilderPreviewOnlyDialog(
                     builderState.mode, configuration, hasVariables,
+                    attachmentUnavailable = !supportsCurrentItem,
                     close = { reviewing = false },
                 )
             }
@@ -583,6 +584,7 @@ private fun BuilderPreviewOnlyDialog(
     mode: String,
     configuration: IslandConfiguration,
     hasVariables: Boolean,
+    attachmentUnavailable: Boolean,
     close: () -> Unit,
 ) {
     AlertDialog(
@@ -598,12 +600,11 @@ private fun BuilderPreviewOnlyDialog(
                         stringResource(if (mode == "action") R.string.review_command_not_run else R.string.review_sample_warning),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                } else {
-                    Text(stringResource(R.string.review_audio_unavailable))
                 }
+                if (attachmentUnavailable) Text(stringResource(R.string.review_audio_unavailable))
                 if (mode == "action") Text(configurationSummary(mode, configuration))
                 else if (hasVariables) {
-                    if (mode != "attach") Text(stringResource(R.string.review_literal_unavailable))
+                    if (!attachmentUnavailable) Text(stringResource(R.string.review_literal_unavailable))
                     BuilderSamplePreview(mode, configuration)
                 } else ComponentPreview(mode, configuration, includeSurface = false)
             }
