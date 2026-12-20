@@ -215,13 +215,16 @@ private fun BriefCardSurface(configuration: IslandConfiguration, shape: String, 
     val showHeaderEmoji = detailsIcon == null && headerEmoji.isNotBlank()
     val iconFilter = when {
         detailsIcon != null -> if (detailsIcon.second.isMaterialIcon()) ColorFilter.tint(accent) else null
-        else -> briefIconFilter(configuration["tone"], accent)
+        else -> briefIconFilter(configuration["tone"]?.takeIf { it.isNotBlank() } ?: defaultPillIconTone(standardIcon), accent)
     }
     val mainIcon = if (showHeaderEmoji) null else detailsIcon?.first ?: regularIcon
     val trailingImage = configuration.stringValue("trailing_icon_b64")
     val trailingEmoji = configuration.stringValue("trailing_emoji")
     val trailingBitmap = remember(trailingImage, trailingEmoji) { HostPayloadFactory.iconBitmap(trailingEmoji, trailingImage) }
     val trailingText = configuration.stringValue("trailing_text").take(16)
+    val trailingFilter = briefIconFilter(
+        configuration["trailing_tone"]?.takeIf { it.isNotBlank() } ?: defaultPillIconTone(trailingImage), accent,
+    )
     val progress = configuration.integerOrNull("exp_progress")
     val progressLabel = configuration.stringValue("exp_progress_label")
 
@@ -238,7 +241,7 @@ private fun BriefCardSurface(configuration: IslandConfiguration, shape: String, 
                 mainIcon?.let { Image(it.asImageBitmap(), null, Modifier.size(36.dp).clip(RoundedCornerShape(8.dp)), colorFilter = iconFilter) }
                 if (showHeaderEmoji) Text(headerEmoji, fontSize = 28.sp)
                 BriefCardText(title, subtitle, progress, progressLabel, accent, foreground, Modifier.fillMaxWidth(), vertical)
-                BriefTrailing(trailingBitmap, trailingText, foreground, briefIconFilter(configuration["trailing_tone"], accent))
+                BriefTrailing(trailingBitmap, trailingText, foreground, trailingFilter)
             }
         } else {
             Row(
@@ -249,7 +252,7 @@ private fun BriefCardSurface(configuration: IslandConfiguration, shape: String, 
                 mainIcon?.let { Image(it.asImageBitmap(), null, Modifier.size(32.dp).clip(RoundedCornerShape(8.dp)), colorFilter = iconFilter) }
                 if (showHeaderEmoji) Text(headerEmoji, fontSize = 24.sp)
                 BriefCardText(title, subtitle, progress, progressLabel, accent, foreground, Modifier.weight(1f), vertical)
-                BriefTrailing(trailingBitmap, trailingText, foreground, briefIconFilter(configuration["trailing_tone"], accent))
+                BriefTrailing(trailingBitmap, trailingText, foreground, trailingFilter)
             }
         }
     }
