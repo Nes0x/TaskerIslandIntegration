@@ -48,11 +48,11 @@ Prefer a ready-made example? Choose **Start with a template → Phone battery**.
 
 **Nothing on the Island?** Open **Can't see the item?** in the app to check the Essentials settings. **Sent** doesn't mean Essentials displayed the item. [What the status means](DOCS.md#delivery-and-sdk-limits)
 
-## What's new in 1.5.0
+## What's new in 1.5.1
 
-- Clearer steps in the app and Tasker editor, plus ready-to-import battery and charging profiles.
-- Search Material icons and pick custom colors in supported fields. To change only the app's palette, use **Settings → Appearance**.
-- Supports Essentials 23.0, including wide and square cards in Brief.
+- See a preview and all warnings from any step. Use **Check before adding** to try the item on the Island.
+- Find settings for the pill, line and expanded view in separate groups, with clearer hints about what Essentials controls.
+- See examples of values to use with Tasker variables. If an image is too large to send, the add-on can skip it and tell you what happened.
 
 [Release history](CHANGELOG.md)
 

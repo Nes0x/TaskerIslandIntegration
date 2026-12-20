@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.1
+
+### Improvements
+- See the preview, warnings and test option from every step in the app and Tasker editors.
+- Find separate settings for the pill, line, expanded view and shared colors. See when Essentials settings affect the result.
+- See the values Tasker variables accept, with examples in English and Polish.
+- Use one picker for Material icons, emoji and custom images in supported fields.
+
+### Bug Fixes
+- Skip oversized images received by the add-on when possible and report what was left out.
+- Keep the selected item type when a Tasker variable supplies a clear command.
+- Round the expanded preview and use the Island layout settings reported by Essentials.
+- Preserve custom Brief card content when its page is off, and improve text contrast on custom backgrounds.
+
 ## 1.5.0
 
 ### New Features
