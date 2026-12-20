@@ -96,12 +96,18 @@ private fun ItemPreview(configuration: IslandConfiguration, compact: Boolean) {
     if (compact && item.compactVisible && line != null) {
         BoxWithConstraints {
             if (maxWidth >= previewCapsuleMinWidth * 2 + previewCapsuleGap) {
+                val pillMaxWidth = (maxWidth * 0.4f).coerceAtLeast(previewCapsuleMinWidth)
+                val lineMinWidth = maxWidth - pillMaxWidth - previewCapsuleGap
+                val lineHasText = line.start.isNotBlank() || line.end.isNotBlank()
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(previewCapsuleGap),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    PillThumbnail(configuration, item, assets, Modifier.weight(1f, fill = false))
-                    LineThumbnail(line, assets, true, Modifier.weight(1f, fill = false))
+                    PillThumbnail(configuration, item, assets, Modifier.widthIn(max = pillMaxWidth))
+                    LineThumbnail(
+                        line, assets, compact = true, modifier = Modifier.weight(1f, fill = false),
+                        showIcon = !lineHasText || lineMinWidth >= 96.dp,
+                    )
                 }
             } else {
                 // Very little space: keep the fitted draft visible and let the expanded preview show the line.
@@ -148,14 +154,15 @@ private fun LineThumbnail(
     assets: Map<String, android.graphics.Bitmap>,
     compact: Boolean,
     modifier: Modifier = Modifier,
+    showIcon: Boolean = true,
 ) {
     PreviewCapsule("builder_preview_line", modifier) {
         Row(
-            Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+            Modifier.padding(horizontal = if (compact) 8.dp else 10.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 8.dp),
         ) {
-            PreviewBitmap(line.iconId?.let(assets::get), line.tone, size = 20.dp)
+            if (showIcon) PreviewBitmap(line.iconId?.let(assets::get), line.tone, size = 20.dp)
             if (line.start.isNotBlank()) Text(
                 line.start, Modifier.weight(1f, fill = false),
                 style = if (compact) MaterialTheme.typography.bodySmall else LocalTextStyle.current,
