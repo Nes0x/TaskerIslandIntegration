@@ -4,7 +4,7 @@
     <string name="island_description">Displays content from Tasker on the island.</string>
     <string name="builder_json_dialog_title">JSON</string>
     <string name="builder_json_field_label">JSON / json:</string>
-    <string name="builder_send_intent_button">Send Intent</string>
+    <string name="builder_send_intent_button">Copy for Send Intent</string>
     <string name="tasker_setup_action_label">Action</string>
     <string name="tasker_setup_package_label">Package</string>
     <string name="tasker_setup_class_label">Class</string>

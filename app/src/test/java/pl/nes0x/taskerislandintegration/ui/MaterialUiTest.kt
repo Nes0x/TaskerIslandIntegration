@@ -33,10 +33,19 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Dostęp i integracja").performClick()
         composeRule.onNodeWithText("Token API").assertExists()
         composeRule.onNodeWithText("Motyw aplikacji").assertDoesNotExist()
-        composeRule.onNodeWithText("Wstecz do ustawień").performClick()
+        composeRule.onNodeWithText("Wróć do ustawień").performClick()
         composeRule.onNodeWithText("Wygląd").performClick()
         composeRule.onNodeWithText("Motyw aplikacji").assertExists()
         composeRule.onNodeWithText("Token API").assertDoesNotExist()
+    }
+
+    @Test
+    fun polishDiagnosticsExplainsWhereToPasteDataAndFindRecentEvents() {
+        composeRule.onNodeWithText("Ustawienia").performClick()
+        composeRule.onNodeWithText("Diagnostyka").performScrollTo().performClick()
+        composeRule.onNodeWithText("Test z danych JSON").assertExists()
+        composeRule.onNodeWithText("Wklej JSON").assertExists()
+        composeRule.onNodeWithText("Ostatnie zdarzenia").assertExists()
     }
 
     @Test
