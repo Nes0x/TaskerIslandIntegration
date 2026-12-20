@@ -25,6 +25,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
@@ -32,6 +33,23 @@ import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IslandCardShape
 import com.sameerasw.island.sdk.IslandSurfaceKey
 import com.sameerasw.island.sdk.compose.islandSnapshot
+
+internal data class ExpandedPreviewFrame(
+    val corner: Dp,
+    val width: Dp?,
+    val horizontalPadding: Dp,
+)
+
+internal fun expandedPreviewFrame(info: HostInfo?): ExpandedPreviewFrame {
+    val density = info?.density?.takeIf { it.isFinite() && it > 0f } ?: 1f
+    val width = info?.expandedWidthPx?.takeIf { it > 0 }?.let { (it / density).dp }
+    val rawCorner = info?.cornerPx ?: 0
+    // Before rendering a panel, the SDK reports zeros for both width and radius.
+    // Once the width is known, a zero radius can be an actual host setting.
+    val corner = if (rawCorner > 0 || rawCorner == 0 && width != null) (rawCorner / density).dp else 24.dp
+    val padding = info?.expandedPaddingPx?.takeIf { it > 0 }?.let { (it / density).dp.coerceIn(8.dp, 32.dp) } ?: 16.dp
+    return ExpandedPreviewFrame(corner, width, padding)
+}
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -48,7 +66,8 @@ fun SurfaceBody(
         BriefCardSurface(configuration, IslandSurfaceKey.cardShape(surfaceKey), info)
         return
     }
-    val corner = with(density) { (info?.cornerPx ?: 0).toDp() }
+    val previewFrame = if (preview != null) expandedPreviewFrame(info) else null
+    val corner = previewFrame?.corner ?: with(density) { (info?.cornerPx ?: 0).toDp() }
     val top = if (kind == "attach" || preview != null) 0.dp else with(density) { (info?.cameraClearancePx ?: 0).toDp() }
     val hostBackground = if (info?.darkTheme == false) Color.White else Color.Black
     // The host draws the Island backdrop. Paint over it only when a custom color was selected.
@@ -73,7 +92,7 @@ fun SurfaceBody(
     var pageIndex by remember(surfaceKey) { mutableIntStateOf(0) }
     val currentPage = pageIndex.coerceIn(0, pages.lastIndex.coerceAtLeast(0))
     val details = pages.getOrNull(currentPage)?.let(configuration::withPageDetails) ?: configuration
-    val horizontalPadding = with(density) {
+    val horizontalPadding = previewFrame?.horizontalPadding ?: with(density) {
         info?.expandedPaddingPx?.takeIf { it > 0 }?.toDp()?.coerceIn(8.dp, 32.dp) ?: 16.dp
     }
 
@@ -101,8 +120,11 @@ fun SurfaceBody(
         .islandSnapshot { IslandBridge.snapshot(surfaceKey, it) }
     else Modifier
 
+    val previewWidth = previewFrame?.width?.let {
+        Modifier.fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally).widthIn(max = it)
+    } ?: Modifier
     Column(
-        Modifier.fillMaxWidth()
+        previewWidth.fillMaxWidth()
             .wrapContentHeight(align = Alignment.Top, unbounded = true)
             .then(hostEffects)
             .clip(RoundedCornerShape(corner))

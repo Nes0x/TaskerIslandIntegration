@@ -621,7 +621,7 @@ internal fun BuilderSamplePreview(mode: String, configuration: IslandConfigurati
     val preview = remember(configuration, example) { configuration.withSampleValues(example) }
     ComponentPreview(
         mode, preview,
-        includeSurface = preview.keys.any { it.startsWith("exp_") && it != "exp_scrollable" },
+        includeSurface = BuilderRules(mode, preview).surface,
         showCaption = false,
     )
 }
