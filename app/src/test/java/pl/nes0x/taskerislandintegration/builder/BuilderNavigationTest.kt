@@ -39,6 +39,17 @@ class BuilderNavigationTest {
         ui.onNodeWithText("Check before adding").assertIsDisplayed()
     }
 
+    @Test fun blankPillStaysLandscapeInBothPreviewSizes() {
+        val pill = ui.onNodeWithTag("builder_preview_pill", useUnmergedTree = true)
+        val compact = pill.assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue(compact.right - compact.left > compact.bottom - compact.top)
+
+        ui.onNodeWithTag("builder_inline_preview").performClick()
+        val expanded = pill.assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertEquals(compact.right - compact.left, expanded.right - expanded.left)
+        assertEquals(compact.bottom - compact.top, expanded.bottom - expanded.top)
+    }
+
     @Test fun previewStaysPinnedWhileTheFormScrollsAndExpansionPersistsAcrossSteps() {
         val preview = ui.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
         val details = ui.onNodeWithTag("builder_preview_details")
@@ -68,7 +79,10 @@ class BuilderNavigationTest {
         val topBar = ui.onNodeWithTag("builder_top_navigation").assertIsDisplayed().getUnclippedBoundsInRoot()
         val bottomBar = ui.onNodeWithTag("builder_footer").assertIsDisplayed().getUnclippedBoundsInRoot()
         assertTrue(topBar.left > 0.dp)
-        assertTrue(bottomBar.left > 0.dp)
+        val screen = ui.onNodeWithTag("builder_screen").getUnclippedBoundsInRoot()
+        assertEquals(screen.left, bottomBar.left)
+        assertEquals(screen.right, bottomBar.right)
+        assertEquals(screen.bottom, bottomBar.bottom)
         assertTrue(topBar.bottom < bottomBar.top)
 
         step("Basics").assertIsDisplayed().assertIsSelected()

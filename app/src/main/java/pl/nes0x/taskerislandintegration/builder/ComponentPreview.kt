@@ -7,6 +7,9 @@ import androidx.compose.animation.animateContentSize
 import com.sameerasw.island.sdk.IslandItemPayload
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.platform.testTag
+import com.sameerasw.island.sdk.IslandLinePayload
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -46,58 +49,7 @@ internal fun ComponentPreview(
     Card {
         Column(Modifier.padding(if (compact) 4.dp else 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when (mode) {
-                "item" -> {
-                    // Use the same slot limit, image fallback and tint as the payload sent to Essentials.
-                    val (item, assets) = remember(configuration) {
-                        val bitmaps = mutableMapOf<String, android.graphics.Bitmap>()
-                        HostPayloadFactory.item(configuration, bitmaps) to bitmaps
-                    }
-                    val showPill = item.compactVisible
-                    val line = item.line
-                    val requestsLine = configuration.booleanValue("peek") && !configuration.booleanValue("expand")
-                    val hasLine = line != null && (line.iconId != null || line.start.isNotBlank() || line.end.isNotBlank())
-                    val previewPill = showPill && (!compact || !requestsLine || !hasLine)
-                    if (previewPill) {
-                        Surface(
-                            shape = MaterialTheme.shapes.extraLarge,
-                            color = Color.Black,
-                            contentColor = Color.White,
-                        ) {
-                            PreviewStrip(configuration, item, assets)
-                        }
-                    }
-                    val distinctLineIcon = line?.iconId?.let(assets::get) != null &&
-                        listOf("emoji", "icon_b64").any {
-                            configuration.stringValue("line_$it").isNotBlank() &&
-                                configuration.stringValue("line_$it") != configuration.stringValue(it)
-                        }
-                    val distinctLineText = line != null && (line.start.isNotBlank() &&
-                        line.start != configuration.stringValue("text") || line.end.isNotBlank())
-                    if (line != null && hasLine &&
-                        (if (compact) !previewPill else requestsLine || !showPill || distinctLineText || distinctLineIcon)
-                    ) {
-                        if (!compact) Text(stringResource(R.string.line_preview_label), style = MaterialTheme.typography.labelSmall)
-                        Surface(shape = MaterialTheme.shapes.extraLarge, color = Color.Black, contentColor = Color.White) {
-                            Row(
-                                Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                PreviewBitmap(line.iconId?.let(assets::get), line.tone, size = 20.dp)
-                                if (line.start.isNotBlank()) Text(
-                                    line.start, Modifier.weight(1f, fill = false),
-                                    maxLines = if (compact) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis,
-                                )
-                                if (line.end.isNotBlank()) Text(
-                                    line.end, if (compact) Modifier.weight(1f, fill = false) else Modifier,
-                                    maxLines = if (compact) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                        }
-                    } else if (compact && !previewPill) {
-                        FullPreviewHint()
-                    }
-                }
+                "item" -> ItemPreview(configuration, compact)
                 "option" -> Row(verticalAlignment = Alignment.CenterVertically) {
                     val option = HostPayloadFactory.option(configuration + ("key" to IslandEntries.targetKey(configuration)))
                     Text(option.title, Modifier.weight(1f), maxLines = if (compact) 1 else Int.MAX_VALUE,
@@ -118,6 +70,109 @@ internal fun ComponentPreview(
             if (includeSurface && BuilderRules(mode, configuration).surface) {
                 SurfaceBody(configuration.surfaceKey(mode), mode, configuration, IslandBridge.previewHostInfo) { _, _, _, _ -> }
             }
+        }
+    }
+}
+
+private val previewCapsuleMinWidth = 48.dp
+private val previewCapsuleGap = 6.dp
+
+@Composable
+private fun ItemPreview(configuration: IslandConfiguration, compact: Boolean) {
+    // Match the slot limit, image fallback and tint of the real payload.
+    val (item, assets) = remember(configuration) {
+        val bitmaps = mutableMapOf<String, android.graphics.Bitmap>()
+        HostPayloadFactory.item(configuration, bitmaps) to bitmaps
+    }
+    val requestsLine = configuration.booleanValue("peek") && !configuration.booleanValue("expand")
+    val hasLineSettings = configuration.booleanValue("line_visible") ||
+        listOf("line_start", "line_end", "line_emoji", "line_icon_b64").any {
+            configuration.stringValue(it).isNotBlank()
+        }
+    val line = item.line?.takeIf {
+        (it.iconId != null || it.start.isNotBlank() || it.end.isNotBlank()) &&
+            (requestsLine || !item.compactVisible || hasLineSettings)
+    }
+    if (compact && item.compactVisible && line != null) {
+        BoxWithConstraints {
+            if (maxWidth >= previewCapsuleMinWidth * 2 + previewCapsuleGap) {
+                val pillMaxWidth = (maxWidth * 0.4f).coerceAtLeast(previewCapsuleMinWidth)
+                val lineMinWidth = maxWidth - pillMaxWidth - previewCapsuleGap
+                val lineHasText = line.start.isNotBlank() || line.end.isNotBlank()
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(previewCapsuleGap),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    PillThumbnail(configuration, item, assets, Modifier.widthIn(max = pillMaxWidth))
+                    LineThumbnail(
+                        line, assets, compact = true, modifier = Modifier.weight(1f, fill = false),
+                        showIcon = !lineHasText || lineMinWidth >= 96.dp,
+                    )
+                }
+            } else {
+                // Very little space: keep the fitted draft visible and let the expanded preview show the line.
+                PillThumbnail(configuration, item, assets)
+            }
+        }
+        return
+    }
+
+    if (item.compactVisible) PillThumbnail(configuration, item, assets)
+    if (line != null) {
+        if (!compact) Text(stringResource(R.string.line_preview_label), style = MaterialTheme.typography.labelSmall)
+        LineThumbnail(line, assets, compact)
+    } else if (compact && !item.compactVisible) {
+        FullPreviewHint()
+    }
+}
+
+@Composable
+private fun PreviewCapsule(tag: String, modifier: Modifier, content: @Composable () -> Unit) {
+    Surface(modifier = modifier, shape = CircleShape, color = Color.Black, contentColor = Color.White) {
+        // Keep even the empty dot preview wider than it is tall, in both preview sizes.
+        Box(Modifier.defaultMinSize(minWidth = previewCapsuleMinWidth, minHeight = 32.dp).testTag(tag), contentAlignment = Alignment.Center) {
+            content()
+        }
+    }
+}
+
+@Composable
+private fun PillThumbnail(
+    configuration: IslandConfiguration,
+    item: IslandItemPayload,
+    assets: Map<String, android.graphics.Bitmap>,
+    modifier: Modifier = Modifier,
+) {
+    PreviewCapsule("builder_preview_pill", modifier) {
+        PreviewStrip(configuration, item, assets)
+    }
+}
+
+@Composable
+private fun LineThumbnail(
+    line: IslandLinePayload,
+    assets: Map<String, android.graphics.Bitmap>,
+    compact: Boolean,
+    modifier: Modifier = Modifier,
+    showIcon: Boolean = true,
+) {
+    PreviewCapsule("builder_preview_line", modifier) {
+        Row(
+            Modifier.padding(horizontal = if (compact) 8.dp else 10.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 8.dp),
+        ) {
+            if (showIcon) PreviewBitmap(line.iconId?.let(assets::get), line.tone, size = 20.dp)
+            if (line.start.isNotBlank()) Text(
+                line.start, Modifier.weight(1f, fill = false),
+                style = if (compact) MaterialTheme.typography.bodySmall else LocalTextStyle.current,
+                maxLines = if (compact) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis,
+            )
+            if (line.end.isNotBlank()) Text(
+                line.end, if (compact) Modifier.weight(1f, fill = false) else Modifier,
+                style = if (compact) MaterialTheme.typography.bodySmall else LocalTextStyle.current,
+                maxLines = if (compact) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }

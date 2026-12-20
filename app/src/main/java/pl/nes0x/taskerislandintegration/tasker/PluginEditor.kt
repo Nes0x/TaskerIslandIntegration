@@ -52,7 +52,12 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
         if (block == TaskerBlock.IslandAction || block == TaskerBlock.Json) enableEdgeToEdge()
         setContent {
             IslandTheme(IslandStore.theme(this)) {
-                Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
+                val builderOwnsBottomInset = block == TaskerBlock.IslandAction ||
+                    (block == TaskerBlock.Json && state.graphicalJson)
+                val safeInsets = if (builderOwnsBottomInset) {
+                    WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
+                } else WindowInsets.safeDrawing
+                Surface(Modifier.fillMaxSize().windowInsetsPadding(safeInsets)) {
                     if (block == TaskerBlock.IslandAction) {
                         BuilderScreen(state, onSave = ::save)
                     } else {

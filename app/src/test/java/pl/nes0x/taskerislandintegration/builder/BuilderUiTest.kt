@@ -6,9 +6,12 @@ import pl.nes0x.taskerislandintergration.EditIslandAction
 import pl.nes0x.taskerislandintergration.EditJson
 import pl.nes0x.taskerislandintergration.MainActivity
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -338,21 +341,32 @@ class BuilderUiTest {
         ui.onNodeWithText(lineHint).assertExists()
     }
 
-    @Test fun inlinePreviewShowsTheRequestedLineWithoutDuplicatingThePill() {
+    @Test
+    @Config(qualifiers = "en-w320dp-h640dp-night")
+    fun inlinePreviewFitsBothThePillAndTheConfiguredLine() {
         click("More ways to start")
         click("Import JSON")
         ui.onNodeWithText("JSON / json:").performTextReplacement(
-            """{"kind":"item","text":"Pill sample","line_start":"Line sample","peek":true}""",
+            """{"kind":"item","text":"Pill sample","line_start":"Ready","line_emoji":"⚡","peek":true}""",
         )
         ui.onNodeWithText("Import").performClick()
         ui.onNodeWithText("Options").performClick()
 
-        inlinePreviewText("Line sample").assertIsDisplayed()
-        inlinePreviewText("Pill sample").assertDoesNotExist()
+        val lineText = inlinePreviewText("Ready").assertIsDisplayed()
+        val textLayouts = mutableListOf<TextLayoutResult>()
+        lineText.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(textLayouts) }
+        assertTrue("The short line text should fit beside the pill", !textLayouts.single().isLineEllipsized(0))
+        inlinePreviewText("Pill sample").assertIsDisplayed()
+        val pill = ui.onNodeWithTag("builder_preview_pill", useUnmergedTree = true)
+            .assertIsDisplayed().getUnclippedBoundsInRoot()
+        val line = ui.onNodeWithTag("builder_preview_line", useUnmergedTree = true)
+            .assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue(pill.right - pill.left > pill.bottom - pill.top)
+        assertTrue(pill.right < line.left)
 
         ui.onNodeWithTag("builder_inline_preview").performClick()
         ui.onNode(hasText("Pill sample") and hasAnyAncestor(hasTestTag("builder_preview_details"))).performScrollTo().assertIsDisplayed()
-        ui.onNode(hasText("Line sample") and hasAnyAncestor(hasTestTag("builder_preview_details"))).performScrollTo().assertIsDisplayed()
+        ui.onNode(hasText("Ready") and hasAnyAncestor(hasTestTag("builder_preview_details"))).performScrollTo().assertIsDisplayed()
     }
 
     @Test fun previewReportsPageNumberWithoutAnExtraActionAndNeverPublishes() {

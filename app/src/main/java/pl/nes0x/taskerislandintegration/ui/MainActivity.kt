@@ -105,6 +105,9 @@ private fun ApplicationScreen(
                 title = { Text(if (tab == 0) "Tasker Island" else stringResource(R.string.main_tab_settings)) },
             )
         },
+        contentWindowInsets = if (tab == 1) {
+            ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
+        } else ScaffoldDefaults.contentWindowInsets,
         bottomBar = {
             if (tab != 1) FloatingAppNavigation(selected = tab, onSelect = { tab = it })
         },
