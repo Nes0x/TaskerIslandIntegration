@@ -51,8 +51,8 @@ fun SurfaceBody(
     val corner = with(density) { (info?.cornerPx ?: 0).toDp() }
     val top = if (kind == "attach" || preview != null) 0.dp else with(density) { (info?.cameraClearancePx ?: 0).toDp() }
     val hostBackground = if (info?.darkTheme == false) Color.White else Color.Black
-    val transparent = kind == "attach" || configuration.stringValue("exp_bg").equals("host", true)
-    val backgroundColor = colorOf(configuration["exp_bg"]) ?: if (transparent) Color.Transparent else Color.Black
+    // The host draws the Island backdrop. Paint over it only when a custom color was selected.
+    val backgroundColor = panelBackground(configuration["exp_bg"])
     val foregroundColor = colorOf(configuration["exp_text_color"]) ?: contrastingButtonText(backgroundColor, hostBackground)
     val customAccent = colorOf(configuration["accent"])
     val accent = customAccent ?: info?.let { Color(it.accent) } ?: Color.White
@@ -106,6 +106,7 @@ fun SurfaceBody(
             .wrapContentHeight(align = Alignment.Top, unbounded = true)
             .then(hostEffects)
             .clip(RoundedCornerShape(corner))
+            .background(if (preview != null) hostBackground else Color.Transparent)
             .background(backgroundColor)
             .clickable(interactionSource = noRipple, indication = null) {
                 performGestureActions("expanded_tap", latestConfiguration["expanded_tap"] ?: "callback")
@@ -197,7 +198,7 @@ private fun BriefCardSurface(configuration: IslandConfiguration, shape: String, 
     val foreground = colorOf(configuration["exp_text_color"])
         ?: if (info?.darkTheme == false) Color.Black else Color.White
     val accent = colorOf(configuration["accent"]) ?: info?.let { Color(it.accent) } ?: Color.White
-    val background = colorOf(configuration["exp_bg"]) ?: Color.Transparent
+    val background = panelBackground(configuration["exp_bg"])
     val title = configuration.stringValue("exp_title")
         .ifBlank { configuration.stringValue("title").ifBlank { configuration.stringValue("text") } }
     val subtitle = configuration.stringValue("exp_body").ifBlank { configuration.stringValue("subtitle") }
@@ -310,6 +311,8 @@ private fun BriefCardText(
         }
     }
 }
+
+internal fun panelBackground(value: String?): Color = colorOf(value) ?: Color.Transparent
 
 /** Built-in Island panels use a subtle background, not a solid white button. */
 internal fun panelButtonFill(accent: Color, customAccent: Color?): Color =

@@ -18,6 +18,14 @@ class ButtonContrastTest {
     }
 
     @Test
+    fun panelLeavesTheHostBackdropVisibleUnlessAColorWasChosen() {
+        assertEquals(Color.Transparent, panelBackground(null))
+        assertEquals(Color.Transparent, panelBackground("host"))
+        assertEquals(Color.Transparent, panelBackground("transparent"))
+        assertEquals(Color(0xFF223344), panelBackground("#223344"))
+    }
+
+    @Test
     fun whiteAndMintAccentsUseDarkLabels() {
         assertEquals(Color.Black, contrastingButtonText(Color.White, Color.Black))
         assertEquals(Color.Black, contrastingButtonText(Color(0xFF80CBC4), Color.Black))

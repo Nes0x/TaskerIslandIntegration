@@ -338,7 +338,7 @@ Use **Settings → Appearance** to change the add-on's palette. The theme can fo
 
 For fields that accept a color, such as expanded text, accent or background, choose from the palette, enter HEX or use a Tasker variable. When the task runs, the variable must resolve to a valid value for that field. For icon tint options, **Island accent** follows the current Essentials Island color. With automatic icon colors, Essentials can pick a color from the album art while music plays. **Alert color** uses the Essentials warning color. **Original icon color** leaves the bitmap or emoji alone. These options only affect the icon, not the pill or line background. They do not accept HEX. Material icons selected in the builder use the Island accent by default. Existing icons saved before this distinction keep their original behavior. Choose **Island accent** for an existing pill icon to follow Essentials without replacing the icon.
 
-Expanded panel buttons use a subtle tint based on the accent Essentials reports, rather than a solid fill by default. An explicit panel accent keeps its chosen fill. Essentials chooses pill and line text colors; the saved text-tint fields remain valid in JSON but the current host does not render them.
+Expanded panels leave the Essentials backdrop visible by default. Buttons use a subtle tint based on the accent Essentials reports. A custom background or accent overrides those defaults. Essentials chooses pill and line text colors; the saved text-tint fields remain valid in JSON but the current host does not render them.
 
 ### Sample Tasker profiles
 
