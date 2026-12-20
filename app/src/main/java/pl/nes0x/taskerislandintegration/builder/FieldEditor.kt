@@ -289,8 +289,13 @@ internal fun ChipsField(
                 })
             }
         }
-        if (field.options == TONES && value == "accent") {
-            Text(stringResource(R.string.tone_follows_essentials), style = MaterialTheme.typography.bodySmall,
+        val toneHint = when {
+            field.key == "icon_tone" && (value.isBlank() || value == "accent") -> R.string.pill_icon_chip_hint
+            field.options == TONES && value == "accent" -> R.string.tone_follows_essentials
+            else -> null
+        }
+        toneHint?.let { hint ->
+            Text(stringResource(hint), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (value.isNotEmpty() && value !in options) {

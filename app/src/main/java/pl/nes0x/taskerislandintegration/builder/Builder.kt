@@ -353,44 +353,64 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
     val context = LocalContext.current
     val draft = builderState.values
     val switches = when (builderState.mode) {
-        "item" -> listOf("expanded", "compact_visible", "line_visible", "peek")
+        "item" -> listOf("expanded", "compact_visible", "line_visible", "peek", "expand")
         "brief" -> listOf("page")
         else -> emptyList()
     }
     if (switches.isNotEmpty()) BuilderGroupSurface {
         Text(stringResource(R.string.builder_visibility_section), style = MaterialTheme.typography.titleSmall)
         switches.forEach { field ->
-            if (rules.visibleInForm(field)) {
+            // Expansion suppresses peek in the payload, not the choice in the editor.
+            val canChooseLine = field == "peek" && !draft.isDisabled("line_visible")
+            if (canChooseLine || rules.visibleInForm(field)) {
                 key(field) { FieldEditor(rules.fields.getValue(field), builderState, rules, showFieldIcon = false) }
             }
         }
-        if (builderState.mode == "item") afterSendLineHint(draft)?.let { BuilderHint(it) }
+        if (builderState.mode == "item") {
+            if (rules.surface && !draft.isDisabled("line_visible")) BuilderHint(R.string.after_send_choose_one)
+            afterSendLineHint(draft)?.let { BuilderHint(it) }
+        }
         visibilityConflict(builderState.mode, draft)?.let { BuilderHint(it) }
     }
-    // Show appearance and interaction settings before optional automation details.
-    rules.schema.groups.sortedBy { group ->
-        group.title == R.string.inline_general_4847f71b || group.title == R.string.inline_updates_and_expiry_4c74f8c2
-    }.forEach { group ->
-        val fields = group.fields.filter { it.key != "token" && it.key !in switches && it.key in rules.schema.advanced && rules.visibleInForm(it.key) && (builderState.portable || IslandBridge.essentials.extended || it.key !in extendedFields) }
+    if (!openingAllowed() && builderState.requestsAppOpening(rules.payload())) {
+        BuilderHint(R.string.inline_open_app_falls_back_to_callb_cbf1e6f1)
+        IntegrationButton()
+    }
+    val groups = rules.schema.groups.sortedBy { group ->
+        group.title in setOf(R.string.inline_general_4847f71b, R.string.inline_updates_and_expiry_4c74f8c2, R.string.builder_update_item)
+    }.mapNotNull { group ->
+        val category = builderOptionCategory(group.title)
+        if (category == BuilderOptionCategory.PANEL && !hasPanelOptions(rules)) return@mapNotNull null
+        val fields = group.fields.filter {
+            it.key != "token" && it.key !in switches && it.key in rules.schema.advanced && rules.visibleInForm(it.key) &&
+                (builderState.portable || IslandBridge.essentials.extended || it.key !in extendedFields)
+        }
         val guidance = groupConflicts(group.title, draft, rules)
-        if (fields.isNotEmpty() || guidance.isNotEmpty()) {
-            key(builderState.mode, group.title) {
-                ExpandablePanel(
-                    if (group.title == R.string.inline_general_4847f71b) stringResource(R.string.tasker_data)
-                    else context.getString(group.title),
-                    icon = groupIcon(group),
-                    card = true,
-                ) {
-                    guidance.forEach { BuilderHint(it) }
-                    if (group.title == R.string.inline_pill_4b10a36b && fields.any { it.options == TONES }) {
-                        BuilderHint(R.string.pill_text_colors_from_essentials)
+        val advancedBriefTap = builderState.mode == "brief" && rules.surface && group.title == R.string.inline_brief_tap_and_page_e1639034
+        if (fields.isEmpty() && guidance.isEmpty() && !advancedBriefTap) null
+        else OptionGroupContent(group, fields, guidance, advancedBriefTap)
+    }
+    val shownCategories = mutableSetOf<BuilderOptionCategory>()
+    groups.forEach { content ->
+        val category = builderOptionCategory(content.group.title)
+        if (category == null) {
+            BuilderOptionGroup(content, builderState, rules, nested = false)
+        } else if (shownCategories.add(category)) {
+            val (title, icon) = when (category) {
+                BuilderOptionCategory.PILL -> R.string.builder_pill_options to "pill"
+                BuilderOptionCategory.BRIEF -> R.string.builder_brief_options to "card"
+                BuilderOptionCategory.PANEL -> when (builderState.mode) {
+                    "brief" -> if (rules.surface) R.string.builder_brief_panel_options to "card"
+                        else R.string.builder_brief_custom_content to "card"
+                    "attach" -> R.string.inline_attachment_below_player_aa9133c0 to "music"
+                    else -> R.string.builder_expanded_options to "peek"
+                }
+            }
+            key(builderState.mode, category) {
+                ExpandablePanel(stringResource(title), icon = icon, card = true) {
+                    groups.filter { builderOptionCategory(it.group.title) == category }.forEach {
+                        BuilderOptionGroup(it, builderState, rules, nested = true)
                     }
-                    val relevantToGestures = group.title in setOf(R.string.inline_gestures_fb680a14, R.string.inline_view_gestures_and_lifecycle_3603f4ee)
-                    if (relevantToGestures && builderState.requestsAppOpening(rules.payload()) && !openingAllowed()) {
-                        BuilderHint(R.string.inline_open_app_falls_back_to_callb_cbf1e6f1)
-                        IntegrationButton()
-                    }
-                    fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules, showFieldIcon = false) } }
                 }
             }
         }
@@ -401,9 +421,43 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
             Text(stringResource(R.string.portable_explanation))
         }
     }
-    if (builderState.mode == "brief" && rules.surface) {
-        ExpandablePanel(context.getString(R.string.inline_advanced_card_tap_actions_3978858d), icon = "gesture", card = true) {
-            ActionEditor(builderState.values["brief_tap"].orEmpty(), rules.actions("brief_tap")) { builderState.setField("brief_tap", it) }
+}
+
+private data class OptionGroupContent(
+    val group: BuilderGroup,
+    val fields: List<BuilderField>,
+    val guidance: List<Int>,
+    val advancedBriefTap: Boolean,
+)
+
+@Composable
+private fun BuilderOptionGroup(content: OptionGroupContent, builderState: BuilderState, rules: BuilderRules, nested: Boolean) {
+    val (group, fields, guidance, advancedBriefTap) = content
+    val title = when (group.title) {
+        R.string.inline_general_4847f71b -> R.string.tasker_data
+        R.string.inline_pill_4b10a36b -> R.string.builder_pill_appearance
+        R.string.inline_attachment_below_player_aa9133c0 -> R.string.builder_player_lighting
+        else -> group.title
+    }
+    key(builderState.mode, group.title) {
+        ExpandablePanel(
+            stringResource(title),
+            icon = if (nested) null else when (group.title) {
+                R.string.builder_update_item -> "action"
+                else -> groupIcon(group)
+            },
+            card = !nested,
+        ) {
+            guidance.forEach { BuilderHint(it) }
+            if (group.title == R.string.inline_pill_4b10a36b && fields.any { it.options == TONES }) {
+                BuilderHint(R.string.pill_text_colors_from_essentials)
+            }
+            fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules, showFieldIcon = false) } }
+            if (advancedBriefTap) {
+                ExpandablePanel(stringResource(R.string.inline_advanced_card_tap_actions_3978858d), showDivider = false) {
+                    ActionEditor(builderState.values["brief_tap"].orEmpty(), rules.actions("brief_tap")) { builderState.setField("brief_tap", it) }
+                }
+            }
         }
     }
 }
@@ -451,7 +505,10 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
     }
     val visibleIssue = visibilityConflict(builderState.mode, builderState.values)
         ?: if (builderState.mode == "item") afterSendLineHint(builderState.values)?.takeIf {
-            it == R.string.line_hint_add_content || it == R.string.warn_expand_priority || it == R.string.line_hint_disabled
+            it in setOf(
+                R.string.line_hint_add_content, R.string.warn_expand_priority, R.string.line_hint_disabled,
+                R.string.line_hint_host_controls, R.string.after_send_variable_conflict,
+            )
         } else null
     visibleIssue?.let { BuilderHint(it) }
     val remainingWarnings = warnings.distinct().filterNot { it == visibleIssue?.let(context::getString) }

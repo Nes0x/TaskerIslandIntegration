@@ -21,6 +21,58 @@ class BuilderRulesTest {
         assertEquals(R.string.line_hint_host_controls, afterSendLineHint(mapOf("peek" to "true", "text" to "%status")))
     }
 
+    @Test fun optionsGroupSettingsByWhatTheyChange() {
+        fun section(mode: String, key: String) = modeSchema(mode).groups.single { group -> group.fields.any { it.key == key } }.title
+        for (mode in listOf("item", "brief", "attach", "option")) {
+            assertEquals(R.string.builder_update_item, section(mode, "merge"))
+            assertEquals(section(mode, "expire_s"), section(mode, "on_expire"))
+        }
+        for (mode in listOf("item", "brief", "attach")) {
+            assertEquals(section(mode, "exp_input"), section(mode, "input_action"))
+            assertEquals(section(mode, "exp_pages"), section(mode, "on_page"))
+            assertEquals(section(mode, "on_shown"), section(mode, "on_hidden"))
+        }
+        assertEquals(section("item", "placement"), section("item", "priority"))
+        assertEquals(section("item", "dismissible"), section("item", "on_dismiss"))
+        assertEquals(section("brief", "page_header"), section("brief", "page_height"))
+    }
+
+    @Test fun optionsNestUnderTheirComponentAndHideDisabledPanels() {
+        assertEquals(BuilderOptionCategory.PILL, builderOptionCategory(R.string.inline_custom_pill_layout_417b4a21))
+        assertEquals(BuilderOptionCategory.BRIEF, builderOptionCategory(R.string.inline_brief_tap_and_page_e1639034))
+        for (group in listOf(R.string.inline_buttons_b1d42693, R.string.builder_view_pages, R.string.builder_view_input)) {
+            assertEquals(BuilderOptionCategory.PANEL, builderOptionCategory(group))
+        }
+        assertFalse(hasPanelOptions(BuilderRules("item", mapOf("expanded" to "false", "exp_title" to "Stored"))))
+        assertTrue(hasPanelOptions(BuilderRules("item", mapOf("expanded" to "true"))))
+        assertFalse(hasPanelOptions(BuilderRules("brief", mapOf("page" to "false"))))
+        assertTrue(hasPanelOptions(BuilderRules("brief", mapOf("page" to "false", "draws_content" to "true"))))
+        assertTrue(hasPanelOptions(BuilderRules("attach", emptyMap())))
+    }
+
+    @Test fun onlyTheLastExplicitAfterSendChoiceStaysEnabled() {
+        val state = BuilderState()
+        state.setField("expanded", "true")
+        state.setField("peek", "true")
+        state.setField("expand", "true")
+        assertFalse(state.values.booleanValue("peek"))
+        assertTrue(state.values.booleanValue("expand"))
+        assertNull(afterSendLineHint(state.values))
+
+        state.setField("peek", "true")
+        assertTrue(state.values.booleanValue("peek"))
+        assertFalse(state.values.booleanValue("expand"))
+    }
+
+    @Test fun afterSendChoicePreservesVariablesAndExplainsRuntimePriority() {
+        val state = BuilderState()
+        state.setField("expanded", "true")
+        state.setField("expand", "%open_view")
+        state.setField("peek", "true")
+        assertEquals("%open_view", state.values["expand"])
+        assertEquals(R.string.after_send_variable_conflict, afterSendLineHint(state.values))
+    }
+
     @Test fun guideReportsConfiguredContentThatAVisibilitySwitchHides() {
         assertEquals(R.string.warn_both_hidden, visibilityConflict("item", mapOf("compact_visible" to "false", "line_visible" to "false")))
         assertEquals(R.string.warn_expanded, visibilityConflict("item", mapOf("expanded" to "false", "exp_body" to "Hello")))
@@ -31,9 +83,9 @@ class BuilderRulesTest {
 
     @Test fun guidePointsToTheControlForAnExpiryActionWithoutATimer() {
         val fields = mapOf("on_expire" to "callback", "expire_s" to "0")
-        assertEquals(listOf(R.string.warn_expire), groupConflicts(R.string.inline_gestures_fb680a14, fields, BuilderRules("item", fields)))
+        assertEquals(listOf(R.string.warn_expire), groupConflicts(R.string.inline_updates_and_expiry_4c74f8c2, fields, BuilderRules("item", fields)))
         val dynamic = fields + ("expire_s" to "%duration")
-        assertTrue(groupConflicts(R.string.inline_gestures_fb680a14, dynamic, BuilderRules("item", dynamic)).isEmpty())
+        assertTrue(groupConflicts(R.string.inline_updates_and_expiry_4c74f8c2, dynamic, BuilderRules("item", dynamic)).isEmpty())
     }
 
     @Test fun unavailablePillTextTintsStayInSavedDataButNotInTheForm() {

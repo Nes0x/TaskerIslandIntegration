@@ -235,7 +235,13 @@
     <string name="inline_give_the_item_an_id_such_as_c006808f" formatted="false">Nadaj elementowi nazwę, np. bateria. Użyj jej ponownie, aby zaktualizować ten sam element.</string>
     <string name="inline_extra_data_for_tasker_123b51b4" formatted="false">Dodatkowe dane dla Taskera</string>
     <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">Wpisz np. nazwę zadania lub własny tekst. Tasker otrzyma go w zmiennej %data przy zdarzeniach wysyłanych przez element.</string>
-    <string name="inline_updates_and_expiry_4c74f8c2" formatted="false">Zapisywanie i usuwanie</string>
+    <string name="inline_updates_and_expiry_4c74f8c2" formatted="false">Automatyczne usuwanie</string>
+    <string name="builder_update_item">Aktualizacja elementu</string>
+    <string name="builder_pill_position_priority">Położenie i kolejność</string>
+    <string name="builder_brief_page">Strona karty Brief</string>
+    <string name="builder_view_pages">Strony widoku</string>
+    <string name="builder_view_input">Wpisywanie tekstu</string>
+    <string name="builder_view_events">Zdarzenia widoku</string>
     <string name="inline_remove_after_s_529b2163" formatted="false">Usuń po tylu sekundach</string>
     <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">Po tylu sekundach element zostanie usunięty. Przy aktualizacji wpisz 0, żeby wyłączyć licznik, albo zostaw puste pole, żeby nic nie zmieniać.</string>
     <string name="inline_update_supplied_fields_only_a1da7613" formatted="false">Zmień tylko uzupełnione pola</string>
@@ -248,7 +254,7 @@
     <string name="inline_short_information_next_to_th_e7c1793d" formatted="false">Tekst obok aparatu, np. 85% albo zmienna %BATT z Taskera. Ikona zajmuje jedno z dwóch miejsc w pigułce.</string>
     <string name="inline_second_text_d894398a" formatted="false">Drugi tekst</string>
     <string name="inline_additional_pill_text_up_to_3_a2f9b007" formatted="false">Dodatkowy tekst pigułki. Jest dostępny, gdy ikona i pierwszy tekst nie zajmują obu komórek.</string>
-    <string name="inline_default_icon_tint_ae20abe1" formatted="false">Domyślny kolor ikon</string>
+    <string name="inline_default_icon_tint_ae20abe1" formatted="false">Kolor ikon linii i własnego układu</string>
     <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">Kolor ikon linii i własnego układu, jeśli nie ustawisz ich osobno. Zwykła ikona pigułki ma osobne ustawienie.</string>
     <string name="inline_first_text_tint_3709e10c" formatted="false">Kolor pierwszego tekstu</string>
     <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">Ustawienie dla zgodnych wersji Essentials. Obecna wersja wyświetla tekst w kolorze swojego motywu, więc ta opcja może nie zmienić wyglądu.</string>
@@ -274,7 +280,7 @@
     <string name="inline_custom_pill_layout_417b4a21" formatted="false">Własny układ pigułki</string>
     <string name="inline_custom_pill_cells_fb2ed2ab" formatted="false">Zawartość pigułki</string>
     <string name="inline_create_one_or_two_cells_each_1c541ee6" formatted="false">Dodaj jedno lub dwa pola. W każdym może być tekst i ikona. Własny układ zastąpi zwykłą ikonę i tekst pigułki.</string>
-    <string name="inline_line_and_actions_after_sendi_9e9c5b1f" formatted="false">Linia i automatyczne wyświetlanie</string>
+    <string name="inline_line_and_actions_after_sendi_9e9c5b1f" formatted="false">Ustawienia linii</string>
     <string name="inline_show_line_475147c5" formatted="false">Zezwól na linię</string>
     <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">Linia to krótki, szerszy podgląd obok aparatu. Zezwolenie na linię nie pokazuje jej automatycznie.</string>
     <string name="inline_line_icon_tint_f7744260" formatted="false">Kolor ikony linii</string>
@@ -684,12 +690,14 @@
     <string name="help_no_effect">Brak efektu?</string>
     <string name="help_open">Sprawdź w Essentials zgodę na otwieranie aplikacji z Wyspy.</string>
     <string name="help_expand">Odczekaj 30 s i sprawdź zgodę na własne widoki w Essentials.</string>
-    <string name="help_peek">Nadal nie widać linii? Zamknij otwarty panel wyspy. W Essentials wyszukaj „Podgląd w jednym wierszu” i sprawdź sposób wyświetlania Tasker Island Integration. Odczekaj 10 sekund przed ponowną próbą.</string>
+    <string name="help_peek">Nie widzisz linii? Włącz „Podgląd w jednym wierszu” w Essentials. Jeśli jest już włączony, zamknij otwarty panel wyspy i odczekaj 10 sekund przed kolejną próbą. Sprawdź też, czy Essentials zezwala dodatkowi na pokazywanie linii.</string>
     <string name="review_save">Zapisz w aplikacji</string>
     <string name="review_send">Wyślij polecenie</string>
     <string name="warn_both_hidden">Pigułka i linia są ukryte. Włącz przynajmniej jedną z nich w opcjach.</string>
     <string name="warn_hidden">Pigułka jest ukryta. Włącz „Pokaż pigułkę”, aby zobaczyć ją przy aparacie.</string>
-    <string name="warn_expand_priority">Rozwinięcie zastępuje pokazanie linii. Wyłącz rozwijanie po wysłaniu, aby pokazać linię.</string>
+    <string name="warn_expand_priority">Włączone są obie opcje. Pokaże się tylko widok rozwinięty. Wyłącz jedną z nich.</string>
+    <string name="after_send_choose_one">Po wysłaniu możesz pokazać linię albo rozwinąć widok, nie oba naraz.</string>
+    <string name="after_send_variable_conflict">Jeśli zmienne włączą obie opcje, otworzy się tylko widok rozwinięty.</string>
     <string name="warn_slots">Ikona i pierwszy tekst zajmują oba miejsca. Usuń jedno z nich, aby pokazać drugi tekst.</string>
     <string name="warn_cells">Własny układ zastępuje zwykły tekst i ikonę pigułki. Usuń własne pola, aby do nich wrócić.</string>
     <string name="warn_expanded">Treść rozwinięcia zostanie pominięta. Włącz widok rozwinięty, aby jej użyć.</string>
@@ -808,10 +816,19 @@
     <string name="builder_hint_tasker_value">Tasker uzupełni tę wartość przy uruchomieniu zadania. Podgląd nie korzysta z prawdziwych danych.</string>
     <string name="line_hint_enable_after_send">Samo zezwolenie nie pokazuje linii. Włącz „Pokaż linię po wysłaniu” i wyślij element.</string>
     <string name="line_hint_add_content">Linia nie ma treści. Dodaj tekst linii, tekst pigułki albo ikonę.</string>
-    <string name="line_hint_host_controls">Po wysłaniu dodatek poprosi o pokazanie linii. To Essentials decyduje, czy może ją teraz pokazać.</string>
+    <string name="line_hint_host_controls">Żeby linia mogła się pojawić, włącz w Essentials „Podgląd w jednym wierszu”.</string>
     <string name="line_preview_label">Podgląd linii</string>
     <string name="pill_text_colors_from_essentials">Kolor tekstu ustala Essentials. Poniższe opcje zmieniają ikony, nie tekst ani tło.</string>
+    <string name="pill_icon_chip_hint">Przy włączonej opcji „Pokazuj jako kapsułkę” Essentials koloruje tło, a ikona jest czarna. Wyłącz tę opcję dla tego dodatku, żeby kolor miała ikona.</string>
     <string name="tone_follows_essentials">Ikona przejmuje aktualny kolor wyspy. Może się zmieniać razem z muzyką.</string>
     <string name="export_save_does_not_run">Zapisujesz tylko ustawienia akcji. Uruchom zadanie w Taskerze, żeby wysłać element.</string>
     <string name="export_copy_does_not_send">Kopiowanie niczego nie wysyła. Aby od razu wypróbować element, wybierz „Sprawdź przed dodaniem”.</string>
+    <string name="builder_pill_options">Pigułka</string>
+    <string name="builder_brief_options">Karta Brief</string>
+    <string name="builder_expanded_options">Ustawienia widoku rozwiniętego</string>
+    <string name="builder_brief_panel_options">Strona po otwarciu karty</string>
+    <string name="builder_brief_custom_content">Własna treść karty</string>
+    <string name="builder_pill_appearance">Wygląd pigułki</string>
+    <string name="builder_panel_gestures">Gesty w widoku</string>
+    <string name="builder_player_lighting">Efekty świetlne</string>
 </resources>

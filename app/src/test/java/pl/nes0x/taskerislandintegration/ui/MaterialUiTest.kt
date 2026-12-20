@@ -5,6 +5,8 @@ import pl.nes0x.taskerislandintergration.MainActivity
 import android.content.ClipboardManager
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -64,7 +66,8 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Mały element obok aparatu", substring = true).assertExists()
         composeRule.onNodeWithText("Opcje").performClick()
         composeRule.onNodeWithText("Pigułka").performScrollTo().performClick()
-        composeRule.onNodeWithText("Domyślny kolor ikon").performScrollTo().assertExists()
+        composeRule.onNodeWithText("Wygląd pigułki").performScrollTo().performClick()
+        composeRule.onNodeWithText("Kolor ikon linii i własnego układu").performScrollTo().assertExists()
         composeRule.onNodeWithText("Akcent wyspy").assertExists()
         composeRule.onNodeWithText("Kolor pierwszego tekstu").assertDoesNotExist()
         composeRule.onNodeWithText("Kolor tekstu ustala Essentials", substring = true).assertExists()
@@ -81,6 +84,25 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Zezwól na linię").assertExists()
         composeRule.onNodeWithText("Pokaż linię po wysłaniu").assertExists()
         composeRule.onNodeWithText("Samo zezwolenie nie pokazuje linii", substring = true).assertExists()
+    }
+
+    @Test
+    fun automaticDisplayKeepsBothChoicesVisibleAndNestsPanelButtons() {
+        composeRule.onNodeWithText("Otwórz kreator").performClick()
+        composeRule.onNodeWithText("Opcje").performClick()
+        composeRule.onNodeWithText("Ustawienia widoku rozwiniętego").assertDoesNotExist()
+        composeRule.onNodeWithText("Widok rozwinięty").performClick()
+
+        val line = composeRule.onNodeWithText("Pokaż linię po wysłaniu")
+        val expand = composeRule.onNodeWithText("Rozwiń po wysłaniu")
+        line.performScrollTo().performClick().assertIsOn()
+        expand.performScrollTo().performClick().assertIsOn()
+        line.assertIsOff().performClick().assertIsOn()
+        expand.assertIsOff()
+
+        composeRule.onNodeWithText("Przyciski").assertDoesNotExist()
+        composeRule.onNodeWithText("Ustawienia widoku rozwiniętego").performScrollTo().performClick()
+        composeRule.onNodeWithText("Przyciski").assertExists()
     }
 
     @Test
@@ -118,6 +140,7 @@ class MaterialUiTest {
 
         composeRule.activityRule.scenario.recreate()
 
+        composeRule.onNodeWithText("Strona po otwarciu karty").performScrollTo().performClick()
         composeRule.onNodeWithText("Przyciski").assertExists()
         composeRule.onNodeWithText("Dalej: eksport").performClick()
         composeRule.onNodeWithText("Odśwież").assertExists()
@@ -145,6 +168,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Przyciski listy zadań").performScrollTo().performClick()
         composeRule.onNodeWithText("Dzisiaj").assertExists()
         composeRule.onNodeWithText("Dalej: opcje").performClick()
+        composeRule.onNodeWithText("Strona po otwarciu karty").performScrollTo().performClick()
         composeRule.onNodeWithText("Przyciski").assertExists()
         composeRule.onNodeWithText("Dalej: eksport").performClick()
         composeRule.onNodeWithText("Odśwież").assertExists()

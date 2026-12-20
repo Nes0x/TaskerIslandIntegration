@@ -8,9 +8,13 @@ internal fun IslandConfiguration.hasLineContent(): Boolean =
 internal fun afterSendLineHint(draft: IslandConfiguration): Int? = when {
     draft.isDisabled("line_visible") ->
         if (draft.booleanValue("peek")) R.string.line_hint_disabled else null
+    !draft.isDisabled("expanded") && listOf("peek", "expand").all {
+        draft.booleanValue(it) || draft.stringValue(it).dynamic()
+    } && listOf("peek", "expand").any { draft.stringValue(it).dynamic() } -> R.string.after_send_variable_conflict
     draft.stringValue("line_visible").dynamic() || draft.stringValue("peek").dynamic() ||
         (draft.stringValue("expand").dynamic() || (draft.booleanValue("expand") && draft.stringValue("expanded").dynamic())) -> R.string.builder_hint_tasker_value
-    draft.booleanValue("expand") && !draft.isDisabled("expanded") -> R.string.warn_expand_priority
+    draft.booleanValue("expand") && !draft.isDisabled("expanded") ->
+        if (draft.booleanValue("peek")) R.string.warn_expand_priority else null
     !draft.booleanValue("peek") -> R.string.line_hint_enable_after_send
     !draft.hasLineContent() -> R.string.line_hint_add_content
     else -> R.string.line_hint_host_controls
@@ -39,13 +43,29 @@ internal fun groupConflicts(group: Int, draft: IslandConfiguration, rules: Build
         }
         R.string.inline_expansion_timer_23431f0c ->
             if (inactive("on_timeout") && draft.integerOrNull("expanded_timeout_s") == 0) add(R.string.warn_timer)
-        R.string.inline_view_content_13abc8d5 -> {
+        R.string.builder_view_pages ->
             if (inactive("on_page") && !draft.stringValue("exp_pages").dynamic()) add(R.string.warn_pages)
+        R.string.builder_view_input ->
             if (listOf("input_action", "exp_input_button").any(::inactive)) add(R.string.warn_input)
-        }
-        R.string.inline_gestures_fb680a14, R.string.inline_view_gestures_and_lifecycle_3603f4ee -> {
+        R.string.builder_panel_gestures ->
             if (inactive("on_dismiss") && !draft.stringValue("dismissible").dynamic()) add(R.string.warn_swipe)
+        R.string.inline_updates_and_expiry_4c74f8c2 ->
             if (inactive("on_expire") && !draft.stringValue("expire_s").dynamic()) add(R.string.warn_expire)
-        }
     }
 }
+
+internal enum class BuilderOptionCategory { PILL, BRIEF, PANEL }
+
+internal fun builderOptionCategory(group: Int): BuilderOptionCategory? = when (group) {
+    R.string.inline_pill_4b10a36b, R.string.inline_custom_pill_layout_417b4a21,
+    R.string.builder_pill_position_priority, R.string.inline_gestures_fb680a14 -> BuilderOptionCategory.PILL
+    R.string.inline_brief_row_appearance_97c7870d,
+    R.string.inline_brief_tap_and_page_e1639034 -> BuilderOptionCategory.BRIEF
+    R.string.inline_expansion_timer_23431f0c, R.string.inline_view_content_13abc8d5,
+    R.string.builder_view_pages, R.string.builder_view_input, R.string.inline_buttons_b1d42693,
+    R.string.inline_appearance_and_size_aecf0745, R.string.builder_brief_page, R.string.builder_panel_gestures,
+    R.string.builder_view_events, R.string.inline_attachment_below_player_aa9133c0 -> BuilderOptionCategory.PANEL
+    else -> null
+}
+
+internal fun hasPanelOptions(rules: BuilderRules) = rules.surface || rules.cardSurface
