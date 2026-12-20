@@ -243,12 +243,16 @@ class BuilderUiTest {
         ui.onNode(hasText("My card") and hasSetTextAction()).assertExists()
     }
 
-    @Test fun characterLimitErrorsAppearAndClearAsTheValueChanges() {
-        ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextInput("x".repeat(33))
-        ui.onNodeWithText("Use no more than 32 characters.").assertExists()
-        ui.onNode(hasText("Card title") and hasSetTextAction()).performTextReplacement("x".repeat(32))
-        ui.onNodeWithText("Use no more than 32 characters.").assertDoesNotExist()
-        ui.onNodeWithText("Up to 32 characters in the card row.").assertDoesNotExist()
+    @Test fun characterLimitErrorIsInFeedbackAndClearsAfterCorrection() {
+        val title = ui.onNode(hasText("Card title") and hasSetTextAction())
+        val reason = "Basics · Card title · Use no more than 32 characters."
+        title.performScrollTo().performTextInput("x".repeat(33))
+        ui.onNodeWithText("Feedback (", substring = true).performClick()
+        ui.onNodeWithText(reason).assertExists()
+        ui.onNodeWithText("Close").performClick()
+        title.performTextReplacement("x".repeat(32))
+        ui.onNodeWithText("Feedback (", substring = true).performClick()
+        ui.onNodeWithText(reason).assertDoesNotExist()
     }
 
     @Test fun systemBackInTaskerEditorPreservesDraft() {
