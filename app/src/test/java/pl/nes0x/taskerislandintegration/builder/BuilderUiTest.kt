@@ -85,6 +85,7 @@ class BuilderUiTest {
 
     @Test fun headerIconOffersMaterialSearchAndStillAcceptsEmoji() {
         ui.onNodeWithText("Next: options").performClick()
+        click("Page shown when opening the card")
         click("View content")
         click("Header icon")
         ui.onNodeWithText("Search icons").performTextInput("battery full")
@@ -139,6 +140,7 @@ class BuilderUiTest {
         click("Square battery card")
         ui.onNodeWithText("%BATT%").assertExists()
         ui.onNodeWithText("Next: options").performClick()
+        click("Brief card")
         click("Brief card appearance")
         ui.onNodeWithText("Square").performScrollTo().assertIsSelected()
         click("Wide")
@@ -161,7 +163,8 @@ class BuilderUiTest {
     @Config(sdk = [34], qualifiers = "en-w320dp-h568dp-night")
     fun pagesCanBeAddedMovedAndRemovedOnSmallScreens() {
         ui.onNodeWithText("Next: options").performClick()
-        click("View content")
+        click("Page shown when opening the card")
+        click("View pages")
         click("Add page")
         click("Add page")
         ui.onNodeWithText("#2 ·", substring = true).performScrollTo().performClick()
@@ -248,6 +251,7 @@ class BuilderUiTest {
         ui.onNodeWithContentDescription(ui.activity.getString(R.string.more_for, pageLabel)).performClick()
         ui.onNodeWithText("Tasker variable").performClick()
         ui.onNodeWithText("Tasker variable").performTextReplacement("%showpage")
+        click("Page shown when opening the card")
         ui.onNodeWithText("Buttons").assertExists()
         ui.onNodeWithText("Export").performClick()
         ui.onNodeWithText("Basics").performClick()
@@ -288,13 +292,14 @@ class BuilderUiTest {
 
     @Test fun partialUpdateDistinguishesUnchangedFromExplicitOff() {
         ui.onNodeWithText("Options").performClick()
-        click(ui.activity.getString(R.string.inline_updates_and_expiry_4c74f8c2))
+        click(ui.activity.getString(R.string.builder_update_item))
         click(ui.activity.getString(R.string.inline_update_supplied_fields_only_a1da7613))
         ui.onNodeWithText("Keep current").assertIsSelected()
         click("No")
         ui.onNodeWithText("No").assertIsSelected()
         ui.onNodeWithText("Buttons").assertDoesNotExist()
         click("Keep current")
+        click("Page shown when opening the card")
         ui.onNodeWithText("Buttons").assertExists()
     }
 
@@ -306,6 +311,7 @@ class BuilderUiTest {
     }
     @Test fun colorPickerFillsTheFieldWithoutRemovingManualInput() {
         ui.onNodeWithText("Options").performClick()
+        click("Page shown when opening the card")
         click("Appearance and size")
         ui.onNodeWithContentDescription("Choose color for View background color").performScrollTo().performClick()
         ui.onNodeWithContentDescription("#1E88E5").performScrollTo().performClick()
@@ -316,6 +322,7 @@ class BuilderUiTest {
 
     @Test fun customFormColorAndTaskerVariableUseTheSameField() {
         ui.onNodeWithText("Options").performClick()
+        click("Page shown when opening the card")
         click("Appearance and size")
         fun openPicker() = ui.onNodeWithContentDescription("Choose color for View background color").performScrollTo().performClick()
         openPicker()

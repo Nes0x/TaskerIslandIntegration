@@ -252,7 +252,7 @@
     <string name="inline_short_information_next_to_th_e7c1793d" formatted="false">Text by the camera, such as 85% or the Tasker variable %BATT. An icon takes one of the two spots in the pill.</string>
     <string name="inline_second_text_d894398a" formatted="false">Second text</string>
     <string name="inline_additional_pill_text_up_to_3_a2f9b007" formatted="false">Additional pill text. Available when the icon and first text do not already fill both cells.</string>
-    <string name="inline_default_icon_tint_ae20abe1" formatted="false">Default icon tint</string>
+    <string name="inline_default_icon_tint_ae20abe1" formatted="false">Icon tint for the line and custom layout</string>
     <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">Default tint for the line and custom cells. The standard pill icon has its own setting.</string>
     <string name="inline_first_text_tint_3709e10c" formatted="false">First text tint</string>
     <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">For compatible Essentials versions. The current version uses its theme\'s text color, so this setting may not affect appearance.</string>
@@ -815,6 +815,7 @@
     <string name="line_hint_host_controls">For the line to appear, turn on “Line peek” in Essentials.</string>
     <string name="line_preview_label">Line preview</string>
     <string name="pill_text_colors_from_essentials">Essentials controls the pill text color. The settings below change icons, not text or the background.</string>
+    <string name="pill_icon_chip_hint">Want the color on the icon instead of the background? In Essentials, turn off “Show as a chip” for this add-on. In this mode, Essentials colors the background and draws the icon in black.</string>
     <string name="tone_follows_essentials">This follows the current color of the Island. It can change with the music.</string>
     <string name="export_save_does_not_run">Saving here configures the action. Run the task in Tasker to send the element.</string>
     <string name="export_copy_does_not_send">Copying does not send anything. To try it now, use “Check before adding”.</string>
