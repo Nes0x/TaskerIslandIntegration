@@ -40,7 +40,7 @@ internal fun collectBuilderFeedback(
     allowOpen: Boolean,
     errors: List<String>,
     overlongFields: Set<String>,
-    unsupportedAttachment: Boolean,
+    attachmentNotice: String?,
     skipsExtendedFields: Boolean,
 ): BuilderFeedback {
     val draft = builderState.values
@@ -70,10 +70,7 @@ internal fun collectBuilderFeedback(
     }.filter(String::isNotBlank).distinct()
     val lineHint = if (builderState.mode == "item") afterSendLineHint(draft) else null
     val display = buildList {
-        if (unsupportedAttachment) {
-            add(if (IslandBridge.connected) context.getString(R.string.help_unsupported)
-                else currentConnection().instructions(context))
-        }
+        attachmentNotice?.let { add(it) }
         if (skipsExtendedFields) add(context.getString(R.string.inline_export_and_test_skip_unsuppo_911281cb))
         visibilityConflict(builderState.mode, draft)?.let { add(context.getString(it)) }
         lineHint?.takeIf {

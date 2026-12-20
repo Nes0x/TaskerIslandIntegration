@@ -42,9 +42,13 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
     val compact by lazy(LazyThreadSafetyMode.NONE) { configurationJson.toString().replace("\\/", "/") }
     val canExport = errors.isEmpty() && builderState.unsupported.isEmpty()
     val allowOpen = openingAllowed()
+    val attachmentNotice = if (supportsCurrentItem) null else {
+        if (IslandBridge.connected) stringResource(R.string.help_unsupported)
+        else currentConnection().instructions(context)
+    }
     val feedback = collectBuilderFeedback(
         context, builderState, rules, configuration, allowOpen, errors, overlongFields,
-        unsupportedAttachment = !supportsCurrentItem,
+        attachmentNotice = attachmentNotice,
         skipsExtendedFields = !builderState.portable && !host.extended &&
             builderState.mode == "item" && draft.keys.any { it in extendedFields },
     )
