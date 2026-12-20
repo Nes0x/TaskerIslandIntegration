@@ -750,8 +750,8 @@
     <string name="template_next_bus_json" formatted="false">{\"kind\":\"brief\",\"key\":\"next_bus\",\"title\":\"%bus_line\",\"subtitle\":\"Next departure\",\"trailing_text\":\"%bus_minutes min\",\"emoji\":\"🚌\",\"shape\":\"wide\",\"page\":false}</string>
     <string name="template_laundry_json" formatted="false">{\"kind\":\"brief\",\"key\":\"laundry_done\",\"title\":\"Laundry is done\",\"subtitle\":\"Ready to hang\",\"emoji\":\"🧺\",\"shape\":\"wide\",\"exp_buttons\":[{\"label\":\"Done\",\"id\":\"done\",\"actions\":\"remove\"}]}</string>
     <string name="review_audio_unavailable">To try this attachment, connect to a version of Essentials that supports audio attachments.</string>
-    <string name="export_preview_tasker_values">Tasker fills in variables when the task runs. If you send the item from this preview, their names are sent as text instead.</string>
-    <string name="brief_shape_pair_hint">A lone square stretches out. To see two squares side by side, add two square cards with different IDs.</string>
+    <string name="export_preview_tasker_values">Set the variables in your Tasker task before the add-on action. “Send anyway” sends their names, not their values.</string>
+    <string name="brief_shape_pair_hint">Essentials stretches a lone square card. Add a second square card with a different ID. If they still appear wide, choose the square icon for this add-on in Essentials → Island → Brief → Sections → Edit.</string>
     <string name="review_sample_value">Example</string>
     <string name="review_sample_warning">This preview uses sample data. To see the real values, run the task in Tasker.</string>
     <string name="review_send_literal">Send anyway</string>
