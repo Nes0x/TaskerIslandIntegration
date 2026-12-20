@@ -47,8 +47,8 @@ internal object TaskerFields {
         if (!value.dynamic()) return null
         return runCatching {
             when (key) {
-                "json" -> JSONObject(value.trim().removePrefix("json:"))
-                in BuilderJson.lists -> JSONArray(value)
+                "json" -> ConfigurationJson.parse(value)
+                in ConfigurationJson.lists -> ConfigurationJson.array(value)
                 else -> null
             }
         }.getOrNull()

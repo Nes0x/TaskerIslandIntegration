@@ -3,8 +3,6 @@ package pl.nes0x.taskerislandintegration
 import android.content.Context
 import android.util.Base64
 import androidx.core.content.edit
-import org.json.JSONArray
-import org.json.JSONObject
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import java.security.SecureRandom
@@ -83,10 +81,8 @@ object IslandStore {
     @Synchronized
     fun load(context: Context, kind: String): List<IslandConfiguration> = cache.getOrPut(kind) {
         try {
-            val entriesArray = JSONArray(preferencesFor(context).getString("list_$kind", "[]"))
-            (0 until entriesArray.length()).map { index ->
-                parseConfiguration(entriesArray.getJSONObject(index))
-            }.also { validKinds.add(kind) }
+            val stored = preferencesFor(context).getString("list_$kind", null) ?: "[]"
+            ConfigurationJson.restore(stored).also { validKinds.add(kind) }
         } catch (exception: Exception) {
             validKinds.remove(kind)
             emptyList()
@@ -101,9 +97,7 @@ object IslandStore {
         if (changed.isNotEmpty()) {
             preferencesFor(context).edit {
                 changed.forEach { (kind, list) ->
-                    val array = JSONArray()
-                    list.forEach { configuration -> array.put(JSONObject(configuration)) }
-                    putString("list_$kind", array.toString())
+                    putString("list_$kind", ConfigurationJson.stored(list))
                 }
             }
             validKinds.addAll(changed.keys)

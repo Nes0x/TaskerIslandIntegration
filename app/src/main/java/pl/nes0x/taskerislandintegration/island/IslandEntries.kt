@@ -2,7 +2,6 @@ package pl.nes0x.taskerislandintegration
 
 import android.content.Context
 import com.sameerasw.island.sdk.IslandSurfaceKey
-import org.json.JSONArray
 
 internal object IslandEntries {
     const val MAX_REQUEST_CHARS = 400_000
@@ -50,8 +49,8 @@ internal object IslandEntries {
     }
 
     fun batch(context: Context, raw: IslandConfiguration, now: Long, load: (String) -> List<IslandConfiguration>): Map<String, List<IslandConfiguration>> {
-        val array = JSONArray(raw.stringValue("entries"))
-        require(array.length() in 1..23) { context.getString(R.string.inline_provide_1_to_23_items_in_ent_543d4c5e) }
+        val array = ConfigurationJson.array(raw.stringValue("entries"))
+        require(array.length() in 1..ConfigurationJson.BATCH_LIMIT) { context.getString(R.string.inline_provide_1_to_23_items_in_ent_543d4c5e) }
         val updated = linkedMapOf<String, List<IslandConfiguration>>()
         for (index in 0 until array.length()) {
             val entry = parseConfiguration(array.getJSONObject(index)).toMutableMap()

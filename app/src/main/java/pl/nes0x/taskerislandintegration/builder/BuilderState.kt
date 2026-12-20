@@ -8,7 +8,6 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
-import org.json.JSONArray
 import org.json.JSONObject
 
 internal class BuilderViewModel : ViewModel() {
@@ -96,7 +95,7 @@ class BuilderState {
     internal fun acknowledgeUnknown() { unsupported = emptyList() }
 
     internal fun openExisting(context: Context, previous: IslandConfiguration) {
-        val source = JSONObject(previous - "token").toString()
+        val source = ConfigurationJson.raw(previous - "token")
         runCatching { importJson(context, source) }.onFailure {
             reset("item")
             rejectedSource = source
@@ -122,11 +121,7 @@ class BuilderState {
     internal fun draft(): IslandConfiguration = buildMap {
         putAll(this@BuilderState.values)
         if (buttons.isNotEmpty()) put("exp_buttons", SurfaceButton.encode(buttons))
-        if (rows.isNotEmpty()) {
-            val array = JSONArray()
-            rows.forEach { array.put(JSONObject().put("label", it.label).put("value", it.value)) }
-            put("exp_rows", array.toString())
-        }
+        if (rows.isNotEmpty()) put("exp_rows", ConfigurationJson.rows(rows))
     }
 
     internal fun rules() = BuilderRules(mode, draft())
@@ -136,12 +131,12 @@ class BuilderState {
         if (rules.surface && buttons.any { it.label.isBlank() }) add(context.getString(R.string.inline_enter_button_labels_94db1118))
         if (rules.surface && rows.any { it.label.isBlank() }) add(context.getString(R.string.inline_enter_row_labels_f4c628a6))
     }
-    internal fun json(configuration: IslandConfiguration = buildConfiguration()) = BuilderJson.encode(configuration, original)
+    internal fun json(configuration: IslandConfiguration = buildConfiguration()) = ConfigurationJson.encode(configuration, original)
 
     internal fun importJson(context: Context, text: String, acceptUnknown: Boolean = false) {
-        val jsonObject = BuilderJson.parse(text)
+        val jsonObject = ConfigurationJson.parse(text)
         val importedValues = parseConfiguration(jsonObject).toMutableMap()
-        val newMode = BuilderJson.mode(context, importedValues)
+        val newMode = configurationMode(context, importedValues)
         if (newMode == "action") {
             importedValues["action"] = importedValues.stringValue("action").normalizedChoice()
             importedValues["kind"]?.let { importedValues["kind"] = it.normalizedChoice() }
@@ -149,7 +144,7 @@ class BuilderState {
         if (newMode == "brief") importedValues.normalizeBriefTap()
         val rules = BuilderRules(newMode, importedValues)
         val unknown = (importedValues.keys - rules.fields.keys).toMutableList()
-        BuilderJson.cleanLists(importedValues, unknown, "")
+        ListValidator.cleanLists(importedValues, unknown, "")
         require(acceptUnknown || unknown.isEmpty()) {
             context.getString(R.string.inline_unsupported_fields_8f387403) + " · " + unknown.joinToString()
         }
@@ -161,11 +156,11 @@ class BuilderState {
         original = jsonObject
         unsupported = unknown
         values.putAll(importedValues.filterKeys { it in rules.fields })
-        if (parsedButtons.isNotEmpty() && !BuilderJson.isVariable(importedValues.stringValue("exp_buttons"))) {
+        if (parsedButtons.isNotEmpty() && !ConfigurationJson.isVariable(importedValues.stringValue("exp_buttons"))) {
             values.remove("exp_buttons")
             buttons.addAll(parsedButtons)
         }
-        if (parsedRows.isNotEmpty() && !BuilderJson.isVariable(importedValues.stringValue("exp_rows"))) {
+        if (parsedRows.isNotEmpty() && !ConfigurationJson.isVariable(importedValues.stringValue("exp_rows"))) {
             values.remove("exp_rows")
             rows.addAll(parsedRows.map { BuilderRow(it.first, it.second) })
         }

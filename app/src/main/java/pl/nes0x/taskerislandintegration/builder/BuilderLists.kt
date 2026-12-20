@@ -7,7 +7,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import org.json.JSONArray
 import org.json.JSONObject
 
 @Composable
@@ -39,20 +38,19 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
     val context = LocalContext.current
     val items = remember(raw) {
         runCatching {
-            val entriesArray = JSONArray(raw.ifBlank { "[]" })
-            List(entriesArray.length()) { entriesArray.getJSONObject(it) }
+            ConfigurationJson.objects(raw.ifBlank { "[]" })
         }.getOrNull()
     } ?: return
     val limit = when (field) {
-        "compact_cells" -> 2
-        "entries" -> 23
+        "compact_cells" -> ConfigurationJson.CELL_LIMIT
+        "entries" -> ConfigurationJson.BATCH_LIMIT
         "exp_buttons" -> SurfaceButton.LIMIT
-        "exp_pages" -> 8
-        else -> BuilderJson.ROWS_LIMIT
+        "exp_pages" -> ConfigurationJson.PAGE_LIMIT
+        else -> ConfigurationJson.ROWS_LIMIT
     }
     fun update(block: MutableList<JSONObject>.() -> Unit) {
         val list = items.toMutableList().apply(block)
-        change(if (list.isEmpty()) "" else JSONArray(list).toString())
+        change(ConfigurationJson.objectList(list))
     }
     items.forEachIndexed { index, jsonObject ->
         val entry = remember(raw, index) { parseConfiguration(jsonObject) }
@@ -64,7 +62,7 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
                         FilterChip(kind == identifier, {
                             if (identifier != kind) update {
                                 val common = entry.filterKeys { it in modeSchema(identifier).fields }
-                                this[index] = BuilderJson.encode(common, jsonObject).put("kind", identifier)
+                                this[index] = ConfigurationJson.encode(common, jsonObject).put("kind", identifier)
                             }
                         }, { Text(modeLabelResource(identifier)?.let(context::getString) ?: identifier) })
                     }
@@ -81,7 +79,7 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
             @Composable fun EntryField(key: String) {
                 val value = if (field == "entries") entry.builderFieldValue(kind, key) else jsonObject.optString(key)
                 fun updateField(text: String) = update {
-                    this[index] = JSONObject(jsonObject.toString()).apply {
+                    this[index] = ConfigurationJson.copy(jsonObject).apply {
                         if (text.isEmpty()) remove(key) else put(key, text)
                         if (field == "entries") builderLegacyAlias(kind, key)?.let { remove(it) }
                     }
@@ -102,7 +100,7 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
                         val imageKey = symbolFields[key]
                         SymbolField(label, help, value, imageKey?.let { jsonObject.optString(it) }) { emoji, image ->
                             update {
-                                this[index] = JSONObject(jsonObject.toString()).apply {
+                                this[index] = ConfigurationJson.copy(jsonObject).apply {
                                     if (emoji.isEmpty()) remove(key) else put(key, emoji)
                                     if (imageKey != null) {
                                         if (image.isEmpty()) remove(imageKey) else put(imageKey, image)
@@ -114,7 +112,7 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
                     key == "exp_image_b64" -> SymbolField(label, help, "", value, imageOnly = true) { _, image ->
                         updateField(image)
                     }
-                    key in BuilderJson.lists -> {
+                    key in ConfigurationJson.lists -> {
                         FieldTitle(label, help)
                         ObjectListEditor(key, value, rules, ::updateField)
                         ListTextEditor(key, value, onChange = ::updateField)

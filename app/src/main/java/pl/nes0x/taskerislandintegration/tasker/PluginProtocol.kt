@@ -69,8 +69,8 @@ internal object PluginProtocol {
             TaskerBlock.IslandAction -> configuration.stringValue("action").takeIf { it.isNotBlank() }?.let { action ->
                 actionLabelResource(action)?.let(context::getString) ?: action
             }
-                ?: modeLabelResource(BuilderJson.mode(context, configuration))?.let(context::getString)
-                    ?: BuilderJson.mode(context, configuration)
+                ?: modeLabelResource(configurationMode(context, configuration))?.let(context::getString)
+                    ?: configurationMode(context, configuration)
             TaskerBlock.IslandQuery -> query?.let { context.getString(it.label) }.orEmpty()
             else -> eventFilter
         }
@@ -201,7 +201,7 @@ internal object PluginProtocol {
             CheckedImages(parseConfiguration(context, json.configuration.stringValue("json")) - "token", json.omitted)
         } else checkEmbeddedImages(configuration - "token")
         val effective = if (block == TaskerBlock.Json) checked.configuration else {
-            BuilderRules(BuilderJson.mode(context, checked.configuration), checked.configuration).payload()
+            BuilderRules(configurationMode(context, checked.configuration), checked.configuration).payload()
         }
         // Preserve the acceptance code for existing profiles. These outputs are a snapshot at dispatch.
         val result = IslandBridge.submit(context, IslandCommand.parse(context, effective))

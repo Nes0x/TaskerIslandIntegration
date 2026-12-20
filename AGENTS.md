@@ -6,6 +6,15 @@
 - Read the relevant [test map](docs/DEVELOPMENT_GUIDE.md#code-and-tests) and [Tasker contract](DOCS.md).
 - Keep the package ID, Tasker blocks, saved profiles and JSON compatible. Keep host changes separate and follow the [SDK update guide](docs/DEVELOPMENT_GUIDE.md#sdk-updates). Never commit private profiles or tokens.
 
+## Architecture
+
+- Keep Android components and Tasker wire names stable. Treat `IslandConfiguration` as wire or draft data. A missing field, an explicit empty value and an unresolved Tasker variable have different meanings. Resolve merges and host capabilities before constructing immutable display models.
+- Group related values in domain types such as `Pill`, `PillLine` and `BriefCard`. Use a builder for dependent defaults and optional parts. Prefer a constructor for simple values. Map models to SDK types only in the host adapter. Use that same adapter for previews.
+- Let `BuilderRules` select the field policy. Use focused validators for scalar constraints, nested lists and batches. Check draft literals immediately and revalidate resolved input before side effects. Keep validation independent of Compose, Binder and persistence.
+- Use `ConfigurationJson` for configuration parsing, list encoding, storage and export. Preserve scalar types and legacy string lists where applicable. Keep tokens out of exports and expiry metadata in private storage. Use structured JSON APIs for unrelated envelopes such as update metadata.
+- Keep command execution, expiry transitions and Binder lifetime separate. Scope delayed operations to the active connection and original entry identity. Prefer a small state object or a strategy when behavior varies. Keep simple exhaustive decisions local and introduce an interface only for real alternatives.
+- Cover each new field across import, validation, preview, publication and round trips. Test old profiles, unavailable capabilities, cancellation and signature-dependent behavior. Follow the [test map](docs/DEVELOPMENT_GUIDE.md#code-and-tests).
+
 ## UI and documentation
 
 - Follow [UI defaults](docs/DEVELOPMENT_GUIDE.md#ui-defaults). Reuse the theme and components, group related settings, and use one meaningful Material-style icon without repeating it nearby.

@@ -24,9 +24,9 @@ internal fun checkEmbeddedImages(configuration: IslandConfiguration, depth: Int 
                 ""
             }
             key in imageContainers && value.trimStart().startsWith("[") -> {
-                val list = try { JSONArray(value) } catch (_: JSONException) { null }
+                val list = try { ConfigurationJson.array(value) } catch (_: JSONException) { null }
                 // Do not change validation or spend time traversing invalid, unbounded lists.
-                if (list == null || list.length() !in 1..23) return@mapValues value
+                if (list == null || list.length() !in 1..ConfigurationJson.BATCH_LIMIT) return@mapValues value
                 var changed = false
                 val kept = JSONArray()
                 for (index in 0 until list.length()) {
@@ -39,11 +39,7 @@ internal fun checkEmbeddedImages(configuration: IslandConfiguration, depth: Int 
                     if (next.omitted) {
                         changed = true
                         next.configuration.forEach { (field, fieldValue) ->
-                            if (entry.optString(field) != fieldValue) entry.put(field, when {
-                                field in imageContainers && entry.opt(field) is JSONArray && fieldValue.isNotBlank() ->
-                                    JSONArray(fieldValue)
-                                else -> fieldValue
-                            })
+                            ConfigurationJson.update(entry, field, fieldValue)
                         }
                         if (key == "compact_cells" && listOf("icon_b64", "emoji", "text").all {
                                 entry.optString(it).isBlank()
@@ -66,14 +62,12 @@ internal fun checkTaskerEditorImages(block: TaskerBlock, configuration: IslandCo
     if (block == TaskerBlock.IslandAction) return checkEmbeddedImages(configuration)
     if (block != TaskerBlock.Json) return CheckedImages(configuration, false)
     val raw = configuration.stringValue("json")
-    if (raw.length > BuilderJson.MAX_DOCUMENT_CHARS) return CheckedImages(configuration, false)
-    val json = runCatching { BuilderJson.parse(raw) }.getOrNull() ?: return CheckedImages(configuration, false)
+    if (raw.length > ConfigurationJson.MAX_DOCUMENT_CHARS) return CheckedImages(configuration, false)
+    val json = runCatching { ConfigurationJson.parse(raw) }.getOrNull() ?: return CheckedImages(configuration, false)
     val checked = checkEmbeddedImages(parseConfiguration(json))
     if (!checked.omitted) return CheckedImages(configuration, false)
     checked.configuration.forEach { (key, value) ->
-        if (json.optString(key) != value && key in embeddedImageFields) json.put(key, value)
-        if (json.optString(key) != value && key in imageContainers)
-            json.put(key, if (json.opt(key) is JSONArray && value.isNotBlank()) JSONArray(value) else value)
+        if (key in embeddedImageFields || key in imageContainers) ConfigurationJson.update(json, key, value)
     }
     return CheckedImages(configuration + ("json" to json.toString()), true)
 }

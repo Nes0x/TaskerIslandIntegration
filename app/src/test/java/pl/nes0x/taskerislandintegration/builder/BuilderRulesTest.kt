@@ -13,7 +13,7 @@ import org.robolectric.annotation.Config
 class BuilderRulesTest {
     private val context get() = RuntimeEnvironment.getApplication()
     @Test fun everyListVariableExamplePassesRuntimeValidation() {
-        for (key in BuilderJson.lists) {
+        for (key in ConfigurationJson.lists) {
             val mode = if (key == "entries") "action" else "item"
             val raw = when (key) {
                 "entries" -> mapOf("action" to "batch")
@@ -555,7 +555,7 @@ class BuilderRulesTest {
         }.isFailure)
         assertTrue("action" in IslandEntries.validateInput(context, mapOf("action" to "", "key" to "a")))
 
-        val rows = (0..BuilderJson.ROWS_LIMIT).joinToString(",") { """{"label":"L$it","value":"V"}""" }
+        val rows = (0..ConfigurationJson.ROWS_LIMIT).joinToString(",") { """{"label":"L$it","value":"V"}""" }
         assertTrue(runCatching {
             IslandEntries.validateInput(context, mapOf("key" to "rows", "exp_rows" to "[$rows]"))
         }.isFailure)
@@ -565,20 +565,20 @@ class BuilderRulesTest {
     }
 
     @Test fun documentReaderAcceptsTheExactLimitAndRejectsOverflow() {
-        val text = "ą".repeat(BuilderJson.MAX_DOCUMENT_CHARS)
+        val text = "ą".repeat(ConfigurationJson.MAX_DOCUMENT_CHARS)
         assertEquals(text, text.reader().readDocument(context))
         assertThrows(IllegalArgumentException::class.java) { (text + "x").reader().readDocument(context) }
     }
 
     @Test fun editingChecksShorthandRowLimitsIncludingInsidePages() {
-        val rows = (1..BuilderJson.ROWS_LIMIT).joinToString(";") { "L$it=V" }
+        val rows = (1..ConfigurationJson.ROWS_LIMIT).joinToString(";") { "L$it=V" }
         assertTrue(BuilderRules("item", mapOf("exp_rows" to "$rows;; ")).errors(context).isEmpty())
         val overflow = "$rows;extra=value"
         assertTrue(BuilderRules("item", mapOf("exp_rows" to overflow)).errors(context).isNotEmpty())
         val pages = """[{"exp_rows":"$overflow"}]"""
         assertTrue(BuilderRules("item", mapOf("exp_pages" to pages)).errors(context).isNotEmpty())
         assertTrue(BuilderRules("item", mapOf("exp_pages" to pages)).errors(context, runtime = true).isEmpty())
-        assertEquals(BuilderJson.ROWS_LIMIT, pairs(overflow, "label", "value").size)
+        assertEquals(ConfigurationJson.ROWS_LIMIT, pairs(overflow, "label", "value").size)
     }
 
     @Test fun unsupportedSavedActionStaysEditableWithoutLeakingItsToken() {

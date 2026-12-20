@@ -27,11 +27,11 @@ private fun sampleField(key: String, value: String, sampleText: String, depth: I
         key.endsWith("emoji") -> "•"
         key in previewLists && depth < 3 -> {
             if (!value.trimStart().startsWith("[")) {
-                if (key == "exp_rows" && !BuilderJson.isVariable(value)) {
+                if (key == "exp_rows" && !ConfigurationJson.isVariable(value)) {
                     taskerVariable.replace(value) { sampleText }
                 } else null
             } else try {
-                val list = JSONArray(value)
+                val list = ConfigurationJson.array(value)
                 for (i in 0 until list.length()) {
                     val item = list.optJSONObject(i) ?: continue
                     val keys = item.keys().asSequence().toList()
@@ -39,13 +39,7 @@ private fun sampleField(key: String, value: String, sampleText: String, depth: I
                         val original = item.opt(name)
                         if (original !is String && original !is JSONArray) continue
                         val text = original.toString()
-                        val sample = sampleField(name, text, sampleText, depth + 1)
-                        when {
-                            sample == null -> item.remove(name)
-                            sample == text -> Unit
-                            original is JSONArray -> item.put(name, JSONArray(sample))
-                            else -> item.put(name, sample)
-                        }
+                        ConfigurationJson.update(item, name, sampleField(name, text, sampleText, depth + 1))
                     }
                 }
                 list.toString()
@@ -76,7 +70,7 @@ internal fun IslandConfiguration.canSendLiteralPreview(): Boolean =
         !value.dynamic() || key in literalTextFields ||
             literalListFields[key]?.let { allowed ->
                 runCatching {
-                    val array = JSONArray(value)
+                    val array = ConfigurationJson.array(value)
                     (0 until array.length()).all { index ->
                         val entry = array.getJSONObject(index)
                         entry.keys().asSequence().all { name -> !entry.optString(name).dynamic() || name in allowed }
