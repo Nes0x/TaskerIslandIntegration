@@ -684,7 +684,7 @@
     <string name="help_no_effect">Brak efektu?</string>
     <string name="help_open">Sprawdź w Essentials zgodę na otwieranie aplikacji z Wyspy.</string>
     <string name="help_expand">Odczekaj 30 s i sprawdź zgodę na własne widoki w Essentials.</string>
-    <string name="help_peek">Nadal nie widać linii? Zamknij otwarty panel wyspy. W Essentials wyszukaj „Podgląd w jednym wierszu” i sprawdź sposób wyświetlania Tasker Island Integration. Odczekaj 10 sekund przed ponowną próbą.</string>
+    <string name="help_peek">Nie widzisz linii? Włącz „Podgląd w jednym wierszu” w Essentials. Jeśli jest już włączony, zamknij otwarty panel wyspy i odczekaj 10 sekund przed kolejną próbą. Sprawdź też, czy Essentials zezwala dodatkowi na pokazywanie linii.</string>
     <string name="review_save">Zapisz w aplikacji</string>
     <string name="review_send">Wyślij polecenie</string>
     <string name="warn_both_hidden">Pigułka i linia są ukryte. Włącz przynajmniej jedną z nich w opcjach.</string>
@@ -808,7 +808,7 @@
     <string name="builder_hint_tasker_value">Tasker uzupełni tę wartość przy uruchomieniu zadania. Podgląd nie korzysta z prawdziwych danych.</string>
     <string name="line_hint_enable_after_send">Samo zezwolenie nie pokazuje linii. Włącz „Pokaż linię po wysłaniu” i wyślij element.</string>
     <string name="line_hint_add_content">Linia nie ma treści. Dodaj tekst linii, tekst pigułki albo ikonę.</string>
-    <string name="line_hint_host_controls">Po wysłaniu dodatek poprosi o pokazanie linii. To Essentials decyduje, czy może ją teraz pokazać.</string>
+    <string name="line_hint_host_controls">Żeby linia mogła się pojawić, włącz w Essentials „Podgląd w jednym wierszu”.</string>
     <string name="line_preview_label">Podgląd linii</string>
     <string name="pill_text_colors_from_essentials">Kolor tekstu ustala Essentials. Poniższe opcje zmieniają ikony, nie tekst ani tło.</string>
     <string name="tone_follows_essentials">Ikona przejmuje aktualny kolor wyspy. Może się zmieniać razem z muzyką.</string>

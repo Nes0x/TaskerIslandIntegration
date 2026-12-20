@@ -682,7 +682,7 @@
     <string name="help_no_effect">Nothing happened?</string>
     <string name="help_open">Check the permission to open apps from Island in Essentials.</string>
     <string name="help_expand">Wait 30 seconds and check custom view access in Essentials.</string>
-    <string name="help_peek">Still no line? Close any open Island panel. In Essentials, search for “Line peek” and check how Tasker Island Integration is allowed to display on the Island. Wait 10 seconds before trying again.</string>
+    <string name="help_peek">No line? Turn on “Line peek” in Essentials. If it’s already on, close any open Island panel and wait 10 seconds before trying again. Also check that Essentials lets this add-on show a line.</string>
     <string name="review_save">Save in app</string>
     <string name="review_send">Send command</string>
     <string name="warn_both_hidden">Both pill and line are hidden. Enable at least one in Options.</string>
@@ -804,7 +804,7 @@
     <string name="builder_hint_tasker_value">Tasker fills this in when the task runs. The preview does not use live values.</string>
     <string name="line_hint_enable_after_send">Allowing a line does not open it. To show it briefly, turn on “Show line after sending”, then send the item.</string>
     <string name="line_hint_add_content">There is nothing to show on the line. Add line text, pill text, or an icon.</string>
-    <string name="line_hint_host_controls">The line will be requested after sending. Essentials decides whether there is room to show it.</string>
+    <string name="line_hint_host_controls">For the line to appear, turn on “Line peek” in Essentials.</string>
     <string name="line_preview_label">Line preview</string>
     <string name="pill_text_colors_from_essentials">Essentials controls the pill text color. The settings below change icons, not text or the background.</string>
     <string name="tone_follows_essentials">This follows the current color of the Island. It can change with the music.</string>

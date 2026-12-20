@@ -451,7 +451,7 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
     }
     val visibleIssue = visibilityConflict(builderState.mode, builderState.values)
         ?: if (builderState.mode == "item") afterSendLineHint(builderState.values)?.takeIf {
-            it == R.string.line_hint_add_content || it == R.string.warn_expand_priority || it == R.string.line_hint_disabled
+            it in setOf(R.string.line_hint_add_content, R.string.warn_expand_priority, R.string.line_hint_disabled, R.string.line_hint_host_controls)
         } else null
     visibleIssue?.let { BuilderHint(it) }
     val remainingWarnings = warnings.distinct().filterNot { it == visibleIssue?.let(context::getString) }
