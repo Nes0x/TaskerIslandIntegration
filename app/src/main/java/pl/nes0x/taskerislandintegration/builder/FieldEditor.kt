@@ -289,6 +289,10 @@ internal fun ChipsField(
                 })
             }
         }
+        if (field.options == TONES && value == "accent") {
+            Text(stringResource(R.string.tone_follows_essentials), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         if (value.isNotEmpty() && value !in options) {
             if (field.key == "kind" && value in field.options) {
                 Text(stringResource(R.string.unsupported_target, choiceLabel(field, value)), color = MaterialTheme.colorScheme.error)

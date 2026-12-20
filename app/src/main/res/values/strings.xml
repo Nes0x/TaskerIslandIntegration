@@ -145,9 +145,9 @@
     <string name="builder_choice_default">Default</string>
     <string name="builder_choice_yes">Yes</string>
     <string name="builder_choice_no">No</string>
-    <string name="builder_choice_accent">Accent</string>
-    <string name="builder_choice_warning">Warning</string>
-    <string name="builder_choice_original_colors">Original colors</string>
+    <string name="builder_choice_accent">Island accent</string>
+    <string name="builder_choice_warning">Alert color</string>
+    <string name="builder_choice_original_colors">Original icon color</string>
     <string name="builder_choice_dynamic">Dynamic</string>
     <string name="builder_choice_pinned">Pinned</string>
     <string name="preview_approximate">Approximate simulation</string>
@@ -246,8 +246,8 @@
     <string name="inline_short_information_next_to_th_e7c1793d" formatted="false">Short information next to the camera, such as 85% or %BATT. The standard pill has two cells, including the icon.</string>
     <string name="inline_second_text_d894398a" formatted="false">Second text</string>
     <string name="inline_additional_pill_text_up_to_3_a2f9b007" formatted="false">Additional pill text. Available when the icon and first text do not already fill both cells.</string>
-    <string name="inline_default_icon_tint_ae20abe1" formatted="false">Icon tint</string>
-    <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">Set the icon tint. Override it for the pill icon, line or custom cells.</string>
+    <string name="inline_default_icon_tint_ae20abe1" formatted="false">Default icon tint</string>
+    <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">Default tint for the line and custom cells. The standard pill icon has its own setting.</string>
     <string name="inline_first_text_tint_3709e10c" formatted="false">First text tint</string>
     <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">For compatible Essentials versions. The current version uses its theme\'s text color, so this setting may not affect appearance.</string>
     <string name="inline_second_text_tint_a463a002" formatted="false">Second text tint</string>
@@ -273,8 +273,8 @@
     <string name="inline_custom_pill_cells_fb2ed2ab" formatted="false">Custom pill cells</string>
     <string name="inline_create_one_or_two_cells_each_1c541ee6" formatted="false">Create one or two cells, each able to combine text and an icon. The custom layout replaces the standard pill text and icon.</string>
     <string name="inline_line_and_actions_after_sendi_9e9c5b1f" formatted="false">Line and actions after sending</string>
-    <string name="inline_show_line_475147c5" formatted="false">Show line</string>
-    <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">The line is a short, wider information bar by the camera. Turn off to hide custom line content and disable peek.</string>
+    <string name="inline_show_line_475147c5" formatted="false">Allow line</string>
+    <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">The line is a brief, wider preview next to the camera. Allowing it does not open it automatically.</string>
     <string name="inline_line_icon_tint_f7744260" formatted="false">Line icon tint</string>
     <string name="inline_change_the_icon_tint_in_the_fa6812a9" formatted="false">Change the icon tint in the wider bar. Without an override, the default icon tint is used.</string>
     <string name="inline_line_emoji_abc35213">Preview icon</string>
@@ -557,7 +557,7 @@
     <string name="inline_republishes_saved_entries_an_bc97789e" formatted="false">Republishes saved entries and options.</string>
     <string name="inline_saves_and_publishes_the_conf_739999be" formatted="false">Saves and sends all items together.</string>
     <string name="inline_opens_tasker_island_integrat_75b91046" formatted="false">Opens Tasker Island Integration if allowed in Settings.</string>
-    <string name="inline_uses_the_island_accent_color_55bde464" formatted="false">Accent uses the color of the item or island theme.</string>
+    <string name="inline_uses_the_island_accent_color_55bde464" formatted="false">Island accent follows Essentials. When automatic colors are enabled, it can follow the album art.</string>
     <string name="inline_uses_the_essentials_warning_bf001eab" formatted="false">Warning uses the alert color from Essentials.</string>
     <string name="inline_keeps_the_original_icon_colo_50030151" formatted="false">Original colors leave the icon unchanged.</string>
     <string name="inline_show_page_e4d3a604" formatted="false">Show page</string>
@@ -634,7 +634,7 @@
     <string name="delivery_wrong_type">This command does not apply to this type. Choose a pill.</string>
     <string name="delivery_brief_inactive">This Brief page is not open. Open the card and try again.</string>
     <string name="delivery_missing">No matching pill. Check the ID or save the pill first.</string>
-    <string name="delivery_no_line">The line is off. Turn on “Show line” in the pill options.</string>
+    <string name="delivery_no_line">The line is off. In the pill options, turn on “Allow line”.</string>
     <string name="delivery_no_view">This pill has no expanded view. Enable it in Options and add content.</string>
     <string name="delivery_saved">Saved in the app.</string>
     <string name="delivery_no_match">No matching entries to remove.</string>
@@ -682,7 +682,7 @@
     <string name="help_no_effect">Nothing happened?</string>
     <string name="help_open">Check the permission to open apps from Island in Essentials.</string>
     <string name="help_expand">Wait 30 seconds and check custom view access in Essentials.</string>
-    <string name="help_peek">Wait 10 seconds and check visibility in Essentials.</string>
+    <string name="help_peek">Still no line? Close any open Island panel. In Essentials, search for “Line peek” and check how Tasker Island Integration is allowed to display on the Island. Wait 10 seconds before trying again.</string>
     <string name="review_save">Save in app</string>
     <string name="review_send">Send command</string>
     <string name="warn_both_hidden">Both pill and line are hidden. Enable at least one in Options.</string>
@@ -694,7 +694,7 @@
     <string name="warn_timer">Zero disables the timer. Enter a duration to run the timeout action.</string>
     <string name="warn_swipe">Allow swipe dismissal to use its action.</string>
     <string name="warn_long_press">A long press action set in Essentials takes priority.</string>
-    <string name="warn_tone">Essentials may use its own pill text color.</string>
+    <string name="warn_tone">Essentials controls pill text color. It does not use text tints from the add-on.</string>
     <string name="warn_page">The card page is off. Enable it to use buttons, content and tap actions.</string>
     <string name="warn_emoji">The image replaces the emoji. Remove the image to use the emoji.</string>
     <string name="warn_expire">Set an expiry time to use the expiry action.</string>
@@ -800,4 +800,14 @@
     <string name="image_size_variable_help">If this image comes from a Tasker variable, resize or compress it in Tasker before running this action.</string>
     <string name="tasker_size_title">Configuration too large</string>
     <string name="tasker_size_reduce">There is too much data to send to Tasker. Use smaller or fewer images and try again.</string>
+    <string name="line_hint_disabled">The line is off. Enable it before asking to show it after sending.</string>
+    <string name="builder_hint_tasker_value">Tasker fills this in when the task runs. The preview does not use live values.</string>
+    <string name="line_hint_enable_after_send">Allowing a line does not open it. To show it briefly, turn on “Show line after sending”, then send the item.</string>
+    <string name="line_hint_add_content">There is nothing to show on the line. Add line text, pill text, or an icon.</string>
+    <string name="line_hint_host_controls">The line will be requested after sending. Essentials decides whether there is room to show it.</string>
+    <string name="line_preview_label">Line preview</string>
+    <string name="pill_text_colors_from_essentials">Essentials controls the pill text color. The settings below change icons, not text or the background.</string>
+    <string name="tone_follows_essentials">This follows the current color of the Island. It can change with the music.</string>
+    <string name="export_save_does_not_run">Saving here configures the action. Run the task in Tasker to send the element.</string>
+    <string name="export_copy_does_not_send">Copying does not send anything. To try it now, use “Check before adding”.</string>
 </resources>

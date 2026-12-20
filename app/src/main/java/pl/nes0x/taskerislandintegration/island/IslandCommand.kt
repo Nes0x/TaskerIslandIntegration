@@ -26,3 +26,13 @@ internal class IslandCommand private constructor(context: Context, val input: Is
             IslandCommand(context, IslandEntries.validateInput(context, input))
     }
 }
+
+/** Local prerequisites only. Essentials does not confirm whether it rendered the result. */
+internal fun IslandCommand.displayRequestIssue(item: IslandConfiguration?): Delivery? = when {
+    action !in setOf(IslandCommand.Action.EXPAND, IslandCommand.Action.PEEK) -> null
+    target != "item" -> Delivery.WRONG_TYPE
+    item == null -> Delivery.MISSING
+    action == IslandCommand.Action.EXPAND && !item.hasExpanded() -> Delivery.NO_VIEW
+    action == IslandCommand.Action.PEEK && item.isDisabled("line_visible") -> Delivery.NO_LINE
+    else -> null
+}

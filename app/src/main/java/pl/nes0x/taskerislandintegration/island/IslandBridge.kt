@@ -81,12 +81,10 @@ object IslandBridge {
                 val item = IslandStore.load(app, "item").firstOrNull {
                     it["key"] == key && IslandEntries.isLive(it, System.currentTimeMillis())
                 }
+                val issue = command.displayRequestIssue(item)
                 when {
-                    target != "item" -> CommandResult(Delivery.WRONG_TYPE)
-                    item == null -> CommandResult(Delivery.MISSING)
-                    command.action == Action.EXPAND -> CommandResult(
-                        if (item.hasExpanded()) session.expand(key) else Delivery.NO_VIEW)
-                    item.isDisabled("line_visible") -> CommandResult(Delivery.NO_LINE)
+                    issue != null -> CommandResult(issue)
+                    command.action == Action.EXPAND -> CommandResult(session.expand(key))
                     else -> CommandResult(peek(key, command.input) {
                         IslandStore.load(app, "item").any { it === item && IslandEntries.isLive(it, System.currentTimeMillis()) }
                     })

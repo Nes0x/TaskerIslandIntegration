@@ -45,12 +45,23 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Mały element obok aparatu", substring = true).assertExists()
         composeRule.onNodeWithText("Opcje").performClick()
         composeRule.onNodeWithText("Pigułka").performScrollTo().performClick()
-        composeRule.onNodeWithText("Kolor ikon").performScrollTo().assertExists()
-        composeRule.onNodeWithText("Akcent").assertExists()
+        composeRule.onNodeWithText("Domyślny kolor ikon").performScrollTo().assertExists()
+        composeRule.onNodeWithText("Akcent wyspy").assertExists()
+        composeRule.onNodeWithText("Kolor pierwszego tekstu").assertDoesNotExist()
+        composeRule.onNodeWithText("Kolor tekstu ustala Essentials", substring = true).assertExists()
         composeRule.onNodeWithText("tone").assertDoesNotExist()
         composeRule.onNodeWithText("accent").assertDoesNotExist()
         composeRule.onNodeWithText("Podstawy").performClick()
         composeRule.onNode(hasStateDescription("Krok 1 z 3 · Podstawy")).assertExists()
+    }
+
+    @Test
+    fun optionsDistinguishAllowingTheLineFromShowingItAfterSending() {
+        composeRule.onNodeWithText("Otwórz kreator").performClick()
+        composeRule.onNodeWithText("Opcje").performClick()
+        composeRule.onNodeWithText("Zezwól na linię").assertExists()
+        composeRule.onNodeWithText("Pokaż linię po wysłaniu").assertExists()
+        composeRule.onNodeWithText("Samo zezwolenie nie pokazuje linii", substring = true).assertExists()
     }
 
     @Test

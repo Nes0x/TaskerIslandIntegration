@@ -62,9 +62,17 @@ internal fun CommandDialog(configuration: IslandConfiguration, literalPreviewMod
     val connection = currentConnection()
     val changesEntries = command?.action in setOf(Action.SET, Action.BATCH, Action.CLEAR, Action.REMOVE)
     val blocked = command?.action == Action.OPEN_APP && !openingAllowed()
+    val currentTargetIssue = remember(command, IslandBridge.version) {
+        command?.takeIf { it.action in setOf(Action.PEEK, Action.EXPAND) }?.let {
+            val item = IslandStore.load(context, "item").firstOrNull { entry ->
+                entry["key"] == it.key && IslandEntries.isLive(entry, System.currentTimeMillis())
+            }
+            it.displayRequestIssue(item)
+        }
+    }
     var result by remember { mutableStateOf<CommandResult?>(null) }
     var failed by remember { mutableStateOf(false) }
-    val canSend = !failed && result == null && command != null && !blocked &&
+    val canSend = !failed && result == null && command != null && !blocked && currentTargetIssue == null &&
         (changesEntries || connection == Connection.CONNECTED)
     AlertDialog(
         onDismissRequest = close,
@@ -85,6 +93,7 @@ internal fun CommandDialog(configuration: IslandConfiguration, literalPreviewMod
                     failed -> Text(context.getString(R.string.review_failed))
                     result != null -> ReviewResult(result!!)
                     blocked -> { Text(Delivery.BLOCKED.message(context)); IntegrationButton() }
+                    currentTargetIssue != null -> Text(currentTargetIssue.message(context))
                     canSend -> {
                         if (literalPreviewMode != null) {
                             Text(stringResource(R.string.review_sample_warning))
@@ -104,6 +113,9 @@ internal fun CommandDialog(configuration: IslandConfiguration, literalPreviewMod
                     result?.followUp?.delivery == Delivery.FAILED) {
                     EssentialsButton()
                 } else if (result?.dispatch?.delivery == Delivery.SENT && command != null) {
+                    if (command.action == Action.SET && command.input.booleanValue("peek") &&
+                        !command.input.booleanValue("expand") && result?.followUp?.delivery == Delivery.SENT
+                    ) Text(stringResource(R.string.help_peek), style = MaterialTheme.typography.bodySmall)
                     when (command.action) {
                         Action.SET -> {
                             val entry = remember(command, IslandBridge.version) {

@@ -17,7 +17,7 @@ object HostPayloadFactory {
     // The full feed is sent in one Binder transaction.
     private const val ICON_SIZE = 64
 
-    private fun bitmap(emoji: String, base64Image: String): Bitmap? {
+    internal fun iconBitmap(emoji: String, base64Image: String): Bitmap? {
         decodeEmbeddedImage(base64Image, ICON_SIZE)?.let { return it }
         if (emoji.isBlank()) return null
         val bitmap = createBitmap(ICON_SIZE, ICON_SIZE)
@@ -36,7 +36,7 @@ object HostPayloadFactory {
     private fun MutableMap<String, Bitmap>.addIcon(
         id: String, configuration: IslandConfiguration, prefix: String = "",
     ): String? {
-        val image = bitmap(configuration.stringValue("${prefix}emoji"), configuration.stringValue("${prefix}icon_b64"))
+        val image = iconBitmap(configuration.stringValue("${prefix}emoji"), configuration.stringValue("${prefix}icon_b64"))
             ?: return null
         put(id, image)
         return id

@@ -351,23 +351,29 @@ private fun BuilderGroupSurface(content: @Composable ColumnScope.() -> Unit) {
 @Composable
 private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
     val context = LocalContext.current
+    val draft = builderState.values
     val switches = when (builderState.mode) {
-        "item" -> listOf("expanded", "line_visible", "compact_visible")
+        "item" -> listOf("expanded", "compact_visible", "line_visible", "peek")
         "brief" -> listOf("page")
         else -> emptyList()
     }
     if (switches.isNotEmpty()) BuilderGroupSurface {
         Text(stringResource(R.string.builder_visibility_section), style = MaterialTheme.typography.titleSmall)
         switches.forEach { field ->
-            key(field) { FieldEditor(rules.fields.getValue(field), builderState, rules, showFieldIcon = false) }
+            if (rules.visibleInForm(field)) {
+                key(field) { FieldEditor(rules.fields.getValue(field), builderState, rules, showFieldIcon = false) }
+            }
         }
+        if (builderState.mode == "item") afterSendLineHint(draft)?.let { BuilderHint(it) }
+        visibilityConflict(builderState.mode, draft)?.let { BuilderHint(it) }
     }
     // Show appearance and interaction settings before optional automation details.
     rules.schema.groups.sortedBy { group ->
         group.title == R.string.inline_general_4847f71b || group.title == R.string.inline_updates_and_expiry_4c74f8c2
     }.forEach { group ->
         val fields = group.fields.filter { it.key != "token" && it.key !in switches && it.key in rules.schema.advanced && rules.visibleInForm(it.key) && (builderState.portable || IslandBridge.essentials.extended || it.key !in extendedFields) }
-        if (fields.isNotEmpty()) {
+        val guidance = groupConflicts(group.title, draft, rules)
+        if (fields.isNotEmpty() || guidance.isNotEmpty()) {
             key(builderState.mode, group.title) {
                 ExpandablePanel(
                     if (group.title == R.string.inline_general_4847f71b) stringResource(R.string.tasker_data)
@@ -375,6 +381,15 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
                     icon = groupIcon(group),
                     card = true,
                 ) {
+                    guidance.forEach { BuilderHint(it) }
+                    if (group.title == R.string.inline_pill_4b10a36b && fields.any { it.options == TONES }) {
+                        BuilderHint(R.string.pill_text_colors_from_essentials)
+                    }
+                    val relevantToGestures = group.title in setOf(R.string.inline_gestures_fb680a14, R.string.inline_view_gestures_and_lifecycle_3603f4ee)
+                    if (relevantToGestures && builderState.requestsAppOpening(rules.payload()) && !openingAllowed()) {
+                        BuilderHint(R.string.inline_open_app_falls_back_to_callb_cbf1e6f1)
+                        IntegrationButton()
+                    }
                     fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules, showFieldIcon = false) } }
                 }
             }
@@ -394,6 +409,11 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
 }
 
 @Composable
+private fun BuilderHint(message: Int) {
+    Text(stringResource(message), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
 private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, configuration: IslandConfiguration, pretty: String, canExport: Boolean, plugin: Boolean, onJsonCopy: () -> Unit) {
     val context = LocalContext.current
     val allowOpen = openingAllowed()
@@ -403,6 +423,8 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
     val pluginEvents = rules.pluginEvents(context, allowOpen, extended)
     var previewEvent by remember(builderState.mode) { mutableStateOf("") }
     Text(configurationSummary(builderState.mode, configuration), style = MaterialTheme.typography.titleMedium)
+    BuilderHint(if (plugin) R.string.export_save_does_not_run else R.string.export_copy_does_not_send)
+
     if (builderState.mode == "action") {
         commandDescription(configuration.stringValue("action"))?.let { Text(stringResource(it)) }
     }
@@ -427,9 +449,15 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
             }
         }
     }
-    if (warnings.isNotEmpty()) {
-        ExpandablePanel(context.getString(R.string.inline_warnings_1_s_ccf2942d, warnings.size), icon = "warning", card = true) {
-            warnings.distinct().forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
+    val visibleIssue = visibilityConflict(builderState.mode, builderState.values)
+        ?: if (builderState.mode == "item") afterSendLineHint(builderState.values)?.takeIf {
+            it == R.string.line_hint_add_content || it == R.string.warn_expand_priority || it == R.string.line_hint_disabled
+        } else null
+    visibleIssue?.let { BuilderHint(it) }
+    val remainingWarnings = warnings.distinct().filterNot { it == visibleIssue?.let(context::getString) }
+    if (remainingWarnings.isNotEmpty()) {
+        ExpandablePanel(context.getString(R.string.inline_warnings_1_s_ccf2942d, remainingWarnings.size), icon = "warning", card = true) {
+            remainingWarnings.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
             if (!allowOpen && builderState.requestsAppOpening(configuration)) IntegrationButton()
         }
     }
