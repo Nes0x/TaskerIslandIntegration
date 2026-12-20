@@ -73,6 +73,8 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
     }
     val scroll = rememberScrollState()
     val openPreview = { dialog = "preview" }
+    val hasPreview = builderState.mode != "action"
+    var showInlinePreview by rememberSaveable { mutableStateOf(true) }
     var reviewing by remember { mutableStateOf(false) }
 
     fun report(operation: BuilderOperation, resource: Int, attention: Boolean = false) {
@@ -189,11 +191,16 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                             BuilderStepTabs(steps, builderState.step, progress, onSelect = ::goTo)
                             BuilderToolsRow(
                                 feedback,
-                                hasPreview = builderState.mode != "action",
+                                hasPreview = hasPreview,
+                                showInlinePreview = showInlinePreview,
                                 onFeedback = { dialog = "feedback" },
                                 onPreview = openPreview,
+                                onToggleInlinePreview = { showInlinePreview = !showInlinePreview },
                             )
                         }
+                    }
+                    if (hasPreview && showInlinePreview) {
+                        BuilderInlinePreview(builderState.mode, configuration, onOpen = openPreview)
                     }
                     BuilderFeedbackHighlight(feedback, enabled = dialog.isEmpty() && !reviewing) {
                         dialog = "feedback"
@@ -201,12 +208,9 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                 }
             }
             Column(
-                Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(16.dp),
+                Modifier.weight(1f).fillMaxWidth().testTag("builder_form").verticalScroll(scroll).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 16.dp else 24.dp),
             ) {
-                if (builderState.mode != "action") {
-                    BuilderInlinePreview(builderState.mode, configuration, onOpen = openPreview)
-                }
                 when (builderState.step) {
                     0 -> BuilderBasics(
                         builderState, rules,

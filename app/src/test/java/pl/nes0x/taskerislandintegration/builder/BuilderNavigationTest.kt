@@ -1,8 +1,10 @@
 package pl.nes0x.taskerislandintegration
 
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -32,6 +34,32 @@ class BuilderNavigationTest {
 
         preview.performClick()
         ui.onNodeWithText(ui.activity.getString(R.string.inline_live_preview_approximate_bcee1a01)).assertIsDisplayed()
+    }
+
+    @Test fun previewStaysPinnedWhileTheFormScrollsAndCanBeHiddenAcrossSteps() {
+        val preview = ui.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
+        val before = preview.getUnclippedBoundsInRoot()
+        ui.onNode(hasText("Pill text") and hasSetTextAction()).performScrollTo().assertIsDisplayed()
+
+        val form = ui.onNodeWithTag("builder_form").fetchSemanticsNode()
+        assertTrue(form.config[SemanticsProperties.VerticalScrollAxisRange].value() > 0f)
+        assertEquals(before, preview.assertIsDisplayed().getUnclippedBoundsInRoot())
+        preview.performClick()
+        ui.onNodeWithText(ui.activity.getString(R.string.inline_live_preview_approximate_bcee1a01)).assertIsDisplayed()
+        ui.onNodeWithText("Close").performClick()
+
+        ui.onNodeWithContentDescription("Hide mini preview").assertIsDisplayed().performClick()
+        preview.assertDoesNotExist()
+        ui.onNodeWithText("Options").performClick()
+        preview.assertDoesNotExist()
+        ui.onNodeWithText("Preview").performClick()
+        ui.onNodeWithText(ui.activity.getString(R.string.inline_live_preview_approximate_bcee1a01)).assertIsDisplayed()
+        ui.onNodeWithText("Close").performClick()
+
+        ui.onNodeWithContentDescription("Show mini preview").assertIsDisplayed().performClick()
+        preview.assertIsDisplayed()
+        ui.onNodeWithText("Export").performClick()
+        preview.assertIsDisplayed()
     }
 
     @Test fun floatingNavigationKeepsStepsAndActionsReachableOnANarrowScreen() {

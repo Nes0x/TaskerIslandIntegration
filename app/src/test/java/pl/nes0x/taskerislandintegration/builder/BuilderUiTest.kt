@@ -324,7 +324,7 @@ class BuilderUiTest {
         val before = ui.runOnIdle { IslandBridge.version }
         for (step in listOf("Basics", "Options", "Export")) {
             ui.onNodeWithText(step).performClick()
-            preview.performScrollTo().performClick()
+            preview.assertIsDisplayed().performClick()
             ui.onNode(hasText(title) and hasAnyAncestor(isDialog())).assertExists()
             ui.onNodeWithText("Close").performClick()
         }
