@@ -21,6 +21,29 @@ class BuilderRulesTest {
         assertEquals(R.string.line_hint_host_controls, afterSendLineHint(mapOf("peek" to "true", "text" to "%status")))
     }
 
+    @Test fun onlyTheLastExplicitAfterSendChoiceStaysEnabled() {
+        val state = BuilderState()
+        state.setField("expanded", "true")
+        state.setField("peek", "true")
+        state.setField("expand", "true")
+        assertFalse(state.values.booleanValue("peek"))
+        assertTrue(state.values.booleanValue("expand"))
+        assertNull(afterSendLineHint(state.values))
+
+        state.setField("peek", "true")
+        assertTrue(state.values.booleanValue("peek"))
+        assertFalse(state.values.booleanValue("expand"))
+    }
+
+    @Test fun afterSendChoicePreservesVariablesAndExplainsRuntimePriority() {
+        val state = BuilderState()
+        state.setField("expanded", "true")
+        state.setField("expand", "%open_view")
+        state.setField("peek", "true")
+        assertEquals("%open_view", state.values["expand"])
+        assertEquals(R.string.after_send_variable_conflict, afterSendLineHint(state.values))
+    }
+
     @Test fun guideReportsConfiguredContentThatAVisibilitySwitchHides() {
         assertEquals(R.string.warn_both_hidden, visibilityConflict("item", mapOf("compact_visible" to "false", "line_visible" to "false")))
         assertEquals(R.string.warn_expanded, visibilityConflict("item", mapOf("expanded" to "false", "exp_body" to "Hello")))

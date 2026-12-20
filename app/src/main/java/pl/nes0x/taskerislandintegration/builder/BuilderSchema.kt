@@ -97,7 +97,6 @@ internal val GROUPS: List<BuilderGroup> = listOf(
         BuilderField("line_end", R.string.inline_line_end_1df16211, BuilderFieldType.TEXT, R.string.inline_extra_information_on_the_rig_77f09187),
         BuilderField("peek", R.string.inline_peek_after_sending_e2133952, BuilderFieldType.BOOL, R.string.inline_request_a_brief_line_display_b5f31c09),
         BuilderField("peek_ms", R.string.inline_line_duration_ms_ab1c9a18, BuilderFieldType.INT, R.string.inline_1000_8000_ms_1_8_seconds_ent_2b831722),
-        BuilderField("expand", R.string.inline_expand_after_sending_d5e1ef95, BuilderFieldType.BOOL, R.string.inline_request_the_expanded_view_im_502fbc82),
     )),
     BuilderGroup(R.string.inline_brief_card_ad60bbee, setOf("brief"), true, listOf(
         BuilderField("title", R.string.inline_card_title_a29b34d2, BuilderFieldType.TEXT, R.string.inline_up_to_32_characters_in_the_c_e6ff7677),
@@ -135,6 +134,7 @@ internal val GROUPS: List<BuilderGroup> = listOf(
     )),
     BuilderGroup(R.string.inline_item_view_b3582fa1, ITEM, false, listOf(
         BuilderField("expanded", R.string.inline_expanded_view_ef24362a, BuilderFieldType.BOOL, R.string.inline_enable_a_larger_panel_that_c_707d4205),
+        BuilderField("expand", R.string.inline_expand_after_sending_d5e1ef95, BuilderFieldType.BOOL, R.string.inline_request_the_expanded_view_im_502fbc82),
     )),
     BuilderGroup(R.string.inline_expansion_timer_23431f0c, ITEM, false, listOf(
         BuilderField("expanded_timeout_s", R.string.inline_expanded_duration_s_ad7ba371, BuilderFieldType.INT,

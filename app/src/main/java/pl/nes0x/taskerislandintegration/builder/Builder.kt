@@ -353,7 +353,7 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
     val context = LocalContext.current
     val draft = builderState.values
     val switches = when (builderState.mode) {
-        "item" -> listOf("expanded", "compact_visible", "line_visible", "peek")
+        "item" -> listOf("expanded", "compact_visible", "line_visible", "peek", "expand")
         "brief" -> listOf("page")
         else -> emptyList()
     }
@@ -364,7 +364,10 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
                 key(field) { FieldEditor(rules.fields.getValue(field), builderState, rules, showFieldIcon = false) }
             }
         }
-        if (builderState.mode == "item") afterSendLineHint(draft)?.let { BuilderHint(it) }
+        if (builderState.mode == "item") {
+            if (rules.surface && !draft.isDisabled("line_visible")) BuilderHint(R.string.after_send_choose_one)
+            afterSendLineHint(draft)?.let { BuilderHint(it) }
+        }
         visibilityConflict(builderState.mode, draft)?.let { BuilderHint(it) }
     }
     // Show appearance and interaction settings before optional automation details.
@@ -451,7 +454,10 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
     }
     val visibleIssue = visibilityConflict(builderState.mode, builderState.values)
         ?: if (builderState.mode == "item") afterSendLineHint(builderState.values)?.takeIf {
-            it in setOf(R.string.line_hint_add_content, R.string.warn_expand_priority, R.string.line_hint_disabled, R.string.line_hint_host_controls)
+            it in setOf(
+                R.string.line_hint_add_content, R.string.warn_expand_priority, R.string.line_hint_disabled,
+                R.string.line_hint_host_controls, R.string.after_send_variable_conflict,
+            )
         } else null
     visibleIssue?.let { BuilderHint(it) }
     val remainingWarnings = warnings.distinct().filterNot { it == visibleIssue?.let(context::getString) }

@@ -274,7 +274,7 @@
     <string name="inline_custom_pill_layout_417b4a21" formatted="false">Własny układ pigułki</string>
     <string name="inline_custom_pill_cells_fb2ed2ab" formatted="false">Zawartość pigułki</string>
     <string name="inline_create_one_or_two_cells_each_1c541ee6" formatted="false">Dodaj jedno lub dwa pola. W każdym może być tekst i ikona. Własny układ zastąpi zwykłą ikonę i tekst pigułki.</string>
-    <string name="inline_line_and_actions_after_sendi_9e9c5b1f" formatted="false">Linia i automatyczne wyświetlanie</string>
+    <string name="inline_line_and_actions_after_sendi_9e9c5b1f" formatted="false">Ustawienia linii</string>
     <string name="inline_show_line_475147c5" formatted="false">Zezwól na linię</string>
     <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">Linia to krótki, szerszy podgląd obok aparatu. Zezwolenie na linię nie pokazuje jej automatycznie.</string>
     <string name="inline_line_icon_tint_f7744260" formatted="false">Kolor ikony linii</string>
@@ -689,7 +689,9 @@
     <string name="review_send">Wyślij polecenie</string>
     <string name="warn_both_hidden">Pigułka i linia są ukryte. Włącz przynajmniej jedną z nich w opcjach.</string>
     <string name="warn_hidden">Pigułka jest ukryta. Włącz „Pokaż pigułkę”, aby zobaczyć ją przy aparacie.</string>
-    <string name="warn_expand_priority">Rozwinięcie zastępuje pokazanie linii. Wyłącz rozwijanie po wysłaniu, aby pokazać linię.</string>
+    <string name="warn_expand_priority">Włączone są obie opcje. Pokaże się tylko widok rozwinięty. Wyłącz jedną z nich.</string>
+    <string name="after_send_choose_one">Po wysłaniu możesz pokazać linię albo rozwinąć widok, nie oba naraz.</string>
+    <string name="after_send_variable_conflict">Jeśli zmienne włączą obie opcje, otworzy się tylko widok rozwinięty.</string>
     <string name="warn_slots">Ikona i pierwszy tekst zajmują oba miejsca. Usuń jedno z nich, aby pokazać drugi tekst.</string>
     <string name="warn_cells">Własny układ zastępuje zwykły tekst i ikonę pigułki. Usuń własne pola, aby do nich wrócić.</string>
     <string name="warn_expanded">Treść rozwinięcia zostanie pominięta. Włącz widok rozwinięty, aby jej użyć.</string>

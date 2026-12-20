@@ -27,7 +27,18 @@ class BuilderState {
     val buttons = mutableStateListOf<SurfaceButton>()
     val rows = mutableStateListOf<BuilderRow>()
 
-    fun setField(fieldName: String, fieldValue: String) { if (fieldValue.isEmpty()) values.remove(fieldName) else values[fieldName] = fieldValue }
+    fun setField(fieldName: String, fieldValue: String) {
+        if (fieldValue.isEmpty()) values.remove(fieldName) else values[fieldName] = fieldValue
+        if (mode == "item" && fieldValue == "true") {
+            val other = when (fieldName) {
+                "peek" -> "expand"
+                "expand" -> "peek"
+                else -> return
+            }
+            // Only replace an explicit choice, never a Tasker variable.
+            if (values.booleanValue(other)) values[other] = "false"
+        }
+    }
 
     var dialog by mutableStateOf("")
     var rejectedSource by mutableStateOf<String?>(null)

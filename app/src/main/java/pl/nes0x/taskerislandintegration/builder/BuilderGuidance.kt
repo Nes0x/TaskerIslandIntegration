@@ -8,9 +8,13 @@ internal fun IslandConfiguration.hasLineContent(): Boolean =
 internal fun afterSendLineHint(draft: IslandConfiguration): Int? = when {
     draft.isDisabled("line_visible") ->
         if (draft.booleanValue("peek")) R.string.line_hint_disabled else null
+    !draft.isDisabled("expanded") && listOf("peek", "expand").all {
+        draft.booleanValue(it) || draft.stringValue(it).dynamic()
+    } && listOf("peek", "expand").any { draft.stringValue(it).dynamic() } -> R.string.after_send_variable_conflict
     draft.stringValue("line_visible").dynamic() || draft.stringValue("peek").dynamic() ||
         (draft.stringValue("expand").dynamic() || (draft.booleanValue("expand") && draft.stringValue("expanded").dynamic())) -> R.string.builder_hint_tasker_value
-    draft.booleanValue("expand") && !draft.isDisabled("expanded") -> R.string.warn_expand_priority
+    draft.booleanValue("expand") && !draft.isDisabled("expanded") ->
+        if (draft.booleanValue("peek")) R.string.warn_expand_priority else null
     !draft.booleanValue("peek") -> R.string.line_hint_enable_after_send
     !draft.hasLineContent() -> R.string.line_hint_add_content
     else -> R.string.line_hint_host_controls

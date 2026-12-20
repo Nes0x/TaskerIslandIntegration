@@ -272,7 +272,7 @@
     <string name="inline_custom_pill_layout_417b4a21" formatted="false">Custom pill layout</string>
     <string name="inline_custom_pill_cells_fb2ed2ab" formatted="false">Pill contents</string>
     <string name="inline_create_one_or_two_cells_each_1c541ee6" formatted="false">Add one or two fields with text, an icon, or both. This replaces the regular pill text and icon.</string>
-    <string name="inline_line_and_actions_after_sendi_9e9c5b1f" formatted="false">Line and actions after sending</string>
+    <string name="inline_line_and_actions_after_sendi_9e9c5b1f" formatted="false">Line settings</string>
     <string name="inline_show_line_475147c5" formatted="false">Allow line</string>
     <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">The line is a brief, wider preview next to the camera. Allowing it does not open it automatically.</string>
     <string name="inline_line_icon_tint_f7744260" formatted="false">Line icon tint</string>
@@ -687,7 +687,9 @@
     <string name="review_send">Send command</string>
     <string name="warn_both_hidden">Both pill and line are hidden. Enable at least one in Options.</string>
     <string name="warn_hidden">The pill is hidden. Enable “Show pill” to see it by the camera.</string>
-    <string name="warn_expand_priority">Expansion takes priority. Turn off expansion after sending to show the line.</string>
+    <string name="warn_expand_priority">Both options are on. Only the expanded view will open. Turn one of them off.</string>
+    <string name="after_send_choose_one">After sending, you can show the line or open the expanded view, not both.</string>
+    <string name="after_send_variable_conflict">If Tasker variables turn on both options, only the expanded view will open.</string>
     <string name="warn_slots">The icon and first text fill both slots. Remove one to show the second text.</string>
     <string name="warn_cells">Custom cells replace the standard pill text and icon. Remove the cells to restore them.</string>
     <string name="warn_expanded">Expanded content will be skipped. Enable the expanded view to use it.</string>
