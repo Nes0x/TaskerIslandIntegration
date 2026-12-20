@@ -24,25 +24,25 @@ Leave **Package** as `pl.nes0x.taskerislandintergration`. For Send Intent, leave
 
 ## Requirements and installation
 
-You need Android 11 or later and a version of Essentials that supports Island apps. For the example below, you also need Tasker. A compatible version of the original Essentials is enough for basic use.
+You need Android 11 or later and Essentials with support for Island apps. The original Essentials works for basic use. You also need Tasker for the example below.
 
 1. [Download the APK](https://github.com/Nes0x/TaskerIslandIntegration/releases/latest) and install it.
-2. In Essentials, open **Island → Island apps**, enable **TaskerIslandIntegration** and approve access.
+2. In Essentials, open **Island → Island apps**, enable **Tasker Island Integration** and approve access.
 3. Open Tasker Island Integration. Check that the **Island** screen says Essentials is connected.
 
 ## Tasker plugin
 
 ### Quick start: show your battery level
 
-1. In a Tasker task, add **Plugin → TaskerIslandIntegration → Island action** and open its settings.
+1. In a Tasker task, add **Plugin → Tasker Island Integration → Island action** and open its settings.
 2. Choose **Pill**. Enter `battery` as the **Item ID** and `%BATT%` as the text.
-3. Choose **Next: options → Next: export → Save in Tasker**, then run the task. Tasker fills in the real battery level. Run it again to refresh the same pill.
+3. Choose **Next: options → Next: export → Save in Tasker**, then run the task. Tasker inserts the current battery level. Run the same task again to refresh the pill.
 
 Prefer a ready-made example? Choose **Start with a template → Phone battery**. The battery and charging templates can also save a [profile to import in Tasker](DOCS.md#sample-tasker-profiles).
 
 ## Interactive builder and configuration library
 
-**Check before adding** gives you a preview, with sample data if Tasker hasn't supplied real values yet. **Send anyway** can test a text variable as written, such as `%BATT%`. It does not turn it into a real reading. [Builder guide](DOCS.md#interactive-builder)
+**Check before adding** shows a preview with sample data. If you choose **Send anyway**, the island may show a variable name such as `%BATT%` instead of a real reading. Run the task in Tasker to show the current value. [Builder guide](DOCS.md#interactive-builder)
 
 **Nothing on the Island?** Open **Can't see the item?** in the app to check the Essentials settings. **Sent** doesn't mean Essentials displayed the item. [What the status means](DOCS.md#delivery-and-sdk-limits)
 

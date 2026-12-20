@@ -58,8 +58,8 @@ class LocalizationResourcesTest {
 
         assertEquals("JSON", english.getString(R.string.builder_json_dialog_title))
         assertEquals("JSON / json:", polish.getString(R.string.builder_json_field_label))
-        assertEquals("Send Intent", english.getString(R.string.builder_send_intent_button))
-        assertEquals("Wyślij intencję", polish.getString(R.string.builder_send_intent_button))
+        assertEquals("Copy for Send Intent", english.getString(R.string.builder_send_intent_button))
+        assertEquals("Kopiuj do Send Intent", polish.getString(R.string.builder_send_intent_button))
         assertEquals("Wide", english.getString(R.string.builder_shape_wide))
         assertEquals("Square", english.getString(R.string.builder_shape_square))
         assertEquals("Szeroka", polish.getString(R.string.builder_shape_wide))

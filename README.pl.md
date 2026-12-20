@@ -24,25 +24,25 @@ W polu **Package** zostaw `pl.nes0x.taskerislandintergration`. W Send Intent w p
 
 ## Wymagania i instalacja
 
-Potrzebujesz Androida 11 lub nowszego i wersji Essentials obsługującej aplikacje wyspy. Do przykładu poniżej potrzebujesz też Taskera. Do podstawowych zastosowań wystarczy zgodna wersja oryginalnego Essentials.
+Potrzebujesz Androida 11 lub nowszego i Essentials z obsługą aplikacji na wyspie. Oryginalny Essentials wystarczy do podstawowych funkcji. Do przykładu poniżej potrzebujesz też Taskera.
 
 1. [Pobierz APK](https://github.com/Nes0x/TaskerIslandIntegration/releases/latest) i zainstaluj aplikację.
-2. W Essentials otwórz **Wyspa → Aplikacje na wyspie**, włącz **TaskerIslandIntegration** i zatwierdź dostęp.
+2. W Essentials otwórz **Wyspa → Aplikacje na wyspie**, włącz **Tasker Island Integration** i zatwierdź dostęp.
 3. Otwórz Tasker Island Integration. Na ekranie **Wyspa** sprawdź, czy widzisz napis **Essentials połączone**.
 
 ## Wtyczka Taskera
 
 ### Szybki start: wyświetl poziom baterii
 
-1. W zadaniu Taskera dodaj **Plugin → TaskerIslandIntegration → Akcja wyspy** i otwórz jej ustawienia.
+1. W zadaniu Taskera dodaj **Plugin → Tasker Island Integration → Akcja wyspy** i otwórz jej ustawienia.
 2. Wybierz **Pigułka**. W polu **ID elementu** wpisz `battery`, a w polu tekstu `%BATT%`.
-3. Wybierz **Dalej: opcje → Dalej: eksport → Zapisz w Taskerze** i uruchom zadanie. Tasker uzupełni prawdziwy procent baterii. Uruchom zadanie ponownie, żeby odświeżyć tę samą pigułkę.
+3. Wybierz **Dalej: opcje → Dalej: eksport → Zapisz w Taskerze** i uruchom zadanie. Tasker wstawi aktualny poziom baterii. Żeby go odświeżyć, uruchom to samo zadanie ponownie.
 
 Wolisz gotowy przykład? Wybierz **Zacznij od szablonu → Bateria telefonu**. Szablony baterii i ładowania mogą też zapisać [profil do importu w Taskerze (EN)](DOCS.md#sample-tasker-profiles).
 
 ## Interaktywny kreator i biblioteka konfiguracji
 
-**Sprawdź przed dodaniem** pokazuje podgląd. Jeśli Tasker jeszcze nie podał wartości, zobaczysz dane przykładowe. **Wyślij mimo to** pozwala przetestować wygląd z samym zapisem zmiennej, np. `%BATT%`, zamiast prawdziwego odczytu. [Instrukcja kreatora (EN)](DOCS.md#interactive-builder)
+**Sprawdź przed dodaniem** pokazuje podgląd na przykładzie. Jeśli wybierzesz **Wyślij mimo to**, zamiast prawdziwego odczytu może pojawić się na wyspie nazwa zmiennej, np. `%BATT%`. Żeby pokazać aktualną wartość, uruchom zadanie w Taskerze. [Instrukcja kreatora (EN)](DOCS.md#interactive-builder)
 
 **Nic nie widać na wyspie?** Otwórz w aplikacji **Nie widzisz elementu?** i sprawdź wskazane ustawienia Essentials. **Wysłano** nie oznacza, że element został wyświetlony. [Co oznaczają komunikaty (EN)](DOCS.md#delivery-and-sdk-limits)
 
