@@ -54,7 +54,12 @@ internal fun IslandCommand.impact(context: Context, now: Long, connected: Boolea
 }
 
 @Composable
-internal fun CommandDialog(configuration: IslandConfiguration, literalPreviewMode: String? = null, close: () -> Unit) {
+internal fun CommandDialog(
+    configuration: IslandConfiguration,
+    literalPreviewMode: String? = null,
+    onResult: ((IslandCommand, CommandResult?) -> Unit)? = null,
+    close: () -> Unit,
+) {
     val context = LocalContext.current
     val images = remember(configuration) { checkEmbeddedImages(configuration) }
     val parsed = remember(context, images) { runCatching { IslandCommand.parse(context, images.configuration) } }
@@ -112,41 +117,18 @@ internal fun CommandDialog(configuration: IslandConfiguration, literalPreviewMod
                 if (command != null && result == null && !blocked && connection != Connection.CONNECTED) {
                     Text(connection.instructions(context))
                     EssentialsButton()
-                } else if (result?.dispatch?.delivery in setOf(Delivery.FAILED, Delivery.OFFLINE) ||
-                    result?.followUp?.delivery == Delivery.FAILED) {
-                    EssentialsButton()
-                } else if (result?.dispatch?.delivery == Delivery.SENT && command != null) {
-                    when (command.action) {
-                        Action.SET -> {
-                            val entry = remember(command, IslandBridge.version) {
-                                IslandStore.load(context, command.target).firstOrNull { it["key"] == command.key }
-                            }
-                            if (entry != null && result?.audioSkipped == false) {
-                                val requestedLine = command.target == "item" && command.input.booleanValue("peek") &&
-                                    !command.input.booleanValue("expand") && !entry.isDisabled("line_visible") && entry.hasLineContent()
-                                VisibilityHelp(command.target, entry, afterSendLine = requestedLine)
-                            }
-                        }
-                        Action.EXPAND, Action.PEEK, Action.OPEN_APP -> {
-                            ExpandablePanel(context.getString(R.string.help_no_effect)) {
-                                Text(when (command.action) {
-                                    Action.OPEN_APP -> context.getString(R.string.help_open)
-                                    Action.EXPAND -> context.getString(R.string.help_expand)
-                                    else -> context.getString(R.string.help_peek)
-                                })
-                                EssentialsButton()
-                            }
-                        }
-                        else -> Unit
-                    }
+                } else if (command != null) {
+                    result?.let { CommandResultHelp(command, it) }
                 }
             }
         },
         confirmButton = {
             if (canSend) Button(onClick = {
                 if (failed || result != null) return@Button
-                runCatching { IslandBridge.submit(context, requireNotNull(command)) }
-                    .onSuccess { result = it }.onFailure { failed = true }
+                val submitted = requireNotNull(command)
+                runCatching { IslandBridge.submit(context, submitted) }
+                    .onSuccess { if (onResult != null) onResult(submitted, it) else result = it }
+                    .onFailure { if (onResult != null) onResult(submitted, null) else failed = true }
             }) { Text(when {
                 literalPreviewMode != null -> context.getString(
                     if (connection == Connection.CONNECTED) R.string.review_send_literal else R.string.review_save_literal,
@@ -159,6 +141,40 @@ internal fun CommandDialog(configuration: IslandConfiguration, literalPreviewMod
         },
         dismissButton = { if (canSend) TextButton(onClick = close) { Text(context.getString(R.string.main_cancel)) } },
     )
+}
+
+@Composable
+internal fun CommandResultHelp(command: IslandCommand, result: CommandResult) {
+    val context = LocalContext.current
+    if (result.dispatch.delivery in setOf(Delivery.FAILED, Delivery.OFFLINE) ||
+        result.followUp?.delivery == Delivery.FAILED
+    ) {
+        EssentialsButton()
+    } else if (result.dispatch.delivery == Delivery.SENT) {
+        when (command.action) {
+            Action.SET -> {
+                val entry = remember(command, IslandBridge.version) {
+                    IslandStore.load(context, command.target).firstOrNull { it["key"] == command.key }
+                }
+                if (entry != null && !result.audioSkipped) {
+                    val requestedLine = command.target == "item" && command.input.booleanValue("peek") &&
+                        !command.input.booleanValue("expand") && !entry.isDisabled("line_visible") && entry.hasLineContent()
+                    VisibilityHelp(command.target, entry, afterSendLine = requestedLine)
+                }
+            }
+            Action.EXPAND, Action.PEEK, Action.OPEN_APP -> {
+                ExpandablePanel(context.getString(R.string.help_no_effect)) {
+                    Text(when (command.action) {
+                        Action.OPEN_APP -> context.getString(R.string.help_open)
+                        Action.EXPAND -> context.getString(R.string.help_expand)
+                        else -> context.getString(R.string.help_peek)
+                    })
+                    EssentialsButton()
+                }
+            }
+            else -> Unit
+        }
+    }
 }
 
 internal fun CommandResult.reviewMessages(context: Context): List<String> = buildList {

@@ -27,7 +27,6 @@ private val builderSteps = listOf(R.string.inline_basics_779f6fda, R.string.inli
 fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> Unit)? = null) {
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
-    val snackbars = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     var dialog by builderState::dialog
     val host = IslandBridge.essentials
@@ -47,7 +46,7 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
         else currentConnection().instructions(context)
     }
     val feedback = collectBuilderFeedback(
-        context, builderState, rules, configuration, allowOpen, errors, overlongFields,
+        context, builderState, rules, configuration, allowOpen, errors, overlongFields, isPluginEditor = onSave != null,
         attachmentNotice = attachmentNotice,
         skipsExtendedFields = draft.payload().keys.any { it in extendedFields && it !in configuration },
     )
@@ -61,10 +60,15 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
         else -> if (onSave != null) context.getString(R.string.inline_save_in_tasker_c1017bcf) else context.getString(R.string.inline_copy_for_tasker_6c1fd501)
     }
     val scroll = rememberScrollState()
+    var reviewing by remember { mutableStateOf(false) }
 
-    fun notify(message: String) {
-        snackbars.currentSnackbarData?.dismiss()
-        scope.launch { snackbars.showSnackbar(message) }
+    fun report(operation: BuilderOperation, resource: Int, attention: Boolean = false) {
+        builderState.report(operation, listOf(context.getString(resource)), attention)
+    }
+
+    fun finishTest(command: IslandCommand, result: CommandResult?) {
+        builderState.reportTest(context, command, result)
+        reviewing = false
     }
 
     fun goTo(step: Int) {
@@ -82,26 +86,25 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
         val text = if (extra) "json:$compact" else configurationJson.toString(2).replace("\\/", "/")
         scope.launch {
             if (text.length > MAX_TASKER_RESULT_BYTES / 2) {
-                notify(context.getString(R.string.tasker_size_reduce))
+                report(BuilderOperation.COPY, R.string.tasker_size_reduce, attention = true)
                 return@launch
             }
             try {
                 clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("Tasker Island Integration", text)))
             } catch (_: android.os.TransactionTooLargeException) {
-                notify(context.getString(R.string.tasker_size_reduce))
+                report(BuilderOperation.COPY, R.string.tasker_size_reduce, attention = true)
                 return@launch
             }
-            notify(if (extra) context.getString(R.string.inline_tasker_extra_copied_7bd412db) else context.getString(R.string.inline_json_copied_4e2e2521))
+            report(BuilderOperation.COPY, if (extra) R.string.inline_tasker_extra_copied_7bd412db else R.string.inline_json_copied_4e2e2521)
         }
     }
 
-    var reviewing by remember { mutableStateOf(false) }
     if (reviewing) {
         if (hasVariables || !supportsCurrentItem) {
             if (supportsCurrentItem && hasVariables && configuration.canSendLiteralPreview() &&
                 remember(context, configuration) { runCatching { IslandCommand.parse(context, configuration) }.isSuccess }
             ) {
-                CommandDialog(configuration, literalPreviewMode = builderState.mode) { reviewing = false }
+                CommandDialog(configuration, literalPreviewMode = builderState.mode, onResult = ::finishTest) { reviewing = false }
             } else {
                 BuilderPreviewOnlyDialog(
                     builderState.mode, configuration, hasVariables,
@@ -110,14 +113,13 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                 )
             }
         } else {
-            CommandDialog(configuration) { reviewing = false }
+            CommandDialog(configuration, onResult = ::finishTest) { reviewing = false }
         }
     }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        snackbarHost = { SnackbarHost(snackbars) },
         bottomBar = {
             // The footer owns the remaining keyboard space; Scaffold already reserves its full height.
             Surface(
@@ -177,6 +179,9 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
                     onFeedback = { dialog = "feedback" },
                     onPreview = { dialog = "preview" },
                 )
+                BuilderFeedbackHighlight(feedback, enabled = dialog.isEmpty() && !reviewing) {
+                    dialog = "feedback"
+                }
             }
             Column(
                 Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(16.dp),
@@ -233,7 +238,9 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
         )
     }
     exportProfile?.let { profile ->
-        TaskerProfileSaveDialog(profile, close = { exportProfile = null }, onResult = { notify(context.getString(it)) })
+        TaskerProfileSaveDialog(profile, close = { exportProfile = null }, onResult = {
+            report(BuilderOperation.PROFILE, it, attention = it !in setOf(R.string.profile_saved, R.string.profile_private_saved))
+        })
     }
 
     when (dialog) {
@@ -250,13 +257,14 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
         "library" -> LibraryDialog(builderState) { dialog = "" }
         "import" -> JsonDialog(builderState) { builderState.editingJson = null; dialog = "" }
         "templates" -> TemplateDialog(builderState.mode, onDismiss = { dialog = "" }) { json, profile ->
-            builderState.load(context, json).also { result ->
-                if (!result.startsWith(context.getString(R.string.inline_invalid_json_959b6058))) {
-                    dialog = ""
-                    goTo(0)
-                    if (builderState.unsupported.isNotEmpty()) notify(result)
-                    else profileOffer = profile
-                }
+            val result = builderState.load(context, json)
+            dialog = ""
+            if (result.startsWith(context.getString(R.string.inline_invalid_json_959b6058))) {
+                builderState.report(BuilderOperation.IMPORT, listOf(result), attention = true)
+            } else {
+                builderState.clearFeedback(BuilderOperation.IMPORT)
+                goTo(0)
+                if (builderState.unsupported.isEmpty()) profileOffer = profile
             }
         }
         "reset" -> AlertDialog(
@@ -366,12 +374,6 @@ private fun BuilderOptions(builderState: BuilderState, rules: BuilderRules) {
                 key(field) { FieldEditor(rules.fields.getValue(field), builderState, rules, showFieldIcon = false) }
             }
         }
-        if (builderState.mode == "item") {
-            if (rules.surface && !draft.isDisabled("line_visible")) BuilderHint(R.string.after_send_choose_one)
-            if (afterSendLineHint(draft, rules) == R.string.line_hint_enable_after_send) {
-                BuilderHint(R.string.line_hint_enable_after_send)
-            }
-        }
     }
     val groups = rules.schema.groups.sortedBy { group ->
         group.title in setOf(R.string.inline_general_4847f71b, R.string.inline_updates_and_expiry_4c74f8c2, R.string.builder_update_item)
@@ -460,12 +462,6 @@ private fun BuilderOptionGroup(
             showDivider = showDivider,
             nested = nested,
         ) {
-            if (group.title == R.string.inline_pill_4b10a36b && fields.any { it.options == TONES }) {
-                BuilderHint(R.string.pill_text_colors_from_essentials)
-            }
-            if (group.title == R.string.inline_line_and_actions_after_sendi_9e9c5b1f) {
-                BuilderHint(R.string.builder_line_tap_note)
-            }
             fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules, showFieldIcon = false) } }
         }
     }
@@ -484,7 +480,6 @@ private fun BuilderExport(builderState: BuilderState, rules: BuilderRules, confi
     val events = builderState.events(context, allowOpen, rules).filter { extended || it !in setOf("timeout", "dismiss") }
     val pluginEvents = rules.pluginEvents(context, allowOpen, extended)
     Text(configurationSummary(builderState.mode, configuration), style = MaterialTheme.typography.titleMedium)
-    BuilderHint(if (plugin) R.string.export_save_does_not_run else R.string.export_copy_does_not_send)
 
     if (builderState.mode == "action") {
         commandDescription(configuration.stringValue("action"))?.let { Text(stringResource(it)) }
