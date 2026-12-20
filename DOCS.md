@@ -341,7 +341,7 @@ testing still require valid fields. The component picker explains each type and 
 Field and choice labels are translated; the original API keys and values remain in JSON.
 Enter your own symbol in **Custom**, or search the complete bundled Material Icons Round catalog in a pill, preview line, Brief card or expanded header. English icon names and aliases are searchable, along with common Polish search terms. The catalog works offline. Material icons are sent as PNGs; existing Tasker profiles and the Essentials SDK do not need to change. The preview groups the compact and expanded content without
 repeating an icon-only preview line. Review details still distinguish sending a request from
-confirmation that Essentials displayed it. The small preview scrolls with the form. Open **Preview** to try page navigation, text input and
+confirmation that Essentials displayed it. The small preview stays above the form as you scroll. Use the arrow beside **Preview** to hide or show it. Open **Preview** to try page navigation, text input and
 buttons locally. The preview shows the page number even without an extra page change action.
 **Export** shows the Tasker events and JSON. **Feedback** lists problems and tips.
 In both editors, **Check before adding** sits above the primary export button.

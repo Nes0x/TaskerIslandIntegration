@@ -1,6 +1,7 @@
 package pl.nes0x.taskerislandintegration
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -35,21 +36,33 @@ private fun PreviewBitmap(bitmap: android.graphics.Bitmap?, tone: String?, size:
 @Composable
 internal fun BuilderInlinePreview(mode: String, configuration: IslandConfiguration, onOpen: () -> Unit) {
     val openLabel = stringResource(R.string.builder_inline_open_preview)
-    Column(
+    Row(
         Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("builder_inline_preview")
             .clip(MaterialTheme.shapes.medium)
-            .clickable(onClickLabel = openLabel, role = Role.Button, onClick = onOpen),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .clickable(onClickLabel = openLabel, role = Role.Button, onClick = onOpen)
+            .padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Text(
                 stringResource(R.string.preview_approximate),
+                modifier = Modifier.weight(1f, fill = false),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
             )
             PluginIcon("open", Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        ComponentPreview(mode, configuration, includeSurface = false, showCaption = false, compact = true)
+        Box(Modifier.weight(1.7f), contentAlignment = Alignment.CenterEnd) {
+            ComponentPreview(mode, configuration, includeSurface = false, showCaption = false, compact = true)
+        }
     }
 }
 
@@ -64,7 +77,7 @@ internal fun ComponentPreview(
     if (mode == "action") return
     if (showCaption) Text(stringResource(R.string.preview_approximate), style = MaterialTheme.typography.labelSmall)
     Card {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(if (compact) 4.dp else 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when (mode) {
                 "item" -> {
                     // Use the same slot limit, image fallback and tint as the payload sent to Essentials.
@@ -83,12 +96,12 @@ internal fun ComponentPreview(
                             color = Color.Black,
                             contentColor = Color.White,
                         ) {
-                            Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                            Row(Modifier.padding(horizontal = if (compact) 8.dp else 16.dp, vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                                 item.compact.forEach { cell ->
-                                    PreviewBitmap(cell.iconId?.let(assets::get), cell.tone)
+                                    PreviewBitmap(cell.iconId?.let(assets::get), cell.tone, size = if (compact) 18.dp else 24.dp)
                                     cell.text?.let {
                                         if (compact) Text(it, Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                         else Text(it)
@@ -107,14 +120,14 @@ internal fun ComponentPreview(
                     if (line != null && hasLine &&
                         (if (compact) !previewPill else requestsLine || !showPill || distinctLineText || distinctLineIcon)
                     ) {
-                        Text(stringResource(R.string.line_preview_label), style = MaterialTheme.typography.labelSmall)
+                        if (!compact) Text(stringResource(R.string.line_preview_label), style = MaterialTheme.typography.labelSmall)
                         Surface(shape = MaterialTheme.shapes.extraLarge, color = Color.Black, contentColor = Color.White) {
                             Row(
-                                Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                                Modifier.padding(horizontal = if (compact) 8.dp else 16.dp, vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
-                                PreviewBitmap(line.iconId?.let(assets::get), line.tone)
+                                PreviewBitmap(line.iconId?.let(assets::get), line.tone, size = if (compact) 18.dp else 24.dp)
                                 if (line.start.isNotBlank()) Text(
                                     line.start, Modifier.weight(1f, fill = false),
                                     maxLines = if (compact) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis,
@@ -155,7 +168,12 @@ internal fun ComponentPreview(
 
 @Composable
 private fun FullPreviewHint() {
-    Text(stringResource(R.string.builder_inline_full_preview_hint), style = MaterialTheme.typography.bodySmall)
+    Text(
+        stringResource(R.string.builder_inline_full_preview_hint),
+        style = MaterialTheme.typography.bodySmall,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+    )
 }
 
 @Composable
@@ -167,8 +185,8 @@ internal fun BriefCardPreview(configuration: IslandConfiguration, compact: Boole
         HostPayloadFactory.brief(configuration, bitmaps, supportsCardShapes = true) to bitmaps
     }
     val isSquare = card.shape == IslandCardShape.SQUARE
-    val shape = if (isSquare) Modifier.widthIn(max = if (compact) 120.dp else 144.dp).fillMaxWidth().aspectRatio(1f)
-        else Modifier.fillMaxWidth().heightIn(min = if (compact) 48.dp else 64.dp)
+    val shape = if (isSquare) Modifier.widthIn(max = if (compact) 64.dp else 144.dp).fillMaxWidth().aspectRatio(1f)
+        else Modifier.fillMaxWidth().heightIn(min = if (compact) 36.dp else 64.dp)
     Surface(
         modifier = if (!isSquare && card.drawsContent) shape.height(80.dp) else shape,
         shape = MaterialTheme.shapes.large,
@@ -178,12 +196,12 @@ internal fun BriefCardPreview(configuration: IslandConfiguration, compact: Boole
             SurfaceBody(configuration.surfaceKey("card"), "card", configuration, host)
         } else if (isSquare) {
             Column(
-                Modifier.fillMaxSize().padding(12.dp),
+                Modifier.fillMaxSize().padding(if (compact) 6.dp else 12.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
                     PreviewBitmap(card.iconId?.let(assets::get), card.tone, size = minOf(maxWidth, maxHeight))
-                    Row(
+                    if (!compact) Row(
                         Modifier.align(Alignment.TopEnd),
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -193,22 +211,24 @@ internal fun BriefCardPreview(configuration: IslandConfiguration, compact: Boole
                     }
                 }
                 BriefPreviewTitle(card.title)
-                card.subtitle?.takeIf { it.isNotBlank() }?.let { BriefPreviewSubtitle(it, maxLines = 1) }
+                if (!compact) card.subtitle?.takeIf { it.isNotBlank() }?.let { BriefPreviewSubtitle(it, maxLines = 1) }
             }
         } else {
             Row(
-                Modifier.padding(12.dp),
+                Modifier.padding(if (compact) 6.dp else 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                PreviewBitmap(card.iconId?.let(assets::get), card.tone)
-                val hasSubtitle = !card.subtitle.isNullOrBlank()
+                PreviewBitmap(card.iconId?.let(assets::get), card.tone, size = if (compact) 18.dp else 24.dp)
+                val hasSubtitle = !card.subtitle.isNullOrBlank() && !compact
                 BriefPreviewTitle(card.title, Modifier.weight(1f, fill = !hasSubtitle))
-                card.subtitle?.takeIf { it.isNotBlank() }?.let {
-                    BriefPreviewSubtitle(it, Modifier.weight(1f), maxLines = 2)
+                if (!compact) {
+                    card.subtitle?.takeIf { it.isNotBlank() }?.let {
+                        BriefPreviewSubtitle(it, Modifier.weight(1f), maxLines = 2)
+                    }
+                    PreviewBitmap(card.trailingIconId?.let(assets::get), card.trailingTone, size = 16.dp)
+                    card.trailingText?.let { BriefPreviewSubtitle(it, maxLines = 1) }
                 }
-                PreviewBitmap(card.trailingIconId?.let(assets::get), card.trailingTone, size = 16.dp)
-                card.trailingText?.let { BriefPreviewSubtitle(it, maxLines = 1) }
             }
         }
     }

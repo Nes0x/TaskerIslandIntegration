@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 
 private fun tokensOf(fieldValue: String): List<String> = fieldValue.split("+", ",").map { it.trim() }.filter { it.isNotEmpty() }
@@ -163,7 +164,7 @@ internal fun FieldEditor(
                 val configuration = rules.payload()
                 if (fieldValue.isNotBlank() && !fieldValue.dynamic() && fieldValue != "%") {
                     Text(stringResource(R.string.brief_shape_preview), style = MaterialTheme.typography.labelSmall)
-                    BriefCardPreview(configuration)
+                    Box(Modifier.testTag("builder_shape_preview")) { BriefCardPreview(configuration) }
                 }
             }
             if (field.key == "action") commandDescription(fieldValue)?.let {
