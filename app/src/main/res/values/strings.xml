@@ -381,7 +381,7 @@
     <string name="inline_view_description_91892d02" formatted="false">View description</string>
     <string name="inline_main_panel_content_enter_a_l_f82f7981" formatted="false">Enter a description or use a Tasker variable, such as the current temperature.</string>
     <string name="inline_view_image_base64_abfd3d55" formatted="false">Panel image</string>
-    <string name="inline_base64_image_up_to_180_dp_hi_32e1fdce" formatted="false">Paste a Base64 image or use a Tasker variable. The displayed image scales to fit the panel.</string>
+    <string name="inline_base64_image_up_to_180_dp_hi_32e1fdce" formatted="false">Image for the expanded view. Choose a file, use a web link or set a Tasker variable to Base64 image data.</string>
     <string name="inline_progress_118079a6" formatted="false">Progress (%)</string>
     <string name="inline_progress_bar_value_from_0_to_7621c58a" formatted="false">Progress bar value from 0 to 100, e.g. battery level or task progress.</string>
     <string name="inline_progress_label_a36c45bf" formatted="false">Progress label</string>
@@ -863,6 +863,20 @@
     <string name="builder_feedback_open">See feedback</string>
     <string name="symbol_source_emoji">Emoji</string>
     <string name="symbol_source_image">Image</string>
+    <string name="image_source_file">From a file</string>
+    <string name="image_source_web">From the web</string>
+    <string name="image_source_variable">From a Tasker variable</string>
+    <string name="image_source_choose_file">Choose image file</string>
+    <string name="image_source_link">Direct image link</string>
+    <string name="image_source_web_help">Use an HTTPS link to the image itself. The app does not save a separate file.</string>
+    <string name="image_source_link_invalid">Use a direct HTTPS image link.</string>
+    <string name="image_source_use_link">Use image from link</string>
+    <string name="image_source_search_web">Search the web</string>
+    <string name="image_source_no_browser">Could not open a browser.</string>
+    <string name="image_source_working">Preparing image…</string>
+    <string name="image_source_file_failed">Could not open this image. Try a smaller file or another format.</string>
+    <string name="image_source_web_failed">Image selected</string>
+    <string name="image_source_selected">Image for the expanded view. Choose a file, use a web link or set a Tasker variable to Base64 image data.</string>
     <string name="symbol_image_value">Base64 image or variable</string>
     <string name="symbol_image_help" formatted="false">Paste a Base64 image or enter a variable such as %icon. In Tasker, set it to the Base64 data.</string>
     <string name="symbol_image_invalid">Couldn’t read this image. Check the Base64 or enter a Tasker variable.</string>

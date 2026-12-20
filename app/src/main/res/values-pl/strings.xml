@@ -383,7 +383,7 @@
     <string name="inline_view_description_91892d02" formatted="false">Treść widoku</string>
     <string name="inline_main_panel_content_enter_a_l_f82f7981" formatted="false">Wpisz opis albo użyj zmiennej z Taskera, np. z aktualną temperaturą.</string>
     <string name="inline_view_image_base64_abfd3d55" formatted="false">Obraz panelu</string>
-    <string name="inline_base64_image_up_to_180_dp_hi_32e1fdce" formatted="false">Wklej obraz w formacie Base64 albo wpisz zmienną Taskera. Obraz dopasuje się do panelu.</string>
+    <string name="inline_base64_image_up_to_180_dp_hi_32e1fdce" formatted="false">Obraz w widoku rozwiniętym. Wybierz plik, podaj link lub użyj zmiennej Taskera z obrazem w Base64.</string>
     <string name="inline_progress_118079a6" formatted="false">Postęp (%)</string>
     <string name="inline_progress_bar_value_from_0_to_7621c58a" formatted="false">Wartość paska postępu od 0 do 100, np. poziom baterii lub postęp zadania.</string>
     <string name="inline_progress_label_a36c45bf" formatted="false">Podpis postępu</string>
@@ -867,6 +867,20 @@
     <string name="builder_feedback_open">Zobacz uwagi</string>
     <string name="symbol_source_emoji">Emoji</string>
     <string name="symbol_source_image">Obraz</string>
+    <string name="image_source_file">Z pliku</string>
+    <string name="image_source_web">Z internetu</string>
+    <string name="image_source_variable">Ze zmiennej Taskera</string>
+    <string name="image_source_choose_file">Wybierz plik graficzny</string>
+    <string name="image_source_link">Bezpośredni link do obrazu</string>
+    <string name="image_source_web_help">Podaj link HTTPS do samego obrazu. Aplikacja nie zapisze osobnego pliku.</string>
+    <string name="image_source_link_invalid">Podaj bezpośredni link HTTPS do obrazu.</string>
+    <string name="image_source_use_link">Użyj obrazu z linku</string>
+    <string name="image_source_search_web">Szukaj w internecie</string>
+    <string name="image_source_no_browser">Nie udało się otworzyć przeglądarki.</string>
+    <string name="image_source_working">Przygotowywanie obrazu…</string>
+    <string name="image_source_file_failed">Nie udało się otworzyć obrazu. Wybierz mniejszy plik lub inny format.</string>
+    <string name="image_source_web_failed">Wybrano obraz</string>
+    <string name="image_source_selected">Obraz w widoku rozwiniętym. Wybierz plik, podaj link lub użyj zmiennej Taskera z obrazem w Base64.</string>
     <string name="symbol_image_value">Obraz Base64 lub zmienna</string>
     <string name="symbol_image_help" formatted="false">Wklej obraz w formacie Base64 albo wpisz np. %ikona. W Taskerze przypisz tej zmiennej obraz zakodowany w Base64.</string>
     <string name="symbol_image_invalid">Nie udało się odczytać obrazu. Sprawdź Base64 lub wpisz zmienną Taskera.</string>
