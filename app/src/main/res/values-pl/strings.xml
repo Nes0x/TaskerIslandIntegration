@@ -796,4 +796,12 @@
     <string name="profile_private_local_only">Plik z tokenem zapisz w pamięci telefonu.</string>
     <string name="profile_saved">Plik zapisany. Przytrzymaj „Profile” w Taskerze i wybierz „Importuj”.</string>
     <string name="profile_save_failed">Nie udało się zapisać pliku profilu.</string>
+    <string name="image_size_title">Za duży obraz</string>
+    <string name="image_size_field_warning">Ten obraz jest za duży i zostanie pominięty. Użyj mniejszego, jeśli chcesz go zachować.</string>
+    <string name="image_size_confirm">Obraz jest za duży dla Taskera. Zapisz resztę bez obrazu albo wróć i użyj mniejszego.</string>
+    <string name="image_size_save_without">Zapisz bez obrazu</string>
+    <string name="image_size_omitted">Pominięto obraz, bo był za duży.</string>
+    <string name="image_size_variable_help">Jeśli obraz pochodzi ze zmiennej Taskera, zmniejsz go lub skompresuj w Taskerze przed uruchomieniem akcji.</string>
+    <string name="tasker_size_title">Konfiguracja jest za duża</string>
+    <string name="tasker_size_reduce">Za dużo danych do przesłania do Taskera. Użyj mniejszych obrazów lub zmniejsz ich liczbę i spróbuj ponownie.</string>
 </resources>

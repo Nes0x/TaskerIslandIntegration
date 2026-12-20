@@ -71,7 +71,16 @@ fun BuilderScreen(builderState: BuilderState, onSave: ((IslandConfiguration) -> 
     fun copy(extra: Boolean) {
         val text = if (extra) "json:$compact" else configurationJson.toString(2).replace("\\/", "/")
         scope.launch {
-            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("Tasker Island Integration", text)))
+            if (text.length > MAX_TASKER_RESULT_BYTES / 2) {
+                notify(context.getString(R.string.tasker_size_reduce))
+                return@launch
+            }
+            try {
+                clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("Tasker Island Integration", text)))
+            } catch (_: android.os.TransactionTooLargeException) {
+                notify(context.getString(R.string.tasker_size_reduce))
+                return@launch
+            }
             notify(if (extra) context.getString(R.string.inline_tasker_extra_copied_7bd412db) else context.getString(R.string.inline_json_copied_4e2e2521))
         }
     }
