@@ -193,6 +193,22 @@ class PluginProtocolTest {
         }
     }
 
+    @Test fun taskerShapeAndPageExamplesResolveWithoutChangingTheCardId() {
+        val intent = config(TaskerBlock.IslandAction, "kind" to "brief", "key" to "plan",
+            "shape" to "%ksztalt", "page" to "%page")
+        val fields = intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE)!!
+        val replacements = TaskerPlugin.Host.getSettingVariableReplaceKeys(fields).associateBy { fields.getString(it) }
+        for ((shape, page) in listOf("square" to "false", "wide" to "true")) {
+            fields.putString(replacements.getValue("%ksztalt"), shape)
+            fields.putString(replacements.getValue("%page"), page)
+            PluginProtocol.execute(application, intent)
+            val card = IslandStore.load(application, "brief").single()
+            assertEquals("plan", card["key"])
+            assertEquals(shape, card["shape"])
+            assertEquals(page.toBoolean(), card.hasBriefPage())
+        }
+    }
+
     @Test fun invalidBatchAfterSubstitutionDoesNotPartiallyUpdateEntries() {
         val intent = config(TaskerBlock.IslandAction, "action" to "batch", "entries" to """[{"key":"first"},{"key":"%name","exp_progress":"%progress"}]""")
         val fields = intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE)!!

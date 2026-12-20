@@ -87,6 +87,19 @@
     <string name="color_hex">Kod HEX</string>
     <string name="color_apply">Użyj koloru</string>
     <string name="color_use_variable">Użyj zmiennej</string>
+    <string name="variable_shape_name" formatted="false">%ksztalt</string>
+    <string name="variable_choices">Wpisz nazwę zmiennej, np. %1$s. Przed tą akcją ustaw w Taskerze jedną z poniższych wartości.\n%2$s</string>
+    <string name="variable_list_hint">Możesz wpisać nazwę zmiennej, np. %1$s. W Taskerze przypisz jej tablicę JSON jak w przykładzie.\n%2$s</string>
+    <string name="variable_text_hint" formatted="false">Wpisz np. %status. W Taskerze przypisz tej zmiennej tekst, np. Gotowe.</string>
+    <string name="variable_id_hint" formatted="false">Zmienna musi zawierać dokładne ID. Wpisz tu np. %moje_id i ustaw tę zmienną w Taskerze na plan.</string>
+    <string name="variable_progress_hint" formatted="false">Użyj liczby całkowitej od 0 do 100 bez znaku procentu. Na przykład %BATT podaje poziom baterii.</string>
+    <string name="variable_priority_hint" formatted="false">Essentials używa liczb całkowitych od 11 do 100. Ustaw np. %priorytet na 30.</string>
+    <string name="variable_height_hint" formatted="false">Użyj liczby całkowitej bez dopisku dp. Ustaw np. %wysokosc na 120.</string>
+    <string name="variable_seconds_hint" formatted="false">Podaj czas w pełnych sekundach. Dla jednej minuty ustaw np. %sekundy na 60.</string>
+    <string name="variable_peek_hint" formatted="false">Ustaw zmienną, np. %czas, na 0 lub liczbę całkowitą od 1000 do 8000, np. 2000 dla 2 sekund.</string>
+    <string name="variable_decimal_hint" formatted="false">Podaj liczbę milisekund z kropką dziesiętną. Ustaw np. %puls na 500.5.</string>
+    <string name="variable_emoji_hint" formatted="false">Wpisz tu np. %symbol i ustaw tę zmienną w Taskerze na 🔋.</string>
+    <string name="variable_json_hint" formatted="false">W JSON zapisz nazwę zmiennej w cudzysłowie. Na przykład {\"text\":\"%BATT\"} pokaże poziom baterii.</string>
     <string name="color_tasker_variable">Zmienna Taskera</string>
     <string name="color_tasker_variable_hint" formatted="false">Wpisz np. %kolor_karty. Zmienna powinna zawierać kod koloru, np. #1E88E5.</string>
     <string name="palette_custom">Własna</string>
@@ -308,7 +321,7 @@
     <string name="inline_subtitle_34dc44cc" formatted="false">Podtytuł</string>
     <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Dodatkowy tekst na karcie. Jego miejsce zależy od kształtu karty.</string>
     <string name="inline_card_shape_sdk">Kształt karty</string>
-    <string name="inline_card_shape_help_sdk">Kształt dotyczy tylko karty w Podsumowaniu. Essentials może poszerzyć pojedynczą kwadratową kartę. Aby zmienić układ wszystkich kart dodatku, w Essentials wybierz Wyspa → Podsumowanie → Sekcje → Edytuj.</string>
+    <string name="inline_card_shape_help_sdk">Wybierz kształt tej karty w Podsumowaniu. Każdej karcie nadaj inne ID. Kształt wybrany w Essentials → Wyspa → Podsumowanie → Sekcje → Edytuj dotyczy wszystkich kart dodatku.</string>
     <string name="inline_draw_card_content">Własna treść karty</string>
     <string name="inline_draw_card_content_help">Pokaż na karcie własny tytuł, opis, obraz lub pasek postępu, nawet gdy strona karty jest wyłączona. Wymaga obsługi kształtów kart w Essentials.</string>
     <string name="inline_provider_card_preview_sdk">Podgląd własnej karty</string>
@@ -469,7 +482,7 @@
     <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Wpisane dane w kreatorze zostaną usunięte.</string>
     <string name="inline_clear_7c4091b8" formatted="false">Wyczyść</string>
     <string name="inline_what_would_you_like_to_creat_0fafd524" formatted="false">Co chcesz utworzyć?</string>
-    <string name="inline_fields_accept_tasker_variabl_9c6e5bab" formatted="false">Możesz używać zmiennych Taskera, np. %BATT, aby pokazywać aktualny poziom baterii.</string>
+    <string name="inline_fields_accept_tasker_variabl_9c6e5bab" formatted="false">Wpisz nazwę zmiennej ze znakiem %, np. %BATT dla poziomu baterii. Własnym zmiennym nadaj wartość w Taskerze przed akcją wtyczki.</string>
     <string name="inline_start_with_a_template_db97a523" formatted="false">Zacznij od szablonu</string>
     <string name="inline_more_ways_to_start_025aa8ea" formatted="false">Więcej sposobów rozpoczęcia</string>
     <string name="inline_library_7fbb546c" formatted="false">Biblioteka</string>
@@ -578,7 +591,7 @@
     <string name="inline_hide_action_options_190deb30" formatted="false">Ukryj opcje akcji</string>
     <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Wszystkie akcje i kolejność</string>
     <string name="inline_actions_in_execution_order_ebbdeaae" formatted="false">Lista akcji w kolejności wykonania</string>
-    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">Połącz akcje znakiem +, np. callback+expand:timer.</string>
+    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">Łącz akcje znakiem +. Możesz też wpisać %akcje i ustawić tę zmienną w Taskerze na callback, aby wysłać zdarzenie.</string>
     <string name="inline_buttons_up_to_4_05d1d25c" formatted="false">Przyciski (maks. 4)</string>
     <string name="inline_add_buttons_to_the_view_each_15ca830d" formatted="false">Po naciśnięciu przycisku wtyczka Taskera dostanie %ti_id i %ti_value, nawet jeśli nie dodasz osobnej akcji.</string>
     <string name="inline_button_label_e19d60a5" formatted="false">Napis na przycisku</string>
@@ -758,7 +771,7 @@
     <string name="template_laundry_json" formatted="false">{\"kind\":\"brief\",\"key\":\"laundry_done\",\"title\":\"Pranie gotowe\",\"subtitle\":\"Można rozwiesić\",\"emoji\":\"🧺\",\"shape\":\"wide\",\"exp_buttons\":[{\"label\":\"Gotowe\",\"id\":\"done\",\"actions\":\"remove\"}]}</string>
     <string name="review_audio_unavailable">Żeby wypróbować ten dodatek do odtwarzacza, połącz się z wersją Essentials, która go obsługuje.</string>
     <string name="export_preview_tasker_values">Tasker wstawia wartości po uruchomieniu zadania. Ustaw własne zmienne przed akcją dodatku.</string>
-    <string name="brief_shape_pair_hint">Essentials rozciąga pojedynczą kwadratową kartę. Dodaj drugą kwadratową kartę z innym ID. Jeśli nadal są szerokie, wybierz kwadrat dla dodatku w Essentials → Wyspa → Podsumowanie → Sekcje → Edytuj.</string>
+    <string name="brief_shape_pair_hint">Aby wyświetlać karty kwadratowe i szerokie razem, nadaj każdej inne ID i wybierz jej kształt tutaj. Kształt ustawiony dla dodatku w Essentials zastępuje wybór dla poszczególnych kart.</string>
     <string name="review_sample_value">Przykład</string>
     <string name="review_sample_warning">Podgląd używa przykładowych danych. Prawdziwe wartości zobaczysz po uruchomieniu zadania w Taskerze.</string>
     <string name="review_send_literal">Wyślij mimo to</string>
@@ -815,7 +828,7 @@
     <string name="image_size_confirm">Obraz jest za duży dla Taskera. Zapisz resztę bez obrazu albo wróć i użyj mniejszego.</string>
     <string name="image_size_save_without">Zapisz bez obrazu</string>
     <string name="image_size_omitted">Pominięto obraz, bo był za duży.</string>
-    <string name="image_size_variable_help">Jeśli obraz pochodzi ze zmiennej Taskera, zmniejsz go lub skompresuj w Taskerze przed uruchomieniem akcji.</string>
+    <string name="image_size_variable_help" formatted="false">Jeśli używasz zmiennej do przesłania obrazu, np. %obraz, zapisz w niej dane Base64. Zmniejsz obraz lub skompresuj go przed kodowaniem w Taskerze.</string>
     <string name="tasker_size_title">Konfiguracja jest za duża</string>
     <string name="tasker_size_reduce">Za dużo danych do przesłania do Taskera. Użyj mniejszych obrazów lub zmniejsz ich liczbę i spróbuj ponownie.</string>
     <string name="line_hint_disabled">Linia jest wyłączona. Zezwól na nią, żeby móc pokazać ją po wysłaniu.</string>
@@ -851,6 +864,6 @@
     <string name="symbol_source_emoji">Emoji</string>
     <string name="symbol_source_image">Obraz</string>
     <string name="symbol_image_value">Obraz Base64 lub zmienna</string>
-    <string name="symbol_image_help">Wklej obraz zapisany jako Base64 albo wpisz zmienną Taskera, która go zawiera.</string>
+    <string name="symbol_image_help" formatted="false">Wklej obraz w formacie Base64 albo wpisz np. %ikona. W Taskerze przypisz tej zmiennej obraz zakodowany w Base64.</string>
     <string name="symbol_image_invalid">Nie udało się odczytać obrazu. Sprawdź Base64 lub wpisz zmienną Taskera.</string>
 </resources>

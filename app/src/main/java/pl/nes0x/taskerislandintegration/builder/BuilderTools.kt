@@ -81,7 +81,8 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
     AlertDialog(onDismissRequest = close, title = { Text(context.getString(R.string.builder_json_dialog_title)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             Text(context.getString(R.string.inline_export_excludes_the_token_im_ca5153a6))
-            OutlinedTextField(input, ::edit, maxLines = 8, label = { Text(context.getString(R.string.builder_json_field_label)) })
+            OutlinedTextField(input, ::edit, maxLines = 8, label = { Text(context.getString(R.string.builder_json_field_label)) },
+                supportingText = { Text(stringResource(R.string.variable_json_hint)) })
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 TextButton(onClick = { clipboard.primaryClip?.getItemAt(0)?.text?.let { edit(it.toString()) } }) { Text(context.getString(R.string.inline_paste_2e1acf23)) }
                 for (prefix in listOf("", "json:")) TextButton(onClick = {

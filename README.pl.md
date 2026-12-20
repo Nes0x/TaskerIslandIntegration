@@ -44,6 +44,8 @@ Wolisz gotowy przykład? Wybierz **Zacznij od szablonu → Bateria telefonu**. S
 
 W **Podglądzie** możesz wypróbować przyciski, wpisywanie tekstu i przechodzenie między stronami. Podgląd niczego nie wysyła. Opcja **Sprawdź przed dodaniem** pozwala przetestować zmianę po potwierdzeniu. Dla zmiennych Taskera pokazuje przykładowe dane. Po wybraniu **Wyślij mimo to** na wyspie może pojawić się nazwa zmiennej, np. `%BATT%`. Uruchom zadanie w Taskerze, aby zobaczyć aktualną wartość. [Instrukcja kreatora (EN)](DOCS.md#interactive-builder)
 
+**Zmienne Taskera.** Przy opcjach wyboru dotknij **%**, a przy przełączniku wybierz **⋮ → Zmienna Taskera**. Pod polem zobaczysz, jakie wartości możesz ustawić. Na przykład w polu **Kształt karty** wpisz `%ksztalt`. W Taskerze przed akcją wtyczki dodaj akcję **Variable Set**. W polu **Name** wpisz `%ksztalt`, a w polu **To** wpisz `square` lub `wide`. Dla przełączników użyj `true` albo `false`.
+
 **Nic nie widać na wyspie?** Otwórz w aplikacji **Nie widzisz elementu?** i sprawdź wskazane ustawienia Essentials. **Wysłano** nie oznacza, że element został wyświetlony. [Co oznaczają komunikaty (EN)](DOCS.md#delivery-and-sdk-limits)
 
 ## Co nowego w 1.5.0?
@@ -57,6 +59,8 @@ W **Podglądzie** możesz wypróbować przyciski, wpisywanie tekstu i przechodze
 ## Zgodność z Essentials
 
 Włącz **Podsumowanie** w Essentials, jeśli chcesz wyświetlać tam karty. Jeśli kwadratowa karta jest szeroka, [sprawdź ustawienia Podsumowania (EN)](DOCS.md#brief-cards). Zobacz, [które funkcje zależą od wersji lub wymagają forka Nes0x (EN)](DOCS.md#island-sdk-compatibility).
+
+Aby wyświetlić razem kartę kwadratową i szeroką, nadaj im różne ID i wybierz kształt w każdej akcji Taskera. Ponowne użycie tego samego ID aktualizuje kartę. Kształt wybrany dla dodatku w Essentials zastępuje oba ustawienia.
 
 Po włączeniu opcji **Własna treść karty** możesz wyświetlić na karcie tytuł, obraz lub pasek postępu nawet przy wyłączonej stronie. Przyciski i pole tekstowe wymagają włączonej strony.
 

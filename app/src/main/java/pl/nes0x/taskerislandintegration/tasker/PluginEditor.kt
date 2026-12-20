@@ -175,7 +175,9 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
             OutlinedTextField(values["json"].orEmpty(), { state.setField("json", it); error = "" },
                 label = { Text(stringResource(R.string.builder_json_dialog_title)) },
                 minLines = 5, modifier = Modifier.fillMaxWidth(),
-                supportingText = { Text(stringResource(R.string.image_size_variable_help)) })
+                supportingText = {
+                    Text(stringResource(R.string.variable_json_hint) + "\n" + stringResource(R.string.image_size_variable_help))
+                })
             if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
             OutlinedButton(onClick = {
                 val authorizationToken = values["token"]
@@ -230,7 +232,7 @@ private fun EventFilters(gesture: String, state: BuilderState, keyTooLong: Boole
                 else -> R.string.plugin_identifier
             }
             OutlinedTextField(id, { state.setField("id", it) }, label = { Text(stringResource(label)) },
-                singleLine = true, modifier = Modifier.fillMaxWidth())
+                supportingText = variableSupport("id", id), singleLine = true, modifier = Modifier.fillMaxWidth())
         }
     }
 }
@@ -259,7 +261,7 @@ private fun KeyField(state: BuilderState, keyTooLong: Boolean, event: Boolean) {
         supportingText = when {
             keyTooLong && !event -> { { Text(stringResource(R.string.inline_field_too_long, ITEM_KEY_LIMIT)) } }
             !event && value.isBlank() -> { { Text(stringResource(R.string.query_default_key)) } }
-            else -> null
+            else -> variableSupport("key", value)
         })
 }
 

@@ -87,6 +87,19 @@
     <string name="color_hex">HEX color</string>
     <string name="color_apply">Use color</string>
     <string name="color_use_variable">Use variable</string>
+    <string name="variable_shape_name" formatted="false">%shape</string>
+    <string name="variable_choices">Enter a variable name such as %1$s. Before this action, set it in Tasker to one of these values.\n%2$s</string>
+    <string name="variable_list_hint">You can enter a variable name such as %1$s. Set it in Tasker to a JSON array like this one.\n%2$s</string>
+    <string name="variable_text_hint" formatted="false">Enter a name such as %status and set it to text such as Ready in Tasker.</string>
+    <string name="variable_id_hint" formatted="false">Use the exact ID, e.g. enter %item_id here and set it to plan in Tasker.</string>
+    <string name="variable_progress_hint" formatted="false">Use a whole number from 0 to 100 without a percent sign. For example, %BATT gives the battery level.</string>
+    <string name="variable_priority_hint" formatted="false">Essentials uses whole numbers from 11 to 100. For example, set %priority to 30.</string>
+    <string name="variable_height_hint" formatted="false">Use a whole number without the dp suffix. For example, set %height to 120.</string>
+    <string name="variable_seconds_hint" formatted="false">Use whole seconds. For example, set %seconds to 60 for one minute.</string>
+    <string name="variable_peek_hint" formatted="false">Set a variable such as %duration to 0 or a whole number from 1000 to 8000, e.g. 2000 for 2 seconds.</string>
+    <string name="variable_decimal_hint" formatted="false">Use milliseconds and a decimal point. For example, set %pulse to 500.5.</string>
+    <string name="variable_emoji_hint" formatted="false">For example, enter %symbol here and set it to 🔋 in Tasker.</string>
+    <string name="variable_json_hint" formatted="false">In JSON, put variable names in quotes. For example, use {\"text\":\"%BATT\"} to show the battery level.</string>
     <string name="color_tasker_variable">Tasker variable</string>
     <string name="color_tasker_variable_hint" formatted="false">Enter a variable such as %card_color. When Tasker runs the task, the variable needs a color code such as #1E88E5.</string>
     <string name="palette_custom">Custom</string>
@@ -306,7 +319,7 @@
     <string name="inline_subtitle_34dc44cc" formatted="false">Subtitle</string>
     <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Extra text on the card. Its position depends on the card shape.</string>
     <string name="inline_card_shape_sdk">Card shape</string>
-    <string name="inline_card_shape_help_sdk">The shape applies only to the card in Brief. Essentials may widen a single square card. To change the layout for all cards from this add-on, go to Island → Brief → Sections → Edit in Essentials.</string>
+    <string name="inline_card_shape_help_sdk">Choose a shape for this card in Brief. Use a different ID for each card. Choosing a shape in Essentials → Island → Brief → Sections → Edit applies it to all cards from this add-on.</string>
     <string name="inline_draw_card_content">Custom card content</string>
     <string name="inline_draw_card_content_help">Show a custom title, description, image or progress bar on the card, even when its page is off. Essentials must support card shapes.</string>
     <string name="inline_provider_card_preview_sdk">Custom card preview</string>
@@ -467,7 +480,7 @@
     <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">This will discard the values entered in the builder.</string>
     <string name="inline_clear_7c4091b8" formatted="false">Clear</string>
     <string name="inline_what_would_you_like_to_creat_0fafd524" formatted="false">What would you like to create?</string>
-    <string name="inline_fields_accept_tasker_variabl_9c6e5bab" formatted="false">Fields accept Tasker variables such as %BATT.</string>
+    <string name="inline_fields_accept_tasker_variabl_9c6e5bab" formatted="false">Enter a variable name starting with %, such as %BATT for the battery level. For your own variables, use Variable Set in Tasker before the plugin action.</string>
     <string name="inline_start_with_a_template_db97a523" formatted="false">Start with a template</string>
     <string name="inline_more_ways_to_start_025aa8ea" formatted="false">More ways to start</string>
     <string name="inline_library_7fbb546c" formatted="false">Library</string>
@@ -576,7 +589,7 @@
     <string name="inline_hide_action_options_190deb30" formatted="false">Hide action options</string>
     <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">All actions and order</string>
     <string name="inline_actions_in_execution_order_ebbdeaae" formatted="false">Actions in execution order</string>
-    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">Join actions with +. Example  callback+expand:timer</string>
+    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">Join actions with +. You can also enter %actions and set it to callback in Tasker to send an event.</string>
     <string name="inline_buttons_up_to_4_05d1d25c" formatted="false">Buttons (up to 4)</string>
     <string name="inline_add_buttons_to_the_view_each_15ca830d" formatted="false">The Tasker plugin receives a button event with %ti_id and %ti_value, even if the button has no extra action.</string>
     <string name="inline_button_label_e19d60a5" formatted="false">Button label</string>
@@ -756,7 +769,7 @@
     <string name="template_laundry_json" formatted="false">{\"kind\":\"brief\",\"key\":\"laundry_done\",\"title\":\"Laundry is done\",\"subtitle\":\"Ready to hang\",\"emoji\":\"🧺\",\"shape\":\"wide\",\"exp_buttons\":[{\"label\":\"Done\",\"id\":\"done\",\"actions\":\"remove\"}]}</string>
     <string name="review_audio_unavailable">To try this attachment, connect to a version of Essentials that supports audio attachments.</string>
     <string name="export_preview_tasker_values">Tasker fills in variables when the task runs. Set your own variables before the add-on action.</string>
-    <string name="brief_shape_pair_hint">Essentials stretches a lone square card. Add a second square card with a different ID. If they still appear wide, choose the square icon for this add-on in Essentials → Island → Brief → Sections → Edit.</string>
+    <string name="brief_shape_pair_hint">To mix square and wide cards, give each card a different ID and choose its shape here. A shape set for this add-on in Essentials overrides individual choices.</string>
     <string name="review_sample_value">Example</string>
     <string name="review_sample_warning">This preview uses sample data. To see the real values, run the task in Tasker.</string>
     <string name="review_send_literal">Send anyway</string>
@@ -811,7 +824,7 @@
     <string name="image_size_confirm">This image is too large for Tasker. Save the rest without it, or go back and use a smaller image.</string>
     <string name="image_size_save_without">Save without image</string>
     <string name="image_size_omitted">Image skipped because it was too large.</string>
-    <string name="image_size_variable_help">If this image comes from a Tasker variable, resize or compress it in Tasker before running this action.</string>
+    <string name="image_size_variable_help" formatted="false">For images, use a variable such as %image containing Base64 data. Resize or compress the image before encoding it in Tasker.</string>
     <string name="tasker_size_title">Configuration too large</string>
     <string name="tasker_size_reduce">There is too much data to send to Tasker. Use smaller or fewer images and try again.</string>
     <string name="line_hint_disabled">The line is off. Enable it before asking to show it after sending.</string>
@@ -847,6 +860,6 @@
     <string name="symbol_source_emoji">Emoji</string>
     <string name="symbol_source_image">Image</string>
     <string name="symbol_image_value">Base64 image or variable</string>
-    <string name="symbol_image_help">Paste a Base64-encoded image or enter a Tasker variable that contains it.</string>
+    <string name="symbol_image_help" formatted="false">Paste a Base64 image or enter a variable such as %icon. In Tasker, set it to the Base64 data.</string>
     <string name="symbol_image_invalid">Couldn’t read this image. Check the Base64 or enter a Tasker variable.</string>
 </resources>

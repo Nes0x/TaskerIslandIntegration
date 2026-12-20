@@ -48,13 +48,23 @@ legacy global broadcast, so any app can also read authentic callback extras incl
 
 Essentials draws the card row by default. `shape`, `draws_content` and `card_tap` require the
 host's `supportsCardShapes` capability. Older hosts safely receive the original wide template
-and retain the existing page-open behavior. On a compatible host, the shape can still be overridden by Essentials'
-Brief layout. A lone square is widened when nothing else can share its row. If the add-on
-draws the card, it uses the host's requested dimensions and shape, even if they differ
-from the exported preference. The editor preview shows the chosen shape, not the live layout.
-To verify on a device, send two Brief cards with different keys and `shape: square`.
-If both are wide, open **Island → Brief → Sections → Edit** in Essentials and check the shape
-next to **Tasker Island Integration**. That setting applies to all cards from the add-on.
+and retain the existing page-open behavior. If the add-on draws the card, it uses the host's
+requested dimensions and shape. The editor preview shows the chosen shape. Essentials controls
+the final layout.
+
+To mix shapes, give each card a different key. Two cards with the same key update the same
+entry, including when both omit the key and use `default`. For example, send these two actions.
+
+```text
+json:{"kind":"brief","key":"battery","title":"%BATT%","shape":"square"}
+json:{"kind":"brief","key":"plan","title":"Plan","shape":"wide"}
+```
+
+If both appear with the same shape, check **Island → Brief → Sections → Edit** in Essentials.
+Choosing a shape for **Tasker Island Integration** there overrides all its cards. The add-on
+cannot clear that preference. The host at the pinned revision offers only wide and square in
+this picker, with no option to restore individual shapes after choosing an override.
+
 For a single card, open its page separately to verify that the page size is unchanged.
 The provider draws controls after the page opens, so automatic collapse can briefly animate.
 Updating content does not count as another tap. Recreating the page can repeat tap and shown
@@ -397,8 +407,21 @@ attach the current token automatically.
   actual host. Audio tests require advertised support. A switch has no expanded view.
 
 Use **⋮** beside a switch for explicit values, defaults and variables. Partial updates show **Keep current** for omitted flags. Use the % chip for variables in choice fields. Type variables directly into text and numeric
-fields. A variable defers validation until execution in new plugin actions. A variable representing
-an entire list must resolve to valid JSON. Existing actions retain their original bundle encoding.
+fields. In Tasker, put **Variable Set** before the plugin action. Enter the variable name in
+**Name** and the value in **To**. Use that same name in the editor. For choices, use the
+literal value shown alongside the translated label. Leave out the label and quotation marks.
+
+| Field | Name in both editors | Example value in Tasker |
+|---|---|---|
+| Card shape | `%shape` | `square` or `wide` |
+| Switch | `%enabled` | `true` or `false` |
+| Icon tint | `%tint` | `accent`, `alert` or `none` |
+| Progress | `%progress` | `75` |
+| Button actions | `%actions` | `callback` |
+| Information rows | `%rows` | `[{"label":"A","value":"1"}]` |
+
+New plugin actions validate variables at execution. A variable representing a list can hold
+the entire JSON array shown under the field. Existing actions retain their original bundle encoding.
 
 ```text
 json:{"key":"job","text":"%BATT%","expanded":true,"exp_progress":"%progress","exp_body":"%text","expanded_timeout_s":0}

@@ -238,6 +238,7 @@ private fun SymbolCatalogDialog(
                         if (source == CustomSymbolSource.TEXT) {
                             OutlinedTextField(
                                 custom, { custom = it }, label = { Text(stringResource(R.string.symbol_custom_value)) },
+                                supportingText = { Text(stringResource(R.string.variable_emoji_hint)) },
                                 singleLine = true, modifier = Modifier.fillMaxWidth(),
                             )
                             Button(onClick = { onChoose(custom, "") }, enabled = custom.isNotBlank()) {

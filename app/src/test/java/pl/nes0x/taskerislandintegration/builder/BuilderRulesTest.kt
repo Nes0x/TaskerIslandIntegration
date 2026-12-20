@@ -12,6 +12,20 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class BuilderRulesTest {
     private val context get() = RuntimeEnvironment.getApplication()
+    @Test fun everyListVariableExamplePassesRuntimeValidation() {
+        for (key in BuilderJson.lists) {
+            val mode = if (key == "entries") "action" else "item"
+            val raw = when (key) {
+                "entries" -> mapOf("action" to "batch")
+                "compact_cells" -> emptyMap()
+                else -> mapOf("expanded" to "true")
+            } + (key to listVariableExample(key))
+            val rules = BuilderRules(mode, raw)
+            assertTrue(key, key in rules.payload())
+            assertEquals(key, emptyList<String>(), rules.errors(context, runtime = true))
+        }
+    }
+
     @Test fun guideDistinguishesAllowedLineFromAutomaticOrBlockedDisplay() {
         assertEquals(R.string.line_hint_enable_after_send, afterSendLineHint(mapOf("line_visible" to "true")))
         assertEquals(R.string.line_hint_disabled, afterSendLineHint(mapOf("line_visible" to "false", "peek" to "true")))

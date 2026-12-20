@@ -171,6 +171,30 @@ class BuilderUiTest {
         ui.onNodeWithText("Preview of the selected shape").assertExists()
     }
 
+    @Test fun shapeVariableExplainsValuesAsSoonAsPercentIsSelected() {
+        ui.onNodeWithText("Options").performClick()
+        click("Brief card")
+        click("Brief card appearance")
+        ui.onNodeWithContentDescription("Tasker variable").performScrollTo().performClick()
+        val hint = ui.onNodeWithText("wide (Wide), square (Square)", substring = true)
+        hint.performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("Tasker variable").performTextReplacement("%card_shape")
+        hint.assertExists()
+        click("Square")
+        hint.assertDoesNotExist()
+        ui.onNodeWithText("Square").assertIsSelected()
+    }
+
+    @Test fun variableOnlyShowsValidTargetsForCollapse() {
+        click("More ways to start")
+        click("Import JSON")
+        ui.onNodeWithText("JSON / json:").performTextReplacement("""{"action":"collapse","kind":"%target"}""")
+        ui.onNodeWithText("Import").performClick()
+        ui.onNodeWithText("item (Pill), brief (Brief card)", substring = true).assertExists()
+        ui.onNodeWithText("option (", substring = true).assertDoesNotExist()
+        ui.onNodeWithText("attach (", substring = true).assertDoesNotExist()
+    }
+
     @Test fun squarePreviewExplainsTaskerVariablesAndHostLayout() {
         click("Start with a template")
         click("Square battery card")
@@ -365,6 +389,7 @@ class BuilderUiTest {
         ui.onNodeWithText("Buttons").assertDoesNotExist()
         ui.onNodeWithContentDescription(ui.activity.getString(R.string.more_for, pageLabel)).performClick()
         ui.onNodeWithText("Tasker variable").performClick()
+        ui.onNodeWithText("true (Yes), false (No)", substring = true).assertExists()
         ui.onNodeWithText("Tasker variable").performTextReplacement("%showpage")
         click("Page shown when opening the card")
         ui.onNodeWithText("Buttons").assertExists()

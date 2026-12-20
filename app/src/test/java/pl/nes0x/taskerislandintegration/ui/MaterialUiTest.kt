@@ -176,6 +176,22 @@ class MaterialUiTest {
     }
 
     @Test
+    @Config(qualifiers = "pl-w320dp-h640dp-night")
+    fun polishShapeHintKeepsTaskerValuesAndExplainsTheirMeaning() {
+        composeRule.onNodeWithText("Otwórz kreator").performClick()
+        composeRule.onNodeWithText("Więcej sposobów rozpoczęcia").performScrollTo().performClick()
+        composeRule.onNodeWithText("Importuj JSON").performScrollTo().performClick()
+        composeRule.onNodeWithText("JSON / json:").performTextReplacement("""{"kind":"brief","shape":"%forma"}""")
+        composeRule.onNodeWithText("Importuj").performClick()
+        composeRule.onNodeWithText("Opcje").performClick()
+        composeRule.onNodeWithText("Karta Brief").performScrollTo().performClick()
+        composeRule.onNodeWithText("Wygląd karty Brief").performScrollTo().performClick()
+        composeRule.onNodeWithText("wide (Szeroka), square (Kwadratowa)", substring = true)
+            .performScrollTo().assertIsDisplayed()
+        composeRule.onNode(hasText("%forma") and hasSetTextAction()).assertExists()
+    }
+
+    @Test
     fun briefTemplateFlowsFromBasicsToOptionsAndExport() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
         composeRule.onNodeWithText("Zacznij od szablonu").performScrollTo().performClick()
