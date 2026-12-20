@@ -4,7 +4,7 @@
 
 Pokaż poziom baterii obok aparatu albo dodaj kartę z przyciskami, które uruchomią zadania w Taskerze. Tasker decyduje, co pokazać, a Essentials wyświetla to na wyspie.
 
-[Strona projektu i przykłady](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=pl#demo)
+[Strona projektu i przykłady](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=pl)
 
 ## Aktualizacja z wersji starszej niż 1.4.1
 
