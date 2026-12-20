@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -13,6 +14,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.rememberScrollState
@@ -20,12 +23,17 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sameerasw.island.sdk.HostGrantStore
@@ -80,7 +88,6 @@ private fun ApplicationScreen(
     onThemeChange: (AppTheme) -> Unit, onPaletteChange: (AppPalette) -> Unit, onCustomColorChange: (String) -> Unit,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(if (openIntegration) 2 else 0) }
-    val destinations = listOf(R.string.main_tab_island, R.string.main_tab_builder, R.string.main_tab_settings)
     BackHandler(enabled = tab == 1 && builder.step == 0) { tab = 0 }
     Scaffold(
         topBar = {
@@ -89,16 +96,7 @@ private fun ApplicationScreen(
             )
         },
         bottomBar = {
-            if (tab != 1) NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
-                destinations.forEachIndexed { index, label ->
-                    NavigationBarItem(
-                        selected = tab == index,
-                        onClick = { tab = index },
-                        icon = { DestinationIcon(index) },
-                        label = { Text(stringResource(label)) },
-                    )
-                }
-            }
+            if (tab != 1) FloatingAppNavigation(selected = tab, onSelect = { tab = it })
         },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
@@ -111,6 +109,60 @@ private fun ApplicationScreen(
                     Box(Modifier.weight(1f)) { BuilderScreen(builder) }
                 }
                 2 -> SettingsScreen(theme, palette, customColor, openIntegration, onThemeChange, onPaletteChange, onCustomColorChange)
+            }
+        }
+    }
+}
+
+@Composable
+private fun FloatingAppNavigation(selected: Int, onSelect: (Int) -> Unit) {
+    val destinations = listOf(R.string.main_tab_island, R.string.main_tab_builder, R.string.main_tab_settings)
+    val colors = MaterialTheme.colorScheme
+    Box(
+        modifier = Modifier.fillMaxWidth()
+            .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout)
+                .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
+            .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Surface(
+            modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth().testTag("main_navigation"),
+            shape = CircleShape,
+            color = colors.surfaceContainerHigh,
+            border = BorderStroke(1.dp, colors.outlineVariant),
+            shadowElevation = 4.dp,
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().selectableGroup().padding(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                destinations.forEachIndexed { index, label ->
+                    val active = selected == index
+                    val textColor = if (active) colors.onSecondaryContainer else colors.onSurfaceVariant
+                    Column(
+                        modifier = Modifier.weight(1f)
+                            .heightIn(min = 52.dp)
+                            .clip(CircleShape)
+                            .background(if (active) colors.secondaryContainer else Color.Transparent)
+                            .selectable(selected = active, onClick = { onSelect(index) }, role = Role.Tab)
+                            .padding(horizontal = 4.dp, vertical = 6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        CompositionLocalProvider(LocalContentColor provides textColor) {
+                            DestinationIcon(index)
+                            Text(
+                                stringResource(label),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = textColor,
+                                textAlign = TextAlign.Center,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                }
             }
         }
     }
