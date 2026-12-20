@@ -134,6 +134,10 @@ internal fun VisibilityHelp(kind: String, entry: IslandConfiguration) {
             } else {
                 Text(placementHint(context, kind, entry))
             }
+            if (kind == "item" && !entry.isDisabled("line_visible") && entry.hasLineContent()) {
+                Text(context.getString(if (entry.booleanValue("peek") && !entry.booleanValue("expand"))
+                    R.string.help_peek else R.string.line_hint_enable_after_send), style = MaterialTheme.typography.bodySmall)
+            }
             if (kind == "brief" && !entry.hasBriefPage()) {
                 Text(context.getString(R.string.help_page), style = MaterialTheme.typography.bodySmall)
             }

@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -15,11 +16,16 @@ import com.sameerasw.island.sdk.IslandCardShape
 import androidx.compose.ui.unit.dp
 
 @Composable
-private fun PreviewIcon(configuration: IslandConfiguration, prefix: String = "") {
+private fun PreviewIcon(configuration: IslandConfiguration, prefix: String = "", tone: String? = "none") {
     val encoded = configuration.stringValue(prefix + "icon_b64")
-    val image = remember(encoded) { decodeEmbeddedImage(encoded, 64)?.asImageBitmap() }
-    if (image != null) Image(image, null, Modifier.size(24.dp))
-    else if (configuration.stringValue(prefix + "emoji").isNotEmpty()) Text(configuration.stringValue(prefix + "emoji"))
+    val emoji = configuration.stringValue(prefix + "emoji")
+    val image = remember(encoded, emoji) { HostPayloadFactory.iconBitmap(emoji, encoded)?.asImageBitmap() }
+    val tint = when (tone?.lowercase()) {
+        "none" -> null
+        "alert" -> MaterialTheme.colorScheme.error
+        else -> IslandBridge.previewHostInfo?.let { Color(it.accent) } ?: MaterialTheme.colorScheme.primary
+    }
+    if (image != null) Image(image, null, Modifier.size(24.dp), colorFilter = tint?.let { ColorFilter.tint(it) })
 }
 
 @Composable
@@ -45,11 +51,15 @@ internal fun ComponentPreview(
                             Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 val cells = configuration.compactCellConfigurations()
                                 if (cells == null) {
-                                    PreviewIcon(configuration)
+                                    PreviewIcon(configuration, tone = configuration["icon_tone"] ?: "none")
                                     Text(listOf(configuration.stringValue("text"), configuration.stringValue("text2")).filter { it.isNotBlank() }.joinToString(" ").ifBlank {
                                         if (configuration.stringValue("emoji").isBlank() && configuration.stringValue("icon_b64").isBlank()) "•" else ""
                                     })
-                                } else cells.forEach { PreviewIcon(it); Text(it.stringValue("text")) }
+                                } else cells.forEach { cell ->
+                                    val text = cell.stringValue("text")
+                                    PreviewIcon(cell, tone = cell["tone"] ?: configuration["tone"] ?: if (text.isBlank()) "none" else "accent")
+                                    Text(text)
+                                }
                             }
                         }
                     }
@@ -62,12 +72,21 @@ internal fun ComponentPreview(
                     }
                     val distinctLineText = lineStart.isNotBlank() && lineStart != configuration.stringValue("text") ||
                         lineEnd.isNotBlank()
-                    if (!configuration.isDisabled("line_visible") && (!showPill || distinctLineText || distinctLineIcon)) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                            if (distinctLineIcon || explicitLineIcon && !showPill) PreviewIcon(configuration, "line_")
-                            else if (!showPill) PreviewIcon(configuration)
-                            if (lineStart.isNotBlank()) Text(lineStart, Modifier.weight(1f))
-                            if (lineEnd.isNotBlank()) Text(lineEnd)
+                    val requestsLine = configuration.booleanValue("peek") && !configuration.booleanValue("expand")
+                    if (!configuration.isDisabled("line_visible") && configuration.hasLineContent() &&
+                        (requestsLine || !showPill || distinctLineText || distinctLineIcon)
+                    ) {
+                        Text(stringResource(R.string.line_preview_label), style = MaterialTheme.typography.labelSmall)
+                        Surface(shape = MaterialTheme.shapes.extraLarge, color = Color.Black, contentColor = Color.White) {
+                            Row(
+                                Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                PreviewIcon(configuration, if (explicitLineIcon) "line_" else "", configuration["line_tone"] ?: configuration["tone"])
+                                if (lineStart.isNotBlank()) Text(lineStart, Modifier.weight(1f, fill = false))
+                                if (lineEnd.isNotBlank()) Text(lineEnd)
+                            }
                         }
                     }
                 }
@@ -110,10 +129,10 @@ internal fun BriefCardPreview(configuration: IslandConfiguration) {
                 verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                PreviewIcon(configuration)
+                PreviewIcon(configuration, tone = configuration["tone"])
                 BriefPreviewText(title, configuration.stringValue("subtitle"))
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    PreviewIcon(configuration, "trailing_")
+                    PreviewIcon(configuration, "trailing_", configuration["trailing_tone"])
                     Text(configuration.stringValue("trailing_text"), style = MaterialTheme.typography.labelSmall)
                 }
             }
@@ -123,9 +142,9 @@ internal fun BriefCardPreview(configuration: IslandConfiguration) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                PreviewIcon(configuration)
+                PreviewIcon(configuration, tone = configuration["tone"])
                 Column(Modifier.weight(1f)) { BriefPreviewText(title, configuration.stringValue("subtitle")) }
-                PreviewIcon(configuration, "trailing_")
+                PreviewIcon(configuration, "trailing_", configuration["trailing_tone"])
                 Text(configuration.stringValue("trailing_text"), style = MaterialTheme.typography.labelSmall)
             }
         }

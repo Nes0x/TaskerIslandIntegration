@@ -12,6 +12,48 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class BuilderRulesTest {
     private val context get() = RuntimeEnvironment.getApplication()
+    @Test fun guideDistinguishesAllowedLineFromAutomaticOrBlockedDisplay() {
+        assertEquals(R.string.line_hint_enable_after_send, afterSendLineHint(mapOf("line_visible" to "true")))
+        assertEquals(R.string.line_hint_disabled, afterSendLineHint(mapOf("line_visible" to "false", "peek" to "true")))
+        assertEquals(R.string.warn_expand_priority, afterSendLineHint(mapOf("expanded" to "true", "expand" to "true", "peek" to "true")))
+        assertEquals(R.string.builder_hint_tasker_value, afterSendLineHint(mapOf("line_visible" to "%enable_line", "peek" to "true")))
+        assertEquals(R.string.line_hint_add_content, afterSendLineHint(mapOf("peek" to "true")))
+        assertEquals(R.string.line_hint_host_controls, afterSendLineHint(mapOf("peek" to "true", "text" to "%status")))
+    }
+
+    @Test fun guideReportsConfiguredContentThatAVisibilitySwitchHides() {
+        assertEquals(R.string.warn_both_hidden, visibilityConflict("item", mapOf("compact_visible" to "false", "line_visible" to "false")))
+        assertEquals(R.string.warn_expanded, visibilityConflict("item", mapOf("expanded" to "false", "exp_body" to "Hello")))
+        assertEquals(R.string.warn_page, visibilityConflict("brief", mapOf("page" to "false", "exp_title" to "Hello")))
+        assertNull(visibilityConflict("brief", mapOf("page" to "%show_page", "exp_title" to "Hello")))
+        assertNull(visibilityConflict("brief", mapOf("page" to "false")))
+    }
+
+    @Test fun guidePointsToTheControlForAnExpiryActionWithoutATimer() {
+        val fields = mapOf("on_expire" to "callback", "expire_s" to "0")
+        assertEquals(listOf(R.string.warn_expire), groupConflicts(R.string.inline_gestures_fb680a14, fields, BuilderRules("item", fields)))
+        val dynamic = fields + ("expire_s" to "%duration")
+        assertTrue(groupConflicts(R.string.inline_gestures_fb680a14, dynamic, BuilderRules("item", dynamic)).isEmpty())
+    }
+
+    @Test fun unavailablePillTextTintsStayInSavedDataButNotInTheForm() {
+        val rules = BuilderRules("item", mapOf("text" to "One", "text2" to "Two", "text_tone" to "alert", "text2_tone" to "none"))
+        assertFalse(rules.visibleInForm("text_tone"))
+        assertFalse(rules.visibleInForm("text2_tone"))
+        assertEquals("alert", rules.payload()["text_tone"])
+        assertEquals("none", rules.payload()["text2_tone"])
+    }
+
+    @Test fun displayRequestsDetectMissingItemsAndDisabledViewsBeforeSending() {
+        val peek = IslandCommand.parse(context, mapOf("action" to "peek"))
+        assertEquals(Delivery.MISSING, peek.displayRequestIssue(null))
+        assertEquals(Delivery.NO_LINE, peek.displayRequestIssue(mapOf("line_visible" to "false")))
+        assertNull(peek.displayRequestIssue(mapOf("text" to "Hello")))
+        val expand = IslandCommand.parse(context, mapOf("action" to "expand"))
+        assertEquals(Delivery.NO_VIEW, expand.displayRequestIssue(mapOf("expanded" to "false")))
+        assertNull(expand.displayRequestIssue(mapOf("expanded" to "true")))
+    }
+
     @Test fun allFieldsRespectTypeAndAvailability() {
         val fields = GROUPS.flatMap { it.fields }.map { it.key }.distinct()
         for ((mode, _) in MODES) {

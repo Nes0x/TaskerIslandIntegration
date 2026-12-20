@@ -145,9 +145,9 @@
     <string name="builder_choice_default">Domyślnie</string>
     <string name="builder_choice_yes">Tak</string>
     <string name="builder_choice_no">Nie</string>
-    <string name="builder_choice_accent">Akcent</string>
-    <string name="builder_choice_warning">Ostrzeżenie</string>
-    <string name="builder_choice_original_colors">Bez zmiany koloru</string>
+    <string name="builder_choice_accent">Akcent wyspy</string>
+    <string name="builder_choice_warning">Kolor ostrzeżenia</string>
+    <string name="builder_choice_original_colors">Oryginalny kolor</string>
     <string name="builder_choice_dynamic">Dynamiczna</string>
     <string name="builder_choice_pinned">Przypięta</string>
     <string name="preview_approximate">Podgląd orientacyjny</string>
@@ -248,8 +248,8 @@
     <string name="inline_short_information_next_to_th_e7c1793d" formatted="false">Tekst obok aparatu, np. 85% albo zmienna %BATT z Taskera. Ikona zajmuje jedno z dwóch miejsc w pigułce.</string>
     <string name="inline_second_text_d894398a" formatted="false">Drugi tekst</string>
     <string name="inline_additional_pill_text_up_to_3_a2f9b007" formatted="false">Dodatkowy tekst pigułki. Jest dostępny, gdy ikona i pierwszy tekst nie zajmują obu komórek.</string>
-    <string name="inline_default_icon_tint_ae20abe1" formatted="false">Kolor ikon</string>
-    <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">Ustaw kolor ikon. Możesz go zmienić osobno dla ikony pigułki, linii i własnych komórek.</string>
+    <string name="inline_default_icon_tint_ae20abe1" formatted="false">Domyślny kolor ikon</string>
+    <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">Kolor ikon linii i własnego układu, jeśli nie ustawisz ich osobno. Zwykła ikona pigułki ma osobne ustawienie.</string>
     <string name="inline_first_text_tint_3709e10c" formatted="false">Kolor pierwszego tekstu</string>
     <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">Ustawienie dla zgodnych wersji Essentials. Obecna wersja wyświetla tekst w kolorze swojego motywu, więc ta opcja może nie zmienić wyglądu.</string>
     <string name="inline_second_text_tint_a463a002" formatted="false">Kolor drugiego tekstu</string>
@@ -275,8 +275,8 @@
     <string name="inline_custom_pill_cells_fb2ed2ab" formatted="false">Zawartość pigułki</string>
     <string name="inline_create_one_or_two_cells_each_1c541ee6" formatted="false">Dodaj jedno lub dwa pola. W każdym może być tekst i ikona. Własny układ zastąpi zwykłą ikonę i tekst pigułki.</string>
     <string name="inline_line_and_actions_after_sendi_9e9c5b1f" formatted="false">Linia i automatyczne wyświetlanie</string>
-    <string name="inline_show_line_475147c5" formatted="false">Pokaż linię</string>
-    <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">Linia to krótki, szerszy pasek z informacją przy kamerze. Wyłączenie ukrywa własną treść linii i blokuje jej automatyczne wyświetlenie.</string>
+    <string name="inline_show_line_475147c5" formatted="false">Zezwól na linię</string>
+    <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">Linia to krótki, szerszy podgląd obok aparatu. Zezwolenie na linię nie pokazuje jej automatycznie.</string>
     <string name="inline_line_icon_tint_f7744260" formatted="false">Kolor ikony linii</string>
     <string name="inline_change_the_icon_tint_in_the_fa6812a9" formatted="false">Zmień kolor ikony na szerszym pasku. Bez własnego ustawienia używany jest domyślny kolor ikon.</string>
     <string name="inline_line_emoji_abc35213">Ikona linii</string>
@@ -559,7 +559,7 @@
     <string name="inline_republishes_saved_entries_an_bc97789e" formatted="false">Wysyła ponownie wszystkie zapisane elementy i przełączniki do Essentials.</string>
     <string name="inline_saves_and_publishes_the_conf_739999be" formatted="false">Zapisuje i wysyła wszystkie elementy razem.</string>
     <string name="inline_opens_tasker_island_integrat_75b91046" formatted="false">Otwiera Tasker Island Integration po włączeniu zezwolenia w Ustawieniach.</string>
-    <string name="inline_uses_the_island_accent_color_55bde464" formatted="false">Akcent używa koloru elementu lub motywu wyspy.</string>
+    <string name="inline_uses_the_island_accent_color_55bde464" formatted="false">Akcent wyspy pochodzi z Essentials. Przy automatycznych kolorach może zmieniać się razem z okładką albumu.</string>
     <string name="inline_uses_the_essentials_warning_bf001eab" formatted="false">Ostrzeżenie używa koloru alarmu z Essentials.</string>
     <string name="inline_keeps_the_original_icon_colo_50030151" formatted="false">Oryginalne kolory zachowują wygląd ikony.</string>
     <string name="inline_show_page_e4d3a604" formatted="false">Pokaż stronę</string>
@@ -636,7 +636,7 @@
     <string name="delivery_wrong_type">To polecenie nie działa dla tego rodzaju. Wybierz pigułkę.</string>
     <string name="delivery_brief_inactive">Ta strona Brief nie jest otwarta. Otwórz kartę i spróbuj ponownie.</string>
     <string name="delivery_missing">Nie ma takiej pigułki. Sprawdź identyfikator lub najpierw ją zapisz.</string>
-    <string name="delivery_no_line">Linia jest wyłączona. W opcjach pigułki włącz „Pokaż linię”.</string>
+    <string name="delivery_no_line">Linia jest wyłączona. W opcjach pigułki włącz „Zezwól na linię”.</string>
     <string name="delivery_no_view">Ta pigułka nie ma czego rozwinąć. W opcjach włącz widok rozwinięty i dodaj treść.</string>
     <string name="delivery_saved">Zapisano w aplikacji.</string>
     <string name="delivery_no_match">Nie znaleziono elementu do usunięcia.</string>
@@ -684,7 +684,7 @@
     <string name="help_no_effect">Brak efektu?</string>
     <string name="help_open">Sprawdź w Essentials zgodę na otwieranie aplikacji z Wyspy.</string>
     <string name="help_expand">Odczekaj 30 s i sprawdź zgodę na własne widoki w Essentials.</string>
-    <string name="help_peek">Odczekaj 10 s i sprawdź widoczność integracji w Essentials.</string>
+    <string name="help_peek">Nadal nie widać linii? Zamknij otwarty panel wyspy. W Essentials wyszukaj „Podgląd w jednym wierszu” i sprawdź sposób wyświetlania Tasker Island Integration. Odczekaj 10 sekund przed ponowną próbą.</string>
     <string name="review_save">Zapisz w aplikacji</string>
     <string name="review_send">Wyślij polecenie</string>
     <string name="warn_both_hidden">Pigułka i linia są ukryte. Włącz przynajmniej jedną z nich w opcjach.</string>
@@ -696,7 +696,7 @@
     <string name="warn_timer">Czas 0 wyłącza odliczanie. Wpisz liczbę sekund, aby uruchomić akcję po czasie.</string>
     <string name="warn_swipe">Włącz „Zamykanie gestem”, żeby ta akcja mogła się wykonać.</string>
     <string name="warn_long_press">Akcja przytrzymania ustawiona w Essentials ma pierwszeństwo.</string>
-    <string name="warn_tone">Essentials może użyć własnego koloru tekstu pigułki.</string>
+    <string name="warn_tone">O kolorze tekstu pigułki decyduje Essentials. Nie używa kolorów tekstu ustawionych w dodatku.</string>
     <string name="warn_page">Strona karty jest wyłączona. Włącz ją, aby użyć przycisków, treści i akcji dotknięcia.</string>
     <string name="warn_emoji">Obraz zastąpi emoji. Usuń obraz, aby użyć emoji.</string>
     <string name="warn_expire">Ustaw czas usunięcia. Bez niego ta akcja się nie uruchomi.</string>
@@ -804,4 +804,14 @@
     <string name="image_size_variable_help">Jeśli obraz pochodzi ze zmiennej Taskera, zmniejsz go lub skompresuj w Taskerze przed uruchomieniem akcji.</string>
     <string name="tasker_size_title">Konfiguracja jest za duża</string>
     <string name="tasker_size_reduce">Za dużo danych do przesłania do Taskera. Użyj mniejszych obrazów lub zmniejsz ich liczbę i spróbuj ponownie.</string>
+    <string name="line_hint_disabled">Linia jest wyłączona. Zezwól na nią, żeby móc pokazać ją po wysłaniu.</string>
+    <string name="builder_hint_tasker_value">Tasker uzupełni tę wartość przy uruchomieniu zadania. Podgląd nie korzysta z prawdziwych danych.</string>
+    <string name="line_hint_enable_after_send">Samo zezwolenie nie pokazuje linii. Włącz „Pokaż linię po wysłaniu” i wyślij element.</string>
+    <string name="line_hint_add_content">Linia nie ma treści. Dodaj tekst linii, tekst pigułki albo ikonę.</string>
+    <string name="line_hint_host_controls">Po wysłaniu dodatek poprosi o pokazanie linii. To Essentials decyduje, czy może ją teraz pokazać.</string>
+    <string name="line_preview_label">Podgląd linii</string>
+    <string name="pill_text_colors_from_essentials">Kolor tekstu ustala Essentials. Poniższe opcje zmieniają ikony, nie tekst ani tło.</string>
+    <string name="tone_follows_essentials">Ikona przejmuje aktualny kolor wyspy. Może się zmieniać razem z muzyką.</string>
+    <string name="export_save_does_not_run">Zapisujesz tylko ustawienia akcji. Uruchom zadanie w Taskerze, żeby wysłać element.</string>
+    <string name="export_copy_does_not_send">Kopiowanie niczego nie wysyła. Aby od razu wypróbować element, wybierz „Sprawdź przed dodaniem”.</string>
 </resources>

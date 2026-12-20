@@ -46,7 +46,9 @@ internal val symbolFields = mapOf(
     "exp_emoji" to "exp_icon_b64",
 )
 
-internal fun BuilderRules.visibleInForm(key: String) = key != "exp_icon_b64" &&
+// Essentials consumes the icon tint but not the text tint. Preserve imported wire fields.
+internal val essentialsTextTintFields = setOf("text_tone", "text2_tone")
+internal fun BuilderRules.visibleInForm(key: String) = key != "exp_icon_b64" && key !in essentialsTextTintFields &&
     (active(key) || symbolFields[key]?.let(::active) == true)
 
 private enum class SymbolTab { MATERIAL, CUSTOM }

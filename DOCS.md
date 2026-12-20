@@ -96,7 +96,7 @@ In an update or a batch, `expanded:false` on a pill and `page:false` on a Brief 
 clear the corresponding view fields, including fields sent in that same update.
 The builder checks the 64-row limit for both arrays and shorthand. Existing profiles with
 longer shorthand lists still display the first 64 rows.
-A hidden line skips automatic `peek` even if `line_visible:false` came from an earlier update.
+A hidden line skips automatic `peek` even if `line_visible:false` came from an earlier update. Allowing a line only makes it available: turn on **Show line after sending** (or run `peek`) to request it. Essentials decides whether to render the line, based on its presentation settings and whether another view is already open. The add-on can confirm it sent the request, not that it appeared on screen.
 
 ## Tasker commands
 
@@ -336,7 +336,7 @@ or a home automation; its Done button removes the card.
 
 Use **Settings → Appearance** to change the add-on's palette. The theme can follow system colors on supported Android versions or use a preset or custom color. It does not change Essentials' theme.
 
-For fields that accept a color, such as expanded text, accent or background, choose from the palette, enter HEX or use a Tasker variable. When the task runs, the variable must resolve to a valid value for that field. For SDK icon tint options, **Accent** instead follows the active Essentials theme, **Warning** uses its alert color and **Original colors** keeps the icon's original color. Those tint options do not accept arbitrary HEX colors.
+For fields that accept a color, such as expanded text, accent or background, choose from the palette, enter HEX or use a Tasker variable. When the task runs, the variable must resolve to a valid value for that field. For icon tint options, **Island accent** follows the current Essentials Island color. With automatic icon colors, Essentials can pick a color from the album art while music plays. **Alert color** uses the Essentials warning color. **Original icon color** leaves the bitmap or emoji alone. These options only affect the icon, not the pill or line background. They do not accept HEX. Essentials chooses pill and line text colors; the saved text-tint fields remain valid in JSON but the current host does not render them.
 
 ### Sample Tasker profiles
 
