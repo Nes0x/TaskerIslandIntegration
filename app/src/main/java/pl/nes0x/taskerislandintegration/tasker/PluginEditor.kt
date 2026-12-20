@@ -19,6 +19,8 @@ import androidx.compose.ui.unit.dp
 
 abstract class PluginEditor internal constructor(private val block: TaskerBlock) : ComponentActivity() {
     private val draft by viewModels<BuilderViewModel>()
+    private var saveNotice by mutableStateOf<Int?>(null)
+    private var saveWithoutImages by mutableStateOf<IslandConfiguration?>(null)
 
     override fun onResume() {
         super.onResume()
@@ -56,6 +58,27 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
                     } else {
                         PluginForm(block, state, ::save)
                     }
+                    val notice = saveNotice
+                    if (notice != null) {
+                        val cleaned = saveWithoutImages
+                        AlertDialog(
+                            onDismissRequest = ::dismissSaveNotice,
+                            title = { Text(stringResource(if (cleaned == null) R.string.tasker_size_title else R.string.image_size_title)) },
+                            text = { Text(stringResource(notice)) },
+                            confirmButton = {
+                                if (cleaned != null) Button(onClick = { dismissSaveNotice(); finishSave(cleaned) }) {
+                                    Text(stringResource(R.string.image_size_save_without))
+                                } else TextButton(onClick = ::dismissSaveNotice) {
+                                    Text(stringResource(R.string.inline_close_573daf18))
+                                }
+                            },
+                            dismissButton = {
+                                if (cleaned != null) TextButton(onClick = ::dismissSaveNotice) {
+                                    Text(stringResource(R.string.main_cancel))
+                                }
+                            },
+                        )
+                    }
                 }
             }
         }
@@ -73,7 +96,30 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
             finish()
             return
         }
-        setResult(RESULT_OK, PluginProtocol.createConfigurationIntent(this, block, configuration + ("token" to IslandStore.token(this))))
+        val checked = checkTaskerEditorImages(block, configuration)
+        if (checked.omitted) {
+            saveWithoutImages = checked.configuration
+            saveNotice = R.string.image_size_confirm
+        } else finishSave(configuration)
+    }
+
+    private fun dismissSaveNotice() {
+        saveNotice = null
+        saveWithoutImages = null
+    }
+
+    private fun finishSave(configuration: IslandConfiguration) {
+        // Check the whole result, including structured Tasker variable metadata, before finish().
+        if (configuration.values.sumOf { it.length.toLong() } > MAX_TASKER_RESULT_BYTES / 2) {
+            saveNotice = R.string.tasker_size_reduce
+            return
+        }
+        val intent = PluginProtocol.createConfigurationIntent(this, block, configuration + ("token" to IslandStore.token(this)))
+        if (!with(PluginProtocol) { intent.fitsTaskerResultBudget() }) {
+            saveNotice = R.string.tasker_size_reduce
+            return
+        }
+        setResult(RESULT_OK, intent)
         finish()
     }
 }
@@ -128,7 +174,8 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
         if (customJson) {
             OutlinedTextField(values["json"].orEmpty(), { state.setField("json", it); error = "" },
                 label = { Text(stringResource(R.string.builder_json_dialog_title)) },
-                minLines = 5, modifier = Modifier.fillMaxWidth())
+                minLines = 5, modifier = Modifier.fillMaxWidth(),
+                supportingText = { Text(stringResource(R.string.image_size_variable_help)) })
             if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
             OutlinedButton(onClick = {
                 val authorizationToken = values["token"]

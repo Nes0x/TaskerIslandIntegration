@@ -288,6 +288,8 @@ The localized action and event labels do not change the Send Intent JSON keys, v
 
 Tasker still receives the existing result code for accepting a valid command. Island action and Custom JSON also return an optional localized summary in `%ti_feedback` and a machine-readable snapshot in `%ti_delivery`. Use the latter for conditions. SEND remains a one-way broadcast. No new fields are required in existing profiles.
 
+Images that exceed 180,000 Base64 characters are skipped if they reach the add-on; the rest of the item can still be sent. Check `%ti_feedback` for the reason. The Tasker editor warns before saving without an oversized image and refuses to save if the whole configuration is still too large. For images supplied by a Tasker variable, resize or compress them **before** the plugin action: Android can reject a large result of variable substitution before the add-on receives it.
+
 | Delivery | Meaning |
 |---|---|
 | `sent` | The SDK call returned. Essentials can still ignore the request. |

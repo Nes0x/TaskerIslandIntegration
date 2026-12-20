@@ -39,6 +39,53 @@ class PluginProtocolTest {
         runBlock(TaskerBlock.IslandAction, "action" to "clear")
     }
 
+    @Test fun substitutedOversizedImageIsOmittedAndFeedbackKeepsTheRestOfTheAction() {
+        val intent = config(TaskerBlock.IslandAction, "key" to "panel", "text" to "Keep me",
+            "exp_image_b64" to "%panel_image", "exp_body" to "Panel")
+        intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE)!!
+            .putString("ti_field_exp_image_b64", "A".repeat(MAX_EMBEDDED_IMAGE_CHARS + 1))
+
+        val result = PluginProtocol.execute(application, intent)!!
+        assertEquals("offline", result.getString("%ti_delivery"))
+        assertTrue(result.getString("%ti_feedback")!!.contains(application.getString(R.string.image_size_omitted)))
+        val saved = IslandStore.load(application, "item").single { it["key"] == "panel" }
+        assertEquals("Keep me", saved["text"])
+        assertEquals("Panel", saved["exp_body"])
+        assertEquals("", saved.stringValue("exp_image_b64"))
+    }
+
+    @Test fun customJsonDropsOnlyOversizedImagesAndKeepsVariablesAndTypes() {
+        val image = "A".repeat(MAX_EMBEDDED_IMAGE_CHARS + 1)
+        val raw = """{"expanded":true,"exp_progress":5,"exp_pages":[{"exp_image_b64":"$image","exp_title":"%title"}],
+            "compact_cells":[{"icon_b64":"$image"},{"text":"Keep"}]}"""
+        val checked = checkTaskerEditorImages(TaskerBlock.Json, mapOf("json" to raw))
+        val json = BuilderJson.parse(checked.configuration.getValue("json"))
+        assertTrue(checked.omitted)
+        assertEquals(true, json.get("expanded"))
+        assertEquals(5, json.get("exp_progress"))
+        assertEquals("%title", json.getJSONArray("exp_pages").getJSONObject(0).getString("exp_title"))
+        assertEquals("", json.getJSONArray("exp_pages").getJSONObject(0).getString("exp_image_b64"))
+        assertEquals(1, json.getJSONArray("compact_cells").length())
+        assertEquals("Keep", json.getJSONArray("compact_cells").getJSONObject(0).getString("text"))
+    }
+
+    @Test fun validImageAndVariableAtSaveAreNotChanged() {
+        val original = mapOf("icon_b64" to "A".repeat(MAX_EMBEDDED_IMAGE_CHARS), "exp_image_b64" to "%panel_image")
+        val checked = checkTaskerEditorImages(TaskerBlock.IslandAction, original)
+        assertFalse(checked.omitted)
+        assertEquals(original, checked.configuration)
+    }
+
+    @Test fun combinedImagesAreBudgetedInSerializedTaskerResult() {
+        val image = "A".repeat(MAX_EMBEDDED_IMAGE_CHARS)
+        assertTrue(with(PluginProtocol) {
+            config(TaskerBlock.IslandAction, "icon_b64" to image).fitsTaskerResultBudget()
+        })
+        assertFalse(with(PluginProtocol) {
+            config(TaskerBlock.IslandAction, "icon_b64" to image, "exp_image_b64" to image).fitsTaskerResultBudget()
+        })
+    }
+
     @Test fun offlineActionReportsLocalAcceptanceSeparatelyFromDelivery() {
         val result = runBlock(TaskerBlock.IslandAction, "key" to "offline", "text" to "private")!!
         assertEquals("offline", result.getString("%ti_delivery"))

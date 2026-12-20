@@ -78,6 +78,11 @@ internal fun FieldEditor(
     val characterLimitError = rules.characterLimit(field.key)
         ?.takeIf { fieldValue.length > it && !fieldValue.dynamic() }
         ?.let { context.getString(R.string.inline_field_too_long, it) }
+    val imageHint = if (field.key !in embeddedImageFields) null else when {
+        fieldValue.exceedsEmbeddedImageLimit() -> R.string.image_size_field_warning
+        BuilderJson.isVariable(fieldValue) -> R.string.image_size_variable_help
+        else -> null
+    }
     if (field.key == "token") return
     if (field.key in symbolFields) {
         val imageKey = symbolFields[field.key]
@@ -90,6 +95,9 @@ internal fun FieldEditor(
     if (field.key in setOf("entries", "compact_cells", "exp_pages")) {
         FieldTitle(label, help, leadingIcon = leading)
         ObjectListEditor(field.key, fieldValue) { builderState.setField(field.key, it) }
+        if (remember(field.key, fieldValue) { checkEmbeddedImages(mapOf(field.key to fieldValue)).omitted }) {
+            Text(stringResource(R.string.image_size_field_warning), style = MaterialTheme.typography.bodySmall)
+        }
         ExpandablePanel(stringResource(R.string.edit_list_text), initiallyExpanded = fieldValue.startsWith("%"), showDivider = false) {
             OutlinedTextField(fieldValue, { builderState.setField(field.key, it) }, label = { Text(stringResource(R.string.json_or_variable)) }, maxLines = 6, modifier = Modifier.fillMaxWidth())
         }
@@ -110,6 +118,7 @@ internal fun FieldEditor(
             isError = characterLimitError != null,
             supportingText = when {
                 characterLimitError != null -> { { Text(characterLimitError, color = MaterialTheme.colorScheme.error) } }
+                imageHint != null -> { { Text(stringResource(imageHint)) } }
                 else -> null
             },
             singleLine = field.type != BuilderFieldType.MULTI,

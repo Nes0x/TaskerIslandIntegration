@@ -4,11 +4,24 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.Parcel
+import android.os.SystemClock
+import android.widget.Toast
 import com.joaomgcd.taskerpluginlibrary.TaskerPluginConstants
 import net.dinglisch.android.tasker.TaskerPlugin
 
 internal object PluginProtocol {
     private const val BLOCK = "ti_block"
+    private const val IMAGE_NOTICE_INTERVAL_MS = 60_000L
+    private var nextImageNoticeAt = 0L // The broadcast receiver runs on the main thread.
+
+    private fun reportOmittedImage(context: Context, notice: String) {
+        val now = SystemClock.elapsedRealtime()
+        if (now < nextImageNoticeAt) return
+        nextImageNoticeAt = now + IMAGE_NOTICE_INTERVAL_MS
+        IslandBridge.note(notice)
+        Toast.makeText(context.applicationContext, notice, Toast.LENGTH_SHORT).show()
+    }
     private val eventKeys = listOf("kind", "key", "gesture", "id", "value", "data")
     private val variableDescriptions = mapOf(
         "delivery" to R.string.variable_delivery_description,
@@ -72,6 +85,16 @@ internal object PluginProtocol {
             if (block.type !in setOf(TaskerBlockType.EVENT, TaskerBlockType.STATE)) {
                 TaskerPlugin.Setting.requestTimeoutMS(this, 5000)
             }
+        }
+    }
+
+    internal fun Intent.fitsTaskerResultBudget(): Boolean {
+        val parcel = Parcel.obtain()
+        return try {
+            writeToParcel(parcel, 0)
+            parcel.dataSize() <= MAX_TASKER_RESULT_BYTES
+        } finally {
+            parcel.recycle()
         }
     }
 
@@ -173,16 +196,21 @@ internal object PluginProtocol {
             return result.takeIf { !condition || it.getString("%ti_$target") == "true" }
         }
         // Re-evaluate visibility after variable substitution. Custom JSON uses the raw command validator.
-        val effective = if (block == TaskerBlock.Json) {
-            parseConfiguration(context, configuration.stringValue("json"))
-        } else {
-            BuilderRules(BuilderJson.mode(context, configuration), configuration).payload()
+        val checked = if (block == TaskerBlock.Json) {
+            val json = checkTaskerEditorImages(block, configuration)
+            CheckedImages(parseConfiguration(context, json.configuration.stringValue("json")) - "token", json.omitted)
+        } else checkEmbeddedImages(configuration - "token")
+        val effective = if (block == TaskerBlock.Json) checked.configuration else {
+            BuilderRules(BuilderJson.mode(context, checked.configuration), checked.configuration).payload()
         }
         // Preserve the acceptance code for existing profiles. These outputs are a snapshot at dispatch.
-        val result = IslandBridge.submit(context, IslandCommand.parse(context, effective - "token"))
+        val result = IslandBridge.submit(context, IslandCommand.parse(context, effective))
+        val imageNotice = if (checked.omitted) context.getString(R.string.image_size_omitted) else ""
+        if (checked.omitted) reportOmittedImage(context, imageNotice)
         return Bundle().apply {
-            putString("%ti_delivery", result.deliveryCode())
-            putString("%ti_feedback", result.message(context))
+            val delivery = result.deliveryCode()
+            putString("%ti_delivery", if (checked.omitted && delivery == "sent") "partial" else delivery)
+            putString("%ti_feedback", listOf(result.message(context), imageNotice).filter { it.isNotBlank() }.joinToString(" "))
         }
     }
 }

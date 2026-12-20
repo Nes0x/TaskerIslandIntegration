@@ -6,7 +6,7 @@ import android.util.Base64
 import androidx.core.graphics.scale
 
 internal fun decodeEmbeddedImage(encoded: String, maxSide: Int): Bitmap? {
-    if (encoded.isBlank()) return null
+    if (encoded.exceedsEmbeddedImageLimit() || encoded.isBlank()) return null
     return try {
         val bytes = Base64.decode(encoded, Base64.DEFAULT)
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }

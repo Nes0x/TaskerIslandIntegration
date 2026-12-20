@@ -56,7 +56,8 @@ internal fun IslandCommand.impact(context: Context, now: Long, connected: Boolea
 @Composable
 internal fun CommandDialog(configuration: IslandConfiguration, literalPreviewMode: String? = null, close: () -> Unit) {
     val context = LocalContext.current
-    val parsed = remember(context, configuration) { runCatching { IslandCommand.parse(context, configuration) } }
+    val images = remember(configuration) { checkEmbeddedImages(configuration) }
+    val parsed = remember(context, images) { runCatching { IslandCommand.parse(context, images.configuration) } }
     val command = parsed.getOrNull()
     val connection = currentConnection()
     val changesEntries = command?.action in setOf(Action.SET, Action.BATCH, Action.CLEAR, Action.REMOVE)
@@ -75,6 +76,7 @@ internal fun CommandDialog(configuration: IslandConfiguration, literalPreviewMod
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite },
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (images.omitted) Text(stringResource(R.string.image_size_field_warning))
                 when {
                     command == null -> {
                         Text(context.getString(R.string.review_invalid))
