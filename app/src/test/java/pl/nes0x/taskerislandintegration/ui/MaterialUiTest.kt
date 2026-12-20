@@ -103,6 +103,7 @@ class MaterialUiTest {
         lineNote.assertDoesNotExist()
         composeRule.onNodeWithText("Uwagi (", substring = true).performClick()
         lineNote.assertExists()
+        composeRule.onNodeWithText("Linia").assertExists()
     }
 
     @Test

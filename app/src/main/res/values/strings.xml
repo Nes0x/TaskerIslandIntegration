@@ -856,8 +856,17 @@
     <string name="builder_document_failed">Could not use that JSON or file. Open Import JSON to try again.</string>
     <string name="builder_document_saved">JSON file saved.</string>
     <string name="builder_library_failed">Could not update the library. Open it to try again.</string>
+    <string name="builder_feedback_topic_line">Line</string>
+    <string name="builder_feedback_topic_colors">Icon colors</string>
+    <string name="builder_feedback_topic_gestures">Gestures</string>
+    <string name="builder_feedback_topic_id">Item ID</string>
+    <string name="builder_feedback_topic_tasker">Tasker variables</string>
+    <string name="builder_feedback_topic_export">Export</string>
+    <string name="builder_feedback_topic_brief">Brief card</string>
+    <string name="builder_feedback_topic_image">Images</string>
     <string name="builder_feedback_results">Recent results</string>
     <string name="builder_feedback_tips">Good to know</string>
+    <string name="builder_inline_open_preview">Open full preview</string>
     <string name="builder_inline_full_preview_hint">Open Preview to see the full view.</string>
     <string name="builder_appearance_preview_note">Try the controls here. The preview sends nothing to Tasker or Essentials.</string>
     <string name="builder_feedback_open">See feedback</string>

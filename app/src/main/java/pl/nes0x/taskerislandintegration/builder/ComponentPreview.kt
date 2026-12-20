@@ -1,17 +1,20 @@
 package pl.nes0x.taskerislandintegration
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import com.sameerasw.island.sdk.IslandCardShape
 import androidx.compose.ui.unit.Dp
@@ -30,16 +33,22 @@ private fun PreviewBitmap(bitmap: android.graphics.Bitmap?, tone: String?, size:
 }
 
 @Composable
-internal fun BuilderInlinePreview(mode: String, configuration: IslandConfiguration) {
+internal fun BuilderInlinePreview(mode: String, configuration: IslandConfiguration, onOpen: () -> Unit) {
+    val openLabel = stringResource(R.string.builder_inline_open_preview)
     Column(
-        Modifier.fillMaxWidth().testTag("builder_inline_preview"),
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("builder_inline_preview")
+            .clip(MaterialTheme.shapes.medium)
+            .clickable(onClickLabel = openLabel, role = Role.Button, onClick = onOpen),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(
-            stringResource(R.string.preview_approximate),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(R.string.preview_approximate),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            PluginIcon("open", Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         ComponentPreview(mode, configuration, includeSurface = false, showCaption = false, compact = true)
     }
 }

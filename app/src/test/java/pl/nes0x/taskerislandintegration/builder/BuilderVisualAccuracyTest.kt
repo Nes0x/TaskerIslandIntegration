@@ -38,6 +38,7 @@ class BuilderVisualAccuracyTest {
 
     private fun previewBounds(text: String) = ui.onNode(
         hasText(text) and hasAnyAncestor(hasTestTag("builder_inline_preview")),
+        useUnmergedTree = true,
     ).getUnclippedBoundsInRoot()
 
     @Test fun wideCardPreviewShowsSubtitleBesideTheTitle() {
