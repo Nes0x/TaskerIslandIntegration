@@ -42,7 +42,7 @@ Wolisz gotowy przykład? Wybierz **Zacznij od szablonu → Bateria telefonu**. S
 
 ## Interaktywny kreator i biblioteka konfiguracji
 
-Przesuń w lewo na ekranie wyspy, aby otworzyć kreator. Kolejne przesunięcia prowadzą przez kroki do ustawień. Przesunięcie w prawo pozwala wrócić. Na pasku widać też inne aktywne pigułki, jeśli się mieszczą. Ikona obok podglądu pokazuje liczbę uwag.
+Gest możesz zacząć na podglądzie, karcie, przycisku lub pasku nawigacji. Suwaki i przewijane elementy nadal obsługują własne gesty. Przesuń w lewo na ekranie wyspy, aby otworzyć kreator. Kolejne przesunięcia prowadzą przez kroki do ustawień. Przesunięcie w prawo pozwala wrócić. Na pasku widać też inne aktywne pigułki, jeśli się mieszczą. Ikona obok podglądu pokazuje liczbę uwag.
 
 Rozwiń pasek podglądu, żeby wypróbować przyciski, wpisywanie tekstu i przechodzenie między stronami. Podgląd niczego nie wysyła. Opcja **Sprawdź przed dodaniem** pozwala przetestować zmianę po potwierdzeniu. Dla zmiennych Taskera pokazuje przykładowe dane. Po wybraniu **Wyślij mimo to** na wyspie może pojawić się nazwa zmiennej, np. `%BATT%`. Uruchom zadanie w Taskerze, aby zobaczyć aktualną wartość. [Instrukcja kreatora (EN)](DOCS.md#interactive-builder)
 

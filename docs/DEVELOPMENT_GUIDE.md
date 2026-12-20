@@ -12,7 +12,7 @@ Use Material 3 and test dynamic color, dark mode, accessible labels, scalable te
 
 ## UI defaults
 
-Use the shared swipe detector after child controls have handled their pointer events. Verify the app boundaries separately from Tasker editors, where swipes stay within the form. Keep the draft first in both preview sizes and measure saved pills before placement. Check the feedback icon and count with increased font size.
+Apply the shared swipe detector to the screen scaffold. Observe consumed presses on buttons and cards, defer to child controls that consume movement, and cancel clicks after horizontal touch slop. Verify the app boundaries separately from Tasker editors, where swipes stay within the editor. Keep the draft first in both preview sizes and measure saved pills before placement. Check the feedback icon and count with increased font size.
 
 [English screenshots](../README.md#screenshots) · [Polish screenshots](../README.pl.md#zrzuty-ekranu). Use the app's Settings, template menu and Basics, Options and Export screens as references. Match the same Jetpack Compose Material 3 components in the app and the Tasker editor.
 

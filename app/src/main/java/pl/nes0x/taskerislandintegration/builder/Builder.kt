@@ -140,7 +140,25 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
     }
 
     Scaffold(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize()
+            .builderStepSwipe(
+                previousStep ?: onBoundary?.let { -1 },
+                nextStep ?: onBoundary?.let { -2 },
+                enabled = dialog.isEmpty() && !reviewing,
+            ) { target ->
+                when (target) {
+                    -1 -> if (previewExpanded) previewExpanded = false else onBoundary?.invoke(0)
+                    -2 -> onBoundary?.invoke(2)
+                    else -> goTo(target)
+                }
+            },
+        topBar = {
+            if (onBoundary != null && builderState.step == 0) {
+                TextButton(onClick = { onBoundary(0) }, modifier = Modifier.padding(horizontal = 12.dp)) {
+                    Text(stringResource(R.string.main_back_to_island))
+                }
+            }
+        },
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             // The footer owns the remaining keyboard space; Scaffold reserves its full height.
@@ -221,17 +239,6 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                 }
                 Column(
                     Modifier.weight(1f).fillMaxWidth().testTag("builder_form")
-                        .builderStepSwipe(
-                            previousStep ?: onBoundary?.let { -1 },
-                            nextStep ?: onBoundary?.let { -2 },
-                            enabled = dialog.isEmpty() && !reviewing,
-                        ) { target ->
-                            when (target) {
-                                -1 -> if (previewExpanded) previewExpanded = false else onBoundary?.invoke(0)
-                                -2 -> onBoundary?.invoke(2)
-                                else -> goTo(target)
-                            }
-                        }
                         .verticalScroll(scroll).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 16.dp else 24.dp),
                 ) {

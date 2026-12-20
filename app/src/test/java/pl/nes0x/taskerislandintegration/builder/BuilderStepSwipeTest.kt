@@ -48,6 +48,14 @@ class BuilderStepSwipeTest {
         swipe(Offset(if (forward) far else near, y), Offset(if (forward) near else far, y))
     }
 
+    @Test fun swipesCanStartOnTheClickablePreviewAndFooter() {
+        ui.onNodeWithTag("builder_inline_preview").performTouchInput { swipeLeft() }
+        ui.onNodeWithText("Options").assertIsSelected()
+        ui.onNodeWithTag("builder_preview_details").assertDoesNotExist()
+        ui.onNodeWithTag("builder_footer").performTouchInput { swipeRight() }
+        ui.onNodeWithText("Basics").assertIsSelected()
+    }
+
     @Test fun swipingUsesExistingStepsWithoutWrapping() {
         ui.onNodeWithText("Basics").assertIsSelected()
         formSwipe(forward = false)
@@ -62,7 +70,7 @@ class BuilderStepSwipeTest {
         ui.onNodeWithText("Options").assertIsSelected()
     }
 
-    @Test fun verticalDragScrollsAndTextFieldCanKeepTheDraft() {
+    @Test fun verticalDragScrollsAndSwipingFromATextFieldPreservesTheDraft() {
         form().performTouchInput {
             val x = centerX
             swipe(Offset(x, height * 0.8f), Offset(x, height * 0.2f))
@@ -74,6 +82,8 @@ class BuilderStepSwipeTest {
         val text = ui.onNode(hasText("Pill text") and hasSetTextAction()).performScrollTo()
         text.performTextInput("Keep this draft")
         text.performTouchInput { swipeLeft() }
+        ui.onNodeWithText("Options").assertIsSelected()
+        formSwipe(forward = false)
         ui.onNodeWithText("Basics").assertIsSelected()
         ui.onNode(hasText("Keep this draft") and hasSetTextAction()).assertExists()
     }
