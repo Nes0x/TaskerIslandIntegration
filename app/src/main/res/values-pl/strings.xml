@@ -243,7 +243,7 @@
     <string name="builder_view_input">Wpisywanie tekstu</string>
     <string name="builder_view_events">Zdarzenia widoku</string>
     <string name="inline_remove_after_s_529b2163" formatted="false">Usuń po tylu sekundach</string>
-    <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">Wpisz 0, żeby wyłączyć automatyczne usuwanie. Puste pole zachowuje licznik tylko przy opcji „Zmień tylko uzupełnione pola”. Zastąpienie elementu usuwa licznik.</string>
+    <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">Wpisz 0, żeby wyłączyć automatyczne usuwanie. Puste pole zachowuje licznik tylko przy opcji „Zmień tylko uzupełnione pola”. Jeśli zastępujesz element, puste pole usuwa poprzedni licznik.</string>
     <string name="inline_update_supplied_fields_only_a1da7613" formatted="false">Zmień tylko uzupełnione pola</string>
     <string name="inline_enable_to_change_only_the_su_bf9e0dce" formatted="false">Włącz, żeby reszta ustawień została bez zmian. Wyłącz, żeby zastąpić cały element.</string>
     <string name="inline_emoji_icon_85c7ffb2">Ikona</string>
@@ -693,7 +693,7 @@
     <string name="help_peek">Nie widzisz linii? Włącz „Podgląd w jednym wierszu” w Essentials. Jeśli jest już włączony, zamknij otwarty panel wyspy i odczekaj 10 sekund przed kolejną próbą. Sprawdź też, czy Essentials zezwala dodatkowi na pokazywanie linii.</string>
     <string name="review_save">Zapisz w aplikacji</string>
     <string name="review_send">Wyślij polecenie</string>
-    <string name="warn_panel_only">Pigułka i linia są wyłączone. Nadal możesz poprosić Essentials o otwarcie widoku rozwiniętego.</string>
+    <string name="warn_panel_only">Pigułka i linia są wyłączone. Jeśli widok rozwinięty jest włączony, możesz otworzyć go poleceniem.</string>
     <string name="warn_both_hidden">Pigułka i linia są ukryte. Włącz przynajmniej jedną z nich w opcjach.</string>
     <string name="warn_hidden">Pigułka jest ukryta. Włącz „Pokaż pigułkę”, aby zobaczyć ją przy aparacie.</string>
     <string name="warn_expand_priority">Obie opcje są włączone. Dodatek poprosi Essentials o rozwinięcie widoku, a nie o pokazanie linii.</string>

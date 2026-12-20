@@ -241,7 +241,7 @@
     <string name="builder_view_input">Text input</string>
     <string name="builder_view_events">View events</string>
     <string name="inline_remove_after_s_529b2163" formatted="false">Remove after (s)</string>
-    <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">Enter 0 to turn off automatic removal. Leaving this blank keeps the current timer only if you update supplied fields. Replacing the item clears it.</string>
+    <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">Enter 0 to turn off automatic removal. Leaving this blank keeps the current timer only if you update supplied fields. Leaving it blank when replacing the item clears the previous timer.</string>
     <string name="inline_update_supplied_fields_only_a1da7613" formatted="false">Update only the fields you fill in</string>
     <string name="inline_enable_to_change_only_the_su_bf9e0dce" formatted="false">Turn this on to keep the other settings. Turn it off to replace the whole item.</string>
     <string name="inline_emoji_icon_85c7ffb2">Icon</string>
@@ -691,7 +691,7 @@
     <string name="help_peek">No line? Turn on “Line peek” in Essentials. If it’s already on, close any open Island panel and wait 10 seconds before trying again. Also check that Essentials lets this add-on show a line.</string>
     <string name="review_save">Save in app</string>
     <string name="review_send">Send command</string>
-    <string name="warn_panel_only">The pill and line are off. You can still ask Essentials to open the expanded view.</string>
+    <string name="warn_panel_only">The pill and line are off. If the expanded view is enabled, you can request it with a command.</string>
     <string name="warn_both_hidden">Both pill and line are hidden. Enable at least one in Options.</string>
     <string name="warn_hidden">The pill is hidden. Enable “Show pill” to see it by the camera.</string>
     <string name="warn_expand_priority">Both options are on. The add-on asks Essentials to expand the view, not show the line.</string>
