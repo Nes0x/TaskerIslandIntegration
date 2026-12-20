@@ -2,6 +2,7 @@ package pl.nes0x.taskerislandintegration
 
 import android.graphics.Bitmap
 import android.util.Base64
+import androidx.compose.ui.graphics.Color
 import java.io.ByteArrayOutputStream
 import org.junit.Assert.*
 import org.junit.Test
@@ -54,5 +55,13 @@ class MaterialIconPngTest {
         assertEquals(2, cells.size)
         assertEquals(listOf("First"), cells.mapNotNull { it.text })
         assertNotNull(cells.first().iconId)
+    }
+
+    @Test
+    fun panelLeavesTheHostBackdropVisibleUnlessAColorWasChosen() {
+        assertEquals(Color.Transparent, panelBackground(null))
+        assertEquals(Color.Transparent, panelBackground("host"))
+        assertEquals(Color.Transparent, panelBackground("transparent"))
+        assertEquals(Color(0xFF223344), panelBackground("#223344"))
     }
 }
