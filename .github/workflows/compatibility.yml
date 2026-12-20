@@ -76,14 +76,12 @@ jobs:
           java-version: '21'
           problem-matcher: true
 
-      - name: Verify the Gradle wrapper
-        if: steps.sdk-check.outputs.same != 'true' && !inputs.tasker_wrapper_validated
-        uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-
       - name: Cache Gradle dependencies
         if: steps.sdk-check.outputs.same != 'true'
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
+          # Standalone checks validate the wrapper here before Gradle runs.
+          validate-wrappers: ${{ !inputs.tasker_wrapper_validated }}
           cache-cleanup: never
           # Same-repository PR caches are scoped to their merge ref; forks remain read-only.
           cache-read-only: ${{ github.ref != 'refs/heads/main' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository) }}
