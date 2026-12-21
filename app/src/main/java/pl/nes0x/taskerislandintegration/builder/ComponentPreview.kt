@@ -5,9 +5,14 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import com.sameerasw.island.sdk.IslandItemPayload
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.sameerasw.island.sdk.IslandLinePayload
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -42,13 +47,14 @@ internal fun ComponentPreview(
     includeSurface: Boolean,
     showCaption: Boolean = !includeSurface,
     compact: Boolean = false,
+    onCompactGesture: ((PreviewCompactTarget, Gesture) -> Unit)? = null,
 ) {
     if (mode == "action") return
     if (showCaption) Text(stringResource(R.string.preview_approximate), style = MaterialTheme.typography.labelSmall)
     Card {
         Column(Modifier.padding(if (compact) 4.dp else 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when (mode) {
-                "item" -> ItemPreview(configuration, compact)
+                "item" -> ItemPreview(configuration, compact, onCompactGesture.takeUnless { compact })
                 "option" -> Row(verticalAlignment = Alignment.CenterVertically) {
                     val option = HostPayloadFactory.option(configuration + ("key" to IslandEntries.targetKey(configuration)))
                     Text(option.title, Modifier.weight(1f), maxLines = if (compact) 1 else Int.MAX_VALUE,
@@ -76,8 +82,17 @@ internal fun ComponentPreview(
 private val previewCapsuleMinWidth = 48.dp
 private val previewCapsuleGap = 6.dp
 
+internal enum class PreviewCompactTarget(val label: Int) {
+    PILL(R.string.preview_interaction_pill),
+    LINE(R.string.preview_interaction_line),
+}
+
 @Composable
-private fun ItemPreview(configuration: IslandConfiguration, compact: Boolean) {
+private fun ItemPreview(
+    configuration: IslandConfiguration,
+    compact: Boolean,
+    onGesture: ((PreviewCompactTarget, Gesture) -> Unit)?,
+) {
     // Match the slot limit, image fallback and tint of the real payload.
     val (item, assets) = remember(configuration) {
         val bitmaps = mutableMapOf<String, android.graphics.Bitmap>()
@@ -116,18 +131,35 @@ private fun ItemPreview(configuration: IslandConfiguration, compact: Boolean) {
         return
     }
 
-    if (item.compactVisible) PillThumbnail(configuration, item, assets)
+    if (item.compactVisible) PillThumbnail(configuration, item, assets, onGesture = onGesture)
     if (line != null) {
         if (!compact) Text(stringResource(R.string.line_preview_label), style = MaterialTheme.typography.labelSmall)
-        LineThumbnail(line, assets, compact)
+        LineThumbnail(line, assets, compact, onGesture = onGesture)
     } else if (compact && !item.compactVisible) {
         FullPreviewHint()
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun PreviewCapsule(tag: String, modifier: Modifier, content: @Composable () -> Unit) {
-    Surface(modifier = modifier, shape = CircleShape, color = Color.Black, contentColor = Color.White) {
+private fun PreviewCapsule(
+    tag: String,
+    modifier: Modifier,
+    target: PreviewCompactTarget,
+    onGesture: ((PreviewCompactTarget, Gesture) -> Unit)?,
+    content: @Composable () -> Unit,
+) {
+    val interaction = if (onGesture != null) {
+        val label = stringResource(target.label)
+        Modifier.clip(CircleShape).semantics { contentDescription = label }.combinedClickable(
+            role = Role.Button,
+            onClickLabel = stringResource(R.string.preview_interaction_tap),
+            onLongClickLabel = stringResource(R.string.preview_interaction_hold),
+            onLongClick = { onGesture(target, Gesture.LONG_PRESS) },
+            onClick = { onGesture(target, Gesture.TAP) },
+        )
+    } else Modifier
+    Surface(modifier = modifier.then(interaction), shape = CircleShape, color = Color.Black, contentColor = Color.White) {
         // Keep even the empty dot preview wider than it is tall, in both preview sizes.
         Box(Modifier.defaultMinSize(minWidth = previewCapsuleMinWidth, minHeight = 32.dp).testTag(tag), contentAlignment = Alignment.Center) {
             content()
@@ -141,8 +173,9 @@ private fun PillThumbnail(
     item: IslandItemPayload,
     assets: Map<String, android.graphics.Bitmap>,
     modifier: Modifier = Modifier,
+    onGesture: ((PreviewCompactTarget, Gesture) -> Unit)? = null,
 ) {
-    PreviewCapsule("builder_preview_pill", modifier) {
+    PreviewCapsule("builder_preview_pill", modifier, PreviewCompactTarget.PILL, onGesture) {
         PreviewStrip(configuration, item, assets)
     }
 }
@@ -154,8 +187,9 @@ private fun LineThumbnail(
     compact: Boolean,
     modifier: Modifier = Modifier,
     showIcon: Boolean = true,
+    onGesture: ((PreviewCompactTarget, Gesture) -> Unit)? = null,
 ) {
-    PreviewCapsule("builder_preview_line", modifier) {
+    PreviewCapsule("builder_preview_line", modifier, PreviewCompactTarget.LINE, onGesture) {
         Row(
             Modifier.padding(horizontal = if (compact) 8.dp else 10.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,

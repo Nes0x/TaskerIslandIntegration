@@ -411,6 +411,27 @@ class BuilderUiTest {
         ui.onNode(hasText("Ready") and hasAnyAncestor(hasTestTag("builder_preview_details"))).performScrollTo().assertIsDisplayed()
     }
 
+    @Test fun pillAndLineCanBeTriedWithoutPublishing() {
+        click("More ways to start")
+        click("Import JSON")
+        ui.onNodeWithText("JSON / json:").performTextReplacement(
+            """{"kind":"item","key":"preview","text":"Pill sample","line_start":"Line sample","peek":true,"tap":"callback","long_press":"ignore"}""",
+        )
+        ui.onNodeWithText("Import").performClick()
+        val before = ui.runOnIdle { IslandBridge.version }
+        ui.onNodeWithTag("builder_inline_preview").performClick()
+
+        val preview = hasAnyAncestor(hasTestTag("builder_preview_details"))
+        ui.onNode(preview and hasContentDescription("Pill") and hasClickAction())
+            .performScrollTo().assertIsDisplayed().performClick()
+        ui.onNodeWithText("Pill · Tap:", substring = true).assertIsDisplayed()
+        ui.onNode(preview and hasContentDescription("Line") and hasClickAction())
+            .performScrollTo().assertIsDisplayed().performTouchInput { longClick() }
+        ui.onNodeWithText("Line · Hold:", substring = true).assertIsDisplayed()
+        ui.onNode(isDialog()).assertDoesNotExist()
+        ui.runOnIdle { assertEquals(before, IslandBridge.version) }
+    }
+
     @Test fun previewReportsPageNumberWithoutAnExtraActionAndNeverPublishes() {
         click("More ways to start")
         click("Import JSON")
