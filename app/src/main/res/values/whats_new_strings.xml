@@ -3,13 +3,13 @@
     <string name="whats_new_title">What\'s new</string>
     <string name="whats_new_version">Version %1$s</string>
     <string name="whats_new_preview">Pill and line at a glance</string>
-    <string name="whats_new_preview_body">The pinned preview shows the wider pill and the line together when both fit. Tap it to expand without leaving your settings.</string>
+    <string name="whats_new_preview_body">The pinned preview shows the wider pill and the line together when both fit. Tap or swipe down to expand. Switch on Capsule to see the colored look.</string>
     <string name="whats_new_test">Preview or test on the Island</string>
     <string name="whats_new_test_body">Try Brief cards, switches, buttons and pages in the preview without sending anything. Use “Check before adding” for a real test in Essentials.</string>
     <string name="whats_new_feedback">Feedback in one place</string>
     <string name="whats_new_feedback_body">Open Feedback to see warnings, why something might not appear on the Island, and the result of your last test.</string>
     <string name="whats_new_navigation">Clearer options and navigation</string>
-    <string name="whats_new_navigation_body">Sections with several settings open on their own. Swipe to change steps or screens. Turn off transitions in Settings → Appearance → Reduce motion.</string>
+    <string name="whats_new_navigation_body">Sections with several settings open on their own. Swipe to change steps or screens. Saved items, settings and Brief now open more smoothly. Turn off transitions in Settings → Appearance → Reduce motion.</string>
     <string name="whats_new_images">More ways to add images</string>
     <string name="whats_new_images_body">Choose an image from your files, an image link, or a Tasker variable. Linked images aren’t saved to Downloads.</string>
     <string name="whats_new_fixes">A steadier builder</string>
