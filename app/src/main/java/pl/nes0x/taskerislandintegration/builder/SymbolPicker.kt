@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.builder
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -8,11 +8,11 @@ import android.util.Base64
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -37,6 +37,16 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.res.ResourcesCompat
 import java.io.ByteArrayOutputStream
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.configuration.builderAliasTarget
+import pl.nes0x.taskerislandintegration.configuration.dynamic
+import pl.nes0x.taskerislandintegration.configuration.isMaterialIcon
+import pl.nes0x.taskerislandintegration.configuration.markMaterialIcon
+import pl.nes0x.taskerislandintegration.configuration.validation.BuilderRules
+import pl.nes0x.taskerislandintegration.surface.decodeEmbeddedImage
+import pl.nes0x.taskerislandintegration.tasker.PluginIcon
+import pl.nes0x.taskerislandintegration.ui.HelpButton
+import pl.nes0x.taskerislandintegration.ui.IslandInputShape
 
 // Keep symbols and the full-size panel image in separate slots.
 internal val symbolFields = mapOf(

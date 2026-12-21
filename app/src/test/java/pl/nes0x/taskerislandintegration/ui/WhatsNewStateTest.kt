@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.ui
 
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

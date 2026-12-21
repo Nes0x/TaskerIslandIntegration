@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.island
 
 import com.sameerasw.island.sdk.IslandActionType
 import com.sameerasw.island.sdk.IslandCardShape
@@ -8,6 +8,17 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.builder.BuilderState
+import pl.nes0x.taskerislandintegration.configuration.Gesture
+import pl.nes0x.taskerislandintegration.configuration.Gestures
+import pl.nes0x.taskerislandintegration.configuration.SurfaceButton
+import pl.nes0x.taskerislandintegration.configuration.briefTap
+import pl.nes0x.taskerislandintegration.configuration.hasBriefPage
+import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
+import pl.nes0x.taskerislandintegration.host.hostAction
+import pl.nes0x.taskerislandintegration.host.surfaceKey
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])

@@ -1,8 +1,14 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.tasker
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.configuration.MAX_REQUEST_CHARS
+import pl.nes0x.taskerislandintegration.configuration.MAX_REQUEST_FIELDS
+import pl.nes0x.taskerislandintegration.configuration.parseConfiguration
+import pl.nes0x.taskerislandintegration.island.IslandBridge
+import pl.nes0x.taskerislandintegration.storage.IslandStore
 
 internal const val SEND_ACTION = "pl.nes0x.taskerislandintegration.SEND"
 
@@ -38,7 +44,7 @@ abstract class SendReceiverBase : BroadcastReceiver() {
     @Suppress("DEPRECATION")
     private fun readFields(intent: Intent): MutableMap<String, String>? {
         val extras = intent.extras ?: return null
-        if (extras.size() > IslandEntries.MAX_REQUEST_FIELDS) return null
+        if (extras.size() > MAX_REQUEST_FIELDS) return null
         val inputFields = LinkedHashMap<String, String>()
         var size = 0L
         for (key in extras.keySet()) {
@@ -48,7 +54,7 @@ abstract class SendReceiverBase : BroadcastReceiver() {
                 else -> return null
             }
             size += key.length.toLong() + text.length
-            if (size > IslandEntries.MAX_REQUEST_CHARS) return null
+            if (size > MAX_REQUEST_CHARS) return null
             inputFields[key] = text
         }
         return inputFields

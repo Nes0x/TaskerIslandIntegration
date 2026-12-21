@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.storage
 
 import android.content.Context
 import android.util.Base64
@@ -6,6 +6,12 @@ import androidx.core.content.edit
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import java.security.SecureRandom
+import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
+import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import pl.nes0x.taskerislandintegration.ui.AppPalette
+import pl.nes0x.taskerislandintegration.ui.AppTheme
+import pl.nes0x.taskerislandintegration.ui.colorHex
+import pl.nes0x.taskerislandintegration.ui.pickerHexColor
 
 /** Zapis konfiguracji i wpisów Wyspy. */
 object IslandStore {

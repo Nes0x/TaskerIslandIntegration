@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.builder
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -15,6 +15,12 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.configuration.dynamic
+import pl.nes0x.taskerislandintegration.surface.colorOf
+import pl.nes0x.taskerislandintegration.ui.CustomColorDialog
+import pl.nes0x.taskerislandintegration.ui.IslandInputShape
+import pl.nes0x.taskerislandintegration.ui.colorHex
 
 private val formColorSwatches = listOf(
     "#FFFFFF", "#E0E0E0", "#9E9E9E", "#455A64", "#212121", "#000000",

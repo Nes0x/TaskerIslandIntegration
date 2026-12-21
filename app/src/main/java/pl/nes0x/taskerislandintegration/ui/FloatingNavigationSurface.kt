@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*

@@ -1,7 +1,9 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.tasker
 
 import android.content.Context
 import android.content.Intent
+import pl.nes0x.taskerislandintegration.island.IslandBridge
+import pl.nes0x.taskerislandintegration.storage.IslandStore
 
 internal const val TASKER_PACKAGE = "net.dinglisch.android.taskerm"
 

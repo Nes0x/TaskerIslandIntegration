@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -22,6 +22,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import java.util.Locale
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.builder.ExpandablePanel
 
 internal fun pickerHexColor(input: String, allowAlpha: Boolean): Color? {
     val digits = input.trim().removePrefix("#")

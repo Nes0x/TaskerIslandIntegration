@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.tasker
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import pl.nes0x.taskerislandintegration.R
 
 // Share vector assets between Tasker discovery and Compose; adjacent labels provide accessibility.
 @Composable

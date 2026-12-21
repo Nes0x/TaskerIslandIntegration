@@ -1,17 +1,31 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.island
 
 import android.content.Context
 import android.graphics.Bitmap
 import android.os.Handler
 import android.os.Looper
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.setValue
 import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IslandCardShape
 import com.sameerasw.island.sdk.IslandHostHandle
 import com.sameerasw.island.sdk.IslandSurfaceKey
+import pl.nes0x.taskerislandintegration.configuration.Gesture
+import pl.nes0x.taskerislandintegration.configuration.Gestures
+import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import pl.nes0x.taskerislandintegration.configuration.booleanValue
+import pl.nes0x.taskerislandintegration.configuration.hasBriefPage
+import pl.nes0x.taskerislandintegration.configuration.hasExpanded
+import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.taskerislandintegration.host.EssentialsHost
+import pl.nes0x.taskerislandintegration.host.HostSession
+import pl.nes0x.taskerislandintegration.host.extendedFields
+import pl.nes0x.taskerislandintegration.host.surfaceKey
+import pl.nes0x.taskerislandintegration.storage.IslandStore
+import pl.nes0x.taskerislandintegration.tasker.PluginProtocol
+import pl.nes0x.taskerislandintegration.tasker.TaskerEvents
 
 /** Facade for Tasker, Compose and the provider service. */
 object IslandBridge {
@@ -135,7 +149,7 @@ object IslandBridge {
                     if (kind == "item") session.closeSurface(kind, surfaceKey)
                     handle(context, mapOf("action" to "remove", "kind" to kind, "key" to key))
                 }
-                token == "peek" && kind == "item" -> commands.peek(key, emptyMap())
+                token == "peek" && kind == "item" -> commands.peekFromGesture(context, key)
                 token == "keep_alive" -> keepAlive(surfaceKey)
                 token == "clear" -> handle(context, mapOf("action" to "clear"))
                 token == "default" && kind == "item" && gesture == "expanded_tap" -> session.closeSurface(kind, surfaceKey)

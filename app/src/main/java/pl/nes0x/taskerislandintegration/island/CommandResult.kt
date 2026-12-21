@@ -1,9 +1,10 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.island
 
 import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import pl.nes0x.taskerislandintegration.R
 
 /** A successful Binder call has no acknowledgement of execution or visibility. */
 internal enum class Delivery {

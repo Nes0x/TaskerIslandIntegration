@@ -28,19 +28,22 @@ Apply the shared swipe detector to the screen scaffold. Observe consumed presses
 
 Use `pl.nes0x.taskerislandintegration` for the namespace, implementation and tests. The published application ID and the Android entry points in `Components.kt` retain `pl.nes0x.taskerislandintergration` for in-place upgrades, Tasker profiles and Essentials provider grants. Keep the fully qualified component names. From 1.4.1, SEND and TAPPED use the corrected namespace exclusively. Emit one callback per requested event.
 
-Folders group code by feature. Preserve component names referenced by the manifest and Tasker profiles. Mirror feature folders under `src/test`.
+Kotlin subpackages follow feature folders under the application namespace. Mirror feature folders under `src/test`. Keep the manifest and Tasker component names stable. See the [refactoring audit](REFACTORING_AUDIT.md) for compatibility checks.
 
 | Folder | Responsibility | Tests |
 |---|---|---|
-| `tasker/` | Plugin protocol, editors, SEND and TAPPED | PluginProtocolTest, PluginEditorTest |
-| `island/` | Wire format, typed entries, commands and publication through IslandBridge | ConfigurationJsonTest, PillTest, IslandEntriesTest, BriefConfigurationTest |
+| `configuration/` | Wire fields, aliases, sizes, images, rows, buttons and JSON | ConfigurationJsonTest, MaterialIconPngTest |
+| `configuration/validation/` | Schema, field policies, scalar, list, batch and runtime checks | BuilderRulesTest, BuilderMatrixTest |
+| `tasker/`, `tasker/editor/` | Plugin bundles, queries, filters, profile export, SEND and TAPPED | PluginProtocolTest, PluginEditorTest, TaskerProfilesTest |
+| `island/`, `island/model/` | Typed display models, entry transitions, commands and publication through IslandBridge | PillTest, IslandEntriesTest, BriefConfigurationTest |
 | `host/` | Binder session, Essentials service and SDK payloads | EssentialsHostTest, BriefInteractionTest |
-| `builder/` | Form, field policies, validators, editors and preview | BuilderRulesTest, BuilderMatrixTest, BuilderUiTest |
+| `builder/`, `builder/feedback/` | Shared editor, draft import, navigation and feedback | BuilderIntegrationTest, BuilderUiTest, BuilderVisibilityGuidanceTest |
+| `builder/preview/` | Local gestures, sample values and compact layout | ReviewSampleTest, PreviewStripTest, BuilderLocalPreviewTest |
 | `storage/` | Preferences, library and draft recovery | BuilderIntegrationTest, BriefInteractionTest |
 | `surface/` | Remote views, buttons and images | ButtonContrastTest, BriefInteractionTest |
 | `updates/` | Stable GitHub releases, settings and scheduled notifications | StableReleaseTest, UpdateNotificationsTest |
 | Release automation | `scripts/release_notes.py`, `.github/scripts/release_candidate.py` | `test_release_notes.py`, `test_release_candidate.py`. Check [beta and stable ranges, preview, versions and reuse](RELEASING.md). |
-| `ui/` | Main screen and language | MaterialUiTest, EnglishUiTest |
+| `ui/`, `ui/settings/` | App navigation, saved entries, settings and language | MaterialUiTest, EnglishUiTest, SavedIslandItemsUiTest |
 
 Approve access on a device and send the Brief buttons template. Check TAPPED in Tasker,
 including the button ID and value. Repeat after an in-place update. Test revocation and expiry.

@@ -1,6 +1,4 @@
-package pl.nes0x.taskerislandintegration
-
-import pl.nes0x.taskerislandintergration.EditAnyEvent
+package pl.nes0x.taskerislandintegration.tasker
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -10,6 +8,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import pl.nes0x.taskerislandintergration.EditAnyEvent
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "en")

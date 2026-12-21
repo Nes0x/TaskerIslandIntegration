@@ -1,0 +1,44 @@
+package pl.nes0x.taskerislandintegration.builder
+
+import android.content.Context
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.configuration.Gesture
+import pl.nes0x.taskerislandintegration.configuration.Gestures
+import pl.nes0x.taskerislandintegration.configuration.dynamic
+import pl.nes0x.taskerislandintegration.configuration.isDisabled
+import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.taskerislandintegration.configuration.validation.BuilderRules
+import pl.nes0x.taskerislandintegration.host.hostAction
+
+/** Plugin events originate in IslandBridge.performGestureActions, even for local actions without TAPPED. */
+internal fun BuilderRules.pluginEvents(context: Context, allowOpen: Boolean, extended: Boolean): List<String> = buildList {
+    val configuration = payload()
+    if (mode == "action") return@buildList
+    if (mode == "option") add("option · %ti_id · %ti_value")
+    if (mode == "item") {
+        for (gesture in Gesture.entries) {
+            if (gesture == Gesture.EXPANDED_TAP || gesture == Gesture.CARD_TAP) continue
+            if (gesture == Gesture.TAP && configuration.isDisabled("compact_visible")) continue
+            if (gesture == Gesture.DISMISS && (!extended || !active("on_dismiss"))) continue
+            if (gesture == Gesture.TIMEOUT && (!extended || configuration.stringValue("on_timeout").isBlank())) continue
+            val actions = configuration[gesture.field] ?: Gestures.default(gesture, surface)
+            val action = Gestures.hostAction(actions, "preview", gesture, allowOpen)
+            if (actions.dynamic() || action.target == "${gesture.wire}:preview") add(gesture.wire)
+        }
+    }
+    if (mode == "brief" && configuration.stringValue("card_tap").isNotBlank()) {
+        val actions = configuration.stringValue("card_tap")
+        val action = Gestures.hostAction(actions, "preview", Gesture.CARD_TAP, allowOpen)
+        if (actions.dynamic() || action.target == "${Gesture.CARD_TAP.wire}:preview") add(Gesture.CARD_TAP.wire)
+    }
+    if (surface) {
+        if (mode == "brief") add(context.getString(R.string.inline_tap_when_the_card_page_opens_cb44317a))
+        add("shown")
+        add("hidden")
+        add("expanded_tap")
+        if ("exp_input" in configuration) add("input · %ti_value")
+        if (hasButtons) add("button · %ti_id · %ti_value")
+        if (active("on_page")) add("page · %ti_value")
+    }
+    if (active("on_expire")) add("expire")
+}

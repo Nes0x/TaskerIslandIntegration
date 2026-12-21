@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.builder
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -15,6 +15,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.tasker.TaskerProfile
 
 internal data class BuilderTemplate(
     @StringRes val title: Int,

@@ -1,9 +1,7 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.ui
 
-import pl.nes0x.taskerislandintergration.MainActivity
-
-import android.content.Context
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.material3.*
@@ -11,6 +9,21 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sameerasw.island.sdk.HostGrantStore
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.builder.ExpandablePanel
+import pl.nes0x.taskerislandintegration.builder.hasLineContent
+import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import pl.nes0x.taskerislandintegration.configuration.booleanValue
+import pl.nes0x.taskerislandintegration.configuration.hasBriefPage
+import pl.nes0x.taskerislandintegration.configuration.hasExpanded
+import pl.nes0x.taskerislandintegration.configuration.isDisabled
+import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.taskerislandintegration.host.ESSENTIALS
+import pl.nes0x.taskerislandintegration.host.EssentialsHost
+import pl.nes0x.taskerislandintegration.host.Publisher
+import pl.nes0x.taskerislandintegration.island.IslandBridge
+import pl.nes0x.taskerislandintegration.storage.IslandStore
+import pl.nes0x.taskerislandintergration.MainActivity
 
 internal enum class Connection { MISSING, APPROVAL, VERIFY_ACCESS, DISCONNECTED, CONNECTED }
 

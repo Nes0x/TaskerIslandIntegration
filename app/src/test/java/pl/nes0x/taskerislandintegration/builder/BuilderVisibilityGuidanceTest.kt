@@ -1,8 +1,9 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.builder
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import pl.nes0x.taskerislandintegration.R
 
 class BuilderVisibilityGuidanceTest {
     @Test fun disablingTheBriefPageDoesNotDisableCustomCardContentOrCardTap() {

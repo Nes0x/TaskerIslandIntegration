@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.host
 
 import org.junit.Assert.*
 import org.junit.Test

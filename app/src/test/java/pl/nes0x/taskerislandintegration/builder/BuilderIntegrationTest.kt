@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.builder
 
 import android.content.Context
 import android.os.Bundle
@@ -11,6 +11,23 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.configuration.SurfaceButton
+import pl.nes0x.taskerislandintegration.configuration.expandedPages
+import pl.nes0x.taskerislandintegration.configuration.hasExpanded
+import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.taskerislandintegration.configuration.validation.BuilderRules
+import pl.nes0x.taskerislandintegration.configuration.validation.validateInput
+import pl.nes0x.taskerislandintegration.configuration.withPageDetails
+import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
+import pl.nes0x.taskerislandintegration.storage.BuilderLibrary
+import pl.nes0x.taskerislandintegration.storage.IslandStore
+import pl.nes0x.taskerislandintegration.storage.restore
+import pl.nes0x.taskerislandintegration.storage.snapshot
+import pl.nes0x.taskerislandintegration.surface.decodeEmbeddedImage
+import pl.nes0x.taskerislandintegration.tasker.PluginProtocol
+import pl.nes0x.taskerislandintegration.tasker.TaskerBlock
+import pl.nes0x.taskerislandintegration.tasker.TaskerFields
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -44,7 +61,7 @@ class BuilderIntegrationTest {
         assertFalse(draft.visibleInForm("exp_icon_b64"))
         TaskerFields.write(bundle, payload)
         bundle.putString("ti_field_exp_image_b64", icon)
-        val restored = IslandEntries.validateInput(context, TaskerFields.read(bundle))
+        val restored = validateInput(context, TaskerFields.read(bundle))
         assertEquals(64, decodeEmbeddedImage(restored.getValue("exp_icon_b64"), 64)?.width)
         assertEquals(icon, restored["exp_image_b64"])
         assertTrue(restored.hasExpanded())
@@ -178,5 +195,39 @@ class BuilderIntegrationTest {
         assertEquals(viewModel.state.draft(),restored.state.draft())
         assertFalse("exp_image_b64" in restored.state.buildConfiguration())
         assertTrue(bundle.toString().length < 1024)
+    }
+
+    @Test fun editorSharesRulesUntilTheDraftChangesAndKeepsListVariables() {
+        val editor = BuilderState()
+        editor.importJson(context, """{"exp_buttons":"%buttons","exp_rows":"%rows","merge":true,"text":""}""")
+        val first = editor.rules()
+        editor.step = 2
+        editor.dialog = "feedback"
+        assertSame(first, editor.rules())
+        assertEquals("%buttons", first.payload()["exp_buttons"])
+        assertEquals("%rows", first.payload()["exp_rows"])
+        assertEquals("", first.payload()["text"])
+        editor.buttons.add(SurfaceButton("Save", "id", "callback"))
+        val changed = editor.rules()
+        assertNotSame(first, changed)
+        assertEquals("Save", changed.buttons.single().label)
+        editor.buttons.clear()
+        editor.setField("text", "Hello")
+        assertEquals("Hello", editor.buildConfiguration()["text"])
+        assertEquals("%buttons", editor.buildConfiguration()["exp_buttons"])
+    }
+
+    @Test fun invalidPreparedImportLeavesActiveEditorAndProjectUntouched() {
+        val editor = BuilderState()
+        editor.importJson(context, """{"kind":"brief","title":"Before"}""")
+        editor.projectIdentifier = "saved"
+        val draft = DraftImport.parse(context, """{"kind":"item","exp_progress":101}""")
+        assertThrows(IllegalArgumentException::class.java) {
+            draft.validate(context)
+            editor.applyImport(draft)
+        }
+        assertEquals("Before", editor.values["title"])
+        assertEquals("saved", editor.projectIdentifier)
+        assertEquals("brief", editor.mode)
     }
 }

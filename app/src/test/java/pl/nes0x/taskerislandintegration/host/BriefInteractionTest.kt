@@ -1,9 +1,4 @@
-package pl.nes0x.taskerislandintegration
-
-import pl.nes0x.taskerislandintergration.HostLaunchActivity
-import pl.nes0x.taskerislandintergration.MainActivity
-import pl.nes0x.taskerislandintergration.SendReceiver
-import pl.nes0x.taskerislandintergration.TaskerIslandIntegrationService
+package pl.nes0x.taskerislandintegration.host
 
 import android.content.Intent
 import android.content.pm.PackageInfo
@@ -23,6 +18,8 @@ import com.sameerasw.island.sdk.IslandCodec
 import com.sameerasw.island.sdk.IslandHostHandle
 import com.sameerasw.island.sdk.IslandPayload
 import com.sameerasw.island.sdk.IslandSchema
+import java.io.ByteArrayOutputStream
+import java.time.Duration
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -33,8 +30,26 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import java.io.ByteArrayOutputStream
-import java.time.Duration
+import pl.nes0x.taskerislandintegration.builder.BuilderState
+import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import pl.nes0x.taskerislandintegration.configuration.SurfaceButton
+import pl.nes0x.taskerislandintegration.configuration.briefTap
+import pl.nes0x.taskerislandintegration.configuration.integerOrNull
+import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.taskerislandintegration.configuration.surfaceField
+import pl.nes0x.taskerislandintegration.island.Delivery
+import pl.nes0x.taskerislandintegration.island.IslandBridge
+import pl.nes0x.taskerislandintegration.island.IslandCommand
+import pl.nes0x.taskerislandintegration.storage.IslandStore
+import pl.nes0x.taskerislandintegration.tasker.PluginProtocol
+import pl.nes0x.taskerislandintegration.tasker.SEND_ACTION
+import pl.nes0x.taskerislandintegration.tasker.TaskerBlock
+import pl.nes0x.taskerislandintegration.tasker.TaskerEvents
+import pl.nes0x.taskerislandintegration.ui.AppTheme
+import pl.nes0x.taskerislandintergration.HostLaunchActivity
+import pl.nes0x.taskerislandintergration.MainActivity
+import pl.nes0x.taskerislandintergration.SendReceiver
+import pl.nes0x.taskerislandintergration.TaskerIslandIntegrationService
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -779,4 +794,20 @@ class BriefInteractionTest {
     }
 
     private fun callbacks() = shadowOf(application).broadcastIntents.filter { it.action == TaskerEvents.ACTION }
+
+    @Test fun gesturePeekOnlyTargetsItsOriginalVisibleEntry() {
+        send("""{"key":"timer","text":"Ready"}""")
+        fun peek() = IslandBridge.performGestureActions(application, "timer", "item", "timer", "tap", "peek")
+        peek()
+        send("""{"key":"timer","text":"Ready"}""")
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(350))
+        assertTrue(requests.isEmpty())
+        peek()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(350))
+        assertEquals(listOf("timer" to HostRequestType.PEEK), requests)
+        send("""{"key":"timer","line_visible":false}""")
+        peek()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(350))
+        assertEquals(1, requests.size)
+    }
 }

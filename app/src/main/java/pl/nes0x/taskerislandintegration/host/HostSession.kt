@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.host
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -6,14 +6,20 @@ import android.os.DeadObjectException
 import android.os.Handler
 import android.os.RemoteException
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.graphics.scale
 import com.sameerasw.island.sdk.HostGrantStore
 import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IslandHostHandle
 import com.sameerasw.island.sdk.IslandPayload
 import kotlin.math.sqrt
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import pl.nes0x.taskerislandintegration.island.Delivery
+import pl.nes0x.taskerislandintegration.island.Dispatch
+import pl.nes0x.taskerislandintegration.tasker.PluginProtocol
+import pl.nes0x.taskerislandintegration.ui.Connection
 
 /** Owns the current Binder connection and all requests tied to its lifetime. */
 internal class HostSession(

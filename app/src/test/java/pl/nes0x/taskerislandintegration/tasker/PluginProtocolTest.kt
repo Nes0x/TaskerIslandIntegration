@@ -1,6 +1,4 @@
-package pl.nes0x.taskerislandintegration
-
-import pl.nes0x.taskerislandintergration.PluginReceiver
+package pl.nes0x.taskerislandintegration.tasker
 
 import android.app.Activity
 import android.content.BroadcastReceiver
@@ -9,6 +7,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Looper
 import com.joaomgcd.taskerpluginlibrary.TaskerPluginConstants
+import java.time.Duration
 import net.dinglisch.android.tasker.TaskerPlugin
 import org.junit.Assert.*
 import org.junit.Before
@@ -18,7 +17,19 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import java.time.Duration
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.builder.BuilderState
+import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
+import pl.nes0x.taskerislandintegration.configuration.MAX_EMBEDDED_IMAGE_CHARS
+import pl.nes0x.taskerislandintegration.configuration.briefTap
+import pl.nes0x.taskerislandintegration.configuration.hasBriefPage
+import pl.nes0x.taskerislandintegration.configuration.pairs
+import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.taskerislandintegration.island.Delivery
+import pl.nes0x.taskerislandintegration.island.IslandEntries
+import pl.nes0x.taskerislandintegration.island.model.Pill
+import pl.nes0x.taskerislandintegration.storage.IslandStore
+import pl.nes0x.taskerislandintergration.PluginReceiver
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -37,6 +48,15 @@ class PluginProtocolTest {
         IslandStore.rotateToken(application)
         IslandStore.setAllowUnauthenticatedAccess(application, false)
         runBlock(TaskerBlock.IslandAction, "action" to "clear")
+    }
+
+    @Test fun legacyBriefTapAliasSurvivesFieldFilteringAndExplicitActionWins() {
+        runBlock(TaskerBlock.IslandAction, "kind" to "brief", "tap" to "callback")
+        assertEquals("callback", IslandStore.load(application, "brief").single()["brief_tap"])
+        runBlock(TaskerBlock.IslandAction, "kind" to "brief", "tap" to "callback", "brief_tap" to "default")
+        val saved = IslandStore.load(application, "brief").single()
+        assertEquals("default", saved["brief_tap"])
+        assertFalse("tap" in saved)
     }
 
     @Test fun substitutedOversizedImageIsOmittedAndFeedbackKeepsTheRestOfTheAction() {

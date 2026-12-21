@@ -1,10 +1,21 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.host
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import androidx.core.graphics.createBitmap
 import com.sameerasw.island.sdk.*
+import pl.nes0x.taskerislandintegration.configuration.Gesture
+import pl.nes0x.taskerislandintegration.configuration.Gestures
+import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import pl.nes0x.taskerislandintegration.island.model.BriefCard
+import pl.nes0x.taskerislandintegration.island.model.EntryIcon
+import pl.nes0x.taskerislandintegration.island.model.IslandOption
+import pl.nes0x.taskerislandintegration.island.model.MediaAttachment
+import pl.nes0x.taskerislandintegration.island.model.Pill
+import pl.nes0x.taskerislandintegration.island.model.PillCell
+import pl.nes0x.taskerislandintegration.island.model.Tone
+import pl.nes0x.taskerislandintegration.surface.decodeEmbeddedImage
 
 /** SDK mapping shared by local previews and the Binder publisher. */
 object HostPayloadFactory {

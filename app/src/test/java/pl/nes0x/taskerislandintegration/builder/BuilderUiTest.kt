@@ -1,15 +1,11 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.builder
 
 import android.content.ComponentName
 import android.view.WindowManager.LayoutParams
-import pl.nes0x.taskerislandintergration.EditIslandAction
-import pl.nes0x.taskerislandintergration.EditJson
-import pl.nes0x.taskerislandintergration.MainActivity
-
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.text.TextLayoutResult
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -18,6 +14,15 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
+import pl.nes0x.taskerislandintegration.island.IslandBridge
+import pl.nes0x.taskerislandintegration.island.model.Pill
+import pl.nes0x.taskerislandintegration.storage.IslandStore
+import pl.nes0x.taskerislandintegration.storage.Project
+import pl.nes0x.taskerislandintergration.EditIslandAction
+import pl.nes0x.taskerislandintergration.EditJson
+import pl.nes0x.taskerislandintergration.MainActivity
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "en")

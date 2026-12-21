@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.updates
 
 import android.app.NotificationManager
 import org.junit.Assert.*
@@ -8,6 +8,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import pl.nes0x.taskerislandintegration.R
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])

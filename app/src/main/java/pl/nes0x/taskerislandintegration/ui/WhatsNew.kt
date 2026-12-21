@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,6 +25,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.builder.BuilderIcon
+import pl.nes0x.taskerislandintegration.tasker.PluginIcon
 
 @Composable
 internal fun WhatsNewOnUpdate() {

@@ -1,11 +1,10 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.builder
 
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -13,12 +12,25 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import java.io.Reader
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.Reader
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.builder.feedback.BuilderOperation
+import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
+import pl.nes0x.taskerislandintegration.configuration.parseConfiguration
+import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.taskerislandintegration.configuration.validation.ListValidator
+import pl.nes0x.taskerislandintegration.configuration.validation.MODES
+import pl.nes0x.taskerislandintegration.configuration.validation.modeLabelResource
+import pl.nes0x.taskerislandintegration.island.IslandEntries
+import pl.nes0x.taskerislandintegration.storage.BuilderLibrary
+import pl.nes0x.taskerislandintegration.storage.IslandStore
+import pl.nes0x.taskerislandintegration.ui.IslandInputShape
 
 internal fun Reader.readDocument(context: Context): String = buildString {
     val buffer = CharArray(DEFAULT_BUFFER_SIZE)
@@ -37,6 +49,9 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
     val scope = rememberCoroutineScope()
     val input = builderState.editingJson ?: builderState.rejectedSource ?: remember { builderState.json().toString(2) }
     var error by remember { mutableStateOf("") }
+    var importing by remember { mutableStateOf(false) }
+    var reading by remember { mutableStateOf(false) }
+    val editable = !importing && !reading
     var discard by remember { mutableStateOf(false) }
     fun reportError(failure: Throwable) {
         error = failure.message?.takeIf(String::isNotBlank) ?: context.getString(R.string.builder_document_failed)
@@ -52,8 +67,7 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
     fun export(): String {
         val jsonObject = ConfigurationJson.parse(input)
         ListValidator.checkLists(parseConfiguration(jsonObject))
-        jsonObject.remove("token")
-        return jsonObject.toString()
+        return ConfigurationJson.publicDocument(jsonObject)
     }
     var pending by builderState::pendingFile
     fun documentOperation(block: suspend () -> Unit) {
@@ -79,20 +93,25 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
     }
     val read = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) documentOperation {
-            val document = withContext(Dispatchers.IO) {
-                requireNotNull(context.contentResolver.openInputStream(uri)).bufferedReader().use { it.readDocument(context) }
+            reading = true
+            try {
+                val document = withContext(Dispatchers.IO) {
+                    requireNotNull(context.contentResolver.openInputStream(uri)).bufferedReader().use { it.readDocument(context) }
+                }
+                edit(document)
+            } finally {
+                reading = false
             }
-            edit(document)
         }
     }
     AlertDialog(onDismissRequest = close, title = { Text(context.getString(R.string.builder_json_dialog_title)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             Text(context.getString(R.string.inline_export_excludes_the_token_im_ca5153a6))
-            OutlinedTextField(input, ::edit, maxLines = 8, label = { Text(context.getString(R.string.builder_json_field_label)) },
+            OutlinedTextField(input, ::edit, enabled = editable, maxLines = 8, label = { Text(context.getString(R.string.builder_json_field_label)) },
                 supportingText = { Text(stringResource(R.string.variable_json_hint)) }, shape = IslandInputShape)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = { clipboard.primaryClip?.getItemAt(0)?.text?.let { edit(it.toString()) } }) { Text(context.getString(R.string.inline_paste_2e1acf23)) }
-                for (prefix in listOf("", "json:")) TextButton(onClick = {
+                TextButton(enabled = editable, onClick = { clipboard.primaryClip?.getItemAt(0)?.text?.let { edit(it.toString()) } }) { Text(context.getString(R.string.inline_paste_2e1acf23)) }
+                for (prefix in listOf("", "json:")) TextButton(enabled = editable, onClick = {
                     runCatching { clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.app_name), prefix + export())) }
                         .onSuccess { builderState.report(BuilderOperation.DOCUMENT, listOf(context.getString(
                             if (prefix.isEmpty()) R.string.inline_json_copied_4e2e2521 else R.string.inline_tasker_extra_copied_7bd412db,
@@ -101,33 +120,41 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
                 }) { Text(if (prefix.isEmpty()) context.getString(R.string.inline_copy_9aafa61c) else context.getString(R.string.builder_send_intent_button)) }
             }
             FlowRow {
-                TextButton(onClick = { read.launch(arrayOf("*/*")) }) { Text(context.getString(R.string.inline_open_file_18ec11d2)) }
-                TextButton(onClick = {
+                TextButton(enabled = editable, onClick = { read.launch(arrayOf("*/*")) }) { Text(context.getString(R.string.inline_open_file_18ec11d2)) }
+                TextButton(enabled = editable, onClick = {
                     runCatching { pending = export(); write.launch("island.json") }.onFailure(::reportError)
                 }) { Text(context.getString(R.string.inline_save_file_14bfef85)) }
             }
             if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
         }
     }, confirmButton = {
-        Button(onClick = {
-            runCatching {
-                val next = BuilderState()
-                next.importJson(context, input, discard)
-                val errors = next.rules().errors(context)
-                require(errors.isEmpty()) { errors.joinToString() }
-                val identifier = builderState.projectIdentifier.takeIf { next.mode == builderState.mode }
-                val token = builderState.values["token"]
-                builderState.importJson(context, input, acceptUnknown = discard)
-                builderState.acknowledgeUnknown()
-                builderState.values.remove("token")
-                if (token != null) builderState.values["token"] = token
-                builderState.projectIdentifier = identifier
-                builderState.clearFeedback(BuilderOperation.DOCUMENT)
-                builderState.clearFeedback(BuilderOperation.IMPORT)
-                close()
-            }.onFailure {
-                reportError(it)
-                discard = error.startsWith(context.getString(R.string.inline_unsupported_fields_8f387403))
+        Button(enabled = editable, onClick = {
+            val source = input
+            val skipUnknown = discard
+            importing = true
+            scope.launch {
+                try {
+                    val next = withContext(Dispatchers.Default) {
+                        DraftImport.parse(context, source, skipUnknown).also { it.validate(context) }
+                    }
+                    val identifier = builderState.projectIdentifier.takeIf { next.mode == builderState.mode }
+                    val token = builderState.values["token"]
+                    builderState.applyImport(next)
+                    builderState.acknowledgeUnknown()
+                    builderState.values.remove("token")
+                    if (token != null) builderState.values["token"] = token
+                    builderState.projectIdentifier = identifier
+                    builderState.clearFeedback(BuilderOperation.DOCUMENT)
+                    builderState.clearFeedback(BuilderOperation.IMPORT)
+                    close()
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (failure: Exception) {
+                    reportError(failure)
+                    discard = error.startsWith(context.getString(R.string.inline_unsupported_fields_8f387403))
+                } finally {
+                    importing = false
+                }
             }
         }) { Text(if (discard) context.getString(R.string.inline_skip_these_fields_46bfbaba) else context.getString(R.string.inline_import_580ed47d)) }
     }, dismissButton = { TextButton(onClick = close) { Text(context.getString(R.string.inline_cancel_369629f8)) } })
