@@ -2,11 +2,17 @@
 <resources>
     <string name="whats_new_title">Co nowego</string>
     <string name="whats_new_version">Wersja %1$s</string>
-    <string name="whats_new_preview">Podgląd w kreatorze</string>
-    <string name="whats_new_preview_body">Rozwiń podgląd u góry bez wychodzenia z ustawień. Sprawdź karty Brief, przełączniki, przyciski i strony bez wysyłania czegokolwiek.</string>
-    <string name="whats_new_navigation">Prostsze opcje i płynniejsze przejścia</string>
-    <string name="whats_new_navigation_body">Sekcje z kilkoma ustawieniami otwierają się osobno. Animacje wyłączysz w Ustawieniach: Wygląd → Ogranicz animacje.</string>
+    <string name="whats_new_preview">Pigułka i linia w podglądzie</string>
+    <string name="whats_new_preview_body">Przypięty podgląd pokazuje szerszą pigułkę i linię obok siebie, gdy jest miejsce. Rozwiń go dotknięciem lub gestem w dół. Włącz „Kapsułka”, by zobaczyć pigułkę na kolorowym tle.</string>
+    <string name="whats_new_test">Podgląd i test na wyspie</string>
+    <string name="whats_new_test_body">Wypróbuj karty Brief, przełączniki, przyciski i strony bez wysyłania. Aby sprawdzić element w Essentials, wybierz „Sprawdź przed dodaniem”.</string>
+    <string name="whats_new_feedback">Uwagi w jednym miejscu</string>
+    <string name="whats_new_feedback_body">W Uwagach znajdziesz ostrzeżenia, wyjaśnienia, dlaczego coś może nie pojawić się na wyspie, i wynik ostatniego testu.</string>
+    <string name="whats_new_navigation">Prostsze opcje i nawigacja</string>
+    <string name="whats_new_navigation_body">Sekcje z kilkoma ustawieniami otwierają się osobno. Przesuń palcem, by zmienić krok lub ekran. Zapisane elementy, ustawienia i Brief mają płynniejsze przejścia. Aby wyłączyć animacje, wybierz: Ustawienia → Wygląd → Ogranicz animacje.</string>
     <string name="whats_new_images">Więcej sposobów dodawania obrazów</string>
-    <string name="whats_new_images_body">Wybierz obraz z plików, z linku do obrazu albo ze zmiennej Taskera. Obraz z linku nie trafi do folderu Pobrane.</string>
+    <string name="whats_new_images_body">Wybierz obraz z plików, z linku albo ze zmiennej Taskera. Obraz z linku nie zapisuje się w folderze Pobrane.</string>
+    <string name="whats_new_fixes">Drobne poprawki w kreatorze</string>
+    <string name="whats_new_fixes_body">Przewijanie nie zamyka już przypadkiem podglądu. Po teście domyślna pigułka nie pojawia się dwa razy.</string>
     <string name="whats_new_done">Gotowe</string>
 </resources>
