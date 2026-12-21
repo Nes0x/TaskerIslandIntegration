@@ -5,7 +5,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WhatsNewStateTest {
-    private val current = WhatsNewVersion("1.5.2", 10)
+    private val current = WhatsNewVersion("1.6.0", 10)
     private val previous = WhatsNewVersion("1.5.1", 9)
 
     @Test fun anExistingInstallWithoutAMarkerShowsNotesOnce() {
@@ -22,9 +22,9 @@ class WhatsNewStateTest {
     @Test fun aRecordedUpgradeShowsOnlyForAReleaseWithHighlights() {
         val install = WhatsNewState.Install(current, updatedInPlace = true)
         assertTrue(WhatsNewState.shouldOpen(install, observed = previous))
-        assertFalse(WhatsNewState.shouldOpen(install.copy(version = WhatsNewVersion("1.5.3", 11)), previous))
+        assertFalse(WhatsNewState.shouldOpen(install.copy(version = WhatsNewVersion("1.6.1", 11)), previous))
         assertFalse(WhatsNewState.shouldOpen(install.copy(version = previous.copy(code = 10)), observed = null))
         assertFalse(WhatsNewState.shouldOpen(install.copy(version = current.copy(code = 11)), current))
-        assertFalse(WhatsNewState.shouldOpen(install, observed = WhatsNewVersion("1.5.3", 11)))
+        assertFalse(WhatsNewState.shouldOpen(install, observed = WhatsNewVersion("1.6.1", 11)))
     }
 }

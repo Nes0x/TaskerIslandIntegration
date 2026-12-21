@@ -3,7 +3,7 @@
     <string name="whats_new_title">What\'s new</string>
     <string name="whats_new_version">Version %1$s</string>
     <string name="whats_new_preview">Preview in the builder</string>
-    <string name="whats_new_preview_body">Expand the preview at the top without leaving your settings. You can try the controls there before sending anything.</string>
+    <string name="whats_new_preview_body">Expand the preview at the top without leaving your settings. Try Brief cards, switches, buttons and pages without sending anything.</string>
     <string name="whats_new_navigation">Clearer options and smoother transitions</string>
     <string name="whats_new_navigation_body">Sections with several settings open on their own. To turn off transitions, go to Settings → Appearance → Reduce motion.</string>
     <string name="whats_new_images">More ways to add images</string>

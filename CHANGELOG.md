@@ -1,10 +1,18 @@
 # Changelog
 
-## Unreleased
+## Unreleased (1.6.0 test build)
 
-- Swipe across the full screen, including cards, buttons, the pinned preview and the footer. The keyboard no longer disables navigation across the screen.
-- See active pills alongside the draft when space permits. Expand the pinned preview to interact with the card.
-- Open feedback from a compact icon showing the message count.
+### New Features
+- See a short What's new summary after updating. Reopen it from Settings → About.
+- Add an image from local files, a direct HTTPS link, or a Tasker variable. Linked images do not create a file in Downloads.
+
+### Improvements
+- Expand the pinned preview and try Brief cards, switches, buttons, page navigation and audio panel controls without sending anything.
+- Swipe between steps and open only the settings for the section you're editing. Use Reduce motion in Appearance to disable app transitions.
+- Find warnings, display limitations and test results together in Feedback.
+
+### Bug Fixes
+- Keep the default pill from appearing twice after a test and prevent normal scrolling from accidentally closing the preview.
 
 ## 1.5.1
 
