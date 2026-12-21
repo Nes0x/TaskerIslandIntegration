@@ -82,6 +82,7 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
     val formScroll = subgroupScroll ?: sectionScroll ?: if (builderState.step == 1) optionsListScroll else scroll
     val hasPreview = builderState.mode != "action"
     var previewExpanded by rememberSaveable { mutableStateOf(false) }
+    val previewScroll = if (hasPreview && previewExpanded) rememberScrollState() else null
     var reviewing by remember { mutableStateOf(false) }
     LaunchedEffect(dialog) {
         // A saved draft from the old UI may still point at its preview dialog.
@@ -232,7 +233,14 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                                 BuilderStepTabs(steps, builderState.step, progress, onSelect = ::goTo)
                             }
                         }
-                        FloatingNavigationSurface(Modifier.testTag("builder_preview_panel"), shape = builderNavigationShape) {
+                        val previewPanel = Modifier.testTag("builder_preview_panel").let {
+                            when {
+                                previewScroll != null -> it.builderExpandedPreviewSwipe(previewScroll) { previewExpanded = false }
+                                hasPreview -> it.builderCollapsedPreviewSwipe { previewExpanded = true }
+                                else -> it
+                            }
+                        }
+                        FloatingNavigationSurface(previewPanel, shape = builderNavigationShape) {
                             Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 1.dp)) {
                                 Row(
                                     Modifier.fillMaxWidth(),
@@ -248,9 +256,9 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                                     BuilderFeedbackButton(feedback) { dialog = "feedback" }
                                 }
                                 Box(Modifier.fillMaxWidth().appExpansionMotion()) {
-                                    if (hasPreview && previewExpanded) {
+                                    if (previewScroll != null) {
                                         BuilderPreviewDetails(builderState.mode, configuration, rules.surface,
-                                            detailsMaxHeight, canTest = canExport) { reviewing = true }
+                                            detailsMaxHeight, previewScroll, canTest = canExport) { reviewing = true }
                                     }
                                 }
                             }
