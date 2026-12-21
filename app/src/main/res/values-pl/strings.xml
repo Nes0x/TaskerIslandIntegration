@@ -913,4 +913,16 @@
     <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
     <string name="preview_capsule_toggle">Kapsułka</string>
     <string name="preview_interaction_short_note">Stuknij lub przytrzymaj. Nic nie wysyłasz.</string>
+    <string name="preview_controls_note">Wypróbuj elementy. Nic nie wysyłasz.</string>
+    <string name="preview_option_on">Przełącznik włączony</string>
+    <string name="preview_option_off">Przełącznik wyłączony</string>
+    <string name="preview_brief_tapped">Dotknięcie karty Brief</string>
+    <string name="preview_panel_tapped">Dotknięcie panelu</string>
+    <string name="preview_attachment_hide">Ukryj panel audio</string>
+    <string name="preview_attachment_show">Pokaż panel audio</string>
+    <string name="preview_attachment_hidden">Panel audio ukryty w podglądzie</string>
+    <string name="preview_attachment_shown">Panel audio widoczny w podglądzie</string>
+    <string name="preview_line_opens_view">Otwiera widok rozwinięty</string>
+    <string name="preview_line_no_view">Brak widoku rozwiniętego</string>
+    <string name="preview_brief_opened">Otwarto stronę Brief</string>
 </resources>

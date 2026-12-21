@@ -579,7 +579,7 @@ private fun BuilderPreviewOnlyDialog(
                 else if (hasVariables) {
                     if (!attachmentUnavailable) Text(stringResource(R.string.review_literal_unavailable))
                     BuilderSamplePreview(mode, configuration)
-                } else ComponentPreview(mode, configuration, includeSurface = true)
+                } else BuilderLocalPreview(mode, configuration, hasSurface = BuilderRules(mode, configuration).surface)
             }
         },
         confirmButton = {
@@ -592,11 +592,5 @@ private fun BuilderPreviewOnlyDialog(
 internal fun BuilderSamplePreview(mode: String, configuration: IslandConfiguration) {
     val example = stringResource(R.string.review_sample_value)
     val preview = remember(configuration, example) { configuration.withSampleValues(example) }
-    ComponentPreview(
-        mode, preview,
-        // A Brief card already previews its title. Only show its second surface
-        // here when it has separate content. A pill can explicitly enable an empty panel.
-        includeSurface = preview.hasExpanded(),
-        showCaption = false,
-    )
+    BuilderLocalPreview(mode, preview, hasSurface = BuilderRules(mode, preview).surface)
 }
