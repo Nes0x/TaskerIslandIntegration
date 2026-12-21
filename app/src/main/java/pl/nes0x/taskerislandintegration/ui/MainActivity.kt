@@ -4,8 +4,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -136,7 +134,6 @@ private fun ApplicationScreen(
 private fun DockedAppNavigation(selected: Int, onSelect: (Int) -> Unit) {
     val destinations = listOf(R.string.main_tab_island, R.string.main_tab_builder, R.string.main_tab_settings)
     val colors = MaterialTheme.colorScheme
-    val motion = LocalAppMotionEnabled.current
     DockedNavigationSurface(Modifier.testTag("main_navigation")) {
         Row(
             modifier = Modifier.fillMaxWidth().selectableGroup().padding(6.dp),
@@ -145,10 +142,7 @@ private fun DockedAppNavigation(selected: Int, onSelect: (Int) -> Unit) {
         ) {
             destinations.forEachIndexed { index, label ->
                 val active = selected == index
-                val target = if (active) 1f else 0f
-                val selection = if (motion) {
-                    animateFloatAsState(target, tween(durationMillis = 160), label = "tab selection").value
-                } else target
+                val selection = appTabSelection(active)
                 val textColor = lerp(colors.onSurfaceVariant, colors.onSecondaryContainer, selection)
                 Column(
                     modifier = Modifier.weight(1f)

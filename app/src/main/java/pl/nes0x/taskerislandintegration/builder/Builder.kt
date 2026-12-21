@@ -17,6 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
@@ -82,6 +83,7 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
     val formScroll = subgroupScroll ?: sectionScroll ?: if (builderState.step == 1) optionsListScroll else scroll
     val hasPreview = builderState.mode != "action"
     var previewExpanded by rememberSaveable { mutableStateOf(false) }
+    val previewScroll = if (hasPreview && previewExpanded) rememberScrollState() else null
     var reviewing by remember { mutableStateOf(false) }
     LaunchedEffect(dialog) {
         // A saved draft from the old UI may still point at its preview dialog.
@@ -232,7 +234,14 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                                 BuilderStepTabs(steps, builderState.step, progress, onSelect = ::goTo)
                             }
                         }
-                        FloatingNavigationSurface(Modifier.testTag("builder_preview_panel"), shape = builderNavigationShape) {
+                        val previewPanel = Modifier.testTag("builder_preview_panel").let {
+                            when {
+                                previewScroll != null -> it.builderExpandedPreviewSwipe(previewScroll) { previewExpanded = false }
+                                hasPreview -> it.builderCollapsedPreviewSwipe { previewExpanded = true }
+                                else -> it
+                            }
+                        }
+                        FloatingNavigationSurface(previewPanel, shape = builderNavigationShape) {
                             Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 1.dp)) {
                                 Row(
                                     Modifier.fillMaxWidth(),
@@ -248,9 +257,9 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                                     BuilderFeedbackButton(feedback) { dialog = "feedback" }
                                 }
                                 Box(Modifier.fillMaxWidth().appExpansionMotion()) {
-                                    if (hasPreview && previewExpanded) {
+                                    if (previewScroll != null) {
                                         BuilderPreviewDetails(builderState.mode, configuration, rules.surface,
-                                            detailsMaxHeight, canTest = canExport) { reviewing = true }
+                                            detailsMaxHeight, previewScroll, canTest = canExport) { reviewing = true }
                                     }
                                 }
                             }
@@ -365,6 +374,7 @@ private fun BuilderStepTabs(steps: List<Int>, currentStep: Int, progress: String
     Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         steps.forEach { step ->
             val selected = currentStep == step
+            val selection = appTabSelection(selected)
             Box(
                 modifier = Modifier.weight(1f)
                     .heightIn(min = 48.dp)
@@ -373,17 +383,18 @@ private fun BuilderStepTabs(steps: List<Int>, currentStep: Int, progress: String
                     .then(if (selected) Modifier.semantics { stateDescription = progress } else Modifier),
                 contentAlignment = Alignment.Center,
             ) {
-                if (selected) {
+                if (selection > 0f) {
                     Box(
                         Modifier.matchParentSize().padding(vertical = 4.dp)
-                            .clip(CircleShape).background(colors.secondaryContainer),
+                            .clip(CircleShape)
+                            .background(colors.secondaryContainer.copy(alpha = colors.secondaryContainer.alpha * selection)),
                     )
                 }
                 Text(
                     stringResource(builderSteps[step]),
                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 5.dp),
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (selected) colors.onSecondaryContainer else colors.onSurfaceVariant,
+                    color = lerp(colors.onSurfaceVariant, colors.onSecondaryContainer, selection),
                     textAlign = TextAlign.Center,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,

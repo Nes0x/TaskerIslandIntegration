@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -41,7 +41,6 @@ internal fun BuilderPreviewRow(
         modifier.heightIn(min = 48.dp)
             .testTag("builder_inline_preview")
             .clip(MaterialTheme.shapes.medium)
-            .builderPreviewSwipe(expanded, onToggle)
             .clickable(onClickLabel = label, role = Role.Button, onClick = onToggle)
             .semantics { stateDescription = state }
             .padding(start = 8.dp, end = 6.dp, top = 3.dp, bottom = 3.dp),
@@ -84,6 +83,7 @@ internal fun BuilderPreviewDetails(
     configuration: IslandConfiguration,
     hasSurface: Boolean,
     detailsMaxHeight: Dp,
+    scroll: ScrollState,
     canTest: Boolean,
     onTest: () -> Unit,
 ) {
@@ -96,7 +96,7 @@ internal fun BuilderPreviewDetails(
     ) {
         Column(
             Modifier.fillMaxWidth().heightIn(max = detailsMaxHeight).testTag("builder_preview_scroll")
-                .verticalScroll(rememberScrollState()).padding(vertical = 4.dp),
+                .verticalScroll(scroll).padding(vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             val note = if (mode == "item") R.string.preview_interaction_note else R.string.builder_appearance_preview_note
