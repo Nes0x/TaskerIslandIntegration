@@ -12,7 +12,7 @@ import org.robolectric.annotation.GraphicsMode
 import pl.nes0x.taskerislandintergration.EditIslandAction
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "en-w390dp-h760dp")
+@Config(sdk = [34], qualifiers = "en")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class BuilderLocalPreviewTest {
     @get:Rule val ui = createAndroidComposeRule<EditIslandAction>()
