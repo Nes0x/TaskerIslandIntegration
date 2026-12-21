@@ -294,6 +294,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Dalej: eksport").performClick()
 
         composeRule.onNodeWithTag("builder_inline_preview").performClick()
+        composeRule.onNodeWithTag("builder_preview_brief_card").performScrollTo().performClick()
         composeRule.onNodeWithText("Rano").assertExists()
         composeRule.onNodeWithText("Poprzednia").assertIsNotEnabled()
         composeRule.onNodeWithText("Następna").performScrollTo().performClick()

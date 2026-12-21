@@ -121,6 +121,7 @@ class EnglishUiTest {
         composeRule.onNodeWithText("Buttons").assertExists()
         composeRule.onNodeWithText("Next: export").performClick()
         composeRule.onNodeWithTag("builder_inline_preview").performClick()
+        composeRule.onNodeWithTag("builder_preview_brief_card").performScrollTo().performClick()
         composeRule.onNodeWithText("Refresh").assertExists()
     }
 
