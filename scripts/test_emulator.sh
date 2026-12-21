@@ -19,20 +19,22 @@ assert_screen() {
 }
 # Match the English UI on the default CI emulator, including the empty list.
 screen_label() {
-    python3 - "$(dirname "${BASH_SOURCE[0]}")/../app/src/main/res/values/strings.xml" "$1" <<'PY'
+    python3 - "$(dirname "${BASH_SOURCE[0]}")/../app/src/main/res/values" "$1" <<'PY'
 import sys
+from pathlib import Path
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import quoteattr
 
-resources = ET.parse(sys.argv[1])
 name = sys.argv[2]
+file = "whats_new_strings.xml" if name.startswith("whats_new_") else "strings.xml"
+resources = ET.parse(Path(sys.argv[1]) / file)
 if name == "saved_items_count":
     label = resources.findtext("./plurals[@name='saved_items_count']/item[@quantity='one']").replace("%1$d", "1")
 else:
     label = resources.findtext(f"./string[@name='{name}']")
 if not label:
     sys.exit(f"Missing {name}")
-print("text=" + quoteattr(label))
+print("text=" + quoteattr(label.replace(r"\'", "'")))
 PY
 }
 empty_items_label=$(screen_label main_saved_items_empty)
@@ -63,8 +65,19 @@ assert_screen "$one_item_label"
 assert_screen SmokeTest
 # Optionally upgrade the installed baseline with a debug APK signed by the same key.
 if [[ -n "${1:-}" ]]; then
+    installed_version() {
+        adb shell dumpsys package "$pkg" | awk -F= '/^[[:space:]]*versionName=/ && !seen++ { print $2 }' | tr -d '\r'
+    }
+    highlights_file="$(dirname "${BASH_SOURCE[0]}")/../app/src/main/java/pl/nes0x/taskerislandintegration/ui/WhatsNewState.kt"
+    highlights_version=$(sed -nE 's/.*FIRST_NOTES_NAME = "([^"]+)".*/\1/p' "$highlights_file")
+    before_version=$(installed_version)
     adb install -r "$1"
     adb shell am start -W -n "$pkg/.MainActivity"
+    after_version=$(installed_version)
+    if [[ "$after_version" == "$highlights_version" && "$after_version" != "$before_version" ]]; then
+        assert_screen "$(screen_label whats_new_title)"
+        adb shell input keyevent KEYCODE_BACK
+    fi
     assert_screen SmokeTest
 fi
 adb shell am broadcast -n "$pkg/.SendReceiver" -a "$send_action" --es token "$token" --es key emulator --es action remove
