@@ -92,8 +92,7 @@ internal fun BuilderPreviewDetails(
     onTest: () -> Unit,
 ) {
     val context = LocalContext.current
-    var previewEvent by remember(mode) { mutableStateOf("") }
-    var compactEvent by remember(mode, configuration) { mutableStateOf("") }
+    var previewEvent by remember(mode, configuration) { mutableStateOf("") }
     Column(
         Modifier.fillMaxWidth().testTag("builder_preview_details").padding(horizontal = 8.dp, vertical = 4.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -103,7 +102,7 @@ internal fun BuilderPreviewDetails(
                 .verticalScroll(scroll).padding(vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            val note = if (mode == "item") R.string.preview_interaction_note else R.string.builder_appearance_preview_note
+            val note = if (mode == "item") R.string.preview_interaction_note else R.string.preview_controls_note
             if (mode == "item" && !configuration.isDisabled("compact_visible")) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -119,34 +118,107 @@ internal fun BuilderPreviewDetails(
             } else {
                 Text(stringResource(note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            ComponentPreview(mode, configuration, includeSurface = false, showCaption = false, capsulePreview = capsulePreview,
-                onCompactGesture = { target, gesture ->
-                    compactEvent = compactPreviewSummary(context, configuration, target, gesture)
-                },
-            )
-            if (mode in VIEW && hasSurface) {
-                Text(stringResource(R.string.inline_view_preview_29c42fe5), style = MaterialTheme.typography.labelLarge)
-                SurfaceBody(configuration.surfaceKey(mode), mode, configuration, info = IslandBridge.previewHostInfo) { gesture, actions, identifier, value ->
-                    previewEvent = listOfNotNull(
-                        IslandEventFilter.fromGesture(gesture)?.let { context.getString(it.label) } ?: gesture,
-                        identifier.takeIf { it.isNotBlank() }, value.takeIf { it.isNotBlank() },
-                        actions.takeIf { it.isNotBlank() }?.let { actionSummary(context, it) },
-                    ).joinToString(" · ")
-                }
-                if (previewEvent.isNotBlank()) Text(previewEvent, style = MaterialTheme.typography.bodySmall)
-            }
+            BuilderLocalContent(mode, configuration, hasSurface, capsulePreview) { previewEvent = it }
         }
-        if (compactEvent.isNotBlank()) {
-            Text(
-                compactEvent,
-                Modifier.testTag("builder_compact_preview_result").semantics { liveRegion = LiveRegionMode.Polite },
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+        BuilderLocalPreviewFeedback(previewEvent)
         ReviewBeforeAddingButton(enabled = canTest, onClick = onTest)
+    }
+}
+
+@Composable
+internal fun BuilderLocalPreview(
+    mode: String,
+    configuration: IslandConfiguration,
+    hasSurface: Boolean,
+    capsulePreview: Boolean = false,
+) {
+    var feedback by remember(mode, configuration) { mutableStateOf("") }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        BuilderLocalContent(mode, configuration, hasSurface, capsulePreview) { feedback = it }
+        BuilderLocalPreviewFeedback(feedback)
+    }
+}
+
+@Composable
+private fun BuilderLocalContent(
+    mode: String,
+    configuration: IslandConfiguration,
+    hasSurface: Boolean,
+    capsulePreview: Boolean,
+    onFeedback: (String) -> Unit,
+) {
+    val context = LocalContext.current
+    val onAction: (String, String, String, String) -> Unit = { gesture, actions, identifier, value ->
+        val event = if (mode == "brief" && gesture == "tap") "sample_brief_open" else gesture
+        onFeedback(localActionSummary(context, event, actions, identifier, value))
+    }
+    var attachmentVisible by remember(mode, configuration) { mutableStateOf(true) }
+    ComponentPreview(
+        mode, configuration, includeSurface = false, showCaption = false, capsulePreview = capsulePreview,
+        onCompactGesture = { target, gesture ->
+            onFeedback(compactPreviewSummary(context, configuration, target, gesture))
+        },
+        onPreviewAction = onAction,
+    )
+    if (mode == "attach" && hasSurface) {
+        TextButton(
+            onClick = {
+                attachmentVisible = !attachmentVisible
+                onAction(if (attachmentVisible) "sample_attachment_shown" else "sample_attachment_hidden", "", "", "")
+            },
+            modifier = Modifier.testTag("builder_preview_attachment_visibility"),
+        ) {
+            Text(stringResource(if (attachmentVisible) R.string.preview_attachment_hide else R.string.preview_attachment_show))
+        }
+    }
+    // A Brief card opens its local page inside ComponentPreview. Do not render a second page here.
+    if (hasSurface && (mode == "item" || mode == "attach" && attachmentVisible)) {
+        Text(stringResource(R.string.inline_view_preview_29c42fe5), style = MaterialTheme.typography.labelLarge)
+        SurfaceBody(configuration.surfaceKey(mode), mode, configuration, info = IslandBridge.previewHostInfo, preview = onAction)
+    }
+}
+
+@Composable
+private fun BuilderLocalPreviewFeedback(event: String) {
+    if (event.isNotBlank()) {
+        Text(
+            event,
+            Modifier.testTag("builder_compact_preview_result").semantics { liveRegion = LiveRegionMode.Polite },
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+private fun localActionSummary(context: Context, gesture: String, actions: String, identifier: String, value: String): String {
+    when (gesture) {
+        "option" -> return context.getString(if (value == "true") R.string.preview_option_on else R.string.preview_option_off)
+        "sample_attachment_shown" -> return context.getString(R.string.preview_attachment_shown)
+        "sample_attachment_hidden" -> return context.getString(R.string.preview_attachment_hidden)
+    }
+    val label = when (gesture) {
+        "card_tap" -> context.getString(R.string.preview_brief_tapped)
+        "sample_brief_open" -> context.getString(R.string.preview_brief_opened)
+        "expanded_tap" -> context.getString(R.string.preview_panel_tapped)
+        else -> IslandEventFilter.fromGesture(gesture)?.let { context.getString(it.label) } ?: gesture
+    }
+    return listOfNotNull(
+        label,
+        identifier.takeIf { it.isNotBlank() },
+        value.takeIf { it.isNotBlank() },
+        actions.takeIf { it.isNotBlank() }?.let { previewActionList(context, it) },
+    ).joinToString(" · ")
+}
+
+private fun previewActionList(context: Context, action: String): String {
+    if (action.dynamic()) return context.getString(R.string.preview_interaction_variable)
+    val tokens = Gestures.tokens(action, IslandStore.allowOpen(context))
+    return when {
+        tokens.isEmpty() -> actionSummary(context, "ignore")
+        tokens == listOf("default") -> context.getString(R.string.preview_interaction_host_default)
+        else -> actionSummary(context, tokens.joinToString("+"))
     }
 }
 
@@ -156,17 +228,10 @@ private fun compactPreviewSummary(
     target: PreviewCompactTarget,
     gesture: Gesture,
 ): String {
-    val action = Pill.Builder(configuration).build().action(gesture).orEmpty()
-    val summary = if (action.dynamic()) {
-        context.getString(R.string.preview_interaction_variable)
-    } else {
-        val tokens = Gestures.tokens(action, IslandStore.allowOpen(context))
-        when {
-            tokens.isEmpty() -> actionSummary(context, "ignore")
-            tokens == listOf("default") -> context.getString(R.string.preview_interaction_host_default)
-            else -> actionSummary(context, tokens.joinToString("+"))
-        }
-    }
+    val pill = Pill.Builder(configuration).build()
+    val summary = if (target == PreviewCompactTarget.LINE && gesture == Gesture.TAP) {
+        context.getString(if (BuilderRules("item", configuration).surface) R.string.preview_line_opens_view else R.string.preview_line_no_view)
+    } else previewActionList(context, pill.action(gesture).orEmpty())
     val gestureLabel = if (gesture == Gesture.LONG_PRESS) R.string.preview_interaction_held else R.string.preview_interaction_tapped
     return context.getString(R.string.preview_interaction_summary, context.getString(target.label), context.getString(gestureLabel), summary)
 }

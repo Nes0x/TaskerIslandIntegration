@@ -909,4 +909,16 @@
     <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
     <string name="preview_capsule_toggle">Capsule</string>
     <string name="preview_interaction_short_note">Tap or hold. Nothing is sent.</string>
+    <string name="preview_controls_note">Try the controls here. Nothing is sent.</string>
+    <string name="preview_option_on">Switch on</string>
+    <string name="preview_option_off">Switch off</string>
+    <string name="preview_brief_tapped">Brief card tapped</string>
+    <string name="preview_panel_tapped">Panel tapped</string>
+    <string name="preview_attachment_hide">Hide audio panel</string>
+    <string name="preview_attachment_show">Show audio panel</string>
+    <string name="preview_attachment_hidden">Audio panel hidden in preview</string>
+    <string name="preview_attachment_shown">Audio panel shown in preview</string>
+    <string name="preview_line_opens_view">Opens the expanded view</string>
+    <string name="preview_line_no_view">No expanded view to open</string>
+    <string name="preview_brief_opened">Brief page opened</string>
 </resources>

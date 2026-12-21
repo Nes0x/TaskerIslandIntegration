@@ -441,6 +441,9 @@ class BuilderUiTest {
         ui.onNodeWithText("Import").performClick()
         val before = ui.runOnIdle { IslandBridge.version }
         ui.onNodeWithTag("builder_inline_preview").performClick()
+        ui.onNodeWithTag("builder_preview_brief_page").assertDoesNotExist()
+        ui.onNodeWithTag("builder_preview_brief_card").performScrollTo().performClick()
+        ui.onNodeWithTag("builder_preview_brief_page").assertExists()
         ui.onNodeWithText("Next").performScrollTo().performClick()
         ui.onNodeWithText("Second").assertExists()
         ui.onNodeWithText("Page changed · 2").assertExists()

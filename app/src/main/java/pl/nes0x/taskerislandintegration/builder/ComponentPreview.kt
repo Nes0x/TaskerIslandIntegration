@@ -5,6 +5,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import com.sameerasw.island.sdk.IslandItemPayload
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.*
@@ -16,7 +17,10 @@ import androidx.compose.ui.semantics.semantics
 import com.sameerasw.island.sdk.IslandLinePayload
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,21 +56,21 @@ internal fun ComponentPreview(
     compact: Boolean = false,
     onCompactGesture: ((PreviewCompactTarget, Gesture) -> Unit)? = null,
     capsulePreview: Boolean = false,
+    onPreviewAction: ((gesture: String, actions: String, identifier: String, value: String) -> Unit)? = null,
 ) {
     if (mode == "action") return
+    val previewAction = onPreviewAction.takeUnless { compact }
     if (showCaption) Text(stringResource(R.string.preview_approximate), style = MaterialTheme.typography.labelSmall)
     Card {
         Column(Modifier.padding(if (compact) 4.dp else 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when (mode) {
                 "item" -> ItemPreview(configuration, compact, capsulePreview, onCompactGesture.takeUnless { compact })
-                "option" -> Row(verticalAlignment = Alignment.CenterVertically) {
-                    val option = HostPayloadFactory.option(configuration + ("key" to IslandEntries.targetKey(configuration)))
-                    Text(option.title, Modifier.weight(1f), maxLines = if (compact) 1 else Int.MAX_VALUE,
-                        overflow = TextOverflow.Ellipsis)
-                    Switch(option.checked, null)
+                "option" -> OptionPreview(configuration, compact, previewAction)
+                "brief" -> when {
+                    compact && configuration.booleanValue("draws_content") -> FullPreviewHint()
+                    previewAction != null -> InteractiveBriefPreview(configuration, previewAction)
+                    else -> BriefCardPreview(configuration, compact)
                 }
-                "brief" -> if (compact && configuration.booleanValue("draws_content")) FullPreviewHint()
-                    else BriefCardPreview(configuration, compact)
                 "attach" -> {
                     val track = HostPayloadFactory.attachment(configuration).matchTitle.orEmpty()
                     Text(
@@ -76,7 +80,7 @@ internal fun ComponentPreview(
                     )
                 }
             }
-            if (includeSurface && BuilderRules(mode, configuration).surface) {
+            if (includeSurface && (mode != "brief" || previewAction == null) && BuilderRules(mode, configuration).surface) {
                 SurfaceBody(configuration.surfaceKey(mode), mode, configuration, IslandBridge.previewHostInfo) { _, _, _, _ -> }
             }
         }
@@ -227,7 +231,63 @@ private fun FullPreviewHint() {
 }
 
 @Composable
-internal fun BriefCardPreview(configuration: IslandConfiguration, compact: Boolean = false) {
+private fun OptionPreview(
+    configuration: IslandConfiguration,
+    compact: Boolean,
+    onAction: ((String, String, String, String) -> Unit)?,
+) {
+    val option = HostPayloadFactory.option(configuration + ("key" to IslandEntries.targetKey(configuration)))
+    var checked by remember(configuration) { mutableStateOf(option.checked) }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            option.title, Modifier.weight(1f), maxLines = if (compact) 1 else Int.MAX_VALUE,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Switch(
+            checked = checked,
+            onCheckedChange = onAction?.let { action ->
+                { selected ->
+                    checked = selected
+                    action("option", "callback", option.key, selected.toString())
+                }
+            },
+            modifier = Modifier.testTag("builder_preview_option_switch").semantics { contentDescription = option.title },
+        )
+    }
+}
+
+@Composable
+private fun InteractiveBriefPreview(
+    configuration: IslandConfiguration,
+    onAction: (String, String, String, String) -> Unit,
+) {
+    var pageOpen by remember(configuration) { mutableStateOf(false) }
+    val cardTap = configuration.stringValue("card_tap")
+    BriefCardPreview(configuration, onTap = {
+        when {
+            cardTap.isNotBlank() -> onAction("card_tap", cardTap, "", "")
+            configuration.hasBriefPage() -> {
+                pageOpen = true
+                onAction("tap", configuration.briefTap(), "", "")
+            }
+            else -> onAction("card_tap", "ignore", "", "")
+        }
+    })
+    if (pageOpen) {
+        Column(Modifier.fillMaxWidth().testTag("builder_preview_brief_page")) {
+            TextButton(onClick = { pageOpen = false }) {
+                Text(stringResource(R.string.inline_back_bd6aff21))
+            }
+            SurfaceBody(
+                configuration.surfaceKey("brief"), "brief", configuration,
+                info = IslandBridge.previewHostInfo, preview = onAction,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun BriefCardPreview(configuration: IslandConfiguration, compact: Boolean = false, onTap: (() -> Unit)? = null) {
     val host = IslandBridge.previewHostInfo
     // Use the preferred shape in the editor even when the host may override it.
     val (card, assets) = remember(configuration) {
@@ -238,13 +298,17 @@ internal fun BriefCardPreview(configuration: IslandConfiguration, compact: Boole
     val isSquare = !compact && card.shape == IslandCardShape.SQUARE
     val shape = if (isSquare) Modifier.widthIn(max = 144.dp).fillMaxWidth().aspectRatio(1f)
         else Modifier.fillMaxWidth().heightIn(min = if (compact) 36.dp else 64.dp)
+    val cardShape = MaterialTheme.shapes.large
+    val tapModifier = if (onTap == null) Modifier else Modifier.testTag("builder_preview_brief_card")
+        .clip(cardShape)
+        .clickable(onClickLabel = stringResource(R.string.preview_interaction_tap), role = Role.Button, onClick = onTap)
     Surface(
-        modifier = if (!isSquare && card.drawsContent) shape.height(80.dp) else shape,
-        shape = MaterialTheme.shapes.large,
+        modifier = (if (!isSquare && card.drawsContent) shape.height(80.dp) else shape).then(tapModifier),
+        shape = cardShape,
         color = if (card.drawsContent) islandBackdrop(host) else MaterialTheme.colorScheme.surfaceContainerHighest,
     ) {
         if (card.drawsContent) {
-            SurfaceBody(configuration.surfaceKey("card"), "card", configuration, host)
+            SurfaceBody(configuration.surfaceKey("card"), "card", configuration, host) { _, _, _, _ -> }
         } else if (isSquare) {
             Column(
                 Modifier.fillMaxSize().padding(if (compact) 6.dp else 12.dp),
