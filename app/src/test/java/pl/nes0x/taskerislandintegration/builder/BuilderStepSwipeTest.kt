@@ -25,6 +25,15 @@ class BuilderSwipeTargetTest {
         assertEquals(0, builderSwipeTarget(100f, 20f, 64f, 0, 2, rtl = false))
     }
 
+    @Test fun previewRequiresAVerticalSwipeInTheDirectionThatChangesItsState() {
+        assertTrue(changesBuilderPreview(8f, 64f, 48f, expanded = false))
+        assertTrue(changesBuilderPreview(8f, -64f, 48f, expanded = true))
+        assertTrue(!changesBuilderPreview(0f, 47f, 48f, expanded = false))
+        assertTrue(!changesBuilderPreview(50f, 64f, 48f, expanded = false))
+        assertTrue(!changesBuilderPreview(0f, 64f, 48f, expanded = true))
+        assertTrue(!changesBuilderPreview(0f, -64f, 48f, expanded = false))
+    }
+
     @Test fun swipesFollowReadingDirectionAndNeverWrap() {
         assertEquals(2, builderSwipeTarget(100f, 0f, 64f, 0, 2, rtl = true))
         assertEquals(0, builderSwipeTarget(-100f, 0f, 64f, 0, 2, rtl = true))
@@ -53,6 +62,28 @@ class BuilderStepSwipeTest {
         ui.onNodeWithText("Options").assertIsSelected()
         ui.onNodeWithTag("builder_preview_details").assertDoesNotExist()
         ui.onNodeWithTag("builder_footer").performTouchInput { swipeRight() }
+        ui.onNodeWithText("Basics").assertIsSelected()
+    }
+
+    @Test fun verticalSwipesOnThePreviewHeaderExpandAndCollapseOneTime() {
+        val preview = ui.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
+        val details = ui.onNodeWithTag("builder_preview_details")
+        fun drag(distance: Int) = preview.performTouchInput {
+            val start = Offset(centerX, centerY)
+            swipe(start, start + Offset(0f, distance.dp.toPx()))
+        }
+
+        drag(-64)
+        details.assertDoesNotExist()
+        drag(32)
+        details.assertDoesNotExist()
+        drag(64)
+        details.assertIsDisplayed()
+        // The same swipe must not toggle the already-expanded preview back.
+        drag(64)
+        details.assertIsDisplayed()
+        drag(-64)
+        details.assertDoesNotExist()
         ui.onNodeWithText("Basics").assertIsSelected()
     }
 

@@ -897,4 +897,14 @@
     <string name="appearance_reduce_motion_description">Show pages and panels without transitions. Feedback stays visible.</string>
     <string name="builder_back_to_all_options">Back to options</string>
     <string name="builder_back_to_category">Back to section</string>
+    <string name="preview_interaction_note">Tap or hold the pill or line to see its action. Nothing is sent.</string>
+    <string name="preview_interaction_pill">Pill</string>
+    <string name="preview_interaction_line">Line</string>
+    <string name="preview_interaction_tap">Try a tap</string>
+    <string name="preview_interaction_hold">Try a long press</string>
+    <string name="preview_interaction_tapped">Tap</string>
+    <string name="preview_interaction_held">Hold</string>
+    <string name="preview_interaction_host_default">Essentials decides</string>
+    <string name="preview_interaction_variable">Tasker sets the action when it runs</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
 </resources>

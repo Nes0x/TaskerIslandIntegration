@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration
 
+import android.content.Context
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -16,7 +17,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
@@ -38,6 +41,7 @@ internal fun BuilderPreviewRow(
         modifier.heightIn(min = 48.dp)
             .testTag("builder_inline_preview")
             .clip(MaterialTheme.shapes.medium)
+            .builderPreviewSwipe(expanded, onToggle)
             .clickable(onClickLabel = label, role = Role.Button, onClick = onToggle)
             .semantics { stateDescription = state }
             .padding(start = 8.dp, end = 6.dp, top = 3.dp, bottom = 3.dp),
@@ -85,6 +89,7 @@ internal fun BuilderPreviewDetails(
 ) {
     val context = LocalContext.current
     var previewEvent by remember(mode) { mutableStateOf("") }
+    var compactEvent by remember(mode, configuration) { mutableStateOf("") }
     Column(
         Modifier.fillMaxWidth().testTag("builder_preview_details").padding(horizontal = 8.dp, vertical = 4.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -94,9 +99,13 @@ internal fun BuilderPreviewDetails(
                 .verticalScroll(rememberScrollState()).padding(vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(stringResource(R.string.builder_appearance_preview_note),
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            ComponentPreview(mode, configuration, includeSurface = false, showCaption = false)
+            val note = if (mode == "item") R.string.preview_interaction_note else R.string.builder_appearance_preview_note
+            Text(stringResource(note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            ComponentPreview(mode, configuration, includeSurface = false, showCaption = false,
+                onCompactGesture = { target, gesture ->
+                    compactEvent = compactPreviewSummary(context, configuration, target, gesture)
+                },
+            )
             if (mode in VIEW && hasSurface) {
                 Text(stringResource(R.string.inline_view_preview_29c42fe5), style = MaterialTheme.typography.labelLarge)
                 SurfaceBody(configuration.surfaceKey(mode), mode, configuration, info = IslandBridge.previewHostInfo) { gesture, actions, identifier, value ->
@@ -109,6 +118,37 @@ internal fun BuilderPreviewDetails(
                 if (previewEvent.isNotBlank()) Text(previewEvent, style = MaterialTheme.typography.bodySmall)
             }
         }
+        if (compactEvent.isNotBlank()) {
+            Text(
+                compactEvent,
+                Modifier.testTag("builder_compact_preview_result").semantics { liveRegion = LiveRegionMode.Polite },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
         ReviewBeforeAddingButton(enabled = canTest, onClick = onTest)
     }
+}
+
+private fun compactPreviewSummary(
+    context: Context,
+    configuration: IslandConfiguration,
+    target: PreviewCompactTarget,
+    gesture: Gesture,
+): String {
+    val action = Pill.Builder(configuration).build().action(gesture).orEmpty()
+    val summary = if (action.dynamic()) {
+        context.getString(R.string.preview_interaction_variable)
+    } else {
+        val tokens = Gestures.tokens(action, IslandStore.allowOpen(context))
+        when {
+            tokens.isEmpty() -> actionSummary(context, "ignore")
+            tokens == listOf("default") -> context.getString(R.string.preview_interaction_host_default)
+            else -> actionSummary(context, tokens.joinToString("+"))
+        }
+    }
+    val gestureLabel = if (gesture == Gesture.LONG_PRESS) R.string.preview_interaction_held else R.string.preview_interaction_tapped
+    return context.getString(R.string.preview_interaction_summary, context.getString(target.label), context.getString(gestureLabel), summary)
 }

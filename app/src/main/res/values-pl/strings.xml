@@ -901,4 +901,14 @@
     <string name="appearance_reduce_motion_description">Przełączaj strony i otwieraj sekcje bez animacji. Uwagi nadal będą widoczne.</string>
     <string name="builder_back_to_all_options">Wróć do opcji</string>
     <string name="builder_back_to_category">Wróć do sekcji</string>
+    <string name="preview_interaction_note">Stuknij lub przytrzymaj pigułkę albo linię, żeby sprawdzić akcję. Nic nie wysyłasz.</string>
+    <string name="preview_interaction_pill">Pigułka</string>
+    <string name="preview_interaction_line">Linia</string>
+    <string name="preview_interaction_tap">Wypróbuj dotknięcie</string>
+    <string name="preview_interaction_hold">Wypróbuj przytrzymanie</string>
+    <string name="preview_interaction_tapped">Dotknięcie</string>
+    <string name="preview_interaction_held">Przytrzymanie</string>
+    <string name="preview_interaction_host_default">Decyduje Essentials</string>
+    <string name="preview_interaction_variable">Tasker ustali akcję przy uruchomieniu</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
 </resources>
