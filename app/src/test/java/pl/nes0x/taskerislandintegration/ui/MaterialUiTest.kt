@@ -58,8 +58,8 @@ class MaterialUiTest {
             val leftMargin = bounds.left - root.left
             val rightMargin = root.right - bounds.right
             assertEquals(root.bottom, bounds.bottom)
-            assertTrue(leftMargin >= 16.dp)
-            assertTrue(leftMargin - rightMargin in (-1).dp..1.dp)
+            assertTrue(leftMargin.value >= 16f)
+            assertTrue(kotlin.math.abs((leftMargin - rightMargin).value) <= 1f)
             for (label in listOf("Wyspa", "Kreator", "Ustawienia")) {
                 assertTrue(tab(label).assertIsDisplayed().getUnclippedBoundsInRoot().bottom < bounds.bottom)
             }
