@@ -317,10 +317,11 @@ private fun PreviewStrip(
     capsulePreview: Boolean,
 ) {
     val context = LocalContext.current
-    val siblings = remember(IslandBridge.version, configuration["key"]) {
+    val draftKey = IslandEntries.targetKey(configuration)
+    val siblings = remember(IslandBridge.version, draftKey) {
         val now = System.currentTimeMillis()
         IslandStore.load(context, "item").asSequence()
-            .filter { it["key"] != configuration["key"] && IslandEntries.isLive(it, now) }
+            .filter { IslandEntries.targetKey(it) != draftKey && IslandEntries.isLive(it, now) }
             .take(5).map { fields ->
                 val icons = mutableMapOf<String, android.graphics.Bitmap>()
                 HostPayloadFactory.item(fields, icons) to icons

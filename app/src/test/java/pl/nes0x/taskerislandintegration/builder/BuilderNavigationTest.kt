@@ -39,6 +39,38 @@ class BuilderNavigationTest {
         ui.onNodeWithText("Check before adding").assertIsDisplayed()
     }
 
+    @Test fun reviewingBlankDefaultPillShowsItOnceAndKeepsOtherLivePills() {
+        val context = ui.activity
+        val peerKey = "preview_peer"
+        val preview = ui.onNodeWithTag("builder_inline_preview")
+        val details = hasAnyAncestor(hasTestTag("builder_preview_details"))
+        fun draftDots() = ui.onAllNodes(hasText("•") and details, useUnmergedTree = true)
+
+        try {
+            preview.performClick()
+            draftDots().assertCountEquals(1)
+            ui.onNodeWithText("Check before adding").performClick()
+            ui.onNodeWithText(context.getString(R.string.review_save)).performClick()
+            ui.onNode(isDialog()).assertDoesNotExist()
+            ui.runOnIdle {
+                assertTrue(IslandStore.load(context, "item").any { it["key"] == "default" })
+            }
+            draftDots().assertCountEquals(1)
+
+            ui.runOnIdle {
+                IslandBridge.handle(context, mapOf("kind" to "item", "key" to peerKey, "text" to "Peer"))
+            }
+            ui.onNode(hasText("Peer") and details, useUnmergedTree = true).assertIsDisplayed()
+            draftDots().assertCountEquals(1)
+        } finally {
+            ui.runOnIdle {
+                listOf("default", peerKey).forEach { key ->
+                    IslandBridge.handle(context, mapOf("action" to "remove", "kind" to "item", "key" to key))
+                }
+            }
+        }
+    }
+
     @Test fun blankPillStaysLandscapeInBothPreviewSizes() {
         val pill = ui.onNodeWithTag("builder_preview_pill", useUnmergedTree = true)
         val compact = pill.assertIsDisplayed().getUnclippedBoundsInRoot()
