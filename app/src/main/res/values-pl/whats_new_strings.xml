@@ -9,7 +9,7 @@
     <string name="whats_new_feedback">Uwagi w jednym miejscu</string>
     <string name="whats_new_feedback_body">W Uwagach znajdziesz ostrzeżenia, wyjaśnienia, dlaczego coś może nie pojawić się na wyspie, i wynik ostatniego testu.</string>
     <string name="whats_new_navigation">Prostsze opcje i nawigacja</string>
-    <string name="whats_new_navigation_body">Sekcje z kilkoma ustawieniami otwierają się osobno. Przesuń palcem, by zmienić krok lub ekran. Animacje wyłączysz w Ustawienia → Wygląd → Ogranicz animacje.</string>
+    <string name="whats_new_navigation_body">Sekcje z kilkoma ustawieniami otwierają się osobno. Przesuń palcem, by zmienić krok lub ekran. Aby wyłączyć animacje, wybierz: Ustawienia → Wygląd → Ogranicz animacje.</string>
     <string name="whats_new_images">Więcej sposobów dodawania obrazów</string>
     <string name="whats_new_images_body">Wybierz obraz z plików, z linku albo ze zmiennej Taskera. Obraz z linku nie zapisuje się w folderze Pobrane.</string>
     <string name="whats_new_fixes">Drobne poprawki w kreatorze</string>
