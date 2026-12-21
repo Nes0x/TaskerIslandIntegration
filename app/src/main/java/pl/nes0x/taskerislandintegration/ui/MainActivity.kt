@@ -4,6 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,6 +20,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -133,6 +136,7 @@ private fun ApplicationScreen(
 private fun DockedAppNavigation(selected: Int, onSelect: (Int) -> Unit) {
     val destinations = listOf(R.string.main_tab_island, R.string.main_tab_builder, R.string.main_tab_settings)
     val colors = MaterialTheme.colorScheme
+    val motion = LocalAppMotionEnabled.current
     DockedNavigationSurface(Modifier.testTag("main_navigation")) {
         Row(
             modifier = Modifier.fillMaxWidth().selectableGroup().padding(6.dp),
@@ -141,12 +145,16 @@ private fun DockedAppNavigation(selected: Int, onSelect: (Int) -> Unit) {
         ) {
             destinations.forEachIndexed { index, label ->
                 val active = selected == index
-                val textColor = if (active) colors.onSecondaryContainer else colors.onSurfaceVariant
+                val target = if (active) 1f else 0f
+                val selection = if (motion) {
+                    animateFloatAsState(target, tween(durationMillis = 160), label = "tab selection").value
+                } else target
+                val textColor = lerp(colors.onSurfaceVariant, colors.onSecondaryContainer, selection)
                 Column(
                     modifier = Modifier.weight(1f)
                         .heightIn(min = 52.dp)
                         .clip(CircleShape)
-                        .background(if (active) colors.secondaryContainer else Color.Transparent)
+                        .background(colors.secondaryContainer.copy(alpha = colors.secondaryContainer.alpha * selection))
                         .selectable(selected = active, onClick = { onSelect(index) }, role = Role.Tab)
                         .padding(horizontal = 4.dp, vertical = 6.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
