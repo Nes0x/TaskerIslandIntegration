@@ -214,15 +214,15 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
     ) { padding ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
             // Reserve room for the form even when the pinned preview is open.
-            val detailsMaxHeight = (maxHeight * 0.44f).coerceIn(0.dp, 280.dp)
+            val detailsMaxHeight = (maxHeight * 0.36f).coerceIn(0.dp, 240.dp)
             Column(Modifier.fillMaxSize()) {
                 Box(
-                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 3.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Column(Modifier.widthIn(max = FloatingNavigationMaxWidth).fillMaxWidth()) {
                         FloatingNavigationSurface(Modifier.testTag("builder_top_navigation"), shape = builderNavigationShape) {
-                            Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp)) {
+                            Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 2.dp)) {
                                 val progress = context.getString(
                                     R.string.inline_step_1_s_of_2_s_3_s_fcf6c614,
                                     stepPosition + 1, steps.size, context.getString(builderSteps[builderState.step]),
@@ -367,14 +367,19 @@ private fun BuilderStepTabs(steps: List<Int>, currentStep: Int, progress: String
                 modifier = Modifier.weight(1f)
                     .heightIn(min = 48.dp)
                     .clip(CircleShape)
-                    .background(if (selected) colors.secondaryContainer else Color.Transparent)
                     .selectable(selected = selected, onClick = { onSelect(step) }, role = Role.Tab)
-                    .then(if (selected) Modifier.semantics { stateDescription = progress } else Modifier)
-                    .padding(horizontal = 4.dp, vertical = 6.dp),
+                    .then(if (selected) Modifier.semantics { stateDescription = progress } else Modifier),
                 contentAlignment = Alignment.Center,
             ) {
+                if (selected) {
+                    Box(
+                        Modifier.matchParentSize().padding(vertical = 4.dp)
+                            .clip(CircleShape).background(colors.secondaryContainer),
+                    )
+                }
                 Text(
                     stringResource(builderSteps[step]),
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 5.dp),
                     style = MaterialTheme.typography.labelMedium,
                     color = if (selected) colors.onSecondaryContainer else colors.onSurfaceVariant,
                     textAlign = TextAlign.Center,
