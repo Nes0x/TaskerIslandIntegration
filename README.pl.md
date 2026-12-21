@@ -54,12 +54,6 @@ W **Uwagach** znajdziesz rzeczy do poprawy, ograniczenia, wskazówki i ostatnie 
 
 **Nic nie widać na wyspie?** Otwórz w aplikacji **Nie widzisz elementu?** i sprawdź wskazane ustawienia Essentials. **Wysłano** nie oznacza, że element został wyświetlony. [Co oznaczają komunikaty (EN)](DOCS.md#delivery-and-sdk-limits)
 
-## Co nowego w 1.5.1?
-
-- Na każdym kroku masz podgląd i wszystkie uwagi pod ręką. Rozwiń pasek podglądu i wybierz **Sprawdź przed dodaniem**, żeby wypróbować element na wyspie.
-- Ustawienia pigułki, linii i widoku rozwiniętego są w osobnych grupach. Podpowiedzi wyjaśniają, które opcje zależą od Essentials.
-- Przy zmiennych Taskera zobaczysz przykładowe wartości. Jeśli obraz jest za duży, dodatek może go pominąć i powie Ci, co się stało.
-
 [Historia zmian (EN)](CHANGELOG.md)
 
 ## Zgodność z Essentials

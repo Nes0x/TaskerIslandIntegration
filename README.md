@@ -54,12 +54,6 @@ The **Feedback** icon shows the message count and groups what needs fixing, what
 
 **Nothing on the Island?** Open **Can't see the item?** in the app to check the Essentials settings. **Sent** doesn't mean Essentials displayed the item. [What the status means](DOCS.md#delivery-and-sdk-limits)
 
-## What's new in 1.5.1
-
-- See a preview and all warnings from any step. Expand the preview bar and choose **Check before adding** to try the item on the Island.
-- Find settings for the pill, line and expanded view in separate groups, with clearer hints about what Essentials controls.
-- See examples of values to use with Tasker variables. If an image is too large to send, the add-on can skip it and tell you what happened.
-
 [Release history](CHANGELOG.md)
 
 ## Essentials compatibility

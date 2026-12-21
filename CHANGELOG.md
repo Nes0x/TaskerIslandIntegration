@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (1.6.0 test build)
+## 1.6.0
 
 ### New Features
 - See a short What's new summary after updating. Reopen it from Settings → About.
@@ -13,6 +13,7 @@
 
 ### Bug Fixes
 - Keep the default pill from appearing twice after a test and prevent normal scrolling from accidentally closing the preview.
+- Preserve legacy Brief tap actions in Tasker profiles, respect pill priority in previews, and omit private expiry timestamps from exports.
 
 ## 1.5.1
 
