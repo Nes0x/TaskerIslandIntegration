@@ -3,6 +3,7 @@ package pl.nes0x.taskerislandintegration
 import android.animation.ValueAnimator
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
@@ -22,6 +23,14 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
 internal val LocalAppMotionEnabled = staticCompositionLocalOf { true }
+
+@Composable
+internal fun appTabSelection(selected: Boolean): Float {
+    val target = if (selected) 1f else 0f
+    return if (LocalAppMotionEnabled.current) {
+        animateFloatAsState(target, tween(durationMillis = 160), label = "tab selection").value
+    } else target
+}
 
 @Composable
 internal fun appMotionEnabled(reduceMotion: Boolean): Boolean {

@@ -17,6 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
@@ -373,6 +374,7 @@ private fun BuilderStepTabs(steps: List<Int>, currentStep: Int, progress: String
     Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         steps.forEach { step ->
             val selected = currentStep == step
+            val selection = appTabSelection(selected)
             Box(
                 modifier = Modifier.weight(1f)
                     .heightIn(min = 48.dp)
@@ -381,17 +383,18 @@ private fun BuilderStepTabs(steps: List<Int>, currentStep: Int, progress: String
                     .then(if (selected) Modifier.semantics { stateDescription = progress } else Modifier),
                 contentAlignment = Alignment.Center,
             ) {
-                if (selected) {
+                if (selection > 0f) {
                     Box(
                         Modifier.matchParentSize().padding(vertical = 4.dp)
-                            .clip(CircleShape).background(colors.secondaryContainer),
+                            .clip(CircleShape)
+                            .background(colors.secondaryContainer.copy(alpha = colors.secondaryContainer.alpha * selection)),
                     )
                 }
                 Text(
                     stringResource(builderSteps[step]),
                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 5.dp),
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (selected) colors.onSecondaryContainer else colors.onSurfaceVariant,
+                    color = lerp(colors.onSurfaceVariant, colors.onSecondaryContainer, selection),
                     textAlign = TextAlign.Center,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
