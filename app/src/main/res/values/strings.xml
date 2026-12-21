@@ -907,4 +907,6 @@
     <string name="preview_interaction_host_default">Essentials decides</string>
     <string name="preview_interaction_variable">Tasker sets the action when it runs</string>
     <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Capsule</string>
+    <string name="preview_interaction_short_note">Tap or hold. Nothing is sent.</string>
 </resources>

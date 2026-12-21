@@ -83,6 +83,7 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
     val formScroll = subgroupScroll ?: sectionScroll ?: if (builderState.step == 1) optionsListScroll else scroll
     val hasPreview = builderState.mode != "action"
     var previewExpanded by rememberSaveable { mutableStateOf(false) }
+    var capsulePreview by rememberSaveable { mutableStateOf(IslandStore.previewCapsules(context)) }
     val previewScroll = if (hasPreview && previewExpanded) rememberScrollState() else null
     var reviewing by remember { mutableStateOf(false) }
     LaunchedEffect(dialog) {
@@ -249,7 +250,7 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     if (hasPreview) {
-                                        BuilderPreviewRow(builderState.mode, configuration, previewExpanded,
+                                        BuilderPreviewRow(builderState.mode, configuration, previewExpanded, capsulePreview,
                                             onToggle = { previewExpanded = !previewExpanded }, modifier = Modifier.weight(1f))
                                     } else {
                                         ReviewBeforeAddingButton(enabled = canExport, modifier = Modifier.weight(1f)) { reviewing = true }
@@ -258,8 +259,14 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                                 }
                                 Box(Modifier.fillMaxWidth().appExpansionMotion()) {
                                     if (previewScroll != null) {
-                                        BuilderPreviewDetails(builderState.mode, configuration, rules.surface,
-                                            detailsMaxHeight, previewScroll, canTest = canExport) { reviewing = true }
+                                        BuilderPreviewDetails(
+                                            builderState.mode, configuration, rules.surface, detailsMaxHeight, previewScroll,
+                                            canTest = canExport, capsulePreview = capsulePreview,
+                                            onCapsulePreviewChange = {
+                                                capsulePreview = it
+                                                IslandStore.setPreviewCapsules(context, it)
+                                            },
+                                        ) { reviewing = true }
                                     }
                                 }
                             }

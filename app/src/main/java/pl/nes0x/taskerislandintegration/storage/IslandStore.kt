@@ -49,6 +49,11 @@ object IslandStore {
     fun setAllowUnauthenticatedAccess(context: Context, enabled: Boolean) =
         preferencesFor(context).edit { putBoolean("allow_unauthenticated", enabled) }
 
+    internal fun previewCapsules(context: Context) = preferencesFor(context).getBoolean("preview_capsules", false)
+
+    internal fun setPreviewCapsules(context: Context, enabled: Boolean) =
+        preferencesFor(context).edit { putBoolean("preview_capsules", enabled) }
+
     internal fun reduceMotion(context: Context): Boolean = preferencesFor(context).getBoolean("reduce_motion", false)
 
     internal fun setReduceMotion(context: Context, enabled: Boolean) =

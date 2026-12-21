@@ -25,7 +25,7 @@ In each PR description, use this format or write `None` under `## Release notes`
 - Keep the selected timer when you reopen settings.
 ```
 
-Use only applicable headings in order — New Features, Improvements, Bug Fixes, Performance, Breaking Changes. Use one concise English bullet per user-visible change, up to 240 characters. Check the actual behavior, group related changes and explain any required migration. Omit development details, titles, references and links.
+Use only applicable headings in order - New Features, Improvements, Bug Fixes, Performance, Breaking Changes. Use one concise English bullet per user-visible change, up to 240 characters. Check the actual behavior, group related changes and explain any required migration. Omit development details, titles, references and links.
 
 With full history, tags and an authenticated GitHub CLI, run `python3 scripts/release_notes.py --mode build` for a read-only preview. The generator matches merged PRs targeting main by merge SHA on the first-parent history. It reads published GitHub Releases, including their prerelease flag, and ignores drafts, unrelated tags and side branches. Before the first release in a channel it considers the full history. A stable promotion on the same commit still includes the beta changes.
 

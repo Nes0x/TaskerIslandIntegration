@@ -83,17 +83,17 @@ not establish that v1.0 has passed CI or that its signed APK is safe to publish.
 
 | Command or check | Historical result |
 |---|---|
-| `python3 scripts/check_project.py` | **Passed** — Tasker contract, SDK revision, resources, template variants, editor routes and bilingual labels verified. |
+| `python3 scripts/check_project.py` | **Passed** - Tasker contract, SDK revision, resources, template variants, editor routes and bilingual labels verified. |
 | `git diff --check` | **Passed**. |
 | Ruby YAML parsing of both workflow files | **Passed**. |
-| GitHub Actions reference pin check | **Passed** — references use immutable commit SHAs; this does not establish that each upstream action is safe. |
-| `./gradlew --no-daemon --max-workers=2 -PessentialsDir=/tmp/taskerisland-essentials :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease` | **Blocked before task execution** — Gradle could not resolve `com.android.application:9.3.1` from the configured plugin repositories. Unit tests and APK builds did not run. |
-| GitHub PR CI unit tests | **Passed** — 225 tests, 0 failures, 0 errors, 0 skipped. The rerun compiled the application and SDK and built the unsigned release APK. |
-| GitHub main CI release build | **Passed** — unit tests, unsigned release build and artifact staging passed. |
-| Release signing and publication | **Not verified** — historical signing stopped before publication because the expected certificate fingerprint was not configured. Repeat signing and certificate verification for v1.0. |
-| Instrumented, integration, untrusted-app and load tests | **Not run** — no emulator/device matrix was dispatched for this release. |
-| Final APK analysis | **Partial** — a historical unsigned APK was examined. Signed APK analysis and device verification for v1.0 remain outstanding. |
-| GitHub CI / protected release environment | **Build verified** — protected environment provisioning and signing variables require repository-owner permission. |
+| GitHub Actions reference pin check | **Passed** - references use immutable commit SHAs; this does not establish that each upstream action is safe. |
+| `./gradlew --no-daemon --max-workers=2 -PessentialsDir=/tmp/taskerisland-essentials :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease` | **Blocked before task execution** - Gradle could not resolve `com.android.application:9.3.1` from the configured plugin repositories. Unit tests and APK builds did not run. |
+| GitHub PR CI unit tests | **Passed** - 225 tests, 0 failures, 0 errors, 0 skipped. The rerun compiled the application and SDK and built the unsigned release APK. |
+| GitHub main CI release build | **Passed** - unit tests, unsigned release build and artifact staging passed. |
+| Release signing and publication | **Not verified** - historical signing stopped before publication because the expected certificate fingerprint was not configured. Repeat signing and certificate verification for v1.0. |
+| Instrumented, integration, untrusted-app and load tests | **Not run** - no emulator/device matrix was dispatched for this release. |
+| Final APK analysis | **Partial** - a historical unsigned APK was examined. Signed APK analysis and device verification for v1.0 remain outstanding. |
+| GitHub CI / protected release environment | **Build verified** - protected environment provisioning and signing variables require repository-owner permission. |
 
 The regression tests cover token authorization, explicit open-mode behavior,
 callback scoping, plugin token propagation, and request validation. Historical

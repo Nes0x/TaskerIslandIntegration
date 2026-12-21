@@ -411,6 +411,24 @@ class BuilderUiTest {
         ui.onNode(hasText("Ready") and hasAnyAncestor(hasTestTag("builder_preview_details"))).performScrollTo().assertIsDisplayed()
     }
 
+    @Test fun capsuleStyleIsALocalPreviewChoice() {
+        val before = ui.runOnIdle { IslandBridge.version }
+        val header = ui.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
+        header.performClick()
+        val toggle = ui.onNodeWithText("Capsule")
+        val capsule = ui.onNodeWithTag("builder_preview_capsule_style", useUnmergedTree = true)
+        toggle.assertIsNotSelected()
+        capsule.assertDoesNotExist()
+        toggle.performClick().assertIsSelected()
+        capsule.assertIsDisplayed()
+        header.performClick()
+        capsule.assertIsDisplayed()
+        ui.runOnIdle {
+            assertTrue(IslandStore.previewCapsules(ui.activity))
+            assertEquals(before, IslandBridge.version)
+        }
+    }
+
     @Test fun pillAndLineCanBeTriedWithoutPublishing() {
         click("More ways to start")
         click("Import JSON")

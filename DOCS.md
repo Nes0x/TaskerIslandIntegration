@@ -265,7 +265,7 @@ In **Profile → Event → Plugin → TaskerIslandIntegration → Island event**
 
 | Event in Tasker | Gesture value | Meaning |
 | --- | --- | --- |
-| Any event | — | Every forwarded event matching the filters. |
+| Any event | - | Every forwarded event matching the filters. |
 | Tap | `tap` | Forwarded tap; configure the tap action to send an event. |
 | Brief card tapped | `card_tap` | Optional card-level action configured with `card_tap`; it overrides opening the page. |
 | Long press | `long` | Forwarded long press; host behavior can take precedence. |

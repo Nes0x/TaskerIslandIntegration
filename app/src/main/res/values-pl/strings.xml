@@ -598,7 +598,7 @@
     <string name="inline_identifier_id_6787905b" formatted="false">ID przycisku</string>
     <string name="inline_value_value_optional_eb60c812" formatted="false">Wartość (opcjonalna)</string>
     <string name="inline_remove_button_c6cfa41e" formatted="false">Usuń przycisk</string>
-    <string name="inline_label_and_value_rows_the_bui_0b06aaea" formatted="false">Każdy wiersz ma nazwę i wartość, np. Temperatura — 21°C.</string>
+    <string name="inline_label_and_value_rows_the_bui_0b06aaea" formatted="false">Każdy wiersz ma nazwę i wartość, np. Temperatura - 21°C.</string>
     <string name="inline_remove_row_9ed817e8" formatted="false">Usuń wiersz</string>
     <string name="inline_add_row_8184648e" formatted="false">Dodaj wiersz</string>
     <string name="inline_too_many_input_fields_3ec04918" formatted="false">Za dużo pól do wysłania.</string>
@@ -911,4 +911,6 @@
     <string name="preview_interaction_host_default">Decyduje Essentials</string>
     <string name="preview_interaction_variable">Tasker ustali akcję przy uruchomieniu</string>
     <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Kapsułka</string>
+    <string name="preview_interaction_short_note">Stuknij lub przytrzymaj. Nic nie wysyłasz.</string>
 </resources>

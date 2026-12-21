@@ -22,6 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -30,13 +32,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 @Composable
-private fun PreviewBitmap(bitmap: android.graphics.Bitmap?, tone: String?, size: Dp = 24.dp) {
+private fun PreviewBitmap(bitmap: android.graphics.Bitmap?, tone: String?, size: Dp = 24.dp, capsuleInk: Color? = null) {
     if (bitmap == null) return
     val image = remember(bitmap) { bitmap.asImageBitmap() }
     val tint = when (tone?.lowercase()) {
         "none" -> null
-        "alert" -> MaterialTheme.colorScheme.error
-        else -> IslandBridge.previewHostInfo?.let { Color(it.accent) } ?: Color.White
+        "alert" -> capsuleInk ?: MaterialTheme.colorScheme.error
+        else -> capsuleInk ?: IslandBridge.previewHostInfo?.let { Color(it.accent) } ?: Color.White
     }
     Image(image, null, Modifier.size(size), colorFilter = tint?.let { ColorFilter.tint(it) })
 }
@@ -49,13 +51,14 @@ internal fun ComponentPreview(
     showCaption: Boolean = !includeSurface,
     compact: Boolean = false,
     onCompactGesture: ((PreviewCompactTarget, Gesture) -> Unit)? = null,
+    capsulePreview: Boolean = false,
 ) {
     if (mode == "action") return
     if (showCaption) Text(stringResource(R.string.preview_approximate), style = MaterialTheme.typography.labelSmall)
     Card {
         Column(Modifier.padding(if (compact) 4.dp else 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when (mode) {
-                "item" -> ItemPreview(configuration, compact, onCompactGesture.takeUnless { compact })
+                "item" -> ItemPreview(configuration, compact, capsulePreview, onCompactGesture.takeUnless { compact })
                 "option" -> Row(verticalAlignment = Alignment.CenterVertically) {
                     val option = HostPayloadFactory.option(configuration + ("key" to IslandEntries.targetKey(configuration)))
                     Text(option.title, Modifier.weight(1f), maxLines = if (compact) 1 else Int.MAX_VALUE,
@@ -92,6 +95,7 @@ internal enum class PreviewCompactTarget(val label: Int) {
 private fun ItemPreview(
     configuration: IslandConfiguration,
     compact: Boolean,
+    capsulePreview: Boolean,
     onGesture: ((PreviewCompactTarget, Gesture) -> Unit)?,
 ) {
     // Match the slot limit, image fallback and tint of the real payload.
@@ -118,7 +122,7 @@ private fun ItemPreview(
                     horizontalArrangement = Arrangement.spacedBy(previewCapsuleGap),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    PillThumbnail(configuration, item, assets, Modifier.widthIn(max = pillMaxWidth))
+                    PillThumbnail(configuration, item, assets, Modifier.widthIn(max = pillMaxWidth), capsulePreview = capsulePreview)
                     LineThumbnail(
                         line, assets, compact = true, modifier = Modifier.weight(1f, fill = false),
                         showIcon = !lineHasText || lineMinWidth >= 96.dp,
@@ -126,13 +130,13 @@ private fun ItemPreview(
                 }
             } else {
                 // Very little space: keep the fitted draft visible and let the expanded preview show the line.
-                PillThumbnail(configuration, item, assets)
+                PillThumbnail(configuration, item, assets, capsulePreview = capsulePreview)
             }
         }
         return
     }
 
-    if (item.compactVisible) PillThumbnail(configuration, item, assets, onGesture = onGesture)
+    if (item.compactVisible) PillThumbnail(configuration, item, assets, capsulePreview = capsulePreview, onGesture = onGesture)
     if (line != null) {
         if (!compact) Text(stringResource(R.string.line_preview_label), style = MaterialTheme.typography.labelSmall)
         LineThumbnail(line, assets, compact, onGesture = onGesture)
@@ -174,10 +178,11 @@ private fun PillThumbnail(
     item: IslandItemPayload,
     assets: Map<String, android.graphics.Bitmap>,
     modifier: Modifier = Modifier,
+    capsulePreview: Boolean = false,
     onGesture: ((PreviewCompactTarget, Gesture) -> Unit)? = null,
 ) {
     PreviewCapsule("builder_preview_pill", modifier, PreviewCompactTarget.PILL, onGesture) {
-        PreviewStrip(configuration, item, assets)
+        PreviewStrip(configuration, item, assets, capsulePreview)
     }
 }
 
@@ -305,7 +310,12 @@ private fun BriefPreviewSubtitle(text: String, modifier: Modifier = Modifier, ma
 
 /** Measure the draft first. A saved pill joins the strip only when its whole row fits. */
 @Composable
-private fun PreviewStrip(configuration: IslandConfiguration, draft: IslandItemPayload, assets: Map<String, android.graphics.Bitmap>) {
+private fun PreviewStrip(
+    configuration: IslandConfiguration,
+    draft: IslandItemPayload,
+    assets: Map<String, android.graphics.Bitmap>,
+    capsulePreview: Boolean,
+) {
     val context = LocalContext.current
     val siblings = remember(IslandBridge.version, configuration["key"]) {
         val now = System.currentTimeMillis()
@@ -317,11 +327,14 @@ private fun PreviewStrip(configuration: IslandConfiguration, draft: IslandItemPa
             }.filter { it.first.compactVisible && it.first.compact.any { cell -> !cell.soloOnly } }
             .sortedByDescending { it.first.priority }.toList()
     }
-    Layout(modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp), content = {
-        PreviewCells(draft, assets, false)
-        siblings.forEach { (item, icons) -> PreviewCells(item, icons, true) }
-    }) { children, constraints ->
-        val gap = 10.dp.roundToPx()
+    Layout(
+        modifier = Modifier.padding(horizontal = if (capsulePreview) 4.dp else 10.dp, vertical = if (capsulePreview) 3.dp else 6.dp),
+        content = {
+            PreviewCells(draft, assets, sibling = false, capsulePreview = capsulePreview)
+            siblings.forEach { (item, icons) -> PreviewCells(item, icons, sibling = true, capsulePreview = capsulePreview) }
+        },
+    ) { children, constraints ->
+        val gap = (if (capsulePreview) 4.dp else 10.dp).roundToPx()
         val first = children.first().measure(constraints.copy(minWidth = 0))
         val visible = mutableListOf(first)
         var width = first.width
@@ -343,14 +356,30 @@ private fun PreviewStrip(configuration: IslandConfiguration, draft: IslandItemPa
 }
 
 @Composable
-private fun PreviewCells(item: IslandItemPayload, assets: Map<String, android.graphics.Bitmap>, sibling: Boolean) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+private fun PreviewCells(
+    item: IslandItemPayload,
+    assets: Map<String, android.graphics.Bitmap>,
+    sibling: Boolean,
+    capsulePreview: Boolean,
+) {
+    val ink = Color.Black.takeIf { capsulePreview }
+    val modifier = if (capsulePreview) {
+        val override = item.accent?.let { Color(it).copy(alpha = 1f) }
+        val fill = override?.let { if (it.luminance() < 0.5f) lerp(it, Color.White, 0.5f) else it }
+            ?: IslandBridge.previewHostInfo?.let { Color(it.accent) }
+            ?: MaterialTheme.colorScheme.primary
+        (if (sibling) Modifier else Modifier.testTag("builder_preview_capsule_style"))
+            .defaultMinSize(minWidth = 36.dp, minHeight = 24.dp)
+            .clip(CircleShape).background(fill).padding(horizontal = 8.dp, vertical = 2.dp)
+    } else Modifier
+    Row(modifier, verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) {
         item.compact.forEach { cell ->
             if (sibling && cell.soloOnly) return@forEach
-            PreviewBitmap(cell.iconId?.let(assets::get), cell.tone, size = 20.dp)
+            PreviewBitmap(cell.iconId?.let(assets::get), cell.tone, size = 20.dp, capsuleInk = ink)
             cell.text?.let {
                 Text(it, if (sibling) Modifier else Modifier.weight(1f, fill = false),
-                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    color = ink ?: Color.Unspecified, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
