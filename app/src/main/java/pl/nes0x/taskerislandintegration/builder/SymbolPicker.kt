@@ -92,7 +92,7 @@ internal fun SymbolField(
     }
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = OutlinedTextFieldDefaults.shape,
+        shape = IslandInputShape,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         color = Color.Transparent,
     ) {
@@ -194,6 +194,7 @@ private fun SymbolCatalogDialog(
                             placeholder = { Text(stringResource(R.string.symbol_search_hint)) },
                             leadingIcon = { PluginIcon("query", Modifier.size(20.dp)) },
                             modifier = Modifier.fillMaxWidth(),
+                            shape = IslandInputShape,
                         )
                         if (glyphs.isEmpty()) {
                             Text(stringResource(R.string.symbol_no_matches), modifier = Modifier.weight(1f).padding(vertical = 12.dp),
@@ -240,6 +241,7 @@ private fun SymbolCatalogDialog(
                                 custom, { custom = it }, label = { Text(stringResource(R.string.symbol_custom_value)) },
                                 supportingText = { Text(stringResource(R.string.variable_emoji_hint)) },
                                 singleLine = true, modifier = Modifier.fillMaxWidth(),
+                                shape = IslandInputShape,
                             )
                             Button(onClick = { onChoose(custom, "") }, enabled = custom.isNotBlank()) {
                                 Text(stringResource(R.string.symbol_apply))

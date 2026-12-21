@@ -190,7 +190,7 @@ private fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCon
                 minLines = 5, modifier = Modifier.fillMaxWidth(),
                 supportingText = {
                     Text(stringResource(R.string.variable_json_hint) + "\n" + stringResource(R.string.image_size_variable_help))
-                })
+                }, shape = IslandInputShape)
             if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
             OutlinedButton(onClick = {
                 val authorizationToken = values["token"]
@@ -245,7 +245,7 @@ private fun EventFilters(gesture: String, state: BuilderState, keyTooLong: Boole
                 else -> R.string.plugin_identifier
             }
             OutlinedTextField(id, { state.setField("id", it) }, label = { Text(stringResource(label)) },
-                supportingText = variableSupport("id", id), singleLine = true, modifier = Modifier.fillMaxWidth())
+                supportingText = variableSupport("id", id), singleLine = true, modifier = Modifier.fillMaxWidth(), shape = IslandInputShape)
         }
     }
 }
@@ -275,7 +275,7 @@ private fun KeyField(state: BuilderState, keyTooLong: Boolean, event: Boolean) {
             keyTooLong && !event -> { { Text(stringResource(R.string.inline_field_too_long, ITEM_KEY_LIMIT)) } }
             !event && value.isBlank() -> { { Text(stringResource(R.string.query_default_key)) } }
             else -> variableSupport("key", value)
-        })
+        }, shape = IslandInputShape)
 }
 
 @Composable
@@ -285,7 +285,7 @@ private fun EventFilterPicker(state: BuilderState) {
     val selected = IslandEventFilter.fromGesture(gesture)
     Text(stringResource(R.string.plugin_event_type), style = MaterialTheme.typography.titleMedium)
     Box(Modifier.fillMaxWidth()) {
-        OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+        OutlinedButton(onClick = { expanded = true }, shape = IslandInputShape, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             PluginIcon(eventIcon(gesture))
             Spacer(Modifier.width(8.dp))
             Text(if (selected != null) stringResource(selected.label) else gesture, Modifier.weight(1f))
@@ -322,7 +322,7 @@ private fun QueryTypePicker(state: BuilderState) {
     val selected = IslandQueryType.from(state.values)
     Text(stringResource(R.string.plugin_query_prompt), style = MaterialTheme.typography.titleMedium)
     Box(Modifier.fillMaxWidth()) {
-        OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+        OutlinedButton(onClick = { expanded = true }, shape = IslandInputShape, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             PluginIcon(selected?.icon ?: "query")
             Spacer(Modifier.width(8.dp))
             Text(if (selected != null) stringResource(selected.label) else stringResource(R.string.plugin_choose_query), Modifier.weight(1f))

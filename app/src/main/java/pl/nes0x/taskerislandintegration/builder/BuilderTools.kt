@@ -89,7 +89,7 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             Text(context.getString(R.string.inline_export_excludes_the_token_im_ca5153a6))
             OutlinedTextField(input, ::edit, maxLines = 8, label = { Text(context.getString(R.string.builder_json_field_label)) },
-                supportingText = { Text(stringResource(R.string.variable_json_hint)) })
+                supportingText = { Text(stringResource(R.string.variable_json_hint)) }, shape = IslandInputShape)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 TextButton(onClick = { clipboard.primaryClip?.getItemAt(0)?.text?.let { edit(it.toString()) } }) { Text(context.getString(R.string.inline_paste_2e1acf23)) }
                 for (prefix in listOf("", "json:")) TextButton(onClick = {
@@ -175,7 +175,7 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
     AlertDialog(onDismissRequest = close, title = { Text(context.getString(R.string.inline_library_7fbb546c)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(context.getString(R.string.inline_saved_locally_without_token_1ac3d92c))
-            OutlinedTextField(name, { name = it }, label = { Text(context.getString(R.string.inline_project_name_4dfc9d1b)) })
+            OutlinedTextField(name, { name = it }, label = { Text(context.getString(R.string.inline_project_name_4dfc9d1b)) }, shape = IslandInputShape)
             FlowRow {
                 TextButton(enabled = valid, onClick = { change {
                     builderState.projectIdentifier = library.save(name, builderState.mode, builderState.json().toString())
@@ -188,7 +188,7 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
             }
             if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
             if (types.isNotEmpty() || query.isNotEmpty()) {
-                OutlinedTextField(query, { query = it }, label = { Text(context.getString(R.string.inline_search_a52581e4)) })
+                OutlinedTextField(query, { query = it }, label = { Text(context.getString(R.string.inline_search_a52581e4)) }, shape = IslandInputShape)
             }
             if (types.size > 1 || mode.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 (listOf("" to context.getString(R.string.inline_all_b05db1a9)) + MODES.filter { it.first in types }.map { (identifier, label) -> identifier to context.getString(label) }).forEach { (identifier, label) ->

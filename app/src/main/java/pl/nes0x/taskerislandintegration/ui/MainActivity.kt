@@ -397,7 +397,7 @@ private fun SettingsScreen(
                 var token by remember(savedToken) { mutableStateOf(savedToken) }
                 OutlinedTextField(token, { if (it.length <= 256) token = it },
                     singleLine = true, modifier = Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(R.string.token_value)) })
+                    label = { Text(stringResource(R.string.token_value)) }, shape = IslandInputShape)
                 if (token != savedToken) {
                     Button(enabled = token.isNotBlank(), onClick = { tokenChange = token }) {
                         Text(stringResource(R.string.save_token))
@@ -430,7 +430,7 @@ private fun SettingsScreen(
         }
         if (section == "host") HostAccessPanel()
         if (section == "diagnostics") ExpandablePanel(stringResource(R.string.main_manual_json_test), initiallyExpanded = true) {
-            OutlinedTextField(json, { json = it; status = "" }, label = { Text(stringResource(R.string.main_paste_configuration)) }, minLines = 3, maxLines = 8, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(json, { json = it; status = "" }, label = { Text(stringResource(R.string.main_paste_configuration)) }, minLines = 3, maxLines = 8, modifier = Modifier.fillMaxWidth(), shape = IslandInputShape)
             Button(enabled = json.isNotBlank(), onClick = {
                 pending = runCatching { parseConfiguration(context, json.trim().removePrefix("json:")) - "token" }.getOrNull()
                 status = if (pending == null) context.getString(R.string.review_json) else ""

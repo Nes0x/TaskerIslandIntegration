@@ -118,6 +118,7 @@ internal fun CustomColorDialog(
                         label = { Text(stringResource(R.string.color_hex)) },
                         singleLine = true,
                         isError = parsed == null,
+                        shape = IslandInputShape,
                     )
                 }
             }

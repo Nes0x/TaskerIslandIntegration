@@ -202,6 +202,7 @@ internal fun ImageSourceEditor(current: String, maxSide: Int, onUse: (String) ->
                     supportingText = { Text(stringResource(R.string.image_source_web_help)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
+                    shape = IslandInputShape,
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(enabled = link.isNotBlank() && !busy, onClick = {
@@ -230,6 +231,7 @@ internal fun ImageSourceEditor(current: String, maxSide: Int, onUse: (String) ->
                     minLines = 1,
                     maxLines = 3,
                     modifier = Modifier.fillMaxWidth(),
+                    shape = IslandInputShape,
                 )
                 Button(enabled = variable.isNotBlank() && !tooLarge, onClick = {
                     val value = variable.trim()
