@@ -76,8 +76,11 @@ internal fun WhatsNewDialog(versionName: String, onDismiss: () -> Unit) {
                     style = MaterialTheme.typography.labelLarge,
                 )
                 WhatsNewHighlight("peek", R.string.whats_new_preview, R.string.whats_new_preview_body)
+                WhatsNewHighlight("tap", R.string.whats_new_test, R.string.whats_new_test_body)
+                WhatsNewHighlight("warning", R.string.whats_new_feedback, R.string.whats_new_feedback_body)
                 WhatsNewHighlight("settings", R.string.whats_new_navigation, R.string.whats_new_navigation_body)
                 WhatsNewHighlight("image", R.string.whats_new_images, R.string.whats_new_images_body)
+                WhatsNewHighlight("shape", R.string.whats_new_fixes, R.string.whats_new_fixes_body)
             }
         },
         confirmButton = {
@@ -97,7 +100,11 @@ private fun WhatsNewHighlight(icon: String, title: Int, description: Int) {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.Top,
         ) {
-            if (icon == "peek") PluginIcon(icon, Modifier.size(22.dp)) else BuilderIcon(icon, Modifier.size(22.dp))
+            if (icon == "peek" || icon == "tap") {
+                PluginIcon(icon, Modifier.size(22.dp))
+            } else {
+                BuilderIcon(icon, Modifier.size(22.dp))
+            }
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
                 Text(
