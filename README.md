@@ -14,6 +14,16 @@ Requires Android 11 or later and Essentials with support for Island apps. You wi
 
 **Updating from before 1.4.1?** Back up your profiles and [replace old plugin blocks before updating](DOCS.md#updating-existing-profiles). For manual intents, [check the action names](DOCS.md#send-and-receive).
 
+<details>
+<summary>Manual intent names</summary>
+
+- `pl.nes0x.taskerislandintergration.SEND` → `pl.nes0x.taskerislandintegration.SEND`
+- `pl.nes0x.taskerislandintergration.TAPPED` → `pl.nes0x.taskerislandintegration.TAPPED`
+
+Keep the package: `pl.nes0x.taskerislandintergration`. Send Intent class: `pl.nes0x.taskerislandintergration.SendReceiver`.
+
+</details>
+
 ## Island in action
 
 <img src="screenshots/island-compact.png" alt="Live stream pill" width="360"> <img src="screenshots/Screenshot_20261213-002326.Tasker%20Island%20Integration~2.jpg" alt="Expanded Island view" width="360">

@@ -14,6 +14,16 @@ Potrzebujesz Androida 11 lub nowszego i Essentials z obsługą aplikacji na wysp
 
 **Aktualizujesz z wersji starszej niż 1.4.1?** Zrób kopię profili i [wymień stare bloki wtyczki przed aktualizacją (EN)](DOCS.md#updating-existing-profiles). Jeśli używasz ręcznych intentów, [sprawdź nazwy akcji (EN)](DOCS.md#send-and-receive).
 
+<details>
+<summary>Nazwy ręcznych intentów</summary>
+
+- `pl.nes0x.taskerislandintergration.SEND` → `pl.nes0x.taskerislandintegration.SEND`
+- `pl.nes0x.taskerislandintergration.TAPPED` → `pl.nes0x.taskerislandintegration.TAPPED`
+
+Pakiet bez zmian: `pl.nes0x.taskerislandintergration`. Klasa dla Send Intent: `pl.nes0x.taskerislandintergration.SendReceiver`.
+
+</details>
+
 ## Wyspa w praktyce
 
 <img src="screenshots/island-compact.png" alt="Pigułka transmisji na żywo" width="360"> <img src="screenshots/pl-island-expanded.png" alt="Rozwinięty widok wyspy" width="360">
