@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.surface
 
 import androidx.compose.ui.unit.dp
 import com.sameerasw.island.sdk.HostInfo

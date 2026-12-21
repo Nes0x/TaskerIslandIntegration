@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.builder
 
 import android.content.Context
 import java.text.Normalizer

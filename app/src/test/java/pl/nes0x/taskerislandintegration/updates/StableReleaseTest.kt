@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.updates
 
 import org.json.JSONObject
 import org.junit.Assert.*

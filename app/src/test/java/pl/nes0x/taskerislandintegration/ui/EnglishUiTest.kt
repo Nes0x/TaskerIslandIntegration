@@ -1,16 +1,14 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.ui
 
-import pl.nes0x.taskerislandintergration.MainActivity
-
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -18,6 +16,11 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.island.IslandBridge
+import pl.nes0x.taskerislandintegration.island.model.Pill
+import pl.nes0x.taskerislandintegration.storage.IslandStore
+import pl.nes0x.taskerislandintergration.MainActivity
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "en")

@@ -1,6 +1,5 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.tasker
 
-import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -9,6 +8,21 @@ import android.os.SystemClock
 import android.widget.Toast
 import com.joaomgcd.taskerpluginlibrary.TaskerPluginConstants
 import net.dinglisch.android.tasker.TaskerPlugin
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.configuration.CheckedImages
+import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import pl.nes0x.taskerislandintegration.configuration.MAX_TASKER_RESULT_BYTES
+import pl.nes0x.taskerislandintegration.configuration.checkEmbeddedImages
+import pl.nes0x.taskerislandintegration.configuration.normalizeBriefTap
+import pl.nes0x.taskerislandintegration.configuration.parseConfiguration
+import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.taskerislandintegration.configuration.validation.BuilderRules
+import pl.nes0x.taskerislandintegration.configuration.validation.actionLabelResource
+import pl.nes0x.taskerislandintegration.configuration.validation.configurationMode
+import pl.nes0x.taskerislandintegration.configuration.validation.modeLabelResource
+import pl.nes0x.taskerislandintegration.island.IslandBridge
+import pl.nes0x.taskerislandintegration.island.IslandCommand
+import pl.nes0x.taskerislandintegration.storage.IslandStore
 
 internal object PluginProtocol {
     private const val BLOCK = "ti_block"
@@ -151,32 +165,6 @@ internal object PluginProtocol {
         return Bundle().apply { entry.forEach { (variableName, variableValue) -> putString("%ti_$variableName", variableValue) } }
     }
 
-    private fun status(context: Context, operation: String, configuration: IslandConfiguration): Bundle {
-        val host by lazy { EssentialsHost.detect(context) }
-        val now = System.currentTimeMillis()
-        val kindFilter = configuration.stringValue("kind")
-        fun activeKeys() = IslandEntries.kinds.asSequence()
-            .filter { kindFilter.isBlank() || it == kindFilter }
-            .flatMap { IslandStore.load(context, it) }
-            .filter { IslandEntries.isLive(it, now) }
-            .map { it.stringValue("key") }
-        return Bundle().apply {
-            if (operation == "items") {
-                activeKeys().forEachIndexed { index, key -> putString("%ti_items${index + 1}", key) }
-            } else {
-                val value = when (operation) {
-                    "installed" -> (host.publisher != Publisher.ABSENT).toString()
-                    "connected" -> IslandBridge.connected.toString()
-                    "version" -> host.version
-                    "isfork" -> (host.publisher == Publisher.NES0X).toString()
-                    "active" -> (IslandEntries.targetKey(configuration) in activeKeys()).toString()
-                    else -> error("Invalid query")
-                }
-                putString("%ti_${operation}", value)
-            }
-        }
-    }
-
     fun execute(context: Context, intent: Intent): Bundle? {
         val bundle = requireNotNull(intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE))
         require(IslandStore.isAuthorized(context, TaskerFields.token(bundle)?.takeIf(String::isNotBlank))) {
@@ -185,23 +173,25 @@ internal object PluginProtocol {
         val (block, configuration) = requireNotNull(read(bundle))
         val condition = block.type == TaskerBlockType.EVENT || block.type == TaskerBlockType.STATE
         require(intent.action == if (condition) TaskerPluginConstants.ACTION_QUERY_CONDITION else TaskerPluginConstants.ACTION_FIRE_SETTING)
-        if (block.type == TaskerBlockType.EVENT) return eventResult(configuration, intent)
-        if (block.type == TaskerBlockType.QUERY || condition) {
-            val target = if (block == TaskerBlock.IslandQuery) {
-                requireNotNull(IslandQueryType.from(configuration)) {
-                    context.getString(R.string.plugin_query_prompt)
-                }.operation
-            } else block.operation
-            val result = status(context, target, configuration)
-            return result.takeIf { !condition || it.getString("%ti_$target") == "true" }
+        return when (block.type) {
+            TaskerBlockType.EVENT -> eventResult(configuration, intent)
+            TaskerBlockType.QUERY, TaskerBlockType.STATE -> queryResult(context, block, configuration)
+            TaskerBlockType.COMMAND -> executeCommand(context, block, configuration)
         }
+    }
+
+    private fun executeCommand(context: Context, block: TaskerBlock, configuration: IslandConfiguration): Bundle {
         // Re-evaluate visibility after variable substitution. Custom JSON uses the raw command validator.
         val checked = if (block == TaskerBlock.Json) {
             val json = checkTaskerEditorImages(block, configuration)
             CheckedImages(parseConfiguration(context, json.configuration.stringValue("json")) - "token", json.omitted)
         } else checkEmbeddedImages(configuration - "token")
         val effective = if (block == TaskerBlock.Json) checked.configuration else {
-            BuilderRules(configurationMode(context, checked.configuration), checked.configuration).payload()
+            val mode = configurationMode(context, checked.configuration)
+            val fields = if (mode == "brief" && "tap" in checked.configuration) {
+                checked.configuration.toMutableMap().apply { normalizeBriefTap() }
+            } else checked.configuration
+            BuilderRules(mode, fields).payload()
         }
         // Preserve the acceptance code for existing profiles. These outputs are a snapshot at dispatch.
         val result = IslandBridge.submit(context, IslandCommand.parse(context, effective))
@@ -212,29 +202,5 @@ internal object PluginProtocol {
             putString("%ti_delivery", if (checked.omitted && delivery == "sent") "partial" else delivery)
             putString("%ti_feedback", listOf(result.message(context), imageNotice).filter { it.isNotBlank() }.joinToString(" "))
         }
-    }
-}
-
-abstract class PluginReceiverBase : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != TaskerPluginConstants.ACTION_FIRE_SETTING && intent.action != TaskerPluginConstants.ACTION_QUERY_CONDITION) return
-        val condition = intent.action == TaskerPluginConstants.ACTION_QUERY_CONDITION
-        val output = Bundle()
-        val code = try {
-            val variables = PluginProtocol.execute(context, intent)
-            if (variables != null) TaskerPlugin.addVariableBundle(output, variables)
-            when {
-                !condition -> TaskerPlugin.Setting.RESULT_CODE_OK
-                variables != null -> TaskerPluginConstants.RESULT_CONDITION_SATISFIED
-                else -> TaskerPluginConstants.RESULT_CONDITION_UNSATISFIED
-            }
-        } catch (exception: Exception) {
-            TaskerPlugin.addVariableBundle(output, Bundle().apply {
-                putString("%err", "1")
-                putString("%errmsg", exception.message ?: context.getString(R.string.invalid_configuration))
-            })
-            if (condition) TaskerPluginConstants.RESULT_CONDITION_UNSATISFIED else TaskerPlugin.Setting.RESULT_CODE_FAILED
-        }
-        if (isOrderedBroadcast) setResult(code, null, output)
     }
 }

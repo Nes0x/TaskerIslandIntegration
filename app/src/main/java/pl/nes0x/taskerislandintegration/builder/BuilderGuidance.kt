@@ -1,4 +1,14 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.builder
+
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import pl.nes0x.taskerislandintegration.configuration.booleanValue
+import pl.nes0x.taskerislandintegration.configuration.dynamic
+import pl.nes0x.taskerislandintegration.configuration.integerOrNull
+import pl.nes0x.taskerislandintegration.configuration.isDisabled
+import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.taskerislandintegration.configuration.surfaceField
+import pl.nes0x.taskerislandintegration.configuration.validation.BuilderRules
 
 internal fun IslandConfiguration.hasLineContent(): Boolean =
     listOf("line_start", "line_end", "line_emoji", "line_icon_b64", "text", "emoji", "icon_b64")

@@ -1,7 +1,14 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.island
 
 import android.content.Context
-import pl.nes0x.taskerislandintegration.IslandCommand.Action
+import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import pl.nes0x.taskerislandintegration.configuration.booleanValue
+import pl.nes0x.taskerislandintegration.configuration.hasExpanded
+import pl.nes0x.taskerislandintegration.configuration.isDisabled
+import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.taskerislandintegration.host.HostSession
+import pl.nes0x.taskerislandintegration.island.IslandCommand.Action
+import pl.nes0x.taskerislandintegration.storage.IslandStore
 
 /** Apply one validated command. Store updates precede publication, even while disconnected. */
 internal class CommandExecutor(
@@ -18,10 +25,7 @@ internal class CommandExecutor(
             Action.KEEP_ALIVE -> CommandResult(session.keepAlive(surfaceKey))
             Action.REPUBLISH -> publish(context, IslandEntries.kinds, null)
             Action.BATCH -> batch(context, input)
-            Action.SET -> {
-                IslandEntries.validateKey(context, target, key)
-                upsert(context, target, key, input)
-            }
+            Action.SET -> upsert(context, target, key, input)
         }
     }
 
@@ -58,7 +62,13 @@ internal class CommandExecutor(
     private fun isCurrent(app: Context, entry: IslandConfiguration?) =
         entry != null && IslandEntries.isLive(entry, System.currentTimeMillis()) && IslandStore.load(app, "item").any { it === entry }
 
-    fun peek(key: String, raw: IslandConfiguration, isCurrent: () -> Boolean = { true }): Dispatch {
+    fun peekFromGesture(context: Context, key: String) {
+        val app = context.applicationContext
+        val entry = IslandStore.load(app, "item").firstOrNull { it["key"] == key } ?: return
+        if (!entry.isDisabled("line_visible")) peek(key, emptyMap()) { isCurrent(app, entry) }
+    }
+
+    private fun peek(key: String, raw: IslandConfiguration, isCurrent: () -> Boolean): Dispatch {
         val duration = raw.stringValue("peek_ms").trim().toLongOrNull() ?: 5000L
         val durationMilliseconds = if (duration == 0L) 0L else duration.coerceIn(1000L, 8000L)
         return session.afterPublication(isCurrent) { peek(key, durationMilliseconds) }

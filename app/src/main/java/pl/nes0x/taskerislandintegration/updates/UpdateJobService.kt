@@ -1,6 +1,4 @@
-package pl.nes0x.taskerislandintegration
-
-import pl.nes0x.taskerislandintergration.UpdateJobService
+package pl.nes0x.taskerislandintegration.updates
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -13,8 +11,10 @@ import android.app.job.JobService
 import android.content.ComponentName
 import android.content.Context
 import androidx.core.content.edit
-import kotlinx.coroutines.*
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.*
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintergration.UpdateJobService
 
 internal object UpdateNotifications {
     private const val UPDATE_ID = 110

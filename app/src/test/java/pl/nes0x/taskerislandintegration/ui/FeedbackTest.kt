@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.ui
 
 import org.junit.Assert.*
 import org.junit.Test
@@ -6,6 +6,16 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.builder.BuilderState
+import pl.nes0x.taskerislandintegration.builder.feedback.warnings
+import pl.nes0x.taskerislandintegration.host.ESSENTIALS
+import pl.nes0x.taskerislandintegration.host.EssentialsHost
+import pl.nes0x.taskerislandintegration.host.Publisher
+import pl.nes0x.taskerislandintegration.island.CommandResult
+import pl.nes0x.taskerislandintegration.island.Delivery
+import pl.nes0x.taskerislandintegration.island.Dispatch
+import pl.nes0x.taskerislandintegration.island.IslandCommand
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])

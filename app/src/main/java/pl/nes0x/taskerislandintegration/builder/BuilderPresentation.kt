@@ -1,8 +1,7 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.builder
 
 import android.content.Context
 import androidx.compose.foundation.Canvas
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -11,9 +10,20 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sameerasw.island.sdk.IslandCardShape
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.taskerislandintegration.configuration.validation.BuilderField
+import pl.nes0x.taskerislandintegration.configuration.validation.BuilderFieldType
+import pl.nes0x.taskerislandintegration.configuration.validation.BuilderGroup
+import pl.nes0x.taskerislandintegration.configuration.validation.TONES
+import pl.nes0x.taskerislandintegration.configuration.validation.actionLabelResource
+import pl.nes0x.taskerislandintegration.configuration.validation.modeLabelResource
+import pl.nes0x.taskerislandintegration.tasker.PluginIcon
 
 @Composable
 internal fun modeDescription(mode: String): String = when (mode) {
@@ -29,23 +39,6 @@ internal fun modeDescription(mode: String): String = when (mode) {
 @Composable
 internal fun actionLabel(value: String): String =
     actionLabelResource(value)?.let { stringResource(it) } ?: value
-
-internal fun actionLabelResource(value: String): Int? = when (value) {
-    "callback" -> R.string.builder_action_callback
-    "collapse" -> R.string.builder_action_collapse
-    "ignore" -> R.string.builder_action_ignore
-    "default" -> R.string.builder_action_default
-    "expand" -> R.string.builder_action_expand
-    "dismiss" -> R.string.builder_action_dismiss
-    "remove" -> R.string.builder_action_remove
-    "peek" -> R.string.builder_action_peek
-    "keep_alive" -> R.string.builder_action_keep_alive
-    "clear" -> R.string.builder_action_clear
-    "open_app" -> R.string.builder_action_open_app
-    "republish" -> R.string.builder_action_republish
-    "batch" -> R.string.builder_action_batch
-    else -> null
-}
 
 @Composable
 internal fun choiceLabel(field: BuilderField, value: String): String = when {

@@ -1,11 +1,11 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.updates
 
 import android.content.Context
 import android.content.Intent
 import androidx.core.net.toUri
-import org.json.JSONObject
 import java.net.URL
 import javax.net.ssl.HttpsURLConnection
+import org.json.JSONObject
 
 private const val REPOSITORY = "Nes0x/TaskerIslandIntegration"
 private val versionPattern = Regex("[0-9]+([.][0-9]+)*")

@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.builder
 
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
@@ -12,6 +12,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.island.IslandBridge
+import pl.nes0x.taskerislandintegration.island.model.Pill
+import pl.nes0x.taskerislandintegration.storage.IslandStore
 import pl.nes0x.taskerislandintergration.EditIslandAction
 
 @RunWith(RobolectricTestRunner::class)

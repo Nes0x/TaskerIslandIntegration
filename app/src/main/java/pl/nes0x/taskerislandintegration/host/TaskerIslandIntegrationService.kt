@@ -1,9 +1,11 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.host
 
 import android.view.MotionEvent
 import androidx.compose.runtime.Composable
 import com.sameerasw.island.sdk.*
-import com.sameerasw.island.sdk.compose.*
+import com.sameerasw.island.sdk.compose.ComposeIslandProviderService
+import pl.nes0x.taskerislandintegration.island.IslandBridge
+import pl.nes0x.taskerislandintegration.surface.SurfaceBody
 
 abstract class TaskerIslandIntegrationServiceBase : ComposeIslandProviderService() {
 

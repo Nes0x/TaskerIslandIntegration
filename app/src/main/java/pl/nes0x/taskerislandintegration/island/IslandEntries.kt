@@ -1,52 +1,25 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.island
 
 import android.content.Context
-import com.sameerasw.island.sdk.IslandSurfaceKey
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
+import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import pl.nes0x.taskerislandintegration.configuration.booleanValue
+import pl.nes0x.taskerislandintegration.configuration.cardContentFields
+import pl.nes0x.taskerislandintegration.configuration.entryLimits
+import pl.nes0x.taskerislandintegration.configuration.isDisabled
+import pl.nes0x.taskerislandintegration.configuration.normalizeBriefTap
+import pl.nes0x.taskerislandintegration.configuration.parseConfiguration
+import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.taskerislandintegration.configuration.surfaceField
+import pl.nes0x.taskerislandintegration.configuration.targetKey
+import pl.nes0x.taskerislandintegration.configuration.validation.targetKind
+import pl.nes0x.taskerislandintegration.configuration.validation.validateKey
 
 internal object IslandEntries {
-    const val MAX_REQUEST_CHARS = 400_000
-    const val MAX_REQUEST_FIELDS = 64
-    private val limits = mapOf("item" to 6, "brief" to 4, "attach" to 1, "option" to 12)
     private val commandFields = setOf("action", "token", "json", "peek", "peek_ms", "expand", "merge", "expire_s", "_exp", "entries")
 
-    val kinds: Set<String> get() = limits.keys
-
-    fun validateInput(context: Context, raw: IslandConfiguration): IslandConfiguration {
-        require(raw.size <= MAX_REQUEST_FIELDS) { context.getString(R.string.inline_too_many_input_fields_3ec04918) }
-        require(raw.entries.sumOf { it.key.length.toLong() + it.value.length } <= MAX_REQUEST_CHARS) {
-            context.getString(R.string.inline_payload_too_large_for_ipc_19cbeff0)
-        }
-        require(raw.stringValue("token").length <= 256) { context.getString(R.string.inline_invalid_token_adc51146) }
-
-        val normalized = raw.toMutableMap()
-        val action = normalized.stringValue("action").trim().lowercase()
-        normalized["action"]?.let { normalized["action"] = action }
-        val mode = if (action.isNotBlank()) "action" else targetKind(context, normalized)
-        if (mode == "brief") normalized.normalizeBriefTap()
-        if (action == "clear" && normalized.stringValue("kind").isBlank()) normalized.remove("kind")
-        val rules = BuilderRules(mode, normalized)
-        val allowed = rules.fields.keys + "kind" + (if (action.isBlank()) setOf("action") else emptySet())
-        val unknown = normalized.keys - allowed
-        require(unknown.isEmpty()) {
-            context.getString(R.string.inline_unsupported_fields_1_s_83004d87, unknown.sorted().joinToString())
-        }
-        val errors = rules.errors(context, runtime = true)
-        require(errors.isEmpty()) { errors.joinToString() }
-        return normalized
-    }
-
-    fun targetKind(context: Context, raw: IslandConfiguration): String = raw.normalizedKind().also {
-        require(it in kinds) { context.getString(R.string.inline_unknown_type_1_s_3e255b07, it) }
-    }
-
-    fun targetKey(raw: IslandConfiguration): String = raw.stringValue("key").ifBlank { "default" }.take(40)
-
-    fun validateKey(context: Context, kind: String, key: String) {
-        require(kind != "item" || (!IslandSurfaceKey.isBrief(key) && !IslandSurfaceKey.isAttachment(key))) {
-            context.getString(R.string.inline_pill_keys_cannot_start_with_73925d19)
-        }
-        require(kind != "option" || '=' !in key) { context.getString(R.string.inline_switch_keys_cannot_contain_53832a4b) }
-    }
+    val kinds: Set<String> get() = entryLimits.keys
 
     fun batch(context: Context, raw: IslandConfiguration, now: Long, load: (String) -> List<IslandConfiguration>): Map<String, List<IslandConfiguration>> {
         val array = ConfigurationJson.array(raw.stringValue("entries"))
@@ -126,7 +99,7 @@ internal object IslandEntries {
             val maxSeconds = (Long.MAX_VALUE - now) / 1000
             updated["_exp"] = (now + seconds.coerceAtMost(maxSeconds) * 1000).toString()
         }
-        val limit = limits.getValue(kind)
+        val limit = entryLimits.getValue(kind)
         return buildList(limit) {
             add(updated)
             for (entry in entries) {

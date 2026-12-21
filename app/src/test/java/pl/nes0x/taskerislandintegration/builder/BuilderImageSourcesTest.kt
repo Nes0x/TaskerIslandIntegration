@@ -1,15 +1,17 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.builder
 
 import android.graphics.Bitmap
 import android.graphics.Color
+import java.io.ByteArrayOutputStream
+import java.io.IOException
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.io.ByteArrayOutputStream
-import java.io.IOException
+import pl.nes0x.taskerislandintegration.configuration.exceedsEmbeddedImageLimit
+import pl.nes0x.taskerislandintegration.surface.decodeEmbeddedImage
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])

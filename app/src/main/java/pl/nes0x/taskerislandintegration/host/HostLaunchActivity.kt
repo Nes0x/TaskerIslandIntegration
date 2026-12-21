@@ -1,11 +1,11 @@
-package pl.nes0x.taskerislandintegration
-
-import pl.nes0x.taskerislandintergration.MainActivity
+package pl.nes0x.taskerislandintegration.host
 
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
+import pl.nes0x.taskerislandintegration.storage.IslandStore
+import pl.nes0x.taskerislandintergration.MainActivity
 
 /**
  * Essentials closes its built-in Brief when handling OPEN_APP. It resolves this INFO

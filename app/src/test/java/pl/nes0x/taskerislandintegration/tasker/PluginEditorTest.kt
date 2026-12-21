@@ -1,6 +1,4 @@
-package pl.nes0x.taskerislandintegration
-
-import pl.nes0x.taskerislandintergration.EditIslandAction
+package pl.nes0x.taskerislandintegration.tasker
 
 import android.app.Activity
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -15,6 +13,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import pl.nes0x.taskerislandintergration.EditIslandAction
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "en")

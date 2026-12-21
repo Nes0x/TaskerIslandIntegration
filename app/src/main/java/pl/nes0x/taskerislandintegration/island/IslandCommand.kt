@@ -1,6 +1,16 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.island
 
 import android.content.Context
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import pl.nes0x.taskerislandintegration.configuration.hasExpanded
+import pl.nes0x.taskerislandintegration.configuration.isDisabled
+import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.taskerislandintegration.configuration.targetKey
+import pl.nes0x.taskerislandintegration.configuration.validation.targetKind
+import pl.nes0x.taskerislandintegration.configuration.validation.validateInput
+import pl.nes0x.taskerislandintegration.host.surfaceKeyFor
+
 /** Boundary between Tasker's string extras and the operations executed by IslandBridge. */
 internal class IslandCommand private constructor(context: Context, val input: IslandConfiguration) {
     enum class Action(val wire: String) {
@@ -9,8 +19,8 @@ internal class IslandCommand private constructor(context: Context, val input: Is
         REPUBLISH("republish"), BATCH("batch"),
     }
 
-    val target = IslandEntries.targetKind(context, input)
-    val key = IslandEntries.targetKey(input)
+    val target = targetKind(context, input)
+    val key = targetKey(input)
     val action = actions[input.stringValue("action")] ?: error(
         context.getString(R.string.inline_unknown_action_1_s_d764d85a, input.stringValue("action")),
     )
@@ -23,7 +33,7 @@ internal class IslandCommand private constructor(context: Context, val input: Is
     companion object {
         private val actions = Action.entries.associateBy { it.wire }
         fun parse(context: Context, input: IslandConfiguration) =
-            IslandCommand(context, IslandEntries.validateInput(context, input))
+            IslandCommand(context, validateInput(context, input))
     }
 }
 

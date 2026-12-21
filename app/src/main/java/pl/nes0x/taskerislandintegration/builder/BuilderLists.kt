@@ -1,13 +1,28 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.builder
 
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.json.JSONObject
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
+import pl.nes0x.taskerislandintegration.configuration.builderLegacyAlias
+import pl.nes0x.taskerislandintegration.configuration.fieldValueOrAlias
+import pl.nes0x.taskerislandintegration.configuration.normalizedKind
+import pl.nes0x.taskerislandintegration.configuration.pageFields
+import pl.nes0x.taskerislandintegration.configuration.parseConfiguration
+import pl.nes0x.taskerislandintegration.configuration.validation.BuilderFieldType
+import pl.nes0x.taskerislandintegration.configuration.validation.BuilderRules
+import pl.nes0x.taskerislandintegration.configuration.validation.modeLabelResource
+import pl.nes0x.taskerislandintegration.configuration.validation.modeSchema
+import pl.nes0x.taskerislandintegration.island.IslandEntries
+import pl.nes0x.taskerislandintegration.ui.FieldTitle
+import pl.nes0x.taskerislandintegration.ui.HelpButton
+import pl.nes0x.taskerislandintegration.ui.IslandInputShape
 
 @Composable
 internal fun MoveControls(index: Int, size: Int, move: (Int) -> Unit) {
@@ -42,13 +57,7 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
             ConfigurationJson.objects(raw.ifBlank { "[]" })
         }.getOrNull()
     } ?: return
-    val limit = when (field) {
-        "compact_cells" -> ConfigurationJson.CELL_LIMIT
-        "entries" -> ConfigurationJson.BATCH_LIMIT
-        "exp_buttons" -> SurfaceButton.LIMIT
-        "exp_pages" -> ConfigurationJson.PAGE_LIMIT
-        else -> ConfigurationJson.ROWS_LIMIT
-    }
+    val limit = ConfigurationJson.listLimit(field)
     fun update(block: MutableList<JSONObject>.() -> Unit) {
         val list = items.toMutableList().apply(block)
         change(ConfigurationJson.objectList(list))
@@ -69,7 +78,7 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
                     }
                 }
             }
-            val rules = BuilderRules(kind, entry)
+            val rules = remember(entry, kind) { BuilderRules(kind, entry) }
             val keys = when (field) {
                 "compact_cells" -> listOf("key", "text", "emoji", "tone", "solo_only")
                 "exp_pages" -> pageFields.filterNot { it == "exp_icon_b64" }
@@ -78,10 +87,10 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
                 else -> rules.fields.keys.filter { rules.visibleInForm(it) && it !in setOf("token","peek","peek_ms","expand","entries") }
             }
             @Composable fun EntryField(key: String) {
-                val value = if (field == "entries") entry.builderFieldValue(kind, key) else jsonObject.optString(key)
+                val value = if (field == "entries") entry.fieldValueOrAlias(kind, key) else jsonObject.optString(key)
                 fun updateField(text: String) = update {
                     this[index] = ConfigurationJson.copy(jsonObject).apply {
-                        if (text.isEmpty()) remove(key) else put(key, text)
+                        ConfigurationJson.update(this, key, text.takeIf { it.isNotEmpty() })
                         if (field == "entries") builderLegacyAlias(kind, key)?.let { remove(it) }
                     }
                 }

@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.builder
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -15,6 +15,15 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.configuration.isDisabled
+import pl.nes0x.taskerislandintegration.configuration.validation.BuilderField
+import pl.nes0x.taskerislandintegration.configuration.validation.BuilderGroup
+import pl.nes0x.taskerislandintegration.configuration.validation.BuilderRules
+import pl.nes0x.taskerislandintegration.host.extendedFields
+import pl.nes0x.taskerislandintegration.island.IslandBridge
+import pl.nes0x.taskerislandintegration.tasker.PluginIcon
+import pl.nes0x.taskerislandintegration.ui.SwitchRow
 
 private data class OptionsSection(
     val key: String,

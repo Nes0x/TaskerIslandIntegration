@@ -1,10 +1,16 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.storage
 
 import android.content.Context
 import android.os.Bundle
-import org.json.JSONArray
 import java.io.File
 import java.util.UUID
+import org.json.JSONArray
+import pl.nes0x.taskerislandintegration.builder.BuilderState
+import pl.nes0x.taskerislandintegration.builder.BuilderViewModel
+import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
+import pl.nes0x.taskerislandintegration.configuration.SurfaceButton
+import pl.nes0x.taskerislandintegration.configuration.SurfaceRow
+import pl.nes0x.taskerislandintegration.island.IslandEntries
 
 /** Keep potentially large images out of the activity saved-state Binder transaction. */
 internal fun BuilderViewModel.snapshot(context: Context, bundle: Bundle) {
@@ -38,7 +44,7 @@ private fun BuilderState.snapshotJson(): String {
     val values = (this.values.toMap() - "token").toMutableMap()
     values["json"]?.let { raw ->
         if (raw.trim().startsWith("{") || raw.trim().startsWith("json:")) {
-            val safe = runCatching { ConfigurationJson.withoutToken(raw) }.getOrNull()
+            val safe = runCatching { ConfigurationJson.publicDocument(ConfigurationJson.parse(raw)) }.getOrNull()
             if (safe == null) values.remove("json") else values["json"] = safe
         }
     }
@@ -74,7 +80,7 @@ private fun BuilderState.restoreJson(text: String) {
     val rows = data.getJSONArray("rows")
     val restoredRows = List(rows.length()) { index ->
         val row = rows.getJSONArray(index)
-        BuilderRow(row.getString(0), row.getString(1))
+        SurfaceRow(row.getString(0), row.getString(1))
     }
 
     this.reset(mode)

@@ -1,8 +1,11 @@
-package pl.nes0x.taskerislandintegration
+package pl.nes0x.taskerislandintegration.host
 
 import android.content.Context
 import android.content.pm.PackageManager
 import com.sameerasw.island.sdk.IslandIdentity
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import pl.nes0x.taskerislandintegration.configuration.validation.BuilderRules
 
 internal const val ESSENTIALS = "com.sameerasw.essentials"
 internal val extendedFields = setOf("expanded_timeout_s", "on_timeout", "on_dismiss")
@@ -46,3 +49,6 @@ internal data class EssentialsHost(val publisher: Publisher, val version: String
         }
     }
 }
+
+internal fun BuilderRules.forExport(host: EssentialsHost, portable: Boolean): BuilderRules =
+    if (mode == "item" && !portable && !host.extended) excluding(extendedFields) else this
