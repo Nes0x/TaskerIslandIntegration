@@ -49,15 +49,17 @@ class MaterialUiTest {
 
     @Test
     @Config(qualifiers = "pl-w320dp-h568dp-night")
-    fun bottomNavigationMeetsScreenEdgeAndKeepsLabelsAndSelection() {
+    fun mainNavigationIsCenteredAndInsetWithoutABottomGap() {
         val bar = composeRule.onNodeWithTag("main_navigation")
         fun tab(label: String) = composeRule.onNode(hasText(label) and hasAnyAncestor(hasTestTag("main_navigation")))
         fun assertDockedNavigation() {
             val root = composeRule.onRoot().getUnclippedBoundsInRoot()
             val bounds = bar.assertIsDisplayed().getUnclippedBoundsInRoot()
+            val leftMargin = bounds.left - root.left
+            val rightMargin = root.right - bounds.right
             assertEquals(root.bottom, bounds.bottom)
-            assertEquals(root.left, bounds.left)
-            assertEquals(root.right, bounds.right)
+            assertTrue(leftMargin >= 16.dp)
+            assertTrue(leftMargin - rightMargin in (-1).dp..1.dp)
             for (label in listOf("Wyspa", "Kreator", "Ustawienia")) {
                 assertTrue(tab(label).assertIsDisplayed().getUnclippedBoundsInRoot().bottom < bounds.bottom)
             }

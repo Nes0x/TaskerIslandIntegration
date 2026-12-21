@@ -115,7 +115,14 @@ private fun ApplicationScreen(
             ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
         } else ScaffoldDefaults.contentWindowInsets,
         bottomBar = {
-            if (tab != 1) DockedAppNavigation(selected = tab, onSelect = { tab = it })
+            if (tab != 1) {
+                Box(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+                    contentAlignment = Alignment.BottomCenter,
+                ) {
+                    DockedAppNavigation(selected = tab, onSelect = { tab = it })
+                }
+            }
         },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).appPageMotion(tab)) {
@@ -133,7 +140,7 @@ private fun ApplicationScreen(
 private fun DockedAppNavigation(selected: Int, onSelect: (Int) -> Unit) {
     val destinations = listOf(R.string.main_tab_island, R.string.main_tab_builder, R.string.main_tab_settings)
     val colors = MaterialTheme.colorScheme
-    DockedNavigationSurface(Modifier.testTag("main_navigation")) {
+    DockedNavigationSurface(Modifier.widthIn(max = FloatingNavigationMaxWidth).testTag("main_navigation")) {
         Row(
             modifier = Modifier.fillMaxWidth().selectableGroup().padding(6.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
