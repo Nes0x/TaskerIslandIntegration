@@ -113,6 +113,7 @@ internal fun BuilderPreviewDetails(
                         selected = capsulePreview,
                         onClick = { onCapsulePreviewChange(!capsulePreview) },
                         label = { Text(stringResource(R.string.preview_capsule_toggle)) },
+                        modifier = Modifier.testTag("builder_preview_capsule_toggle"),
                     )
                 }
             } else {
