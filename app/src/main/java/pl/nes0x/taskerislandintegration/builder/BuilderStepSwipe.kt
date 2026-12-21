@@ -46,14 +46,14 @@ internal fun Modifier.builderExpandedPreviewSwipe(scroll: ScrollState, onCollaps
     val collapse by rememberUpdatedState(onCollapse)
     return pointerInput(scroll) {
         val slop = viewConfiguration.touchSlop
-        val minimumDistance = maxOf(48.dp.toPx(), slop * 3f)
-        val quickSpeed = 500.dp.toPx()
+        val minimumDistance = maxOf(64.dp.toPx(), slop * 3f)
         awaitEachGesture {
             // Initial pass reaches releases before preview buttons. In a tall card,
-            // leave motion unconsumed so the inner scroll can handle ordinary drags.
+            // let the inner content scroll first, and never collapse after it has moved.
             val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
             if (down.type != PointerType.Touch) return@awaitEachGesture
             val scrollable = scroll.canScrollForward || scroll.canScrollBackward
+            val scrollAtDown = scroll.value
             var upward = false
             while (true) {
                 val event = awaitPointerEvent(PointerEventPass.Initial)
@@ -61,11 +61,9 @@ internal fun Modifier.builderExpandedPreviewSwipe(scroll: ScrollState, onCollaps
                 if (change.id != down.id) return@awaitEachGesture
                 val delta = change.position - down.position
                 val elapsed = change.uptimeMillis - down.uptimeMillis
+                if (scroll.value != scrollAtDown) return@awaitEachGesture
                 if (!change.pressed) {
-                    if (upward && collapsesExpandedBuilderPreview(
-                            delta.x, delta.y, minimumDistance, elapsed, quickSpeed, scrollable,
-                        )
-                    ) {
+                    if (upward && changesBuilderPreview(delta.x, delta.y, minimumDistance, expanded = true)) {
                         change.consume()
                         collapse()
                     }
@@ -145,13 +143,3 @@ internal fun changesBuilderPreview(
     expanded: Boolean,
 ): Boolean = isDominantSwipe(vertical, horizontal, minimumDistance) &&
     (if (expanded) vertical < 0 else vertical > 0)
-
-internal fun collapsesExpandedBuilderPreview(
-    horizontal: Float,
-    vertical: Float,
-    minimumDistance: Float,
-    elapsedMillis: Long,
-    quickSpeed: Float,
-    scrollable: Boolean,
-): Boolean = changesBuilderPreview(horizontal, vertical, minimumDistance, expanded = true) &&
-    (!scrollable || (elapsedMillis in 1L..300L && -vertical * 1000f / elapsedMillis >= quickSpeed))

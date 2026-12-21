@@ -1,6 +1,7 @@
 package pl.nes0x.taskerislandintegration
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -32,15 +33,6 @@ class BuilderSwipeTargetTest {
         assertTrue(!changesBuilderPreview(50f, 64f, 48f, expanded = false))
         assertTrue(!changesBuilderPreview(0f, 64f, 48f, expanded = true))
         assertTrue(!changesBuilderPreview(0f, -64f, 48f, expanded = false))
-    }
-
-    @Test fun expandedPreviewKeepsSlowDragsForScrollableContent() {
-        assertTrue(collapsesExpandedBuilderPreview(0f, -72f, 48f, 600, 500f, scrollable = false))
-        assertTrue(collapsesExpandedBuilderPreview(0f, -72f, 48f, 120, 500f, scrollable = true))
-        assertTrue(!collapsesExpandedBuilderPreview(0f, -72f, 48f, 600, 500f, scrollable = true))
-        assertTrue(!collapsesExpandedBuilderPreview(0f, -72f, 48f, 200, 500f, scrollable = true))
-        assertTrue(!collapsesExpandedBuilderPreview(60f, -72f, 48f, 90, 500f, scrollable = true))
-        assertTrue(!collapsesExpandedBuilderPreview(0f, 72f, 48f, 90, 500f, scrollable = false))
     }
 
     @Test fun swipesFollowReadingDirectionAndNeverWrap() {
@@ -91,7 +83,9 @@ class BuilderStepSwipeTest {
         // The same swipe must not toggle the already-expanded preview back.
         drag(64)
         details.assertIsDisplayed()
-        drag(-64)
+        drag(-50)
+        details.assertIsDisplayed()
+        drag(-80)
         details.assertDoesNotExist()
         ui.onNodeWithText("Basics").assertIsSelected()
     }
@@ -101,14 +95,14 @@ class BuilderStepSwipeTest {
         val preview = ui.onNodeWithTag("builder_preview_details").assertIsDisplayed()
         ui.onNodeWithText("Check before adding").performTouchInput {
             val start = Offset(centerX, centerY)
-            swipe(start, start - Offset(0f, 64.dp.toPx()), durationMillis = 480)
+            swipe(start, start - Offset(0f, 80.dp.toPx()), durationMillis = 480)
         }
         preview.assertDoesNotExist()
         ui.onNode(isDialog()).assertDoesNotExist()
         ui.onNodeWithText("Basics").assertIsSelected()
     }
 
-    @Test fun aTallPreviewScrollsWithASlowDragAndCollapsesWithAQuickSwipe() {
+    @Test fun fastScrollingKeepsThePreviewOpenAndAnUpwardSwipeAtTheEndClosesIt() {
         fun click(label: String) = ui.onNodeWithText(label).performScrollTo().performClick()
         click("More ways to start")
         click("Import JSON")
@@ -127,9 +121,14 @@ class BuilderStepSwipeTest {
             val start = Offset(centerX, height * 0.75f)
             swipe(start, start - Offset(0f, 72.dp.toPx()), durationMillis = duration)
         }
-        drag(720)
+        val scrollBefore = range.value()
+        drag(96)
         preview.assertIsDisplayed()
-        assertTrue(content.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value() > 0)
+        assertTrue(content.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value() > scrollBefore)
+
+        content.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 10_000f) }
+        val atEnd = content.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
+        assertEquals(atEnd.maxValue(), atEnd.value(), 1f)
         drag(96)
         preview.assertDoesNotExist()
         ui.onNode(isDialog()).assertDoesNotExist()
