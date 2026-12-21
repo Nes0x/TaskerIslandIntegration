@@ -33,7 +33,6 @@ import kotlinx.coroutines.launch
 
 private val builderSteps = listOf(R.string.inline_basics_779f6fda, R.string.inline_options_783f05fb, R.string.inline_export_b1c93ae4)
 private val builderNavigationShape = RoundedCornerShape(24.dp)
-private val builderFooterShape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -174,45 +173,31 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
         },
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
-            // Paint through the navigation inset, while keeping only the actions above it or the IME.
-            Surface(
-                modifier = Modifier.fillMaxWidth().testTag("builder_footer"),
-                shape = builderFooterShape,
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                shadowElevation = 4.dp,
-            ) {
-                Box(
-                    Modifier.windowInsetsPadding(
-                        WindowInsets.navigationBars.union(WindowInsets.displayCutout).union(WindowInsets.ime)
-                            .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
-                    ).fillMaxWidth(),
-                    contentAlignment = Alignment.Center,
+            DockedNavigationSurface(Modifier.testTag("builder_footer")) {
+                Row(
+                    Modifier.fillMaxWidth().padding(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Row(
-                        Modifier.widthIn(max = FloatingNavigationMaxWidth).fillMaxWidth().padding(6.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        if (previousStep != null) {
-                            TextButton(
-                                onClick = { if (activeOption != null) focusedOption = null else goTo(previousStep) },
-                                contentPadding = PaddingValues(horizontal = 12.dp),
-                            ) {
-                                Text(context.getString(R.string.inline_back_bd6aff21))
-                            }
+                    if (previousStep != null) {
+                        TextButton(
+                            onClick = { if (activeOption != null) focusedOption = null else goTo(previousStep) },
+                            contentPadding = PaddingValues(horizontal = 12.dp),
+                        ) {
+                            Text(context.getString(R.string.inline_back_bd6aff21))
                         }
-                        Button(
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                            enabled = builderState.step != 2 || canExport,
-                            onClick = {
-                                when {
-                                    nextStep != null -> goTo(nextStep)
-                                    onSave != null -> onSave(configuration)
-                                    else -> copy(extra = true)
-                                }
-                            },
-                        ) { Text(nextLabel, textAlign = TextAlign.Center) }
                     }
+                    Button(
+                        modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        enabled = builderState.step != 2 || canExport,
+                        onClick = {
+                            when {
+                                nextStep != null -> goTo(nextStep)
+                                onSave != null -> onSave(configuration)
+                                else -> copy(extra = true)
+                            }
+                        },
+                    ) { Text(nextLabel, textAlign = TextAlign.Center) }
                 }
             }
         },

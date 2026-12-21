@@ -115,7 +115,7 @@ private fun ApplicationScreen(
             ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
         } else ScaffoldDefaults.contentWindowInsets,
         bottomBar = {
-            if (tab != 1) FloatingAppNavigation(selected = tab, onSelect = { tab = it })
+            if (tab != 1) DockedAppNavigation(selected = tab, onSelect = { tab = it })
         },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).appPageMotion(tab)) {
@@ -130,46 +130,38 @@ private fun ApplicationScreen(
 }
 
 @Composable
-private fun FloatingAppNavigation(selected: Int, onSelect: (Int) -> Unit) {
+private fun DockedAppNavigation(selected: Int, onSelect: (Int) -> Unit) {
     val destinations = listOf(R.string.main_tab_island, R.string.main_tab_builder, R.string.main_tab_settings)
     val colors = MaterialTheme.colorScheme
-    Box(
-        modifier = Modifier.fillMaxWidth()
-            .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout)
-                .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
-            .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 8.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        FloatingNavigationSurface(modifier = Modifier.testTag("main_navigation")) {
-            Row(
-                modifier = Modifier.fillMaxWidth().selectableGroup().padding(6.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                destinations.forEachIndexed { index, label ->
-                    val active = selected == index
-                    val textColor = if (active) colors.onSecondaryContainer else colors.onSurfaceVariant
-                    Column(
-                        modifier = Modifier.weight(1f)
-                            .heightIn(min = 52.dp)
-                            .clip(CircleShape)
-                            .background(if (active) colors.secondaryContainer else Color.Transparent)
-                            .selectable(selected = active, onClick = { onSelect(index) }, role = Role.Tab)
-                            .padding(horizontal = 4.dp, vertical = 6.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
-                    ) {
-                        CompositionLocalProvider(LocalContentColor provides textColor) {
-                            DestinationIcon(index)
-                            Text(
-                                stringResource(label),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = textColor,
-                                textAlign = TextAlign.Center,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
+    DockedNavigationSurface(Modifier.testTag("main_navigation")) {
+        Row(
+            modifier = Modifier.fillMaxWidth().selectableGroup().padding(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            destinations.forEachIndexed { index, label ->
+                val active = selected == index
+                val textColor = if (active) colors.onSecondaryContainer else colors.onSurfaceVariant
+                Column(
+                    modifier = Modifier.weight(1f)
+                        .heightIn(min = 52.dp)
+                        .clip(CircleShape)
+                        .background(if (active) colors.secondaryContainer else Color.Transparent)
+                        .selectable(selected = active, onClick = { onSelect(index) }, role = Role.Tab)
+                        .padding(horizontal = 4.dp, vertical = 6.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    CompositionLocalProvider(LocalContentColor provides textColor) {
+                        DestinationIcon(index)
+                        Text(
+                            stringResource(label),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = textColor,
+                            textAlign = TextAlign.Center,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
             }

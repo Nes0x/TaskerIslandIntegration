@@ -49,12 +49,23 @@ class MaterialUiTest {
 
     @Test
     @Config(qualifiers = "pl-w320dp-h568dp-night")
-    fun floatingNavigationKeepsLabelsAndSelectionOnASmallScreen() {
+    fun bottomNavigationMeetsScreenEdgeAndKeepsLabelsAndSelection() {
         val bar = composeRule.onNodeWithTag("main_navigation")
         fun tab(label: String) = composeRule.onNode(hasText(label) and hasAnyAncestor(hasTestTag("main_navigation")))
-        bar.assertIsDisplayed()
+        fun assertDockedNavigation() {
+            val root = composeRule.onRoot().getUnclippedBoundsInRoot()
+            val bounds = bar.assertIsDisplayed().getUnclippedBoundsInRoot()
+            assertEquals(root.bottom, bounds.bottom)
+            assertEquals(root.left, bounds.left)
+            assertEquals(root.right, bounds.right)
+            for (label in listOf("Wyspa", "Kreator", "Ustawienia")) {
+                assertTrue(tab(label).assertIsDisplayed().getUnclippedBoundsInRoot().bottom < bounds.bottom)
+            }
+        }
+        assertDockedNavigation()
         tab("Wyspa").assertIsSelected()
         tab("Ustawienia").performClick().assertIsSelected()
+        assertDockedNavigation()
         tab("Kreator").performClick()
         bar.assertDoesNotExist()
         composeRule.onNodeWithTag("builder_top_navigation").assertIsDisplayed()
@@ -64,7 +75,7 @@ class MaterialUiTest {
         assertEquals(root.left, footer.left)
         assertEquals(root.right, footer.right)
         composeRule.onNodeWithText("Wróć do wyspy").performClick()
-        bar.assertIsDisplayed()
+        assertDockedNavigation()
         tab("Wyspa").assertIsSelected()
     }
 
