@@ -38,6 +38,7 @@ internal fun BuilderPreviewRow(
     val label = stringResource(if (expanded) R.string.builder_collapse_preview else R.string.builder_expand_preview)
     val state = stringResource(if (expanded) R.string.builder_preview_expanded else R.string.builder_preview_collapsed)
     val color = MaterialTheme.colorScheme.onSurfaceVariant
+    val expansion = appTabSelection(expanded)
     BoxWithConstraints(
         modifier.heightIn(min = 48.dp)
             .testTag("builder_inline_preview")
@@ -68,7 +69,7 @@ internal fun BuilderPreviewRow(
                 }
             }
             Canvas(Modifier.size(16.dp)) {
-                val point = if (expanded) 0.35f else 0.65f
+                val point = 0.65f - 0.30f * expansion
                 val side = 1f - point
                 val middle = Offset(size.width * 0.5f, size.height * point)
                 val width = 2.dp.toPx()
@@ -133,7 +134,7 @@ internal fun BuilderLocalPreview(
     capsulePreview: Boolean = false,
 ) {
     var feedback by remember(mode, configuration) { mutableStateOf("") }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.appExpansionMotion(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         BuilderLocalContent(mode, configuration, hasSurface, capsulePreview) { feedback = it }
         BuilderLocalPreviewFeedback(feedback)
     }
@@ -172,9 +173,12 @@ private fun BuilderLocalContent(
         }
     }
     // A Brief card opens its local page inside ComponentPreview. Do not render a second page here.
+    val attachmentMotion = if (mode == "attach") Modifier.appPageMotion(if (attachmentVisible) 1 else 0) else Modifier
     if (hasSurface && (mode == "item" || mode == "attach" && attachmentVisible)) {
-        Text(stringResource(R.string.inline_view_preview_29c42fe5), style = MaterialTheme.typography.labelLarge)
-        SurfaceBody(configuration.surfaceKey(mode), mode, configuration, info = IslandBridge.previewHostInfo, preview = onAction)
+        Column(attachmentMotion, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.inline_view_preview_29c42fe5), style = MaterialTheme.typography.labelLarge)
+            SurfaceBody(configuration.surfaceKey(mode), mode, configuration, info = IslandBridge.previewHostInfo, preview = onAction)
+        }
     }
 }
 
