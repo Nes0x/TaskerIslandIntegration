@@ -54,11 +54,12 @@ W **Uwagach** znajdziesz rzeczy do poprawy, ograniczenia, wskazówki i ostatnie 
 
 **Nic nie widać na wyspie?** Otwórz w aplikacji **Nie widzisz elementu?** i sprawdź wskazane ustawienia Essentials. **Wysłano** nie oznacza, że element został wyświetlony. [Co oznaczają komunikaty (EN)](DOCS.md#delivery-and-sdk-limits)
 
-## Co nowego w 1.5.1?
+## Co nowego w 1.6.0?
 
-- Na każdym kroku masz podgląd i wszystkie uwagi pod ręką. Rozwiń pasek podglądu i wybierz **Sprawdź przed dodaniem**, żeby wypróbować element na wyspie.
-- Ustawienia pigułki, linii i widoku rozwiniętego są w osobnych grupach. Podpowiedzi wyjaśniają, które opcje zależą od Essentials.
-- Przy zmiennych Taskera zobaczysz przykładowe wartości. Jeśli obraz jest za duży, dodatek może go pominąć i powie Ci, co się stało.
+- Rozwiń przypięty podgląd, żeby wypróbować pigułki, linie, karty Brief i ich elementy bez wysyłania. **Sprawdź przed dodaniem** pozwala przetestować element bezpośrednio na wyspie.
+- Ostrzeżenia i wyniki testów znajdziesz w **Uwagach**. Przesuwaj palcem między krokami albo otwórz tylko tę kategorię opcji, której potrzebujesz.
+- Wybierz obraz z plików, z bezpośredniego linku HTTPS albo ze zmiennej Taskera. Aby wyłączyć animacje przejść, włącz **Ogranicz animacje** w sekcji **Ustawienia → Wygląd**.
+- Najważniejsze zmiany zobaczysz po aktualizacji. Możesz do nich wrócić w sekcji **Ustawienia → O aplikacji → Co nowego**.
 
 [Historia zmian (EN)](CHANGELOG.md)
 
