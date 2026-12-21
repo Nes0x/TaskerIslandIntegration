@@ -24,8 +24,68 @@ Pakiet bez zmian: `pl.nes0x.taskerislandintergration`. Klasa dla Send Intent: `p
 
 </details>
 
-## Wyspa w praktyce
+## Zrzuty ekranu
 
-<img src="screenshots/island-compact.png" alt="Pigułka transmisji na żywo" width="360"> <img src="screenshots/pl-island-expanded.png" alt="Rozwinięty widok wyspy" width="360">
+### Wyspa w praktyce
+
+<table>
+  <tr>
+    <th>Kompaktowa pigułka</th>
+    <th>Widok rozwinięty</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/island-compact.png" alt="Pigułka transmisji na żywo" width="380"></td>
+    <td align="center" valign="top"><img src="screenshots/pl-island-expanded.png" alt="Rozwinięty widok transmisji na żywo" width="380"></td>
+  </tr>
+</table>
+
+<details>
+<summary>Aplikacja i kreator</summary>
+
+<table>
+  <tr>
+    <th>Wyspa</th>
+    <th>Szablony</th>
+    <th>Ustawienia</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/pl-island.png" alt="Wyspa" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/pl-templates.png" alt="Szablony" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/pl-settings.png" alt="Ustawienia" width="220"></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th>Podstawy</th>
+    <th>Opcje</th>
+    <th>Eksport i podgląd</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/pl-basics.png" alt="Podstawy" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/pl-options.png" alt="Opcje" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/pl-export.png" alt="Eksport i podgląd" width="220"></td>
+  </tr>
+</table>
+
+</details>
+
+<details>
+<summary>Menu wtyczki w Taskerze</summary>
+
+<table>
+  <tr>
+    <th>Akcje</th>
+    <th>Zdarzenia</th>
+    <th>Stany</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/tasker-actions.png" alt="Akcje" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/tasker-events.png" alt="Zdarzenia" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/tasker-states.png" alt="Stany" width="220"></td>
+  </tr>
+</table>
+
+</details>
 
 [Przykłady i zrzuty ekranu](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=pl) · [Dokumentacja (EN)](DOCS.md) · [Zgodność z Essentials (EN)](DOCS.md#island-sdk-compatibility) · [Historia zmian (EN)](CHANGELOG.md) · [Licencja](LICENSE)
