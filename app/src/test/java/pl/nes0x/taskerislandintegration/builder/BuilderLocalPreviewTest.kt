@@ -41,7 +41,7 @@ class BuilderLocalPreviewTest {
         toggle.performScrollTo().performClick()
         lyrics.performScrollTo().assertIsDisplayed()
         feedback().assertTextEquals("Audio panel shown in preview")
-        ui.onNode(hasText("Sample lyrics") and hasClickAction()).performScrollTo().performClick()
+        lyrics.performScrollTo().performTouchInput { click() }
         feedback().assertTextContains("Panel tapped", substring = true)
         ui.onNode(isDialog()).assertDoesNotExist()
         ui.runOnIdle { assertEquals(before, IslandBridge.version) }
