@@ -24,8 +24,68 @@ Keep the package: `pl.nes0x.taskerislandintergration`. Send Intent class: `pl.ne
 
 </details>
 
-## Island in action
+## Screenshots
 
-<img src="screenshots/island-compact.png" alt="Live stream pill" width="360"> <img src="screenshots/Screenshot_20261213-002326.Tasker%20Island%20Integration~2.jpg" alt="Expanded Island view" width="360">
+### Island in action
+
+<table>
+  <tr>
+    <th>Compact pill</th>
+    <th>Expanded view</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/island-compact.png" alt="Live stream pill" width="380"></td>
+    <td align="center" valign="top"><img src="screenshots/Screenshot_20261213-002326.Tasker%20Island%20Integration~2.jpg" alt="Expanded view" width="380"></td>
+  </tr>
+</table>
+
+<details>
+<summary>App and builder</summary>
+
+<table>
+  <tr>
+    <th>Island</th>
+    <th>Templates</th>
+    <th>Settings</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/en-island.png" alt="Island" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/en-templates.png" alt="Templates" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/en-settings.png" alt="Settings" width="220"></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th>Basics</th>
+    <th>Options</th>
+    <th>Export and preview</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/en-basics.png" alt="Basics" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/en-options.png" alt="Options" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/en-export.png" alt="Export and preview" width="220"></td>
+  </tr>
+</table>
+
+</details>
+
+<details>
+<summary>Tasker plugin menus</summary>
+
+<table>
+  <tr>
+    <th>Actions</th>
+    <th>Events</th>
+    <th>States</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="screenshots/tasker-actions.png" alt="Actions" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/tasker-events.png" alt="Events" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/tasker-states.png" alt="States" width="220"></td>
+  </tr>
+</table>
+
+</details>
 
 [Examples and screenshots](https://nes0x.github.io/EssentialsProjects/tasker.html?lang=en) · [Documentation](DOCS.md) · [Essentials compatibility](DOCS.md#island-sdk-compatibility) · [Changelog](CHANGELOG.md) · [License](LICENSE)
