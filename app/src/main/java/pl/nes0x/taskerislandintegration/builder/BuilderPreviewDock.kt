@@ -31,6 +31,7 @@ internal fun BuilderPreviewRow(
     mode: String,
     configuration: IslandConfiguration,
     expanded: Boolean,
+    capsulePreview: Boolean,
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -62,7 +63,8 @@ internal fun BuilderPreviewRow(
             )
             if (showThumbnail) {
                 Box(Modifier.weight(1f).heightIn(max = 47.dp).clip(MaterialTheme.shapes.small)) {
-                    ComponentPreview(mode, configuration, includeSurface = false, showCaption = false, compact = true)
+                    ComponentPreview(mode, configuration, includeSurface = false, showCaption = false,
+                        compact = true, capsulePreview = capsulePreview)
                 }
             }
             Canvas(Modifier.size(16.dp)) {
@@ -85,6 +87,8 @@ internal fun BuilderPreviewDetails(
     detailsMaxHeight: Dp,
     scroll: ScrollState,
     canTest: Boolean,
+    capsulePreview: Boolean,
+    onCapsulePreviewChange: (Boolean) -> Unit,
     onTest: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -100,8 +104,22 @@ internal fun BuilderPreviewDetails(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             val note = if (mode == "item") R.string.preview_interaction_note else R.string.builder_appearance_preview_note
-            Text(stringResource(note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            ComponentPreview(mode, configuration, includeSurface = false, showCaption = false,
+            if (mode == "item" && !configuration.isDisabled("compact_visible")) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.preview_interaction_short_note), Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    FilterChip(
+                        selected = capsulePreview,
+                        onClick = { onCapsulePreviewChange(!capsulePreview) },
+                        label = { Text(stringResource(R.string.preview_capsule_toggle)) },
+                        modifier = Modifier.testTag("builder_preview_capsule_toggle"),
+                    )
+                }
+            } else {
+                Text(stringResource(note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            ComponentPreview(mode, configuration, includeSurface = false, showCaption = false, capsulePreview = capsulePreview,
                 onCompactGesture = { target, gesture ->
                     compactEvent = compactPreviewSummary(context, configuration, target, gesture)
                 },

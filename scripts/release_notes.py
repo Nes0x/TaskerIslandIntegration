@@ -62,7 +62,7 @@ def parse(text, level="##"):
         bullet = " ".join(line[2:].split())
         key = re.sub(r"[^a-z0-9]+", " ", bullet.casefold()).strip()
         if (len(bullet) > 240 or len(key.split()) < 2 or not ENGLISH.search(bullet)
-                or INTERNAL.search(bullet) or re.search(r"[^ -~’‘“”–—…]", bullet)):
+                or INTERNAL.search(bullet) or re.search(r"[^ -~’‘“”–\u2014…]", bullet)):
             raise ValueError("Use concise English sentences without placeholders, code or commit details.")
         if key in seen:
             raise ValueError("Duplicate release note.")
