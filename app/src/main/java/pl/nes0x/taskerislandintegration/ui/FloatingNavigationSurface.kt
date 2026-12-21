@@ -1,12 +1,13 @@
 package pl.nes0x.taskerislandintegration
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
@@ -28,4 +29,30 @@ internal fun FloatingNavigationSurface(
         shadowElevation = 4.dp,
         content = content,
     )
+}
+
+private val dockedNavigationShape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+
+@Composable
+internal fun DockedNavigationSurface(
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    // Paint through the system navigation inset, while keeping only the actions above it or the IME.
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = dockedNavigationShape,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shadowElevation = 4.dp,
+    ) {
+        Box(
+            modifier = Modifier.fillMaxWidth().windowInsetsPadding(
+                WindowInsets.navigationBars.union(WindowInsets.displayCutout).union(WindowInsets.ime)
+                    .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+            ),
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(Modifier.widthIn(max = FloatingNavigationMaxWidth).fillMaxWidth()) { content() }
+        }
+    }
 }
