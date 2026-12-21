@@ -79,9 +79,14 @@ class BuilderNavigationTest {
         val topBar = ui.onNodeWithTag("builder_top_navigation").assertIsDisplayed().getUnclippedBoundsInRoot()
         val bottomBar = ui.onNodeWithTag("builder_footer").assertIsDisplayed().getUnclippedBoundsInRoot()
         assertTrue(topBar.left > 0.dp)
+        val stepBar = ui.onNodeWithTag("builder_step_navigation").assertIsDisplayed().getUnclippedBoundsInRoot()
+        val previewBar = ui.onNodeWithTag("builder_preview_panel").assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue((previewBar.top - stepBar.bottom).value in 4f..8f)
         val screen = ui.onNodeWithTag("builder_screen").getUnclippedBoundsInRoot()
-        assertEquals(screen.left, bottomBar.left)
-        assertEquals(screen.right, bottomBar.right)
+        val leftMargin = bottomBar.left - screen.left
+        val rightMargin = screen.right - bottomBar.right
+        assertTrue(leftMargin.value >= 16f)
+        assertTrue(kotlin.math.abs((leftMargin - rightMargin).value) <= 1f)
         assertEquals(screen.bottom, bottomBar.bottom)
         assertTrue(topBar.bottom < bottomBar.top)
 

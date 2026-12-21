@@ -84,6 +84,7 @@ private fun FormColorDialog(
                     OutlinedTextField(
                         variable, { variable = it }, singleLine = true,
                         label = { Text(stringResource(R.string.color_tasker_variable)) },
+                        shape = IslandInputShape,
                     )
                 }
             },

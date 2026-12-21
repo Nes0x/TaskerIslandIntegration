@@ -29,6 +29,7 @@ internal fun ListTextEditor(
             label = { Text(stringResource(if (variableTitle != null) R.string.inline_tasker_variable_69a258e5 else R.string.json_or_variable)) },
             supportingText = { Text(stringResource(R.string.variable_list_hint, "%$key", listVariableExample(key))) },
             maxLines = 6, modifier = Modifier.fillMaxWidth(),
+            shape = IslandInputShape,
         )
     }
 }
@@ -127,7 +128,7 @@ internal fun ObjectListEditor(field: String, raw: String, parent: BuilderRules? 
                     else -> OutlinedTextField(value, ::updateField, label = { Text(label) },
                         supportingText = variableSupport(key, value),
                         trailingIcon = if (help.isNotEmpty()) { { HelpButton(label, help) } } else null,
-                        modifier = Modifier.fillMaxWidth())
+                        modifier = Modifier.fillMaxWidth(), shape = IslandInputShape)
                 }
             }
             if (field == "entries") {

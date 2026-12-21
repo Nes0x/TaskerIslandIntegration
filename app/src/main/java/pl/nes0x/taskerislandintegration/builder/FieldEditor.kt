@@ -142,6 +142,7 @@ internal fun FieldEditor(
                 }
             } else null,
             modifier = Modifier.fillMaxWidth(),
+            shape = IslandInputShape,
         )
         BuilderFieldType.BOOL -> BooleanField(field, fieldValue, rules, showFieldIcon) { builderState.setField(field.key, it) }
         BuilderFieldType.CHOICE -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -296,6 +297,7 @@ internal fun ChipsField(
                     value, onPick, label = { Text(stringResource(R.string.inline_tasker_variable_69a258e5)) },
                     supportingText = { Text(choiceVariableHint(field, options)) },
                     singleLine = true, modifier = Modifier.fillMaxWidth(),
+                    shape = IslandInputShape,
                 )
             }
         }
@@ -329,6 +331,7 @@ internal fun ActionEditor(actions: String, allowed: List<String>, onChange: (Str
             },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
+            shape = IslandInputShape,
         )
         ACTION_HELP.filterKeys { it in allowed }.forEach { (token, help) ->
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -353,11 +356,11 @@ private fun ButtonsEditor(builderState: BuilderState, rules: BuilderRules) {
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedTextField(button.label, { builderState.buttons[index] = button.copy(label = it) }, label = { Text(context.getString(R.string.inline_button_label_e19d60a5)) },
-                        supportingText = variableSupport("label", button.label), singleLine = true, modifier = Modifier.fillMaxWidth())
+                        supportingText = variableSupport("label", button.label), singleLine = true, modifier = Modifier.fillMaxWidth(), shape = IslandInputShape)
                     OutlinedTextField(button.identifier, { builderState.buttons[index] = button.copy(identifier = it) }, label = { Text(context.getString(R.string.inline_identifier_id_6787905b)) },
-                        supportingText = variableSupport("id", button.identifier), singleLine = true, modifier = Modifier.fillMaxWidth())
+                        supportingText = variableSupport("id", button.identifier), singleLine = true, modifier = Modifier.fillMaxWidth(), shape = IslandInputShape)
                     OutlinedTextField(button.value, { builderState.buttons[index] = button.copy(value = it) }, label = { Text(context.getString(R.string.inline_value_value_optional_eb60c812)) },
-                        supportingText = variableSupport("value", button.value), singleLine = true, modifier = Modifier.fillMaxWidth())
+                        supportingText = variableSupport("value", button.value), singleLine = true, modifier = Modifier.fillMaxWidth(), shape = IslandInputShape)
                     ActionEditor(button.actions, rules.actions("button")) { builderState.buttons[index] = button.copy(actions = it) }
                     MoveControls(index, builderState.buttons.size) { builderState.buttons.add(it, builderState.buttons.removeAt(index)) }
                     TextButton(onClick = { builderState.buttons.removeAt(index) }) { Text(context.getString(R.string.inline_remove_button_c6cfa41e)) }
@@ -381,9 +384,9 @@ private fun RowsEditor(builderState: BuilderState) {
         builderState.rows.forEachIndexed { index, row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 OutlinedTextField(row.label, { builderState.rows[index] = row.copy(label = it) }, label = { Text(context.getString(R.string.inline_label_39d86997)) },
-                    supportingText = variableSupport("label", row.label), singleLine = true, modifier = Modifier.weight(1f))
+                    supportingText = variableSupport("label", row.label), singleLine = true, modifier = Modifier.weight(1f), shape = IslandInputShape)
                 OutlinedTextField(row.value, { builderState.rows[index] = row.copy(value = it) }, label = { Text(context.getString(R.string.inline_value_c0a60e09)) },
-                    supportingText = variableSupport("value", row.value), singleLine = true, modifier = Modifier.weight(1f))
+                    supportingText = variableSupport("value", row.value), singleLine = true, modifier = Modifier.weight(1f), shape = IslandInputShape)
             }
             MoveControls(index, builderState.rows.size) { builderState.rows.add(it, builderState.rows.removeAt(index)) }
             TextButton(onClick = { builderState.rows.removeAt(index) }) { Text(context.getString(R.string.inline_remove_row_9ed817e8)) }
