@@ -38,21 +38,24 @@ internal fun DockedNavigationSurface(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    // Paint through the system navigation inset, while keeping only the actions above it or the IME.
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = dockedNavigationShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        shadowElevation = 4.dp,
+    Box(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+        contentAlignment = Alignment.BottomCenter,
     ) {
-        Box(
-            modifier = Modifier.fillMaxWidth().windowInsetsPadding(
-                WindowInsets.navigationBars.union(WindowInsets.displayCutout).union(WindowInsets.ime)
-                    .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
-            ),
-            contentAlignment = Alignment.Center,
+        // Paint through the system navigation inset; keep the actions above it or the IME.
+        Surface(
+            modifier = modifier.widthIn(max = FloatingNavigationMaxWidth).fillMaxWidth(),
+            shape = dockedNavigationShape,
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            shadowElevation = 4.dp,
         ) {
-            Box(Modifier.widthIn(max = FloatingNavigationMaxWidth).fillMaxWidth()) { content() }
+            Box(
+                modifier = Modifier.fillMaxWidth().windowInsetsPadding(
+                    WindowInsets.navigationBars.union(WindowInsets.displayCutout).union(WindowInsets.ime)
+                        .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+                ),
+                contentAlignment = Alignment.Center,
+            ) { content() }
         }
     }
 }

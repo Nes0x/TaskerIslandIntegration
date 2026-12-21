@@ -171,18 +171,14 @@ private fun OptionSubgroups(
     onOpen: (Int) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(22.dp)) {
-        section.groups.forEachIndexed { index, subgroup ->
+        section.groups.forEach { subgroup ->
             key(subgroup.group.title) {
-                val showDivider = index < section.groups.lastIndex
                 if (subgroup.fields.size > 1) {
-                    Column {
-                        OptionsDestination(optionGroupTitle(subgroup.group), optionGroupIcon(subgroup.group), nested = true) {
-                            onOpen(subgroup.group.title)
-                        }
-                        if (showDivider) HorizontalDivider(Modifier.padding(horizontal = 8.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                    OptionsDestination(optionGroupTitle(subgroup.group), optionGroupIcon(subgroup.group), nested = true) {
+                        onOpen(subgroup.group.title)
                     }
                 } else {
-                    BuilderOptionGroup(subgroup, builderState, rules, nested = true, showDivider = showDivider)
+                    BuilderOptionGroup(subgroup, builderState, rules, nested = true)
                 }
             }
         }
@@ -220,7 +216,6 @@ private fun BuilderOptionGroup(
     builderState: BuilderState,
     rules: BuilderRules,
     nested: Boolean,
-    showDivider: Boolean = false,
 ) {
     val group = content.group
     key(builderState.mode, group.title) {
@@ -228,7 +223,7 @@ private fun BuilderOptionGroup(
             stringResource(optionGroupTitle(group)),
             icon = optionGroupIcon(group),
             card = !nested,
-            showDivider = showDivider,
+            showDivider = false,
             nested = nested,
         ) {
             OptionFields(content, builderState, rules)
