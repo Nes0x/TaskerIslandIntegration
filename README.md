@@ -54,13 +54,6 @@ The **Feedback** icon shows the message count and groups what needs fixing, what
 
 **Nothing on the Island?** Open **Can't see the item?** in the app to check the Essentials settings. **Sent** doesn't mean Essentials displayed the item. [What the status means](DOCS.md#delivery-and-sdk-limits)
 
-## What's new in 1.6.0
-
-- Expand the pinned preview to try pills, lines, Brief cards and controls without sending anything. **Check before adding** tries the item on the Island.
-- See warnings and test results together in **Feedback**. Swipe between steps or open only the options you need.
-- Pick images from files, a direct HTTPS link, or a Tasker variable. Use **Reduce motion** in **Settings → Appearance** to turn off transitions.
-- See the highlights after updating, or open **What's new** from **Settings → About**.
-
 [Release history](CHANGELOG.md)
 
 ## Essentials compatibility

@@ -37,5 +37,7 @@
 
 ## Release notes
 
+- Keep release-specific highlights out of both READMEs. Link to the changelog instead; put release notes in GitHub Releases and in-app highlights in the app.
+
 - Add `## Release notes` to the PR using the [English format](docs/RELEASING.md#release-notes). Describe verified user-visible changes, or use `None` for internal work.
 - Follow the [release checklist](docs/RELEASING.md#release-checklist) for preview and publication. Check both the beta and stable ranges in the read-only preview. Preserve signing keys, tags and history. Never publish without explicit owner approval.
