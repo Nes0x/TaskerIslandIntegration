@@ -13,6 +13,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
@@ -208,64 +210,90 @@ private fun IslandScreen(onCreate: () -> Unit) {
     val context = LocalContext.current
     val version = IslandBridge.version
     val items = remember(version) {
-        IslandEntries.kinds.flatMap { kind -> IslandStore.load(context, kind).map { kind to it } }
+        IslandEntries.kinds.flatMap { kind ->
+            val occurrences = mutableMapOf<String, Int>()
+            IslandStore.load(context, kind).map { entry ->
+                val key = entry.stringValue("key")
+                val occurrence = occurrences.getOrDefault(key, 0)
+                occurrences[key] = occurrence + 1
+                Triple("entry:$kind:$occurrence:$key", kind, entry)
+            }
+        }
     }
     var pending by remember { mutableStateOf<IslandConfiguration?>(null) }
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+    LazyColumn(
+        Modifier.fillMaxSize().testTag("saved_island_items"),
+        contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Card(
-            Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        ) {
-            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(
-                    stringResource(if (IslandBridge.connected) R.string.main_essentials_connected else R.string.main_connect_essentials),
-                    style = MaterialTheme.typography.titleLarge,
-                )
-                HostWarning()
-                val connection = currentConnection()
-                if (connection != Connection.CONNECTED) {
-                    Text(connection.instructions(context))
-                    EssentialsButton()
-                }
-            }
-        }
-        Button(onClick = onCreate, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text(stringResource(R.string.plugin_open_builder))
-        }
-        HorizontalDivider()
-        if (items.isEmpty()) {
-            Text(stringResource(R.string.main_saved_items_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(stringResource(R.string.main_navigation_tip), style = MaterialTheme.typography.bodyMedium)
-        } else {
-            Text(pluralStringResource(R.plurals.saved_items_count, items.size, items.size), style = MaterialTheme.typography.titleMedium)
-        }
-        items.forEachIndexed { index, (kind, item) ->
-            key(kind, item.stringValue("key")) {
-                val title = item.stringValue("title").ifBlank { item.stringValue("text") }.ifBlank { item.stringValue("key") }
-                Column(Modifier.fillMaxWidth()) {
-                    ListItem(
-                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
-                        headlineContent = { Text(title) },
-                        supportingContent = {
-                            val type = modeLabelResource(kind)?.let(context::getString) ?: kind
-                            val id = item.stringValue("key")
-                            Text(if (title == id) type else "$type · $id")
-                        },
-                        trailingContent = {
-                            TextButton(onClick = {
-                                pending = mapOf("action" to "remove", "kind" to kind, "key" to item.stringValue("key"))
-                            }) { Text(stringResource(R.string.main_remove)) }
-                        },
+        item(key = "connection") {
+            Card(
+                Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+            ) {
+                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(
+                        stringResource(if (IslandBridge.connected) R.string.main_essentials_connected else R.string.main_connect_essentials),
+                        style = MaterialTheme.typography.titleLarge,
                     )
-                    if (IslandBridge.connected) VisibilityHelp(kind, item)
-                    else if (index < items.lastIndex) HorizontalDivider()
+                    HostWarning()
+                    val connection = currentConnection()
+                    if (connection != Connection.CONNECTED) {
+                        Text(connection.instructions(context))
+                        EssentialsButton()
+                    }
                 }
             }
         }
-        if (items.isNotEmpty()) TextButton(onClick = { pending = mapOf("action" to "clear") }) { Text(stringResource(R.string.main_remove_all_items)) }
+        item(key = "create") {
+            Button(onClick = onCreate, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                Text(stringResource(R.string.plugin_open_builder))
+            }
+        }
+        item(key = "separator") { HorizontalDivider() }
+        if (items.isEmpty()) {
+            item(key = "empty") {
+                Column(appListItemMotion(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Text(stringResource(R.string.main_saved_items_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.main_navigation_tip), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        } else {
+            item(key = "count") {
+                Text(
+                    pluralStringResource(R.plurals.saved_items_count, items.size, items.size),
+                    modifier = appListItemMotion(),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+        }
+        itemsIndexed(items, key = { _, row -> row.first }) { index, (rowKey, kind, item) ->
+            val title = item.stringValue("title").ifBlank { item.stringValue("text") }.ifBlank { item.stringValue("key") }
+            Column(appListItemMotion(Modifier.fillMaxWidth().testTag(rowKey))) {
+                ListItem(
+                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
+                    headlineContent = { Text(title) },
+                    supportingContent = {
+                        val type = modeLabelResource(kind)?.let(context::getString) ?: kind
+                        val id = item.stringValue("key")
+                        Text(if (title == id) type else "$type · $id")
+                    },
+                    trailingContent = {
+                        TextButton(onClick = {
+                            pending = mapOf("action" to "remove", "kind" to kind, "key" to item.stringValue("key"))
+                        }) { Text(stringResource(R.string.main_remove)) }
+                    },
+                )
+                if (IslandBridge.connected) VisibilityHelp(kind, item)
+                else if (index < items.lastIndex) HorizontalDivider()
+            }
+        }
+        if (items.isNotEmpty()) item(key = "clear") {
+            TextButton(
+                onClick = { pending = mapOf("action" to "clear") },
+                modifier = appListItemMotion(),
+            ) { Text(stringResource(R.string.main_remove_all_items)) }
+        }
     }
     pending?.let { CommandDialog(it) { pending = null } }
 }
@@ -342,7 +370,7 @@ private fun SettingsScreen(
             }
             var chooseCustom by rememberSaveable { mutableStateOf(false) }
             val seed = pickerHexColor(customColor, allowAlpha = false) ?: AppPalette.FOREST.swatch
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.appExpansionMotion(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.appearance_palette), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AppPalette.entries.filter { it.isAvailable }.forEach { option ->

@@ -11,6 +11,9 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -46,49 +49,57 @@ internal fun UpdatePanel() {
         if (granted) enableChecks() else denied = true
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        FieldTitle(stringResource(R.string.updates_heading, installed), stringResource(R.string.updates_description))
-        SwitchRow(stringResource(R.string.updates_notification_switch), scheduled) { enabled ->
-            if (!enabled) {
-                UpdateNotifications.cancel(context)
-                scheduled = false
-                denied = false
-            } else if (Build.VERSION.SDK_INT >= 33 && !allowed) {
-                permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-            } else enableChecks()
-        }
-        if (!allowed && (scheduled || denied)) {
-            TextButton(onClick = {
-                context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                    .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
-            }) { Text(stringResource(R.string.updates_allow_notifications)) }
-        } else if (denied && !scheduled) {
-            Text(stringResource(R.string.updates_enable_again))
-        }
-        Button(enabled = !checking, onClick = {
-            checking = true
-            status = ""
-            available = null
-            scope.launch {
-                val result = withContext(Dispatchers.IO) { checkForUpdate(installed) }
-                available = result.getOrNull()
-                status = when {
-                    result.isFailure -> context.getString(R.string.updates_check_failed)
-                    available == null -> context.getString(R.string.updates_current)
-                    else -> ""
-                }
-                checking = false
+    Column {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            FieldTitle(stringResource(R.string.updates_heading, installed), stringResource(R.string.updates_description))
+            SwitchRow(stringResource(R.string.updates_notification_switch), scheduled) { enabled ->
+                if (!enabled) {
+                    UpdateNotifications.cancel(context)
+                    scheduled = false
+                    denied = false
+                } else if (Build.VERSION.SDK_INT >= 33 && !allowed) {
+                    permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                } else enableChecks()
             }
-        }) {
-            Text(stringResource(if (checking) R.string.updates_checking else R.string.updates_check))
-        }
-        if (status.isNotEmpty()) Text(status)
-        available?.let { version ->
-            OutlinedButton(onClick = {
-                runCatching { context.startActivity(releaseIntent(version)) }.onFailure {
-                    status = context.getString(R.string.updates_no_browser)
+            if (!allowed && (scheduled || denied)) {
+                TextButton(onClick = {
+                    context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
+                }) { Text(stringResource(R.string.updates_allow_notifications)) }
+            } else if (denied && !scheduled) {
+                Text(stringResource(R.string.updates_enable_again))
+            }
+            Button(enabled = !checking, onClick = {
+                checking = true
+                status = ""
+                available = null
+                scope.launch {
+                    val result = withContext(Dispatchers.IO) { checkForUpdate(installed) }
+                    available = result.getOrNull()
+                    status = when {
+                        result.isFailure -> context.getString(R.string.updates_check_failed)
+                        available == null -> context.getString(R.string.updates_current)
+                        else -> ""
+                    }
+                    checking = false
                 }
-            }) { Text(stringResource(R.string.updates_download, version)) }
+            }) {
+                Text(stringResource(if (checking) R.string.updates_checking else R.string.updates_check))
+            }
+        }
+        Box(Modifier.appExpansionMotion()) {
+            if (status.isNotEmpty() || available != null) {
+                Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    if (status.isNotEmpty()) Text(status)
+                    available?.let { version ->
+                        OutlinedButton(onClick = {
+                            runCatching { context.startActivity(releaseIntent(version)) }.onFailure {
+                                status = context.getString(R.string.updates_no_browser)
+                            }
+                        }) { Text(stringResource(R.string.updates_download, version)) }
+                    }
+                }
+            }
         }
     }
 }

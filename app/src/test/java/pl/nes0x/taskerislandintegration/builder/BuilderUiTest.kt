@@ -106,6 +106,8 @@ class BuilderUiTest {
         click("Buttons")
         ui.onNodeWithText("Add button").performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("Back to section").assertDoesNotExist()
+        click("Buttons")
+        ui.onNodeWithText("Add button").assertDoesNotExist()
         click("Back to options")
         ui.onNodeWithText("Page shown when opening the card").assertExists()
     }
@@ -448,6 +450,9 @@ class BuilderUiTest {
         ui.onNodeWithText("Second").assertExists()
         ui.onNodeWithText("Page changed · 2").assertExists()
         ui.onAllNodes(hasText("Header") and hasAnyAncestor(hasTestTag("builder_preview_details"))).assertCountEquals(1)
+        ui.onNode(hasText("Back") and hasAnyAncestor(hasTestTag("builder_preview_brief_page"))).performScrollTo().performClick()
+        ui.onNodeWithTag("builder_preview_brief_page").assertDoesNotExist()
+        ui.onNodeWithTag("builder_preview_brief_card").assertExists()
         ui.runOnIdle { assertEquals(before, IslandBridge.version) }
     }
 

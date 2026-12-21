@@ -35,6 +35,7 @@ internal fun ExpandablePanel(
     card: Boolean = false,
     showDivider: Boolean = !card,
     nested: Boolean = false,
+    animateNestedExpansion: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val context = LocalContext.current
@@ -47,8 +48,8 @@ internal fun ExpandablePanel(
         nested -> 8.dp
         else -> 4.dp
     }
-    // The top-level panel also covers its nested sections so only one resize runs at a time.
-    val expansion = if (nested) Modifier else Modifier.appExpansionMotion()
+    // A nested panel inside an accordion inherits its resize; a focused page has no such parent.
+    val expansion = if (nested && !animateNestedExpansion) Modifier else Modifier.appExpansionMotion()
     Column(Modifier.fillMaxWidth().then(panelModifier).then(expansion)) {
         Row(
             Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = if (open) context.getString(R.string.inline_collapse_46838b30) else context.getString(R.string.inline_expand_a5bc43ba)) { open = !open }

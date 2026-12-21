@@ -62,7 +62,9 @@ internal fun BuilderOptions(
         BuilderGroupSurface {
             when {
                 subgroup != null -> OptionFields(subgroup, builderState, rules)
-                selected.hasSubgroups -> OptionSubgroups(selected, builderState, rules) { onFocus(selected.key, it) }
+                selected.hasSubgroups -> OptionSubgroups(selected, builderState, rules, animateExpansion = true) {
+                    onFocus(selected.key, it)
+                }
                 else -> OptionFields(selected.groups.single(), builderState, rules)
             }
         }
@@ -168,6 +170,7 @@ private fun OptionSubgroups(
     section: OptionsSection,
     builderState: BuilderState,
     rules: BuilderRules,
+    animateExpansion: Boolean = false,
     onOpen: (Int) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(22.dp)) {
@@ -178,7 +181,7 @@ private fun OptionSubgroups(
                         onOpen(subgroup.group.title)
                     }
                 } else {
-                    BuilderOptionGroup(subgroup, builderState, rules, nested = true)
+                    BuilderOptionGroup(subgroup, builderState, rules, nested = true, animateNestedExpansion = animateExpansion)
                 }
             }
         }
@@ -216,6 +219,7 @@ private fun BuilderOptionGroup(
     builderState: BuilderState,
     rules: BuilderRules,
     nested: Boolean,
+    animateNestedExpansion: Boolean = false,
 ) {
     val group = content.group
     key(builderState.mode, group.title) {
@@ -225,6 +229,7 @@ private fun BuilderOptionGroup(
             card = !nested,
             showDivider = false,
             nested = nested,
+            animateNestedExpansion = animateNestedExpansion,
         ) {
             OptionFields(content, builderState, rules)
         }

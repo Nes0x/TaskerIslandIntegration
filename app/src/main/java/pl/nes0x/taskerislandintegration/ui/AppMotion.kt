@@ -6,6 +6,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -77,3 +78,14 @@ internal fun Modifier.appExpansionMotion(): Modifier =
     if (LocalAppMotionEnabled.current) {
         animateContentSize(animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing), alignment = Alignment.TopStart)
     } else this
+
+/** Move saved rows without keeping removed buttons in the animation. */
+@Composable
+internal fun LazyItemScope.appListItemMotion(modifier: Modifier = Modifier): Modifier =
+    if (LocalAppMotionEnabled.current) {
+        modifier.animateItem(
+            fadeInSpec = tween(durationMillis = 140),
+            placementSpec = tween(durationMillis = 180, easing = FastOutSlowInEasing),
+            fadeOutSpec = null,
+        )
+    } else modifier

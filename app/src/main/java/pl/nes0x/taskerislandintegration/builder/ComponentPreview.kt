@@ -273,8 +273,9 @@ private fun InteractiveBriefPreview(
             else -> onAction("card_tap", "ignore", "", "")
         }
     })
+    val pageMotion = Modifier.appPageMotion(if (pageOpen) 1 else 0)
     if (pageOpen) {
-        Column(Modifier.fillMaxWidth().testTag("builder_preview_brief_page")) {
+        Column(pageMotion.fillMaxWidth().testTag("builder_preview_brief_page")) {
             TextButton(onClick = { pageOpen = false }) {
                 Text(stringResource(R.string.inline_back_bd6aff21))
             }
