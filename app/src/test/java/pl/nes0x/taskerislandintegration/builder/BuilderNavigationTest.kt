@@ -50,6 +50,24 @@ class BuilderNavigationTest {
         assertEquals(compact.bottom - compact.top, expanded.bottom - expanded.top)
     }
 
+    @Test fun capsuleStyleIsALocalPreviewChoice() {
+        val before = ui.runOnIdle { IslandBridge.version }
+        val header = ui.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
+        header.performClick()
+        val toggle = ui.onNodeWithTag("builder_preview_capsule_toggle", useUnmergedTree = true)
+            .performScrollTo().assertIsDisplayed()
+        val capsule = ui.onNodeWithTag("builder_preview_capsule_style", useUnmergedTree = true)
+        capsule.assertDoesNotExist()
+        toggle.performClick()
+        capsule.assertIsDisplayed()
+        header.performClick()
+        capsule.assertIsDisplayed()
+        ui.runOnIdle {
+            assertTrue(IslandStore.previewCapsules(ui.activity))
+            assertEquals(before, IslandBridge.version)
+        }
+    }
+
     @Test fun previewStaysPinnedWhileTheFormScrollsAndExpansionPersistsAcrossSteps() {
         val preview = ui.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
         val details = ui.onNodeWithTag("builder_preview_details")
