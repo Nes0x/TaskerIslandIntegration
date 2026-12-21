@@ -900,4 +900,5 @@
     <string name="appearance_reduce_motion">Ogranicz animacje</string>
     <string name="appearance_reduce_motion_description">Przełączaj strony i otwieraj sekcje bez animacji. Uwagi nadal będą widoczne.</string>
     <string name="builder_back_to_all_options">Wróć do opcji</string>
+    <string name="builder_back_to_category">Wróć do sekcji</string>
 </resources>
