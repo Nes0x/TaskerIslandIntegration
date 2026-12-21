@@ -74,12 +74,13 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
     val scroll = rememberScrollState()
     val optionsListScroll = key(builderState.mode) { rememberScrollState() }
     var focusedOption by rememberSaveable(builderState.mode) { mutableStateOf<String?>(null) }
+    var focusedSubgroup by rememberSaveable(builderState.mode) { mutableStateOf<Int?>(null) }
     val activeOption = focusedOption.takeIf { builderState.step == 1 }
-    val formScroll = when {
-        activeOption != null -> key(activeOption) { rememberScrollState() }
-        builderState.step == 1 -> optionsListScroll
-        else -> scroll
-    }
+    val activeSubgroup = focusedSubgroup.takeIf { activeOption != null }
+    // Keep parent scroll states composed while a more specific page is visible.
+    val sectionScroll = activeOption?.let { key(it) { rememberScrollState() } }
+    val subgroupScroll = activeSubgroup?.let { key(activeOption, it) { rememberScrollState() } }
+    val formScroll = subgroupScroll ?: sectionScroll ?: if (builderState.step == 1) optionsListScroll else scroll
     val hasPreview = builderState.mode != "action"
     var previewExpanded by rememberSaveable { mutableStateOf(false) }
     var reviewing by remember { mutableStateOf(false) }
@@ -100,8 +101,17 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
         reviewing = false
     }
 
+    fun focusOptions(section: String?, subgroup: Int?) {
+        focusedOption = section
+        focusedSubgroup = subgroup
+    }
+
+    fun goBackInOptions() {
+        focusOptions(if (activeSubgroup != null) activeOption else null, null)
+    }
+
     fun goTo(step: Int) {
-        focusedOption = null
+        focusOptions(null, null)
         builderState.step = step
         scope.launch { scroll.scrollTo(0) }
     }
@@ -110,7 +120,7 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
     // On the first step, leave Back to the surrounding activity/screen.
     BackHandler(enabled = dialog.isEmpty() && !reviewing && (previousStep != null || hasPreview && previewExpanded)) {
         when {
-            activeOption != null -> focusedOption = null
+            activeOption != null -> goBackInOptions()
             hasPreview && previewExpanded -> previewExpanded = false
             else -> previousStep?.let(::goTo)
         }
@@ -161,7 +171,7 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                 when (target) {
                     -1 -> if (previewExpanded) previewExpanded = false else onBoundary?.invoke(0)
                     -2 -> onBoundary?.invoke(2)
-                    else -> if (activeOption != null && target == previousStep) focusedOption = null else goTo(target)
+                    else -> if (activeOption != null && target == previousStep) goBackInOptions() else goTo(target)
                 }
             },
         topBar = {
@@ -181,7 +191,7 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                 ) {
                     if (previousStep != null) {
                         TextButton(
-                            onClick = { if (activeOption != null) focusedOption = null else goTo(previousStep) },
+                            onClick = { if (activeOption != null) goBackInOptions() else goTo(previousStep) },
                             contentPadding = PaddingValues(horizontal = 12.dp),
                         ) {
                             Text(context.getString(R.string.inline_back_bd6aff21))
@@ -250,7 +260,11 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                 }
                 Column(
                     Modifier.weight(1f).fillMaxWidth().testTag("builder_form")
-                        .appPageMotion(builderState.step * 2 + if (activeOption != null) 1 else 0)
+                        .appPageMotion(builderState.step * 3 + when {
+                            activeSubgroup != null -> 2
+                            activeOption != null -> 1
+                            else -> 0
+                        })
                         .verticalScroll(formScroll).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 16.dp else 24.dp),
                 ) {
@@ -265,7 +279,7 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                                 } else dialog = "mode/$mode"
                             },
                         )
-                        1 -> BuilderOptions(builderState, rules, activeOption, onFocus = { focusedOption = it })
+                        1 -> BuilderOptions(builderState, rules, activeOption, activeSubgroup, onFocus = ::focusOptions)
                         2 -> BuilderExport(builderState, rules, configuration, configurationJson.toString(2), canExport, onSave != null) {
                             copy(extra = false)
                         }

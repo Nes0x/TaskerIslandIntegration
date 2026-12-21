@@ -896,4 +896,5 @@
     <string name="appearance_reduce_motion">Reduce motion</string>
     <string name="appearance_reduce_motion_description">Show pages and panels without transitions. Feedback stays visible.</string>
     <string name="builder_back_to_all_options">Back to options</string>
+    <string name="builder_back_to_category">Back to section</string>
 </resources>

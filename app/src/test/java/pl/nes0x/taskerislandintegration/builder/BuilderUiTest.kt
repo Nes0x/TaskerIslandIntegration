@@ -92,6 +92,24 @@ class BuilderUiTest {
         ui.onNodeWithText("Hidden third label").assertDoesNotExist()
     }
 
+    @Test fun nestedOptionPagesKeepTheirParentAndLeaveSingleOptionsInline() {
+        ui.onNodeWithText("Next: options").performClick()
+        click("Page shown when opening the card")
+        click("View content")
+        ui.onNodeWithText("Back to section").assertIsDisplayed()
+        ui.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
+        ui.onNodeWithText("Header icon").assertExists()
+        ui.onNodeWithText("Buttons").assertDoesNotExist()
+        val dispatcher = ui.activity.onBackPressedDispatcher
+        ui.runOnIdle { dispatcher.onBackPressed() }
+        ui.onNodeWithText("Back to options").assertExists()
+        click("Buttons")
+        ui.onNodeWithText("Add button").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("Back to section").assertDoesNotExist()
+        click("Back to options")
+        ui.onNodeWithText("Page shown when opening the card").assertExists()
+    }
+
     @Test fun headerIconOffersMaterialSearchAndStillAcceptsEmoji() {
         ui.onNodeWithText("Next: options").performClick()
         click("Page shown when opening the card")

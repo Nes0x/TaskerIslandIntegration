@@ -31,7 +31,8 @@ internal fun BuilderOptions(
     builderState: BuilderState,
     rules: BuilderRules,
     focused: String?,
-    onFocus: (String?) -> Unit,
+    focusedSubgroup: Int?,
+    onFocus: (String?, Int?) -> Unit,
 ) {
     val draft = builderState.values
     val switches = when (builderState.mode) {
@@ -42,24 +43,34 @@ internal fun BuilderOptions(
     val sections = optionSections(builderState, rules, switches)
     val selected = sections.firstOrNull { it.key == focused }
     if (selected != null) {
-        TextButton(onClick = { onFocus(null) }, modifier = Modifier.testTag("builder_options_back")) {
-            Text(stringResource(R.string.builder_back_to_all_options))
+        val subgroup = selected.groups.firstOrNull { selected.hasSubgroups && it.group.title == focusedSubgroup }
+        if (subgroup == null) {
+            // A host capability change may hide the nested page.
+            LaunchedEffect(focusedSubgroup) { if (focusedSubgroup != null) onFocus(selected.key, null) }
+        }
+        TextButton(
+            onClick = { onFocus(if (subgroup != null) selected.key else null, null) },
+            modifier = Modifier.testTag("builder_options_back"),
+        ) {
+            Text(stringResource(if (subgroup == null) R.string.builder_back_to_all_options else R.string.builder_back_to_category))
         }
         Text(
-            stringResource(selected.title),
+            stringResource(subgroup?.let { optionGroupTitle(it.group) } ?: selected.title),
             Modifier.semantics { heading() },
             style = MaterialTheme.typography.titleLarge,
         )
-        if (selected.hasSubgroups) {
-            BuilderGroupSurface { OptionSubgroups(selected, builderState, rules) }
-        } else {
-            BuilderGroupSurface { OptionFields(selected.groups.single(), builderState, rules) }
+        BuilderGroupSurface {
+            when {
+                subgroup != null -> OptionFields(subgroup, builderState, rules)
+                selected.hasSubgroups -> OptionSubgroups(selected, builderState, rules) { onFocus(selected.key, it) }
+                else -> OptionFields(selected.groups.single(), builderState, rules)
+            }
         }
         return
     }
 
     // A settings or host change may remove the section while the editor is open.
-    LaunchedEffect(focused) { if (focused != null) onFocus(null) }
+    LaunchedEffect(focused) { if (focused != null) onFocus(null, null) }
 
     if (switches.isNotEmpty()) BuilderGroupSurface {
         Text(stringResource(R.string.builder_visibility_section), style = MaterialTheme.typography.titleSmall)
@@ -75,9 +86,9 @@ internal fun BuilderOptions(
     sections.forEach { section ->
         key(section.key) {
             when {
-                section.opensPage -> OptionsDestination(section) { onFocus(section.key) }
+                section.opensPage -> OptionsDestination(section.title, section.icon) { onFocus(section.key, null) }
                 section.hasSubgroups -> ExpandablePanel(stringResource(section.title), icon = section.icon, card = true) {
-                    OptionSubgroups(section, builderState, rules)
+                    OptionSubgroups(section, builderState, rules) { onFocus(section.key, it) }
                 }
                 else -> BuilderOptionGroup(section.groups.single(), builderState, rules, nested = false)
             }
@@ -128,20 +139,20 @@ private fun optionSections(builderState: BuilderState, rules: BuilderRules, swit
 }
 
 @Composable
-private fun OptionsDestination(section: OptionsSection, onClick: () -> Unit) {
+private fun OptionsDestination(title: Int, icon: String?, nested: Boolean = false, onClick: () -> Unit) {
     Surface(
         modifier = Modifier.fillMaxWidth().semantics { role = Role.Button },
         onClick = onClick,
         shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        color = if (nested) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         Row(
-            Modifier.heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 12.dp),
+            Modifier.heightIn(min = 56.dp).padding(horizontal = if (nested) 8.dp else 16.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            section.icon?.let { BuilderSectionIcon(it, Modifier.size(22.dp)) }
-            Text(stringResource(section.title), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+            icon?.let { BuilderSectionIcon(it, Modifier.size(if (nested) 18.dp else 22.dp)) }
+            Text(stringResource(title), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
             Text(
                 if (LocalLayoutDirection.current == LayoutDirection.Rtl) "‹" else "›",
                 Modifier.clearAndSetSemantics {},
@@ -153,10 +164,27 @@ private fun OptionsDestination(section: OptionsSection, onClick: () -> Unit) {
 }
 
 @Composable
-private fun OptionSubgroups(section: OptionsSection, builderState: BuilderState, rules: BuilderRules) {
+private fun OptionSubgroups(
+    section: OptionsSection,
+    builderState: BuilderState,
+    rules: BuilderRules,
+    onOpen: (Int) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(22.dp)) {
         section.groups.forEachIndexed { index, subgroup ->
-            BuilderOptionGroup(subgroup, builderState, rules, nested = true, showDivider = index < section.groups.lastIndex)
+            key(subgroup.group.title) {
+                val showDivider = index < section.groups.lastIndex
+                if (subgroup.fields.size > 1) {
+                    Column {
+                        OptionsDestination(optionGroupTitle(subgroup.group), optionGroupIcon(subgroup.group), nested = true) {
+                            onOpen(subgroup.group.title)
+                        }
+                        if (showDivider) HorizontalDivider(Modifier.padding(horizontal = 8.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                    }
+                } else {
+                    BuilderOptionGroup(subgroup, builderState, rules, nested = true, showDivider = showDivider)
+                }
+            }
         }
     }
 }
