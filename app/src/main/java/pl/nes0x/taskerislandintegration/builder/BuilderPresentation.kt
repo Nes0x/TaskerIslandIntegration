@@ -15,14 +15,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sameerasw.island.sdk.IslandCardShape
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.stringValue
-import pl.nes0x.taskerislandintegration.configuration.validation.BuilderField
-import pl.nes0x.taskerislandintegration.configuration.validation.BuilderFieldType
-import pl.nes0x.taskerislandintegration.configuration.validation.BuilderGroup
-import pl.nes0x.taskerislandintegration.configuration.validation.TONES
-import pl.nes0x.taskerislandintegration.configuration.validation.actionLabelResource
-import pl.nes0x.taskerislandintegration.configuration.validation.modeLabelResource
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.stringValue
+import me.nes0x.islandkit.cards.configuration.validation.BuilderField
+import me.nes0x.islandkit.cards.configuration.validation.BuilderFieldType
+import me.nes0x.islandkit.cards.configuration.validation.BuilderGroup
+import me.nes0x.islandkit.cards.configuration.validation.TONES
+import me.nes0x.islandkit.cards.configuration.validation.actionLabelResource
+import me.nes0x.islandkit.cards.configuration.validation.modeLabelResource
 import pl.nes0x.taskerislandintegration.tasker.PluginIcon
 
 @Composable

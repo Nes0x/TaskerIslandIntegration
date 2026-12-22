@@ -1,8 +1,8 @@
 package pl.nes0x.taskerislandintegration.host
 
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.stringValue
-import pl.nes0x.taskerislandintegration.configuration.briefCardShape
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.stringValue
+import me.nes0x.islandkit.cards.configuration.briefCardShape
 
 fun IslandConfiguration.surfaceKey(kind: String): String =
     surfaceKeyFor(kind, stringValue("key"), stringValue("shape"))

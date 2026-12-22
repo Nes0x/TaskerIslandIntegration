@@ -24,8 +24,8 @@ import com.sameerasw.island.sdk.HostGrantStore
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.builder.BuilderIcon
 import pl.nes0x.taskerislandintegration.builder.ExpandablePanel
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.parseConfiguration
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.parseConfiguration
 import pl.nes0x.taskerislandintegration.host.Publisher
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.storage.IslandStore

@@ -3,9 +3,9 @@ package pl.nes0x.taskerislandintegration.tasker
 import android.os.Bundle
 import org.json.JSONArray
 import org.json.JSONObject
-import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.dynamic
+import me.nes0x.islandkit.cards.configuration.ConfigurationJson
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.dynamic
 
 /** Tasker replaces bundle strings verbatim. Keep JSON punctuation outside substitution. */
 internal object TaskerFields {

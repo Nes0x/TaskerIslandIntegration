@@ -2,12 +2,12 @@ package pl.nes0x.taskerislandintegration.builder
 
 import android.content.Context
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.Gesture
-import pl.nes0x.taskerislandintegration.configuration.Gestures
-import pl.nes0x.taskerislandintegration.configuration.dynamic
-import pl.nes0x.taskerislandintegration.configuration.isDisabled
-import pl.nes0x.taskerislandintegration.configuration.stringValue
-import pl.nes0x.taskerislandintegration.configuration.validation.BuilderRules
+import me.nes0x.islandkit.cards.configuration.Gesture
+import me.nes0x.islandkit.cards.configuration.Gestures
+import me.nes0x.islandkit.cards.configuration.dynamic
+import me.nes0x.islandkit.cards.configuration.isDisabled
+import me.nes0x.islandkit.cards.configuration.stringValue
+import me.nes0x.islandkit.cards.configuration.validation.BuilderRules
 import pl.nes0x.taskerislandintegration.host.hostAction
 
 /** Plugin events originate in IslandBridge.performGestureActions, even for local actions without TAPPED. */

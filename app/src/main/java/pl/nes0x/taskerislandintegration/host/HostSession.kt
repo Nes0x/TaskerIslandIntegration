@@ -15,7 +15,7 @@ import com.sameerasw.island.sdk.IslandHostHandle
 import com.sameerasw.island.sdk.IslandPayload
 import kotlin.math.sqrt
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.taskerislandintegration.island.Delivery
 import pl.nes0x.taskerislandintegration.island.Dispatch
 import pl.nes0x.taskerislandintegration.tasker.PluginProtocol

@@ -22,13 +22,13 @@ import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IslandSurfaceKey
 import com.sameerasw.island.sdk.compose.islandSnapshot
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.briefTap
-import pl.nes0x.taskerislandintegration.configuration.expandedPages
-import pl.nes0x.taskerislandintegration.configuration.withPageDetails
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.briefTap
+import me.nes0x.islandkit.cards.configuration.expandedPages
+import me.nes0x.islandkit.cards.configuration.withPageDetails
 import pl.nes0x.taskerislandintegration.island.IslandBridge
-import pl.nes0x.taskerislandintegration.island.model.SurfaceContent
-import pl.nes0x.taskerislandintegration.island.model.SurfaceControls
+import me.nes0x.islandkit.cards.model.SurfaceContent
+import me.nes0x.islandkit.cards.model.SurfaceControls
 
 internal data class ExpandedPreviewFrame(
     val corner: Dp,

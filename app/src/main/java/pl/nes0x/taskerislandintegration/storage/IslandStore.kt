@@ -6,8 +6,8 @@ import androidx.core.content.edit
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import java.security.SecureRandom
-import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.ConfigurationJson
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.taskerislandintegration.ui.AppPalette
 import pl.nes0x.taskerislandintegration.ui.AppTheme
 import pl.nes0x.taskerislandintegration.ui.colorHex

@@ -1,10 +1,10 @@
-package pl.nes0x.taskerislandintegration.configuration.validation
+package me.nes0x.islandkit.cards.configuration.validation
 
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.Parameterized
-import pl.nes0x.taskerislandintegration.configuration.surfaceField
+import me.nes0x.islandkit.cards.configuration.surfaceField
 import pl.nes0x.taskerislandintegration.host.EssentialsHost
 import pl.nes0x.taskerislandintegration.host.Publisher
 import pl.nes0x.taskerislandintegration.host.extendedFields

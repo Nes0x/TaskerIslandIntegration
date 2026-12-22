@@ -18,10 +18,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sameerasw.island.sdk.IslandCardShape
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.briefTap
-import pl.nes0x.taskerislandintegration.configuration.hasBriefPage
-import pl.nes0x.taskerislandintegration.configuration.stringValue
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.briefTap
+import me.nes0x.islandkit.cards.configuration.hasBriefPage
+import me.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
 import pl.nes0x.taskerislandintegration.host.surfaceKey
 import pl.nes0x.taskerislandintegration.island.IslandBridge

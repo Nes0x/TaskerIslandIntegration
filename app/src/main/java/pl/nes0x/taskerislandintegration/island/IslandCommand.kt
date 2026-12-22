@@ -2,13 +2,13 @@ package pl.nes0x.taskerislandintegration.island
 
 import android.content.Context
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.hasExpanded
-import pl.nes0x.taskerislandintegration.configuration.isDisabled
-import pl.nes0x.taskerislandintegration.configuration.stringValue
-import pl.nes0x.taskerislandintegration.configuration.targetKey
-import pl.nes0x.taskerislandintegration.configuration.validation.targetKind
-import pl.nes0x.taskerislandintegration.configuration.validation.validateInput
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.hasExpanded
+import me.nes0x.islandkit.cards.configuration.isDisabled
+import me.nes0x.islandkit.cards.configuration.stringValue
+import me.nes0x.islandkit.cards.configuration.targetKey
+import me.nes0x.islandkit.cards.configuration.validation.targetKind
+import me.nes0x.islandkit.cards.configuration.validation.validateInput
 import pl.nes0x.taskerislandintegration.host.surfaceKeyFor
 
 /** Boundary between Tasker's string extras and the operations executed by IslandBridge. */

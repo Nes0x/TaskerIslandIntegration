@@ -38,11 +38,11 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.res.ResourcesCompat
 import java.io.ByteArrayOutputStream
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.builderAliasTarget
-import pl.nes0x.taskerislandintegration.configuration.dynamic
-import pl.nes0x.taskerislandintegration.configuration.isMaterialIcon
-import pl.nes0x.taskerislandintegration.configuration.markMaterialIcon
-import pl.nes0x.taskerislandintegration.configuration.validation.BuilderRules
+import me.nes0x.islandkit.cards.configuration.builderAliasTarget
+import me.nes0x.islandkit.cards.configuration.dynamic
+import me.nes0x.islandkit.cards.configuration.isMaterialIcon
+import me.nes0x.islandkit.cards.configuration.markMaterialIcon
+import me.nes0x.islandkit.cards.configuration.validation.BuilderRules
 import pl.nes0x.taskerislandintegration.surface.decodeEmbeddedImage
 import pl.nes0x.taskerislandintegration.tasker.PluginIcon
 import pl.nes0x.taskerislandintegration.ui.HelpButton

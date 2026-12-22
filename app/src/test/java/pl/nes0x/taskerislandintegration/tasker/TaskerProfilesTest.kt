@@ -16,9 +16,9 @@ import org.w3c.dom.Element
 import pl.nes0x.taskerislandintegration.builder.CreateLocalTaskerProfile
 import pl.nes0x.taskerislandintegration.builder.isLocalTaskerProfileDestination
 import pl.nes0x.taskerislandintegration.builder.templateGroups
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.parseConfiguration
-import pl.nes0x.taskerislandintegration.configuration.stringValue
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.parseConfiguration
+import me.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 import pl.nes0x.taskerislandintegration.storage.Project
 

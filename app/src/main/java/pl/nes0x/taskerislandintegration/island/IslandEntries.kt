@@ -2,19 +2,19 @@ package pl.nes0x.taskerislandintegration.island
 
 import android.content.Context
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.booleanValue
-import pl.nes0x.taskerislandintegration.configuration.cardContentFields
-import pl.nes0x.taskerislandintegration.configuration.entryLimits
-import pl.nes0x.taskerislandintegration.configuration.isDisabled
-import pl.nes0x.taskerislandintegration.configuration.normalizeBriefTap
-import pl.nes0x.taskerislandintegration.configuration.parseConfiguration
-import pl.nes0x.taskerislandintegration.configuration.stringValue
-import pl.nes0x.taskerislandintegration.configuration.surfaceField
-import pl.nes0x.taskerislandintegration.configuration.targetKey
-import pl.nes0x.taskerislandintegration.configuration.validation.targetKind
-import pl.nes0x.taskerislandintegration.configuration.validation.validateKey
+import me.nes0x.islandkit.cards.configuration.ConfigurationJson
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.booleanValue
+import me.nes0x.islandkit.cards.configuration.cardContentFields
+import me.nes0x.islandkit.cards.configuration.entryLimits
+import me.nes0x.islandkit.cards.configuration.isDisabled
+import me.nes0x.islandkit.cards.configuration.normalizeBriefTap
+import me.nes0x.islandkit.cards.configuration.parseConfiguration
+import me.nes0x.islandkit.cards.configuration.stringValue
+import me.nes0x.islandkit.cards.configuration.surfaceField
+import me.nes0x.islandkit.cards.configuration.targetKey
+import me.nes0x.islandkit.cards.configuration.validation.targetKind
+import me.nes0x.islandkit.cards.configuration.validation.validateKey
 
 internal object IslandEntries {
     private val commandFields = setOf("action", "token", "json", "peek", "peek_ms", "expand", "merge", "expire_s", "_exp", "entries")

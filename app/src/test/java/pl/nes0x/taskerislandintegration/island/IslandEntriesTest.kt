@@ -10,7 +10,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import pl.nes0x.taskerislandintegration.builder.BuilderState
 import pl.nes0x.taskerislandintegration.builder.events
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.taskerislandintegration.host.surfaceKey
 
 @RunWith(RobolectricTestRunner::class)

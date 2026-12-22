@@ -32,9 +32,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.builder.events
-import pl.nes0x.taskerislandintegration.configuration.SurfaceButton
-import pl.nes0x.taskerislandintegration.configuration.parseConfiguration
-import pl.nes0x.taskerislandintegration.configuration.stringValue
+import me.nes0x.islandkit.cards.configuration.SurfaceButton
+import me.nes0x.islandkit.cards.configuration.parseConfiguration
+import me.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.taskerislandintergration.MainActivity
 
 @RunWith(RobolectricTestRunner::class)

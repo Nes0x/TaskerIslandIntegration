@@ -7,9 +7,9 @@ import java.util.UUID
 import org.json.JSONArray
 import pl.nes0x.taskerislandintegration.builder.BuilderState
 import pl.nes0x.taskerislandintegration.builder.BuilderViewModel
-import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
-import pl.nes0x.taskerislandintegration.configuration.SurfaceButton
-import pl.nes0x.taskerislandintegration.configuration.SurfaceRow
+import me.nes0x.islandkit.cards.configuration.ConfigurationJson
+import me.nes0x.islandkit.cards.configuration.SurfaceButton
+import me.nes0x.islandkit.cards.configuration.SurfaceRow
 import pl.nes0x.taskerislandintegration.island.IslandEntries
 
 /** Keep potentially large images out of the activity saved-state Binder transaction. */

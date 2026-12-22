@@ -5,16 +5,16 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import androidx.core.graphics.createBitmap
 import com.sameerasw.island.sdk.*
-import pl.nes0x.taskerislandintegration.configuration.Gesture
-import pl.nes0x.taskerislandintegration.configuration.Gestures
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.island.model.BriefCard
-import pl.nes0x.taskerislandintegration.island.model.EntryIcon
-import pl.nes0x.taskerislandintegration.island.model.IslandOption
-import pl.nes0x.taskerislandintegration.island.model.MediaAttachment
-import pl.nes0x.taskerislandintegration.island.model.Pill
-import pl.nes0x.taskerislandintegration.island.model.PillCell
-import pl.nes0x.taskerislandintegration.island.model.Tone
+import me.nes0x.islandkit.cards.configuration.Gesture
+import me.nes0x.islandkit.cards.configuration.Gestures
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.model.BriefCard
+import me.nes0x.islandkit.cards.model.EntryIcon
+import me.nes0x.islandkit.cards.model.IslandOption
+import me.nes0x.islandkit.cards.model.MediaAttachment
+import me.nes0x.islandkit.cards.model.Pill
+import me.nes0x.islandkit.cards.model.PillCell
+import me.nes0x.islandkit.cards.model.Tone
 import pl.nes0x.taskerislandintegration.surface.decodeEmbeddedImage
 
 /** SDK mapping shared by local previews and the Binder publisher. */

@@ -31,8 +31,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.dynamic
-import pl.nes0x.taskerislandintegration.configuration.exceedsEmbeddedImageLimit
+import me.nes0x.islandkit.cards.configuration.dynamic
+import me.nes0x.islandkit.cards.configuration.exceedsEmbeddedImageLimit
 import pl.nes0x.taskerislandintegration.surface.decodeEmbeddedImage
 import pl.nes0x.taskerislandintegration.ui.IslandInputShape
 import pl.nes0x.taskerislandintegration.ui.tryOpen

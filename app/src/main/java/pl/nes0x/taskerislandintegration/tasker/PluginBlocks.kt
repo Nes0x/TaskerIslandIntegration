@@ -1,7 +1,7 @@
 package pl.nes0x.taskerislandintegration.tasker
 
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
 
 internal enum class TaskerBlockType { COMMAND, QUERY, EVENT, STATE }
 

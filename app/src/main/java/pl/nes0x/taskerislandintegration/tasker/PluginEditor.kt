@@ -14,8 +14,8 @@ import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.builder.BuilderScreen
 import pl.nes0x.taskerislandintegration.builder.BuilderViewModel
 import pl.nes0x.taskerislandintegration.builder.feedback.BuilderOperation
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.MAX_TASKER_RESULT_BYTES
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.MAX_TASKER_RESULT_BYTES
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 import pl.nes0x.taskerislandintegration.storage.restore

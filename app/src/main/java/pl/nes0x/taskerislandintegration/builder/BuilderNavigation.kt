@@ -30,7 +30,7 @@ import pl.nes0x.taskerislandintegration.builder.feedback.BuilderFeedbackButton
 import pl.nes0x.taskerislandintegration.builder.feedback.BuilderFeedbackHighlight
 import pl.nes0x.taskerislandintegration.builder.preview.BuilderPreviewDetails
 import pl.nes0x.taskerislandintegration.builder.preview.BuilderPreviewRow
-import pl.nes0x.taskerislandintegration.configuration.validation.BuilderRules
+import me.nes0x.islandkit.cards.configuration.validation.BuilderRules
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 import pl.nes0x.taskerislandintegration.ui.FloatingNavigationMaxWidth
 import pl.nes0x.taskerislandintegration.ui.FloatingNavigationSurface

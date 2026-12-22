@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration.configuration
+package me.nes0x.islandkit.cards.configuration
 
 import android.graphics.Bitmap
 import android.util.Base64

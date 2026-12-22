@@ -16,10 +16,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.isDisabled
-import pl.nes0x.taskerislandintegration.configuration.validation.BuilderField
-import pl.nes0x.taskerislandintegration.configuration.validation.BuilderGroup
-import pl.nes0x.taskerislandintegration.configuration.validation.BuilderRules
+import me.nes0x.islandkit.cards.configuration.isDisabled
+import me.nes0x.islandkit.cards.configuration.validation.BuilderField
+import me.nes0x.islandkit.cards.configuration.validation.BuilderGroup
+import me.nes0x.islandkit.cards.configuration.validation.BuilderRules
 import pl.nes0x.taskerislandintegration.host.extendedFields
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.tasker.PluginIcon

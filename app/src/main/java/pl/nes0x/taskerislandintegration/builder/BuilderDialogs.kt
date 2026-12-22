@@ -10,7 +10,7 @@ import pl.nes0x.taskerislandintegration.builder.feedback.BuilderFeedback
 import pl.nes0x.taskerislandintegration.builder.feedback.BuilderFeedbackDialog
 import pl.nes0x.taskerislandintegration.builder.feedback.BuilderOperation
 import pl.nes0x.taskerislandintegration.builder.feedback.requestsAppOpening
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.tasker.TaskerProfile
 

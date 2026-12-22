@@ -3,9 +3,9 @@ package pl.nes0x.taskerislandintegration.tasker
 import android.content.Context
 import android.os.Bundle
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.stringValue
-import pl.nes0x.taskerislandintegration.configuration.targetKey
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.stringValue
+import me.nes0x.islandkit.cards.configuration.targetKey
 import pl.nes0x.taskerislandintegration.host.EssentialsHost
 import pl.nes0x.taskerislandintegration.host.Publisher
 import pl.nes0x.taskerislandintegration.island.IslandBridge

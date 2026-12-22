@@ -10,8 +10,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.builder.configurationSummary
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.validation.BuilderRules
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.validation.BuilderRules
 
 @Composable
 internal fun BuilderPreviewOnlyDialog(

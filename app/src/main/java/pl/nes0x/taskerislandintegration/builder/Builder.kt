@@ -24,9 +24,9 @@ import pl.nes0x.taskerislandintegration.builder.feedback.BuilderOperation
 import pl.nes0x.taskerislandintegration.builder.feedback.collectBuilderFeedback
 import pl.nes0x.taskerislandintegration.builder.preview.BuilderPreviewOnlyDialog
 import pl.nes0x.taskerislandintegration.builder.preview.canSendLiteralPreview
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.MAX_TASKER_RESULT_BYTES
-import pl.nes0x.taskerislandintegration.configuration.dynamic
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.MAX_TASKER_RESULT_BYTES
+import me.nes0x.islandkit.cards.configuration.dynamic
 import pl.nes0x.taskerislandintegration.host.extendedFields
 import pl.nes0x.taskerislandintegration.host.forExport
 import pl.nes0x.taskerislandintegration.island.CommandResult

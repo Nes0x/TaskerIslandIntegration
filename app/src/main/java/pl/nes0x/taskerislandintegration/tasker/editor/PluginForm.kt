@@ -16,11 +16,11 @@ import pl.nes0x.taskerislandintegration.builder.BuilderScreen
 import pl.nes0x.taskerislandintegration.builder.BuilderState
 import pl.nes0x.taskerislandintegration.builder.ExpandablePanel
 import pl.nes0x.taskerislandintegration.builder.variableSupport
-import pl.nes0x.taskerislandintegration.configuration.ITEM_KEY_LIMIT
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.dynamic
-import pl.nes0x.taskerislandintegration.configuration.validation.VIEW
-import pl.nes0x.taskerislandintegration.configuration.validation.modeLabelResource
+import me.nes0x.islandkit.cards.configuration.ITEM_KEY_LIMIT
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.dynamic
+import me.nes0x.islandkit.cards.configuration.validation.VIEW
+import me.nes0x.islandkit.cards.configuration.validation.modeLabelResource
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.island.IslandEntries
 import pl.nes0x.taskerislandintegration.tasker.IslandEventFilter

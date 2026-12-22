@@ -16,7 +16,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.dynamic
+import me.nes0x.islandkit.cards.configuration.dynamic
 import pl.nes0x.taskerislandintegration.surface.colorOf
 import pl.nes0x.taskerislandintegration.ui.CustomColorDialog
 import pl.nes0x.taskerislandintegration.ui.IslandInputShape

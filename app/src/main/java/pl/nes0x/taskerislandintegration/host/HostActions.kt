@@ -2,8 +2,8 @@ package pl.nes0x.taskerislandintegration.host
 
 import com.sameerasw.island.sdk.IslandAction
 import com.sameerasw.island.sdk.IslandActionType
-import pl.nes0x.taskerislandintegration.configuration.Gesture
-import pl.nes0x.taskerislandintegration.configuration.Gestures
+import me.nes0x.islandkit.cards.configuration.Gesture
+import me.nes0x.islandkit.cards.configuration.Gestures
 
 private fun shouldIgnore(actionTokens: List<String>) =
     actionTokens.all { it == "ignore" }

@@ -18,12 +18,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IslandCardShape
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.defaultPillIconTone
-import pl.nes0x.taskerislandintegration.configuration.isMaterialIcon
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.defaultPillIconTone
+import me.nes0x.islandkit.cards.configuration.isMaterialIcon
 import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
-import pl.nes0x.taskerislandintegration.island.model.BriefCard
-import pl.nes0x.taskerislandintegration.island.model.SurfaceContent
+import me.nes0x.islandkit.cards.model.BriefCard
+import me.nes0x.islandkit.cards.model.SurfaceContent
 
 @Composable
 internal fun BriefCardSurface(configuration: IslandConfiguration, shape: String, info: HostInfo?) {

@@ -5,7 +5,7 @@ import android.os.Looper
 import android.os.SystemClock
 import java.util.UUID
 import pl.nes0x.taskerislandintegration.builder.events
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
 
 /** Main-thread event correlation. Multiple profiles may read the same event for one minute. */
 internal class PendingEvents {

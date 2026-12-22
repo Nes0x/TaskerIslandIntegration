@@ -47,8 +47,9 @@ android {
 }
 
 dependencies {
-    implementation(project(":island-sdk"))
-    implementation(project(":island-sdk-compose"))
+    implementation("me.nes0x.islandkit:island-sdk:0.1.0-alpha.1")
+    implementation("me.nes0x.islandkit:island-sdk-compose:0.1.0-alpha.1")
+    implementation("me.nes0x.islandkit:island-cards-core:0.1.0-alpha.1")
     implementation(libs.tasker.plugin)
     implementation(libs.gson)
     implementation(libs.kotlinx.coroutines.android)
@@ -56,7 +57,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.activity.compose)
 
-    // Keep the Compose BOM aligned with island-sdk-compose via sync_essentials.py.
+    // Keep the Compose BOM aligned with the Island Kit.
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.ui)

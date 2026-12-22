@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration.configuration.validation
+package me.nes0x.islandkit.cards.configuration.validation
 
 import org.junit.Assert.*
 import org.junit.Test
@@ -24,14 +24,14 @@ import pl.nes0x.taskerislandintegration.builder.readDocument
 import pl.nes0x.taskerislandintegration.builder.templateGroups
 import pl.nes0x.taskerislandintegration.builder.visibilityConflict
 import pl.nes0x.taskerislandintegration.builder.visibleInForm
-import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.booleanValue
-import pl.nes0x.taskerislandintegration.configuration.fieldValueOrAlias
-import pl.nes0x.taskerislandintegration.configuration.hasExpanded
-import pl.nes0x.taskerislandintegration.configuration.pairs
-import pl.nes0x.taskerislandintegration.configuration.parseConfiguration
-import pl.nes0x.taskerislandintegration.configuration.stringValue
+import me.nes0x.islandkit.cards.configuration.ConfigurationJson
+import me.nes0x.islandkit.cards.configuration.IslandConfiguration
+import me.nes0x.islandkit.cards.configuration.booleanValue
+import me.nes0x.islandkit.cards.configuration.fieldValueOrAlias
+import me.nes0x.islandkit.cards.configuration.hasExpanded
+import me.nes0x.islandkit.cards.configuration.pairs
+import me.nes0x.islandkit.cards.configuration.parseConfiguration
+import me.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.taskerislandintegration.host.EssentialsHost
 import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
 import pl.nes0x.taskerislandintegration.host.Publisher
@@ -40,7 +40,7 @@ import pl.nes0x.taskerislandintegration.island.Delivery
 import pl.nes0x.taskerislandintegration.island.IslandCommand
 import pl.nes0x.taskerislandintegration.island.IslandEntries
 import pl.nes0x.taskerislandintegration.island.displayRequestIssue
-import pl.nes0x.taskerislandintegration.island.model.Pill
+import me.nes0x.islandkit.cards.model.Pill
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])

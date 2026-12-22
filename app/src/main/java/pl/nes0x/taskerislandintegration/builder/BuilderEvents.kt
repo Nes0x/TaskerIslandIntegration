@@ -2,15 +2,15 @@ package pl.nes0x.taskerislandintegration.builder
 
 import android.content.Context
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.Gestures
-import pl.nes0x.taskerislandintegration.configuration.booleanValue
-import pl.nes0x.taskerislandintegration.configuration.briefTap
-import pl.nes0x.taskerislandintegration.configuration.hasBriefPage
-import pl.nes0x.taskerislandintegration.configuration.hasExpanded
-import pl.nes0x.taskerislandintegration.configuration.integerOrNull
-import pl.nes0x.taskerislandintegration.configuration.isDisabled
-import pl.nes0x.taskerislandintegration.configuration.stringValue
-import pl.nes0x.taskerislandintegration.configuration.validation.BuilderRules
+import me.nes0x.islandkit.cards.configuration.Gestures
+import me.nes0x.islandkit.cards.configuration.booleanValue
+import me.nes0x.islandkit.cards.configuration.briefTap
+import me.nes0x.islandkit.cards.configuration.hasBriefPage
+import me.nes0x.islandkit.cards.configuration.hasExpanded
+import me.nes0x.islandkit.cards.configuration.integerOrNull
+import me.nes0x.islandkit.cards.configuration.isDisabled
+import me.nes0x.islandkit.cards.configuration.stringValue
+import me.nes0x.islandkit.cards.configuration.validation.BuilderRules
 
 internal fun BuilderState.events(context: Context, allowOpen: Boolean, rules: BuilderRules = rules()): List<String> {
     if (mode == "action") return emptyList()

@@ -41,3 +41,8 @@
 
 - Add `## Release notes` to the PR using the [English format](docs/RELEASING.md#release-notes). Describe verified user-visible changes, or use `None` for internal work.
 - Follow the [release checklist](docs/RELEASING.md#release-checklist) for preview and publication. Check both the beta and stable ranges in the read-only preview. Preserve signing keys, tags and history. Never publish without explicit owner approval.
+
+## Island Kit
+
+- Shared SDK, SDK Compose and card core (configuration, configuration.validation, island.model) come from the sibling repository ../nesland-island-kit via includeBuild, as me.nes0x.islandkit:*:0.1.0-alpha.1. This repository no longer builds against ../essentials.
+- Do not re-add local copies of those packages. Change shared code in the kit and keep the wire contract (com.sameerasw.island.*, AIDL, pplicationId, Tasker components) unchanged.
