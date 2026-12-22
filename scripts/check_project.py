@@ -36,10 +36,6 @@ for filename in ("README.md", "README.pl.md", "DOCS.md"):
     doc = (root / filename).read_text()
     for example in re.findall(r"^json:(.+)$", doc, re.M):
         json.loads(example)
-    for identifier in [package + ".SendReceiver", namespace + ".SEND", namespace + ".TAPPED",
-                       package + ".SEND", package + ".TAPPED"]:
-        if identifier not in doc:
-            sys.exit(f"Missing {identifier} in {filename}")
 pin = read_revision()
 workflow = (root / ".github/workflows/android-release.yml").read_text()
 if "ref: ${{ steps.sdk-pin.outputs.revision }}" not in workflow:
@@ -55,6 +51,12 @@ if f"TaskerPluginLibrary {versions['taskerPlugin']} |" not in notices:
 if (licenses / "GPL-3.0.txt").read_text() != (root / "LICENSE").read_text():
     sys.exit("Packaged GPL text differs from LICENSE")
 reference = (root / "DOCS.md").read_text()
+for identifier in (package + ".SendReceiver", namespace + ".SEND", namespace + ".TAPPED"):
+    if f"`{identifier}`" not in reference:
+        sys.exit(f"Missing current Tasker identifier {identifier} in DOCS.md")
+for legacy_action in (package + ".SEND", package + ".TAPPED"):
+    if f"`{legacy_action}`" in reference:
+        sys.exit(f"Obsolete Tasker action {legacy_action} in DOCS.md")
 if any(f"essentials/{route}/{pin}/" not in reference for route in ("blob", "tree")):
     sys.exit("Update the Essentials SDK links in DOCS.md")
 

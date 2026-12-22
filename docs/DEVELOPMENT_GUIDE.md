@@ -26,7 +26,7 @@ Apply the shared swipe detector to the screen scaffold. Observe consumed presses
 
 ## Code and tests
 
-Use `pl.nes0x.taskerislandintegration` for the namespace, implementation and tests. The published application ID and the Android entry points in `Components.kt` retain `pl.nes0x.taskerislandintergration` for in-place upgrades, Tasker profiles and Essentials provider grants. Keep the fully qualified component names. From 1.4.1, SEND and TAPPED use the corrected namespace exclusively. Emit one callback per requested event.
+Use `pl.nes0x.taskerislandintegration` for the namespace, implementation and tests. The published application ID and the Android entry points in `Components.kt` retain `pl.nes0x.taskerislandintergration` for in-place upgrades, Tasker profiles and Essentials provider grants. Keep the fully qualified component names. SEND and TAPPED use the implementation namespace. Emit one callback per requested event.
 
 Kotlin subpackages follow feature folders under the application namespace. Mirror feature folders under `src/test`. Keep the manifest and Tasker component names stable. See the [refactoring audit](REFACTORING_AUDIT.md) for compatibility checks.
 
@@ -50,7 +50,7 @@ including the button ID and value. Repeat after an in-place update. Test revocat
 
 ## Tasker and builder contracts
 
-TaskerBlock defines the stable editor activities; IslandAction is a free-mode builder and IslandQuery uses IslandQueryType. AnyEvent retains its activity identity and adds the optional event_filter. PluginProtocol matches that filter only for AnyEvent, then applies kind/key/ID filters. Preserve unfiltered AnyEvent configurations. See the [migration table](../DOCS.md#updating-existing-profiles) for removed blocks. PluginIcons and BuilderPresentation provide display-only icons and localized labels; do not write display labels into persisted JSON or bundles. AppAppearance supplies the shared app and plugin palette, independent of configured Island content.
+TaskerBlock defines the stable editor activities; IslandAction is a free-mode builder and IslandQuery uses IslandQueryType. AnyEvent retains its activity identity and adds the optional event_filter. PluginProtocol matches that filter only for AnyEvent, then applies kind/key/ID filters. Preserve unfiltered AnyEvent configurations. PluginIcons and BuilderPresentation provide display-only icons and localized labels; do not write display labels into persisted JSON or bundles. AppAppearance supplies the shared app and plugin palette, independent of configured Island content.
 
 When editing these areas, cover current blocks and rejection of removed blocks in PluginProtocolTest and step navigation and labels in BuilderUiTest, MaterialUiTest and EnglishUiTest. Keep the public contract and manifest routes intact.
 
@@ -62,7 +62,7 @@ requests to the current Binder handle and recheck entry identity before automati
 
 Use [config/essentials-sdk.toml](../config/essentials-sdk.toml) for normal builds. `python3 scripts/sync_essentials.py` compares the checked-out revision, catalogs, compile SDK and wrapper without writing files. Review both SDK modules, especially IslandPayload, RemoteItemMapper and PayloadValidator. Update the pin, matching source links in the Intent reference and the packaged notices together. Keep the companion's own catalog, wrapper and Android support policy.
 
-[Compatibility Tests](../.github/workflows/compatibility.yml) uses the pinned SDK on pull requests and current Essentials on scheduled or manual runs. For coordinated manual runs select the companion branch and pass `companion_ref`. To test a different SDK locally use separate sibling checkouts and run:
+PR Android CI builds against the pinned SDK. [Compatibility Tests](../.github/workflows/compatibility.yml) additionally checks Essentials main when the SDK inputs differ or cannot be compared. Scheduled runs check Essentials main; manual runs can select a branch, tag or commit with `companion_ref`. To test a different SDK locally, use separate sibling checkouts and run:
 
 ```bash
 ./gradlew -PessentialsDir=../essentials :app:testDebugUnitTest :app:assembleRelease
