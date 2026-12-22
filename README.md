@@ -12,18 +12,6 @@ Requires Android 11 or later and Essentials with support for Island apps. You wi
 2. In Essentials, open **Island → Island apps**, enable **Tasker Island Integration** and approve access.
 3. In a Tasker task, add **Plugin → Tasker Island Integration → Island action**. Choose **Pill**, set the item ID to `battery` and the text to `%BATT%`. Choose **Next: options → Next: export → Save in Tasker**, then run the task.
 
-**Updating from before 1.4.1?** Back up your profiles and [replace old plugin blocks before updating](DOCS.md#updating-existing-profiles). For manual intents, [check the action names](DOCS.md#send-and-receive).
-
-<details>
-<summary>Manual intent names</summary>
-
-- `pl.nes0x.taskerislandintergration.SEND` → `pl.nes0x.taskerislandintegration.SEND`
-- `pl.nes0x.taskerislandintergration.TAPPED` → `pl.nes0x.taskerislandintegration.TAPPED`
-
-Keep the package: `pl.nes0x.taskerislandintergration`. Send Intent class: `pl.nes0x.taskerislandintergration.SendReceiver`.
-
-</details>
-
 ## Screenshots
 
 ### Island in action

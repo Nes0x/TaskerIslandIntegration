@@ -1,10 +1,8 @@
 # Tasker Island Integration reference
 
-[Quick start](README.md#quick-start-show-your-battery-level) · [Tasker blocks and filters](#tasker-plugin)
+[Quick start](README.md#get-started) · [Tasker blocks and filters](#tasker-plugin)
 
 ## Send and receive
-
-**Breaking change in 1.4.1.** Replace `pl.nes0x.taskerislandintergration.SEND` and `pl.nes0x.taskerislandintergration.TAPPED` with the corrected actions below. The old names no longer work. Change only **Action** in Send Intent and Intent Received. Keep **Package**, **Class**, extras and your token unchanged.
 
 Use **System → Send Intent** with action `pl.nes0x.taskerislandintegration.SEND`, package
 `pl.nes0x.taskerislandintergration`, class `pl.nes0x.taskerislandintergration.SendReceiver`
@@ -228,10 +226,7 @@ and falls back to text or key. `checked` defaults to false. Changes persist and 
 
 ## Island SDK compatibility
 
-The [original](https://github.com/sameerasw/essentials/releases/tag/v22.1-beta.3) and
-[Nes0x](https://github.com/Nes0x/essentials/releases/tag/fork-v22.1-beta.3-build.22)
-GitHub builds both report version code 76. The app checks package and signing certificate.
-The schema alone cannot identify extensions.
+Essentials and the Nes0x fork share core Island features. The app checks the host package and signing certificate before using fork-specific extensions.
 
 | Feature | Requirement |
 |---|---|
@@ -280,26 +275,6 @@ In **Profile → Event → Plugin → TaskerIslandIntegration → Island event**
 | Dismissed by gesture | `dismiss` | Gesture dismissal on a compatible fork; entry may remain saved. |
 | View timed out | `timeout` | Expanded timer elapsed on a compatible fork; entry may remain saved. |
 | Entry expired | `expire` | Saved entry expired and was removed. |
-
-### Updating existing profiles
-
-**Breaking change.** The 27 blocks labelled “legacy” have been removed. Tasker cannot run or edit those blocks after the update. There is no automatic conversion.
-
-For manual intents, [update the SEND and TAPPED actions](#send-and-receive) as soon as you install 1.4.1.
-
-Before updating, back up Tasker. In a copy of each affected task or profile, replace the old block using the table below. Copy the original fields, variables, keys and filters. Test the replacement, then disable the old profile to avoid duplicate callbacks.
-
-| Removed block | Replacement and selection |
-| --- | --- |
-| Create or update pill, Brief, attachment or switch | Island action → Pill, Brief card, Audio attachment or Switch |
-| Expand, Collapse, Show line | Island action → Command → Expand, Collapse or Show line |
-| Remove, Clear, Batch update | Island action → Command → Remove item, Remove all or Send batch. A blank type clears all types. |
-| Is Essentials installed, Is connected, Get Essentials version | Get information → Is Essentials installed?, Connection to Essentials or Essentials version |
-| Is Nes0x fork, Is item active, Get active items | Get information → Is the Nes0x version installed?, Is an item active? or List active items |
-| Pill tapped, Pill long pressed | Island event → Tap or Long press. Limit Tap to **Pill** to exclude Brief. Long press already applies only to pills. |
-| Button clicked, Text submitted, Page changed, Switch changed | Island event → Button pressed, Text submitted, Page changed or Switch changed |
-| Item expanded, Item collapsed | Island event → View appeared or View disappeared |
-| Item dismissed, Item expired, Expansion timed out | Island event → Dismissed by gesture, Entry expired or View timed out |
 
 Island action, Get information, Custom JSON, Island event and the four states keep their component names and result variables. Existing Any island event profiles still match all gestures unless you select a filter. The published package and Essentials provider names retain the spelling `taskerislandintergration`. Install over the existing app with the same signing key to keep local data and the API token.
 
