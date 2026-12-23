@@ -16,9 +16,9 @@ Apply the shared swipe detector to the screen scaffold. Observe consumed presses
 
 [English screenshots](../README.md#screenshots) · [Polish screenshots](../README.pl.md#zrzuty-ekranu). Use the app's Settings, template menu and Basics, Options and Export screens as references. Match the same Jetpack Compose Material 3 components in the app and the Tasker editor.
 
-- **Layout:** Reuse [the shared builder](../app/src/main/java/pl/nes0x/taskerislandintegration/builder/Builder.kt) and [field editors](../app/src/main/java/pl/nes0x/taskerislandintegration/builder/FieldEditor.kt). Group related controls in rounded surfaces, with more space between groups than within a group. Keep basic choices visible and fold advanced options into labeled sections. Match icon fields to other outlined text fields. Use short status text and put optional help beside its control; keep required warnings and confirmations visible.
-- **Icons:** Reuse the semantic glyphs in [`BuilderPresentation`](../app/src/main/java/pl/nes0x/taskerislandintegration/builder/BuilderPresentation.kt) or existing plugin icons for prominent sections, actions and settings routes. Prefer one meaningful Material-style icon per section or action; don't repeat the same glyph on nearby headings or add decorative emoji to form labels. Keep configurable content icons separate: reuse [`SymbolPicker`](../app/src/main/java/pl/nes0x/taskerislandintegration/builder/SymbolPicker.kt) for searchable Material Rounded plus custom symbols or Tasker variables where the payload supports them. Don't reintroduce a separate Emoji tab or replace existing emoji values.
-- **Color and preview:** Reuse [`AppAppearance`](../app/src/main/java/pl/nes0x/taskerislandintegration/design/AppAppearance.kt) and Material theme roles, not a hardcoded green. Reuse [`CustomColorDialog`](../app/src/main/java/pl/nes0x/taskerislandintegration/design/CustomColorDialog.kt) for theme and supported form colors. The app palette is separate from configured Island content and SDK icon tints. Keep the compact Island preview black, as it is around the camera cutout. The compact preview stays above the form and expands in place. Its controls are local until the user explicitly confirms a test.
+- **Layout:** Reuse the shared builder components from the sibling `island-cards-ui` artifact and the app orchestration in [`Builder.kt`](../app/src/main/java/pl/nes0x/taskerislandintegration/builder/Builder.kt). Group related controls in rounded surfaces, with more space between groups than within a group. Keep basic choices visible and fold advanced options into labeled sections. Match icon fields to other outlined text fields. Use short status text and put optional help beside its control; keep required warnings and confirmations visible.
+- **Icons:** Reuse the semantic glyphs in the shared `BuilderPresentation` and Tasker plugin icons for prominent sections, actions and settings routes. Prefer one meaningful Material-style icon per section or action; don't repeat the same glyph on nearby headings or add decorative emoji to form labels. Keep configurable content icons separate: reuse the shared `SymbolPicker` for searchable Material Rounded plus custom symbols or Tasker variables where the payload supports them. Don't reintroduce a separate Emoji tab or replace existing emoji values.
+- **Color and preview:** Reuse the shared `AppAppearance` and Material theme roles, not a hardcoded green. Reuse the shared `CustomColorDialog` for theme and supported form colors. The app palette is separate from configured Island content and SDK icon tints. Keep the compact Island preview black, as it is around the camera cutout. `IslandPreviewRenderer` is the kit seam; the app supplies the Essentials-backed implementation. The compact preview stays above the form and expands in place. Its controls are local until the user explicitly confirms a test.
 - **Builder feedback:** Put validation, display limitations and operation results in Feedback. Keep field help, correction messages inside an active dialog, and confirmations next to their controls. Use one short, tappable highlight for new important feedback or an operation result, not a repeating animation.
 - **Options navigation:** Open a focused page for a section or subgroup with several visible settings. Keep a single setting in its current list. Keep the pinned preview and Feedback available; Back returns to the preceding category or list at the same scroll position.
 - **Motion:** Keep editor transitions short. Respect the Reduce motion preference and Android's animation setting; never make a state change depend on an animation finishing. Animate the smallest changing area, with one resize owner per panel. Use stable keys for animated saved rows and remove outgoing controls immediately.
@@ -26,31 +26,33 @@ Apply the shared swipe detector to the screen scaffold. Observe consumed presses
 
 ## Code and tests
 
-Use `pl.nes0x.taskerislandintegration` for the namespace, implementation and tests. The published application ID and the Android entry points in `Components.kt` retain `pl.nes0x.taskerislandintergration` for in-place upgrades, Tasker profiles and Essentials provider grants. Keep the fully qualified component names. SEND and TAPPED use the implementation namespace. Emit one callback per requested event.
+Use `pl.nes0x.taskerislandintegration` for app implementation and tests; reusable editor and Tasker contracts live in the `pl.nes0x.islandkit` artifacts. The published application ID and the Android entry points in `Components.kt` retain `pl.nes0x.taskerislandintergration` for in-place upgrades, Tasker profiles and Essentials provider grants. Keep the fully qualified component names. SEND and TAPPED use the implementation namespace. Emit one callback per requested event.
 
-Kotlin subpackages follow feature folders under the application namespace. Mirror feature folders under `src/test`. Keep the manifest and Tasker component names stable. See the [refactoring audit](REFACTORING_AUDIT.md) for compatibility checks.
+App Kotlin subpackages follow feature folders under the application namespace and mirror them under `src/test`. Shared Kit sources remain in their versioned artifacts, while application component names stay in the historical package. See the [refactoring audit](REFACTORING_AUDIT.md) for compatibility checks.
 
 | Folder | Responsibility | Tests |
 |---|---|---|
 | Island Kit `island-cards-core` (`pl.nes0x.islandkit.cards.*`) | Wire fields, models, JSON, validation, batches and merge rules | ConfigurationJsonTest |
-| `tasker/`, `tasker/editor/` | Plugin bundles, queries, filters, profile export, SEND and TAPPED | PluginProtocolTest, PluginEditorTest, TaskerProfilesTest |
+| Kit `island-tasker-plugin` | Shared Tasker block/field contracts, substitution and image checks | TaskerFieldsTest; app compatibility tests remain in PluginProtocolTest and TaskerProfilesTest |
+| `tasker/`, `tasker/editor/` | Host dispatch, queries, filters, profile export, SEND and TAPPED | PluginProtocolTest, PluginEditorTest, TaskerProfilesTest |
 | `events/` | Tasker-independent notifications, event correlation and filters | BriefInteractionTest, PluginProtocolTest |
 | `island/` | Entry transitions, commands and publication through IslandBridge | IslandEntriesTest, BriefConfigurationTest |
-| `host/` | Binder session, host delivery state, SDK mapping and image decoding | EssentialsHostTest, BriefInteractionTest, PillTest, BuilderMatrixTest |
-| `builder/`, `builder/feedback/` | Shared editor, draft import, navigation and feedback | BuilderIntegrationTest, BuilderUiTest, BuilderVisibilityGuidanceTest |
-| `builder/preview/` | Local gestures, sample values and compact layout | ReviewSampleTest, PreviewStripTest, BuilderLocalPreviewTest |
+| `host/` | Binder session, host delivery state and SDK mapping | EssentialsHostTest, BriefInteractionTest, PillTest, BuilderMatrixTest |
+| Kit `island-cards-ui` | Shared builder state, controls, templates, appearance, image import, feedback and preview contracts | BuilderStateTest, BuilderImageSourcesTest, BuilderSwipeTargetTest |
+| App `builder/`, `builder/feedback/` | Host integration, storage, orchestration, draft recovery and compatibility | BuilderIntegrationTest, BuilderUiTest, BuilderVisibilityGuidanceTest |
+| App `builder/preview/` | Essentials-backed renderer and local host interactions | ReviewSampleTest, PreviewStripTest, BuilderLocalPreviewTest, BuilderStepSwipeTest |
 | `storage/` | Preferences, library and draft recovery | BuilderIntegrationTest, BriefInteractionTest |
 | `surface/` | Remote views, buttons and images | ButtonContrastTest, BriefInteractionTest |
 | `updates/` | Stable GitHub releases, settings and scheduled notifications | StableReleaseTest, UpdateNotificationsTest |
 | Release automation | `scripts/release_notes.py`, `.github/scripts/release_candidate.py` | `test_release_notes.py`, `test_release_candidate.py`. Check [beta and stable ranges, preview, versions and reuse](RELEASING.md). |
-| `design/` and `app/` | Shared Compose visuals/theme and Android app entry points | MaterialUiTest, EnglishUiTest, SavedIslandItemsUiTest |
+| Kit `island-cards-ui` and app `app/` | Shared Compose visuals/theme and Android app entry points | MaterialUiTest, EnglishUiTest, SavedIslandItemsUiTest |
 
 Approve access on a device and send the Brief buttons template. Check TAPPED in Tasker,
 including the button ID and value. Repeat after an in-place update. Test revocation and expiry.
 
 ## Tasker and builder contracts
 
-TaskerBlock defines the stable editor activities; IslandAction is a free-mode builder and IslandQuery uses IslandQueryType. AnyEvent retains its activity identity and adds the optional event_filter. PluginProtocol matches that filter only for AnyEvent, then applies kind/key/ID filters. Preserve unfiltered AnyEvent configurations. PluginIcons and BuilderPresentation provide display-only icons and localized labels; do not write display labels into persisted JSON or bundles. AppAppearance supplies the shared app and plugin palette, independent of configured Island content.
+The kit's Tasker block and field contracts define stable action names and variable substitution; app components and `PluginProtocol` remain responsible for host dispatch. IslandAction is a free-mode builder and IslandQuery uses IslandQueryType. AnyEvent retains its activity identity and adds the optional event_filter. PluginProtocol matches that filter only for AnyEvent, then applies kind/key/ID filters. Preserve unfiltered AnyEvent configurations. Kit `PluginIcons`, `BuilderPresentation` and `AppAppearance` provide display-only icons and localized labels; do not write display labels into persisted JSON or bundles. The app supplies its Essentials-backed renderer through `IslandPreviewRenderer`.
 
 When editing these areas, cover current blocks and rejection of removed blocks in PluginProtocolTest and step navigation and labels in BuilderUiTest, MaterialUiTest and EnglishUiTest. Keep the public contract and manifest routes intact.
 
@@ -60,9 +62,9 @@ requests to the current Binder handle and recheck entry identity before automati
 
 ## Island Kit updates
 
-TaskerIslandIntegration consumes `../nesland-island-kit` through `includeBuild`; the reviewed revision lives in [config/island-kit.toml](../config/island-kit.toml). Set `ISLAND_KIT_DIR` only to an existing checkout. `bash scripts/verify.sh --check-kit` validates the kit pin and artifact coordinates without changing it. Never clone, sync or modify the original `essentials` fork; its MIT source attribution remains in the packaged third-party notices.
+TaskerIslandIntegration consumes `../nesland-island-kit` through `includeBuild`; the reviewed revision lives in [config/island-kit.toml](../config/island-kit.toml). `scripts/sync_island_kit.py` verifies all five modules. Set `ISLAND_KIT_DIR` only to an existing checkout. `bash scripts/verify.sh --check-kit` validates the kit pin and artifact coordinates without changing it. Never clone, sync or modify the original `essentials` fork; its MIT source attribution remains in the packaged third-party notices.
 
-For code changes, obey [phase-end verification](../AGENTS.md#verification): do not build, test or start an emulator after individual subtasks. At the end of the whole phase, run the full Tasker test suite and Debug Build along with the kit and Nesland checks. Do not run Release Build except immediately before a release. Use the Gradle Daemon, build cache and incremental compilation; avoid clean builds.
+For code changes, obey [phase-end verification](../AGENTS.md#verification): do not build, test or start an emulator after individual subtasks. At the end of the whole phase, run the Kit's full test/debug tasks and the Tasker app test/debug tasks; run Nesland checks only when that repository is changed or an artifact is wired into the app. Do not run Release Build except immediately before a release. Use the Gradle Daemon, build cache and incremental compilation; avoid clean builds.
 
 Keep the kit revision and Tasker application/component contracts recorded in the phase completion notes. Test an existing Tasker profile against both the original Essentials host and compatible Nesland where a device is available; record device results separately from unit tests.
 

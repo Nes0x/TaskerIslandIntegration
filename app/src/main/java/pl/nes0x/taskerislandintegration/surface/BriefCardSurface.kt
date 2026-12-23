@@ -21,7 +21,7 @@ import com.sameerasw.island.sdk.IslandCardShape
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.defaultPillIconTone
 import pl.nes0x.islandkit.cards.configuration.isMaterialIcon
-import pl.nes0x.taskerislandintegration.host.decodeEmbeddedImage
+import pl.nes0x.islandkit.cards.ui.decodeEmbeddedImage
 import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
 import pl.nes0x.islandkit.cards.model.BriefCard
 import pl.nes0x.islandkit.cards.model.SurfaceContent

@@ -43,6 +43,7 @@ import pl.nes0x.taskerislandintegration.events.IslandEventFilter
 import pl.nes0x.taskerislandintegration.design.appExpansionMotion
 import pl.nes0x.taskerislandintegration.design.appPageMotion
 import pl.nes0x.taskerislandintegration.design.appTabSelection
+import pl.nes0x.islandkit.cards.ui.preview.IslandPreviewRenderer
 
 @Composable
 internal fun BuilderPreviewRow(
@@ -50,6 +51,7 @@ internal fun BuilderPreviewRow(
     configuration: IslandConfiguration,
     expanded: Boolean,
     capsulePreview: Boolean,
+    previewRenderer: IslandPreviewRenderer,
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -82,8 +84,11 @@ internal fun BuilderPreviewRow(
             )
             if (showThumbnail) {
                 Box(Modifier.weight(1f).heightIn(max = 47.dp).clip(MaterialTheme.shapes.small)) {
-                    ComponentPreview(mode, configuration, includeSurface = false, showCaption = false,
-                        compact = true, capsulePreview = capsulePreview)
+                    previewRenderer.Component(
+                        mode, configuration, includeSurface = false, showCaption = false,
+                        compact = true, capsulePreview = capsulePreview,
+                        onCompactGesture = null, onAction = null,
+                    )
                 }
             }
             Canvas(Modifier.size(16.dp)) {
@@ -108,6 +113,7 @@ internal fun BuilderPreviewDetails(
     canTest: Boolean,
     capsulePreview: Boolean,
     onCapsulePreviewChange: (Boolean) -> Unit,
+    previewRenderer: IslandPreviewRenderer,
     onTest: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -137,7 +143,7 @@ internal fun BuilderPreviewDetails(
             } else {
                 Text(stringResource(note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            BuilderLocalContent(mode, configuration, hasSurface, capsulePreview) { previewEvent = it }
+            BuilderLocalContent(mode, configuration, hasSurface, capsulePreview, previewRenderer) { previewEvent = it }
         }
         BuilderLocalPreviewFeedback(previewEvent)
         ReviewBeforeAddingButton(enabled = canTest, onClick = onTest)
@@ -150,10 +156,11 @@ internal fun BuilderLocalPreview(
     configuration: IslandConfiguration,
     hasSurface: Boolean,
     capsulePreview: Boolean = false,
+    previewRenderer: IslandPreviewRenderer = TaskerIslandPreviewRenderer,
 ) {
     var feedback by remember(mode, configuration) { mutableStateOf("") }
     Column(Modifier.appExpansionMotion(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        BuilderLocalContent(mode, configuration, hasSurface, capsulePreview) { feedback = it }
+        BuilderLocalContent(mode, configuration, hasSurface, capsulePreview, previewRenderer) { feedback = it }
         BuilderLocalPreviewFeedback(feedback)
     }
 }
@@ -164,6 +171,7 @@ private fun BuilderLocalContent(
     configuration: IslandConfiguration,
     hasSurface: Boolean,
     capsulePreview: Boolean,
+    previewRenderer: IslandPreviewRenderer,
     onFeedback: (String) -> Unit,
 ) {
     val context = LocalContext.current
@@ -172,12 +180,13 @@ private fun BuilderLocalContent(
         onFeedback(localActionSummary(context, event, actions, identifier, value))
     }
     var attachmentVisible by remember(mode, configuration) { mutableStateOf(true) }
-    ComponentPreview(
-        mode, configuration, includeSurface = false, showCaption = false, capsulePreview = capsulePreview,
+    previewRenderer.Component(
+        mode, configuration, includeSurface = false, showCaption = false, compact = false,
+        capsulePreview = capsulePreview,
         onCompactGesture = { target, gesture ->
             onFeedback(compactPreviewSummary(context, configuration, target, gesture))
         },
-        onPreviewAction = onAction,
+        onAction = onAction,
     )
     if (mode == "attach" && hasSurface) {
         TextButton(
@@ -195,7 +204,7 @@ private fun BuilderLocalContent(
     if (hasSurface && (mode == "item" || mode == "attach" && attachmentVisible)) {
         Column(attachmentMotion, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.inline_view_preview_29c42fe5), style = MaterialTheme.typography.labelLarge)
-            SurfaceBody(configuration.surfaceKey(mode), mode, configuration, info = IslandBridge.previewHostInfo, preview = onAction)
+            previewRenderer.Surface(configuration.surfaceKey(mode), mode, configuration, onAction)
         }
     }
 }
@@ -255,5 +264,5 @@ private fun compactPreviewSummary(
         context.getString(if (BuilderRules("item", configuration).surface) R.string.preview_line_opens_view else R.string.preview_line_no_view)
     } else previewActionList(context, pill.action(gesture).orEmpty())
     val gestureLabel = if (gesture == Gesture.LONG_PRESS) R.string.preview_interaction_held else R.string.preview_interaction_tapped
-    return context.getString(R.string.preview_interaction_summary, context.getString(target.label), context.getString(gestureLabel), summary)
+    return context.getString(R.string.preview_interaction_summary, context.getString(target.labelResource), context.getString(gestureLabel), summary)
 }

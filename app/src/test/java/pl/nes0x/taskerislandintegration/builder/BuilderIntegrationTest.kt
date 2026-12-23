@@ -24,7 +24,7 @@ import pl.nes0x.taskerislandintegration.storage.BuilderLibrary
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 import pl.nes0x.taskerislandintegration.builder.restore
 import pl.nes0x.taskerislandintegration.builder.snapshot
-import pl.nes0x.taskerislandintegration.host.decodeEmbeddedImage
+import pl.nes0x.islandkit.cards.ui.decodeEmbeddedImage
 import pl.nes0x.taskerislandintegration.tasker.PluginProtocol
 import pl.nes0x.taskerislandintegration.tasker.TaskerBlock
 import pl.nes0x.taskerislandintegration.tasker.TaskerFields

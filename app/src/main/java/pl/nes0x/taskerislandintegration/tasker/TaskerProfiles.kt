@@ -5,6 +5,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.joaomgcd.taskerpluginlibrary.TaskerPluginConstants
 import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.parseConfiguration
 
@@ -18,11 +19,11 @@ internal enum class TaskerProfile(
 ) {
     BATTERY(
         "tasker-island-battery.prf.xml", R.string.profile_battery, R.string.profile_battery_desc,
-        R.drawable.ic_template_battery, R.string.template_live_battery, R.string.template_live_battery_json,
+        KitR.drawable.ic_template_battery, R.string.template_live_battery, R.string.template_live_battery_json,
     ),
     CHARGING(
         "tasker-island-charging.prf.xml", R.string.profile_charging, R.string.profile_charging_desc,
-        R.drawable.ic_plugin_action, R.string.profile_charging, R.string.template_charging_json,
+        KitR.drawable.ic_plugin_action, R.string.profile_charging, R.string.template_charging_json,
     ),
 }
 

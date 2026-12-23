@@ -2,15 +2,32 @@ package pl.nes0x.taskerislandintegration.builder
 
 import android.content.Context
 import android.os.Bundle
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
 import java.io.File
 import java.util.UUID
 import org.json.JSONArray
 import pl.nes0x.taskerislandintegration.builder.BuilderState
-import pl.nes0x.taskerislandintegration.builder.BuilderViewModel
 import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
 import pl.nes0x.islandkit.cards.configuration.SurfaceButton
 import pl.nes0x.islandkit.cards.configuration.SurfaceRow
 import pl.nes0x.taskerislandintegration.island.IslandEntries
+import pl.nes0x.taskerislandintegration.island.CommandResult
+import pl.nes0x.taskerislandintegration.island.IslandCommand
+
+internal class BuilderViewModel : ViewModel() {
+    var recovery: File? = null
+    override fun onCleared() { recovery?.delete() }
+    var initialized = false
+    internal val state = TaskerBuilderState()
+}
+
+internal class TaskerBuilderState : BuilderState() {
+    internal var testCommand by mutableStateOf<IslandCommand?>(null)
+    internal var commandResult by mutableStateOf<CommandResult?>(null)
+}
 
 /** Keep potentially large images out of the activity saved-state Binder transaction. */
 internal fun BuilderViewModel.snapshot(context: Context, bundle: Bundle) {

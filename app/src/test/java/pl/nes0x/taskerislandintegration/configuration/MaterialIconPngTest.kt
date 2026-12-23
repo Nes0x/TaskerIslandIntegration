@@ -11,7 +11,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
-import pl.nes0x.taskerislandintegration.host.decodeEmbeddedImage
+import pl.nes0x.islandkit.cards.ui.decodeEmbeddedImage
 import pl.nes0x.taskerislandintegration.surface.panelBackground
 
 @RunWith(RobolectricTestRunner::class)

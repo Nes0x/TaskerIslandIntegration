@@ -325,16 +325,17 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/robolectric-maven/org/robolectric
-          key: robolectric-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project/gradle/libs.versions.toml', 'project/app/build.gradle.kts', 'project/app/src/test/**') }}
+          key: robolectric-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project/gradle/libs.versions.toml', 'project/app/build.gradle.kts', 'project/app/src/test/**', 'nesland-island-kit/gradle/libs.versions.toml', 'nesland-island-kit/**/*.gradle.kts', 'nesland-island-kit/**/src/test/**') }}
           restore-keys: |
             robolectric-v1-${{ runner.os }}-${{ runner.arch }}-
 
-      - name: Run unit tests and build Debug for emulator checks
+      - name: Run Island Kit and app unit tests and Debug builds
         working-directory: project
         env:
           JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2 -Dmaven.repo.local=${{ runner.temp }}/robolectric-maven
         shell: bash
         run: |
+          python3 scripts/ci_gradle.py bash ./gradlew --no-daemon --build-cache -p ../nesland-island-kit testDebugUnitTest assembleDebug
           python3 scripts/ci_gradle.py bash ./gradlew --no-daemon --build-cache :app:testDebugUnitTest :app:assembleDebug
 
       - name: Save Robolectric Android runtime cache
@@ -355,7 +356,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android-unit-test-reports
-          path: project/app/build/test-results/testDebugUnitTest/*.xml
+          path: |
+            project/app/build/test-results/testDebugUnitTest/*.xml
+            nesland-island-kit/**/build/test-results/testDebugUnitTest/*.xml
           retention-days: 7
           if-no-files-found: warn
 

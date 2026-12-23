@@ -37,9 +37,21 @@ internal fun BuilderDialogs(
 
     when (dialog) {
         "feedback" -> BuilderFeedbackDialog(
-            feedback, builderState, connectionHelp = !supportsCurrentItem && !IslandBridge.connected,
+            feedback,
+            unsupportedFields = builderState.unsupported,
+            hasRejectedSource = builderState.rejectedSource != null,
+            connectionHelp = !supportsCurrentItem && !IslandBridge.connected,
             integrationHelp = !allowOpen && builderState.requestsAppOpening(configuration),
-            onCorrectJson = { dialog = "import" }, close = { dialog = "" },
+            onCorrectJson = { dialog = "import" },
+            onAcknowledgeUnknown = builderState::acknowledgeUnknown,
+            testResultHelp = {
+                (builderState as? TaskerBuilderState)?.let { state ->
+                    state.testCommand?.let { command -> state.commandResult?.let { CommandResultHelp(command, it) } }
+                }
+            },
+            connectionHelpContent = { EssentialsButton() },
+            integrationHelpContent = { IntegrationButton() },
+            close = { dialog = "" },
         )
         "library" -> LibraryDialog(builderState) { dialog = "" }
         "import" -> JsonDialog(builderState) { builderState.editingJson = null; dialog = "" }

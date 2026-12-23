@@ -30,6 +30,7 @@ import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
 import pl.nes0x.taskerislandintegration.host.surfaceKey
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.surface.SurfaceBody
+import pl.nes0x.islandkit.cards.ui.preview.IslandPreviewRenderer
 
 @Composable
 internal fun PreviewBitmap(bitmap: android.graphics.Bitmap?, tone: String?, size: Dp = 24.dp, capsuleInk: Color? = null) {
@@ -53,6 +54,7 @@ internal fun ComponentPreview(
     onCompactGesture: ((PreviewCompactTarget, Gesture) -> Unit)? = null,
     capsulePreview: Boolean = false,
     onPreviewAction: ((gesture: String, actions: String, identifier: String, value: String) -> Unit)? = null,
+    surfaceRenderer: IslandPreviewRenderer? = null,
 ) {
     if (mode == "action") return
     val previewAction = onPreviewAction.takeUnless { compact }
@@ -77,7 +79,11 @@ internal fun ComponentPreview(
                 }
             }
             if (includeSurface && (mode != "brief" || previewAction == null) && BuilderRules(mode, configuration).surface) {
-                SurfaceBody(configuration.surfaceKey(mode), mode, configuration, IslandBridge.previewHostInfo) { _, _, _, _ -> }
+                if (surfaceRenderer == null) {
+                    SurfaceBody(configuration.surfaceKey(mode), mode, configuration, IslandBridge.previewHostInfo) { _, _, _, _ -> }
+                } else {
+                    surfaceRenderer.Surface(configuration.surfaceKey(mode), mode, configuration, null)
+                }
             }
         }
     }

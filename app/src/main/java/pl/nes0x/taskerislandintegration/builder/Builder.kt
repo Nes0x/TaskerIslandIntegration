@@ -30,12 +30,14 @@ import pl.nes0x.islandkit.cards.configuration.dynamic
 import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
 import pl.nes0x.taskerislandintegration.host.extendedFields
 import pl.nes0x.taskerislandintegration.host.forExport
+import pl.nes0x.taskerislandintegration.host.Delivery
 import pl.nes0x.taskerislandintegration.island.CommandResult
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.island.IslandCommand
 import pl.nes0x.taskerislandintegration.design.DockedNavigationSurface
 import pl.nes0x.taskerislandintegration.design.appPageMotion
 import pl.nes0x.taskerislandintegration.host.instructions
+import pl.nes0x.taskerislandintegration.builder.preview.TaskerIslandPreviewRenderer
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -110,7 +112,15 @@ fun BuilderScreen(
     }
 
     fun finishTest(command: IslandCommand, result: CommandResult?) {
-        builderState.reportTest(context, command, result)
+        (builderState as? TaskerBuilderState)?.apply {
+            testCommand = command.takeIf { result != null }
+            commandResult = result
+        }
+        builderState.reportTest(
+            context,
+            result?.reviewMessages(context),
+            result?.let { it.deliveryCode() != "sent" || it.followUp?.delivery?.let { delivery -> delivery != Delivery.SENT } == true } ?: true,
+        )
         reviewing = false
     }
 
@@ -231,7 +241,7 @@ fun BuilderScreen(
             val detailsMaxHeight = (maxHeight * 0.36f).coerceIn(0.dp, 240.dp)
             Column(Modifier.fillMaxSize()) {
                 BuilderNavigation(
-                    builderState, rules, feedback, steps, detailsMaxHeight, canExport,
+                    builderState, rules, feedback, TaskerIslandPreviewRenderer, steps, detailsMaxHeight, canExport,
                     previewExpanded, onExpand = { previewExpanded = it },
                     highlightEnabled = dialog.isEmpty() && !reviewing,
                     onReview = { reviewing = true }, onStep = ::goTo,
@@ -248,7 +258,7 @@ fun BuilderScreen(
                 ) {
                     when (builderState.step) {
                         0 -> BuilderBasics(
-                            builderState, rules,
+                            builderState, rules, TaskerIslandPreviewRenderer,
                             onSelect = { dialog = it },
                             onChangeMode = { mode ->
                                 if (builderState.draft().isEmpty()) {
@@ -257,7 +267,13 @@ fun BuilderScreen(
                                 } else dialog = "mode/$mode"
                             },
                         )
-                        1 -> BuilderOptions(builderState, rules, activeOption, activeSubgroup, onFocus = ::focusOptions)
+                        1 -> BuilderOptions(
+                            builderState, rules, activeOption, activeSubgroup,
+                            supportsExtended = IslandBridge.essentials.extended,
+                            extendedFields = extendedFields,
+                            previewRenderer = TaskerIslandPreviewRenderer,
+                            onFocus = ::focusOptions,
+                        )
                         2 -> BuilderExport(
                             builderState, rules, IslandBridge.essentials.description(context), canExport,
                             onJsonCopy = { copy(extra = false) },

@@ -19,6 +19,8 @@ if os.environ.get("ISLAND_KIT_REQUIRE_PIN") == "1":
 root_build = (KIT / "build.gradle.kts").read_text()
 if 'val kitGroup = "pl.nes0x.islandkit"' not in root_build:
     raise SystemExit("Island Kit Maven group is not pl.nes0x.islandkit")
-if not all((KIT / module).is_dir() for module in ("island-sdk", "island-sdk-compose", "island-cards-core")):
+if not all((KIT / module).is_dir() for module in (
+    "island-sdk", "island-sdk-compose", "island-cards-core", "island-cards-ui", "island-tasker-plugin",
+)):
     raise SystemExit("Island Kit modules are incomplete")
 print(f"Island Kit checkout {actual} verified at {KIT} (CI pin: {pin})")

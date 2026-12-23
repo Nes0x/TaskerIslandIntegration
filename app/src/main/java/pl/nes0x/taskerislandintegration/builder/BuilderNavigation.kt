@@ -36,6 +36,7 @@ import pl.nes0x.taskerislandintegration.design.FloatingNavigationMaxWidth
 import pl.nes0x.taskerislandintegration.design.FloatingNavigationSurface
 import pl.nes0x.taskerislandintegration.design.appExpansionMotion
 import pl.nes0x.taskerislandintegration.design.appTabSelection
+import pl.nes0x.islandkit.cards.ui.preview.IslandPreviewRenderer
 
 private val builderSteps = listOf(R.string.inline_basics_779f6fda, R.string.inline_options_783f05fb, R.string.inline_export_b1c93ae4)
 private val builderNavigationShape = RoundedCornerShape(24.dp)
@@ -45,6 +46,7 @@ internal fun BuilderNavigation(
     builderState: BuilderState,
     rules: BuilderRules,
     feedback: BuilderFeedback,
+    previewRenderer: IslandPreviewRenderer,
     steps: List<Int>,
     detailsMaxHeight: Dp,
     canExport: Boolean,
@@ -93,6 +95,7 @@ internal fun BuilderNavigation(
                     ) {
                         if (hasPreview) {
                             BuilderPreviewRow(builderState.mode, configuration, previewExpanded, capsulePreview,
+                                previewRenderer = previewRenderer,
                                 onToggle = { onExpand(!previewExpanded) }, modifier = Modifier.weight(1f))
                         } else {
                             ReviewBeforeAddingButton(enabled = canExport, modifier = Modifier.weight(1f)) { onReview() }
@@ -108,6 +111,7 @@ internal fun BuilderNavigation(
                                     capsulePreview = it
                                     IslandStore.setPreviewCapsules(context, it)
                                 },
+                                previewRenderer = previewRenderer,
                             ) { onReview() }
                         }
                     }

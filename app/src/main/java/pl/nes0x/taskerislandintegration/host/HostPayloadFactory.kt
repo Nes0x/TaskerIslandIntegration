@@ -8,6 +8,7 @@ import com.sameerasw.island.sdk.*
 import pl.nes0x.islandkit.cards.configuration.Gesture
 import pl.nes0x.islandkit.cards.configuration.Gestures
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.ui.decodeEmbeddedImage
 import pl.nes0x.islandkit.cards.model.BriefCard
 import pl.nes0x.islandkit.cards.model.EntryIcon
 import pl.nes0x.islandkit.cards.model.IslandOption

@@ -26,14 +26,12 @@ import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.booleanValue
 import pl.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
+import pl.nes0x.islandkit.cards.ui.preview.IslandPreviewTarget
 
 private val previewCapsuleMinWidth = 48.dp
 private val previewCapsuleGap = 6.dp
 
-internal enum class PreviewCompactTarget(val label: Int) {
-    PILL(R.string.preview_interaction_pill),
-    LINE(R.string.preview_interaction_line),
-}
+internal typealias PreviewCompactTarget = IslandPreviewTarget
 
 @Composable
 internal fun ItemPreview(
@@ -99,7 +97,7 @@ private fun PreviewCapsule(
     content: @Composable () -> Unit,
 ) {
     val interaction = if (onGesture != null) {
-        val label = stringResource(target.label)
+        val label = stringResource(target.labelResource)
         Modifier.clip(CircleShape).semantics { contentDescription = label }.combinedClickable(
             role = Role.Button,
             onClickLabel = stringResource(R.string.preview_interaction_tap),
