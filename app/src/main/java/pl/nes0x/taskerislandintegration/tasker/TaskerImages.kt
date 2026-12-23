@@ -1,14 +1,14 @@
 package pl.nes0x.taskerislandintegration.tasker
 
-import me.nes0x.islandkit.cards.configuration.CheckedImages
-import me.nes0x.islandkit.cards.configuration.ConfigurationJson
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.checkEmbeddedImages
-import me.nes0x.islandkit.cards.configuration.embeddedImageFields
-import me.nes0x.islandkit.cards.configuration.exceedsEmbeddedImageLimit
-import me.nes0x.islandkit.cards.configuration.imageContainers
-import me.nes0x.islandkit.cards.configuration.parseConfiguration
-import me.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.CheckedImages
+import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.checkEmbeddedImages
+import pl.nes0x.islandkit.cards.configuration.embeddedImageFields
+import pl.nes0x.islandkit.cards.configuration.exceedsEmbeddedImageLimit
+import pl.nes0x.islandkit.cards.configuration.imageContainers
+import pl.nes0x.islandkit.cards.configuration.parseConfiguration
+import pl.nes0x.islandkit.cards.configuration.stringValue
 
 internal fun checkTaskerEditorImages(block: TaskerBlock, configuration: IslandConfiguration): CheckedImages {
     if (block == TaskerBlock.IslandAction) return checkEmbeddedImages(configuration)

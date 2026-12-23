@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration.host
+package pl.nes0x.taskerislandintegration.app
 
 import android.view.MotionEvent
 import androidx.compose.runtime.Composable

@@ -31,11 +31,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
 import pl.nes0x.taskerislandintegration.R
-import me.nes0x.islandkit.cards.configuration.dynamic
-import me.nes0x.islandkit.cards.configuration.exceedsEmbeddedImageLimit
-import pl.nes0x.taskerislandintegration.surface.decodeEmbeddedImage
-import pl.nes0x.taskerislandintegration.ui.IslandInputShape
-import pl.nes0x.taskerislandintegration.ui.tryOpen
+import pl.nes0x.islandkit.cards.configuration.dynamic
+import pl.nes0x.islandkit.cards.configuration.exceedsEmbeddedImageLimit
+import pl.nes0x.taskerislandintegration.host.decodeEmbeddedImage
+import pl.nes0x.taskerislandintegration.design.IslandInputShape
 
 private enum class ImageSource(val label: Int) {
     FILE(R.string.image_source_file),

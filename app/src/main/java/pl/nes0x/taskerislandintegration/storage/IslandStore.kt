@@ -6,12 +6,12 @@ import androidx.core.content.edit
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import java.security.SecureRandom
-import me.nes0x.islandkit.cards.configuration.ConfigurationJson
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.ui.AppPalette
-import pl.nes0x.taskerislandintegration.ui.AppTheme
-import pl.nes0x.taskerislandintegration.ui.colorHex
-import pl.nes0x.taskerislandintegration.ui.pickerHexColor
+import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.taskerislandintegration.design.AppPalette
+import pl.nes0x.taskerislandintegration.design.AppTheme
+import pl.nes0x.taskerislandintegration.design.colorHex
+import pl.nes0x.taskerislandintegration.design.pickerHexColor
 
 /** Zapis konfiguracji i wpisów Wyspy. */
 object IslandStore {

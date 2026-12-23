@@ -4,7 +4,7 @@
 
 - Check `git status -sb`, remotes and recent history against `origin/main`. Use a focused branch targeting `main` and preserve local edits.
 - Read the relevant [test map](docs/DEVELOPMENT_GUIDE.md#code-and-tests) and [Tasker contract](DOCS.md).
-- Keep the package ID, Tasker blocks, saved profiles and JSON compatible. Keep host changes separate and follow the [SDK update guide](docs/DEVELOPMENT_GUIDE.md#sdk-updates). Never commit private profiles or tokens.
+- Keep the package ID, Tasker blocks, saved profiles and JSON compatible. Keep host changes separate and follow the [Island Kit update guide](docs/DEVELOPMENT_GUIDE.md#island-kit-updates). Never commit private profiles or tokens.
 
 ## Architecture
 
@@ -18,6 +18,14 @@
 - Keep command execution, expiry transitions and Binder lifetime separate. Scope delayed operations to the active connection and original entry identity. Prefer a small state object or a strategy when behavior varies. Keep simple exhaustive decisions local and introduce an interface only for real alternatives.
 - Cover each new field across import, validation, preview, publication and round trips. Test old profiles, unavailable capabilities, cancellation and signature-dependent behavior. Follow the [test map](docs/DEVELOPMENT_GUIDE.md#code-and-tests).
 
+## Phase 2B boundaries
+
+- Keep reusable visual components in `design`; it must not depend on feature packages.
+- Keep `Delivery`, `Dispatch` and Binder session ownership in `host`. `host` and `island` must not depend on `tasker` or UI packages.
+- Keep the `IslandEvents` seam and pending-event correlation in `events`; install the Tasker adapter from the app entry point.
+- Keep reusable builder behavior in `builder`; Tasker-specific profile/export screens are injected through composable callbacks, never imported from `tasker` by `builder`.
+- Keep Android application entry points in `app`; preserve the fully qualified Tasker and host component wrappers in `Components.kt` exactly.
+
 ## UI and documentation
 
 - Keep editor state in `builder`, explanations in `builder.feedback` and local interactions in `builder.preview`. Share `surface` rendering with the provider. Preview actions must stay local until the user confirms a test.
@@ -28,7 +36,8 @@
 
 ## Verification
 
-- Run `bash scripts/verify.sh static` and check new links. Docs-only work needs no Gradle. For code, run the relevant tests; see [Codex setup](docs/CODEX_ENVIRONMENT.md) before invoking Gradle in Codex.
+- Do not run builds, tests, or an emulator after individual changes or subtasks. Run the complete applicable test suites and Debug Build only after the whole phase is complete.
+- If final verification fails, fix the issue and rerun only the necessary checks. Use Gradle Daemon, build cache and incremental compilation; avoid clean builds. Run Release Build only before an application release. Deviations require explicit owner approval.
 - Check CI for the exact PR head before merging. Distinguish local checks, CI, and device results.
 
 ## Pull request handoff
@@ -44,5 +53,6 @@
 
 ## Island Kit
 
-- Shared SDK, SDK Compose and card core (configuration, configuration.validation, island.model) come from the sibling repository ../nesland-island-kit via includeBuild, as me.nes0x.islandkit:*:0.1.0-alpha.1. This repository no longer builds against ../essentials.
-- Do not re-add local copies of those packages. Change shared code in the kit and keep the wire contract (com.sameerasw.island.*, AIDL, pplicationId, Tasker components) unchanged.
+- Shared SDK, SDK Compose and card core (configuration, configuration.validation, island.model) come from the sibling repository ../nesland-island-kit via includeBuild, as pl.nes0x.islandkit:*:0.1.0-alpha.1. This repository no longer builds against ../essentials.
+- The local Island Kit repository has no remote and no artifacts have been published. CI definitions pin the intended repository but cannot run until the owner creates or authorizes that remote; never create a remote or publish artifacts independently.
+- Do not re-add local copies of those packages. Change shared code in the kit and keep the wire contract (`com.sameerasw.island.*`, AIDL), `applicationId`, and Tasker component names unchanged.

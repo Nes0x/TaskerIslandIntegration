@@ -13,7 +13,7 @@ import java.net.URI
 import java.net.URL
 import java.nio.ByteBuffer
 import javax.net.ssl.HttpsURLConnection
-import me.nes0x.islandkit.cards.configuration.MAX_EMBEDDED_IMAGE_CHARS
+import pl.nes0x.islandkit.cards.configuration.MAX_EMBEDDED_IMAGE_CHARS
 
 private const val MAX_FILE_IMAGE_BYTES = 24 * 1024 * 1024
 private const val MAX_WEB_IMAGE_BYTES = 8 * 1024 * 1024

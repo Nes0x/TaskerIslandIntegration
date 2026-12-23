@@ -22,9 +22,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.ui.FieldTitle
-import pl.nes0x.taskerislandintegration.ui.SwitchRow
-import pl.nes0x.taskerislandintegration.ui.appExpansionMotion
+import pl.nes0x.taskerislandintegration.design.FieldTitle
+import pl.nes0x.taskerislandintegration.design.SwitchRow
+import pl.nes0x.taskerislandintegration.design.appExpansionMotion
 
 @Composable
 internal fun UpdatePanel() {

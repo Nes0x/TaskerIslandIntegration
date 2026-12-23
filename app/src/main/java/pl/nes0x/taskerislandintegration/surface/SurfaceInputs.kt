@@ -12,9 +12,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import me.nes0x.islandkit.cards.configuration.SurfaceButton
+import pl.nes0x.islandkit.cards.configuration.SurfaceButton
 import pl.nes0x.taskerislandintegration.island.IslandBridge
-import me.nes0x.islandkit.cards.model.SurfaceControls
+import pl.nes0x.islandkit.cards.model.SurfaceControls
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

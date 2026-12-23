@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration.ui
+package pl.nes0x.taskerislandintegration.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -29,14 +29,23 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.builder.BuilderScreen
+import pl.nes0x.taskerislandintegration.appearance.IslandTheme
 import pl.nes0x.taskerislandintegration.builder.BuilderState
 import pl.nes0x.taskerislandintegration.builder.BuilderViewModel
+import pl.nes0x.taskerislandintegration.builder.OPEN_INTEGRATION
+import pl.nes0x.taskerislandintegration.builder.CommandDialog
 import pl.nes0x.taskerislandintegration.builder.builderStepSwipe
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.storage.IslandStore
-import pl.nes0x.taskerislandintegration.storage.restore
-import pl.nes0x.taskerislandintegration.storage.snapshot
+import pl.nes0x.taskerislandintegration.builder.restore
+import pl.nes0x.taskerislandintegration.builder.snapshot
+import pl.nes0x.taskerislandintegration.design.AppPalette
+import pl.nes0x.taskerislandintegration.design.AppTheme
+import pl.nes0x.taskerislandintegration.design.DockedNavigationSurface
+import pl.nes0x.taskerislandintegration.design.appPageMotion
+import pl.nes0x.taskerislandintegration.design.appTabSelection
+import pl.nes0x.taskerislandintegration.ui.IslandScreen
+import pl.nes0x.taskerislandintegration.ui.WhatsNewOnUpdate
 import pl.nes0x.taskerislandintegration.ui.settings.SettingsScreen
 import pl.nes0x.taskerislandintegration.ui.settings.settingsSections
 
@@ -123,7 +132,7 @@ private fun ApplicationScreen(
         Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).appPageMotion(tab)) {
             when (tab) {
                 0 -> IslandScreen(onCreate = { tab = 1 })
-                1 -> BuilderScreen(builder, onBoundary = { tab = it })
+                1 -> TaskerBuilderScreen(builder, onBoundary = { tab = it })
                 2 -> SettingsScreen(sectionState, theme, palette, customColor, reduceMotion, onReduceMotionChange,
                     onThemeChange, onPaletteChange, onCustomColorChange)
             }

@@ -15,7 +15,7 @@ SPEC.loader.exec_module(scope)
 
 
 class ScopeTest(unittest.TestCase):
-    def test_draft_defers_android_and_compatibility_until_ready(self):
+    def test_draft_defers_android_until_ready(self):
         with TemporaryDirectory() as folder:
             event = Path(folder) / "event.json"
             output = Path(folder) / "output"
@@ -32,8 +32,7 @@ class ScopeTest(unittest.TestCase):
                     with patch.dict(os.environ, GITHUB_EVENT_PATH=str(event), GITHUB_OUTPUT=str(output)), \
                             patch.object(scope.subprocess, "check_output", return_value=b"app/build.gradle.kts\0"):
                         scope.main()
-                    self.assertEqual(output.read_text().splitlines(),
-                                     [f"android={expected}", f"compatibility={expected}"])
+                    self.assertEqual(output.read_text().splitlines(), [f"android={expected}"])
 
     def test_root_glob_does_not_match_nested_project(self):
         self.assertTrue(scope.matches("build.gradle.kts", ["*.gradle.kts"]))
@@ -41,8 +40,8 @@ class ScopeTest(unittest.TestCase):
 
     def test_nested_android_file(self):
         self.assertTrue(scope.matches("app/src/main/java/Pill.kt", ["app/**"]))
-        self.assertTrue(scope.matches("island-sdk-model/src/Model.kt", ["island-sdk*/**"]))
-        self.assertFalse(scope.matches("docs/usage.md", ["app/**", "island-sdk*/**"]))
+        self.assertTrue(scope.matches("config/island-kit.toml", scope.ANDROID_PATHS))
+        self.assertFalse(scope.matches("docs/usage.md", scope.ANDROID_PATHS))
 
     def test_later_negative_pattern(self):
         self.assertFalse(scope.matches("app/src/main/assets/licenses/info.txt",

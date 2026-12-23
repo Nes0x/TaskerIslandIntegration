@@ -30,12 +30,12 @@ import pl.nes0x.taskerislandintegration.builder.feedback.BuilderFeedbackButton
 import pl.nes0x.taskerislandintegration.builder.feedback.BuilderFeedbackHighlight
 import pl.nes0x.taskerislandintegration.builder.preview.BuilderPreviewDetails
 import pl.nes0x.taskerislandintegration.builder.preview.BuilderPreviewRow
-import me.nes0x.islandkit.cards.configuration.validation.BuilderRules
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
 import pl.nes0x.taskerislandintegration.storage.IslandStore
-import pl.nes0x.taskerislandintegration.ui.FloatingNavigationMaxWidth
-import pl.nes0x.taskerislandintegration.ui.FloatingNavigationSurface
-import pl.nes0x.taskerislandintegration.ui.appExpansionMotion
-import pl.nes0x.taskerislandintegration.ui.appTabSelection
+import pl.nes0x.taskerislandintegration.design.FloatingNavigationMaxWidth
+import pl.nes0x.taskerislandintegration.design.FloatingNavigationSurface
+import pl.nes0x.taskerislandintegration.design.appExpansionMotion
+import pl.nes0x.taskerislandintegration.design.appTabSelection
 
 private val builderSteps = listOf(R.string.inline_basics_779f6fda, R.string.inline_options_783f05fb, R.string.inline_export_b1c93ae4)
 private val builderNavigationShape = RoundedCornerShape(24.dp)

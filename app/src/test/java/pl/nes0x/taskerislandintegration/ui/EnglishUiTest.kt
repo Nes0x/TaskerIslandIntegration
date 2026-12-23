@@ -17,8 +17,10 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.design.AppPalette
+import pl.nes0x.taskerislandintegration.design.AppTheme
 import pl.nes0x.taskerislandintegration.island.IslandBridge
-import me.nes0x.islandkit.cards.model.Pill
+import pl.nes0x.islandkit.cards.model.Pill
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 import pl.nes0x.taskerislandintergration.MainActivity
 

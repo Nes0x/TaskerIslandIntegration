@@ -2,11 +2,11 @@ package pl.nes0x.taskerislandintegration.builder.preview
 
 import org.json.JSONArray
 import org.json.JSONException
-import me.nes0x.islandkit.cards.configuration.ConfigurationJson
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.stringValue
-import me.nes0x.islandkit.cards.configuration.dynamic
-import me.nes0x.islandkit.cards.configuration.taskerVariable
+import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.dynamic
+import pl.nes0x.islandkit.cards.configuration.taskerVariable
 
 private val previewLists = setOf("compact_cells", "exp_pages", "exp_rows", "exp_buttons")
 private val previewTextFields = setOf(

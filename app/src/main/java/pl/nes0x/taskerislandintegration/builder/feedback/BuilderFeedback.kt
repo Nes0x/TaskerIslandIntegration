@@ -33,12 +33,12 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.delay
 import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.builder.CommandResultHelp
+import pl.nes0x.taskerislandintegration.builder.EssentialsButton
+import pl.nes0x.taskerislandintegration.builder.IntegrationButton
 import pl.nes0x.taskerislandintegration.builder.BuilderState
-import pl.nes0x.taskerislandintegration.tasker.PluginIcon
-import pl.nes0x.taskerislandintegration.ui.CommandResultHelp
-import pl.nes0x.taskerislandintegration.ui.EssentialsButton
-import pl.nes0x.taskerislandintegration.ui.IntegrationButton
-import pl.nes0x.taskerislandintegration.ui.LocalAppMotionEnabled
+import pl.nes0x.taskerislandintegration.design.DesignIcon
+import pl.nes0x.taskerislandintegration.design.LocalAppMotionEnabled
 
 @Composable
 internal fun BuilderFeedbackButton(feedback: BuilderFeedback, onFeedback: () -> Unit) {
@@ -75,7 +75,7 @@ internal fun BuilderFeedbackButton(feedback: BuilderFeedback, onFeedback: () -> 
                 Text(feedback.count.toString())
             }
         }) {
-            PluginIcon(symbol, Modifier.size(21.dp), tint = if (feedback.count > 0) highlight else MaterialTheme.colorScheme.onSurfaceVariant)
+            DesignIcon(symbol, Modifier.size(21.dp), tint = if (feedback.count > 0) highlight else MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -114,7 +114,7 @@ internal fun BuilderFeedbackHighlight(feedback: BuilderFeedback, enabled: Boolea
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            PluginIcon(if (current.attention) "warning" else "installed", Modifier.size(18.dp), tint = LocalContentColor.current)
+            DesignIcon(if (current.attention) "warning" else "installed", Modifier.size(18.dp), tint = LocalContentColor.current)
             Text(current.text, Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.bodySmall)
             Text(stringResource(R.string.builder_feedback_title), style = MaterialTheme.typography.labelMedium)
@@ -229,7 +229,7 @@ private fun FeedbackGroup(title: Int, icon: String, blocking: Boolean = false, c
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             val tint = if (blocking) colors.error else colors.primary
-            PluginIcon(icon, Modifier.size(18.dp), tint = tint)
+            DesignIcon(icon, Modifier.size(18.dp), tint = tint)
             Text(stringResource(title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium, color = tint)
         }
         content()

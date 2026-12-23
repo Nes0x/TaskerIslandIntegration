@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration.builder
+package pl.nes0x.taskerislandintegration.tasker
 
 import android.content.ActivityNotFoundException
 import android.content.ContentResolver
@@ -20,11 +20,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.builder.TemplateCaption
+import pl.nes0x.taskerislandintegration.builder.TemplateRow
+import pl.nes0x.taskerislandintegration.builder.tryOpen
+import pl.nes0x.taskerislandintegration.design.ExpandablePanel
 import pl.nes0x.taskerislandintegration.storage.IslandStore
-import pl.nes0x.taskerislandintegration.tasker.TASKER_PACKAGE
-import pl.nes0x.taskerislandintegration.tasker.TaskerProfile
-import pl.nes0x.taskerislandintegration.tasker.document
-import pl.nes0x.taskerislandintegration.ui.tryOpen
 
 internal class CreateLocalTaskerProfile : ActivityResultContracts.CreateDocument("text/xml") {
     override fun createIntent(context: Context, input: String): Intent =

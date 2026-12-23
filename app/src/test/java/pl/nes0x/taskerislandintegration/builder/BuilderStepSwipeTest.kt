@@ -15,7 +15,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import me.nes0x.islandkit.cards.model.Pill
+import pl.nes0x.islandkit.cards.model.Pill
 import pl.nes0x.taskerislandintergration.EditIslandAction
 
 class BuilderSwipeTargetTest {

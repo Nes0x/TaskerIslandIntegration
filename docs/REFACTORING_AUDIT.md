@@ -1,6 +1,6 @@
 # Tasker Island Integration 1.6.0 refactoring audit
 
-The baseline is `origin/main` at `5ee2e52` with the [pinned Essentials SDK](../config/essentials-sdk.toml). The review covered Android entry points, Tasker bundles and events, editor state, JSON interchange, local storage, validation, rendering, publication, expiry and delayed host calls.
+Historical baseline: `origin/main` at `5ee2e52` before the local Island Kit migration. The review covered Android entry points, Tasker bundles and events, editor state, JSON interchange, local storage, validation, rendering, publication, expiry and delayed host calls. Current Island Kit pinning is documented in [config/island-kit.toml](../config/island-kit.toml).
 
 ## Findings and regression coverage
 

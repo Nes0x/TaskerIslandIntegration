@@ -22,30 +22,30 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sameerasw.island.sdk.HostGrantStore
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.builder.BuilderIcon
-import pl.nes0x.taskerislandintegration.builder.ExpandablePanel
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.parseConfiguration
+import pl.nes0x.taskerislandintegration.design.BuilderIcon
+import pl.nes0x.taskerislandintegration.design.ExpandablePanel
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.parseConfiguration
 import pl.nes0x.taskerislandintegration.host.Publisher
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.storage.IslandStore
-import pl.nes0x.taskerislandintegration.tasker.PluginIcon
-import pl.nes0x.taskerislandintegration.ui.AppPalette
-import pl.nes0x.taskerislandintegration.ui.AppTheme
-import pl.nes0x.taskerislandintegration.ui.CommandDialog
-import pl.nes0x.taskerislandintegration.ui.Connection
-import pl.nes0x.taskerislandintegration.ui.CustomColorDialog
-import pl.nes0x.taskerislandintegration.ui.EssentialsButton
-import pl.nes0x.taskerislandintegration.ui.FieldTitle
-import pl.nes0x.taskerislandintegration.ui.IslandInputShape
-import pl.nes0x.taskerislandintegration.ui.SwitchRow
+import pl.nes0x.taskerislandintegration.design.DesignIcon
+import pl.nes0x.taskerislandintegration.builder.CommandDialog
+import pl.nes0x.taskerislandintegration.host.Connection
+import pl.nes0x.taskerislandintegration.builder.EssentialsButton
+import pl.nes0x.taskerislandintegration.design.AppPalette
+import pl.nes0x.taskerislandintegration.design.AppTheme
+import pl.nes0x.taskerislandintegration.design.CustomColorDialog
+import pl.nes0x.taskerislandintegration.design.FieldTitle
+import pl.nes0x.taskerislandintegration.design.IslandInputShape
+import pl.nes0x.taskerislandintegration.design.SwitchRow
 import pl.nes0x.taskerislandintegration.ui.WhatsNewAboutButton
-import pl.nes0x.taskerislandintegration.ui.appExpansionMotion
-import pl.nes0x.taskerislandintegration.ui.appPageMotion
-import pl.nes0x.taskerislandintegration.ui.colorHex
-import pl.nes0x.taskerislandintegration.ui.currentConnection
-import pl.nes0x.taskerislandintegration.ui.instructions
-import pl.nes0x.taskerislandintegration.ui.pickerHexColor
+import pl.nes0x.taskerislandintegration.design.appExpansionMotion
+import pl.nes0x.taskerislandintegration.design.appPageMotion
+import pl.nes0x.taskerislandintegration.design.colorHex
+import pl.nes0x.taskerislandintegration.builder.currentConnection
+import pl.nes0x.taskerislandintegration.host.instructions
+import pl.nes0x.taskerislandintegration.design.pickerHexColor
 import pl.nes0x.taskerislandintegration.updates.UpdatePanel
 
 internal data class SettingsSection(val id: String, val title: Int, val description: Int, val icon: String)
@@ -96,7 +96,7 @@ internal fun SettingsScreen(
                         ) {
                             if (icon == "appearance" || icon == "info") {
                                 BuilderIcon(icon, Modifier.size(22.dp))
-                            } else PluginIcon(icon, Modifier.size(22.dp))
+                            } else DesignIcon(icon, Modifier.size(22.dp))
                         }
                     },
                     trailingContent = { Text("›", Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.headlineSmall) },

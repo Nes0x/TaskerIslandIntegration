@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration.ui
+package pl.nes0x.taskerislandintegration.design
 
 import android.animation.ValueAnimator
 import androidx.compose.animation.animateContentSize

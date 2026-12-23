@@ -4,9 +4,9 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import pl.nes0x.taskerislandintegration.R
-import me.nes0x.islandkit.cards.configuration.MAX_REQUEST_CHARS
-import me.nes0x.islandkit.cards.configuration.MAX_REQUEST_FIELDS
-import me.nes0x.islandkit.cards.configuration.parseConfiguration
+import pl.nes0x.islandkit.cards.configuration.MAX_REQUEST_CHARS
+import pl.nes0x.islandkit.cards.configuration.MAX_REQUEST_FIELDS
+import pl.nes0x.islandkit.cards.configuration.parseConfiguration
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 

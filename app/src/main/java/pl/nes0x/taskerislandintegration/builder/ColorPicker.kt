@@ -16,11 +16,12 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import pl.nes0x.taskerislandintegration.R
-import me.nes0x.islandkit.cards.configuration.dynamic
+import pl.nes0x.islandkit.cards.configuration.dynamic
 import pl.nes0x.taskerislandintegration.surface.colorOf
-import pl.nes0x.taskerislandintegration.ui.CustomColorDialog
-import pl.nes0x.taskerislandintegration.ui.IslandInputShape
-import pl.nes0x.taskerislandintegration.ui.colorHex
+import pl.nes0x.taskerislandintegration.design.CustomColorDialog
+import pl.nes0x.taskerislandintegration.design.BuilderIcon
+import pl.nes0x.taskerislandintegration.design.IslandInputShape
+import pl.nes0x.taskerislandintegration.design.colorHex
 
 private val formColorSwatches = listOf(
     "#FFFFFF", "#E0E0E0", "#9E9E9E", "#455A64", "#212121", "#000000",

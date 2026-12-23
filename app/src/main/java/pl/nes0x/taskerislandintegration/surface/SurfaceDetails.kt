@@ -17,10 +17,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sameerasw.island.sdk.HostInfo
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.isMaterialIcon
-import me.nes0x.islandkit.cards.configuration.parseColorValue
-import me.nes0x.islandkit.cards.model.SurfaceContent
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.isMaterialIcon
+import pl.nes0x.islandkit.cards.configuration.parseColorValue
+import pl.nes0x.taskerislandintegration.host.decodeEmbeddedImage
+import pl.nes0x.islandkit.cards.model.SurfaceContent
 
 fun colorOf(colorText: String?): Color? = parseColorValue(colorText)?.let { Color(it) }
 

@@ -47,9 +47,9 @@ android {
 }
 
 dependencies {
-    implementation("me.nes0x.islandkit:island-sdk:0.1.0-alpha.1")
-    implementation("me.nes0x.islandkit:island-sdk-compose:0.1.0-alpha.1")
-    implementation("me.nes0x.islandkit:island-cards-core:0.1.0-alpha.1")
+    implementation("pl.nes0x.islandkit:island-sdk:0.1.0-alpha.1")
+    implementation("pl.nes0x.islandkit:island-sdk-compose:0.1.0-alpha.1")
+    implementation("pl.nes0x.islandkit:island-cards-core:0.1.0-alpha.1")
     implementation(libs.tasker.plugin)
     implementation(libs.gson)
     implementation(libs.kotlinx.coroutines.android)

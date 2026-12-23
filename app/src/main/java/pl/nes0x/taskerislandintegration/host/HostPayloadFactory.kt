@@ -5,17 +5,16 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import androidx.core.graphics.createBitmap
 import com.sameerasw.island.sdk.*
-import me.nes0x.islandkit.cards.configuration.Gesture
-import me.nes0x.islandkit.cards.configuration.Gestures
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.model.BriefCard
-import me.nes0x.islandkit.cards.model.EntryIcon
-import me.nes0x.islandkit.cards.model.IslandOption
-import me.nes0x.islandkit.cards.model.MediaAttachment
-import me.nes0x.islandkit.cards.model.Pill
-import me.nes0x.islandkit.cards.model.PillCell
-import me.nes0x.islandkit.cards.model.Tone
-import pl.nes0x.taskerislandintegration.surface.decodeEmbeddedImage
+import pl.nes0x.islandkit.cards.configuration.Gesture
+import pl.nes0x.islandkit.cards.configuration.Gestures
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.model.BriefCard
+import pl.nes0x.islandkit.cards.model.EntryIcon
+import pl.nes0x.islandkit.cards.model.IslandOption
+import pl.nes0x.islandkit.cards.model.MediaAttachment
+import pl.nes0x.islandkit.cards.model.Pill
+import pl.nes0x.islandkit.cards.model.PillCell
+import pl.nes0x.islandkit.cards.model.Tone
 
 /** SDK mapping shared by local previews and the Binder publisher. */
 object HostPayloadFactory {

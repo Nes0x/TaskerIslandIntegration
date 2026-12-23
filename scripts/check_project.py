@@ -6,7 +6,7 @@ import sys
 import tomllib
 import xml.etree.ElementTree as ET
 
-from sdk_revision import read_revision
+from island_kit_revision import read_revision
 
 root = Path(__file__).resolve().parents[1]
 main = root / "app/src/main"
@@ -38,13 +38,11 @@ for filename in ("README.md", "README.pl.md", "DOCS.md"):
         json.loads(example)
 pin = read_revision()
 workflow = (root / ".github/workflows/android-release.yml").read_text()
-if "ref: ${{ steps.sdk-pin.outputs.revision }}" not in workflow:
-    sys.exit("Release CI must check out the configured Essentials SDK")
+if "repository: Nes0x/nesland-island-kit" not in workflow or "ref: ${{ steps.kit-pin.outputs.revision }}" not in workflow:
+    sys.exit("Release CI must check out the configured Island Kit revision")
 
 licenses = main / "assets/licenses"
 notices = (licenses / "THIRD_PARTY_NOTICES.md").read_text()
-if f"essentials/tree/{pin}" not in notices:
-    sys.exit("Update the Essentials SDK link in third-party notices")
 versions = tomllib.loads((root / "gradle/libs.versions.toml").read_text())["versions"]
 if f"TaskerPluginLibrary {versions['taskerPlugin']} |" not in notices:
     sys.exit("Review third-party notices for the current TaskerPluginLibrary")
@@ -57,8 +55,6 @@ for identifier in (package + ".SendReceiver", namespace + ".SEND", namespace + "
 for legacy_action in (package + ".SEND", package + ".TAPPED"):
     if f"`{legacy_action}`" in reference:
         sys.exit(f"Obsolete Tasker action {legacy_action} in DOCS.md")
-if any(f"essentials/{route}/{pin}/" not in reference for route in ("blob", "tree")):
-    sys.exit("Update the Essentials SDK links in DOCS.md")
 
 for doc in [*root.glob("*.md"), *root.glob("docs/*.md"), *licenses.glob("*.md")]:
     for target in re.findall(r"\]\(([^)#]+)", doc.read_text()):
@@ -86,7 +82,7 @@ for folder, strings in resource_strings.items():
         template = strings[template_ref].replace(r'\"', '"')
         if not isinstance(json.loads(template), dict):
             sys.exit(f"Invalid builder template: {folder}/{template_ref}")
-print(f"Tasker contract, SDK revision, resources and {len(template_refs)} template variants OK")
+print(f"Tasker contract, Island Kit revision, resources and {len(template_refs)} template variants OK")
 
 plugin = sources / "tasker"
 blocks = (plugin / "PluginBlocks.kt").read_text()

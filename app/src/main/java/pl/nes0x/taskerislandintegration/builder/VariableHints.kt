@@ -4,9 +4,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import pl.nes0x.taskerislandintegration.R
-import me.nes0x.islandkit.cards.configuration.dynamic
-import me.nes0x.islandkit.cards.configuration.embeddedImageFields
-import me.nes0x.islandkit.cards.configuration.validation.BuilderField
+import pl.nes0x.islandkit.cards.configuration.dynamic
+import pl.nes0x.islandkit.cards.configuration.embeddedImageFields
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderField
 
 /** Use the options visible for this command. Blank means omission, not a Tasker value. */
 @Composable

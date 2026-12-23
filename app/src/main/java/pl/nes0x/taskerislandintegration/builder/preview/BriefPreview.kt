@@ -18,16 +18,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sameerasw.island.sdk.IslandCardShape
 import pl.nes0x.taskerislandintegration.R
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.briefTap
-import me.nes0x.islandkit.cards.configuration.hasBriefPage
-import me.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.briefTap
+import pl.nes0x.islandkit.cards.configuration.hasBriefPage
+import pl.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
 import pl.nes0x.taskerislandintegration.host.surfaceKey
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.surface.SurfaceBody
 import pl.nes0x.taskerislandintegration.surface.islandBackdrop
-import pl.nes0x.taskerislandintegration.ui.appPageMotion
+import pl.nes0x.taskerislandintegration.design.appPageMotion
 
 @Composable
 internal fun InteractiveBriefPreview(

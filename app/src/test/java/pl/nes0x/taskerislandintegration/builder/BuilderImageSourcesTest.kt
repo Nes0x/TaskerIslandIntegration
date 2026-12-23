@@ -10,8 +10,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import me.nes0x.islandkit.cards.configuration.exceedsEmbeddedImageLimit
-import pl.nes0x.taskerislandintegration.surface.decodeEmbeddedImage
+import pl.nes0x.islandkit.cards.configuration.exceedsEmbeddedImageLimit
+import pl.nes0x.taskerislandintegration.host.decodeEmbeddedImage
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])

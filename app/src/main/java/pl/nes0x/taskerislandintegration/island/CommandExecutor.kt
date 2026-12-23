@@ -1,12 +1,14 @@
 package pl.nes0x.taskerislandintegration.island
 
 import android.content.Context
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.booleanValue
-import me.nes0x.islandkit.cards.configuration.hasExpanded
-import me.nes0x.islandkit.cards.configuration.isDisabled
-import me.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.booleanValue
+import pl.nes0x.islandkit.cards.configuration.hasExpanded
+import pl.nes0x.islandkit.cards.configuration.isDisabled
+import pl.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.taskerislandintegration.host.HostSession
+import pl.nes0x.taskerislandintegration.host.Delivery
+import pl.nes0x.taskerislandintegration.host.Dispatch
 import pl.nes0x.taskerislandintegration.island.IslandCommand.Action
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 

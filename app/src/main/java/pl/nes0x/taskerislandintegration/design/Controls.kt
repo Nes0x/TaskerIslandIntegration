@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration.ui
+package pl.nes0x.taskerislandintegration.design
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState

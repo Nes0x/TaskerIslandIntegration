@@ -2,14 +2,15 @@ package pl.nes0x.taskerislandintegration.island
 
 import android.content.Context
 import pl.nes0x.taskerislandintegration.R
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.hasExpanded
-import me.nes0x.islandkit.cards.configuration.isDisabled
-import me.nes0x.islandkit.cards.configuration.stringValue
-import me.nes0x.islandkit.cards.configuration.targetKey
-import me.nes0x.islandkit.cards.configuration.validation.targetKind
-import me.nes0x.islandkit.cards.configuration.validation.validateInput
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.hasExpanded
+import pl.nes0x.islandkit.cards.configuration.isDisabled
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.targetKey
+import pl.nes0x.islandkit.cards.configuration.validation.targetKind
+import pl.nes0x.islandkit.cards.configuration.validation.validateInput
 import pl.nes0x.taskerislandintegration.host.surfaceKeyFor
+import pl.nes0x.taskerislandintegration.host.Delivery
 
 /** Boundary between Tasker's string extras and the operations executed by IslandBridge. */
 internal class IslandCommand private constructor(context: Context, val input: IslandConfiguration) {

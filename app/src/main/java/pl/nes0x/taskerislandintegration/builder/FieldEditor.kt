@@ -19,67 +19,18 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.builder.preview.BriefCardPreview
-import me.nes0x.islandkit.cards.configuration.dynamic
-import me.nes0x.islandkit.cards.configuration.fieldValueOrAlias
-import me.nes0x.islandkit.cards.configuration.normalizedChoice
-import me.nes0x.islandkit.cards.configuration.validation.ACTION_HELP
-import me.nes0x.islandkit.cards.configuration.validation.BuilderField
-import me.nes0x.islandkit.cards.configuration.validation.BuilderFieldType
-import me.nes0x.islandkit.cards.configuration.validation.BuilderRules
-import pl.nes0x.taskerislandintegration.ui.FieldTitle
-import pl.nes0x.taskerislandintegration.ui.HelpButton
-import pl.nes0x.taskerislandintegration.ui.IslandInputShape
-import pl.nes0x.taskerislandintegration.ui.appExpansionMotion
-
-@Composable
-internal fun ExpandablePanel(
-    title: String,
-    initiallyExpanded: Boolean = false,
-    icon: String? = null,
-    card: Boolean = false,
-    showDivider: Boolean = !card,
-    nested: Boolean = false,
-    animateNestedExpansion: Boolean = false,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    val context = LocalContext.current
-    var open by rememberSaveable { mutableStateOf(initiallyExpanded) }
-    val panelModifier = if (card) {
-        Modifier.clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainer)
-    } else Modifier
-    val inset = when {
-        card -> 14.dp
-        nested -> 8.dp
-        else -> 4.dp
-    }
-    // A nested panel inside an accordion inherits its resize; a focused page has no such parent.
-    val expansion = if (nested && !animateNestedExpansion) Modifier else Modifier.appExpansionMotion()
-    Column(Modifier.fillMaxWidth().then(panelModifier).then(expansion)) {
-        Row(
-            Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = if (open) context.getString(R.string.inline_collapse_46838b30) else context.getString(R.string.inline_expand_a5bc43ba)) { open = !open }
-                .semantics { stateDescription = if (open) context.getString(R.string.inline_expanded_aeea3495) else context.getString(R.string.inline_collapsed_3f545724) }.heightIn(min = 58.dp).padding(horizontal = inset, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (icon != null) {
-                val size = if (nested) 18.dp else 22.dp
-                BuilderSectionIcon(icon, Modifier.size(size))
-                Spacer(Modifier.width(if (nested) 10.dp else 12.dp))
-            }
-            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-            Text(if (open) "−" else "+", Modifier.clearAndSetSemantics {}, color = MaterialTheme.colorScheme.primary)
-        }
-        if (open) Column(
-            Modifier.padding(start = inset, end = inset, top = if (nested) 6.dp else 0.dp, bottom = if (nested) 20.dp else 16.dp),
-            verticalArrangement = Arrangement.spacedBy(if (card || nested) 18.dp else 12.dp),
-            content = content,
-        )
-        if (showDivider) {
-            if (nested) HorizontalDivider(Modifier.padding(horizontal = inset), color = MaterialTheme.colorScheme.outlineVariant)
-            else HorizontalDivider()
-        }
-    }
-}
-
+import pl.nes0x.taskerislandintegration.design.FieldTitle
+import pl.nes0x.taskerislandintegration.design.ExpandablePanel
+import pl.nes0x.taskerislandintegration.design.HelpButton
+import pl.nes0x.taskerislandintegration.design.IslandInputShape
+import pl.nes0x.taskerislandintegration.design.appExpansionMotion
+import pl.nes0x.islandkit.cards.configuration.dynamic
+import pl.nes0x.islandkit.cards.configuration.fieldValueOrAlias
+import pl.nes0x.islandkit.cards.configuration.normalizedChoice
+import pl.nes0x.islandkit.cards.configuration.validation.ACTION_HELP
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderField
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderFieldType
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun FieldEditor(

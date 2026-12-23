@@ -28,21 +28,21 @@ import androidx.compose.ui.unit.dp
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.builder.ReviewBeforeAddingButton
 import pl.nes0x.taskerislandintegration.builder.actionSummary
-import me.nes0x.islandkit.cards.configuration.Gesture
-import me.nes0x.islandkit.cards.configuration.Gestures
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.dynamic
-import me.nes0x.islandkit.cards.configuration.isDisabled
-import me.nes0x.islandkit.cards.configuration.validation.BuilderRules
+import pl.nes0x.islandkit.cards.configuration.Gesture
+import pl.nes0x.islandkit.cards.configuration.Gestures
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.dynamic
+import pl.nes0x.islandkit.cards.configuration.isDisabled
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
 import pl.nes0x.taskerislandintegration.host.surfaceKey
 import pl.nes0x.taskerislandintegration.island.IslandBridge
-import me.nes0x.islandkit.cards.model.Pill
+import pl.nes0x.islandkit.cards.model.Pill
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 import pl.nes0x.taskerislandintegration.surface.SurfaceBody
-import pl.nes0x.taskerislandintegration.tasker.IslandEventFilter
-import pl.nes0x.taskerislandintegration.ui.appExpansionMotion
-import pl.nes0x.taskerislandintegration.ui.appPageMotion
-import pl.nes0x.taskerislandintegration.ui.appTabSelection
+import pl.nes0x.taskerislandintegration.events.IslandEventFilter
+import pl.nes0x.taskerislandintegration.design.appExpansionMotion
+import pl.nes0x.taskerislandintegration.design.appPageMotion
+import pl.nes0x.taskerislandintegration.design.appTabSelection
 
 @Composable
 internal fun BuilderPreviewRow(

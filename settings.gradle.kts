@@ -18,5 +18,5 @@ dependencyResolutionManagement {
 rootProject.name = "TaskerIslandIntegration"
 include(":app")
 
-// Shared Island Kit from the sibling repository; substitutes me.nes0x.islandkit:* coordinates locally.
-includeBuild("../nesland-island-kit")
+// Shared Island Kit from the sibling repository; substitutes pl.nes0x.islandkit:* coordinates locally.
+includeBuild(providers.gradleProperty("islandKitDir").orElse("../nesland-island-kit").get())

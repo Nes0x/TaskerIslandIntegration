@@ -12,18 +12,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.builder.BuilderScreen
 import pl.nes0x.taskerislandintegration.builder.BuilderState
-import pl.nes0x.taskerislandintegration.builder.ExpandablePanel
 import pl.nes0x.taskerislandintegration.builder.variableSupport
-import me.nes0x.islandkit.cards.configuration.ITEM_KEY_LIMIT
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.dynamic
-import me.nes0x.islandkit.cards.configuration.validation.VIEW
-import me.nes0x.islandkit.cards.configuration.validation.modeLabelResource
+import pl.nes0x.taskerislandintegration.design.ExpandablePanel
+import pl.nes0x.taskerislandintegration.app.TaskerBuilderScreen
+import pl.nes0x.islandkit.cards.configuration.ITEM_KEY_LIMIT
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.dynamic
+import pl.nes0x.islandkit.cards.configuration.validation.VIEW
+import pl.nes0x.islandkit.cards.configuration.validation.modeLabelResource
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.island.IslandEntries
-import pl.nes0x.taskerislandintegration.tasker.IslandEventFilter
+import pl.nes0x.taskerislandintegration.events.IslandEventFilter
 import pl.nes0x.taskerislandintegration.tasker.IslandQueryType
 import pl.nes0x.taskerislandintegration.tasker.PluginIcon
 import pl.nes0x.taskerislandintegration.tasker.PluginProtocol
@@ -31,8 +31,8 @@ import pl.nes0x.taskerislandintegration.tasker.TaskerBlock
 import pl.nes0x.taskerislandintegration.tasker.TaskerBlockType
 import pl.nes0x.taskerislandintegration.tasker.blockIcon
 import pl.nes0x.taskerislandintegration.tasker.eventIcon
-import pl.nes0x.taskerislandintegration.ui.FieldTitle
-import pl.nes0x.taskerislandintegration.ui.IslandInputShape
+import pl.nes0x.taskerislandintegration.design.FieldTitle
+import pl.nes0x.taskerislandintegration.design.IslandInputShape
 
 @Composable
 internal fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandConfiguration) -> Unit) {
@@ -48,7 +48,7 @@ internal fun PluginForm(block: TaskerBlock, state: BuilderState, save: (IslandCo
     var graphical by state::graphicalJson
     var error by remember { mutableStateOf("") }
     if (graphical) {
-        BuilderScreen(state, onSave = { configuration ->
+        TaskerBuilderScreen(state, onSave = { configuration ->
             val result = mutableMapOf("json" to state.json(configuration).toString())
             configuration["token"]?.let { result["token"] = it }
             save(result)

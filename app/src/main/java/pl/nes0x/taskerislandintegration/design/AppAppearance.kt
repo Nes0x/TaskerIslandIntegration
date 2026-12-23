@@ -1,24 +1,13 @@
-package pl.nes0x.taskerislandintegration.ui
+package pl.nes0x.taskerislandintegration.design
 
-import android.app.Activity
 import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
-import androidx.core.view.WindowCompat
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.storage.IslandStore
 
 enum class AppTheme(@androidx.annotation.StringRes val label: Int) {
     SYSTEM(R.string.theme_system),
@@ -41,36 +30,6 @@ internal enum class AppPalette(
     CUSTOM(R.string.palette_custom, Color.Unspecified);
 
     val isAvailable: Boolean get() = this != SYSTEM || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-}
-
-// The app and Tasker plugin share their appearance; configured island colors remain independent.
-@Composable
-internal fun Activity.IslandTheme(
-    theme: AppTheme,
-    palette: AppPalette = IslandStore.palette(this),
-    customColor: String = IslandStore.customPaletteColor(this),
-    reduceMotion: Boolean = IslandStore.reduceMotion(this),
-    content: @Composable () -> Unit,
-) {
-    val dark = when (theme) {
-        AppTheme.SYSTEM -> isSystemInDarkTheme()
-        AppTheme.LIGHT -> false
-        AppTheme.DARK -> true
-    }
-    SideEffect {
-        WindowCompat.getInsetsController(window, window.decorView).apply {
-            isAppearanceLightStatusBars = !dark
-            isAppearanceLightNavigationBars = !dark
-        }
-    }
-    val colors = if (palette == AppPalette.SYSTEM && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        if (dark) dynamicDarkColorScheme(this) else dynamicLightColorScheme(this)
-    } else remember(palette, dark, customColor) {
-        appPaletteColors(palette, dark, pickerHexColor(customColor, allowAlpha = false))
-    }
-    CompositionLocalProvider(LocalAppMotionEnabled provides appMotionEnabled(reduceMotion)) {
-        MaterialTheme(colorScheme = colors, content = content)
-    }
 }
 
 private val forestDarkColors = darkColorScheme(

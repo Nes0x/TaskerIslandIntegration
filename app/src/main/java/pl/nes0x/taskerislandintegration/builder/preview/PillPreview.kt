@@ -21,10 +21,10 @@ import androidx.compose.ui.unit.dp
 import com.sameerasw.island.sdk.IslandItemPayload
 import com.sameerasw.island.sdk.IslandLinePayload
 import pl.nes0x.taskerislandintegration.R
-import me.nes0x.islandkit.cards.configuration.Gesture
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.booleanValue
-import me.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.Gesture
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.booleanValue
+import pl.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
 
 private val previewCapsuleMinWidth = 48.dp

@@ -1,10 +1,10 @@
-package pl.nes0x.taskerislandintegration.surface
+package pl.nes0x.taskerislandintegration.host
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.Base64
 import androidx.core.graphics.scale
-import me.nes0x.islandkit.cards.configuration.exceedsEmbeddedImageLimit
+import pl.nes0x.islandkit.cards.configuration.exceedsEmbeddedImageLimit
 
 internal fun decodeEmbeddedImage(encoded: String, maxSide: Int): Bitmap? {
     if (encoded.exceedsEmbeddedImageLimit() || encoded.isBlank()) return null

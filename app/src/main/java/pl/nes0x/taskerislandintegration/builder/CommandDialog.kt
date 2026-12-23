@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration.ui
+package pl.nes0x.taskerislandintegration.builder
 
 import android.content.Context
 import androidx.compose.foundation.layout.*
@@ -15,26 +15,25 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.builder.ExpandablePanel
-import pl.nes0x.taskerislandintegration.builder.commandDescription
-import pl.nes0x.taskerislandintegration.builder.configurationSummary
-import pl.nes0x.taskerislandintegration.builder.hasLineContent
 import pl.nes0x.taskerislandintegration.builder.preview.BuilderSamplePreview
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.booleanValue
-import me.nes0x.islandkit.cards.configuration.checkEmbeddedImages
-import me.nes0x.islandkit.cards.configuration.isDisabled
-import me.nes0x.islandkit.cards.configuration.stringValue
-import me.nes0x.islandkit.cards.configuration.validation.modeLabelResource
+import pl.nes0x.taskerislandintegration.design.DesignIcon
+import pl.nes0x.taskerislandintegration.design.ExpandablePanel
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.booleanValue
+import pl.nes0x.islandkit.cards.configuration.checkEmbeddedImages
+import pl.nes0x.islandkit.cards.configuration.isDisabled
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.validation.modeLabelResource
+import pl.nes0x.taskerislandintegration.host.Connection
+import pl.nes0x.taskerislandintegration.host.Delivery
+import pl.nes0x.taskerislandintegration.host.instructions
 import pl.nes0x.taskerislandintegration.island.CommandResult
-import pl.nes0x.taskerislandintegration.island.Delivery
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.island.IslandCommand
 import pl.nes0x.taskerislandintegration.island.IslandCommand.Action
 import pl.nes0x.taskerislandintegration.island.IslandEntries
 import pl.nes0x.taskerislandintegration.island.displayRequestIssue
 import pl.nes0x.taskerislandintegration.storage.IslandStore
-import pl.nes0x.taskerislandintegration.tasker.PluginIcon
 
 internal fun IslandCommand.impact(context: Context, now: Long, connected: Boolean = true, load: (String) -> List<IslandConfiguration>): String {
     val existing = load(target)
@@ -239,7 +238,7 @@ private fun ReviewResult(result: CommandResult) {
                     Delivery.PENDING -> "time"
                     else -> "query"
                 }
-                PluginIcon(statusIcon, Modifier.size(20.dp))
+                DesignIcon(statusIcon, Modifier.size(20.dp))
                 Text(messages.first(), style = MaterialTheme.typography.titleSmall)
             }
             messages.drop(1).forEach {

@@ -1,8 +1,8 @@
-package me.nes0x.islandkit.cards.model
+package pl.nes0x.islandkit.cards.model
 
 import org.junit.Assert.*
 import org.junit.Test
-import me.nes0x.islandkit.cards.configuration.Gesture
+import pl.nes0x.islandkit.cards.configuration.Gesture
 import pl.nes0x.taskerislandintegration.host.EssentialsHost
 import pl.nes0x.taskerislandintegration.host.Publisher
 

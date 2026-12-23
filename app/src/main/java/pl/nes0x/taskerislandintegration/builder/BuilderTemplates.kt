@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.tasker.TaskerProfile
 
 internal data class BuilderTemplate(
     @StringRes val title: Int,
@@ -56,9 +55,14 @@ internal val templateGroups = listOf(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun TemplateDialog(mode: String, onDismiss: () -> Unit, onLoad: (String, TaskerProfile?) -> Unit) {
+internal fun TemplateDialog(
+    mode: String,
+    onDismiss: () -> Unit,
+    onLoad: (String) -> Unit,
+    profileContent: (@Composable () -> Unit)? = null,
+) {
     var selected by rememberSaveable { mutableIntStateOf(if (mode == "brief") 1 else 0) }
-    val sections = templateGroups.map { it.title } + R.string.template_profiles
+    val sections = templateGroups.map { it.title } + (if (profileContent != null) listOf(R.string.template_profiles) else emptyList())
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
             Modifier.padding(horizontal = 16.dp).widthIn(max = 560.dp).fillMaxWidth().fillMaxHeight(0.76f),
@@ -87,14 +91,14 @@ internal fun TemplateDialog(mode: String, onDismiss: () -> Unit, onLoad: (String
                         Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        if (selected == templateGroups.size) {
-                            TaskerProfileList()
+                        if (profileContent != null && selected == templateGroups.size) {
+                            profileContent()
                         } else {
                             TemplateCaption(R.string.template_intro)
                             templateGroups[selected].templates.forEach { template ->
                                 val json = stringResource(template.json)
                                 TemplateRow(template.title, template.description, template.icon) {
-                                    onLoad(json, TaskerProfile.entries.firstOrNull { it.templateJson == template.json })
+                                    onLoad(json)
                                 }
                             }
                         }

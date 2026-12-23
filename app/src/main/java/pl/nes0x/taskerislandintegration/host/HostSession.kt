@@ -15,11 +15,7 @@ import com.sameerasw.island.sdk.IslandHostHandle
 import com.sameerasw.island.sdk.IslandPayload
 import kotlin.math.sqrt
 import pl.nes0x.taskerislandintegration.R
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.island.Delivery
-import pl.nes0x.taskerislandintegration.island.Dispatch
-import pl.nes0x.taskerislandintegration.tasker.PluginProtocol
-import pl.nes0x.taskerislandintegration.ui.Connection
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 
 /** Owns the current Binder connection and all requests tied to its lifetime. */
 internal class HostSession(
@@ -28,6 +24,7 @@ internal class HostSession(
     private val republish: (Context) -> Unit,
     private val note: (String) -> Unit,
     private val lastMessage: () -> String?,
+    private val statesChanged: (Context, Boolean) -> Unit,
 ) {
     /** A connection owns the requests and page that belong to this particular Binder lifetime. */
     private class Connection(val handle: IslandHostHandle, val context: Context, initial: HostInfo) {
@@ -39,7 +36,7 @@ internal class HostSession(
             pending.forEach { it.delivery = Delivery.CANCELLED }
             pending.clear()
             main.removeCallbacksAndMessages(handle)
-            HostLaunchActivityBase.cancelOpen()
+            OpenActivityRequest.cancel()
         }
     }
 
@@ -69,7 +66,7 @@ internal class HostSession(
                 connection = Connection(handle, context.applicationContext, hostInformation)
             }
             essentials = identify(context, hostInformation.hostPackage)
-            PluginProtocol.refreshStates(context, hostChanged = true)
+            statesChanged(context, true)
             note(context.getString(R.string.host_connected))
             republish(context.applicationContext)
         }
@@ -98,7 +95,7 @@ internal class HostSession(
         connection = null
         currentContext()?.let(::refreshHost)
         note(active.context.getString(R.string.host_disconnected))
-        currentContext()?.let { PluginProtocol.refreshStates(it, hostChanged = true) }
+        currentContext()?.let { statesChanged(it, true) }
     }
 
     fun revokeHost(context: Context, packageName: String) {
@@ -152,7 +149,7 @@ internal class HostSession(
         return sendToHost {
             // The activity runs on this same main thread. Arm it only after Binder accepts the request.
             openApp(surfaceKey)
-            HostLaunchActivityBase.allowNextOpen()
+            OpenActivityRequest.allowNext()
         }
     }
 

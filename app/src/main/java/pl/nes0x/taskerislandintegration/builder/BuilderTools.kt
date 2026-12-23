@@ -21,16 +21,16 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.builder.feedback.BuilderOperation
-import me.nes0x.islandkit.cards.configuration.ConfigurationJson
-import me.nes0x.islandkit.cards.configuration.parseConfiguration
-import me.nes0x.islandkit.cards.configuration.stringValue
-import me.nes0x.islandkit.cards.configuration.validation.ListValidator
-import me.nes0x.islandkit.cards.configuration.validation.MODES
-import me.nes0x.islandkit.cards.configuration.validation.modeLabelResource
+import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.configuration.parseConfiguration
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.validation.ListValidator
+import pl.nes0x.islandkit.cards.configuration.validation.MODES
+import pl.nes0x.islandkit.cards.configuration.validation.modeLabelResource
 import pl.nes0x.taskerislandintegration.island.IslandEntries
 import pl.nes0x.taskerislandintegration.storage.BuilderLibrary
 import pl.nes0x.taskerislandintegration.storage.IslandStore
-import pl.nes0x.taskerislandintegration.ui.IslandInputShape
+import pl.nes0x.taskerislandintegration.design.IslandInputShape
 
 internal fun Reader.readDocument(context: Context): String = buildString {
     val buffer = CharArray(DEFAULT_BUFFER_SIZE)

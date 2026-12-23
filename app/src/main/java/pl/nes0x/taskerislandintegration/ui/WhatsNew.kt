@@ -26,8 +26,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.builder.BuilderIcon
-import pl.nes0x.taskerislandintegration.tasker.PluginIcon
+import pl.nes0x.taskerislandintegration.design.BuilderIcon
+import pl.nes0x.taskerislandintegration.design.DesignIcon
 
 @Composable
 internal fun WhatsNewOnUpdate() {
@@ -66,7 +66,7 @@ internal fun WhatsNewAboutButton() {
 internal fun WhatsNewDialog(versionName: String, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { PluginIcon("refresh", Modifier.size(28.dp)) },
+        icon = { DesignIcon("refresh", Modifier.size(28.dp)) },
         title = { Text(stringResource(R.string.whats_new_title)) },
         text = {
             Column(
@@ -104,7 +104,7 @@ private fun WhatsNewHighlight(icon: String, title: Int, description: Int) {
             verticalAlignment = Alignment.Top,
         ) {
             if (icon == "peek" || icon == "tap") {
-                PluginIcon(icon, Modifier.size(22.dp))
+                DesignIcon(icon, Modifier.size(22.dp))
             } else {
                 BuilderIcon(icon, Modifier.size(22.dp))
             }

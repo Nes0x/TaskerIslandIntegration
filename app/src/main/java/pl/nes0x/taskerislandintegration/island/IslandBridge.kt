@@ -12,20 +12,20 @@ import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IslandCardShape
 import com.sameerasw.island.sdk.IslandHostHandle
 import com.sameerasw.island.sdk.IslandSurfaceKey
-import me.nes0x.islandkit.cards.configuration.Gesture
-import me.nes0x.islandkit.cards.configuration.Gestures
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.booleanValue
-import me.nes0x.islandkit.cards.configuration.hasBriefPage
-import me.nes0x.islandkit.cards.configuration.hasExpanded
-import me.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.Gesture
+import pl.nes0x.islandkit.cards.configuration.Gestures
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.booleanValue
+import pl.nes0x.islandkit.cards.configuration.hasBriefPage
+import pl.nes0x.islandkit.cards.configuration.hasExpanded
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.taskerislandintegration.events.IslandEvents
 import pl.nes0x.taskerislandintegration.host.EssentialsHost
 import pl.nes0x.taskerislandintegration.host.HostSession
+import pl.nes0x.taskerislandintegration.host.Dispatch
 import pl.nes0x.taskerislandintegration.host.extendedFields
 import pl.nes0x.taskerislandintegration.host.surfaceKey
 import pl.nes0x.taskerislandintegration.storage.IslandStore
-import pl.nes0x.taskerislandintegration.tasker.PluginProtocol
-import pl.nes0x.taskerislandintegration.tasker.TaskerEvents
 
 /** Facade for Tasker, Compose and the provider service. */
 object IslandBridge {
@@ -33,7 +33,15 @@ object IslandBridge {
     private var applicationContext: Context? = null
     private val expiryTask = Runnable { applicationContext?.let(::republish) }
     val log = mutableStateListOf<String>()
-    private val session = HostSession(main, { applicationContext }, ::republish, ::note) { log.firstOrNull() }
+    internal var events: IslandEvents = IslandEvents.None
+    private val session = HostSession(
+        main = main,
+        currentContext = { applicationContext },
+        republish = ::republish,
+        note = ::note,
+        lastMessage = { log.firstOrNull() },
+        statesChanged = { context, hostChanged -> events.statesChanged(context, hostChanged) },
+    )
 
     private val commands = CommandExecutor(session, ::publish)
 
@@ -101,7 +109,7 @@ object IslandBridge {
         val extensionsSkipped = connected && "item" in affected && !essentials.extended &&
             live.getValue("item").any { (key == null || it["key"] == key) && it.keys.any(extendedFields::contains) }
         val delivery = session.publishEntries(live, allowOpen)
-        PluginProtocol.refreshStates(context)
+        events.statesChanged(context)
         publication.expired.forEach { (kind, configuration) ->
             performGestureActions(context, configuration.surfaceKey(kind), kind, configuration.stringValue("key"), "expire", configuration.stringValue("on_expire"), data = configuration.stringValue("data"))
         }
@@ -137,10 +145,13 @@ object IslandBridge {
     fun performGestureActions(context: Context, surfaceKey: String, kind: String, key: String, gesture: String, actionList: String,
             identifier: String = "", value: String = "", data: String? = null) {
         val echo = data ?: IslandStore.load(context, kind).firstOrNull { it["key"] == key }?.stringValue("data").orEmpty()
-        PluginProtocol.emit(context, kind, key, gesture, identifier, value, echo)
+        events.gesture(context, kind, key, gesture, identifier, value, echo)
         for (token in Gestures.tokens(actionList, allowOpen)) {
             when {
-                token == "callback" -> TaskerEvents.send(context, kind, key, gesture, identifier, value, echo)
+                token == "callback" -> {
+                    note("← $gesture $kind/$key $identifier $value".trim())
+                    events.callback(context, kind, key, gesture, identifier, value, echo)
+                }
                 token == "open_app" -> session.openSurface(surfaceKey)
                 token == "collapse" || token == "dismiss" -> session.closeSurface(kind, surfaceKey, token == "dismiss")
                 token == "expand" && kind == "item" -> session.expand(key)

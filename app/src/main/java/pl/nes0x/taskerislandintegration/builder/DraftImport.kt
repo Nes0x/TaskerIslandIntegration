@@ -3,18 +3,18 @@ package pl.nes0x.taskerislandintegration.builder
 import android.content.Context
 import org.json.JSONObject
 import pl.nes0x.taskerislandintegration.R
-import me.nes0x.islandkit.cards.configuration.ConfigurationJson
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.SurfaceButton
-import me.nes0x.islandkit.cards.configuration.SurfaceRow
-import me.nes0x.islandkit.cards.configuration.normalizeBriefTap
-import me.nes0x.islandkit.cards.configuration.normalizedChoice
-import me.nes0x.islandkit.cards.configuration.parseConfiguration
-import me.nes0x.islandkit.cards.configuration.stringValue
-import me.nes0x.islandkit.cards.configuration.validation.BuilderRules
-import me.nes0x.islandkit.cards.configuration.validation.ListValidator
-import me.nes0x.islandkit.cards.configuration.validation.configurationMode
-import me.nes0x.islandkit.cards.configuration.validation.modeSchema
+import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.SurfaceButton
+import pl.nes0x.islandkit.cards.configuration.SurfaceRow
+import pl.nes0x.islandkit.cards.configuration.normalizeBriefTap
+import pl.nes0x.islandkit.cards.configuration.normalizedChoice
+import pl.nes0x.islandkit.cards.configuration.parseConfiguration
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
+import pl.nes0x.islandkit.cards.configuration.validation.ListValidator
+import pl.nes0x.islandkit.cards.configuration.validation.configurationMode
+import pl.nes0x.islandkit.cards.configuration.validation.modeSchema
 
 /** Parse into private data first. Only apply a complete, accepted document to the editor. */
 internal class DraftImport(

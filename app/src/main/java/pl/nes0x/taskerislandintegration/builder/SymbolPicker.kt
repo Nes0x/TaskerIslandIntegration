@@ -38,15 +38,16 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.res.ResourcesCompat
 import java.io.ByteArrayOutputStream
 import pl.nes0x.taskerislandintegration.R
-import me.nes0x.islandkit.cards.configuration.builderAliasTarget
-import me.nes0x.islandkit.cards.configuration.dynamic
-import me.nes0x.islandkit.cards.configuration.isMaterialIcon
-import me.nes0x.islandkit.cards.configuration.markMaterialIcon
-import me.nes0x.islandkit.cards.configuration.validation.BuilderRules
-import pl.nes0x.taskerislandintegration.surface.decodeEmbeddedImage
-import pl.nes0x.taskerislandintegration.tasker.PluginIcon
-import pl.nes0x.taskerislandintegration.ui.HelpButton
-import pl.nes0x.taskerislandintegration.ui.IslandInputShape
+import pl.nes0x.islandkit.cards.configuration.builderAliasTarget
+import pl.nes0x.islandkit.cards.configuration.dynamic
+import pl.nes0x.islandkit.cards.configuration.isMaterialIcon
+import pl.nes0x.islandkit.cards.configuration.markMaterialIcon
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
+import pl.nes0x.taskerislandintegration.host.decodeEmbeddedImage
+import pl.nes0x.taskerislandintegration.design.DesignIcon
+import pl.nes0x.taskerislandintegration.design.BuilderIcon
+import pl.nes0x.taskerislandintegration.design.HelpButton
+import pl.nes0x.taskerislandintegration.design.IslandInputShape
 
 // Keep symbols and the full-size panel image in separate slots.
 internal val symbolFields = mapOf(
@@ -202,7 +203,7 @@ private fun SymbolCatalogDialog(
                             query, { query = it }, singleLine = true,
                             label = { Text(stringResource(R.string.symbol_search)) },
                             placeholder = { Text(stringResource(R.string.symbol_search_hint)) },
-                            leadingIcon = { PluginIcon("query", Modifier.size(20.dp)) },
+                            leadingIcon = { DesignIcon("query", Modifier.size(20.dp)) },
                             modifier = Modifier.fillMaxWidth(),
                             shape = IslandInputShape,
                         )

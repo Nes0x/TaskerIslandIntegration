@@ -12,12 +12,19 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import pl.nes0x.taskerislandintegration.R
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.stringValue
-import me.nes0x.islandkit.cards.configuration.validation.modeLabelResource
+import pl.nes0x.taskerislandintegration.builder.CommandDialog
+import pl.nes0x.taskerislandintegration.builder.EssentialsButton
+import pl.nes0x.taskerislandintegration.builder.VisibilityHelp
+import pl.nes0x.taskerislandintegration.builder.currentConnection
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.validation.modeLabelResource
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.island.IslandEntries
 import pl.nes0x.taskerislandintegration.storage.IslandStore
+import pl.nes0x.taskerislandintegration.design.appListItemMotion
+import pl.nes0x.taskerislandintegration.host.instructions
+import pl.nes0x.taskerislandintegration.host.Connection
 import pl.nes0x.taskerislandintegration.ui.settings.HostWarning
 
 @Composable

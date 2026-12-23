@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration.ui
+package pl.nes0x.taskerislandintegration.builder
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -10,30 +10,23 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sameerasw.island.sdk.HostGrantStore
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.builder.ExpandablePanel
-import pl.nes0x.taskerislandintegration.builder.hasLineContent
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.booleanValue
-import me.nes0x.islandkit.cards.configuration.hasBriefPage
-import me.nes0x.islandkit.cards.configuration.hasExpanded
-import me.nes0x.islandkit.cards.configuration.isDisabled
-import me.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.taskerislandintegration.design.ExpandablePanel
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.booleanValue
+import pl.nes0x.islandkit.cards.configuration.hasBriefPage
+import pl.nes0x.islandkit.cards.configuration.hasExpanded
+import pl.nes0x.islandkit.cards.configuration.isDisabled
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.taskerislandintegration.design.DesignIcon
+import pl.nes0x.taskerislandintegration.host.Connection
 import pl.nes0x.taskerislandintegration.host.ESSENTIALS
 import pl.nes0x.taskerislandintegration.host.EssentialsHost
 import pl.nes0x.taskerislandintegration.host.Publisher
+import pl.nes0x.taskerislandintegration.host.connectionState
+import pl.nes0x.taskerislandintegration.host.instructions
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 import pl.nes0x.taskerislandintergration.MainActivity
-
-internal enum class Connection { MISSING, APPROVAL, VERIFY_ACCESS, DISCONNECTED, CONNECTED }
-
-internal fun connectionState(host: EssentialsHost, connected: Boolean, granted: Boolean, authorized: Boolean) = when {
-    connected -> Connection.CONNECTED
-    host.publisher == Publisher.ABSENT -> Connection.MISSING
-    !granted -> Connection.APPROVAL
-    !authorized -> Connection.VERIFY_ACCESS
-    else -> Connection.DISCONNECTED
-}
 
 @Composable
 internal fun currentConnection(): Connection {
@@ -51,14 +44,6 @@ internal fun currentConnection(): Connection {
         onPauseOrDispose {}
     }
     return state
-}
-
-internal fun Connection.instructions(context: Context) = when (this) {
-    Connection.MISSING -> context.getString(R.string.essentials_not_found)
-    Connection.APPROVAL -> context.getString(R.string.connection_approval)
-    Connection.VERIFY_ACCESS -> context.getString(R.string.connection_verify)
-    Connection.DISCONNECTED -> context.getString(R.string.connection_disconnected)
-    Connection.CONNECTED -> ""
 }
 
 internal fun islandSettingsIntent(kind: String): Intent {

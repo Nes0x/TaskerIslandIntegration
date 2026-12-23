@@ -182,7 +182,7 @@ def main():
             body = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["pull_request"]["body"]
         print(render([pr_notes(body)]))
         return
-    default = "TaskerIslandIntegration" if (ROOT / "config/essentials-sdk.toml").exists() else "essentials"
+    default = "TaskerIslandIntegration" if (ROOT / "config/island-kit.toml").exists() else "essentials"
     repo = os.environ.get("GITHUB_REPOSITORY", f"Nes0x/{default}")
     notes = prepare(repo, args.mode, os.environ.get("RELEASE_NOTES", ""))
     if args.output:

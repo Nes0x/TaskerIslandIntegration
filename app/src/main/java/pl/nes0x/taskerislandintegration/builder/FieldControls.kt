@@ -12,21 +12,21 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import pl.nes0x.taskerislandintegration.R
-import me.nes0x.islandkit.cards.configuration.ConfigurationJson
-import me.nes0x.islandkit.cards.configuration.SurfaceButton
-import me.nes0x.islandkit.cards.configuration.SurfaceRow
-import me.nes0x.islandkit.cards.configuration.dynamic
-import me.nes0x.islandkit.cards.configuration.flagValue
-import me.nes0x.islandkit.cards.configuration.validation.ACTION_HELP
-import me.nes0x.islandkit.cards.configuration.validation.BuilderField
-import me.nes0x.islandkit.cards.configuration.validation.BuilderRules
-import me.nes0x.islandkit.cards.configuration.validation.TONES
-import pl.nes0x.taskerislandintegration.tasker.PluginIcon
-import pl.nes0x.taskerislandintegration.tasker.commandIcon
-import pl.nes0x.taskerislandintegration.ui.FieldTitle
-import pl.nes0x.taskerislandintegration.ui.HelpButton
-import pl.nes0x.taskerislandintegration.ui.IslandInputShape
-import pl.nes0x.taskerislandintegration.ui.SwitchRow
+import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.configuration.SurfaceButton
+import pl.nes0x.islandkit.cards.configuration.SurfaceRow
+import pl.nes0x.islandkit.cards.configuration.dynamic
+import pl.nes0x.islandkit.cards.configuration.flagValue
+import pl.nes0x.islandkit.cards.configuration.validation.ACTION_HELP
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderField
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
+import pl.nes0x.islandkit.cards.configuration.validation.TONES
+import pl.nes0x.taskerislandintegration.design.DesignIcon
+import pl.nes0x.taskerislandintegration.design.FieldTitle
+import pl.nes0x.taskerislandintegration.design.HelpButton
+import pl.nes0x.taskerislandintegration.design.IslandInputShape
+import pl.nes0x.taskerislandintegration.design.SwitchRow
+import pl.nes0x.taskerislandintegration.design.commandIcon
 
 private fun tokensOf(fieldValue: String): List<String> = fieldValue.split("+", ",").map { it.trim() }.filter { it.isNotEmpty() }
 
@@ -110,7 +110,7 @@ internal fun ChipsField(
                     else -> null
                 }
                 FilterChip(selected = value == option, onClick = { onPick(option) },
-                    leadingIcon = if (icon != null) { { PluginIcon(icon, Modifier.size(18.dp)) } } else null,
+                    leadingIcon = if (icon != null) { { DesignIcon(icon, Modifier.size(18.dp)) } } else null,
                     label = { Text(label(option)) })
             }
             if (field.key != "action") {
@@ -142,7 +142,7 @@ internal fun ActionEditor(actions: String, allowed: List<String>, onChange: (Str
     if (!advanced) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf("callback" to context.getString(R.string.inline_send_event_967dab18), "collapse" to context.getString(R.string.inline_collapse_46838b30), "ignore" to context.getString(R.string.inline_ignore_6968b73c)).filter { it.first in allowed }.forEach { (token, label) ->
             FilterChip(selected = token in tokens, onClick = { onChange(toggleToken(actions, token)) },
-                leadingIcon = { PluginIcon(commandIcon(token), Modifier.size(18.dp)) }, label = { Text(label) })
+                leadingIcon = { DesignIcon(commandIcon(token), Modifier.size(18.dp)) }, label = { Text(label) })
         }
     }
     if ("clear" in tokens) Text(stringResource(R.string.inline_remove_all_saved_items_cards_88e2a0cf), color = MaterialTheme.colorScheme.error)
@@ -165,7 +165,7 @@ internal fun ActionEditor(actions: String, allowed: List<String>, onChange: (Str
         ACTION_HELP.filterKeys { it in allowed }.forEach { (token, help) ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 FilterChip(selected = token in tokens, onClick = { onChange(toggleToken(actions, token)) },
-                    modifier = Modifier.weight(1f, fill = false), leadingIcon = { PluginIcon(commandIcon(token), Modifier.size(18.dp)) }, label = { Text(actionLabel(token)) })
+                    modifier = Modifier.weight(1f, fill = false), leadingIcon = { DesignIcon(commandIcon(token), Modifier.size(18.dp)) }, label = { Text(actionLabel(token)) })
                 HelpButton(actionLabel(token), context.getString(help), adjacent = true)
             }
         }
@@ -179,7 +179,7 @@ internal fun ButtonsEditor(builderState: BuilderState, rules: BuilderRules) {
     val context = LocalContext.current
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         FieldTitle(stringResource(R.string.inline_buttons_up_to_4_05d1d25c), stringResource(R.string.inline_add_buttons_to_the_view_each_15ca830d)) {
-            PluginIcon("button", Modifier.size(20.dp))
+            DesignIcon("button", Modifier.size(20.dp))
         }
         builderState.buttons.forEachIndexed { index, button ->
             Card(Modifier.fillMaxWidth()) {
@@ -208,7 +208,7 @@ internal fun RowsEditor(builderState: BuilderState) {
     val context = LocalContext.current
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         FieldTitle(stringResource(R.string.inline_information_rows_4ab5aef4), stringResource(R.string.inline_label_and_value_rows_the_bui_0b06aaea)) {
-            PluginIcon("items", Modifier.size(20.dp))
+            DesignIcon("items", Modifier.size(20.dp))
         }
         builderState.rows.forEachIndexed { index, row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {

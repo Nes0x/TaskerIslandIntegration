@@ -18,16 +18,19 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.app.PluginEditor
 import pl.nes0x.taskerislandintegration.builder.BuilderState
-import me.nes0x.islandkit.cards.configuration.ConfigurationJson
-import me.nes0x.islandkit.cards.configuration.MAX_EMBEDDED_IMAGE_CHARS
-import me.nes0x.islandkit.cards.configuration.briefTap
-import me.nes0x.islandkit.cards.configuration.hasBriefPage
-import me.nes0x.islandkit.cards.configuration.pairs
-import me.nes0x.islandkit.cards.configuration.stringValue
-import pl.nes0x.taskerislandintegration.island.Delivery
+import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.configuration.MAX_EMBEDDED_IMAGE_CHARS
+import pl.nes0x.islandkit.cards.configuration.briefTap
+import pl.nes0x.islandkit.cards.configuration.hasBriefPage
+import pl.nes0x.islandkit.cards.configuration.pairs
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.taskerislandintegration.host.Delivery
+import pl.nes0x.taskerislandintegration.events.IslandEventFilter
+import pl.nes0x.taskerislandintegration.events.PendingEvents
 import pl.nes0x.taskerislandintegration.island.IslandEntries
-import me.nes0x.islandkit.cards.model.Pill
+import pl.nes0x.islandkit.cards.model.Pill
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 import pl.nes0x.taskerislandintergration.PluginReceiver
 

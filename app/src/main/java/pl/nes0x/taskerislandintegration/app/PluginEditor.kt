@@ -1,4 +1,4 @@
-package pl.nes0x.taskerislandintegration.tasker
+package pl.nes0x.taskerislandintegration.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -11,17 +11,21 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.builder.BuilderScreen
+import pl.nes0x.taskerislandintegration.appearance.IslandTheme
+import pl.nes0x.taskerislandintegration.tasker.TaskerBlock
+import pl.nes0x.taskerislandintegration.tasker.TASKER_PACKAGE
+import pl.nes0x.taskerislandintegration.tasker.PluginProtocol
+import pl.nes0x.taskerislandintegration.tasker.IslandQueryType
+import pl.nes0x.taskerislandintegration.tasker.checkTaskerEditorImages
 import pl.nes0x.taskerislandintegration.builder.BuilderViewModel
+import pl.nes0x.taskerislandintegration.builder.restore
+import pl.nes0x.taskerislandintegration.builder.snapshot
 import pl.nes0x.taskerislandintegration.builder.feedback.BuilderOperation
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.MAX_TASKER_RESULT_BYTES
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.MAX_TASKER_RESULT_BYTES
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.storage.IslandStore
-import pl.nes0x.taskerislandintegration.storage.restore
-import pl.nes0x.taskerislandintegration.storage.snapshot
 import pl.nes0x.taskerislandintegration.tasker.editor.PluginForm
-import pl.nes0x.taskerislandintegration.ui.IslandTheme
 
 abstract class PluginEditor internal constructor(private val block: TaskerBlock) : ComponentActivity() {
     private val draft by viewModels<BuilderViewModel>()
@@ -65,7 +69,7 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
                 } else WindowInsets.safeDrawing
                 Surface(Modifier.fillMaxSize().windowInsetsPadding(safeInsets)) {
                     if (block == TaskerBlock.IslandAction) {
-                        BuilderScreen(state, onSave = ::save)
+                        TaskerBuilderScreen(state, onSave = ::save)
                     } else {
                         PluginForm(block, state, ::save)
                     }

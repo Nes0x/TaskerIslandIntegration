@@ -9,20 +9,21 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.json.JSONObject
 import pl.nes0x.taskerislandintegration.R
-import me.nes0x.islandkit.cards.configuration.ConfigurationJson
-import me.nes0x.islandkit.cards.configuration.builderLegacyAlias
-import me.nes0x.islandkit.cards.configuration.fieldValueOrAlias
-import me.nes0x.islandkit.cards.configuration.normalizedKind
-import me.nes0x.islandkit.cards.configuration.pageFields
-import me.nes0x.islandkit.cards.configuration.parseConfiguration
-import me.nes0x.islandkit.cards.configuration.validation.BuilderFieldType
-import me.nes0x.islandkit.cards.configuration.validation.BuilderRules
-import me.nes0x.islandkit.cards.configuration.validation.modeLabelResource
-import me.nes0x.islandkit.cards.configuration.validation.modeSchema
+import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.configuration.builderLegacyAlias
+import pl.nes0x.islandkit.cards.configuration.fieldValueOrAlias
+import pl.nes0x.islandkit.cards.configuration.normalizedKind
+import pl.nes0x.islandkit.cards.configuration.pageFields
+import pl.nes0x.islandkit.cards.configuration.parseConfiguration
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderFieldType
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
+import pl.nes0x.islandkit.cards.configuration.validation.modeLabelResource
+import pl.nes0x.islandkit.cards.configuration.validation.modeSchema
 import pl.nes0x.taskerislandintegration.island.IslandEntries
-import pl.nes0x.taskerislandintegration.ui.FieldTitle
-import pl.nes0x.taskerislandintegration.ui.HelpButton
-import pl.nes0x.taskerislandintegration.ui.IslandInputShape
+import pl.nes0x.taskerislandintegration.design.ExpandablePanel
+import pl.nes0x.taskerislandintegration.design.FieldTitle
+import pl.nes0x.taskerislandintegration.design.HelpButton
+import pl.nes0x.taskerislandintegration.design.IslandInputShape
 
 @Composable
 internal fun MoveControls(index: Int, size: Int, move: (Int) -> Unit) {

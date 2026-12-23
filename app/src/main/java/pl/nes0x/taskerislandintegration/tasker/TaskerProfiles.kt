@@ -5,8 +5,8 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.joaomgcd.taskerpluginlibrary.TaskerPluginConstants
 import pl.nes0x.taskerislandintegration.R
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.parseConfiguration
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.parseConfiguration
 
 internal enum class TaskerProfile(
     val file: String,

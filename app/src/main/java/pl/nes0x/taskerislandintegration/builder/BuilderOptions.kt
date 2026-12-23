@@ -16,14 +16,16 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import pl.nes0x.taskerislandintegration.R
-import me.nes0x.islandkit.cards.configuration.isDisabled
-import me.nes0x.islandkit.cards.configuration.validation.BuilderField
-import me.nes0x.islandkit.cards.configuration.validation.BuilderGroup
-import me.nes0x.islandkit.cards.configuration.validation.BuilderRules
+import pl.nes0x.islandkit.cards.configuration.isDisabled
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderField
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderGroup
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
 import pl.nes0x.taskerislandintegration.host.extendedFields
 import pl.nes0x.taskerislandintegration.island.IslandBridge
-import pl.nes0x.taskerislandintegration.tasker.PluginIcon
-import pl.nes0x.taskerislandintegration.ui.SwitchRow
+import pl.nes0x.taskerislandintegration.design.DesignIcon
+import pl.nes0x.taskerislandintegration.design.ExpandablePanel
+import pl.nes0x.taskerislandintegration.design.SectionIcon
+import pl.nes0x.taskerislandintegration.design.SwitchRow
 
 private data class OptionsSection(
     val key: String,
@@ -162,7 +164,7 @@ private fun OptionsDestination(title: Int, icon: String?, nested: Boolean = fals
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            icon?.let { BuilderSectionIcon(it, Modifier.size(if (nested) 18.dp else 22.dp)) }
+            icon?.let { SectionIcon(it, Modifier.size(if (nested) 18.dp else 22.dp)) }
             Text(stringResource(title), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
             Text(
                 if (LocalLayoutDirection.current == LayoutDirection.Rtl) "‹" else "›",
@@ -250,9 +252,3 @@ private fun OptionFields(content: OptionGroupContent, builderState: BuilderState
     content.fields.forEach { field -> key(field.key) { FieldEditor(field, builderState, rules, showFieldIcon = false) } }
 }
 
-private val pluginSectionIcons = setOf("peek", "query", "event", "json", "action", "items", "page", "input", "button", "tap", "refresh")
-
-@Composable
-internal fun BuilderSectionIcon(icon: String, modifier: Modifier) {
-    if (icon in pluginSectionIcons) PluginIcon(icon, modifier) else BuilderIcon(icon, modifier)
-}

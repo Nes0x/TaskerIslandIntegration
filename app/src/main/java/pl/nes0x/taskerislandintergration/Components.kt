@@ -1,12 +1,12 @@
 package pl.nes0x.taskerislandintergration
 
-import pl.nes0x.taskerislandintegration.host.HostLaunchActivityBase
-import pl.nes0x.taskerislandintegration.host.TaskerIslandIntegrationServiceBase
-import pl.nes0x.taskerislandintegration.tasker.PluginEditor
+import pl.nes0x.taskerislandintegration.app.HostLaunchActivityBase
+import pl.nes0x.taskerislandintegration.app.TaskerIslandIntegrationServiceBase
+import pl.nes0x.taskerislandintegration.app.PluginEditor
 import pl.nes0x.taskerislandintegration.tasker.PluginReceiverBase
 import pl.nes0x.taskerislandintegration.tasker.SendReceiverBase
 import pl.nes0x.taskerislandintegration.tasker.TaskerBlock
-import pl.nes0x.taskerislandintegration.ui.MainActivityBase
+import pl.nes0x.taskerislandintegration.app.MainActivityBase
 import pl.nes0x.taskerislandintegration.updates.UpdateJobServiceBase
 
 // Android, Tasker and Essentials persist fully qualified component names across upgrades.

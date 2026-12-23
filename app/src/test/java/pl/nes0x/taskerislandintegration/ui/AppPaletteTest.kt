@@ -4,6 +4,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import org.junit.Assert.*
 import org.junit.Test
+import pl.nes0x.taskerislandintegration.design.AppPalette
+import pl.nes0x.taskerislandintegration.design.appPaletteColors
+import pl.nes0x.taskerislandintegration.design.colorHex
+import pl.nes0x.taskerislandintegration.design.pickerHexColor
 
 class AppPaletteTest {
     @Test fun palettesKeepTextLegibleInBothModes() {

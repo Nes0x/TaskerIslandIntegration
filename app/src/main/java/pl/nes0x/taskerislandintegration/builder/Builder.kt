@@ -24,24 +24,29 @@ import pl.nes0x.taskerislandintegration.builder.feedback.BuilderOperation
 import pl.nes0x.taskerislandintegration.builder.feedback.collectBuilderFeedback
 import pl.nes0x.taskerislandintegration.builder.preview.BuilderPreviewOnlyDialog
 import pl.nes0x.taskerislandintegration.builder.preview.canSendLiteralPreview
-import me.nes0x.islandkit.cards.configuration.IslandConfiguration
-import me.nes0x.islandkit.cards.configuration.MAX_TASKER_RESULT_BYTES
-import me.nes0x.islandkit.cards.configuration.dynamic
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.MAX_TASKER_RESULT_BYTES
+import pl.nes0x.islandkit.cards.configuration.dynamic
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
 import pl.nes0x.taskerislandintegration.host.extendedFields
 import pl.nes0x.taskerislandintegration.host.forExport
 import pl.nes0x.taskerislandintegration.island.CommandResult
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.island.IslandCommand
-import pl.nes0x.taskerislandintegration.ui.CommandDialog
-import pl.nes0x.taskerislandintegration.ui.DockedNavigationSurface
-import pl.nes0x.taskerislandintegration.ui.appPageMotion
-import pl.nes0x.taskerislandintegration.ui.currentConnection
-import pl.nes0x.taskerislandintegration.ui.instructions
-import pl.nes0x.taskerislandintegration.ui.openingAllowed
+import pl.nes0x.taskerislandintegration.design.DockedNavigationSurface
+import pl.nes0x.taskerislandintegration.design.appPageMotion
+import pl.nes0x.taskerislandintegration.host.instructions
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = null, onSave: ((IslandConfiguration) -> Unit)? = null) {
+fun BuilderScreen(
+    builderState: BuilderState,
+    onBoundary: ((Int) -> Unit)? = null,
+    onSave: ((IslandConfiguration) -> Unit)? = null,
+    profileContent: (@Composable () -> Unit)? = null,
+    onTemplateLoaded: (String) -> Unit = {},
+    taskerExport: @Composable (BuilderState, BuilderRules, Boolean) -> Unit = { _, _, _ -> },
+) {
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
@@ -253,14 +258,20 @@ fun BuilderScreen(builderState: BuilderState, onBoundary: ((Int) -> Unit)? = nul
                             },
                         )
                         1 -> BuilderOptions(builderState, rules, activeOption, activeSubgroup, onFocus = ::focusOptions)
-                        2 -> BuilderExport(builderState, rules, canExport, plugin) {
-                            copy(extra = false)
-                        }
+                        2 -> BuilderExport(
+                            builderState, rules, IslandBridge.essentials.description(context), canExport,
+                            onJsonCopy = { copy(extra = false) },
+                            extensionContent = { taskerExport(builderState, rules, plugin) },
+                        )
                     }
                 }
             }
         }
     }
 
-    BuilderDialogs(builderState, feedback, supportsCurrentItem, allowOpen, configuration, ::goTo)
+    BuilderDialogs(
+        builderState, feedback, supportsCurrentItem, allowOpen, configuration, ::goTo,
+        profileContent = profileContent,
+        onTemplateLoaded = onTemplateLoaded,
+    )
 }
