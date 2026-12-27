@@ -37,6 +37,33 @@ import pl.nes0x.taskerislandintergration.PluginReceiver
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class PluginProtocolTest {
+    @Test fun emptyOrUnresolvedTargetsNeverClearOrReplaceAnotherEntry() {
+        runBlock(TaskerBlock.IslandAction, "key" to "desk", "text" to "keep")
+        val clear = config(TaskerBlock.IslandAction, "action" to "clear", "kind" to "%target")
+        clear.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE)!!.putString("ti_field_kind", "")
+        assertTrue(runCatching { PluginProtocol.execute(application, clear) }.isFailure)
+        assertTrue(runCatching { runBlock(TaskerBlock.IslandAction, "key" to "%name", "text" to "conflict") }.isFailure)
+        val existing = IslandStore.load(application, "item").single()
+        assertEquals("desk", existing["key"])
+        assertEquals("keep", existing["text"])
+    }
+
+    @Test fun nestedTypedVariablesAndInvalidShorthandFailBeforeSavingAnyPartOfTheBatch() {
+        val invalid = listOf(
+            """{"exp_pages":[{"exp_rows":"%rows"}]}""",
+            """{"exp_buttons":[{"label":"A","haptic":"%pulse"}]}""",
+            """{"exp_rows":"=2"}""",
+            """{"peek":"%pending"}""",
+            """{"compact_cells":[{"key":"%name","text":"ok"}]}""",
+        )
+        for (entry in invalid) {
+            val result = runCatching { runBlock(TaskerBlock.IslandAction, "action" to "batch",
+                "entries" to """[{"key":"first"},$entry]""") }
+            assertTrue(entry, result.isFailure)
+            assertTrue(IslandStore.load(application, "item").isEmpty())
+        }
+    }
+
     private val application get() = RuntimeEnvironment.getApplication()
     private fun config(block: TaskerBlock, vararg fields: Pair<String, String>) =
         PluginProtocol.createConfigurationIntent(application, block, mapOf(*fields)).setAction(

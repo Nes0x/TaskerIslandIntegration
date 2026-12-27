@@ -17,6 +17,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import pl.nes0x.islandkit.cards.configuration.CardEvent
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.islandkit.cards.configuration.Gesture
 import pl.nes0x.islandkit.cards.configuration.Gestures
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
@@ -58,8 +60,8 @@ internal fun BuilderPreviewDetails(
                 .verticalScroll(scroll).padding(vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            val note = if (mode == "item") R.string.preview_interaction_note else R.string.preview_controls_note
-            if (mode == "item" && !configuration.isDisabled("compact_visible")) {
+            val note = if (mode == CardKind.ITEM.wire) R.string.preview_interaction_note else R.string.preview_controls_note
+            if (mode == CardKind.ITEM.wire && !configuration.isDisabled("compact_visible")) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(stringResource(R.string.preview_interaction_short_note), Modifier.weight(1f),
@@ -107,7 +109,7 @@ private fun BuilderLocalContent(
 ) {
     val context = LocalContext.current
     val onAction: (String, String, String, String) -> Unit = { gesture, actions, identifier, value ->
-        val event = if (mode == "brief" && gesture == "tap") "sample_brief_open" else gesture
+        val event = if (mode == CardKind.BRIEF.wire && gesture == "tap") "sample_brief_open" else gesture
         onFeedback(localActionSummary(context, event, actions, identifier, value))
     }
     var attachmentVisible by remember(mode, configuration) { mutableStateOf(true) }
@@ -119,7 +121,7 @@ private fun BuilderLocalContent(
         },
         onAction = onAction,
     )
-    if (mode == "attach" && hasSurface) {
+    if (mode == CardKind.ATTACH.wire && hasSurface) {
         TextButton(
             onClick = {
                 attachmentVisible = !attachmentVisible
@@ -131,8 +133,8 @@ private fun BuilderLocalContent(
         }
     }
     // A Brief card opens its local page inside ComponentPreview. Do not render a second page here.
-    val attachmentMotion = if (mode == "attach") Modifier.appPageMotion(if (attachmentVisible) 1 else 0) else Modifier
-    if (hasSurface && (mode == "item" || mode == "attach" && attachmentVisible)) {
+    val attachmentMotion = if (mode == CardKind.ATTACH.wire) Modifier.appPageMotion(if (attachmentVisible) 1 else 0) else Modifier
+    if (hasSurface && (mode == CardKind.ITEM.wire || mode == CardKind.ATTACH.wire && attachmentVisible)) {
         Column(attachmentMotion, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.inline_view_preview_29c42fe5), style = MaterialTheme.typography.labelLarge)
             previewRenderer.Surface(configuration.surfaceKey(mode), mode, configuration, onAction)
@@ -156,7 +158,7 @@ private fun BuilderLocalPreviewFeedback(event: String) {
 
 private fun localActionSummary(context: Context, gesture: String, actions: String, identifier: String, value: String): String {
     when (gesture) {
-        "option" -> return context.getString(if (value == "true") R.string.preview_option_on else R.string.preview_option_off)
+        CardEvent.OPTION.wire -> return context.getString(if (value == "true") R.string.preview_option_on else R.string.preview_option_off)
         "sample_attachment_shown" -> return context.getString(R.string.preview_attachment_shown)
         "sample_attachment_hidden" -> return context.getString(R.string.preview_attachment_hidden)
     }
@@ -192,7 +194,7 @@ private fun compactPreviewSummary(
 ): String {
     val pill = Pill.Builder(configuration).build()
     val summary = if (target == PreviewCompactTarget.LINE && gesture == Gesture.TAP) {
-        context.getString(if (BuilderRules("item", configuration).surface) R.string.preview_line_opens_view else R.string.preview_line_no_view)
+        context.getString(if (BuilderRules(CardKind.ITEM.wire, configuration).surface) R.string.preview_line_opens_view else R.string.preview_line_no_view)
     } else previewActionList(context, pill.action(gesture).orEmpty())
     val gestureLabel = if (gesture == Gesture.LONG_PRESS) R.string.preview_interaction_held else R.string.preview_interaction_tapped
     return context.getString(R.string.preview_interaction_summary, context.getString(target.labelResource), context.getString(gestureLabel), summary)

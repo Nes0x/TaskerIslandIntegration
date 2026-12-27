@@ -25,16 +25,16 @@ class WhatsNewUiTest {
         val activity = ui.activity
         ui.runOnIdle {
             activity.getSharedPreferences("whats_new", Context.MODE_PRIVATE).edit().clear().apply()
-            WhatsNewState.record(activity, WhatsNewVersion("1.5.1", 9L))
+            WhatsNewState.record(activity, WhatsNewVersion("1.6.0", 10L))
             val packageInfo = shadowOf(activity.packageManager).getInternalMutablePackageInfo(activity.packageName)
-            packageInfo.versionName = "1.6.0"
-            packageInfo.setLongVersionCode(10L)
+            packageInfo.versionName = "1.7.0"
+            packageInfo.setLongVersionCode(11L)
             packageInfo.firstInstallTime = 100L
             packageInfo.lastUpdateTime = 200L
         }
         ui.activityRule.scenario.recreate()
 
-        ui.onNodeWithText("Version 1.6.0").assertIsDisplayed()
+        ui.onNodeWithText("Version 1.7.0").assertIsDisplayed()
         ui.onNodeWithText("Clearer supported options").performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("Existing profiles").performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("Done").assertIsDisplayed().performClick()
@@ -44,6 +44,6 @@ class WhatsNewUiTest {
         ui.onNodeWithText("Settings").performClick()
         ui.onNodeWithText("About").performScrollTo().performClick()
         ui.onNodeWithText("What's new").performScrollTo().performClick()
-        ui.onNodeWithText("Version 1.6.0").assertIsDisplayed()
+        ui.onNodeWithText("Version 1.7.0").assertIsDisplayed()
     }
 }

@@ -25,4 +25,6 @@
     <string name="whats_new_compact_body">Text takes the place of a missing icon. An empty pill no longer adds a dot to the Island.</string>
     <string name="whats_new_fields">Clearer forms</string>
     <string name="whats_new_fields_body">Messages point to the fields to fix. Action names match in the builder and Tasker.</string>
+    <string name="whats_new_expiry">Saved cards and Tasker variables</string>
+    <string name="whats_new_expiry_body">Expiry is checked again after a restart. New actions stop if a target variable is blank. You can still clear display text with an empty value.</string>
 </resources>

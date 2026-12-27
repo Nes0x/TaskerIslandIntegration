@@ -5,6 +5,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.joaomgcd.taskerpluginlibrary.TaskerPluginConstants
 import pl.nes0x.islandkit.cards.configuration.CardCommand
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.parseConfiguration
 import pl.nes0x.islandkit.cards.ui.R as KitR
@@ -33,8 +34,7 @@ private val islandActionEditor = pl.nes0x.taskerislandintergration.EditIslandAct
 
 // Tasker identifies an action plug-in by its registered package and edit activity.
 internal fun taskerPluginActionCode(packageName: String, editActivity: String): Int =
-    (kotlin.math.abs("A.$packageName.$editActivity".hashCode().toLong()) + 1000)
-        .coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+    TaskerXmlRecord.ACTION.pluginCode(packageName, editActivity)
 
 private fun String.xmlText(): String = replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -51,12 +51,12 @@ internal fun TaskerProfile.document(context: Context, credential: String? = null
     val key = if (charging) "tasker_starter_charging" else "tasker_starter_battery"
     // Keep imported profiles on their established keys, but use the matching gallery example.
     val show = parseConfiguration(context, context.getString(templateJson)) +
-        mapOf("kind" to "item", "key" to key)
-    val remove = mapOf(CardCommand.FIELD to CardCommand.REMOVE.wire, "kind" to "item", "key" to key)
+        mapOf("kind" to CardKind.ITEM.wire, "key" to key)
+    val remove = mapOf(CardCommand.FIELD to CardCommand.REMOVE.wire, "kind" to CardKind.ITEM.wire, "key" to key)
 
     return buildString {
         appendLine("""<TaskerData sr="" dvi="1" tv="6.5.11">""")
-        appendLine("""  <Profile sr="prof$profileId" ve="2">""")
+        appendLine("""  <${TaskerXmlDefinition.PROFILE.tag} sr="prof$profileId" ve="2">""")
         appendLine("    <cdate>1764547200000</cdate><edate>1764547200000</edate>")
         appendLine("    <flags>8</flags>")
         appendLine("    <id>$profileId</id><mid0>$enterId</mid0>")
@@ -64,12 +64,12 @@ internal fun TaskerProfile.document(context: Context, credential: String? = null
         appendLine("    <nme>${profileName.xmlText()}</nme>")
         if (charging) {
             // Tasker's built-in Power (Any source) state.
-            appendLine("""    <State sr="con0" ve="2"><code>10</code><Int sr="arg0" val="0"/></State>""")
+            appendLine("""    <${TaskerXmlRecord.STATE.tag} sr="con0" ve="2"><code>10</code><Int sr="arg0" val="0"/></${TaskerXmlRecord.STATE.tag}>""")
         } else {
             // Tasker's built-in Battery Changed event.
-            appendLine("""    <Event sr="con0" ve="2"><code>203</code></Event>""")
+            appendLine("""    <${TaskerXmlRecord.EVENT.tag} sr="con0" ve="2"><code>203</code></${TaskerXmlRecord.EVENT.tag}>""")
         }
-        appendLine("  </Profile>")
+        appendLine("  </${TaskerXmlDefinition.PROFILE.tag}>")
         appendTask(context, enterId, context.getString(R.string.profile_show, profileName), show, credential)
         if (charging) appendTask(context, exitId, context.getString(R.string.profile_remove, profileName), remove, credential)
         appendLine("</TaskerData>")
@@ -86,10 +86,10 @@ private fun StringBuilder.appendTask(
         putBoolean(SUB_BUNDLE, true)
         putString(TaskerPluginConstants.EXTRA_STRING_BLURB, context.getString(block.label))
     }
-    appendLine("""  <Task sr="task$id">""")
+    appendLine("""  <${TaskerXmlDefinition.TASK.tag} sr="task$id">""")
     appendLine("    <cdate>1764547200000</cdate><edate>1764547200000</edate>")
     appendLine("    <id>$id</id><nme>${name.xmlText()}</nme><pri>100</pri>")
-    appendLine("""    <Action sr="act0" ve="7">""")
+    appendLine("""    <${block.type.record.tag} sr="act0" ve="7">""")
     val packageName = context.packageName
     appendLine("      <code>${taskerPluginActionCode(packageName, islandActionEditor)}</code>")
     appendLine("""      <Bundle sr="arg0"><Vals sr="val">""")
@@ -104,6 +104,6 @@ private fun StringBuilder.appendTask(
     appendLine("""      <Str sr="arg1" ve="3">$packageName</Str>""")
     appendLine("""      <Str sr="arg2" ve="3">$islandActionEditor</Str>""")
     appendLine("""      <Int sr="arg3" val="5"/>""")
-    appendLine("    </Action>")
-    appendLine("  </Task>")
+    appendLine("    </${block.type.record.tag}>")
+    appendLine("  </${TaskerXmlDefinition.TASK.tag}>")
 }

@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.launch
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.builder.feedback.BuilderOperation
@@ -49,7 +50,7 @@ fun BuilderScreen(
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
-    var dialog by builderState::dialog
+    var dialog by builderState::activeDialog
 
     val draft = builderState.rules()
     val rules = remember(draft) { draft.forExport() }
@@ -58,7 +59,7 @@ fun BuilderScreen(
     val errors = remember(context, locale, rules) { builderState.issues(context, rules) }
     val overlongFields = remember(rules) { rules.overlongFields() }
     val hasVariables = remember(rules) { configuration.values.any { it.dynamic() } }
-    val supportsCurrentItem = builderState.mode != "attach" || IslandBridge.previewHostInfo?.supportsAttachments == true
+    val supportsCurrentItem = builderState.mode != CardKind.ATTACH.wire || IslandBridge.previewHostInfo?.supportsAttachments == true
     val canExport = errors.isEmpty() && builderState.unsupported.isEmpty()
     val allowOpen = openingAllowed()
     val attachmentNotice = if (supportsCurrentItem) null else {
@@ -98,8 +99,8 @@ fun BuilderScreen(
     var reviewing by remember { mutableStateOf(false) }
     LaunchedEffect(dialog) {
         // A saved draft from the old UI may still point at its preview dialog.
-        if (dialog == "preview") {
-            dialog = ""
+        if (dialog == BuilderDialog.Preview) {
+            dialog = BuilderDialog.Closed
             previewExpanded = true
         }
     }
@@ -146,7 +147,7 @@ fun BuilderScreen(
         }
     }
 
-    BackHandler(enabled = dialog.isEmpty() && !reviewing && backAction != BuilderBackAction.Exit) { backStep() }
+    BackHandler(enabled = dialog == BuilderDialog.Closed && !reviewing && backAction != BuilderBackAction.Exit) { backStep() }
 
     fun copy(extra: Boolean) {
         val json = builderState.json(configuration)
@@ -192,13 +193,13 @@ fun BuilderScreen(
         expanded = previewExpanded,
         onExpand = { previewExpanded = it },
         feedback = feedback,
-        highlightEnabled = dialog.isEmpty() && !reviewing,
-        onFeedback = { dialog = "feedback" },
+        highlightEnabled = dialog == BuilderDialog.Closed && !reviewing,
+        onFeedback = { dialog = BuilderDialog.Feedback },
         insets = WindowInsets(0, 0, 0, 0),
         modifier = Modifier.builderStepSwipe(
             previousStep ?: onBoundary?.let { -1 },
             nextStep ?: onBoundary?.let { -2 },
-            enabled = dialog.isEmpty() && !reviewing,
+            enabled = dialog == BuilderDialog.Closed && !reviewing,
         ) { target ->
             when (target) {
                 -1 -> if (previewExpanded) previewExpanded = false else onBoundary?.invoke(0)
@@ -241,14 +242,14 @@ fun BuilderScreen(
         },
     ) {
         when (builderState.step) {
-            0 -> BuilderBasics(
+            0 -> BuilderBasicsContent(
                 builderState, rules, TaskerIslandPreviewRenderer,
                 onSelect = { dialog = it },
                 onChangeMode = { mode ->
                     if (builderState.draft().isEmpty()) {
                         builderState.reset(mode)
                         goTo(0)
-                    } else dialog = "mode/$mode"
+                    } else dialog = BuilderDialog.ChangeMode(mode)
                 },
             )
             1 -> BuilderOptions(

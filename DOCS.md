@@ -244,6 +244,10 @@ Essentials owns sizing, animations, permissions, swipes and priority. The provid
 
 ## Tasker plugin
 
+The version 1 bundle keeps the same field names. New configurations record which of `action`, `kind` and `key` depend on variables in optional `ti_dynamic_targets` metadata outside Tasker's replacement list. A blank substitution in a target stops delivery. Empty display fields still work. An explicitly unscoped `clear` still clears all kinds. Older profiles cannot distinguish an already substituted empty field from an intentional blank. Reopen and save actions that need this check.
+
+SEND rejects null extras, duplicate JSON members, trailing input and null targets before execution. Use a string for intentional empty text. Retired fields are filtered at card and batch entry boundaries. Data inside a user-defined `data` object is preserved.
+
 Use **Island Action** to create or update a pill, Brief card, audio attachment or switch, or choose Command to control existing entries. Use **Get information** to query installation, connection, version, active entry or active entry keys. **Custom JSON** and the three profile states remain separate.
 
 In **Profile → Event → Plugin → TaskerIslandIntegration → Island event** choose an event type. Open **Filters** for optional exact matches by element type, element ID and button or switch ID. A blank field matches any value. Existing filters remain editable if you change the event. **Task variables → ?** lists the six outputs. The event type selector matches one event, or all forwarded events if Any event is selected. Event delivery depends on the configured actions and host support.
@@ -269,6 +273,8 @@ Island Action, Get information, Custom JSON, Island event and the four states ke
 The localized action and event labels do not change the Send Intent JSON keys, values or callback broadcast contract. In the builder, Send event corresponds to callback; a visible view is not the same thing as a saved active entry.
 
 ## Delivery and SDK limits
+
+The rolling limits count live entries only. Startup, a clock change, screen wake and a new command recheck saved wall-clock deadlines. Due entries are removed before their callbacks run. A stopped process cannot promise an exact callback time. A corrupt stored list blocks replacement until an explicit clear for that kind.
 
 Tasker still receives the existing result code for accepting a valid command. Island Action and Custom JSON also return an optional localized summary in `%ti_feedback` and a machine-readable snapshot in `%ti_delivery`. Use the latter for conditions. SEND remains a one-way broadcast. No new fields are required in existing profiles.
 

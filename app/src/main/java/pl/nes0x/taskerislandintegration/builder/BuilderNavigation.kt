@@ -44,7 +44,7 @@ internal fun TaskerPreviewPanel(
         expanded = expanded,
         onToggle = onToggle,
         feedback = feedback,
-        onFeedback = { builderState.dialog = "feedback" },
+        onFeedback = { builderState.activeDialog = BuilderDialog.Feedback },
         compact = { slot ->
             Box(slot.heightIn(max = 47.dp).clip(MaterialTheme.shapes.small), contentAlignment = Alignment.CenterStart) {
                 previewRenderer.Component(

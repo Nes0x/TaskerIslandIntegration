@@ -20,6 +20,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import pl.nes0x.islandkit.cards.configuration.CardEvent
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.Gesture
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
@@ -64,14 +66,14 @@ internal fun ComponentPreview(
     Card {
         Column(Modifier.padding(if (compact) 4.dp else 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when (mode) {
-                "item" -> ItemPreview(configuration, compact, capsulePreview, onCompactGesture.takeUnless { compact })
-                "option" -> OptionPreview(configuration, compact, previewAction)
-                "brief" -> when {
+                CardKind.ITEM.wire -> ItemPreview(configuration, compact, capsulePreview, onCompactGesture.takeUnless { compact })
+                CardKind.OPTION.wire -> OptionPreview(configuration, compact, previewAction)
+                CardKind.BRIEF.wire -> when {
                     compact && configuration.booleanValue("draws_content") -> FullPreviewHint()
                     previewAction != null -> InteractiveBriefPreview(configuration, previewAction)
                     else -> BriefCardPreview(configuration, compact)
                 }
-                "attach" -> {
+                CardKind.ATTACH.wire -> {
                     val track = HostPayloadFactory.attachment(configuration).matchTitle.orEmpty()
                     Text(
                         if (track.isBlank()) stringResource(KitR.string.preview_audio_fallback)
@@ -80,7 +82,7 @@ internal fun ComponentPreview(
                     )
                 }
             }
-            if (includeSurface && (mode != "brief" || previewAction == null) && BuilderRules(mode, configuration).surface) {
+            if (includeSurface && (mode != CardKind.BRIEF.wire || previewAction == null) && BuilderRules(mode, configuration).surface) {
                 if (surfaceRenderer == null) {
                     SurfaceBody(configuration.surfaceKey(mode), mode, configuration, IslandBridge.previewHostInfo) { _, _, _, _ -> }
                 } else {
@@ -121,7 +123,7 @@ private fun OptionPreview(
             onCheckedChange = onAction?.let { action ->
                 { selected ->
                     checked = selected
-                    action("option", "callback", option.key, selected.toString())
+                    action(CardEvent.OPTION.wire, "callback", option.key, selected.toString())
                 }
             },
             modifier = Modifier.testTag("builder_preview_option_switch").semantics { contentDescription = option.title },

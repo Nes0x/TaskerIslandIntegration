@@ -14,6 +14,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.islandkit.cards.configuration.CardCommand as Action
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.booleanValue
@@ -90,7 +91,7 @@ internal fun CommandDialog(
     val blocked = command?.action == Action.OPEN_APP && !openingAllowed()
     val currentTargetIssue = remember(command, IslandBridge.version) {
         command?.takeIf { it.action in setOf(Action.PEEK, Action.EXPAND) }?.let {
-            val item = IslandStore.load(context, "item").firstOrNull { entry ->
+            val item = IslandStore.load(context, CardKind.ITEM.wire).firstOrNull { entry ->
                 entry["key"] == it.key && IslandEntries.isLive(entry, System.currentTimeMillis())
             }
             it.displayRequestIssue(item)
@@ -177,7 +178,7 @@ internal fun CommandResultHelp(command: IslandCommand, result: CommandResult) {
                     IslandStore.load(context, command.target).firstOrNull { it["key"] == command.key }
                 }
                 if (entry != null && !result.audioSkipped) {
-                    val requestedLine = command.target == "item" && command.input.booleanValue("peek") &&
+                    val requestedLine = command.target == CardKind.ITEM.wire && command.input.booleanValue("peek") &&
                         !command.input.booleanValue("expand") && !entry.isDisabled("line_visible") && entry.hasLineContent()
                     VisibilityHelp(command.target, entry, afterSendLine = requestedLine)
                 }

@@ -7,6 +7,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.PluginGlyph
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.events.IslandEventFilter
 import pl.nes0x.taskerislandintegration.builder.BuilderState
@@ -51,7 +52,7 @@ internal fun TaskerBuilderExport(builderState: BuilderState, rules: BuilderRules
             }
         }
     }
-    if (!plugin) ExpandablePanel(context.getString(R.string.inline_set_up_tasker_df0571ea), icon = "action", card = true) {
+    if (!plugin) ExpandablePanel(context.getString(R.string.inline_set_up_tasker_df0571ea), icon = PluginGlyph.ACTION.wire, card = true) {
         if (!IslandStore.allowUnauthenticatedAccess(context)) Text(stringResource(R.string.send_token_note))
         Text(context.getString(R.string.inline_add_system_send_intent_and_p_8a092722))
         SelectionContainer {

@@ -4,6 +4,7 @@
 
 - Check `git status -sb`, remotes and recent history against `origin/main`. Use a focused branch targeting `main` and preserve local edits.
 - Read the relevant [test map](docs/DEVELOPMENT_GUIDE.md#code-and-tests) and [Tasker contract](DOCS.md).
+- Target only the original Essentials provider SDK. Do not expose host-specific extensions or add special fork detection. Retain the SDK signature/grant flow and read previously saved profiles; omit retired fields from exports and publications.
 - Keep the package ID, Tasker blocks, saved profiles and JSON compatible. Keep host changes separate and follow the [Island Kit update guide](docs/DEVELOPMENT_GUIDE.md#island-kit-updates). Never commit private profiles or tokens.
 
 ## Architecture
@@ -28,6 +29,7 @@
 
 ## UI and documentation
 
+- Keep `BuilderLayout`, `BuilderPreviewSurface`, `BuilderDock`, step navigation, responsive sizing and keyboard focus behavior in `island-cards-ui` for both consumers. Use the shared information and warning glyphs and verify narrow/short layouts in light and dark themes.
 - Keep reusable editor state and widgets in `island-cards-ui`; keep Essentials-dependent preview and delivery in the app behind `IslandPreviewRenderer`. Explanations stay in the shared feedback UI and preview actions stay local until the user confirms a test.
 - Derive rules per draft. Invalidate localized feedback on language, capability or result changes. Keep image reads and document parsing cancellable and scoped to their editor. Apply results on the main thread and avoid retaining image data in global caches.
 - Follow [UI defaults](docs/DEVELOPMENT_GUIDE.md#ui-defaults). Reuse the theme and components, group related settings, and use one meaningful Material-style icon without repeating it nearby.

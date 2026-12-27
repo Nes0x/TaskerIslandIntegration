@@ -8,6 +8,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sameerasw.island.sdk.HostGrantStore
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.booleanValue
 import pl.nes0x.islandkit.cards.configuration.hasBriefPage
@@ -49,8 +50,8 @@ internal fun currentConnection(): Connection {
 internal fun islandSettingsIntent(kind: String): Intent {
     // DeepLinks.parse and the highlight keys in the pinned Essentials settings UI.
     val path = when (kind) {
-        "brief" -> "island/island_brief_enabled"
-        "attach" -> "island-placement/island_attachments"
+        CardKind.BRIEF.wire -> "island/island_brief_enabled"
+        CardKind.ATTACH.wire -> "island-placement/island_attachments"
         else -> "island"
     }
     return Intent(Intent.ACTION_VIEW, Uri.parse("essentials://open/$path")).setPackage(ESSENTIALS)
@@ -72,8 +73,8 @@ internal fun EssentialsButton(kind: String = "") {
     }) {
         Text(when {
             missing -> context.getString(R.string.essentials_github)
-            kind == "brief" -> context.getString(R.string.settings_brief)
-            kind == "attach" -> context.getString(R.string.settings_attach)
+            kind == CardKind.BRIEF.wire -> context.getString(R.string.settings_brief)
+            kind == CardKind.ATTACH.wire -> context.getString(R.string.settings_attach)
             else -> context.getString(R.string.settings_island)
         })
     }
@@ -103,9 +104,9 @@ internal fun IntegrationButton() {
 }
 
 internal fun placementHint(context: Context, kind: String, entry: IslandConfiguration): String = when (kind) {
-    "brief" -> context.getString(R.string.help_brief)
-    "option" -> context.getString(R.string.help_option)
-    "attach" -> if (entry.stringValue("match_title").isBlank())
+    CardKind.BRIEF.wire -> context.getString(R.string.help_brief)
+    CardKind.OPTION.wire -> context.getString(R.string.help_option)
+    CardKind.ATTACH.wire -> if (entry.stringValue("match_title").isBlank())
         context.getString(R.string.help_attach)
     else context.getString(R.string.help_track)
     else -> context.getString(R.string.help_pill)
@@ -115,22 +116,22 @@ internal fun placementHint(context: Context, kind: String, entry: IslandConfigur
 internal fun VisibilityHelp(kind: String, entry: IslandConfiguration, afterSendLine: Boolean = false) {
     val context = LocalContext.current
     ExpandablePanel(context.getString(R.string.help_missing), initiallyExpanded = afterSendLine, icon = "query", card = true) {
-        if (kind == "attach" && IslandBridge.previewHostInfo?.supportsAttachments == false) {
+        if (kind == CardKind.ATTACH.wire && IslandBridge.previewHostInfo?.supportsAttachments == false) {
             Text(context.getString(R.string.help_unsupported))
         } else {
-            if (kind == "item" && entry.isDisabled("compact_visible")) {
+            if (kind == CardKind.ITEM.wire && entry.isDisabled("compact_visible")) {
                 Text(context.getString(R.string.help_hidden))
             } else {
                 Text(placementHint(context, kind, entry))
             }
-            if (kind == "item" && !entry.isDisabled("line_visible") && entry.hasLineContent()) {
+            if (kind == CardKind.ITEM.wire && !entry.isDisabled("line_visible") && entry.hasLineContent()) {
                 Text(context.getString(if (afterSendLine || entry.booleanValue("peek") && !entry.booleanValue("expand"))
                     R.string.help_peek else KitR.string.line_hint_enable_after_send), style = MaterialTheme.typography.bodySmall)
             }
-            if (kind == "brief" && !entry.hasBriefPage()) {
+            if (kind == CardKind.BRIEF.wire && !entry.hasBriefPage()) {
                 Text(context.getString(R.string.help_page), style = MaterialTheme.typography.bodySmall)
             }
-            if (kind == "item" && entry.hasExpanded() || kind == "brief" && entry.hasBriefPage()) {
+            if (kind == CardKind.ITEM.wire && entry.hasExpanded() || kind == CardKind.BRIEF.wire && entry.hasBriefPage()) {
                 Text(context.getString(R.string.help_view), style = MaterialTheme.typography.bodySmall)
             }
             EssentialsButton(kind)

@@ -12,12 +12,17 @@ import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IslandCardShape
 import com.sameerasw.island.sdk.IslandHostHandle
 import com.sameerasw.island.sdk.IslandSurfaceKey
+import pl.nes0x.islandkit.cards.configuration.CardEvent
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.events.IslandEventFilter
 import pl.nes0x.islandkit.cards.configuration.validation.actionLabelResource
 import pl.nes0x.islandkit.cards.configuration.validation.modeLabelResource
 import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.CardEventData
+import pl.nes0x.islandkit.cards.configuration.CardKinds
+import pl.nes0x.islandkit.cards.configuration.CardActionKind
+import pl.nes0x.islandkit.cards.configuration.EntryLifetime
 import pl.nes0x.islandkit.cards.configuration.Gesture
 import pl.nes0x.islandkit.cards.configuration.Gestures
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
@@ -36,10 +41,9 @@ import pl.nes0x.taskerislandintegration.storage.IslandStore
 /** Facade for Tasker, Compose and the provider service. */
 object IslandBridge {
     private const val LOG_LIMIT = 40
-    private const val MAX_EXPIRY_DELAY_MS = 24L * 60 * 60 * 1_000
     private val main = Handler(Looper.getMainLooper())
     private var applicationContext: Context? = null
-    private val expiryTask = Runnable { applicationContext?.let(::republish) }
+    private val expiryTask = Runnable { applicationContext?.let(::refreshExpiry) }
     val log = mutableStateListOf<String>()
     internal var events: IslandEvents = IslandEvents.None
     private val session = HostSession(
@@ -72,7 +76,24 @@ object IslandBridge {
         stillAuthorized: () -> Boolean = { true },
     ) = session.attach(context, handle, info, identify, stillAuthorized)
 
-    internal fun refreshHost(context: Context) = session.refreshHost(context)
+    internal fun refreshHost(context: Context) {
+        session.refreshHost(context)
+        refreshExpiry(context)
+    }
+
+    /** Process overdue actions before a same-key replacement. Re-arming a future deadline
+     * must not publish the feed, replay a popup or wake Tasker. */
+    internal fun refreshExpiry(context: Context) {
+        applicationContext = context.applicationContext
+        val deadline = EntryLifetime.earliest { IslandStore.load(context, it) }
+        if (deadline != null && deadline <= System.currentTimeMillis()) republish(context)
+        else scheduleExpiry(deadline)
+    }
+
+    private fun scheduleExpiry(deadline: Long?) {
+        main.removeCallbacks(expiryTask)
+        if (deadline != null) main.postDelayed(expiryTask, EntryLifetime.delayUntil(deadline, System.currentTimeMillis()))
+    }
     fun updateHostInfo(info: HostInfo) = session.updateHostInfo(info)
     fun detach() = session.detach()
     internal fun detach(owner: IslandHostHandle) = session.detach(owner)
@@ -96,6 +117,12 @@ object IslandBridge {
         val key = command.key
         applicationContext = context.applicationContext
         allowOpen = IslandStore.allowOpen(context)
+        if (command.action != CardCommand.REPUBLISH) {
+            val now = System.currentTimeMillis()
+            if (IslandEntries.kinds.any { kind -> IslandStore.load(context, kind).any { !IslandEntries.isLive(it, now) } }) {
+                republish(context)
+            }
+        }
         val result = commands.execute(context, command, allowOpen)
         val action = actionLabelResource(command.action.wire)?.let(context::getString)
             ?: context.getString(R.string.log_save_element)
@@ -114,16 +141,13 @@ object IslandBridge {
         val publication = IslandEntries.publication(now) { IslandStore.load(context, it) }
         val live = publication.live
         if (publication.changes.isNotEmpty()) IslandStore.save(context, publication.changes)
-        main.removeCallbacks(expiryTask)
-        publication.nextExpiry?.let {
-            main.postDelayed(expiryTask, (it - now).coerceIn(0L, MAX_EXPIRY_DELAY_MS))
-        }
+        scheduleExpiry(publication.nextExpiry)
         version++
 
-        val audioSkipped = connected && "attach" in affected && live.getValue("attach").isNotEmpty() &&
+        val audioSkipped = connected && CardKind.ATTACH.wire in affected && live.getValue(CardKind.ATTACH.wire).isNotEmpty() &&
             previewHostInfo?.supportsAttachments != true
-        val extensionsSkipped = connected && "item" in affected &&
-            live.getValue("item").any { (key == null || it["key"] == key) && it.keys.any(extendedFields::contains) }
+        val extensionsSkipped = connected && CardKind.ITEM.wire in affected &&
+            live.getValue(CardKind.ITEM.wire).any { (key == null || it["key"] == key) && it.keys.any(extendedFields::contains) }
         val delivery = session.publishEntries(live, allowOpen)
         events.statesChanged(context)
         publication.expired.forEach { (kind, configuration) ->
@@ -138,7 +162,7 @@ object IslandBridge {
         if (IslandSurfaceKey.isCard(surfaceKey)) {
             val key = IslandSurfaceKey.cardKey(surfaceKey)
             val shape = IslandSurfaceKey.cardShape(surfaceKey)
-            IslandStore.load(context, "brief").firstOrNull {
+            IslandStore.load(context, CardKind.BRIEF.wire).firstOrNull {
                 it["key"] == key &&
                     it.booleanValue("draws_content") &&
                     previewHostInfo?.supportsCardShapes == true &&
@@ -149,13 +173,13 @@ object IslandBridge {
         }
         if (IslandSurfaceKey.isAttachment(surfaceKey)) {
             val key = IslandSurfaceKey.attachmentKey(surfaceKey)
-            IslandStore.load(context, "attach").firstOrNull { it["key"] == key && IslandEntries.isLive(it, now) }?.let { return "attach" to it }
+            IslandStore.load(context, CardKind.ATTACH.wire).firstOrNull { it["key"] == key && IslandEntries.isLive(it, now) }?.let { return CardKind.ATTACH.wire to it }
         }
         if (IslandSurfaceKey.isBrief(surfaceKey)) {
             val key = IslandSurfaceKey.briefCard(surfaceKey)
-            IslandStore.load(context, "brief").firstOrNull { it["key"] == key && it.hasBriefPage() && IslandEntries.isLive(it, now) }?.let { return "brief" to it }
+            IslandStore.load(context, CardKind.BRIEF.wire).firstOrNull { it["key"] == key && it.hasBriefPage() && IslandEntries.isLive(it, now) }?.let { return CardKind.BRIEF.wire to it }
         }
-        return IslandStore.load(context, "item").firstOrNull { it["key"] == surfaceKey && it.hasExpanded() && IslandEntries.isLive(it, now) }?.let { "item" to it }
+        return IslandStore.load(context, CardKind.ITEM.wire).firstOrNull { it["key"] == surfaceKey && it.hasExpanded() && IslandEntries.isLive(it, now) }?.let { CardKind.ITEM.wire to it }
     }
 
     fun performGestureActions(context: Context, surfaceKey: String, kind: String, key: String, gesture: String, actionList: String,
@@ -164,25 +188,31 @@ object IslandBridge {
         val event = CardEventData(kind, key, gesture, identifier, value, echo)
         events.gesture(context, event)
         for (token in Gestures.tokens(actionList, allowOpen)) {
-            when {
-                token == "callback" -> {
+            val action = if (token.startsWith(CardActionKind.EXPAND_TARGET.token)) {
+                CardActionKind.EXPAND_TARGET
+            } else CardActionKind.fromToken(token)
+            when (action) {
+                CardActionKind.CALLBACK -> {
                     val eventName = IslandEventFilter.fromGesture(gesture)?.let { context.getString(it.label) } ?: gesture
                     val element = modeLabelResource(kind)?.let(context::getString) ?: kind
                     note(listOf(eventName, element, key, identifier, value).filter(String::isNotBlank).joinToString(" · "))
                     events.callback(context, event)
                 }
-                token == "open_app" -> session.openSurface(surfaceKey)
-                token == "collapse" || token == "dismiss" -> session.closeSurface(kind, surfaceKey, token == "dismiss")
-                token == "expand" && kind == "item" -> session.expand(key)
-                token.startsWith("expand:") -> session.expand(token.substringAfter(":"))
-                token == "remove" -> {
-                    if (kind == "item") session.closeSurface(kind, surfaceKey)
+                CardActionKind.OPEN_APP -> session.openSurface(surfaceKey)
+                CardActionKind.COLLAPSE -> session.closeSurface(kind, surfaceKey, token == CardCommand.DISMISS.wire)
+                CardActionKind.EXPAND -> if (kind == CardKind.ITEM.wire) session.expand(key)
+                CardActionKind.EXPAND_TARGET -> session.expand(token.substringAfter(":"))
+                CardActionKind.REMOVE -> {
+                    if (kind == CardKind.ITEM.wire) session.closeSurface(kind, surfaceKey)
                     handle(context, mapOf(CardCommand.FIELD to CardCommand.REMOVE.wire, "kind" to kind, "key" to key))
                 }
-                token == "peek" && kind == "item" -> commands.peekFromGesture(context, key)
-                token == "keep_alive" -> keepAlive(surfaceKey)
-                token == "clear" -> handle(context, mapOf(CardCommand.FIELD to CardCommand.CLEAR.wire))
-                token == "default" && kind == "item" && gesture == "expanded_tap" -> session.closeSurface(kind, surfaceKey)
+                CardActionKind.PEEK -> if (kind == CardKind.ITEM.wire) commands.peekFromGesture(context, key)
+                CardActionKind.KEEP_ALIVE -> keepAlive(surfaceKey)
+                CardActionKind.CLEAR -> handle(context, mapOf(CardCommand.FIELD to CardCommand.CLEAR.wire))
+                CardActionKind.DEFAULT -> if (kind == CardKind.ITEM.wire && gesture == Gesture.EXPANDED_TAP.wire) {
+                    session.closeSurface(kind, surfaceKey)
+                }
+                CardActionKind.IGNORE, null -> Unit
             }
         }
     }
@@ -194,12 +224,12 @@ object IslandBridge {
         if (gesture == Gesture.DISMISS || gesture == Gesture.TIMEOUT) return
         session.postForHost(owner) {
             val now = System.currentTimeMillis()
-            val kind = if (gesture == Gesture.CARD_TAP) "brief" else "item"
+            val kind = if (gesture == Gesture.CARD_TAP) CardKind.BRIEF.wire else CardKind.ITEM.wire
             val configuration = IslandStore.load(context, kind).firstOrNull { it["key"] == key && IslandEntries.isLive(it, now) }
                 ?: return@postForHost
             val actions = configuration[gesture.field]
                 ?: if (gesture == Gesture.CARD_TAP) "" else Gestures.default(gesture, configuration.hasExpanded())
-            val surfaceKey = if (kind == "brief") configuration.surfaceKey("card") else key
+            val surfaceKey = if (kind == CardKind.BRIEF.wire) configuration.surfaceKey("card") else key
             performGestureActions(context, surfaceKey, kind, key, wire, actions, data = configuration.stringValue("data"))
         }
     }
@@ -208,13 +238,14 @@ object IslandBridge {
 
     internal fun optionChanged(owner: IslandHostHandle?, context: Context, key: String, checked: Boolean) {
         session.postForHost(owner) {
-            val options = IslandStore.load(context, "option")
+            val options = IslandStore.load(context, CardKinds.OPTION)
             val now = System.currentTimeMillis()
             val option = options.firstOrNull { it["key"] == key && IslandEntries.isLive(it, now) } ?: return@postForHost
+            if (option.booleanValue("checked") == checked) return@postForHost
             val value = checked.toString()
             val updated = options.map { if (it === option) it + ("checked" to value) else it }
-            IslandStore.save(context, "option", updated)
-            performGestureActions(context, key, "option", key, "option", "callback", key, value, option.stringValue("data"))
+            IslandStore.save(context, CardKinds.OPTION, updated)
+            performGestureActions(context, key, CardKinds.OPTION, key, CardEvent.OPTION.wire, CardActionKind.CALLBACK.token, key, value, option.stringValue("data"))
             republish(context)
         }
     }

@@ -26,23 +26,26 @@ internal fun BuilderDialogs(
     onTemplateLoaded: (String) -> Unit = {},
 ) {
     val context = LocalContext.current
-    var dialog by builderState::dialog
-    if (dialog.startsWith("mode/")) ConfirmationDialog(
-        title = stringResource(R.string.inline_change_type_76b6f152),
-        message = stringResource(R.string.inline_unsaved_changes_will_be_lost_b7b9e089),
-        confirmLabel = stringResource(R.string.inline_change_de2d4f3d),
-        onDismiss = { dialog = "" },
-        onConfirm = { builderState.reset(dialog.substringAfter("/")); dialog = "" },
-    )
-
-    when (dialog) {
-        "feedback" -> BuilderFeedbackDialog(
+    var dialog by builderState::activeDialog
+    when (val current = dialog) {
+        BuilderDialog.Closed, BuilderDialog.Preview, BuilderDialog.Save -> Unit
+        is BuilderDialog.ChangeMode -> ConfirmationDialog(
+            title = stringResource(R.string.inline_change_type_76b6f152),
+            message = stringResource(R.string.inline_unsaved_changes_will_be_lost_b7b9e089),
+            confirmLabel = stringResource(R.string.inline_change_de2d4f3d),
+            onDismiss = { dialog = BuilderDialog.Closed },
+            onConfirm = {
+                builderState.reset(current.mode)
+                dialog = BuilderDialog.Closed
+            },
+        )
+        BuilderDialog.Feedback -> BuilderFeedbackDialog(
             feedback,
             unsupportedFields = builderState.unsupported,
             hasRejectedSource = builderState.rejectedSource != null,
             connectionHelp = !supportsCurrentItem && !IslandBridge.connected,
             integrationHelp = !allowOpen && builderState.requestsAppOpening(configuration),
-            onCorrectJson = { dialog = "import" },
+            onCorrectJson = { dialog = BuilderDialog.Import },
             onAcknowledgeUnknown = builderState::acknowledgeUnknown,
             testResultHelp = {
                 (builderState as? TaskerBuilderState)?.let { state ->
@@ -51,16 +54,16 @@ internal fun BuilderDialogs(
             },
             connectionHelpContent = { EssentialsButton() },
             integrationHelpContent = { IntegrationButton() },
-            close = { dialog = "" },
+            close = { dialog = BuilderDialog.Closed },
         )
-        "library" -> LibraryDialog(builderState) { dialog = "" }
-        "import" -> JsonDialog(builderState) { builderState.editingJson = null; dialog = "" }
-        "templates" -> TemplateDialog(
+        BuilderDialog.Library -> LibraryDialog(builderState) { dialog = BuilderDialog.Closed }
+        BuilderDialog.Import -> JsonDialog(builderState) { builderState.editingJson = null; dialog = BuilderDialog.Closed }
+        BuilderDialog.Templates -> TemplateDialog(
             mode = builderState.mode,
-            onDismiss = { dialog = "" },
+            onDismiss = { dialog = BuilderDialog.Closed },
             onLoad = { json ->
                 val failure = runCatching { builderState.importJson(context, json, acceptUnknown = true) }.exceptionOrNull()
-                dialog = ""
+                dialog = BuilderDialog.Closed
                 if (failure != null) {
                     val message = failure.configurationMessage(context, KitR.string.builder_invalid_document)
                     builderState.report(BuilderOperation.IMPORT, listOf(message), attention = true)
@@ -72,14 +75,14 @@ internal fun BuilderDialogs(
             },
             profileContent = profileContent,
         )
-        "reset" -> ConfirmationDialog(
+        BuilderDialog.Reset -> ConfirmationDialog(
             title = stringResource(R.string.inline_clear_the_form_a14da88f),
             message = stringResource(R.string.inline_this_will_discard_the_values_00fc9f66),
             confirmLabel = stringResource(R.string.inline_clear_7c4091b8),
-            onDismiss = { dialog = "" },
+            onDismiss = { dialog = BuilderDialog.Closed },
         ) {
             builderState.reset(builderState.mode)
-            dialog = ""
+            dialog = BuilderDialog.Closed
             goTo(0)
         }
     }

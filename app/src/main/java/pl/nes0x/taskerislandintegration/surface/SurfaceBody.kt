@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IslandSurfaceKey
 import com.sameerasw.island.sdk.compose.islandSnapshot
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.briefTap
@@ -63,7 +64,7 @@ fun SurfaceBody(
     }
     val previewFrame = if (preview != null) expandedPreviewFrame(info) else null
     val corner = previewFrame?.corner ?: with(density) { (info?.cornerPx ?: 0).toDp() }
-    val top = if (kind == "attach" || preview != null) 0.dp else with(density) { (info?.cameraClearancePx ?: 0).toDp() }
+    val top = if (kind == CardKind.ATTACH.wire || preview != null) 0.dp else with(density) { (info?.cameraClearancePx ?: 0).toDp() }
     val hostBackground = islandBackdrop(info)
     // The host draws the Island backdrop. Paint over it only when a custom color was selected.
     val backgroundColor = panelBackground(configuration["exp_bg"])
@@ -80,7 +81,7 @@ fun SurfaceBody(
         disabledContainerColor = disabledFill,
         disabledContentColor = contrastingButtonText(disabledFill, buttonBackdrop).copy(alpha = 0.6f),
     )
-    val controls = remember(configuration, kind) { SurfaceControls(configuration, kind == "brief") }
+    val controls = remember(configuration, kind) { SurfaceControls(configuration, kind == CardKind.BRIEF.wire) }
     val latest by rememberUpdatedState(controls)
     val noRipple = remember { MutableInteractionSource() }
     val key = controls.key
@@ -102,14 +103,14 @@ fun SurfaceBody(
 
     if (preview == null) {
         DisposableEffect(surfaceKey) {
-            if (kind == "brief") IslandBridge.briefPageShown(surfaceKey)
+            if (kind == CardKind.BRIEF.wire) IslandBridge.briefPageShown(surfaceKey)
             onDispose {
-                if (kind == "brief") IslandBridge.briefPageHidden(surfaceKey)
+                if (kind == CardKind.BRIEF.wire) IslandBridge.briefPageHidden(surfaceKey)
                 performGestureActions("hidden", latest.onHidden)
             }
         }
         LaunchedEffect(surfaceKey) {
-            if (kind == "brief") performGestureActions("tap", latest.briefTap)
+            if (kind == CardKind.BRIEF.wire) performGestureActions("tap", latest.briefTap)
             performGestureActions("shown", latest.onShown)
         }
     }

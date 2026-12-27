@@ -17,10 +17,8 @@ import pl.nes0x.islandkit.cards.configuration.CheckedImages
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.MAX_TASKER_RESULT_BYTES
 import pl.nes0x.islandkit.cards.configuration.checkEmbeddedImages
-import pl.nes0x.islandkit.cards.configuration.normalizeBriefTap
 import pl.nes0x.islandkit.cards.configuration.parseConfiguration
 import pl.nes0x.islandkit.cards.configuration.stringValue
-import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
 import pl.nes0x.islandkit.cards.configuration.validation.actionLabelResource
 import pl.nes0x.islandkit.cards.configuration.validation.configurationMode
 import pl.nes0x.islandkit.cards.configuration.validation.modeLabelResource
@@ -189,13 +187,8 @@ internal object PluginProtocol {
             val json = checkTaskerEditorImages(block, configuration)
             CheckedImages(parseConfiguration(context, json.configuration.stringValue("json")) - "token", json.omitted)
         } else checkEmbeddedImages(configuration - "token")
-        val effective = if (block == TaskerBlock.Json) checked.configuration else {
-            val mode = configurationMode(context, checked.configuration)
-            val fields = if (mode == "brief" && "tap" in checked.configuration) {
-                checked.configuration.toMutableMap().apply { normalizeBriefTap() }
-            } else checked.configuration
-            BuilderRules(mode, fields).payload()
-        }
+        val effective = if (block == TaskerBlock.Json) checked.configuration
+            else TaskerFields.resolvedAction(context, checked.configuration)
         // Preserve the acceptance code for existing profiles. These outputs are a snapshot at dispatch.
         val result = IslandBridge.submit(context, IslandCommand.parse(context, effective))
         val imageNotice = if (checked.omitted) context.getString(R.string.image_size_omitted) else ""

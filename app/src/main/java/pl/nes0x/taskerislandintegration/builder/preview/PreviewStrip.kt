@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sameerasw.island.sdk.IslandItemPayload
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.entryLimits
 import pl.nes0x.islandkit.cards.configuration.isDisabled
@@ -37,7 +38,7 @@ internal fun previewSiblings(entries: List<IslandConfiguration>, draftKey: Strin
         }
         .filter { (item, _) -> item.compactVisible && item.compact.any { !it.soloOnly } }
         .sortedBy { (item, _) -> (item.priorityOverride ?: item.priority).coerceIn(11, 100) }
-        .take(entryLimits.getValue("item") - 1)
+        .take(entryLimits.getValue(CardKind.ITEM.wire) - 1)
         .toList()
 
 /** Measure the draft first. A saved pill joins the strip only when its whole row fits. */
@@ -51,7 +52,7 @@ internal fun PreviewStrip(
     val context = LocalContext.current
     val draftKey = targetKey(configuration)
     val siblings = remember(IslandBridge.version, draftKey) {
-        previewSiblings(IslandStore.load(context, "item"), draftKey, System.currentTimeMillis())
+        previewSiblings(IslandStore.load(context, CardKind.ITEM.wire), draftKey, System.currentTimeMillis())
     }
     Layout(
         modifier = Modifier.padding(horizontal = if (capsulePreview) 4.dp else 10.dp, vertical = if (capsulePreview) 3.dp else 6.dp),

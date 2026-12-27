@@ -374,6 +374,23 @@ class BuilderRulesTest {
         assertEquals("99999", state.values["expanded_timeout_s"])
     }
 
+    @Test fun rawJsonExportFiltersEntryFieldsButPreservesOpaqueDataAndArrayEncoding() {
+        val source = org.json.JSONObject()
+            .put("entries", """[{"on_timeout":"remove","token":"test","data":{"on_timeout":"keep"}}]""")
+            .put("on_dismiss", "remove")
+        val exported = org.json.JSONObject(
+            pl.nes0x.islandkit.cards.configuration.ConfigurationJson.publicDocument(
+                source, pl.nes0x.taskerislandintegration.host.extendedFields,
+            ),
+        )
+        assertFalse(exported.has("on_dismiss"))
+        assertTrue(exported.get("entries") is String)
+        val item = org.json.JSONArray(exported.getString("entries")).getJSONObject(0)
+        assertFalse(item.has("token"))
+        assertFalse(item.has("on_timeout"))
+        assertEquals("keep", item.getJSONObject("data").getString("on_timeout"))
+    }
+
     @Test fun batchExportRemovesOnlyRetiredFieldsAndLeavesDraftIntact() {
         val raw = """[{"key":"timer","expanded":true,"expanded_timeout_s":5,"on_timeout":"callback","dismissible":true}]"""
         val draft = BuilderRules("action", mapOf("action" to "batch", "entries" to raw))

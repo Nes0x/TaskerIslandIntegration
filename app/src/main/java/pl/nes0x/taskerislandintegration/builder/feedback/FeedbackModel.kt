@@ -1,6 +1,7 @@
 package pl.nes0x.taskerislandintegration.builder.feedback
 
 import android.content.Context
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.booleanValue
@@ -56,7 +57,7 @@ internal fun collectBuilderFeedback(
                 val target = draft.normalizedKind()
                 val reason = when {
                     limit != null -> "$label · " + context.getString(KitR.string.inline_field_too_long, limit)
-                    builderState.mode == CardCommand.MODE && field.key == "kind" && target in setOf("option", "attach") &&
+                    builderState.mode == CardCommand.MODE && field.key == "kind" && target in setOf(CardKind.OPTION.wire, CardKind.ATTACH.wire) &&
                         configuration.stringValue(CardCommand.FIELD) in setOf("collapse", "dismiss", "keep_alive") ->
                         context.getString(R.string.unsupported_target, modeLabelResource(target)?.let(context::getString) ?: target)
                     else -> context.getString(CoreR.string.inline_check_field_1_s_7c59a4e9, label)
@@ -65,7 +66,7 @@ internal fun collectBuilderFeedback(
             }
         }
     }.filter(String::isNotBlank).distinct()
-    val lineHint = if (builderState.mode == "item") afterSendLineHint(draft, rules) else null
+    val lineHint = if (builderState.mode == CardKind.ITEM.wire) afterSendLineHint(draft, rules) else null
     val imageWarning = context.getString(KitR.string.image_size_field_warning)
     val warnings = builderState.warnings(context, allowOpen, rules, includeVariableNote = false)
     val importantDisplay = buildList {
@@ -89,13 +90,13 @@ internal fun collectBuilderFeedback(
         if (lineHint == KitR.string.line_hint_host_controls || lineHint == KitR.string.line_hint_enable_after_send) {
             add(context.getString(lineHint))
         }
-        if (builderState.mode == "item" && !draft.isDisabled("line_visible") &&
+        if (builderState.mode == CardKind.ITEM.wire && !draft.isDisabled("line_visible") &&
             (draft.keys.any { it.startsWith("line_") } || draft.booleanValue("peek"))
         ) {
             if (rules.surface) add(context.getString(R.string.after_send_choose_one))
             add(context.getString(R.string.builder_line_tap_note))
         }
-        if (builderState.mode == "item" && !draft.isDisabled("compact_visible")) {
+        if (builderState.mode == CardKind.ITEM.wire && !draft.isDisabled("compact_visible")) {
             if (configuration.stringValue("icon_tone") in setOf("", "accent") &&
                 listOf("emoji", "icon_b64").any { configuration.stringValue(it).isNotBlank() }
             ) add(context.getString(R.string.pill_icon_chip_hint))
@@ -107,7 +108,7 @@ internal fun collectBuilderFeedback(
             add(context.getString(R.string.tone_follows_essentials))
         }
         if (configuration.values.any { it.dynamic() }) add(context.getString(R.string.export_preview_tasker_values))
-        if (builderState.mode == "brief" && configuration.stringValue("shape") == "square" &&
+        if (builderState.mode == CardKind.BRIEF.wire && configuration.stringValue("shape") == "square" &&
             IslandBridge.previewHostInfo?.supportsCardShapes != false
         ) {
             add(context.getString(R.string.brief_shape_pair_hint))

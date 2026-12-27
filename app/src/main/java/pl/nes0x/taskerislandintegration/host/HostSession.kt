@@ -14,6 +14,7 @@ import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IslandHostHandle
 import com.sameerasw.island.sdk.IslandPayload
 import kotlin.math.sqrt
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 
@@ -145,9 +146,9 @@ internal class HostSession(
         if (!connected) return Delivery.OFFLINE
         return when (kind) {
             // The windowless entry point closes Brief without launching the app UI.
-            "brief" -> if (connection?.activeBriefPage == surfaceKey) sendToHost { openApp(surfaceKey) }
+            CardKind.BRIEF.wire -> if (connection?.activeBriefPage == surfaceKey) sendToHost { openApp(surfaceKey) }
                 else Delivery.BRIEF_INACTIVE
-            "item" -> sendToHost { if (dismiss) dismiss(surfaceKey) else collapse(surfaceKey) }
+            CardKind.ITEM.wire -> sendToHost { if (dismiss) dismiss(surfaceKey) else collapse(surfaceKey) }
             else -> Delivery.WRONG_TYPE
         }
     }
@@ -161,7 +162,7 @@ internal class HostSession(
     }
 
     fun closeActiveBrief() {
-        connection?.activeBriefPage?.let { closeSurface("brief", it) }
+        connection?.activeBriefPage?.let { closeSurface(CardKind.BRIEF.wire, it) }
     }
 
     fun expand(key: String) = sendToHost { expand(key) }
@@ -182,14 +183,14 @@ internal class HostSession(
             val assets = HashMap<String, Bitmap>()
             publish(
                 IslandPayload(
-                    items = live.getValue("item").map { HostPayloadFactory.item(it, assets, allowOpen) },
-                    briefCards = live.getValue("brief").map {
+                    items = live.getValue(CardKind.ITEM.wire).map { HostPayloadFactory.item(it, assets, allowOpen) },
+                    briefCards = live.getValue(CardKind.BRIEF.wire).map {
                         HostPayloadFactory.brief(it, assets, previewHostInfo?.supportsCardShapes == true, allowOpen)
                     },
                     attachments = if (previewHostInfo?.supportsAttachments == true) {
-                        live.getValue("attach").map(HostPayloadFactory::attachment)
+                        live.getValue(CardKind.ATTACH.wire).map(HostPayloadFactory::attachment)
                     } else emptyList(),
-                    options = live.getValue("option").map(HostPayloadFactory::option),
+                    options = live.getValue(CardKind.OPTION.wire).map(HostPayloadFactory::option),
                 ),
                 assets,
             )

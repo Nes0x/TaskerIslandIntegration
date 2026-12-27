@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sameerasw.island.sdk.IslandCardShape
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
@@ -54,7 +55,7 @@ internal fun InteractiveBriefPreview(
                 Text(stringResource(KitR.string.builder_back))
             }
             SurfaceBody(
-                configuration.surfaceKey("brief"), "brief", configuration,
+                configuration.surfaceKey(CardKind.BRIEF.wire), CardKind.BRIEF.wire, configuration,
                 info = IslandBridge.previewHostInfo, preview = onAction,
             )
         }

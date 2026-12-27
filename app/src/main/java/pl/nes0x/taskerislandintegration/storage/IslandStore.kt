@@ -6,8 +6,9 @@ import androidx.core.content.edit
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import java.security.SecureRandom
-import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.configuration.CardEntryStore
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.TOKEN_LIMIT
 import pl.nes0x.taskerislandintegration.design.AppPalette
 import pl.nes0x.taskerislandintegration.design.AppTheme
 import pl.nes0x.taskerislandintegration.design.colorHex
@@ -15,9 +16,7 @@ import pl.nes0x.taskerislandintegration.design.pickerHexColor
 
 /** Zapis konfiguracji i wpisów Wyspy. */
 object IslandStore {
-    private val cache = HashMap<String, List<IslandConfiguration>>()
-    // A failed read must not turn a later explicit clear into a no-op.
-    private val validKinds = HashSet<String>()
+    private val entries = CardEntryStore(::preferencesFor)
     private val random = SecureRandom()
     private fun preferencesFor(context: Context) = context.getSharedPreferences("island", Context.MODE_PRIVATE)
 
@@ -32,7 +31,7 @@ object IslandStore {
 
     @Synchronized
     fun setToken(context: Context, token: String) {
-        require(token.isNotBlank() && token.length <= 256) { "API token must contain 1 to 256 characters" }
+        require(token.isNotBlank() && token.length <= TOKEN_LIMIT) { "API token must contain 1 to $TOKEN_LIMIT characters" }
         preferencesFor(context).edit { putString("token", token) }
     }
 
@@ -44,7 +43,7 @@ object IslandStore {
     )
 
     fun isAuthorized(context: Context, presented: String?): Boolean {
-        if (presented != null && presented.length > 256) return false
+        if (presented != null && presented.length > TOKEN_LIMIT) return false
         val expected = token(context).toByteArray(StandardCharsets.UTF_8)
         val actual = presented.orEmpty().toByteArray(StandardCharsets.UTF_8)
         val matches = MessageDigest.isEqual(expected, actual)
@@ -94,32 +93,9 @@ object IslandStore {
     fun allowOpen(context: Context): Boolean = preferencesFor(context).getBoolean("allow_open", false)
     fun setAllowOpen(context: Context, enabled: Boolean) = preferencesFor(context).edit { putBoolean("allow_open", enabled) }
 
-    @Synchronized
-    fun load(context: Context, kind: String): List<IslandConfiguration> = cache.getOrPut(kind) {
-        try {
-            val stored = preferencesFor(context).getString("list_$kind", null) ?: "[]"
-            ConfigurationJson.restore(stored).also { validKinds.add(kind) }
-        } catch (exception: Exception) {
-            validKinds.remove(kind)
-            emptyList()
-        }
-    }
+    fun load(context: Context, kind: String) = entries.load(context, kind)
 
     fun save(context: Context, kind: String, list: List<IslandConfiguration>) = save(context, mapOf(kind to list))
 
-    @Synchronized
-    fun save(context: Context, lists: Map<String, List<IslandConfiguration>>) {
-        val changed = lists.filter { (kind, list) -> kind !in validKinds || cache[kind] != list }
-        if (changed.isNotEmpty()) {
-            preferencesFor(context).edit {
-                changed.forEach { (kind, list) ->
-                    putString("list_$kind", ConfigurationJson.stored(list))
-                }
-            }
-            validKinds.addAll(changed.keys)
-        }
-        // Keep the new entry identities even when persistence is unchanged: pending
-        // peek/expand requests are invalidated by replacement, not value equality.
-        cache.putAll(lists)
-    }
+    fun save(context: Context, lists: Map<String, List<IslandConfiguration>>) = entries.save(context, lists)
 }

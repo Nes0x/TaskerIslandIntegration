@@ -1,6 +1,7 @@
 package pl.nes0x.taskerislandintegration.island
 
 import android.content.Context
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.booleanValue
 import pl.nes0x.islandkit.cards.configuration.hasExpanded
@@ -32,17 +33,17 @@ internal class CommandExecutor(
     }
 
     private fun clear(context: Context, kinds: Set<String>): CommandResult {
-        if ("brief" in kinds) session.closeActiveBrief()
+        if (CardKind.BRIEF.wire in kinds) session.closeActiveBrief()
         val count = kinds.sumOf { IslandStore.load(context, it).size }
         IslandStore.save(context, kinds.associateWith { emptyList() })
         return publish(context, emptySet(), null).copy(removed = count)
     }
 
     private fun remove(context: Context, command: IslandCommand): CommandResult = with(command) {
-        if (target == "brief") session.closeSurface(target, surfaceKey)
+        if (target == CardKind.BRIEF.wire) session.closeSurface(target, surfaceKey)
         val entries = IslandStore.load(context, target)
         val remaining = entries.filterNot { it["key"] == key }
-        IslandStore.save(context, target, remaining)
+        if (remaining.size != entries.size) IslandStore.save(context, target, remaining)
         publish(context, emptySet(), null).copy(removed = entries.size - remaining.size)
     }
 
@@ -53,7 +54,7 @@ internal class CommandExecutor(
     }
 
     private fun display(app: Context, command: IslandCommand): CommandResult {
-        val item = IslandStore.load(app, "item").firstOrNull {
+        val item = IslandStore.load(app, CardKind.ITEM.wire).firstOrNull {
             it["key"] == command.key && IslandEntries.isLive(it, System.currentTimeMillis())
         }
         command.displayRequestIssue(item)?.let { return CommandResult(it) }
@@ -62,11 +63,11 @@ internal class CommandExecutor(
     }
 
     private fun isCurrent(app: Context, entry: IslandConfiguration?) =
-        entry != null && IslandEntries.isLive(entry, System.currentTimeMillis()) && IslandStore.load(app, "item").any { it === entry }
+        entry != null && IslandEntries.isLive(entry, System.currentTimeMillis()) && IslandStore.load(app, CardKind.ITEM.wire).any { it === entry }
 
     fun peekFromGesture(context: Context, key: String) {
         val app = context.applicationContext
-        val entry = IslandStore.load(app, "item").firstOrNull { it["key"] == key } ?: return
+        val entry = IslandStore.load(app, CardKind.ITEM.wire).firstOrNull { it["key"] == key } ?: return
         if (!entry.isDisabled("line_visible")) peek(key, emptyMap()) { isCurrent(app, entry) }
     }
 
@@ -81,7 +82,7 @@ internal class CommandExecutor(
         val updated = entries.first()
         IslandStore.save(context, kind, entries)
         val result = publish(context, setOf(kind), key).copy(saved = true)
-        if (kind != "item" || result.dispatch.delivery != Delivery.SENT) return result
+        if (kind != CardKind.ITEM.wire || result.dispatch.delivery != Delivery.SENT) return result
         val app = context.applicationContext
         val stillCurrent = { isCurrent(app, updated) }
         val followUp = when {

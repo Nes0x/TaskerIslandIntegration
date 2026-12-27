@@ -32,12 +32,12 @@ App Kotlin subpackages follow feature folders under the application namespace an
 
 | Folder | Responsibility | Tests |
 |---|---|---|
-| Island Kit `island-cards-core` (`pl.nes0x.islandkit.cards.*`) | Wire fields, models, JSON, validation, batches and merge rules | ConfigurationJsonTest, EntryRulesTest, CompactCellsTest |
+| Island Kit `island-cards-core` (`pl.nes0x.islandkit.cards.*`) | Wire fields, models, JSON, validation, storage, batches and merge rules | ConfigurationJsonTest, CardEntryStoreTest, EntryRulesTest, BriefTapPolicyTest, CompactCellsTest |
 | Kit `island-tasker-plugin` | Shared Tasker block/field contracts, substitution and image checks | TaskerFieldsTest, TaskerEventBufferTest, PluginProtocolTest and TaskerProfilesTest |
 | `tasker/`, `tasker/editor/` | Host dispatch, queries, filters, profile export, SEND and TAPPED | PluginProtocolTest, PluginEditorTest, TaskerProfilesTest |
 | App and shared editor resources | Bilingual labels, action aliases, import confirmation and validation | LocalizationResourcesTest, BuilderRulesTest |
 | `events/` | Tasker-independent notifications, event correlation and filters | BriefInteractionTest, PluginProtocolTest |
-| `island/` | Entry transitions, commands and publication through IslandBridge | IslandEntriesTest, BriefConfigurationTest |
+| `island/` | Entry transitions, deadline recovery, commands and publication through IslandBridge | IslandEntriesTest, BriefConfigurationTest, BriefInteractionTest |
 | `host/` | Binder session, host delivery state and SDK mapping | EssentialsHostTest, BriefInteractionTest, PillTest, BuilderMatrixTest |
 | Kit `island-cards-ui` | Shared BuilderLayout, BuilderDock, BuilderPreviewSurface, step history, controls, templates, appearance, image import, feedback and preview contracts | BuilderBackActionTest, BuilderStateTest, BuilderImageSourcesTest, BuilderSwipeTargetTest |
 | App `builder/`, `builder/feedback/` | Host integration, storage, orchestration, draft recovery and compatibility | BuilderIntegrationTest, BuilderUiTest, BuilderVisibilityGuidanceTest |

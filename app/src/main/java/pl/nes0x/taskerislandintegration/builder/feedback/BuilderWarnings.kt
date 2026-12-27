@@ -1,6 +1,8 @@
 package pl.nes0x.taskerislandintegration.builder.feedback
 
 import android.content.Context
+import pl.nes0x.islandkit.cards.configuration.CardActionKind
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.islandkit.cards.configuration.ATTACHMENT_HEIGHT_DP
 import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.Gestures
@@ -46,7 +48,7 @@ internal fun BuilderState.warnings(
     val inactive = rules.inputKeys - payload.keys - "token"
     fun off(key: String) = values.isDisabled(key)
     fun on(key: String) = values.booleanValue(key)
-    if (mode == "item") {
+    if (mode == CardKind.ITEM.wire) {
         if (off("compact_visible")) warnings.add(context.getString(when {
             !off("line_visible") -> R.string.warn_hidden
             rules.surface -> R.string.warn_panel_only
@@ -68,7 +70,7 @@ internal fun BuilderState.warnings(
         if (payload.keys.any { it == "text_tone" || it == "text2_tone" })
             warnings.add(context.getString(R.string.warn_tone))
     }
-    if (mode == "brief") {
+    if (mode == CardKind.BRIEF.wire) {
         if (IslandBridge.previewHostInfo?.supportsCardShapes == false &&
             (payload.booleanValue("draws_content") || payload.stringValue("shape").let {
                 it.equals("square", ignoreCase = true) || it.dynamic()
@@ -94,7 +96,7 @@ internal fun BuilderState.warnings(
     val dynamic = payload.filterValues { it.dynamic() }.keys
     if (includeVariableNote && dynamic.isNotEmpty()) warnings += context.getString(R.string.inline_conditional_on_tasker_variab_a56aa58f) + " · " + dynamic.joinToString(transform = ::fieldLabel)
     if ("priority" in inactive && "priority_override" in payload) warnings += context.getString(R.string.warn_priority)
-    if (mode == "brief" && payload.hasBriefPage()) {
+    if (mode == CardKind.BRIEF.wire && payload.hasBriefPage()) {
         val closesPage = Gestures.tokens(payload.briefTap(), true).any { it in setOf("remove", "clear", "dismiss", "collapse") }
         if (closesPage) warnings += context.getString(
             if (buttons.isEmpty()) R.string.inline_this_action_closes_the_page_8835fa87
@@ -104,7 +106,7 @@ internal fun BuilderState.warnings(
     fun checkActions(key: String, value: String) {
         val tokens = Gestures.tokens(value, true)
         val available = rules.actions(key)
-        val ignored = tokens.filter { it !in available && !it.startsWith("expand:") && !it.dynamic() }
+        val ignored = tokens.filter { it !in available && !it.startsWith(CardActionKind.EXPAND_TARGET.token) && !it.dynamic() }
         if (ignored.isNotEmpty()) warnings += "${fieldLabel(key)} · " + context.getString(R.string.inline_no_effect_a38d35e3) + " · " + actionSummary(context, ignored.joinToString("+"))
         if (tokens.size > 1 && tokens.any { it == "ignore" || it == "default" }) {
             warnings += "${fieldLabel(key)} · " + context.getString(R.string.inline_review_action_order_58d95e93) + " · " + actionSummary(context, tokens.joinToString("+"))
@@ -130,12 +132,12 @@ internal fun BuilderState.warnings(
     if (payload.integerOrNull("expanded_timeout_s")?.let { it > 0 } == true && !payload.hasExpanded())
         warnings += context.getString(R.string.inline_expanded_timeout_s_requires_84f3daa1)
     payload.integerOrNull("exp_height")?.let {
-        val range = if (mode == "attach") ATTACHMENT_HEIGHT_DP else PANEL_HEIGHT_DP
+        val range = if (mode == CardKind.ATTACH.wire) ATTACHMENT_HEIGHT_DP else PANEL_HEIGHT_DP
         if (it !in range) warnings += context.getString(R.string.inline_exp_height_must_be_1_s_2_s_d_b54aa468, range.first, range.last)
     }
     payload.integerOrNull("page_height")?.let { if (it !in PANEL_HEIGHT_DP) warnings += context.getString(R.string.inline_page_height_will_be_limited_b86464b6) }
     val cells = rules.cells.takeIf { "compact_cells" in payload }
-    if (mode == "item" && payload.stringValue("compact_cells").isNotBlank() &&
+    if (mode == CardKind.ITEM.wire && payload.stringValue("compact_cells").isNotBlank() &&
         "compact_cells" !in dynamic && cells == null)
         warnings += context.getString(R.string.inline_compact_cells_requires_a_jso_a214bca0)
     fun tooLong(value: String, limit: Int) = value.length > limit && !value.dynamic()
@@ -143,9 +145,9 @@ internal fun BuilderState.warnings(
         warnings += context.getString(R.string.warn_cell_text_limit)
     if (tooLong(payload.stringValue("match_title"), LONG_TEXT_LIMIT))
         warnings += context.getString(R.string.warn_track_title_limit)
-    if (mode == "option" && payload.stringValue("title").isBlank() && tooLong(payload.stringValue("text"), OPTION_TITLE_LIMIT))
+    if (mode == CardKind.OPTION.wire && payload.stringValue("title").isBlank() && tooLong(payload.stringValue("text"), OPTION_TITLE_LIMIT))
         warnings += context.getString(R.string.warn_switch_title_limit)
-    if (mode == "item" && payload.booleanValue("expand") && !payload.hasExpanded())
+    if (mode == CardKind.ITEM.wire && payload.booleanValue("expand") && !payload.hasExpanded())
         warnings += context.getString(R.string.inline_expand_requires_an_expanded_90862851)
     if (payload.booleanValue("merge")) warnings += context.getString(R.string.inline_merge_updates_only_supplied_b342f200)
     listOf("accent", "exp_bg", "exp_text_color").forEach { key ->

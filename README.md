@@ -18,6 +18,8 @@ You can show just a line. Leave the pill text and icon empty, then enter the lin
 
 After reconnecting, Essentials receives the saved items that are still active. A pending preview or expansion from the previous connection is cancelled.
 
+When using Tasker variables for an action, element type or ID, provide a non-empty value. Display text can be cleared with an empty value.
+
 ## Screenshots
 
 ### Island in action

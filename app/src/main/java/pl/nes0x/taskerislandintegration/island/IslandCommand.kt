@@ -1,6 +1,7 @@
 package pl.nes0x.taskerislandintegration.island
 
 import android.content.Context
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
@@ -35,7 +36,7 @@ internal class IslandCommand private constructor(context: Context, val input: Is
 /** Local prerequisites only. Essentials does not confirm whether it rendered the result. */
 internal fun IslandCommand.displayRequestIssue(item: IslandConfiguration?): Delivery? = when {
     action != CardCommand.EXPAND && action != CardCommand.PEEK -> null
-    target != "item" -> Delivery.WRONG_TYPE
+    target != CardKind.ITEM.wire -> Delivery.WRONG_TYPE
     item == null -> Delivery.MISSING
     action == CardCommand.EXPAND && !item.hasExpanded() -> Delivery.NO_VIEW
     action == CardCommand.PEEK && item.isDisabled("line_visible") -> Delivery.NO_LINE

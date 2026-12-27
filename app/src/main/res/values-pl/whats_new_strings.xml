@@ -25,4 +25,6 @@
     <string name="whats_new_compact_body">Jeśli brakuje ikony, tekst zajmuje jej miejsce. Pusta pigułka nie dodaje już kropki na wyspie.</string>
     <string name="whats_new_fields">Czytelniejsze formularze</string>
     <string name="whats_new_fields_body">Komunikaty wskazują pola do poprawy. W kreatorze i w Taskerze znajdziesz te same nazwy akcji.</string>
+    <string name="whats_new_expiry">Zapisane karty i zmienne Taskera</string>
+    <string name="whats_new_expiry_body">Po ponownym uruchomieniu aplikacja sprawdza terminy wygaśnięcia. Nowe akcje zatrzymają się, gdy zmienna celu będzie pusta. Pustą wartością nadal możesz wyczyścić tekst.</string>
 </resources>

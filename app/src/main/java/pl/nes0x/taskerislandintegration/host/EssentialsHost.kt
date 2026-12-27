@@ -3,15 +3,17 @@ package pl.nes0x.taskerislandintegration.host
 import android.content.Context
 import android.content.pm.PackageManager
 import com.sameerasw.island.sdk.IslandIdentity
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.islandkit.cards.configuration.CardCommand
+import pl.nes0x.islandkit.cards.configuration.LEGACY_HOST_FIELDS
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
 import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
 
 internal const val ESSENTIALS = "com.sameerasw.essentials"
 // Retired fields remain readable in existing profiles but are not part of the upstream SDK.
-internal val extendedFields = setOf("expanded_timeout_s", "on_timeout", "on_dismiss")
+internal val extendedFields = LEGACY_HOST_FIELDS
 
 internal enum class Publisher { ORIGINAL, UNKNOWN, ABSENT }
 
@@ -49,10 +51,10 @@ internal data class EssentialsHost(val publisher: Publisher, val version: String
 
 /** Export only upstream capabilities. A legacy draft stays intact until the user saves it. */
 internal fun BuilderRules.forExport(): BuilderRules {
-    if (mode == "item") return excluding(extendedFields)
+    if (mode == CardKind.ITEM.wire) return excluding(extendedFields)
     if (mode != CardCommand.MODE) return this
     val original = payload()
-    if (original[CardCommand.FIELD] != "batch") return this
+    if (original[CardCommand.FIELD] != CardCommand.BATCH.wire) return this
     val entries = original["entries"] ?: return this
     val filtered = runCatching {
         val array = ConfigurationJson.array(entries)

@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.design.BuilderIcon
 import pl.nes0x.taskerislandintegration.design.DesignIcon
+import pl.nes0x.taskerislandintegration.design.PluginGlyph
 
 @Composable
 internal fun WhatsNewOnUpdate() {
@@ -81,8 +82,9 @@ internal fun WhatsNewDialog(versionName: String, onDismiss: () -> Unit) {
                 WhatsNewHighlight("peek", R.string.whats_new_compact, R.string.whats_new_compact_body)
                 WhatsNewHighlight("tap", R.string.whats_new_fields, R.string.whats_new_fields_body)
                 WhatsNewHighlight("settings", R.string.whats_new_original, R.string.whats_new_original_body)
-                WhatsNewHighlight("action", R.string.whats_new_options, R.string.whats_new_options_body)
-                WhatsNewHighlight("save", R.string.whats_new_profiles, R.string.whats_new_profiles_body)
+                WhatsNewHighlight(PluginGlyph.ACTION.wire, R.string.whats_new_options, R.string.whats_new_options_body)
+                WhatsNewHighlight(PluginGlyph.SAVE.wire, R.string.whats_new_profiles, R.string.whats_new_profiles_body)
+                WhatsNewHighlight(PluginGlyph.TIME.wire, R.string.whats_new_expiry, R.string.whats_new_expiry_body)
             }
         },
         confirmButton = {

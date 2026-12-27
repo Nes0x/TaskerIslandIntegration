@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Restore expiry checks at startup and after clock changes. Drain overdue cards before replacing the same ID and ignore duplicate switch state callbacks.
+- Reject ambiguous documents, invalid SEND extras and empty dynamic targets. Omit retired extensions from raw JSON and library exports while retaining existing drafts.
+- Share typed Tasker XML records with the importer and keep the original Essentials package, editor names, action codes and SDK limits.
+
 - Hide empty compact content without sending a placeholder dot to Essentials. Preserve lines, expanded views and user-entered dots.
 - Use shared Tasker fields, confirmation dialogs and localized validation. Keep original Essentials capabilities and existing Tasker profiles.
 

@@ -18,6 +18,8 @@ Możesz wyświetlić samą linię. Zostaw puste pola tekstu i ikony pigułki, a 
 
 Po ponownym połączeniu Essentials otrzymuje zapisane elementy, które są nadal aktywne. Oczekujący podgląd lub rozwinięcie z poprzedniego połączenia zostają anulowane.
 
+Jeśli używasz zmiennych Taskera do wyboru akcji, typu elementu lub jego ID, podaj niepustą wartość. Pustą wartością możesz wyczyścić wyświetlany tekst.
+
 ## Zrzuty ekranu
 
 ### Wyspa w praktyce

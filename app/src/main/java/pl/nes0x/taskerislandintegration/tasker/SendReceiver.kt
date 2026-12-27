@@ -49,7 +49,7 @@ abstract class SendReceiverBase : BroadcastReceiver() {
         val inputFields = LinkedHashMap<String, String>()
         var size = 0L
         for (key in extras.keySet()) {
-            val value = extras.get(key) ?: continue
+            val value = extras.get(key) ?: return null
             val text = when (value) {
                 is String, is Number, is Boolean -> value.toString()
                 else -> return null

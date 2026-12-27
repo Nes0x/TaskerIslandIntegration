@@ -55,6 +55,36 @@ import pl.nes0x.taskerislandintergration.TaskerIslandIntegrationService
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class BriefInteractionTest {
+    @Test fun overdueActionRunsOnceBeforeSameKeyReplacementCanBeRemoved() {
+        val due = mapOf("key" to "desk", "_exp" to "1", "on_expire" to "callback+remove", "data" to "old")
+        IslandStore.save(application, "item", listOf(due))
+        send("""{"key":"desk","text":"new","merge":true}""")
+        IslandBridge.refreshExpiry(application)
+        IslandBridge.refreshExpiry(application)
+        assertEquals("new", IslandStore.load(application, "item").single()["text"])
+        val expired = callbacks().filter { it.getStringExtra("gesture") == "expire" }
+        assertEquals("old", expired.single().getStringExtra("data"))
+    }
+
+    @Test fun switchEchoDoesNotRepeatAnEventOrPublication() {
+        send("""{"kind":"option","key":"lamp","title":"Lamp","checked":false}""")
+        val initial = publications
+        IslandBridge.optionChanged(application, "lamp", true)
+        IslandBridge.optionChanged(application, "lamp", true)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(initial + 1, publications)
+        assertEquals("true", IslandStore.load(application, "option").single()["checked"])
+        assertEquals(1, callbacks().count { it.getStringExtra("gesture") == "option" })
+    }
+
+    @Test fun aDuplicateActionInCustomJsonCannotTurnAnUpdateIntoClear() {
+        send("""{"key":"a","text":"saved"}""")
+        val initial = publications
+        send("""{"action":"republish","action":"clear"}""")
+        assertEquals(initial, publications)
+        assertEquals("saved", IslandStore.load(application, "item").single()["text"])
+    }
+
     private val application get() = RuntimeEnvironment.getApplication()
     private val surfaceKey = "brief.desk"
     private val requests = mutableListOf<Pair<String, String>>()
@@ -536,6 +566,11 @@ class BriefInteractionTest {
         assertEquals(50, IslandBridge.surfaceConfiguration("typed")?.second?.integerOrNull("exp_progress"))
         intent.putExtra("action", "clear").putExtra("kind", Bundle())
         SendReceiver().onReceive(application, intent)
+        assertNotNull(IslandBridge.surfaceConfiguration("typed"))
+        intent.putExtra("kind", null as String?)
+        SendReceiver().onReceive(application, intent)
+        assertNotNull(IslandBridge.surfaceConfiguration("typed"))
+        send("""{"action":"clear","kind":null}""")
         assertNotNull(IslandBridge.surfaceConfiguration("typed"))
     }
 

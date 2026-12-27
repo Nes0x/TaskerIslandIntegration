@@ -32,6 +32,7 @@ import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.builder.feedback.BuilderOperation
 import pl.nes0x.taskerislandintegration.design.IslandInputShape
 import pl.nes0x.taskerislandintegration.host.forExport
+import pl.nes0x.taskerislandintegration.host.extendedFields
 import pl.nes0x.taskerislandintegration.island.IslandEntries
 import pl.nes0x.taskerislandintegration.storage.BuilderLibrary
 import pl.nes0x.taskerislandintegration.storage.IslandStore
@@ -71,7 +72,7 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
     fun export(): String {
         val jsonObject = ConfigurationJson.parse(input)
         ListValidator.checkLists(parseConfiguration(jsonObject))
-        return ConfigurationJson.publicDocument(jsonObject)
+        return ConfigurationJson.publicDocument(jsonObject, extendedFields)
     }
     var pending by builderState::pendingFile
     fun documentOperation(block: suspend () -> Unit) {
@@ -192,7 +193,7 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
             builderState.importJson(context, json)
         } catch (_: IllegalArgumentException) {
             builderState.editingJson = json
-            builderState.dialog = "import"
+            builderState.activeDialog = BuilderDialog.Import
             return@change
         }
         if (token != null) builderState.values["token"] = token
@@ -202,17 +203,19 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
     }
     val saved = IslandEntries.kinds.associateWith { IslandStore.load(context, it) }
     val types = projects.map { it.mode }.toSet() + saved.filterValues { it.isNotEmpty() }.keys
-    val valid = name.isNotBlank() && builderState.unsupported.isEmpty() && builderState.errors(context, builderState.rules().forExport()).isEmpty()
+    val exportRules = builderState.rules().forExport()
+    val valid = name.isNotBlank() && builderState.unsupported.isEmpty() && builderState.errors(context, exportRules).isEmpty()
+    fun projectJson() = builderState.json(exportRules.payload()).toString()
     AlertDialog(onDismissRequest = close, title = { Text(context.getString(KitR.string.inline_library_7fbb546c)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(context.getString(R.string.inline_saved_locally_without_token_1ac3d92c))
             OutlinedTextField(name, { name = it }, label = { Text(context.getString(R.string.inline_project_name_4dfc9d1b)) }, shape = IslandInputShape)
             FlowRow {
                 TextButton(enabled = valid, onClick = { change {
-                    builderState.projectIdentifier = library.save(name, builderState.mode, builderState.json().toString())
+                    builderState.projectIdentifier = library.save(name, builderState.mode, projectJson())
                 } }) { Text(context.getString(R.string.inline_save_as_new_b866dc44)) }
                 builderState.projectIdentifier?.let { identifier ->
-                    TextButton(enabled = valid, onClick = { change { library.save(name, builderState.mode, builderState.json().toString(), identifier) } }) {
+                    TextButton(enabled = valid, onClick = { change { library.save(name, builderState.mode, projectJson(), identifier) } }) {
                         Text(context.getString(R.string.inline_update_42940a34))
                     }
                 }
