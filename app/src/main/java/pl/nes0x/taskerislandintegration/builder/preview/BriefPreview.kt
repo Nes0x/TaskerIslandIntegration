@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sameerasw.island.sdk.IslandCardShape
+import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.briefTap
@@ -50,7 +51,7 @@ internal fun InteractiveBriefPreview(
     if (pageOpen) {
         Column(pageMotion.fillMaxWidth().testTag("builder_preview_brief_page")) {
             TextButton(onClick = { pageOpen = false }) {
-                Text(stringResource(R.string.inline_back_bd6aff21))
+                Text(stringResource(KitR.string.builder_back))
             }
             SurfaceBody(
                 configuration.surfaceKey("brief"), "brief", configuration,

@@ -6,9 +6,22 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.booleanValue
+import pl.nes0x.islandkit.cards.configuration.configurationMessage
+import pl.nes0x.islandkit.cards.configuration.fieldValueOrAlias
+import pl.nes0x.islandkit.cards.configuration.hasExpanded
+import pl.nes0x.islandkit.cards.configuration.pairs
+import pl.nes0x.islandkit.cards.configuration.parseConfiguration
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.core.R as CoreR
+import pl.nes0x.islandkit.cards.model.Pill
+import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.builder.BuilderOptionCategory
 import pl.nes0x.taskerislandintegration.builder.BuilderState
+import pl.nes0x.taskerislandintegration.builder.UnknownDraftFields
 import pl.nes0x.taskerislandintegration.builder.afterSendLineHint
 import pl.nes0x.taskerislandintegration.builder.builderOptionCategory
 import pl.nes0x.taskerislandintegration.builder.events
@@ -24,23 +37,14 @@ import pl.nes0x.taskerislandintegration.builder.readDocument
 import pl.nes0x.taskerislandintegration.builder.templateGroups
 import pl.nes0x.taskerislandintegration.builder.visibilityConflict
 import pl.nes0x.taskerislandintegration.builder.visibleInForm
-import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
-import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
-import pl.nes0x.islandkit.cards.configuration.booleanValue
-import pl.nes0x.islandkit.cards.configuration.fieldValueOrAlias
-import pl.nes0x.islandkit.cards.configuration.hasExpanded
-import pl.nes0x.islandkit.cards.configuration.pairs
-import pl.nes0x.islandkit.cards.configuration.parseConfiguration
-import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.taskerislandintegration.host.Delivery
 import pl.nes0x.taskerislandintegration.host.EssentialsHost
 import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
 import pl.nes0x.taskerislandintegration.host.Publisher
 import pl.nes0x.taskerislandintegration.host.forExport
-import pl.nes0x.taskerislandintegration.host.Delivery
 import pl.nes0x.taskerislandintegration.island.IslandCommand
 import pl.nes0x.taskerislandintegration.island.IslandEntries
 import pl.nes0x.taskerislandintegration.island.displayRequestIssue
-import pl.nes0x.islandkit.cards.model.Pill
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -61,12 +65,12 @@ class BuilderRulesTest {
     }
 
     @Test fun guideDistinguishesAllowedLineFromAutomaticOrBlockedDisplay() {
-        assertEquals(R.string.line_hint_enable_after_send, afterSendLineHint(mapOf("line_visible" to "true")))
-        assertEquals(R.string.line_hint_disabled, afterSendLineHint(mapOf("line_visible" to "false", "peek" to "true")))
-        assertEquals(R.string.warn_expand_priority, afterSendLineHint(mapOf("expanded" to "true", "expand" to "true", "peek" to "true")))
-        assertEquals(R.string.builder_hint_tasker_value, afterSendLineHint(mapOf("line_visible" to "%enable_line", "peek" to "true")))
-        assertEquals(R.string.line_hint_add_content, afterSendLineHint(mapOf("peek" to "true")))
-        assertEquals(R.string.line_hint_host_controls, afterSendLineHint(mapOf("peek" to "true", "text" to "%status")))
+        assertEquals(KitR.string.line_hint_enable_after_send, afterSendLineHint(mapOf("line_visible" to "true")))
+        assertEquals(KitR.string.line_hint_disabled, afterSendLineHint(mapOf("line_visible" to "false", "peek" to "true")))
+        assertEquals(KitR.string.warn_expand_priority, afterSendLineHint(mapOf("expanded" to "true", "expand" to "true", "peek" to "true")))
+        assertEquals(KitR.string.builder_hint_tasker_value, afterSendLineHint(mapOf("line_visible" to "%enable_line", "peek" to "true")))
+        assertEquals(KitR.string.line_hint_add_content, afterSendLineHint(mapOf("peek" to "true")))
+        assertEquals(KitR.string.line_hint_host_controls, afterSendLineHint(mapOf("peek" to "true", "text" to "%status")))
     }
 
     @Test fun feedbackHighlightIgnoresTipsAndResolvedOrReorderedProblems() {
@@ -120,10 +124,10 @@ class BuilderRulesTest {
             "line_tone" to "alert", "accent" to "#122334",
         ))
         val groups = rules.schema.groups
-        assertEquals(setOf("tone", "accent"), groups.single { it.title == R.string.builder_shared_colors }.fields.map { it.key }.toSet())
-        assertNull(builderOptionCategory(R.string.builder_shared_colors))
-        assertTrue(groups.single { it.title == R.string.inline_pill_4b10a36b }.fields.any { it.key == "icon_tone" })
-        assertTrue(groups.single { it.title == R.string.inline_line_and_actions_after_sendi_9e9c5b1f }.fields.any { it.key == "line_tone" })
+        assertEquals(setOf("tone", "accent"), groups.single { it.title == CoreR.string.builder_shared_colors }.fields.map { it.key }.toSet())
+        assertNull(builderOptionCategory(CoreR.string.builder_shared_colors))
+        assertTrue(groups.single { it.title == CoreR.string.inline_pill_4b10a36b }.fields.any { it.key == "icon_tone" })
+        assertTrue(groups.single { it.title == CoreR.string.inline_line_and_actions_after_sendi_9e9c5b1f }.fields.any { it.key == "line_tone" })
         assertEquals("accent", rules.payload().stringValue("tone"))
         assertEquals("none", rules.payload().stringValue("icon_tone"))
         assertEquals("alert", rules.payload().stringValue("line_tone"))
@@ -133,7 +137,7 @@ class BuilderRulesTest {
     @Test fun optionsGroupSettingsByWhatTheyChange() {
         fun section(mode: String, key: String) = modeSchema(mode).groups.single { group -> group.fields.any { it.key == key } }.title
         for (mode in listOf("item", "brief", "attach", "option")) {
-            assertEquals(R.string.builder_update_item, section(mode, "merge"))
+            assertEquals(CoreR.string.builder_update_item, section(mode, "merge"))
             assertEquals(section(mode, "expire_s"), section(mode, "on_expire"))
         }
         for (mode in listOf("item", "brief", "attach")) {
@@ -175,9 +179,9 @@ class BuilderRulesTest {
     }
 
     @Test fun optionsNestUnderTheirComponentAndHideDisabledPanels() {
-        assertEquals(BuilderOptionCategory.PILL, builderOptionCategory(R.string.inline_custom_pill_layout_417b4a21))
-        assertEquals(BuilderOptionCategory.BRIEF, builderOptionCategory(R.string.inline_brief_tap_and_page_e1639034))
-        for (group in listOf(R.string.inline_buttons_b1d42693, R.string.builder_view_pages, R.string.builder_view_input)) {
+        assertEquals(BuilderOptionCategory.PILL, builderOptionCategory(CoreR.string.inline_custom_pill_layout_417b4a21))
+        assertEquals(BuilderOptionCategory.BRIEF, builderOptionCategory(CoreR.string.inline_brief_tap_and_page_e1639034))
+        for (group in listOf(CoreR.string.inline_buttons_b1d42693, CoreR.string.builder_view_pages, CoreR.string.builder_view_input)) {
             assertEquals(BuilderOptionCategory.PANEL, builderOptionCategory(group))
         }
         assertFalse(hasPanelOptions(BuilderRules("item", mapOf("expanded" to "false", "exp_title" to "Stored"))))
@@ -207,22 +211,22 @@ class BuilderRulesTest {
         state.setField("expand", "%open_view")
         state.setField("peek", "true")
         assertEquals("%open_view", state.values["expand"])
-        assertEquals(R.string.after_send_variable_conflict, afterSendLineHint(state.values))
+        assertEquals(KitR.string.after_send_variable_conflict, afterSendLineHint(state.values))
     }
 
     @Test fun guideReportsConfiguredContentThatAVisibilitySwitchHides() {
-        assertEquals(R.string.warn_both_hidden, visibilityConflict("item", mapOf("compact_visible" to "false", "line_visible" to "false")))
-        assertEquals(R.string.warn_expanded, visibilityConflict("item", mapOf("expanded" to "false", "exp_body" to "Hello")))
-        assertEquals(R.string.warn_page, visibilityConflict("brief", mapOf("page" to "false", "exp_title" to "Hello")))
+        assertEquals(KitR.string.warn_both_hidden, visibilityConflict("item", mapOf("compact_visible" to "false", "line_visible" to "false")))
+        assertEquals(KitR.string.warn_expanded, visibilityConflict("item", mapOf("expanded" to "false", "exp_body" to "Hello")))
+        assertEquals(KitR.string.warn_page, visibilityConflict("brief", mapOf("page" to "false", "exp_title" to "Hello")))
         assertNull(visibilityConflict("brief", mapOf("page" to "%show_page", "exp_title" to "Hello")))
         assertNull(visibilityConflict("brief", mapOf("page" to "false")))
     }
 
     @Test fun guidePointsToTheControlForAnExpiryActionWithoutATimer() {
         val fields = mapOf("on_expire" to "callback", "expire_s" to "0")
-        assertEquals(listOf(R.string.warn_expire), groupConflicts(R.string.inline_updates_and_expiry_4c74f8c2, fields, BuilderRules("item", fields)))
+        assertEquals(listOf(KitR.string.warn_expire), groupConflicts(CoreR.string.inline_updates_and_expiry_4c74f8c2, fields, BuilderRules("item", fields)))
         val dynamic = fields + ("expire_s" to "%duration")
-        assertTrue(groupConflicts(R.string.inline_updates_and_expiry_4c74f8c2, dynamic, BuilderRules("item", dynamic)).isEmpty())
+        assertTrue(groupConflicts(CoreR.string.inline_updates_and_expiry_4c74f8c2, dynamic, BuilderRules("item", dynamic)).isEmpty())
     }
 
     @Test fun unavailablePillTextTintsStayInSavedDataButNotInTheForm() {
@@ -355,7 +359,7 @@ class BuilderRulesTest {
         check("action", "peek_ms", 1000, 8000, mapOf("action" to "peek"))
         assertTrue(BuilderRules("action", mapOf("action" to "peek", "peek_ms" to "0")).errors(context).isEmpty())
         val hidden = mapOf("expand" to "true", "peek" to "true", "text" to "Hi")
-        assertEquals(R.string.line_hint_host_controls, afterSendLineHint(hidden))
+        assertEquals(KitR.string.line_hint_host_controls, afterSendLineHint(hidden))
         assertTrue(BuilderRules("item", hidden + mapOf("expanded" to "true", "peek_ms" to "10")).errors(context).isEmpty())
     }
 
@@ -363,15 +367,21 @@ class BuilderRulesTest {
         val state = BuilderState()
         state.importJson(context, """{"expanded":true,"expanded_timeout_s":99999,"on_timeout":"callback"}""")
         val draft = state.rules()
-        for (publisher in Publisher.entries) {
-            val host = EssentialsHost(publisher, "test", 76)
-            val rules = draft.forExport(host, portable = false)
-            assertEquals(host.extended, "expanded_timeout_s" in rules.payload())
-            assertEquals(host.extended, rules.errors(context).isNotEmpty())
-            assertEquals(host.extended, "timeout" in state.events(context, false, rules))
-            assertSame(draft, draft.forExport(host, portable = true))
-        }
+        val rules = draft.forExport()
+        assertFalse("expanded_timeout_s" in rules.payload())
+        assertTrue(rules.errors(context).isEmpty())
+        assertFalse("timeout" in state.events(context, false, rules))
         assertEquals("99999", state.values["expanded_timeout_s"])
+    }
+
+    @Test fun batchExportRemovesOnlyRetiredFieldsAndLeavesDraftIntact() {
+        val raw = """[{"key":"timer","expanded":true,"expanded_timeout_s":5,"on_timeout":"callback","dismissible":true}]"""
+        val draft = BuilderRules("action", mapOf("action" to "batch", "entries" to raw))
+        val exported = org.json.JSONArray(draft.forExport().payload().getValue("entries")).getJSONObject(0)
+        assertFalse(exported.has("expanded_timeout_s"))
+        assertFalse(exported.has("on_timeout"))
+        assertTrue(exported.getBoolean("dismissible"))
+        assertTrue(draft.payload().getValue("entries").contains("on_timeout"))
     }
 
     @Test fun dependentControlsFollowContentAndKeepUnknownTaskerLists() {
@@ -399,7 +409,7 @@ class BuilderRulesTest {
             "exp_buttons" to """[{"label":"A","id":"a"},{"label":"B","actions":"$actions"}]""",
         ))
         assertTrue(rules("tasker+expand:MyKey+open+none").errors(context, runtime = true).isEmpty())
-        val issue = context.getString(R.string.invalid_button_action, 2)
+        val issue = context.getString(CoreR.string.invalid_button_action, 2)
         assertEquals(listOf(issue), rules("callback+typo").errors(context))
         assertEquals(listOf(issue), rules("expand:").errors(context))
         assertTrue(rules("%action").errors(context).isEmpty())
@@ -536,11 +546,12 @@ class BuilderRulesTest {
         limits.forEach { (mode, field, limit) ->
             val extra = if (mode == "action") mapOf("action" to "remove") else emptyMap()
             val value = "x".repeat(limit)
+            val label = context.getString(BuilderRules(mode, extra).fields.getValue(field).label)
             assertTrue("$mode/$field at limit", BuilderRules(mode, extra + (field to value)).errors(context).none {
-                it == context.getString(R.string.inline_check_field_1_s_7c59a4e9, field)
+                it == context.getString(CoreR.string.inline_check_field_1_s_7c59a4e9, label)
             })
             assertTrue("$mode/$field over limit", BuilderRules(mode, extra + (field to value + "x")).errors(context).contains(
-                context.getString(R.string.inline_check_field_1_s_7c59a4e9, field)
+                context.getString(CoreR.string.inline_check_field_1_s_7c59a4e9, label)
             ))
         }
         assertTrue(BuilderRules("brief", mapOf("title" to "%TASKER_TITLE%")).errors(context).isEmpty())
@@ -576,7 +587,9 @@ class BuilderRulesTest {
     @Test fun nestedUnknownFieldsRequireConsentAndBatchDoesNotLeakDisabledSettings() {
         val builderState = BuilderState()
         val text = """{"kind":"brief","exp_buttons":[{"label":"OK","future":"a"}]}"""
-        assertTrue(runCatching { builderState.importJson(context, text) }.exceptionOrNull()!!.message!!.contains("exp_buttons[0].future"))
+        val failure = requireNotNull(runCatching { builderState.importJson(context, text) }.exceptionOrNull())
+        assertTrue(failure is UnknownDraftFields)
+        assertTrue("exp_buttons[0].future" in failure.configurationMessage(context, R.string.review_json))
         builderState.importJson(context, """{"action":"batch","entries":[{"expanded":false,"exp_title":"old","text":"ok"}]}""")
         assertFalse(builderState.buildConfiguration().stringValue("entries").contains("old"))
         builderState.setField("entries","""[{"exp_progress":101}]""")

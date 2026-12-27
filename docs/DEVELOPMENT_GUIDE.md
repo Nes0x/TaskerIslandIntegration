@@ -6,7 +6,7 @@
 
 Use JDK 21, Python 3.11+, Git and Android command-line tools. From the project root run `bash scripts/setup.sh` to install missing SDK packages and verify the sibling Island Kit checkout. Setup does not build or run tests. Use `bash scripts/verify.sh --check-kit` to check the pinned kit without changing it.
 
-The build consumes `../nesland-island-kit` through Gradle composite build. Set `ISLAND_KIT_DIR` to use an existing alternate checkout. The repository does not clone, reset or modify the kit or the original Essentials fork.
+The build consumes `../nesland-island-kit` through Gradle composite build. Set `ISLAND_KIT_DIR` to use an existing alternate checkout. The repository does not clone, reset or modify the kit or the upstream Essentials repository.
 
 Use Material 3 and test dynamic color, dark mode, accessible labels, scalable text and errors in both languages.
 
@@ -14,7 +14,7 @@ Use Material 3 and test dynamic color, dark mode, accessible labels, scalable te
 
 Apply the shared swipe detector to the screen scaffold. Observe consumed presses on buttons and cards, defer to child controls that consume movement, and cancel clicks after horizontal touch slop. Verify the app boundaries separately from Tasker editors, where swipes stay within the editor. Keep the draft first in both preview sizes and measure saved pills before placement. Check the feedback icon and count with increased font size.
 
-[English screenshots](../README.md#screenshots) · [Polish screenshots](../README.pl.md#zrzuty-ekranu). Use the app's Settings, template menu and Basics, Options and Export screens as references. Match the same Jetpack Compose Material 3 components in the app and the Tasker editor.
+[English screenshots](../README.md#screenshots) · [Polish screenshots](../README.pl.md#zrzuty-ekranu). Use the app's Settings, template menu and Content, Options and Export screens as references. Match the same Jetpack Compose Material 3 components in the app and the Tasker editor.
 
 - **Layout:** Reuse the shared builder components from the sibling `island-cards-ui` artifact and the app orchestration in [`Builder.kt`](../app/src/main/java/pl/nes0x/taskerislandintegration/builder/Builder.kt). Group related controls in rounded surfaces, with more space between groups than within a group. Keep basic choices visible and fold advanced options into labeled sections. Match icon fields to other outlined text fields. Use short status text and put optional help beside its control; keep required warnings and confirmations visible.
 - **Icons:** Reuse the semantic glyphs in the shared `BuilderPresentation` and Tasker plugin icons for prominent sections, actions and settings routes. Prefer one meaningful Material-style icon per section or action; don't repeat the same glyph on nearby headings or add decorative emoji to form labels. Keep configurable content icons separate: reuse the shared `SymbolPicker` for searchable Material Rounded plus custom symbols or Tasker variables where the payload supports them. Don't reintroduce a separate Emoji tab or replace existing emoji values.
@@ -22,7 +22,7 @@ Apply the shared swipe detector to the screen scaffold. Observe consumed presses
 - **Builder feedback:** Put validation, display limitations and operation results in Feedback. Keep field help, correction messages inside an active dialog, and confirmations next to their controls. Use one short, tappable highlight for new important feedback or an operation result, not a repeating animation.
 - **Options navigation:** Open a focused page for a section or subgroup with several visible settings. Keep a single setting in its current list. Keep the pinned preview and Feedback available; Back returns to the preceding category or list at the same scroll position.
 - **Motion:** Keep editor transitions short. Respect the Reduce motion preference and Android's animation setting; never make a state change depend on an animation finishing. Animate the smallest changing area, with one resize owner per panel. Use stable keys for animated saved rows and remove outgoing controls immediately.
-- **Actions and accessibility:** Keep **Check before adding** in the expanded preview bar in both editors, or directly in the top navigation for a command without a preview. Keep the editor scrollable with the keyboard open and reserve its inset only once. Use simple English and Polish string resources. Give icon-only actions localized accessibility labels and 48 dp touch targets; don't announce decorative icons twice. Verify both editors at a narrow width, with large text and light and dark themes. Use `BuilderUiTest`, `MaterialUiTest` and `EnglishUiTest` for relevant changes; distinguish tests from what you actually saw on a device.
+- **Actions and accessibility:** The shared dock offers **Test** while the preview is collapsed. Keep **Check before adding** in the expanded preview bar in both editors, or directly in the top navigation for a command without a preview. Keep the editor scrollable with the keyboard open and reserve its inset only once. Use simple English and Polish string resources. Give icon-only actions localized accessibility labels and 48 dp touch targets; don't announce decorative icons twice. Verify both editors at a narrow width, with large text and light and dark themes. Use `BuilderUiTest`, `MaterialUiTest` and `EnglishUiTest` for relevant changes; distinguish tests from what you actually saw on a device.
 
 ## Code and tests
 
@@ -32,13 +32,14 @@ App Kotlin subpackages follow feature folders under the application namespace an
 
 | Folder | Responsibility | Tests |
 |---|---|---|
-| Island Kit `island-cards-core` (`pl.nes0x.islandkit.cards.*`) | Wire fields, models, JSON, validation, batches and merge rules | ConfigurationJsonTest |
-| Kit `island-tasker-plugin` | Shared Tasker block/field contracts, substitution and image checks | TaskerFieldsTest; app compatibility tests remain in PluginProtocolTest and TaskerProfilesTest |
+| Island Kit `island-cards-core` (`pl.nes0x.islandkit.cards.*`) | Wire fields, models, JSON, validation, batches and merge rules | ConfigurationJsonTest, EntryRulesTest, CompactCellsTest |
+| Kit `island-tasker-plugin` | Shared Tasker block/field contracts, substitution and image checks | TaskerFieldsTest, TaskerEventBufferTest, PluginProtocolTest and TaskerProfilesTest |
 | `tasker/`, `tasker/editor/` | Host dispatch, queries, filters, profile export, SEND and TAPPED | PluginProtocolTest, PluginEditorTest, TaskerProfilesTest |
+| App and shared editor resources | Bilingual labels, action aliases, import confirmation and validation | LocalizationResourcesTest, BuilderRulesTest |
 | `events/` | Tasker-independent notifications, event correlation and filters | BriefInteractionTest, PluginProtocolTest |
 | `island/` | Entry transitions, commands and publication through IslandBridge | IslandEntriesTest, BriefConfigurationTest |
 | `host/` | Binder session, host delivery state and SDK mapping | EssentialsHostTest, BriefInteractionTest, PillTest, BuilderMatrixTest |
-| Kit `island-cards-ui` | Shared builder state, controls, templates, appearance, image import, feedback and preview contracts | BuilderStateTest, BuilderImageSourcesTest, BuilderSwipeTargetTest |
+| Kit `island-cards-ui` | Shared BuilderLayout, BuilderDock, BuilderPreviewSurface, step history, controls, templates, appearance, image import, feedback and preview contracts | BuilderBackActionTest, BuilderStateTest, BuilderImageSourcesTest, BuilderSwipeTargetTest |
 | App `builder/`, `builder/feedback/` | Host integration, storage, orchestration, draft recovery and compatibility | BuilderIntegrationTest, BuilderUiTest, BuilderVisibilityGuidanceTest |
 | App `builder/preview/` | Essentials-backed renderer and local host interactions | ReviewSampleTest, PreviewStripTest, BuilderLocalPreviewTest, BuilderStepSwipeTest |
 | `storage/` | Preferences, library and draft recovery | BuilderIntegrationTest, BriefInteractionTest |
@@ -59,6 +60,12 @@ When editing these areas, cover current blocks and rejection of removed blocks i
 PendingEvents keeps up to 128 events in memory for 60 seconds so multiple profiles can
 query the same nonce. Keep event delivery and expiry on the main thread. Bind delayed host
 requests to the current Binder handle and recheck entry identity before automatic peek or expand.
+
+## State and delivery boundaries
+
+CardCommand resolves validated wire values. EntryRules applies ordered batches and uses the page-only Brief tap policy here. EntryLifetime returns live entries, changed lists, expired entries and the next deadline. IslandStore replaces cached entry instances even for an equal update so delayed requests can check identity. IslandBridge dispatches gestures through IslandEvents using CardEventData. TaskerEventBuffer handles nonce expiry and non-consuming reads, with the original 128-entry limit and 60-second lifetime.
+
+HostSession validates the originating handle again on the main thread. A replacement cancels pending display requests and invalidates queued gestures, option changes, host information and disconnects from the previous handle. BriefInteractionTest covers these transitions. The SDK component names, signature checks and AIDL remain unchanged.
 
 ## Island Kit updates
 
@@ -90,8 +97,7 @@ Check FeedbackTest for conflicts, replacement scope and settings links, EnglishU
 
 ### Device test matrix
 
-Repeat for the app and matching plugin blocks. Test original Essentials, verified Nes0x code 76+,
-unknown signature and disconnected host. Use a disposable device for commands and expiry.
+Repeat for the app and matching plugin blocks. Test original Essentials, an unknown signature and a disconnected host. Use a disposable device for commands and expiry.
 
 | Coverage | Procedure and expected result |
 |---|---|
@@ -112,7 +118,7 @@ Verify both TAPPED and plugin profiles on a device with Tasker. Record these sep
 
 SEND and plugin input keep their original field names until validation. CommandExecutor applies validated commands. IslandEntries resolves partial updates and deadlines. IslandBridge publishes the current feed and emits callbacks. A HostSession connection owns its pending requests and active Brief page. Changing capabilities on the same connection preserves valid requests. Replacing the Binder cancels them.
 
-HostPayloadFactory maps typed entries to the SDK for both preview and publication. Pill.Builder resolves standard and custom cells, line inheritance, gestures and timeouts. Bitmap decoding happens in the adapter so a failed image can yield its slot to the next text. Remote content is loaded by surface key on demand.
+HostPayloadFactory maps typed entries to the SDK for both preview and publication. Pill.Builder resolves standard and custom cells, line inheritance, gestures and timeouts. The Kit resolves compact cells with the adapter’s image renderer. BriefInteractionTest checks replacement of a visible item by a line-only item and missing images. On a device, try both updates with the same key, then send an explicit dot and confirm that only the requested dot appears. Remote content is loaded by surface key on demand.
 
 ConfigurationJson uses strict Gson parsing for complete input documents and the Android JSON tree for editable fields. It accepts legacy arrays from string extras. Private list storage preserves string fields and absolute expiry. Public export preserves unchanged scalar types, restores nested arrays and strips credentials and private deadlines. See the [architecture rules](../AGENTS.md#architecture).
 
@@ -136,4 +142,8 @@ component names, SDK overrides, Tasker variables, JSON keys and persisted prefer
 
 ## CI dependency resolution
 
-CI uses the normal Maven Central endpoint first to retain Gradle's cache identity. For recognized transient dependency failures, `scripts/ci_gradle.py` switches to the documented Google Cloud Maven Central mirror, including Robolectric downloads, then makes one final attempt at the original endpoint. Release and debug builds share this policy. Internal PR cache writes are scoped to their merge refs; external forks are read-only. Actual compile/test failures are not retried. CI checks the pinned Island Kit revision and does not fetch or build the Essentials fork.
+CI uses the normal Maven Central endpoint first to retain Gradle's cache identity. For recognized transient dependency failures, `scripts/ci_gradle.py` switches to the documented Google Cloud Maven Central mirror, including Robolectric downloads, then makes one final attempt at the original endpoint. Release and debug builds share this policy. Internal PR cache writes are scoped to their merge refs; external forks are read-only. Actual compile/test failures are not retried. CI checks the pinned Island Kit revision and does not fetch or build a host application.
+
+## English and Polish resources
+
+Reference shared field labels through the core R class and shared controls through the UI R class. Keep Essentials-specific instructions, delivery feedback and exported task names in the app. Preserve %ti_ outputs and wire identifiers.

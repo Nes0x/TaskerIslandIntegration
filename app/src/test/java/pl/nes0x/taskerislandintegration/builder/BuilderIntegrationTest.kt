@@ -11,7 +11,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.islandkit.cards.configuration.SurfaceButton
 import pl.nes0x.islandkit.cards.configuration.expandedPages
 import pl.nes0x.islandkit.cards.configuration.hasExpanded
@@ -19,12 +18,13 @@ import pl.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
 import pl.nes0x.islandkit.cards.configuration.validation.validateInput
 import pl.nes0x.islandkit.cards.configuration.withPageDetails
+import pl.nes0x.islandkit.cards.ui.R as KitR
+import pl.nes0x.islandkit.cards.ui.decodeEmbeddedImage
+import pl.nes0x.taskerislandintegration.builder.restore
+import pl.nes0x.taskerislandintegration.builder.snapshot
 import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
 import pl.nes0x.taskerislandintegration.storage.BuilderLibrary
 import pl.nes0x.taskerislandintegration.storage.IslandStore
-import pl.nes0x.taskerislandintegration.builder.restore
-import pl.nes0x.taskerislandintegration.builder.snapshot
-import pl.nes0x.islandkit.cards.ui.decodeEmbeddedImage
 import pl.nes0x.taskerislandintegration.tasker.PluginProtocol
 import pl.nes0x.taskerislandintegration.tasker.TaskerBlock
 import pl.nes0x.taskerislandintegration.tasker.TaskerFields
@@ -122,11 +122,11 @@ class BuilderIntegrationTest {
 
     @Test fun newTemplatesLoadInBothLanguagesAndTaskerCanResolveTheirVariables() {
         val expected = mapOf(
-            R.string.template_live_battery_json to "battery_live",
-            R.string.template_brief_battery_json to "brief_battery",
-            R.string.template_room_climate_json to "room_climate",
-            R.string.template_next_bus_json to "next_bus",
-            R.string.template_laundry_json to "laundry_done",
+            KitR.string.template_live_battery_json to "battery_live",
+            KitR.string.template_brief_battery_json to "brief_battery",
+            KitR.string.template_room_climate_json to "room_climate",
+            KitR.string.template_next_bus_json to "next_bus",
+            KitR.string.template_laundry_json to "laundry_done",
         )
         val resolved = mapOf("%BATT" to "73", "%room_temp" to "21.4", "%bus_line" to "147", "%bus_minutes" to "6")
         for (locale in listOf("en", "pl")) {

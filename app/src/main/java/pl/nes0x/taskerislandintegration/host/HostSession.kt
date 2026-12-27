@@ -42,6 +42,7 @@ internal class HostSession(
 
     private var connection by mutableStateOf<Connection?>(null)
     val connected get() = connection != null
+    val handle get() = connection?.handle
     val previewHostInfo get() = connection?.info
 
     internal var essentials by mutableStateOf(EssentialsHost(Publisher.ABSENT, "", 0))
@@ -72,10 +73,16 @@ internal class HostSession(
         }
     }
 
-    fun updateHostInfo(hostInformation: HostInfo) {
-        main.post {
-            val active = connection ?: return@post
-            if (active.info.hostPackage != hostInformation.hostPackage) return@post
+    /** Binder callbacks may be queued while a different session connects to the same package. */
+    fun postForHost(owner: IslandHostHandle?, action: () -> Unit) {
+        if (owner == null) return
+        main.post { if (connection?.handle === owner) action() }
+    }
+
+    fun updateHostInfo(hostInformation: HostInfo, owner: IslandHostHandle? = handle) {
+        postForHost(owner) {
+            val active = connection ?: return@postForHost
+            if (active.info.hostPackage != hostInformation.hostPackage) return@postForHost
             val attachmentsChanged = previewHostInfo?.supportsAttachments != hostInformation.supportsAttachments
             val cardShapesChanged = previewHostInfo?.supportsCardShapes != hostInformation.supportsCardShapes
             active.info = hostInformation
@@ -85,8 +92,8 @@ internal class HostSession(
         }
     }
 
-    fun detach() {
-        main.post(::clearConnection)
+    fun detach(owner: IslandHostHandle? = null) {
+        if (owner == null) main.post(::clearConnection) else postForHost(owner, ::clearConnection)
     }
 
     private fun clearConnection() {
@@ -166,7 +173,7 @@ internal class HostSession(
         main.postDelayed({
             active.pending.remove(dispatch)
             dispatch.delivery = if (connection === active && isCurrent()) sendToHost(request) else Delivery.CANCELLED
-        }, active.handle, 300)
+        }, active.handle, PUBLICATION_DELAY_MS)
         return dispatch
     }
 
@@ -175,7 +182,7 @@ internal class HostSession(
             val assets = HashMap<String, Bitmap>()
             publish(
                 IslandPayload(
-                    items = live.getValue("item").map { HostPayloadFactory.item(essentials.compatible(it), assets, allowOpen, essentials.extended) },
+                    items = live.getValue("item").map { HostPayloadFactory.item(it, assets, allowOpen) },
                     briefCards = live.getValue("brief").map {
                         HostPayloadFactory.brief(it, assets, previewHostInfo?.supportsCardShapes == true, allowOpen)
                     },
@@ -195,9 +202,8 @@ internal class HostSession(
     fun snapshot(surfaceKey: String, bitmap: Bitmap) = sendToHost {
         // Only the transition uses this image. Keep even tall surfaces below the Binder budget.
         val pixels = bitmap.width.toLong() * bitmap.height
-        val maxPixels = 128 * 1024
-        val image = if (pixels <= maxPixels) bitmap else {
-            val scale = sqrt(maxPixels.toDouble() / pixels)
+        val image = if (pixels <= MAX_SNAPSHOT_PIXELS) bitmap else {
+            val scale = sqrt(MAX_SNAPSHOT_PIXELS.toDouble() / pixels)
             bitmap.scale(
                 (bitmap.width * scale).toInt().coerceAtLeast(1),
                 (bitmap.height * scale).toInt().coerceAtLeast(1),
@@ -205,5 +211,10 @@ internal class HostSession(
             )
         }
         snapshot(surfaceKey, image)
+    }
+
+    private companion object {
+        const val PUBLICATION_DELAY_MS = 300L
+        const val MAX_SNAPSHOT_PIXELS = 128 * 1024
     }
 }

@@ -21,8 +21,9 @@ class BuilderLocalPreviewTest {
 
     private fun loadPreview(json: String) {
         ui.onNodeWithText("More ways to start").performScrollTo().performClick()
-        ui.onNodeWithText("Import JSON").performClick()
-        ui.onNodeWithText("JSON / json:").performTextReplacement(json)
+        ui.onNodeWithText("Import JSON").performScrollTo().assertIsDisplayed().performClick()
+        ui.onNode(isDialog()).assertExists()
+        ui.onNodeWithTag("builder_json_input").assertExists().performTextReplacement(json)
         ui.onNodeWithText("Import").performClick()
         ui.onNodeWithTag("builder_inline_preview").performClick()
     }

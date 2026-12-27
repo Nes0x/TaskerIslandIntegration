@@ -7,12 +7,22 @@
     <string name="whats_new_test">Preview or test on the Island</string>
     <string name="whats_new_test_body">Try Brief cards, switches, buttons and pages in the preview without sending anything. Use “Check before adding” for a real test in Essentials.</string>
     <string name="whats_new_feedback">Feedback in one place</string>
-    <string name="whats_new_feedback_body">Open Feedback to see warnings, why something might not appear on the Island, and the result of your last test.</string>
+    <string name="whats_new_feedback_body">Feedback shows warnings, reasons an element may be hidden and the latest test result.</string>
     <string name="whats_new_navigation">Clearer options and navigation</string>
-    <string name="whats_new_navigation_body">Sections with several settings open on their own. Swipe to change steps or screens. Saved items, settings and Brief now open more smoothly. Turn off transitions in Settings → Appearance → Reduce motion.</string>
+    <string name="whats_new_navigation_body">Swipe to change steps or screens. To reduce animations, open Settings → Appearance → Reduce motion.</string>
     <string name="whats_new_images">More ways to add images</string>
     <string name="whats_new_images_body">Choose an image from your files, an image link, or a Tasker variable. Linked images aren’t saved to Downloads.</string>
     <string name="whats_new_fixes">A steadier builder</string>
     <string name="whats_new_fixes_body">Scrolling no longer closes the preview by mistake. A test no longer shows the default pill twice.</string>
     <string name="whats_new_done">Done</string>
+    <string name="whats_new_original">Original Essentials</string>
+    <string name="whats_new_original_body">The add-on uses the features supported by the original Essentials.</string>
+    <string name="whats_new_options">Clearer supported options</string>
+    <string name="whats_new_options_body">New configurations omit retired timers, swipe actions and app variants. Pills, Brief cards, attachments and switches are still available.</string>
+    <string name="whats_new_profiles">Existing profiles</string>
+    <string name="whats_new_profiles_body">Existing profiles still open. Sending and exporting keep supported settings and skip retired options.</string>
+    <string name="whats_new_compact">No gaps in the pill</string>
+    <string name="whats_new_compact_body">Text takes the place of a missing icon. An empty pill no longer adds a dot to the Island.</string>
+    <string name="whats_new_fields">Clearer forms</string>
+    <string name="whats_new_fields_body">Messages point to the fields to fix. Action names match in the builder and Tasker.</string>
 </resources>

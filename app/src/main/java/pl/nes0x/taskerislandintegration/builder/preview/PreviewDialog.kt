@@ -8,10 +8,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.builder.configurationSummary
+import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
+import pl.nes0x.islandkit.cards.ui.R as KitR
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.builder.configurationSummary
 
 @Composable
 internal fun BuilderPreviewOnlyDialog(
@@ -31,12 +33,12 @@ internal fun BuilderPreviewOnlyDialog(
             ) {
                 if (hasVariables) {
                     Text(
-                        stringResource(if (mode == "action") R.string.review_command_not_run else R.string.review_sample_warning),
+                        stringResource(if (mode == CardCommand.MODE) R.string.review_command_not_run else R.string.review_sample_warning),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 if (attachmentUnavailable) Text(stringResource(R.string.review_audio_unavailable))
-                if (mode == "action") Text(configurationSummary(mode, configuration))
+                if (mode == CardCommand.MODE) Text(configurationSummary(mode, configuration))
                 else if (hasVariables) {
                     if (!attachmentUnavailable) Text(stringResource(R.string.review_literal_unavailable))
                     BuilderSamplePreview(mode, configuration)
@@ -44,7 +46,7 @@ internal fun BuilderPreviewOnlyDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = close) { Text(stringResource(R.string.inline_close_573daf18)) }
+            TextButton(onClick = close) { Text(stringResource(KitR.string.inline_close_573daf18)) }
         },
     )
 }

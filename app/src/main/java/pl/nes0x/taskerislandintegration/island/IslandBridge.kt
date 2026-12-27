@@ -12,6 +12,12 @@ import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IslandCardShape
 import com.sameerasw.island.sdk.IslandHostHandle
 import com.sameerasw.island.sdk.IslandSurfaceKey
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.events.IslandEventFilter
+import pl.nes0x.islandkit.cards.configuration.validation.actionLabelResource
+import pl.nes0x.islandkit.cards.configuration.validation.modeLabelResource
+import pl.nes0x.islandkit.cards.configuration.CardCommand
+import pl.nes0x.islandkit.cards.configuration.CardEventData
 import pl.nes0x.islandkit.cards.configuration.Gesture
 import pl.nes0x.islandkit.cards.configuration.Gestures
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
@@ -29,6 +35,8 @@ import pl.nes0x.taskerislandintegration.storage.IslandStore
 
 /** Facade for Tasker, Compose and the provider service. */
 object IslandBridge {
+    private const val LOG_LIMIT = 40
+    private const val MAX_EXPIRY_DELAY_MS = 24L * 60 * 60 * 1_000
     private val main = Handler(Looper.getMainLooper())
     private var applicationContext: Context? = null
     private val expiryTask = Runnable { applicationContext?.let(::republish) }
@@ -55,7 +63,7 @@ object IslandBridge {
 
     fun note(message: String) {
         log.add(0, message)
-        while (log.size > 40) log.removeAt(log.lastIndex)
+        while (log.size > LOG_LIMIT) log.removeAt(log.lastIndex)
     }
 
     internal fun attach(
@@ -67,6 +75,10 @@ object IslandBridge {
     internal fun refreshHost(context: Context) = session.refreshHost(context)
     fun updateHostInfo(info: HostInfo) = session.updateHostInfo(info)
     fun detach() = session.detach()
+    internal fun detach(owner: IslandHostHandle) = session.detach(owner)
+    internal fun updateHostInfo(owner: IslandHostHandle, info: HostInfo) = session.updateHostInfo(info, owner)
+    internal fun keepAlive(owner: IslandHostHandle, surfaceKey: String) =
+        session.postForHost(owner) { session.keepAlive(surfaceKey) }
     fun revokeHost(context: Context, packageName: String) = session.revokeHost(context, packageName)
     fun briefPageShown(surfaceKey: String) = session.briefPageShown(surfaceKey)
     fun briefPageHidden(surfaceKey: String) = session.briefPageHidden(surfaceKey)
@@ -85,7 +97,11 @@ object IslandBridge {
         applicationContext = context.applicationContext
         allowOpen = IslandStore.allowOpen(context)
         val result = commands.execute(context, command, allowOpen)
-        note("${command.action.wire.ifEmpty { "set" }} · $target/$key · ${result.message(context)}")
+        val action = actionLabelResource(command.action.wire)?.let(context::getString)
+            ?: context.getString(R.string.log_save_element)
+        val type = modeLabelResource(target)?.let(context::getString)
+        val reference = if (command.action == CardCommand.SET || command.action.acceptsKey) key else null
+        note(listOfNotNull(action, type.takeIf { reference != null }, reference, result.message(context)).joinToString(" · "))
         return result
     }
 
@@ -100,13 +116,13 @@ object IslandBridge {
         if (publication.changes.isNotEmpty()) IslandStore.save(context, publication.changes)
         main.removeCallbacks(expiryTask)
         publication.nextExpiry?.let {
-            main.postDelayed(expiryTask, (it - now).coerceAtMost(86_400_000))
+            main.postDelayed(expiryTask, (it - now).coerceIn(0L, MAX_EXPIRY_DELAY_MS))
         }
         version++
 
         val audioSkipped = connected && "attach" in affected && live.getValue("attach").isNotEmpty() &&
             previewHostInfo?.supportsAttachments != true
-        val extensionsSkipped = connected && "item" in affected && !essentials.extended &&
+        val extensionsSkipped = connected && "item" in affected &&
             live.getValue("item").any { (key == null || it["key"] == key) && it.keys.any(extendedFields::contains) }
         val delivery = session.publishEntries(live, allowOpen)
         events.statesChanged(context)
@@ -145,12 +161,15 @@ object IslandBridge {
     fun performGestureActions(context: Context, surfaceKey: String, kind: String, key: String, gesture: String, actionList: String,
             identifier: String = "", value: String = "", data: String? = null) {
         val echo = data ?: IslandStore.load(context, kind).firstOrNull { it["key"] == key }?.stringValue("data").orEmpty()
-        events.gesture(context, kind, key, gesture, identifier, value, echo)
+        val event = CardEventData(kind, key, gesture, identifier, value, echo)
+        events.gesture(context, event)
         for (token in Gestures.tokens(actionList, allowOpen)) {
             when {
                 token == "callback" -> {
-                    note("← $gesture $kind/$key $identifier $value".trim())
-                    events.callback(context, kind, key, gesture, identifier, value, echo)
+                    val eventName = IslandEventFilter.fromGesture(gesture)?.let { context.getString(it.label) } ?: gesture
+                    val element = modeLabelResource(kind)?.let(context::getString) ?: kind
+                    note(listOf(eventName, element, key, identifier, value).filter(String::isNotBlank).joinToString(" · "))
+                    events.callback(context, event)
                 }
                 token == "open_app" -> session.openSurface(surfaceKey)
                 token == "collapse" || token == "dismiss" -> session.closeSurface(kind, surfaceKey, token == "dismiss")
@@ -158,37 +177,40 @@ object IslandBridge {
                 token.startsWith("expand:") -> session.expand(token.substringAfter(":"))
                 token == "remove" -> {
                     if (kind == "item") session.closeSurface(kind, surfaceKey)
-                    handle(context, mapOf("action" to "remove", "kind" to kind, "key" to key))
+                    handle(context, mapOf(CardCommand.FIELD to CardCommand.REMOVE.wire, "kind" to kind, "key" to key))
                 }
                 token == "peek" && kind == "item" -> commands.peekFromGesture(context, key)
                 token == "keep_alive" -> keepAlive(surfaceKey)
-                token == "clear" -> handle(context, mapOf("action" to "clear"))
+                token == "clear" -> handle(context, mapOf(CardCommand.FIELD to CardCommand.CLEAR.wire))
                 token == "default" && kind == "item" && gesture == "expanded_tap" -> session.closeSurface(kind, surfaceKey)
             }
         }
     }
 
-    fun dispatch(context: Context, wire: String, key: String) {
+    fun dispatch(context: Context, wire: String, key: String) = dispatch(session.handle, context, wire, key)
+
+    internal fun dispatch(owner: IslandHostHandle?, context: Context, wire: String, key: String) {
         val gesture = Gesture.fromWire(wire) ?: return
-        main.post {
-            if (!connected) return@post
+        if (gesture == Gesture.DISMISS || gesture == Gesture.TIMEOUT) return
+        session.postForHost(owner) {
             val now = System.currentTimeMillis()
             val kind = if (gesture == Gesture.CARD_TAP) "brief" else "item"
             val configuration = IslandStore.load(context, kind).firstOrNull { it["key"] == key && IslandEntries.isLive(it, now) }
-                ?: return@post
+                ?: return@postForHost
             val actions = configuration[gesture.field]
-                ?: if (gesture == Gesture.CARD_TAP || gesture == Gesture.DISMISS) "" else Gestures.default(gesture, configuration.hasExpanded())
+                ?: if (gesture == Gesture.CARD_TAP) "" else Gestures.default(gesture, configuration.hasExpanded())
             val surfaceKey = if (kind == "brief") configuration.surfaceKey("card") else key
             performGestureActions(context, surfaceKey, kind, key, wire, actions, data = configuration.stringValue("data"))
         }
     }
 
-    fun optionChanged(context: Context, key: String, checked: Boolean) {
-        main.post {
-            if (!connected) return@post
+    fun optionChanged(context: Context, key: String, checked: Boolean) = optionChanged(session.handle, context, key, checked)
+
+    internal fun optionChanged(owner: IslandHostHandle?, context: Context, key: String, checked: Boolean) {
+        session.postForHost(owner) {
             val options = IslandStore.load(context, "option")
             val now = System.currentTimeMillis()
-            val option = options.firstOrNull { it["key"] == key && IslandEntries.isLive(it, now) } ?: return@post
+            val option = options.firstOrNull { it["key"] == key && IslandEntries.isLive(it, now) } ?: return@postForHost
             val value = checked.toString()
             val updated = options.map { if (it === option) it + ("checked" to value) else it }
             IslandStore.save(context, "option", updated)

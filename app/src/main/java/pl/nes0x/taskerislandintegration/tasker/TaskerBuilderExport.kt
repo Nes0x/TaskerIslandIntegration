@@ -23,15 +23,20 @@ import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
 internal fun TaskerBuilderExport(builderState: BuilderState, rules: BuilderRules, plugin: Boolean) {
     val context = LocalContext.current
     val allowOpen = openingAllowed()
-    val extended = builderState.portable || IslandBridge.essentials.extended
-    val events = builderState.events(context, allowOpen, rules).filter { extended || it !in setOf("timeout", "dismiss") }
-    val pluginEvents = rules.pluginEvents(context, allowOpen, extended)
+
+    fun describeEvent(event: String): String {
+        val filter = IslandEventFilter.fromGesture(event.substringBefore(" · ")) ?: return event
+        return context.getString(R.string.tasker_event_details, context.getString(filter.label), event)
+    }
+
+    val events = builderState.events(context, allowOpen, rules).filterNot { it in setOf("timeout", "dismiss") }
+    val pluginEvents = rules.pluginEvents(context, allowOpen, false)
     if (pluginEvents.isNotEmpty() || events.isNotEmpty()) {
         ExpandablePanel(context.getString(R.string.inline_events_sent_to_tasker_48afbac4), icon = "event", card = true) {
             if (pluginEvents.isNotEmpty()) {
                 FieldTitle(
                     stringResource(R.string.inline_tasker_plugin_3f4a6469),
-                    PluginProtocol.eventVariableHelp(context) + "\n\n" + pluginEvents.joinToString("\n"),
+                    PluginProtocol.eventVariableHelp(context) + "\n\n" + pluginEvents.joinToString("\n", transform = ::describeEvent),
                 )
                 pluginEvents.forEach { event ->
                     val gesture = event.substringBefore(" · ")
@@ -41,7 +46,7 @@ internal fun TaskerBuilderExport(builderState: BuilderState, rules: BuilderRules
             if (events.isNotEmpty()) {
                 FieldTitle(
                     stringResource(R.string.intent_events),
-                    "${TaskerEvents.ACTION}\n%kind · %key · %gesture · %id · %value · %data\n\n" + events.joinToString("\n"),
+                    "${TaskerEvents.ACTION}\n%kind · %key · %gesture · %id · %value · %data\n\n" + events.joinToString("\n", transform = ::describeEvent),
                 )
             }
         }

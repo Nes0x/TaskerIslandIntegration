@@ -16,11 +16,12 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import pl.nes0x.islandkit.cards.core.R as CoreR
+import pl.nes0x.islandkit.cards.model.Pill
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.design.AppPalette
 import pl.nes0x.taskerislandintegration.design.AppTheme
 import pl.nes0x.taskerislandintegration.island.IslandBridge
-import pl.nes0x.islandkit.cards.model.Pill
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 import pl.nes0x.taskerislandintergration.MainActivity
 
@@ -35,8 +36,8 @@ class EnglishUiTest {
         clear()
         try {
             composeRule.onNodeWithText("Open builder").performClick()
-            composeRule.onNodeWithText("Next: options").performClick()
-            composeRule.onNodeWithText("Next: export").performClick()
+            composeRule.onNodeWithText("Next").performClick()
+            composeRule.onNodeWithText("Next").performClick()
             composeRule.onNodeWithTag("builder_inline_preview").performClick()
             composeRule.onNodeWithText("Check before adding").performClick()
             composeRule.onNodeWithText(composeRule.activity.getString(R.string.review_offline)).assertExists()
@@ -56,7 +57,7 @@ class EnglishUiTest {
         val key = "test_app_literal"
         try {
             composeRule.onNodeWithText("Open builder").performClick()
-            composeRule.onNodeWithText("Item ID").performScrollTo().performTextReplacement(key)
+            composeRule.onNodeWithText("Element ID").performScrollTo().performTextReplacement(key)
             composeRule.onNodeWithText("Pill text").performScrollTo().performTextReplacement("%BATT%")
             composeRule.onNodeWithText("Export").performClick()
             composeRule.onNodeWithTag("builder_inline_preview").performClick()
@@ -117,14 +118,14 @@ class EnglishUiTest {
         composeRule.onNodeWithText("Brief cards").performClick()
         composeRule.onNodeWithText("Checklist buttons").performScrollTo().performClick()
         composeRule.onNode(hasText("Today") and hasSetTextAction()).assertExists()
-        composeRule.onNodeWithText("Next: options").performClick()
-        val otherSection = composeRule.activity.getString(R.string.builder_update_item)
+        composeRule.onNodeWithText("Next").performClick()
+        val otherSection = composeRule.activity.getString(CoreR.string.builder_update_item)
         composeRule.onNodeWithText(otherSection).assertExists()
         composeRule.onNodeWithText("Page shown when opening the card").performScrollTo().performClick()
         composeRule.onNodeWithTag("builder_options_back").assertIsDisplayed()
         composeRule.onNodeWithText(otherSection).assertDoesNotExist()
         composeRule.onNodeWithText("Buttons").assertExists()
-        composeRule.onNodeWithText("Next: export").performClick()
+        composeRule.onNodeWithText("Next").performClick()
         composeRule.onNodeWithTag("builder_inline_preview").performClick()
         composeRule.onNodeWithTag("builder_preview_brief_card").performScrollTo().performClick()
         composeRule.onNodeWithText("Refresh").assertExists()

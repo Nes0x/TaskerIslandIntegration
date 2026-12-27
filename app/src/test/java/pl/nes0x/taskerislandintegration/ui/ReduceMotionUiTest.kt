@@ -32,7 +32,7 @@ class ReduceMotionUiTest {
         ui.onNodeWithText("Builder").performClick()
         ui.onNode(hasText("Pill text") and hasSetTextAction()).performScrollTo().performTextReplacement("Draft")
         ui.onNodeWithText("Options").performClick().assertIsSelected()
-        ui.onNodeWithText("Basics").performClick().assertIsSelected()
+        ui.onNodeWithText("Content").performClick().assertIsSelected()
         ui.onNode(hasText("Draft") and hasSetTextAction()).assertExists()
     }
 }

@@ -21,31 +21,33 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sameerasw.island.sdk.HostGrantStore
-import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.design.BuilderIcon
-import pl.nes0x.taskerislandintegration.design.ExpandablePanel
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.parseConfiguration
-import pl.nes0x.taskerislandintegration.host.Publisher
-import pl.nes0x.taskerislandintegration.island.IslandBridge
-import pl.nes0x.taskerislandintegration.storage.IslandStore
-import pl.nes0x.taskerislandintegration.design.DesignIcon
+import pl.nes0x.islandkit.cards.ui.R as KitR
+import pl.nes0x.taskerislandintegration.design.ConfirmationDialog
+import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.builder.CommandDialog
-import pl.nes0x.taskerislandintegration.host.Connection
 import pl.nes0x.taskerislandintegration.builder.EssentialsButton
+import pl.nes0x.taskerislandintegration.builder.currentConnection
 import pl.nes0x.taskerislandintegration.design.AppPalette
 import pl.nes0x.taskerislandintegration.design.AppTheme
+import pl.nes0x.taskerislandintegration.design.BuilderIcon
 import pl.nes0x.taskerislandintegration.design.CustomColorDialog
+import pl.nes0x.taskerislandintegration.design.DesignIcon
+import pl.nes0x.taskerislandintegration.design.ExpandablePanel
 import pl.nes0x.taskerislandintegration.design.FieldTitle
 import pl.nes0x.taskerislandintegration.design.IslandInputShape
 import pl.nes0x.taskerislandintegration.design.SwitchRow
-import pl.nes0x.taskerislandintegration.ui.WhatsNewAboutButton
 import pl.nes0x.taskerislandintegration.design.appExpansionMotion
 import pl.nes0x.taskerislandintegration.design.appPageMotion
 import pl.nes0x.taskerislandintegration.design.colorHex
-import pl.nes0x.taskerislandintegration.builder.currentConnection
-import pl.nes0x.taskerislandintegration.host.instructions
 import pl.nes0x.taskerislandintegration.design.pickerHexColor
+import pl.nes0x.taskerislandintegration.host.Connection
+import pl.nes0x.taskerislandintegration.host.Publisher
+import pl.nes0x.taskerislandintegration.host.instructions
+import pl.nes0x.taskerislandintegration.island.IslandBridge
+import pl.nes0x.taskerislandintegration.storage.IslandStore
+import pl.nes0x.taskerislandintegration.ui.WhatsNewAboutButton
 import pl.nes0x.taskerislandintegration.updates.UpdatePanel
 
 internal data class SettingsSection(val id: String, val title: Int, val description: Int, val icon: String)
@@ -150,7 +152,7 @@ internal fun SettingsScreen(
                 modifier = Modifier.toggleable(value = reduceMotion, role = Role.Switch, onValueChange = onReduceMotionChange),
             )
             if (chooseCustom) CustomColorDialog(
-                initial = seed, title = stringResource(R.string.color_custom), allowAlpha = false,
+                initial = seed, title = stringResource(KitR.string.color_custom), allowAlpha = false,
                 onDismiss = { chooseCustom = false },
                 onConfirm = { color -> onCustomColorChange(colorHex(color)); chooseCustom = false },
             )
@@ -174,7 +176,7 @@ internal fun SettingsScreen(
                     Button(enabled = token.isNotBlank(), onClick = { tokenChange = token }) {
                         Text(stringResource(R.string.save_token))
                     }
-                    TextButton(onClick = { token = savedToken }) { Text(stringResource(R.string.main_cancel)) }
+                    TextButton(onClick = { token = savedToken }) { Text(stringResource(KitR.string.main_cancel)) }
                 } else {
                     OutlinedButton(onClick = { tokenChange = "" }) { Text(stringResource(R.string.main_generate_token)) }
                 }
@@ -185,19 +187,16 @@ internal fun SettingsScreen(
             }
             Text(stringResource(R.string.main_unauthenticated_warning), style = MaterialTheme.typography.bodySmall)
             tokenChange?.let { replacement ->
-                AlertDialog(
-                    onDismissRequest = { tokenChange = null },
-                    title = { Text(stringResource(R.string.change_token)) },
-                    text = { Text(stringResource(R.string.token_warning)) },
-                    confirmButton = {
-                        Button(onClick = {
-                            if (replacement.isEmpty()) IslandStore.rotateToken(context) else IslandStore.setToken(context, replacement)
-                            savedToken = IslandStore.token(context)
-                            tokenChange = null
-                        }) { Text(stringResource(R.string.inline_change_de2d4f3d)) }
-                    },
-                    dismissButton = { TextButton(onClick = { tokenChange = null }) { Text(stringResource(R.string.main_cancel)) } },
-                )
+                ConfirmationDialog(
+                    title = stringResource(R.string.change_token),
+                    message = stringResource(R.string.token_warning),
+                    confirmLabel = stringResource(R.string.inline_change_de2d4f3d),
+                    onDismiss = { tokenChange = null },
+                ) {
+                    if (replacement.isEmpty()) IslandStore.rotateToken(context) else IslandStore.setToken(context, replacement)
+                    savedToken = IslandStore.token(context)
+                    tokenChange = null
+                }
             }
         }
         if (section == "host") HostAccessPanel()
@@ -219,7 +218,7 @@ internal fun SettingsScreen(
             WhatsNewAboutButton()
             Text(stringResource(R.string.main_copyright))
             Text(stringResource(R.string.main_gpl_notice))
-            Text("https://github.com/Nes0x/TaskerIslandIntegration")
+            Text(stringResource(R.string.project_url))
             ExpandablePanel(stringResource(R.string.licenses)) {
                 for (file in listOf("GPL-3.0.txt", "THIRD_PARTY_NOTICES.md")) {
                     val text = remember(context, file) { context.assets.open("licenses/$file").bufferedReader().use { it.readText() } }
@@ -268,18 +267,15 @@ private fun HostAccessPanel() {
     }
 
     revokePackage?.let { packageName ->
-        AlertDialog(
-            onDismissRequest = { revokePackage = null },
-            title = { Text(stringResource(R.string.main_revoke_title)) },
-            text = { Text("$packageName\n" + stringResource(R.string.main_revoke_body)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    IslandBridge.revokeHost(context, packageName)
-                    grants = grantStore.granted()
-                    revokePackage = null
-                }) { Text(stringResource(R.string.main_revoke_access)) }
-            },
-            dismissButton = { TextButton(onClick = { revokePackage = null }) { Text(stringResource(R.string.main_cancel)) } },
-        )
+        ConfirmationDialog(
+            title = stringResource(R.string.main_revoke_title),
+            message = "$packageName\n" + stringResource(R.string.main_revoke_body),
+            confirmLabel = stringResource(R.string.main_revoke_access),
+            onDismiss = { revokePackage = null },
+        ) {
+            IslandBridge.revokeHost(context, packageName)
+            grants = grantStore.granted()
+            revokePackage = null
+        }
     }
 }

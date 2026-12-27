@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+- Hide empty compact content without sending a placeholder dot to Essentials. Preserve lines, expanded views and user-entered dots.
+- Use shared Tasker fields, confirmation dialogs and localized validation. Keep original Essentials capabilities and existing Tasker profiles.
+
+- Match the Nesland Builder with the shared layout, pinned preview, feedback and floating dock. Improve short-window navigation, initial keyboard focus and status icons while keeping the Essentials host adapter unchanged.
+
+- Share editor labels and validation messages with Island Kit. Localize exported task names and align English and Polish plugin labels.
+
+- Ignore callbacks from a replaced host connection, including option updates and late disconnects.
+- Share command, event and expiry rules with Island Kit. Retain the original SDK delivery and Brief interaction policies.
+
+## 1.7.0
+
+### Changes
+- Focus on the original Essentials provider SDK and remove non-standard timer and swipe callbacks from new configurations.
+- Remove host-variant choices and unsupported plugin filters; keep the existing Tasker package, supported actions, queries and events.
+- Preserve readable saved configurations and omit retired fields from exports and host publications. Previously granted SDK access keeps the same certificate verification.
+
 ## 1.6.0
 
 ### New Features

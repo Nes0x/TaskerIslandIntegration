@@ -78,12 +78,11 @@ internal fun WhatsNewDialog(versionName: String, onDismiss: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.labelLarge,
                 )
-                WhatsNewHighlight("peek", R.string.whats_new_preview, R.string.whats_new_preview_body)
-                WhatsNewHighlight("tap", R.string.whats_new_test, R.string.whats_new_test_body)
-                WhatsNewHighlight("warning", R.string.whats_new_feedback, R.string.whats_new_feedback_body)
-                WhatsNewHighlight("settings", R.string.whats_new_navigation, R.string.whats_new_navigation_body)
-                WhatsNewHighlight("image", R.string.whats_new_images, R.string.whats_new_images_body)
-                WhatsNewHighlight("shape", R.string.whats_new_fixes, R.string.whats_new_fixes_body)
+                WhatsNewHighlight("peek", R.string.whats_new_compact, R.string.whats_new_compact_body)
+                WhatsNewHighlight("tap", R.string.whats_new_fields, R.string.whats_new_fields_body)
+                WhatsNewHighlight("settings", R.string.whats_new_original, R.string.whats_new_original_body)
+                WhatsNewHighlight("action", R.string.whats_new_options, R.string.whats_new_options_body)
+                WhatsNewHighlight("save", R.string.whats_new_profiles, R.string.whats_new_profiles_body)
             }
         },
         confirmButton = {

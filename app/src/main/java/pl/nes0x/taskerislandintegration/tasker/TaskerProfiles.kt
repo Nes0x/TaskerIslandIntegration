@@ -4,10 +4,11 @@ import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.joaomgcd.taskerpluginlibrary.TaskerPluginConstants
-import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.islandkit.cards.ui.R as KitR
+import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.parseConfiguration
+import pl.nes0x.islandkit.cards.ui.R as KitR
+import pl.nes0x.taskerislandintegration.R
 
 internal enum class TaskerProfile(
     val file: String,
@@ -19,11 +20,11 @@ internal enum class TaskerProfile(
 ) {
     BATTERY(
         "tasker-island-battery.prf.xml", R.string.profile_battery, R.string.profile_battery_desc,
-        KitR.drawable.ic_template_battery, R.string.template_live_battery, R.string.template_live_battery_json,
+        KitR.drawable.ic_template_battery, KitR.string.template_live_battery, KitR.string.template_live_battery_json,
     ),
     CHARGING(
-        "tasker-island-charging.prf.xml", R.string.profile_charging, R.string.profile_charging_desc,
-        KitR.drawable.ic_plugin_action, R.string.profile_charging, R.string.template_charging_json,
+        "tasker-island-charging.prf.xml", KitR.string.profile_charging, R.string.profile_charging_desc,
+        KitR.drawable.ic_plugin_action, KitR.string.profile_charging, KitR.string.template_charging_json,
     ),
 }
 
@@ -42,7 +43,7 @@ private fun String.xmlText(): String = replace("&", "&amp;").replace("<", "&lt;"
  * Shareable profiles never include credentials. Only the explicit private export supplies one.
  */
 internal fun TaskerProfile.document(context: Context, credential: String? = null): String {
-    val profileName = "Tasker Island - " + context.getString(title)
+    val profileName = context.getString(R.string.profile_name, context.getString(title))
     val profileId = if (this == TaskerProfile.BATTERY) 3401 else 3411
     val enterId = profileId + 1
     val exitId = profileId + 2
@@ -51,7 +52,7 @@ internal fun TaskerProfile.document(context: Context, credential: String? = null
     // Keep imported profiles on their established keys, but use the matching gallery example.
     val show = parseConfiguration(context, context.getString(templateJson)) +
         mapOf("kind" to "item", "key" to key)
-    val remove = mapOf("action" to "remove", "kind" to "item", "key" to key)
+    val remove = mapOf(CardCommand.FIELD to CardCommand.REMOVE.wire, "kind" to "item", "key" to key)
 
     return buildString {
         appendLine("""<TaskerData sr="" dvi="1" tv="6.5.11">""")
@@ -69,8 +70,8 @@ internal fun TaskerProfile.document(context: Context, credential: String? = null
             appendLine("""    <Event sr="con0" ve="2"><code>203</code></Event>""")
         }
         appendLine("  </Profile>")
-        appendTask(context, enterId, "$profileName - Show", show, credential)
-        if (charging) appendTask(context, exitId, "$profileName - Remove", remove, credential)
+        appendTask(context, enterId, context.getString(R.string.profile_show, profileName), show, credential)
+        if (charging) appendTask(context, exitId, context.getString(R.string.profile_remove, profileName), remove, credential)
         appendLine("</TaskerData>")
     }
 }

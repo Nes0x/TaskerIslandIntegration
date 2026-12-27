@@ -3,10 +3,11 @@ package pl.nes0x.taskerislandintegration.tasker
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.islandkit.cards.configuration.MAX_REQUEST_CHARS
 import pl.nes0x.islandkit.cards.configuration.MAX_REQUEST_FIELDS
+import pl.nes0x.islandkit.cards.configuration.configurationMessage
 import pl.nes0x.islandkit.cards.configuration.parseConfiguration
+import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 
@@ -36,7 +37,7 @@ abstract class SendReceiverBase : BroadcastReceiver() {
         try {
             IslandBridge.handle(context, inputFields)
         } catch (failure: Exception) {
-            IslandBridge.note(context.getString(R.string.send_rejected, failure.message.orEmpty().take(200)))
+            IslandBridge.note(context.getString(R.string.send_rejected, failure.configurationMessage(context, R.string.invalid_configuration).take(200)))
         }
     }
 

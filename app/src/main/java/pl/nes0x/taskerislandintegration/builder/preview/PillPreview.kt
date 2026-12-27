@@ -18,12 +18,14 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.sameerasw.island.sdk.IslandCellPayload
 import com.sameerasw.island.sdk.IslandItemPayload
 import com.sameerasw.island.sdk.IslandLinePayload
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.islandkit.cards.configuration.Gesture
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.booleanValue
+import pl.nes0x.islandkit.cards.configuration.isDisabled
 import pl.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
 import pl.nes0x.islandkit.cards.ui.preview.IslandPreviewTarget
@@ -78,11 +80,17 @@ internal fun ItemPreview(
         return
     }
 
+    // Only the editable draft needs a placeholder. It has no gesture or saved identity.
+    val emptyDraft = !configuration.isDisabled("compact_visible") && !item.compactVisible && line == null
+    if (emptyDraft) {
+        val placeholder = item.copy(compact = listOf(IslandCellPayload(key = "draft", text = "•")))
+        PillThumbnail(configuration, placeholder, assets, capsulePreview = capsulePreview)
+    }
     if (item.compactVisible) PillThumbnail(configuration, item, assets, capsulePreview = capsulePreview, onGesture = onGesture)
     if (line != null) {
         if (!compact) Text(stringResource(R.string.line_preview_label), style = MaterialTheme.typography.labelSmall)
         LineThumbnail(line, assets, compact, onGesture = onGesture)
-    } else if (compact && !item.compactVisible) {
+    } else if (compact && !item.compactVisible && !emptyDraft) {
         FullPreviewHint()
     }
 }

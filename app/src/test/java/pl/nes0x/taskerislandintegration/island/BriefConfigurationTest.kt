@@ -8,14 +8,14 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.builder.BuilderState
 import pl.nes0x.islandkit.cards.configuration.Gesture
 import pl.nes0x.islandkit.cards.configuration.Gestures
 import pl.nes0x.islandkit.cards.configuration.SurfaceButton
 import pl.nes0x.islandkit.cards.configuration.briefTap
 import pl.nes0x.islandkit.cards.configuration.hasBriefPage
 import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.ui.R as KitR
+import pl.nes0x.taskerislandintegration.builder.BuilderState
 import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
 import pl.nes0x.taskerislandintegration.host.hostAction
 import pl.nes0x.taskerislandintegration.host.surfaceKey
@@ -70,7 +70,7 @@ class BriefConfigurationTest {
     fun creatorImportsAndCopiesBriefWithoutLosingActions() {
         val state = BuilderState()
         val context = RuntimeEnvironment.getApplication()
-        assertEquals(context.getString(R.string.inline_loaded_b73f304a), state.load(context, """json:{"kind":"brief","key":"desk","tap":"callback+collapse","title":"Biurko","exp_buttons":[{"label":"Tak","id":"yes","actions":"callback+remove","value":"true"}]}"""))
+        assertEquals(context.getString(KitR.string.inline_loaded_b73f304a), state.load(context, """json:{"kind":"brief","key":"desk","tap":"callback+collapse","title":"Biurko","exp_buttons":[{"label":"Tak","id":"yes","actions":"callback+remove","value":"true"}]}"""))
         val configuration = state.buildConfiguration()
         assertEquals("brief", configuration["kind"])
         assertEquals("callback+collapse", configuration["brief_tap"])

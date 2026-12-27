@@ -35,8 +35,8 @@ class WhatsNewUiTest {
         ui.activityRule.scenario.recreate()
 
         ui.onNodeWithText("Version 1.6.0").assertIsDisplayed()
-        ui.onNodeWithText("Feedback in one place").performScrollTo().assertIsDisplayed()
-        ui.onNodeWithText("A steadier builder").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("Clearer supported options").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("Existing profiles").performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("Done").assertIsDisplayed().performClick()
         ui.activityRule.scenario.recreate()
         ui.onNodeWithText("What's new").assertDoesNotExist()

@@ -20,17 +20,19 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.Gesture
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.booleanValue
 import pl.nes0x.islandkit.cards.configuration.targetKey
 import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
+import pl.nes0x.islandkit.cards.ui.R as KitR
+import pl.nes0x.islandkit.cards.ui.preview.IslandPreviewRenderer
+import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
 import pl.nes0x.taskerislandintegration.host.surfaceKey
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.surface.SurfaceBody
-import pl.nes0x.islandkit.cards.ui.preview.IslandPreviewRenderer
 
 @Composable
 internal fun PreviewBitmap(bitmap: android.graphics.Bitmap?, tone: String?, size: Dp = 24.dp, capsuleInk: Color? = null) {
@@ -56,7 +58,7 @@ internal fun ComponentPreview(
     onPreviewAction: ((gesture: String, actions: String, identifier: String, value: String) -> Unit)? = null,
     surfaceRenderer: IslandPreviewRenderer? = null,
 ) {
-    if (mode == "action") return
+    if (mode == CardCommand.MODE) return
     val previewAction = onPreviewAction.takeUnless { compact }
     if (showCaption) Text(stringResource(R.string.preview_approximate), style = MaterialTheme.typography.labelSmall)
     Card {
@@ -72,8 +74,8 @@ internal fun ComponentPreview(
                 "attach" -> {
                     val track = HostPayloadFactory.attachment(configuration).matchTitle.orEmpty()
                     Text(
-                        if (track.isBlank()) stringResource(R.string.preview_audio_fallback)
-                        else stringResource(R.string.preview_audio_track, track),
+                        if (track.isBlank()) stringResource(KitR.string.preview_audio_fallback)
+                        else stringResource(KitR.string.preview_audio_track, track),
                         maxLines = if (compact) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis,
                     )
                 }

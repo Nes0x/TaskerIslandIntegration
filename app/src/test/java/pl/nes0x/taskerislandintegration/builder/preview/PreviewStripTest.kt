@@ -12,7 +12,7 @@ class PreviewStripTest {
             mapOf("key" to "expired", "_exp" to "100"),
             mapOf("key" to "hidden", "compact_visible" to "false"),
             mapOf("key" to "normal"),
-        )
+        ).map { it + ("text" to "Label") } + listOf(mapOf("key" to "blank"))
         assertEquals(listOf("urgent", "normal", "slow"), previewSiblings(entries, "draft", 100).map { it.first.key })
     }
 }

@@ -1,10 +1,8 @@
 package pl.nes0x.taskerislandintegration.builder.feedback
 
 import android.content.Context
-import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.builder.BuilderState
-import pl.nes0x.taskerislandintegration.builder.actionSummary
 import pl.nes0x.islandkit.cards.configuration.ATTACHMENT_HEIGHT_DP
+import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.Gestures
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.LONG_TEXT_LIMIT
@@ -27,6 +25,11 @@ import pl.nes0x.islandkit.cards.configuration.validation.BuilderFieldType
 import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
 import pl.nes0x.islandkit.cards.configuration.validation.modeSchema
 import pl.nes0x.islandkit.cards.configuration.validation.validateKey
+import pl.nes0x.islandkit.cards.core.R as CoreR
+import pl.nes0x.islandkit.cards.ui.R as KitR
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.builder.BuilderState
+import pl.nes0x.taskerislandintegration.builder.actionSummary
 import pl.nes0x.taskerislandintegration.host.Delivery
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 
@@ -39,7 +42,7 @@ internal fun BuilderState.warnings(
     val payload = rules.payload()
     val warnings = mutableListOf<String>()
     fun fieldLabel(key: String) = rules.fields[key]?.label?.let(context::getString)
-        ?: if (key == "button") context.getString(R.string.inline_buttons_b1d42693) else key
+        ?: if (key == "button") context.getString(CoreR.string.inline_buttons_b1d42693) else key
     val inactive = rules.inputKeys - payload.keys - "token"
     fun off(key: String) = values.isDisabled(key)
     fun on(key: String) = values.booleanValue(key)
@@ -47,19 +50,19 @@ internal fun BuilderState.warnings(
         if (off("compact_visible")) warnings.add(context.getString(when {
             !off("line_visible") -> R.string.warn_hidden
             rules.surface -> R.string.warn_panel_only
-            else -> R.string.warn_both_hidden
+            else -> KitR.string.warn_both_hidden
         }))
         if ("expand" in inactive && on("expand")) warnings.add(Delivery.NO_VIEW.message(context))
         if ("peek" in inactive && on("peek")) warnings.add(if (off("line_visible")) Delivery.NO_LINE.message(context)
-            else context.getString(R.string.warn_expand_priority))
+            else context.getString(KitR.string.warn_expand_priority))
         if ("text2" in inactive && !off("compact_visible") && "compact_cells" !in payload)
-            warnings.add(context.getString(R.string.warn_slots))
+            warnings.add(context.getString(KitR.string.warn_slots))
         if ("compact_cells" in payload && inactive.any { it in setOf("text","text2","emoji","icon_b64") })
-            warnings.add(context.getString(R.string.warn_cells))
+            warnings.add(context.getString(KitR.string.warn_cells))
         if (off("expanded") && inactive.any { it != "expand" && surfaceField(it) })
-            warnings.add(context.getString(R.string.warn_expanded))
+            warnings.add(context.getString(KitR.string.warn_expanded))
         if ("on_timeout" in inactive && payload.integerOrNull("expanded_timeout_s") == 0)
-            warnings.add(context.getString(R.string.warn_timer))
+            warnings.add(context.getString(KitR.string.warn_timer))
         if ("on_dismiss" in inactive) warnings.add(context.getString(R.string.warn_swipe))
         if ("long_press" in payload) warnings.add(context.getString(R.string.warn_long_press))
         if (payload.keys.any { it == "text_tone" || it == "text2_tone" })
@@ -80,14 +83,14 @@ internal fun BuilderState.warnings(
             }
         }
         if (!payload.hasBriefPage() && inactive.any(::surfaceField))
-            warnings.add(context.getString(R.string.warn_page))
+            warnings.add(context.getString(KitR.string.warn_page))
     }
     if (inactive.any { it in setOf("emoji","line_emoji","trailing_emoji") && it.replace("emoji","icon_b64") in payload })
         warnings.add(context.getString(R.string.warn_emoji))
-    if ("on_expire" in inactive) warnings.add(context.getString(R.string.warn_expire))
-    if (rules.surface && "on_page" in inactive) warnings.add(context.getString(R.string.warn_pages))
+    if ("on_expire" in inactive) warnings.add(context.getString(KitR.string.warn_expire))
+    if (rules.surface && "on_page" in inactive) warnings.add(context.getString(KitR.string.warn_pages))
     if (rules.surface && inactive.any { it in setOf("input_action","input_clear","exp_input_button") })
-        warnings.add(context.getString(R.string.warn_input))
+        warnings.add(context.getString(KitR.string.warn_input))
     val dynamic = payload.filterValues { it.dynamic() }.keys
     if (includeVariableNote && dynamic.isNotEmpty()) warnings += context.getString(R.string.inline_conditional_on_tasker_variab_a56aa58f) + " · " + dynamic.joinToString(transform = ::fieldLabel)
     if ("priority" in inactive && "priority_override" in payload) warnings += context.getString(R.string.warn_priority)
@@ -109,13 +112,13 @@ internal fun BuilderState.warnings(
     }
     rules.fields.values.filter { it.type == BuilderFieldType.GESTURE && it.key in payload }.forEach { checkActions(it.key, payload.stringValue(it.key)) }
     if ("exp_buttons" in payload) buttons.forEach { checkActions("button", it.actions) }
-    if (mode == "action") {
-        if (payload["action"].isNullOrBlank()) return warnings
+    if (mode == CardCommand.MODE) {
+        if (payload[CardCommand.FIELD].isNullOrBlank()) return warnings
         if (!allowOpen && requestsAppOpening(payload)) warnings += Delivery.BLOCKED.message(context)
-        if (payload["action"] == "batch") {
+        if (payload[CardCommand.FIELD] == "batch") {
             if (!payload.stringValue("entries").dynamic() && rules.batch.normalized == null)
                 warnings += context.getString(R.string.inline_entries_must_contain_1_to_23_5c6b8cb5)
-        } else if (payload["action"] !in setOf("clear", "republish") && payload["key"].isNullOrBlank())
+        } else if (payload[CardCommand.FIELD] !in setOf("clear", "republish") && payload["key"].isNullOrBlank())
             warnings += context.getString(R.string.inline_without_key_the_action_targe_ecd5e264)
         return warnings
     }
@@ -154,7 +157,7 @@ internal fun BuilderState.warnings(
     }
     if (payload.stringValue("exp_pages").isNotBlank() && "exp_pages" !in dynamic && rules.pages == null)
         warnings += context.getString(R.string.inline_exp_pages_requires_a_json_li_2f076d5e)
-    if (checkEmbeddedImages(payload).omitted) warnings += context.getString(R.string.image_size_field_warning)
+    if (checkEmbeddedImages(payload).omitted) warnings += context.getString(KitR.string.image_size_field_warning)
     if (payload.booleanValue("dismissible") && "remove" !in Gestures.tokens(payload.stringValue("on_dismiss"), allowOpen)) {
         warnings += context.getString(R.string.inline_dismissible_swiping_keeps_th_d040e6d7)
     }
@@ -164,7 +167,7 @@ internal fun BuilderState.warnings(
 }
 
 internal fun BuilderState.requestsAppOpening(payload: IslandConfiguration): Boolean {
-    if (mode == "action") return payload["action"] == "open_app"
+    if (mode == CardCommand.MODE) return payload[CardCommand.FIELD] == "open_app"
     fun opensApp(actions: String) = "open_app" in Gestures.tokens(actions, true)
     return payload.any { (key, value) -> modeSchema(mode).fields[key]?.type == BuilderFieldType.GESTURE && opensApp(value) } ||
         ("exp_buttons" in payload && buttons.any { opensApp(it.actions) })

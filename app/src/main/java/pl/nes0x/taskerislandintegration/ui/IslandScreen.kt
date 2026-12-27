@@ -11,20 +11,22 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import pl.nes0x.islandkit.cards.configuration.CardCommand
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.validation.modeLabelResource
+import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.builder.CommandDialog
 import pl.nes0x.taskerislandintegration.builder.EssentialsButton
 import pl.nes0x.taskerislandintegration.builder.VisibilityHelp
 import pl.nes0x.taskerislandintegration.builder.currentConnection
-import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
-import pl.nes0x.islandkit.cards.configuration.stringValue
-import pl.nes0x.islandkit.cards.configuration.validation.modeLabelResource
+import pl.nes0x.taskerislandintegration.design.appListItemMotion
+import pl.nes0x.taskerislandintegration.host.Connection
+import pl.nes0x.taskerislandintegration.host.instructions
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.island.IslandEntries
 import pl.nes0x.taskerislandintegration.storage.IslandStore
-import pl.nes0x.taskerislandintegration.design.appListItemMotion
-import pl.nes0x.taskerislandintegration.host.instructions
-import pl.nes0x.taskerislandintegration.host.Connection
 import pl.nes0x.taskerislandintegration.ui.settings.HostWarning
 
 @Composable
@@ -69,7 +71,7 @@ internal fun IslandScreen(onCreate: () -> Unit) {
         }
         item(key = "create") {
             Button(onClick = onCreate, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                Text(stringResource(R.string.plugin_open_builder))
+                Text(stringResource(KitR.string.plugin_open_builder))
             }
         }
         item(key = "separator") { HorizontalDivider() }
@@ -102,7 +104,7 @@ internal fun IslandScreen(onCreate: () -> Unit) {
                     },
                     trailingContent = {
                         TextButton(onClick = {
-                            pending = mapOf("action" to "remove", "kind" to kind, "key" to item.stringValue("key"))
+                            pending = mapOf(CardCommand.FIELD to CardCommand.REMOVE.wire, "kind" to kind, "key" to item.stringValue("key"))
                         }) { Text(stringResource(R.string.main_remove)) }
                     },
                 )
@@ -112,7 +114,7 @@ internal fun IslandScreen(onCreate: () -> Unit) {
         }
         if (items.isNotEmpty()) item(key = "clear") {
             TextButton(
-                onClick = { pending = mapOf("action" to "clear") },
+                onClick = { pending = mapOf(CardCommand.FIELD to CardCommand.CLEAR.wire) },
                 modifier = appListItemMotion(),
             ) { Text(stringResource(R.string.main_remove_all_items)) }
         }

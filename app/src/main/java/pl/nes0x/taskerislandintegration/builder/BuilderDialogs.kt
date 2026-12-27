@@ -1,15 +1,17 @@
 package pl.nes0x.taskerislandintegration.builder
 
-import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.configurationMessage
+import pl.nes0x.taskerislandintegration.design.ConfirmationDialog
+import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.builder.feedback.BuilderFeedback
 import pl.nes0x.taskerislandintegration.builder.feedback.BuilderFeedbackDialog
 import pl.nes0x.taskerislandintegration.builder.feedback.BuilderOperation
 import pl.nes0x.taskerislandintegration.builder.feedback.requestsAppOpening
-import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 
 @Composable
@@ -25,14 +27,12 @@ internal fun BuilderDialogs(
 ) {
     val context = LocalContext.current
     var dialog by builderState::dialog
-    if (dialog.startsWith("mode/")) AlertDialog(
-        onDismissRequest = { dialog = "" },
-        title = { Text(context.getString(R.string.inline_change_type_76b6f152)) },
-        text = { Text(context.getString(R.string.inline_unsaved_changes_will_be_lost_b7b9e089)) },
-        confirmButton = { Button(onClick = { builderState.reset(dialog.substringAfter("/")); dialog = "" }) {
-            Text(context.getString(R.string.inline_change_de2d4f3d))
-        } },
-        dismissButton = { TextButton(onClick = { dialog = "" }) { Text(context.getString(R.string.inline_cancel_369629f8)) } },
+    if (dialog.startsWith("mode/")) ConfirmationDialog(
+        title = stringResource(R.string.inline_change_type_76b6f152),
+        message = stringResource(R.string.inline_unsaved_changes_will_be_lost_b7b9e089),
+        confirmLabel = stringResource(R.string.inline_change_de2d4f3d),
+        onDismiss = { dialog = "" },
+        onConfirm = { builderState.reset(dialog.substringAfter("/")); dialog = "" },
     )
 
     when (dialog) {
@@ -59,10 +59,11 @@ internal fun BuilderDialogs(
             mode = builderState.mode,
             onDismiss = { dialog = "" },
             onLoad = { json ->
-                val result = builderState.load(context, json)
+                val failure = runCatching { builderState.importJson(context, json, acceptUnknown = true) }.exceptionOrNull()
                 dialog = ""
-                if (result.startsWith(context.getString(R.string.inline_invalid_json_959b6058))) {
-                    builderState.report(BuilderOperation.IMPORT, listOf(result), attention = true)
+                if (failure != null) {
+                    val message = failure.configurationMessage(context, KitR.string.builder_invalid_document)
+                    builderState.report(BuilderOperation.IMPORT, listOf(message), attention = true)
                 } else {
                     builderState.clearFeedback(BuilderOperation.IMPORT)
                     goTo(0)
@@ -71,18 +72,15 @@ internal fun BuilderDialogs(
             },
             profileContent = profileContent,
         )
-        "reset" -> AlertDialog(
-            onDismissRequest = { dialog = "" },
-            title = { Text(stringResource(R.string.inline_clear_the_form_a14da88f)) },
-            text = { Text(stringResource(R.string.inline_this_will_discard_the_values_00fc9f66)) },
-            dismissButton = { TextButton(onClick = { dialog = "" }) { Text(stringResource(R.string.main_cancel)) } },
-            confirmButton = {
-                Button(onClick = {
-                    builderState.reset(builderState.mode)
-                    dialog = ""
-                    goTo(0)
-                }) { Text(stringResource(R.string.inline_clear_7c4091b8)) }
-            },
-        )
+        "reset" -> ConfirmationDialog(
+            title = stringResource(R.string.inline_clear_the_form_a14da88f),
+            message = stringResource(R.string.inline_this_will_discard_the_values_00fc9f66),
+            confirmLabel = stringResource(R.string.inline_clear_7c4091b8),
+            onDismiss = { dialog = "" },
+        ) {
+            builderState.reset(builderState.mode)
+            dialog = ""
+            goTo(0)
+        }
     }
 }

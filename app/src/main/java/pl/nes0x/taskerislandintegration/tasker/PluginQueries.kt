@@ -2,10 +2,11 @@ package pl.nes0x.taskerislandintegration.tasker
 
 import android.content.Context
 import android.os.Bundle
-import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.islandkit.cards.configuration.targetKey
+import pl.nes0x.islandkit.cards.ui.R as KitR
+import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.host.EssentialsHost
 import pl.nes0x.taskerislandintegration.host.Publisher
 import pl.nes0x.taskerislandintegration.island.IslandBridge
@@ -15,7 +16,7 @@ import pl.nes0x.taskerislandintegration.storage.IslandStore
 internal fun queryResult(context: Context, block: TaskerBlock, configuration: IslandConfiguration): Bundle? {
     val operation = if (block == TaskerBlock.IslandQuery) {
         requireNotNull(IslandQueryType.from(configuration)) {
-            context.getString(R.string.plugin_query_prompt)
+            context.getString(KitR.string.plugin_query_prompt)
         }.operation
     } else block.operation
     val result = status(context, operation, configuration)
@@ -39,9 +40,9 @@ private fun status(context: Context, operation: String, configuration: IslandCon
                 "installed" -> (host.publisher != Publisher.ABSENT).toString()
                 "connected" -> IslandBridge.connected.toString()
                 "version" -> host.version
-                "isfork" -> (host.publisher == Publisher.NES0X).toString()
+                "isfork" -> "false" // Legacy profiles remain readable but the state is retired.
                 "active" -> (targetKey(configuration) in activeKeys()).toString()
-                else -> error("Invalid query")
+                else -> error(context.getString(R.string.invalid_tasker_query))
             }
             putString("%ti_${operation}", value)
         }

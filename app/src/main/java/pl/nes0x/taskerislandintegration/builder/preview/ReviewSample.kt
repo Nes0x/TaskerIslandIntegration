@@ -2,6 +2,7 @@ package pl.nes0x.taskerislandintegration.builder.preview
 
 import org.json.JSONArray
 import org.json.JSONException
+import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.stringValue
@@ -71,7 +72,7 @@ private val literalListFields = mapOf(
 
 /** Allow unresolved display text, never an unresolved target, action or typed value. */
 internal fun IslandConfiguration.canSendLiteralPreview(): Boolean =
-    stringValue("action").isBlank() && entries.all { (key, value) ->
+    stringValue(CardCommand.FIELD).isBlank() && entries.all { (key, value) ->
         !value.dynamic() || key in literalTextFields ||
             literalListFields[key]?.let { allowed ->
                 runCatching {

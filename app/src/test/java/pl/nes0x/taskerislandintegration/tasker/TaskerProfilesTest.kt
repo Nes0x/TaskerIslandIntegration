@@ -39,6 +39,18 @@ class TaskerProfilesTest {
         assertEquals("%BATT%", payload.stringValue("text"))
     }
 
+    @Test
+    @Config(qualifiers = "pl")
+    fun polishTaskNamesKeepTheOriginalCommandAndKey() {
+        val root = TaskerProfile.CHARGING.document(context).root()
+        val show = root.element("Task")
+        val remove = root.element("Task", 1)
+        assertTrue(show.text("nme").endsWith(" - Pokaż"))
+        assertTrue(remove.text("nme").endsWith(" - Usuń"))
+        assertEquals("tasker_starter_charging", show.payload().stringValue("key"))
+        assertEquals("remove", remove.payload().stringValue("action"))
+    }
+
     @Test fun chargingUsesTheSameKeyForTheEnterAndExitTasks() {
         val root = TaskerProfile.CHARGING.document(context).root()
         val profile = root.element("Profile")

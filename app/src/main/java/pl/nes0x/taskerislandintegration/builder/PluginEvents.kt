@@ -1,19 +1,20 @@
 package pl.nes0x.taskerislandintegration.builder
 
 import android.content.Context
-import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.Gesture
 import pl.nes0x.islandkit.cards.configuration.Gestures
 import pl.nes0x.islandkit.cards.configuration.dynamic
 import pl.nes0x.islandkit.cards.configuration.isDisabled
 import pl.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
+import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.taskerislandintegration.host.hostAction
 
 /** Plugin events originate in IslandBridge.performGestureActions, even for local actions without TAPPED. */
 internal fun BuilderRules.pluginEvents(context: Context, allowOpen: Boolean, extended: Boolean): List<String> = buildList {
     val configuration = payload()
-    if (mode == "action") return@buildList
+    if (mode == CardCommand.MODE) return@buildList
     if (mode == "option") add("option · %ti_id · %ti_value")
     if (mode == "item") {
         for (gesture in Gesture.entries) {
@@ -32,7 +33,7 @@ internal fun BuilderRules.pluginEvents(context: Context, allowOpen: Boolean, ext
         if (actions.dynamic() || action.target == "${Gesture.CARD_TAP.wire}:preview") add(Gesture.CARD_TAP.wire)
     }
     if (surface) {
-        if (mode == "brief") add(context.getString(R.string.inline_tap_when_the_card_page_opens_cb44317a))
+        if (mode == "brief") add(context.getString(KitR.string.inline_tap_when_the_card_page_opens_cb44317a))
         add("shown")
         add("hidden")
         add("expanded_tap")

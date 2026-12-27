@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IslandSurfaceKey
 import com.sameerasw.island.sdk.compose.islandSnapshot
-import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.briefTap
 import pl.nes0x.islandkit.cards.configuration.expandedPages
@@ -150,13 +150,13 @@ fun SurfaceBody(
                     onClick = { changePage(currentPage - 1) },
                     enabled = currentPage > 0,
                     colors = actions,
-                ) { Text(stringResource(R.string.page_previous)) }
-                Text("${currentPage + 1} / ${pages.size}", color = foregroundColor)
+                ) { Text(stringResource(KitR.string.page_previous)) }
+                Text(stringResource(KitR.string.page_position, currentPage + 1, pages.size), color = foregroundColor)
                 Button(
                     onClick = { changePage(currentPage + 1) },
                     enabled = currentPage < pages.lastIndex,
                     colors = actions,
-                ) { Text(stringResource(R.string.page_next)) }
+                ) { Text(stringResource(KitR.string.page_next)) }
             }
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.appearance.IslandTheme
 import pl.nes0x.taskerislandintegration.builder.BuilderState
@@ -119,7 +120,7 @@ private fun ApplicationScreen(
         },
         topBar = {
             if (tab != 1) TopAppBar(
-                title = { Text(if (tab == 0) "Tasker Island" else stringResource(R.string.main_tab_settings)) },
+                title = { Text(if (tab == 0) stringResource(R.string.app_short_name) else stringResource(R.string.main_tab_settings)) },
             )
         },
         contentWindowInsets = if (tab == 1) {
@@ -132,7 +133,7 @@ private fun ApplicationScreen(
         Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).appPageMotion(tab)) {
             when (tab) {
                 0 -> IslandScreen(onCreate = { tab = 1 })
-                1 -> TaskerBuilderScreen(builder, onBoundary = { tab = it })
+                1 -> TaskerBuilderScreen(builder, onExit = { tab = 0 }, onBoundary = { tab = it })
                 2 -> SettingsScreen(sectionState, theme, palette, customColor, reduceMotion, onReduceMotionChange,
                     onThemeChange, onPaletteChange, onCustomColorChange)
             }
@@ -142,7 +143,7 @@ private fun ApplicationScreen(
 
 @Composable
 private fun DockedAppNavigation(selected: Int, onSelect: (Int) -> Unit) {
-    val destinations = listOf(R.string.main_tab_island, R.string.main_tab_builder, R.string.main_tab_settings)
+    val destinations = listOf(R.string.main_tab_island, KitR.string.builder_title, R.string.main_tab_settings)
     val colors = MaterialTheme.colorScheme
     DockedNavigationSurface(Modifier.testTag("main_navigation")) {
         Row(
@@ -153,12 +154,12 @@ private fun DockedAppNavigation(selected: Int, onSelect: (Int) -> Unit) {
             destinations.forEachIndexed { index, label ->
                 val active = selected == index
                 val selection = appTabSelection(active)
-                val textColor = lerp(colors.onSurfaceVariant, colors.onSecondaryContainer, selection)
+                val textColor = lerp(colors.onSurfaceVariant, colors.onPrimary, selection)
                 Column(
                     modifier = Modifier.weight(1f)
                         .heightIn(min = 52.dp)
                         .clip(CircleShape)
-                        .background(colors.secondaryContainer.copy(alpha = colors.secondaryContainer.alpha * selection))
+                        .background(colors.primary.copy(alpha = selection))
                         .selectable(selected = active, onClick = { onSelect(index) }, role = Role.Tab)
                         .padding(horizontal = 4.dp, vertical = 6.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,

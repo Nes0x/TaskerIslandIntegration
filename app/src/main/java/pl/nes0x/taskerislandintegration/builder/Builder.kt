@@ -4,26 +4,23 @@ import android.content.ClipData
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.builder.feedback.BuilderOperation
 import pl.nes0x.taskerislandintegration.builder.feedback.collectBuilderFeedback
 import pl.nes0x.taskerislandintegration.builder.preview.BuilderPreviewOnlyDialog
 import pl.nes0x.taskerislandintegration.builder.preview.canSendLiteralPreview
+import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.MAX_TASKER_RESULT_BYTES
 import pl.nes0x.islandkit.cards.configuration.dynamic
@@ -34,7 +31,6 @@ import pl.nes0x.taskerislandintegration.host.Delivery
 import pl.nes0x.taskerislandintegration.island.CommandResult
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.island.IslandCommand
-import pl.nes0x.taskerislandintegration.design.DockedNavigationSurface
 import pl.nes0x.taskerislandintegration.design.appPageMotion
 import pl.nes0x.taskerislandintegration.host.instructions
 import pl.nes0x.taskerislandintegration.builder.preview.TaskerIslandPreviewRenderer
@@ -43,6 +39,7 @@ import pl.nes0x.taskerislandintegration.builder.preview.TaskerIslandPreviewRende
 @Composable
 fun BuilderScreen(
     builderState: BuilderState,
+    onExit: () -> Unit,
     onBoundary: ((Int) -> Unit)? = null,
     onSave: ((IslandConfiguration) -> Unit)? = null,
     profileContent: (@Composable () -> Unit)? = null,
@@ -53,12 +50,12 @@ fun BuilderScreen(
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     var dialog by builderState::dialog
-    val host = IslandBridge.essentials
+
     val draft = builderState.rules()
-    val rules = remember(draft, host, builderState.portable) { draft.forExport(host, builderState.portable) }
+    val rules = remember(draft) { draft.forExport() }
     val configuration = rules.payload()
     val locale = LocalConfiguration.current.locales
-    val errors = remember(context, locale, rules) { builderState.errors(context, rules) }
+    val errors = remember(context, locale, rules) { builderState.issues(context, rules) }
     val overlongFields = remember(rules) { rules.overlongFields() }
     val hasVariables = remember(rules) { configuration.values.any { it.dynamic() } }
     val supportsCurrentItem = builderState.mode != "attach" || IslandBridge.previewHostInfo?.supportsAttachments == true
@@ -74,18 +71,19 @@ fun BuilderScreen(
             collectBuilderFeedback(
                 context, builderState, rules, configuration, allowOpen, errors, overlongFields, isPluginEditor = plugin,
                 attachmentNotice = attachmentNotice,
-                skipsExtendedFields = draft.payload().keys.any { it in extendedFields && it !in configuration },
+                skipsExtendedFields = draft.payload() != configuration,
             )
         }
     }
-    val steps = if (builderState.mode == "action") listOf(0, 2) else listOf(0, 1, 2)
+    val hasPreview = builderState.mode != CardCommand.MODE
+    val steps = builderSteps(hasPreview)
     val previousStep = steps.getOrNull(steps.indexOf(builderState.step) - 1)
     val nextStep = steps.getOrNull(steps.indexOf(builderState.step) + 1)
-    val nextLabel = when (nextStep) {
-        1 -> context.getString(R.string.inline_next_options_3f640b78)
-        2 -> context.getString(R.string.inline_next_export_040f0665)
-        else -> if (onSave != null) context.getString(R.string.inline_save_in_tasker_c1017bcf) else context.getString(R.string.inline_copy_for_tasker_6c1fd501)
-    }
+    val nextLabel = stringResource(when {
+        nextStep != null -> KitR.string.builder_next
+        onSave != null -> R.string.inline_save_in_tasker_c1017bcf
+        else -> R.string.inline_copy_for_tasker_6c1fd501
+    })
     val scroll = rememberScrollState()
     val optionsListScroll = key(builderState.mode) { rememberScrollState() }
     var focusedOption by rememberSaveable(builderState.mode) { mutableStateOf<String?>(null) }
@@ -96,7 +94,6 @@ fun BuilderScreen(
     val sectionScroll = activeOption?.let { key(it) { rememberScrollState() } }
     val subgroupScroll = activeSubgroup?.let { key(activeOption, it) { rememberScrollState() } }
     val formScroll = subgroupScroll ?: sectionScroll ?: if (builderState.step == 1) optionsListScroll else scroll
-    val hasPreview = builderState.mode != "action"
     var previewExpanded by rememberSaveable { mutableStateOf(false) }
     var reviewing by remember { mutableStateOf(false) }
     LaunchedEffect(dialog) {
@@ -139,15 +136,17 @@ fun BuilderScreen(
         scope.launch { scroll.scrollTo(0) }
     }
 
-    // The same step history applies to the standalone builder and Tasker plugin.
-    // On the first step, leave Back to the surrounding activity/screen.
-    BackHandler(enabled = dialog.isEmpty() && !reviewing && (previousStep != null || hasPreview && previewExpanded)) {
-        when {
-            activeOption != null -> goBackInOptions()
-            hasPreview && previewExpanded -> previewExpanded = false
-            else -> previousStep?.let(::goTo)
+    val backAction = builderBackAction(activeOption, activeSubgroup, hasPreview, previewExpanded, previousStep)
+    fun backStep() {
+        when (backAction) {
+            BuilderBackAction.OptionSubgroup, BuilderBackAction.OptionList -> goBackInOptions()
+            BuilderBackAction.CollapsePreview -> previewExpanded = false
+            BuilderBackAction.PreviousStep -> previousStep?.let(::goTo)
+            BuilderBackAction.Exit -> onExit()
         }
     }
+
+    BackHandler(enabled = dialog.isEmpty() && !reviewing && backAction != BuilderBackAction.Exit) { backStep() }
 
     fun copy(extra: Boolean) {
         val json = builderState.json(configuration)
@@ -158,7 +157,7 @@ fun BuilderScreen(
                 return@launch
             }
             try {
-                clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("Tasker Island Integration", text)))
+                clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(context.getString(R.string.app_name), text)))
             } catch (_: android.os.TransactionTooLargeException) {
                 report(BuilderOperation.COPY, R.string.tasker_size_reduce, attention = true)
                 return@launch
@@ -185,103 +184,85 @@ fun BuilderScreen(
         }
     }
 
-    Scaffold(
-        modifier = Modifier.fillMaxSize().testTag("builder_screen")
-            .builderStepSwipe(
-                previousStep ?: onBoundary?.let { -1 },
-                nextStep ?: onBoundary?.let { -2 },
-                enabled = dialog.isEmpty() && !reviewing,
-            ) { target ->
-                when (target) {
-                    -1 -> if (previewExpanded) previewExpanded = false else onBoundary?.invoke(0)
-                    -2 -> onBoundary?.invoke(2)
-                    else -> if (activeOption != null && target == previousStep) goBackInOptions() else goTo(target)
-                }
-            },
-        topBar = {
-            if (onBoundary != null && builderState.step == 0) {
-                TextButton(onClick = { onBoundary(0) }, modifier = Modifier.padding(horizontal = 12.dp)) {
-                    Text(stringResource(R.string.main_back_to_island))
-                }
+    BuilderLayout(
+        step = builderState.step,
+        hasPreview = hasPreview,
+        onStep = ::goTo,
+        formScroll = formScroll,
+        expanded = previewExpanded,
+        onExpand = { previewExpanded = it },
+        feedback = feedback,
+        highlightEnabled = dialog.isEmpty() && !reviewing,
+        onFeedback = { dialog = "feedback" },
+        insets = WindowInsets(0, 0, 0, 0),
+        modifier = Modifier.builderStepSwipe(
+            previousStep ?: onBoundary?.let { -1 },
+            nextStep ?: onBoundary?.let { -2 },
+            enabled = dialog.isEmpty() && !reviewing,
+        ) { target ->
+            when (target) {
+                -1 -> if (previewExpanded) previewExpanded = false else onBoundary?.invoke(0)
+                -2 -> onBoundary?.invoke(2)
+                else -> if (activeOption != null && target == previousStep) goBackInOptions() else goTo(target)
             }
         },
-        contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        bottomBar = {
-            DockedNavigationSurface(Modifier.testTag("builder_footer")) {
-                Row(
-                    Modifier.fillMaxWidth().padding(6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    if (previousStep != null) {
-                        TextButton(
-                            onClick = { if (activeOption != null) goBackInOptions() else goTo(previousStep) },
-                            contentPadding = PaddingValues(horizontal = 12.dp),
-                        ) {
-                            Text(context.getString(R.string.inline_back_bd6aff21))
-                        }
+        formModifier = Modifier.appPageMotion(builderState.step * 3 + when {
+            activeSubgroup != null -> 2
+            activeOption != null -> 1
+            else -> 0
+        }),
+        dock = {
+            BuilderDock(
+                canGoBack = backAction != BuilderBackAction.Exit,
+                nextLabel = nextLabel,
+                nextEnabled = nextStep != null || canExport,
+                onExit = onExit,
+                onBack = ::backStep,
+                // Expanded previews and commands already offer review in the top panel.
+                onTest = if (hasPreview && !previewExpanded) ({ reviewing = true }) else null,
+                testEnabled = canExport,
+                testDescription = stringResource(R.string.review_test),
+                onNext = {
+                    when {
+                        nextStep != null -> goTo(nextStep)
+                        onSave != null -> onSave(configuration)
+                        else -> copy(extra = true)
                     }
-                    Button(
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                        enabled = builderState.step != 2 || canExport,
-                        onClick = {
-                            when {
-                                nextStep != null -> goTo(nextStep)
-                                onSave != null -> onSave(configuration)
-                                else -> copy(extra = true)
-                            }
-                        },
-                    ) { Text(nextLabel, textAlign = TextAlign.Center) }
-                }
-            }
+                },
+            )
         },
-    ) { padding ->
-        BoxWithConstraints(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
-            // Reserve room for the form even when the pinned preview is open.
-            val detailsMaxHeight = (maxHeight * 0.36f).coerceIn(0.dp, 240.dp)
-            Column(Modifier.fillMaxSize()) {
-                BuilderNavigation(
-                    builderState, rules, feedback, TaskerIslandPreviewRenderer, steps, detailsMaxHeight, canExport,
-                    previewExpanded, onExpand = { previewExpanded = it },
-                    highlightEnabled = dialog.isEmpty() && !reviewing,
-                    onReview = { reviewing = true }, onStep = ::goTo,
-                )
-                Column(
-                    Modifier.weight(1f).fillMaxWidth().testTag("builder_form")
-                        .appPageMotion(builderState.step * 3 + when {
-                            activeSubgroup != null -> 2
-                            activeOption != null -> 1
-                            else -> 0
-                        })
-                        .verticalScroll(formScroll).padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(if (builderState.step == 2) 16.dp else 24.dp),
-                ) {
-                    when (builderState.step) {
-                        0 -> BuilderBasics(
-                            builderState, rules, TaskerIslandPreviewRenderer,
-                            onSelect = { dialog = it },
-                            onChangeMode = { mode ->
-                                if (builderState.draft().isEmpty()) {
-                                    builderState.reset(mode)
-                                    goTo(0)
-                                } else dialog = "mode/$mode"
-                            },
-                        )
-                        1 -> BuilderOptions(
-                            builderState, rules, activeOption, activeSubgroup,
-                            supportsExtended = IslandBridge.essentials.extended,
-                            extendedFields = extendedFields,
-                            previewRenderer = TaskerIslandPreviewRenderer,
-                            onFocus = ::focusOptions,
-                        )
-                        2 -> BuilderExport(
-                            builderState, rules, IslandBridge.essentials.description(context), canExport,
-                            onJsonCopy = { copy(extra = false) },
-                            extensionContent = { taskerExport(builderState, rules, plugin) },
-                        )
-                    }
-                }
-            }
+        preview = { modifier, maxHeight, scrollState ->
+            TaskerPreviewPanel(
+                builderState, configuration, rules.surface, feedback, TaskerIslandPreviewRenderer,
+                modifier, maxHeight, scrollState, canExport, previewExpanded,
+                onToggle = { previewExpanded = !previewExpanded },
+                onReview = { reviewing = true },
+            )
+        },
+    ) {
+        when (builderState.step) {
+            0 -> BuilderBasics(
+                builderState, rules, TaskerIslandPreviewRenderer,
+                onSelect = { dialog = it },
+                onChangeMode = { mode ->
+                    if (builderState.draft().isEmpty()) {
+                        builderState.reset(mode)
+                        goTo(0)
+                    } else dialog = "mode/$mode"
+                },
+            )
+            1 -> BuilderOptions(
+                builderState, rules, activeOption, activeSubgroup,
+                supportsExtended = false,
+                extendedFields = extendedFields,
+                previewRenderer = TaskerIslandPreviewRenderer,
+                onFocus = ::focusOptions,
+            )
+            2 -> BuilderExport(
+                builderState, rules, IslandBridge.essentials.description(context), canExport,
+                onJsonCopy = { copy(extra = false) },
+                extensionContent = { taskerExport(builderState, rules, plugin) },
+            )
         }
     }
 

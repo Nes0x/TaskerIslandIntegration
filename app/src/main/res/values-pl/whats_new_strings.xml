@@ -5,14 +5,24 @@
     <string name="whats_new_preview">Pigułka i linia w podglądzie</string>
     <string name="whats_new_preview_body">Przypięty podgląd pokazuje szerszą pigułkę i linię obok siebie, gdy jest miejsce. Rozwiń go dotknięciem lub gestem w dół. Włącz „Kapsułka”, by zobaczyć pigułkę na kolorowym tle.</string>
     <string name="whats_new_test">Podgląd i test na wyspie</string>
-    <string name="whats_new_test_body">Wypróbuj karty Brief, przełączniki, przyciski i strony bez wysyłania. Aby sprawdzić element w Essentials, wybierz „Sprawdź przed dodaniem”.</string>
+    <string name="whats_new_test_body">Wypróbuj karty podsumowania, przełączniki, przyciski i strony bez wysyłania. Aby sprawdzić element w Essentials, wybierz „Sprawdź przed dodaniem”.</string>
     <string name="whats_new_feedback">Uwagi w jednym miejscu</string>
-    <string name="whats_new_feedback_body">W Uwagach znajdziesz ostrzeżenia, wyjaśnienia, dlaczego coś może nie pojawić się na wyspie, i wynik ostatniego testu.</string>
+    <string name="whats_new_feedback_body">W sekcji Uwagi znajdziesz ostrzeżenia, przyczyny ukrycia elementu i wynik ostatniego testu.</string>
     <string name="whats_new_navigation">Prostsze opcje i nawigacja</string>
-    <string name="whats_new_navigation_body">Sekcje z kilkoma ustawieniami otwierają się osobno. Przesuń palcem, by zmienić krok lub ekran. Zapisane elementy, ustawienia i Brief mają płynniejsze przejścia. Aby wyłączyć animacje, wybierz: Ustawienia → Wygląd → Ogranicz animacje.</string>
+    <string name="whats_new_navigation_body">Przesuwaj palcem, aby zmieniać kroki i ekrany. Aby ograniczyć animacje, wybierz Ustawienia → Wygląd → Ogranicz animacje.</string>
     <string name="whats_new_images">Więcej sposobów dodawania obrazów</string>
     <string name="whats_new_images_body">Wybierz obraz z plików, z linku albo ze zmiennej Taskera. Obraz z linku nie zapisuje się w folderze Pobrane.</string>
     <string name="whats_new_fixes">Drobne poprawki w kreatorze</string>
     <string name="whats_new_fixes_body">Przewijanie nie zamyka już przypadkiem podglądu. Po teście domyślna pigułka nie pojawia się dwa razy.</string>
     <string name="whats_new_done">Gotowe</string>
+    <string name="whats_new_original">Oryginalny Essentials</string>
+    <string name="whats_new_original_body">Dodatek korzysta z funkcji oryginalnego Essentials.</string>
+    <string name="whats_new_options">Czytelniejsze opcje</string>
+    <string name="whats_new_options_body">Nowe konfiguracje pomijają wycofane minutniki, akcje przesuwania i wybór wersji aplikacji. Nadal możesz używać pigułek, kart podsumowania, dodatków audio i przełączników.</string>
+    <string name="whats_new_profiles">Dotychczasowe profile</string>
+    <string name="whats_new_profiles_body">Nadal możesz otwierać dotychczasowe profile. Wysyłanie i eksport zachowują obsługiwane ustawienia i pomijają wycofane opcje.</string>
+    <string name="whats_new_compact">Pigułka bez pustych miejsc</string>
+    <string name="whats_new_compact_body">Jeśli brakuje ikony, tekst zajmuje jej miejsce. Pusta pigułka nie dodaje już kropki na wyspie.</string>
+    <string name="whats_new_fields">Czytelniejsze formularze</string>
+    <string name="whats_new_fields_body">Komunikaty wskazują pola do poprawy. W kreatorze i w Taskerze znajdziesz te same nazwy akcji.</string>
 </resources>

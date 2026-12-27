@@ -12,6 +12,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import java.io.Reader
@@ -19,18 +20,21 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.builder.feedback.BuilderOperation
 import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.configuration.configurationMessage
 import pl.nes0x.islandkit.cards.configuration.parseConfiguration
 import pl.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.islandkit.cards.configuration.validation.ListValidator
 import pl.nes0x.islandkit.cards.configuration.validation.MODES
 import pl.nes0x.islandkit.cards.configuration.validation.modeLabelResource
+import pl.nes0x.islandkit.cards.ui.R as KitR
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.builder.feedback.BuilderOperation
+import pl.nes0x.taskerislandintegration.design.IslandInputShape
+import pl.nes0x.taskerislandintegration.host.forExport
 import pl.nes0x.taskerislandintegration.island.IslandEntries
 import pl.nes0x.taskerislandintegration.storage.BuilderLibrary
 import pl.nes0x.taskerislandintegration.storage.IslandStore
-import pl.nes0x.taskerislandintegration.design.IslandInputShape
 
 internal fun Reader.readDocument(context: Context): String = buildString {
     val buffer = CharArray(DEFAULT_BUFFER_SIZE)
@@ -54,7 +58,7 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
     val editable = !importing && !reading
     var discard by remember { mutableStateOf(false) }
     fun reportError(failure: Throwable) {
-        error = failure.message?.takeIf(String::isNotBlank) ?: context.getString(R.string.builder_document_failed)
+        error = failure.configurationMessage(context, R.string.builder_document_failed)
         // Keep the correction next to the active editor, and a short record in Feedback later.
         builderState.report(BuilderOperation.DOCUMENT, listOf(context.getString(R.string.builder_document_failed)), attention = true)
     }
@@ -104,11 +108,11 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
             }
         }
     }
-    AlertDialog(onDismissRequest = close, title = { Text(context.getString(R.string.builder_json_dialog_title)) }, text = {
+    AlertDialog(onDismissRequest = close, title = { Text(context.getString(KitR.string.builder_json_dialog_title)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             Text(context.getString(R.string.inline_export_excludes_the_token_im_ca5153a6))
-            OutlinedTextField(input, ::edit, enabled = editable, maxLines = 8, label = { Text(context.getString(R.string.builder_json_field_label)) },
-                supportingText = { Text(stringResource(R.string.variable_json_hint)) }, shape = IslandInputShape)
+            OutlinedTextField(input, ::edit, modifier = Modifier.testTag("builder_json_input"), enabled = editable, maxLines = 8, label = { Text(context.getString(R.string.builder_json_field_label)) },
+                supportingText = { Text(stringResource(KitR.string.variable_json_hint)) }, shape = IslandInputShape)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 TextButton(enabled = editable, onClick = { clipboard.primaryClip?.getItemAt(0)?.text?.let { edit(it.toString()) } }) { Text(context.getString(R.string.inline_paste_2e1acf23)) }
                 for (prefix in listOf("", "json:")) TextButton(enabled = editable, onClick = {
@@ -151,12 +155,12 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
                     throw cancelled
                 } catch (failure: Exception) {
                     reportError(failure)
-                    discard = error.startsWith(context.getString(R.string.inline_unsupported_fields_8f387403))
+                    discard = failure is UnknownDraftFields
                 } finally {
                     importing = false
                 }
             }
-        }) { Text(if (discard) context.getString(R.string.inline_skip_these_fields_46bfbaba) else context.getString(R.string.inline_import_580ed47d)) }
+        }) { Text(if (discard) context.getString(KitR.string.inline_skip_these_fields_46bfbaba) else context.getString(R.string.inline_import_580ed47d)) }
     }, dismissButton = { TextButton(onClick = close) { Text(context.getString(R.string.inline_cancel_369629f8)) } })
 }
 
@@ -178,7 +182,7 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
             builderState.clearFeedback(BuilderOperation.LIBRARY)
         }.onFailure {
             val message = context.getString(R.string.builder_library_failed)
-            error = it.message?.takeIf(String::isNotBlank) ?: message
+            error = it.configurationMessage(context, R.string.builder_library_failed)
             builderState.report(BuilderOperation.LIBRARY, listOf(message), attention = true)
         }
     }
@@ -198,8 +202,8 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
     }
     val saved = IslandEntries.kinds.associateWith { IslandStore.load(context, it) }
     val types = projects.map { it.mode }.toSet() + saved.filterValues { it.isNotEmpty() }.keys
-    val valid = name.isNotBlank() && builderState.unsupported.isEmpty() && builderState.errors(context).isEmpty()
-    AlertDialog(onDismissRequest = close, title = { Text(context.getString(R.string.inline_library_7fbb546c)) }, text = {
+    val valid = name.isNotBlank() && builderState.unsupported.isEmpty() && builderState.errors(context, builderState.rules().forExport()).isEmpty()
+    AlertDialog(onDismissRequest = close, title = { Text(context.getString(KitR.string.inline_library_7fbb546c)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(context.getString(R.string.inline_saved_locally_without_token_1ac3d92c))
             OutlinedTextField(name, { name = it }, label = { Text(context.getString(R.string.inline_project_name_4dfc9d1b)) }, shape = IslandInputShape)
@@ -256,5 +260,5 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
                 Text(stringResource(R.string.no_matches))
             }
         }
-    }, confirmButton = { TextButton(onClick = close) { Text(context.getString(R.string.inline_close_573daf18)) } })
+    }, confirmButton = { TextButton(onClick = close) { Text(context.getString(KitR.string.inline_close_573daf18)) } })
 }

@@ -31,7 +31,7 @@ class BuilderMatrixTest(private val mode: String, private val key: String) {
             "on_page" -> raw["exp_pages"] = """[{"exp_title":"a"},{"exp_title":"b"}]"""
             "on_dismiss" -> raw["dismissible"] = "true"
             "input_action", "input_clear", "exp_input_button" -> raw["exp_input"] = "x"
-            "exp_button_columns" -> raw["exp_buttons"] = "OK=ok"
+            "exp_button_columns", "haptic_button" -> raw["exp_buttons"] = "OK=ok"
             "exp_progress_label" -> raw["exp_progress"] = "0"
             "icon_tone","icon_solo_only" -> raw["emoji"] = "☀"
             "text_tone","solo_only" -> raw["text"] = "x"
@@ -48,7 +48,7 @@ class BuilderMatrixTest(private val mode: String, private val key: String) {
         assertEquals(raw[key], rules.payload()[key])
         for (publisher in Publisher.entries) {
             val host = EssentialsHost(publisher,"test",76)
-            assertEquals(key !in extendedFields || publisher == Publisher.NES0X, key in host.compatible(rules.payload()))
+            assertEquals(key !in extendedFields, key in host.compatible(rules.payload()))
         }
         if (surfaceField(key) && mode in setOf("item","brief")) {
             raw[if (mode == "item") "expanded" else "page"] = "false"

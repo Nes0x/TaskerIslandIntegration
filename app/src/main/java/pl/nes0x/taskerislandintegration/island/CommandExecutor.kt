@@ -9,7 +9,7 @@ import pl.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.taskerislandintegration.host.HostSession
 import pl.nes0x.taskerislandintegration.host.Delivery
 import pl.nes0x.taskerislandintegration.host.Dispatch
-import pl.nes0x.taskerislandintegration.island.IslandCommand.Action
+import pl.nes0x.islandkit.cards.configuration.CardCommand as Action
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 
 /** Apply one validated command. Store updates precede publication, even while disconnected. */
@@ -71,8 +71,8 @@ internal class CommandExecutor(
     }
 
     private fun peek(key: String, raw: IslandConfiguration, isCurrent: () -> Boolean): Dispatch {
-        val duration = raw.stringValue("peek_ms").trim().toLongOrNull() ?: 5000L
-        val durationMilliseconds = if (duration == 0L) 0L else duration.coerceIn(1000L, 8000L)
+        val duration = raw.stringValue("peek_ms").trim().toLongOrNull() ?: DEFAULT_PEEK_MS
+        val durationMilliseconds = if (duration == 0L) 0L else duration.coerceIn(Action.peekRangeMs)
         return session.afterPublication(isCurrent) { peek(key, durationMilliseconds) }
     }
 
@@ -92,5 +92,9 @@ internal class CommandExecutor(
             else -> null
         }
         return result.copy(followUp = followUp)
+    }
+
+    private companion object {
+        const val DEFAULT_PEEK_MS = 5_000L
     }
 }

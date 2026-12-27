@@ -37,7 +37,7 @@ class BuilderStepSwipeTest {
         ui.onNodeWithText("Options").assertIsSelected()
         ui.onNodeWithTag("builder_preview_details").assertDoesNotExist()
         ui.onNodeWithTag("builder_footer").performTouchInput { swipeRight() }
-        ui.onNodeWithText("Basics").assertIsSelected()
+        ui.onNodeWithText("Content").assertIsSelected()
     }
 
     @Test fun verticalSwipesOnThePreviewHeaderExpandAndCollapseOneTime() {
@@ -61,7 +61,7 @@ class BuilderStepSwipeTest {
         details.assertIsDisplayed()
         drag(-80)
         details.assertDoesNotExist()
-        ui.onNodeWithText("Basics").assertIsSelected()
+        ui.onNodeWithText("Content").assertIsSelected()
     }
 
     @Test fun draggingUpFromTheTestButtonCollapsesAShortPreviewWithoutOpeningTheTest() {
@@ -73,7 +73,7 @@ class BuilderStepSwipeTest {
         }
         preview.assertDoesNotExist()
         ui.onNode(isDialog()).assertDoesNotExist()
-        ui.onNodeWithText("Basics").assertIsSelected()
+        ui.onNodeWithText("Content").assertIsSelected()
     }
 
     @Test fun fastScrollingKeepsThePreviewOpenAndAnUpwardSwipeAtTheEndClosesIt() {
@@ -109,9 +109,9 @@ class BuilderStepSwipeTest {
     }
 
     @Test fun swipingUsesExistingStepsWithoutWrapping() {
-        ui.onNodeWithText("Basics").assertIsSelected()
+        ui.onNodeWithText("Content").assertIsSelected()
         formSwipe(forward = false)
-        ui.onNodeWithText("Basics").assertIsSelected()
+        ui.onNodeWithText("Content").assertIsSelected()
         formSwipe(forward = true)
         ui.onNodeWithText("Options").assertIsSelected()
         formSwipe(forward = true)
@@ -129,14 +129,14 @@ class BuilderStepSwipeTest {
         }
         val scroll = form().fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
         assertTrue(scroll.value() > 0)
-        ui.onNodeWithText("Basics").assertIsSelected()
+        ui.onNodeWithText("Content").assertIsSelected()
 
         val text = ui.onNode(hasText("Pill text") and hasSetTextAction()).performScrollTo()
         text.performTextInput("Keep this draft")
         text.performTouchInput { swipeLeft() }
         ui.onNodeWithText("Options").assertIsSelected()
         formSwipe(forward = false)
-        ui.onNodeWithText("Basics").assertIsSelected()
+        ui.onNodeWithText("Content").assertIsSelected()
         ui.onNode(hasText("Keep this draft") and hasSetTextAction()).assertExists()
     }
 }

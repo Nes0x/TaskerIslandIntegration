@@ -9,23 +9,33 @@ import pl.nes0x.taskerislandintegration.surface.SurfaceBody
 
 abstract class TaskerIslandIntegrationServiceBase : ComposeIslandProviderService() {
 
+    @Volatile
+    private var attached: IslandHostHandle? = null
+
     override fun onAttached(host: IslandHostHandle, info: HostInfo) {
+        attached = host
         IslandBridge.attach(applicationContext, host, info) {
-            HostGrantStore(applicationContext).isAuthorized(info.hostPackage)
+            attached === host && this.host === host && HostGrantStore(applicationContext).isAuthorized(info.hostPackage)
         }
     }
 
     override fun onInfoChanged(info: HostInfo) {
-        IslandBridge.updateHostInfo(info)
+        host?.let { IslandBridge.updateHostInfo(it, info) }
     }
 
     override fun onHostDetached() {
         super.onHostDetached()
-        IslandBridge.detach()
+        detachSession()
+    }
+
+    private fun detachSession() {
+        val owner = attached ?: return
+        attached = null
+        IslandBridge.detach(owner)
     }
 
     override fun onDestroy() {
-        IslandBridge.detach()
+        detachSession()
         super.onDestroy()
     }
 
@@ -48,19 +58,19 @@ abstract class TaskerIslandIntegrationServiceBase : ComposeIslandProviderService
      */
     override fun onSurfaceTouch(itemKey: String, event: MotionEvent) {
         val isPointerDown = event.actionMasked == MotionEvent.ACTION_DOWN
-        if (isPointerDown) mainExecutor.execute { IslandBridge.keepAlive(itemKey) }
+        if (isPointerDown) host?.let { IslandBridge.keepAlive(it, itemKey) }
         super.onSurfaceTouch(itemKey, event)
     }
 
     /** Przełącznik z ustawień providera w Essentials (IslandOptionPayload). */
     override fun onOptionChanged(key: String, checked: Boolean) {
-        IslandBridge.optionChanged(applicationContext, key, checked)
+        IslandBridge.optionChanged(host, applicationContext, key, checked)
     }
 
     /** Wszystkie akcje CALLBACK z pigułki/linii lądują tutaj: "<gest>:<key>" albo "ignore:<key>". */
     override fun onAction(itemKey: String, actionId: String) {
         val wire = actionId.substringBefore(':')
         if (wire == "ignore") return
-        IslandBridge.dispatch(applicationContext, wire, actionId.substringAfter(':', itemKey))
+        IslandBridge.dispatch(host, applicationContext, wire, actionId.substringAfter(':', itemKey))
     }
 }

@@ -24,20 +24,45 @@ import pl.nes0x.taskerislandintergration.EditIslandAction
 class BuilderNavigationTest {
     @get:Rule val ui = createAndroidComposeRule<EditIslandAction>()
 
-    @Test fun previewCaptionSitsInsideTheRoundedTapTargetAndExpandsInPlace() {
+    @Test
+    @Config(qualifiers = "en-w320dp-h568dp-night")
+    fun openingANarrowEditorShowsTheBeginningOfTheForm() {
+        val form = ui.onNodeWithTag("builder_form").fetchSemanticsNode()
+        assertEquals(0f, form.config[SemanticsProperties.VerticalScrollAxisRange].value(), 0.1f)
+        ui.onNodeWithText("Pill").assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "en-w320dp-h360dp-night")
+    fun shortEditorLeavesRoomForTheFormAndDock() {
+        val form = ui.onNodeWithTag("builder_form").assertIsDisplayed().getUnclippedBoundsInRoot()
+        val dock = ui.onNodeWithTag("builder_footer").assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue(form.bottom > form.top)
+        assertTrue(form.bottom <= dock.top)
+        ui.onNodeWithText("Options").assertIsDisplayed().performClick()
+        ui.onNodeWithText("Next").assertIsDisplayed()
+    }
+
+    @Test fun dockTestOpensReviewWithoutPublishingOrLeavingTheDraft() {
+        val before = ui.runOnIdle { IslandBridge.version }
+        ui.onNodeWithTag("builder_test").assertIsDisplayed().performClick()
+        ui.onNode(isDialog()).assertExists()
+        ui.onNodeWithText("Cancel").performClick()
+        ui.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
+        ui.runOnIdle { assertEquals(before, IslandBridge.version) }
+    }
+
+    @Test fun previewUsesTheWholeTapTargetAndExpandsInPlace() {
         val preview = ui.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
-        val caption = ui.onNode(
-            (hasText(ui.activity.getString(R.string.preview_approximate)) or
-                hasText(ui.activity.getString(R.string.export_preview_section))) and
-                hasAnyAncestor(hasTestTag("builder_inline_preview")),
-            useUnmergedTree = true,
-        ).assertIsDisplayed()
+        preview.assertContentDescriptionEquals("Preview")
         val targetBounds = preview.getUnclippedBoundsInRoot()
-        val captionBounds = caption.getUnclippedBoundsInRoot()
-        assertTrue(captionBounds.left > targetBounds.left)
-        assertTrue(captionBounds.top > targetBounds.top)
+        val pill = ui.onNodeWithTag("builder_preview_pill", useUnmergedTree = true)
+            .assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue(pill.left >= targetBounds.left && pill.right <= targetBounds.right)
+        assertTrue(targetBounds.bottom - targetBounds.top >= 48.dp)
 
         preview.performClick()
+        ui.onNodeWithTag("builder_test").assertDoesNotExist()
         ui.onNodeWithTag("builder_preview_details").assertIsDisplayed()
         ui.onNode(isDialog()).assertDoesNotExist()
         ui.onNodeWithText("Check before adding").assertIsDisplayed()
@@ -144,16 +169,16 @@ class BuilderNavigationTest {
         assertEquals(screen.bottom, bottomBar.bottom)
         assertTrue(topBar.bottom < bottomBar.top)
 
-        step("Basics").assertIsDisplayed().assertIsSelected()
+        step("Content").assertIsDisplayed().assertIsSelected()
         step("Options").assertIsDisplayed().assertIsNotSelected()
         step("Export").assertIsDisplayed().assertIsNotSelected()
         ui.onNode(top and hasTestTag("builder_inline_preview")).assertIsDisplayed()
         ui.onNode(top and hasText("Feedback (", substring = true)).assertIsDisplayed()
         action("Check before adding").assertDoesNotExist()
-        action("Next: options").performClick()
+        action("Next").performClick()
         step("Options").assertIsSelected()
-        action("Back").assertIsDisplayed().performClick()
-        step("Basics").assertIsSelected()
+        ui.onNode(footer and hasContentDescription("Back")).assertIsDisplayed().performClick()
+        step("Content").assertIsSelected()
         step("Export").performClick().assertIsSelected()
         action("Save in Tasker").assertIsDisplayed()
         ui.onNodeWithTag("builder_inline_preview").performClick()

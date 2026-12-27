@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import com.joaomgcd.taskerpluginlibrary.TaskerPluginConstants
 import net.dinglisch.android.tasker.TaskerPlugin
+import pl.nes0x.islandkit.cards.configuration.configurationMessage
 import pl.nes0x.taskerislandintegration.R
 
 abstract class PluginReceiverBase : BroadcastReceiver() {
@@ -24,7 +25,7 @@ abstract class PluginReceiverBase : BroadcastReceiver() {
         } catch (exception: Exception) {
             TaskerPlugin.addVariableBundle(output, Bundle().apply {
                 putString("%err", "1")
-                putString("%errmsg", exception.message ?: context.getString(R.string.invalid_configuration))
+                putString("%errmsg", exception.configurationMessage(context, R.string.invalid_configuration))
             })
             if (condition) TaskerPluginConstants.RESULT_CONDITION_UNSATISFIED else TaskerPlugin.Setting.RESULT_CODE_FAILED
         }

@@ -8,15 +8,16 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sameerasw.island.sdk.HostGrantStore
-import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.design.ExpandablePanel
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.booleanValue
 import pl.nes0x.islandkit.cards.configuration.hasBriefPage
 import pl.nes0x.islandkit.cards.configuration.hasExpanded
 import pl.nes0x.islandkit.cards.configuration.isDisabled
 import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.ui.R as KitR
+import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.design.DesignIcon
+import pl.nes0x.taskerislandintegration.design.ExpandablePanel
 import pl.nes0x.taskerislandintegration.host.Connection
 import pl.nes0x.taskerislandintegration.host.ESSENTIALS
 import pl.nes0x.taskerislandintegration.host.EssentialsHost
@@ -124,7 +125,7 @@ internal fun VisibilityHelp(kind: String, entry: IslandConfiguration, afterSendL
             }
             if (kind == "item" && !entry.isDisabled("line_visible") && entry.hasLineContent()) {
                 Text(context.getString(if (afterSendLine || entry.booleanValue("peek") && !entry.booleanValue("expand"))
-                    R.string.help_peek else R.string.line_hint_enable_after_send), style = MaterialTheme.typography.bodySmall)
+                    R.string.help_peek else KitR.string.line_hint_enable_after_send), style = MaterialTheme.typography.bodySmall)
             }
             if (kind == "brief" && !entry.hasBriefPage()) {
                 Text(context.getString(R.string.help_page), style = MaterialTheme.typography.bodySmall)

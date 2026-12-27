@@ -22,7 +22,7 @@ import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.defaultPillIconTone
 import pl.nes0x.islandkit.cards.configuration.isMaterialIcon
 import pl.nes0x.islandkit.cards.ui.decodeEmbeddedImage
-import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
+import pl.nes0x.islandkit.cards.ui.renderEntryIcon
 import pl.nes0x.islandkit.cards.model.BriefCard
 import pl.nes0x.islandkit.cards.model.SurfaceContent
 
@@ -48,7 +48,7 @@ internal fun BriefCardSurface(configuration: IslandConfiguration, shape: String,
     val mainIcon = when {
         showHeaderEmoji -> null
         detailsIcon != null -> detailsIcon.first
-        else -> remember(card.icon) { HostPayloadFactory.iconBitmap(standardEmoji, standardIcon) }
+        else -> remember(card.icon) { renderEntryIcon(standardEmoji, standardIcon) }
     }
     val iconFilter = when {
         detailsIcon != null -> if (detailsIcon.second.isMaterialIcon()) ColorFilter.tint(accent) else null
@@ -56,7 +56,7 @@ internal fun BriefCardSurface(configuration: IslandConfiguration, shape: String,
     }
     val trailingImage = card.trailingIcon.image
     val trailingEmoji = card.trailingIcon.emoji
-    val trailingBitmap = remember(trailingImage, trailingEmoji) { HostPayloadFactory.iconBitmap(trailingEmoji, trailingImage) }
+    val trailingBitmap = remember(trailingImage, trailingEmoji) { renderEntryIcon(trailingEmoji, trailingImage) }
     val trailingText = card.trailingText.orEmpty()
     val trailingFilter = briefIconFilter(
         configuration["trailing_tone"]?.takeIf { it.isNotBlank() } ?: defaultPillIconTone(trailingImage), accent,

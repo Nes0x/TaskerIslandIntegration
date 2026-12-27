@@ -10,6 +10,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import pl.nes0x.taskerislandintegration.builder.BuilderState
 import pl.nes0x.taskerislandintegration.builder.events
+import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.taskerislandintegration.host.surfaceKey
 
@@ -21,13 +22,13 @@ class IslandEntriesTest {
     @Test
     fun commandsKeepClearScopeAndSurfaceKeyDefaults() {
         val clear = IslandCommand.parse(context, mapOf("action" to " CLEAR "))
-        assertEquals(IslandCommand.Action.CLEAR, clear.action)
+        assertEquals(CardCommand.CLEAR, clear.action)
         assertEquals(IslandEntries.kinds, clear.clearTargets)
         assertEquals(setOf("brief"), IslandCommand.parse(context, mapOf("action" to "clear", "kind" to "brief")).clearTargets)
         val remove = IslandCommand.parse(context, mapOf("action" to "remove", "kind" to "brief", "key" to "desk"))
         assertEquals("brief.desk", remove.surfaceKey)
         val set = IslandCommand.parse(context, mapOf("text" to "Ready"))
-        assertEquals(IslandCommand.Action.SET, set.action)
+        assertEquals(CardCommand.SET, set.action)
         assertEquals("item", set.target)
         assertEquals("default", set.surfaceKey)
     }

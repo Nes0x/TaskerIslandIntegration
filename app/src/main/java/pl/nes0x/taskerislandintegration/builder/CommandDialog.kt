@@ -14,23 +14,24 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.builder.preview.BuilderSamplePreview
-import pl.nes0x.taskerislandintegration.design.DesignIcon
-import pl.nes0x.taskerislandintegration.design.ExpandablePanel
+import pl.nes0x.islandkit.cards.configuration.CardCommand as Action
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.booleanValue
 import pl.nes0x.islandkit.cards.configuration.checkEmbeddedImages
 import pl.nes0x.islandkit.cards.configuration.isDisabled
 import pl.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.islandkit.cards.configuration.validation.modeLabelResource
+import pl.nes0x.islandkit.cards.ui.R as KitR
+import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.builder.preview.BuilderSamplePreview
+import pl.nes0x.taskerislandintegration.design.DesignIcon
+import pl.nes0x.taskerislandintegration.design.ExpandablePanel
 import pl.nes0x.taskerislandintegration.host.Connection
 import pl.nes0x.taskerislandintegration.host.Delivery
 import pl.nes0x.taskerislandintegration.host.instructions
 import pl.nes0x.taskerislandintegration.island.CommandResult
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.island.IslandCommand
-import pl.nes0x.taskerislandintegration.island.IslandCommand.Action
 import pl.nes0x.taskerislandintegration.island.IslandEntries
 import pl.nes0x.taskerislandintegration.island.displayRequestIssue
 import pl.nes0x.taskerislandintegration.storage.IslandStore
@@ -57,7 +58,7 @@ internal fun IslandCommand.impact(context: Context, now: Long, connected: Boolea
                 if (connected && input.booleanValue("expand")) add(context.getString(R.string.impact_expand))
                 else if (connected && input.booleanValue("peek")) add(context.getString(R.string.impact_peek))
                 if (input.stringValue("expire_s").toLongOrNull()?.let { it > 0 } == true)
-                    add(context.getString(R.string.impact_expiry) + " ${input["expire_s"]} s.")
+                    add(context.getString(R.string.impact_expiry, input.stringValue("expire_s")))
             }.joinToString(" ")
         }
         Action.CLEAR, Action.REMOVE -> {
@@ -104,18 +105,18 @@ internal fun CommandDialog(
         title = {
             Text(if (literalPreviewMode != null) context.getString(R.string.review_test)
                 else if (command == null) context.getString(R.string.review_check)
-                else configurationSummary(if (command.action == Action.SET) command.target else "action", command.input))
+                else configurationSummary(if (command.action == Action.SET) command.target else Action.MODE, command.input))
         },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite },
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (images.omitted) Text(stringResource(R.string.image_size_field_warning))
+                if (images.omitted) Text(stringResource(KitR.string.image_size_field_warning))
                 when {
                     command == null -> {
                         Text(context.getString(R.string.review_invalid))
                         ExpandablePanel(context.getString(R.string.review_details)) { Text(parsed.exceptionOrNull()?.message.orEmpty()) }
                     }
-                    failed -> Text(context.getString(R.string.review_failed))
+                    failed -> Text(context.getString(KitR.string.review_failed))
                     result != null -> ReviewResult(result!!)
                     blocked -> { Text(Delivery.BLOCKED.message(context)); IntegrationButton() }
                     currentTargetIssue != null -> Text(currentTargetIssue.message(context))
@@ -156,9 +157,9 @@ internal fun CommandDialog(
                 connection != Connection.CONNECTED -> context.getString(R.string.review_save)
                 else -> context.getString(R.string.review_send)
             }) }
-            else TextButton(onClick = close) { Text(context.getString(R.string.inline_close_573daf18)) }
+            else TextButton(onClick = close) { Text(context.getString(KitR.string.inline_close_573daf18)) }
         },
-        dismissButton = { if (canSend) TextButton(onClick = close) { Text(context.getString(R.string.main_cancel)) } },
+        dismissButton = { if (canSend) TextButton(onClick = close) { Text(context.getString(KitR.string.main_cancel)) } },
     )
 }
 

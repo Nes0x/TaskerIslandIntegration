@@ -23,6 +23,7 @@ import pl.nes0x.taskerislandintegration.tasker.TaskerProfileSaveDialog
 @Composable
 internal fun TaskerBuilderScreen(
     state: BuilderState,
+    onExit: () -> Unit,
     onBoundary: ((Int) -> Unit)? = null,
     onSave: ((IslandConfiguration) -> Unit)? = null,
 ) {
@@ -31,6 +32,7 @@ internal fun TaskerBuilderScreen(
     var exportProfile by rememberSaveable { mutableStateOf<TaskerProfile?>(null) }
     BuilderScreen(
         state,
+        onExit = onExit,
         onBoundary = onBoundary,
         onSave = onSave,
         profileContent = { TaskerProfileList() },

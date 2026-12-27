@@ -10,6 +10,7 @@ import java.io.File
 import java.util.UUID
 import org.json.JSONArray
 import pl.nes0x.taskerislandintegration.builder.BuilderState
+import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
 import pl.nes0x.islandkit.cards.configuration.SurfaceButton
 import pl.nes0x.islandkit.cards.configuration.SurfaceRow
@@ -25,6 +26,7 @@ internal class BuilderViewModel : ViewModel() {
 }
 
 internal class TaskerBuilderState : BuilderState() {
+    init { legacyHostExtensionsEnabled = false }
     internal var testCommand by mutableStateOf<IslandCommand?>(null)
     internal var commandResult by mutableStateOf<CommandResult?>(null)
 }
@@ -74,7 +76,7 @@ private fun BuilderState.snapshotJson(): String {
         "unknown" to unsupported,
         "rejected" to rejectedSource,
         "values" to json(values),
-        "buttons" to buttons.map { listOf(it.label, it.identifier, it.actions, it.value) },
+        "buttons" to buttons.map { listOf(it.label, it.identifier, it.actions, it.value, it.haptic) },
         "rows" to rows.map { listOf(it.label, it.value) },
     )
 }
@@ -83,7 +85,7 @@ private fun BuilderState.restoreJson(text: String) {
     val data = ConfigurationJson.readDocument(text)
     // Decode the entire snapshot before replacing a live draft.
     val mode = data.getString("mode")
-    require(mode in IslandEntries.kinds || mode == "action")
+    require(mode in IslandEntries.kinds || mode == CardCommand.MODE)
     val step = data.getInt("step")
     require(step in 0..2)
     val values = data.getJSONObject("values").apply { remove("token") }
@@ -92,7 +94,7 @@ private fun BuilderState.restoreJson(text: String) {
     val buttons = data.getJSONArray("buttons")
     val restoredButtons = List(buttons.length()) { index ->
         val button = buttons.getJSONArray(index)
-        SurfaceButton(button.getString(0), button.getString(1), button.getString(2), button.getString(3))
+        SurfaceButton(button.getString(0), button.getString(1), button.getString(2), button.getString(3), button.optString(4))
     }
     val rows = data.getJSONArray("rows")
     val restoredRows = List(rows.length()) { index ->

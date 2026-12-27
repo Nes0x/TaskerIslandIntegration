@@ -24,8 +24,8 @@ class PluginEditorTest {
     @Test fun saveReturnsIslandActionToHost() {
         val editor = shadowOf(ui.activity)
         editor.setCallingPackage("net.dinglisch.android.taskerm")
-        ui.onNodeWithText("Next: options").performClick()
-        ui.onNodeWithText("Next: export").performClick()
+        ui.onNodeWithText("Next").performClick()
+        ui.onNodeWithText("Next").performClick()
         ui.onNodeWithText("Save in Tasker").performClick()
         ui.waitForIdle()
         assertEquals(Activity.RESULT_OK, editor.resultCode)
@@ -35,8 +35,8 @@ class PluginEditorTest {
     @Test fun nonTaskerCallerCannotReceiveToken() {
         val editor = shadowOf(ui.activity)
         editor.setCallingPackage("example.untrusted")
-        ui.onNodeWithText("Next: options").performClick()
-        ui.onNodeWithText("Next: export").performClick()
+        ui.onNodeWithText("Next").performClick()
+        ui.onNodeWithText("Next").performClick()
         ui.onNodeWithText("Save in Tasker").performClick()
         ui.waitForIdle()
         assertEquals(Activity.RESULT_CANCELED, editor.resultCode)

@@ -35,7 +35,7 @@ internal fun previewSiblings(entries: List<IslandConfiguration>, draftKey: Strin
             val icons = mutableMapOf<String, android.graphics.Bitmap>()
             HostPayloadFactory.item(fields, icons) to icons
         }
-        .filter { (item, _) -> item.compact.any { !it.soloOnly } }
+        .filter { (item, _) -> item.compactVisible && item.compact.any { !it.soloOnly } }
         .sortedBy { (item, _) -> (item.priorityOverride ?: item.priority).coerceIn(11, 100) }
         .take(entryLimits.getValue("item") - 1)
         .toList()
