@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added the 41 shared language choices and reused compatible Island Kit translations; missing text uses English.
+
+- Replace remaining up/down ordering buttons in Creator with the shared drag reorder editor, preserving nested items, action order, Save and Cancel.
+
 - Restore expiry checks at startup and after clock changes. Drain overdue cards before replacing the same ID and ignore duplicate switch state callbacks.
 - Reject ambiguous documents, invalid SEND extras and empty dynamic targets. Omit retired extensions from raw JSON and library exports while retaining existing drafts.
 - Share typed Tasker XML records with the importer and keep the original Essentials package, editor names, action codes and SDK limits.

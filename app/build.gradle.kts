@@ -13,6 +13,16 @@ android {
     namespace = "pl.nes0x.taskerislandintegration"
     compileSdk = 37
     compileSdkMinor = 1
+    androidResources {
+        // Keep every region of a supported language; the locale picker controls
+        // the canonical choices and can distinguish Portuguese/Chinese variants.
+        val localeConfig = rootProject.file("../nesland-island-kit/island-cards-core/src/main/res/xml/island_kit_locales_config.xml")
+        localeFilters += Regex("android:name=\"([^\"]+)\"")
+            .findAll(localeConfig.readText())
+            .map { it.groupValues[1].substringBefore('-') }
+            .toSet()
+    }
+
     defaultConfig {
         // Keep the published spelling for in-place upgrades, Tasker profiles and Essentials grants.
         applicationId = "pl.nes0x.taskerislandintergration"

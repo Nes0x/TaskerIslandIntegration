@@ -279,8 +279,25 @@ class BuilderUiTest {
         click("View pages")
         click("Add page")
         click("Add page")
+        click("Change order")
+        ui.onNodeWithText("Move up").assertDoesNotExist()
+        ui.onNodeWithText("Move down").assertDoesNotExist()
+        val firstHandle = ui.onNodeWithTag("builder_order_handle_0")
+        val secondHandle = ui.onNodeWithTag("builder_order_handle_1")
+        firstHandle.assertExists()
+        secondHandle.assertExists()
+        click("Cancel")
+        click("Change order")
+        firstHandle.performScrollTo()
+        val firstCenter = firstHandle.fetchSemanticsNode().boundsInRoot.center
+        val secondCenter = secondHandle.fetchSemanticsNode().boundsInRoot.center
+        firstHandle.performTouchInput {
+            swipe(center, center + (secondCenter - firstCenter), durationMillis = 600)
+        }
+        ui.waitForIdle()
+        assertTrue(firstHandle.fetchSemanticsNode().boundsInRoot.center.y > secondHandle.fetchSemanticsNode().boundsInRoot.center.y)
+        click("Save")
         ui.onNodeWithText("#2 ·", substring = true).performScrollTo().performClick()
-        click("Move up")
         click("Remove")
         ui.onNodeWithText("#2 ·", substring = true).assertDoesNotExist()
         ui.onNodeWithText("#1 ·", substring = true).assertExists()

@@ -16,7 +16,7 @@
     <application
         android:allowBackup="false"
         android:name="pl.nes0x.taskerislandintegration.app.TaskerIslandIntegrationApp"
-        android:localeConfig="@xml/locales_config"
+        android:localeConfig="@xml/island_kit_locales_config"
         android:label="@string/app_name"
         android:icon="@drawable/ic_tasker_island"
         android:theme="@android:style/Theme.Material.NoActionBar">

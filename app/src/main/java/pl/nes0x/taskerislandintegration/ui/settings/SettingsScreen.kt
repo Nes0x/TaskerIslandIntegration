@@ -85,6 +85,8 @@ internal fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (section == null) {
+            val language = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
+            if (language !in setOf("en", "pl")) Text(stringResource(pl.nes0x.islandkit.cards.core.R.string.language_community_translation_notice), style = MaterialTheme.typography.bodySmall)
             settingsSections.forEach { (id, title, description, icon) ->
                 ListItem(
                     headlineContent = { Text(stringResource(title)) },
