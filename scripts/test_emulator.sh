@@ -19,23 +19,7 @@ assert_screen() {
 }
 # Match the English UI on the default CI emulator, including the empty list.
 screen_label() {
-    python3 - "$(dirname "${BASH_SOURCE[0]}")/../app/src/main/res/values" "$1" <<'PY'
-import sys
-from pathlib import Path
-import xml.etree.ElementTree as ET
-from xml.sax.saxutils import quoteattr
-
-name = sys.argv[2]
-file = "whats_new_strings.xml" if name.startswith("whats_new_") else "strings.xml"
-resources = ET.parse(Path(sys.argv[1]) / file)
-if name == "saved_items_count":
-    label = resources.findtext("./plurals[@name='saved_items_count']/item[@quantity='one']").replace("%1$d", "1")
-else:
-    label = resources.findtext(f"./string[@name='{name}']")
-if not label:
-    sys.exit(f"Missing {name}")
-print("text=" + quoteattr(label.replace(r"\'", "'")))
-PY
+    python3 "$(dirname "${BASH_SOURCE[0]}")/emulator_ui_label.py" "$1"
 }
 empty_items_label=$(screen_label main_saved_items_empty)
 one_item_label=$(screen_label saved_items_count)
@@ -97,8 +81,8 @@ for pair in com.twofortyfouram.locale.intent.action.EDIT_SETTING:3 \
         grep -Fx "$pkg/.EditJson" <<<"$editors"
     fi
 done
-start_editor IslandAction com.twofortyfouram.locale.intent.action.EDIT_SETTING 'Next: options'
-start_editor IslandQuery com.twofortyfouram.locale.intent.action.EDIT_SETTING 'What would you like to check?'
+start_editor IslandAction com.twofortyfouram.locale.intent.action.EDIT_SETTING "$(screen_label builder_next)"
+start_editor IslandQuery com.twofortyfouram.locale.intent.action.EDIT_SETTING "$(screen_label plugin_query_prompt)"
 start_editor AnyEvent net.dinglisch.android.tasker.ACTION_EDIT_EVENT "$event_label"
 assert_screen "$variables_label"
 start_editor ActiveState com.twofortyfouram.locale.intent.action.EDIT_CONDITION '%ti_active'
