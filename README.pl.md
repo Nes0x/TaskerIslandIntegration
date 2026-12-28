@@ -4,6 +4,9 @@
 
 Pokaż na wyspie Essentials dane z **Taskera, MacroDroid lub Automate**. Wyświetl poziom baterii obok aparatu albo dodaj kartę z przyciskami.
 
+> [!TIP]
+> **Chcesz jeszcze bardziej spersonalizowaną wyspę?** Sprawdź [Nesland](https://github.com/Nes0x/Nesland), samodzielną wyspę opartą na Essentials, z wbudowaną obsługą automatyzacji.
+
 W MacroDroid dodaj akcję lub wyzwalacz **Tasker/Locale Plugin**. W Automate użyj bloku **Plug-in action** albo **Plug-in event**. Wybierz Tasker Island Integration, skonfiguruj element i zapisz go w aplikacji, z której otwarto wtyczkę. Dostępność zmiennych i zdarzeń zależy od aplikacji. Pliki profili XML i bezpośrednie powiadomienia TAPPED w trybie bezpiecznym są przeznaczone dla Taskera. [Instrukcja](DOCS.md#automation-hosts) · [Informacje o wydaniu](RELEASE_NOTES.md)
 
 Wybierz **Ustawienia > Język aplikacji** i wyszukaj nazwę lub kod języka. Zmiana obejmuje też edytory wtyczki. Brakujące tłumaczenia wyświetlają się po angielsku.
