@@ -4,6 +4,9 @@
 
 Show data from **Tasker, MacroDroid or Automate** on the Essentials Island. Display your battery level next to the camera or add a card with interactive buttons.
 
+> [!TIP]
+> **Want an even more customizable Island?** Check out [Nesland](https://github.com/Nes0x/Nesland), a standalone Android Island based on Essentials, with built-in automation integrations.
+
 In MacroDroid, add a **Tasker/Locale Plugin** action or trigger. In Automate, use **Plug-in action** or **Plug-in event**. Select Tasker Island Integration, configure the element and save it back to the calling app. Available variables and event support depend on the host. Profile XML and the secure raw TAPPED callback remain specific to Tasker. [Plugin guide](DOCS.md#automation-hosts) · [Release notes](RELEASE_NOTES.md)
 
 In **Settings > App language**, search by language name or code. The app and plugin editors share the selection. Missing translations use English.
