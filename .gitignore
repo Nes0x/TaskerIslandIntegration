@@ -21,3 +21,4 @@ signing.properties
 .env
 .env.*
 *.hprof
+.island-kit/

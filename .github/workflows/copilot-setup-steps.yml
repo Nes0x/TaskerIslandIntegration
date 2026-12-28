@@ -19,6 +19,28 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Read reviewed Island Kit revision
+        id: kit-pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          revision=$(python3 scripts/island_kit_revision.py)
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Nes0x/nesland-island-kit
+          ref: ${{ steps.kit-pin.outputs.revision }}
+          path: .island-kit
+          persist-credentials: false
+
+      - name: Verify the shared library checkout
+        shell: bash
+        run: |
+          ISLAND_KIT_DIR="$GITHUB_WORKSPACE/.island-kit" ISLAND_KIT_REQUIRE_PIN=1 python3 scripts/sync_island_kit.py
+          echo "ISLAND_KIT_DIR=$GITHUB_WORKSPACE/.island-kit" >> "$GITHUB_ENV"
+          echo "ISLAND_KIT_REQUIRE_PIN=1" >> "$GITHUB_ENV"
+
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
