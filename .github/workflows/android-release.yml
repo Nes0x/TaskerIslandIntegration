@@ -65,7 +65,7 @@ jobs:
 
   pr-ci-gate:
     name: PR CI gate
-    if: always() && !cancelled() && github.event_name == 'pull_request'
+    if: always() && !cancelled() && github.repository == 'Nes0x/TaskerIslandIntegration' && github.event_name == 'pull_request'
     needs: [pr-scope, documentation, security, plan, release, debug, emulator]
     runs-on: ubuntu-latest
     timeout-minutes: 5

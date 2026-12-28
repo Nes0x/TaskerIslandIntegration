@@ -4,6 +4,8 @@
 
 Use the approved clean Kit 1.0.0 commit in config/island-kit.toml. Use the exact reviewed Kit commit. While staging privately, use a read-only Kit deploy key through the ISLAND_KIT_DEPLOY_KEY Actions secret; preserve the public production repository and signing environment. Run the strict Kit check, regenerate the translation catalog, then run the checks below. Read [1.7.0 notes](../RELEASE_NOTES.md). Use version code 12 or a higher unused code if required by the last signed APK. Preserve the existing certificate and historical application ID. Check an in-place upgrade, all three editors, event filtering and revoked access on original Essentials. Only distribute TaskerIslandIntegration-1.7.0.apk with source for both checkouts. Never distribute Performance.
 
+Private staging runs its separate [read-only CI](../.github/workflows/staging-ci.yml), with pinned Kit access, unit tests and unsigned APK assembly. The production dispatcher, auto-merge and signing flow remain production-only.
+
 [Android CI & Release APK](../.github/workflows/android-release.yml) groups all applicable checks for PRs to `main`. Pushes never publish. Only a manual run on `main` can sign in the protected `android-release` environment. Check existing runs for the commit first and retry failed jobs only.
 
 | `release_mode` | Notes start after | Result |
