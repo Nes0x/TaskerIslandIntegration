@@ -13,6 +13,17 @@ In **Settings > App language**, search by language name or code. The app and plu
 
 In **Settings > Translations**, enable editing and hold a row, button or label in the app or plugin editor. Compare it with the English original, edit missing strings in sequence and export your local changes to XML.
 
+## Migrating to Nesland
+
+Already using Tasker Island Integration? Export your existing Tasker profile, task or project as XML. In Nesland, go to **Settings → Backup → Load configuration → From Tasker Island Integration**, select the export and review the converted copy before importing it back into Tasker. Supported Island actions and profiles are converted; unsupported blocks remain unchanged.
+
+<details>
+<summary>Where to find migration</summary>
+
+<p align="center"><a href="screenshots/en-tasker-migration.png"><img src="screenshots/en-tasker-migration.png" width="420" alt="Nesland Load configuration menu with Tasker Island Integration import"></a></p>
+
+</details>
+
 ## Get started
 
 Requires Android 11 or later and the [original Essentials](https://github.com/sameerasw/essentials) with support for Island apps. You will need Tasker for the example below.
