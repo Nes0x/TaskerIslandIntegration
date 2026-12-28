@@ -18,22 +18,52 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import pl.nes0x.taskerislandintegration.R
+import pl.nes0x.taskerislandintegration.app.PluginEditor
 import pl.nes0x.taskerislandintegration.builder.BuilderState
-import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
-import pl.nes0x.taskerislandintegration.configuration.MAX_EMBEDDED_IMAGE_CHARS
-import pl.nes0x.taskerislandintegration.configuration.briefTap
-import pl.nes0x.taskerislandintegration.configuration.hasBriefPage
-import pl.nes0x.taskerislandintegration.configuration.pairs
-import pl.nes0x.taskerislandintegration.configuration.stringValue
-import pl.nes0x.taskerislandintegration.island.Delivery
+import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.configuration.MAX_EMBEDDED_IMAGE_CHARS
+import pl.nes0x.islandkit.cards.configuration.briefTap
+import pl.nes0x.islandkit.cards.configuration.hasBriefPage
+import pl.nes0x.islandkit.cards.configuration.pairs
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.taskerislandintegration.host.Delivery
+import pl.nes0x.taskerislandintegration.events.IslandEventFilter
+import pl.nes0x.taskerislandintegration.events.PendingEvents
 import pl.nes0x.taskerislandintegration.island.IslandEntries
-import pl.nes0x.taskerislandintegration.island.model.Pill
+import pl.nes0x.islandkit.cards.model.Pill
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 import pl.nes0x.taskerislandintergration.PluginReceiver
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class PluginProtocolTest {
+    @Test fun emptyOrUnresolvedTargetsNeverClearOrReplaceAnotherEntry() {
+        runBlock(TaskerBlock.IslandAction, "key" to "desk", "text" to "keep")
+        val clear = config(TaskerBlock.IslandAction, "action" to "clear", "kind" to "%target")
+        clear.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE)!!.putString("ti_field_kind", "")
+        assertTrue(runCatching { PluginProtocol.execute(application, clear) }.isFailure)
+        assertTrue(runCatching { runBlock(TaskerBlock.IslandAction, "key" to "%name", "text" to "conflict") }.isFailure)
+        val existing = IslandStore.load(application, "item").single()
+        assertEquals("desk", existing["key"])
+        assertEquals("keep", existing["text"])
+    }
+
+    @Test fun nestedTypedVariablesAndInvalidShorthandFailBeforeSavingAnyPartOfTheBatch() {
+        val invalid = listOf(
+            """{"exp_pages":[{"exp_rows":"%rows"}]}""",
+            """{"exp_buttons":[{"label":"A","haptic":"%pulse"}]}""",
+            """{"exp_rows":"=2"}""",
+            """{"peek":"%pending"}""",
+            """{"compact_cells":[{"key":"%name","text":"ok"}]}""",
+        )
+        for (entry in invalid) {
+            val result = runCatching { runBlock(TaskerBlock.IslandAction, "action" to "batch",
+                "entries" to """[{"key":"first"},$entry]""") }
+            assertTrue(entry, result.isFailure)
+            assertTrue(IslandStore.load(application, "item").isEmpty())
+        }
+    }
+
     private val application get() = RuntimeEnvironment.getApplication()
     private fun config(block: TaskerBlock, vararg fields: Pair<String, String>) =
         PluginProtocol.createConfigurationIntent(application, block, mapOf(*fields)).setAction(
@@ -267,12 +297,31 @@ class PluginProtocolTest {
         assertTrue(runCatching { runBlock(TaskerBlock.IslandAction, "action" to "unknown") }.isFailure)
     }
 
+    @Test fun eachHostCanQueryTheSameEventButNeedsItsOwnAuthorizedBundle() {
+        val before = shadowOf(application).broadcastIntents.size
+        PluginProtocol.emit(application, "item", "a", "tap", "ok", "1", "private")
+        val requests = shadowOf(application).broadcastIntents.drop(before)
+        assertEquals(AutomationHosts.packages, requests.map { it.getPackage() })
+        requests.forEach { request ->
+            assertFalse(request.hasExtra("data"))
+            assertFalse(request.hasExtra("token"))
+            assertThrows(IllegalArgumentException::class.java) {
+                PluginProtocol.execute(application, Intent(request).setAction(TaskerPluginConstants.ACTION_QUERY_CONDITION))
+            }
+            val result = PluginProtocol.execute(application, config(TaskerBlock.AnyEvent).putExtras(request))
+            assertEquals("private", result?.getString("%ti_data"))
+        }
+        val count = shadowOf(application).broadcastIntents.size
+        PluginProtocol.refreshStates(application)
+        assertEquals(AutomationHosts.packages, shadowOf(application).broadcastIntents.drop(count).map { it.getPackage() })
+    }
+
     @Test fun filteredEventsAreCorrelatedAcrossProfiles() {
         val block = TaskerBlock.AnyEvent
         for (gesture in IslandEventFilter.entries.map { it.gesture }.filter { it.isNotBlank() }) {
             PluginProtocol.emit(application, "item", "a", gesture, "ok", "1", "payload")
             val request = shadowOf(application).broadcastIntents.last { it.getStringExtra(TaskerPluginConstants.EXTRA_ACTIVITY) == block.activity }
-            assertEquals("net.dinglisch.android.taskerm", request.`package`)
+            assertTrue(AutomationHosts.accepts(request.`package`))
             fun query(key: String, identifier: String) = PluginProtocol.execute(application,
                 config(block, "key" to key, "id" to identifier).putExtras(request))
             assertNull(query("other", "ok"))

@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.builder.preview
 
+import pl.nes0x.taskerislandintegration.design.HostTextButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -12,22 +13,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sameerasw.island.sdk.IslandCardShape
+import pl.nes0x.islandkit.cards.configuration.CardKind
+import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.briefTap
-import pl.nes0x.taskerislandintegration.configuration.hasBriefPage
-import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.briefTap
+import pl.nes0x.islandkit.cards.configuration.hasBriefPage
+import pl.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
 import pl.nes0x.taskerislandintegration.host.surfaceKey
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.surface.SurfaceBody
 import pl.nes0x.taskerislandintegration.surface.islandBackdrop
-import pl.nes0x.taskerislandintegration.ui.appPageMotion
+import pl.nes0x.taskerislandintegration.design.appPageMotion
 
 @Composable
 internal fun InteractiveBriefPreview(
@@ -49,11 +52,9 @@ internal fun InteractiveBriefPreview(
     val pageMotion = Modifier.appPageMotion(if (pageOpen) 1 else 0)
     if (pageOpen) {
         Column(pageMotion.fillMaxWidth().testTag("builder_preview_brief_page")) {
-            TextButton(onClick = { pageOpen = false }) {
-                Text(stringResource(R.string.inline_back_bd6aff21))
-            }
+            HostTextButton(KitR.string.builder_back, onClick = { pageOpen = false })
             SurfaceBody(
-                configuration.surfaceKey("brief"), "brief", configuration,
+                configuration.surfaceKey(CardKind.BRIEF.wire), CardKind.BRIEF.wire, configuration,
                 info = IslandBridge.previewHostInfo, preview = onAction,
             )
         }

@@ -14,12 +14,9 @@ import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IslandHostHandle
 import com.sameerasw.island.sdk.IslandPayload
 import kotlin.math.sqrt
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.island.Delivery
-import pl.nes0x.taskerislandintegration.island.Dispatch
-import pl.nes0x.taskerislandintegration.tasker.PluginProtocol
-import pl.nes0x.taskerislandintegration.ui.Connection
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 
 /** Owns the current Binder connection and all requests tied to its lifetime. */
 internal class HostSession(
@@ -28,6 +25,7 @@ internal class HostSession(
     private val republish: (Context) -> Unit,
     private val note: (String) -> Unit,
     private val lastMessage: () -> String?,
+    private val statesChanged: (Context, Boolean) -> Unit,
 ) {
     /** A connection owns the requests and page that belong to this particular Binder lifetime. */
     private class Connection(val handle: IslandHostHandle, val context: Context, initial: HostInfo) {
@@ -39,12 +37,13 @@ internal class HostSession(
             pending.forEach { it.delivery = Delivery.CANCELLED }
             pending.clear()
             main.removeCallbacksAndMessages(handle)
-            HostLaunchActivityBase.cancelOpen()
+            OpenActivityRequest.cancel()
         }
     }
 
     private var connection by mutableStateOf<Connection?>(null)
     val connected get() = connection != null
+    val handle get() = connection?.handle
     val previewHostInfo get() = connection?.info
 
     internal var essentials by mutableStateOf(EssentialsHost(Publisher.ABSENT, "", 0))
@@ -69,16 +68,22 @@ internal class HostSession(
                 connection = Connection(handle, context.applicationContext, hostInformation)
             }
             essentials = identify(context, hostInformation.hostPackage)
-            PluginProtocol.refreshStates(context, hostChanged = true)
+            statesChanged(context, true)
             note(context.getString(R.string.host_connected))
             republish(context.applicationContext)
         }
     }
 
-    fun updateHostInfo(hostInformation: HostInfo) {
-        main.post {
-            val active = connection ?: return@post
-            if (active.info.hostPackage != hostInformation.hostPackage) return@post
+    /** Binder callbacks may be queued while a different session connects to the same package. */
+    fun postForHost(owner: IslandHostHandle?, action: () -> Unit) {
+        if (owner == null) return
+        main.post { if (connection?.handle === owner) action() }
+    }
+
+    fun updateHostInfo(hostInformation: HostInfo, owner: IslandHostHandle? = handle) {
+        postForHost(owner) {
+            val active = connection ?: return@postForHost
+            if (active.info.hostPackage != hostInformation.hostPackage) return@postForHost
             val attachmentsChanged = previewHostInfo?.supportsAttachments != hostInformation.supportsAttachments
             val cardShapesChanged = previewHostInfo?.supportsCardShapes != hostInformation.supportsCardShapes
             active.info = hostInformation
@@ -88,8 +93,8 @@ internal class HostSession(
         }
     }
 
-    fun detach() {
-        main.post(::clearConnection)
+    fun detach(owner: IslandHostHandle? = null) {
+        if (owner == null) main.post(::clearConnection) else postForHost(owner, ::clearConnection)
     }
 
     private fun clearConnection() {
@@ -98,7 +103,7 @@ internal class HostSession(
         connection = null
         currentContext()?.let(::refreshHost)
         note(active.context.getString(R.string.host_disconnected))
-        currentContext()?.let { PluginProtocol.refreshStates(it, hostChanged = true) }
+        currentContext()?.let { statesChanged(it, true) }
     }
 
     fun revokeHost(context: Context, packageName: String) {
@@ -141,9 +146,9 @@ internal class HostSession(
         if (!connected) return Delivery.OFFLINE
         return when (kind) {
             // The windowless entry point closes Brief without launching the app UI.
-            "brief" -> if (connection?.activeBriefPage == surfaceKey) sendToHost { openApp(surfaceKey) }
+            CardKind.BRIEF.wire -> if (connection?.activeBriefPage == surfaceKey) sendToHost { openApp(surfaceKey) }
                 else Delivery.BRIEF_INACTIVE
-            "item" -> sendToHost { if (dismiss) dismiss(surfaceKey) else collapse(surfaceKey) }
+            CardKind.ITEM.wire -> sendToHost { if (dismiss) dismiss(surfaceKey) else collapse(surfaceKey) }
             else -> Delivery.WRONG_TYPE
         }
     }
@@ -152,12 +157,12 @@ internal class HostSession(
         return sendToHost {
             // The activity runs on this same main thread. Arm it only after Binder accepts the request.
             openApp(surfaceKey)
-            HostLaunchActivityBase.allowNextOpen()
+            OpenActivityRequest.allowNext()
         }
     }
 
     fun closeActiveBrief() {
-        connection?.activeBriefPage?.let { closeSurface("brief", it) }
+        connection?.activeBriefPage?.let { closeSurface(CardKind.BRIEF.wire, it) }
     }
 
     fun expand(key: String) = sendToHost { expand(key) }
@@ -169,7 +174,7 @@ internal class HostSession(
         main.postDelayed({
             active.pending.remove(dispatch)
             dispatch.delivery = if (connection === active && isCurrent()) sendToHost(request) else Delivery.CANCELLED
-        }, active.handle, 300)
+        }, active.handle, PUBLICATION_DELAY_MS)
         return dispatch
     }
 
@@ -178,14 +183,14 @@ internal class HostSession(
             val assets = HashMap<String, Bitmap>()
             publish(
                 IslandPayload(
-                    items = live.getValue("item").map { HostPayloadFactory.item(essentials.compatible(it), assets, allowOpen, essentials.extended) },
-                    briefCards = live.getValue("brief").map {
+                    items = live.getValue(CardKind.ITEM.wire).map { HostPayloadFactory.item(it, assets, allowOpen) },
+                    briefCards = live.getValue(CardKind.BRIEF.wire).map {
                         HostPayloadFactory.brief(it, assets, previewHostInfo?.supportsCardShapes == true, allowOpen)
                     },
                     attachments = if (previewHostInfo?.supportsAttachments == true) {
-                        live.getValue("attach").map(HostPayloadFactory::attachment)
+                        live.getValue(CardKind.ATTACH.wire).map(HostPayloadFactory::attachment)
                     } else emptyList(),
-                    options = live.getValue("option").map(HostPayloadFactory::option),
+                    options = live.getValue(CardKind.OPTION.wire).map(HostPayloadFactory::option),
                 ),
                 assets,
             )
@@ -198,9 +203,8 @@ internal class HostSession(
     fun snapshot(surfaceKey: String, bitmap: Bitmap) = sendToHost {
         // Only the transition uses this image. Keep even tall surfaces below the Binder budget.
         val pixels = bitmap.width.toLong() * bitmap.height
-        val maxPixels = 128 * 1024
-        val image = if (pixels <= maxPixels) bitmap else {
-            val scale = sqrt(maxPixels.toDouble() / pixels)
+        val image = if (pixels <= MAX_SNAPSHOT_PIXELS) bitmap else {
+            val scale = sqrt(MAX_SNAPSHOT_PIXELS.toDouble() / pixels)
             bitmap.scale(
                 (bitmap.width * scale).toInt().coerceAtLeast(1),
                 (bitmap.height * scale).toInt().coerceAtLeast(1),
@@ -208,5 +212,10 @@ internal class HostSession(
             )
         }
         snapshot(surfaceKey, image)
+    }
+
+    private companion object {
+        const val PUBLICATION_DELAY_MS = 300L
+        const val MAX_SNAPSHOT_PIXELS = 128 * 1024
     }
 }

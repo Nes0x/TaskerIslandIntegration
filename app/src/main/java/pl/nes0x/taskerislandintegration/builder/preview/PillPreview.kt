@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.builder.preview
 
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
@@ -12,28 +13,28 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.sameerasw.island.sdk.IslandCellPayload
 import com.sameerasw.island.sdk.IslandItemPayload
 import com.sameerasw.island.sdk.IslandLinePayload
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.Gesture
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.booleanValue
-import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.Gesture
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.booleanValue
+import pl.nes0x.islandkit.cards.configuration.isDisabled
+import pl.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.taskerislandintegration.host.HostPayloadFactory
+import pl.nes0x.islandkit.cards.ui.preview.IslandPreviewTarget
 
 private val previewCapsuleMinWidth = 48.dp
 private val previewCapsuleGap = 6.dp
 
-internal enum class PreviewCompactTarget(val label: Int) {
-    PILL(R.string.preview_interaction_pill),
-    LINE(R.string.preview_interaction_line),
-}
+internal typealias PreviewCompactTarget = IslandPreviewTarget
 
 @Composable
 internal fun ItemPreview(
@@ -80,11 +81,17 @@ internal fun ItemPreview(
         return
     }
 
+    // Only the editable draft needs a placeholder. It has no gesture or saved identity.
+    val emptyDraft = !configuration.isDisabled("compact_visible") && !item.compactVisible && line == null
+    if (emptyDraft) {
+        val placeholder = item.copy(compact = listOf(IslandCellPayload(key = "draft", text = "•")))
+        PillThumbnail(configuration, placeholder, assets, capsulePreview = capsulePreview)
+    }
     if (item.compactVisible) PillThumbnail(configuration, item, assets, capsulePreview = capsulePreview, onGesture = onGesture)
     if (line != null) {
-        if (!compact) Text(stringResource(R.string.line_preview_label), style = MaterialTheme.typography.labelSmall)
+        if (!compact) HostTranslatableText(R.string.line_preview_label, style = MaterialTheme.typography.labelSmall)
         LineThumbnail(line, assets, compact, onGesture = onGesture)
-    } else if (compact && !item.compactVisible) {
+    } else if (compact && !item.compactVisible && !emptyDraft) {
         FullPreviewHint()
     }
 }
@@ -99,7 +106,7 @@ private fun PreviewCapsule(
     content: @Composable () -> Unit,
 ) {
     val interaction = if (onGesture != null) {
-        val label = stringResource(target.label)
+        val label = stringResource(target.labelResource)
         Modifier.clip(CircleShape).semantics { contentDescription = label }.combinedClickable(
             role = Role.Button,
             onClickLabel = stringResource(R.string.preview_interaction_tap),

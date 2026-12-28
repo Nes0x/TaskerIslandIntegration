@@ -1,8 +1,8 @@
-package pl.nes0x.taskerislandintegration.island.model
+package pl.nes0x.islandkit.cards.model
 
 import org.junit.Assert.*
 import org.junit.Test
-import pl.nes0x.taskerislandintegration.configuration.Gesture
+import pl.nes0x.islandkit.cards.configuration.Gesture
 import pl.nes0x.taskerislandintegration.host.EssentialsHost
 import pl.nes0x.taskerislandintegration.host.Publisher
 
@@ -31,14 +31,14 @@ class PillTest {
         val profile = mapOf("key" to "draft", "expanded" to "1", "expanded_timeout_s" to "5",
             "dismissible" to "yes", "on_dismiss" to "remove", "on_timeout" to "callback")
         val legacy = EssentialsHost(Publisher.ORIGINAL, "23.1", 80)
-        val current = EssentialsHost(Publisher.NES0X, "23.1", 84)
+        val current = EssentialsHost(Publisher.UNKNOWN, "23.1", 84)
         val old = Pill.Builder(legacy.compatible(profile)).build()
         val new = Pill.Builder(current.compatible(profile)).build()
         assertNull(old.timeoutMs)
         assertNull(old.action(Gesture.DISMISS))
-        assertEquals(5_000L, new.timeoutMs)
-        assertEquals("remove", new.action(Gesture.DISMISS))
-        assertEquals("callback", new.action(Gesture.TIMEOUT))
+        assertNull(new.timeoutMs)
+        assertNull(new.action(Gesture.DISMISS))
+        assertNull(new.action(Gesture.TIMEOUT))
         assertEquals(6, profile.size)
     }
 }

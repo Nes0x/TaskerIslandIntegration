@@ -2,6 +2,7 @@ package pl.nes0x.taskerislandintegration.ui
 
 import android.content.ClipboardManager
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -13,6 +14,7 @@ import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -32,9 +34,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.builder.events
-import pl.nes0x.taskerislandintegration.configuration.SurfaceButton
-import pl.nes0x.taskerislandintegration.configuration.parseConfiguration
-import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.SurfaceButton
+import pl.nes0x.islandkit.cards.configuration.parseConfiguration
+import pl.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.taskerislandintergration.MainActivity
 
 @RunWith(RobolectricTestRunner::class)
@@ -80,7 +82,7 @@ class MaterialUiTest {
         assertEquals(root.bottom, footer.bottom)
         assertTrue((footer.left - root.left).value >= 16f)
         assertTrue(kotlin.math.abs(((footer.left - root.left) - (root.right - footer.right)).value) <= 1f)
-        composeRule.onNodeWithText("Wróć do wyspy").performClick()
+        composeRule.onNodeWithContentDescription("Wyjdź z kreatora").performClick()
         assertDockedNavigation()
         tab("Wyspa").assertIsSelected()
     }
@@ -90,7 +92,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Ustawienia").performClick()
         composeRule.onNodeWithText("Wygląd").assertExists()
         composeRule.onNodeWithText("Token API").assertDoesNotExist()
-        composeRule.onNodeWithText("Dostęp i integracja").performClick()
+        composeRule.onNodeWithText("Dostęp i integracja").performScrollTo().assertIsDisplayed().performClick()
         composeRule.onNodeWithText("Token API").assertExists()
         composeRule.onNodeWithText("Motyw aplikacji").assertDoesNotExist()
         composeRule.onNodeWithText("Wróć do ustawień").performClick()
@@ -105,7 +107,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Diagnostyka").performScrollTo().performClick()
         composeRule.onNodeWithText("Test z danych JSON").assertExists()
         composeRule.onNodeWithText("Wklej JSON").assertExists()
-        composeRule.onNodeWithText("Ostatnie zdarzenia").assertExists()
+        composeRule.onNodeWithText("Ostatnie eventy").assertExists()
     }
 
     @Test
@@ -121,7 +123,7 @@ class MaterialUiTest {
     @Test
     fun polishBuilderExplainsPillAndUsesTranslatedChoices() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
-        composeRule.onNodeWithText("Mały element obok aparatu", substring = true).assertExists()
+        composeRule.onNodeWithText("Mały element przy aparacie", substring = true).assertExists()
         composeRule.onNodeWithText("Więcej sposobów rozpoczęcia").performScrollTo().performClick()
         composeRule.onNodeWithText("Importuj JSON").performScrollTo().performClick()
         composeRule.onNodeWithText("JSON / json:").performTextReplacement("""{"kind":"item","emoji":"⚡"}""")
@@ -147,8 +149,8 @@ class MaterialUiTest {
         composeRule.onNodeWithTag("builder_options_back").performScrollTo().performClick()
         composeRule.onNodeWithText("Wspólne kolory").performScrollTo().performClick()
         composeRule.onNodeWithText("Kolor ikon linii i własnego układu").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Podstawy").performClick()
-        composeRule.onNode(hasStateDescription("Krok 1 z 3 · Podstawy")).assertExists()
+        composeRule.onNodeWithText("Treść").performClick()
+        composeRule.onNode(hasStateDescription("Krok 1 z 3 · Treść")).assertExists()
     }
 
     @Test
@@ -191,7 +193,7 @@ class MaterialUiTest {
         composeRule.runOnIdle { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
         composeRule.onNode(hasStateDescription("Krok 2 z 3 · Opcje")).assertExists()
         composeRule.runOnIdle { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
-        composeRule.onNode(hasStateDescription("Krok 1 z 3 · Podstawy")).assertExists()
+        composeRule.onNode(hasStateDescription("Krok 1 z 3 · Treść")).assertExists()
         composeRule.runOnIdle { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
         composeRule.onNodeWithText("Otwórz kreator").assertExists()
     }
@@ -205,7 +207,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Eksport").performClick()
         composeRule.onNode(hasStateDescription("Krok 2 z 2 · Eksport")).assertExists()
         composeRule.runOnIdle { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
-        composeRule.onNode(hasStateDescription("Krok 1 z 2 · Podstawy")).assertExists()
+        composeRule.onNode(hasStateDescription("Krok 1 z 2 · Treść")).assertExists()
     }
 
     @Test
@@ -213,15 +215,15 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
         composeRule.onNodeWithText("Zacznij od szablonu").performScrollTo().performClick()
         composeRule.onNodeWithText("Szablony").assertExists()
-        composeRule.onNodeWithText("Karty Brief").performClick()
+        composeRule.onNodeWithText("Karty podsumowania").performClick()
         composeRule.onNodeWithText("Przyciski listy zadań").performScrollTo().performClick()
-        composeRule.onNodeWithText("Dalej: opcje").performClick()
+        composeRule.onNodeWithText("Dalej").performClick()
 
         composeRule.activityRule.scenario.recreate()
 
         composeRule.onNodeWithText("Strona po otwarciu karty").performScrollTo().performClick()
         composeRule.onNodeWithText("Przyciski").assertExists()
-        composeRule.onNodeWithText("Dalej: eksport").performClick()
+        composeRule.onNodeWithText("Dalej").performClick()
         composeRule.onNodeWithTag("builder_inline_preview").performClick()
         composeRule.onNodeWithTag("builder_preview_brief_card").performScrollTo().performClick()
         composeRule.onNodeWithText("Odśwież").assertExists()
@@ -233,15 +235,16 @@ class MaterialUiTest {
     fun reviewStepProvidesLiveTestAfterGuidedSetup() {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
         composeRule.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
-        composeRule.onNode(hasStateDescription("Krok 1 z 3 · Podstawy")).assertExists()
+        composeRule.onNode(hasStateDescription("Krok 1 z 3 · Treść")).assertExists()
         composeRule.onNodeWithText("Wyślij aktualny element na wyspę").assertDoesNotExist()
-        composeRule.onNodeWithText("Dalej: opcje").performClick()
+        composeRule.onNodeWithText("Dalej").performClick()
         composeRule.onNode(hasStateDescription("Krok 2 z 3 · Opcje")).assertExists()
         composeRule.onNodeWithText("Wyślij aktualny element na wyspę").assertDoesNotExist()
-        composeRule.onNodeWithText("Dalej: eksport").performClick()
+        composeRule.onNodeWithText("Dalej").performClick()
         composeRule.onNode(hasStateDescription("Krok 3 z 3 · Eksport")).assertExists()
         composeRule.onNodeWithTag("builder_inline_preview").performClick()
-        composeRule.onNodeWithText("Sprawdź przed dodaniem").assertExists()
+        composeRule.onNodeWithText("Sprawdź przed dodaniem").assertDoesNotExist()
+        composeRule.onNodeWithTag("builder_test").assertIsDisplayed().assertIsEnabled()
     }
 
     @Test
@@ -253,8 +256,8 @@ class MaterialUiTest {
         composeRule.onNodeWithText("JSON / json:").performTextReplacement("""{"kind":"brief","shape":"%forma"}""")
         composeRule.onNodeWithText("Importuj").performClick()
         composeRule.onNodeWithText("Opcje").performClick()
-        composeRule.onNodeWithText("Karta Brief").performScrollTo().performClick()
-        composeRule.onNodeWithText("Wygląd karty Brief").performScrollTo().performClick()
+        composeRule.onNodeWithText("Karta podsumowania").performScrollTo().performClick()
+        composeRule.onNodeWithText("Wygląd karty podsumowania").performScrollTo().performClick()
         composeRule.onNodeWithText("wide (Szeroka), square (Kwadratowa)", substring = true)
             .performScrollTo().assertIsDisplayed()
         composeRule.onNode(hasText("%forma") and hasSetTextAction()).assertExists()
@@ -265,13 +268,13 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
         composeRule.onNodeWithText("Zacznij od szablonu").performScrollTo().performClick()
         composeRule.onNodeWithText("Szablony").assertExists()
-        composeRule.onNodeWithText("Karty Brief").performClick()
+        composeRule.onNodeWithText("Karty podsumowania").performClick()
         composeRule.onNodeWithText("Przyciski listy zadań").performScrollTo().performClick()
         composeRule.onNode(hasText("Dzisiaj") and hasSetTextAction()).assertExists()
-        composeRule.onNodeWithText("Dalej: opcje").performClick()
+        composeRule.onNodeWithText("Dalej").performClick()
         composeRule.onNodeWithText("Strona po otwarciu karty").performScrollTo().performClick()
         composeRule.onNodeWithText("Przyciski").assertExists()
-        composeRule.onNodeWithText("Dalej: eksport").performClick()
+        composeRule.onNodeWithText("Dalej").performClick()
         composeRule.onNodeWithTag("builder_inline_preview").performClick()
         composeRule.onNodeWithTag("builder_preview_brief_card").performScrollTo().performClick()
         composeRule.onNodeWithText("Odśwież").assertExists()
@@ -294,10 +297,10 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Otwórz kreator").performClick()
         composeRule.onNodeWithText("Zacznij od szablonu").performScrollTo().performClick()
         composeRule.onNodeWithText("Szablony").assertExists()
-        composeRule.onNodeWithText("Karty Brief").performClick()
+        composeRule.onNodeWithText("Karty podsumowania").performClick()
         composeRule.onNodeWithText("Plan dnia").performScrollTo().performClick()
-        composeRule.onNodeWithText("Dalej: opcje").performClick()
-        composeRule.onNodeWithText("Dalej: eksport").performClick()
+        composeRule.onNodeWithText("Dalej").performClick()
+        composeRule.onNodeWithText("Dalej").performClick()
 
         composeRule.onNodeWithTag("builder_inline_preview").performClick()
         composeRule.onNodeWithTag("builder_preview_brief_card").performScrollTo().performClick()
@@ -306,7 +309,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Następna").performScrollTo().performClick()
         composeRule.onNodeWithText("Po południu").assertExists()
         composeRule.onNodeWithText("Następna").assertIsNotEnabled()
-        composeRule.onNodeWithText("Zmiana strony · 2 · Wyślij zdarzenie").assertExists()
+        composeRule.onNodeWithText("Zmiana strony · 2 · Wyślij event").assertExists()
         composeRule.onNodeWithText("Poprzednia").performScrollTo().performClick()
         composeRule.onNodeWithText("Rano").assertExists()
     }
@@ -322,7 +325,7 @@ class MaterialUiTest {
             .performScrollTo().performTextReplacement("Deszcz")
         composeRule.onNodeWithText("Dla utworu „Deszcz”").assertIsDisplayed()
         composeRule.onNodeWithTag("builder_inline_preview").performClick()
-        composeRule.onNodeWithText("Sprawdź przed dodaniem").performClick()
+        composeRule.onNodeWithTag("builder_test").assertIsDisplayed().performClick()
         composeRule.onNodeWithText(composeRule.activity.getString(R.string.review_audio_unavailable)).assertExists()
         composeRule.onNodeWithText("Zamknij").performClick()
     }
@@ -333,8 +336,8 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Polecenie").performClick()
         composeRule.onNodeWithText("Usuń wszystkie").performScrollTo().performClick()
         composeRule.onNodeWithText("Eksport").performClick()
-        composeRule.onNodeWithText("Sprawdź przed dodaniem").performClick()
-        composeRule.onNodeWithText("listy dla Essentials - ", substring = true).assertExists()
+        composeRule.onNodeWithTag("builder_test").assertIsDisplayed().performClick()
+        composeRule.onNodeWithText("elementów do usunięcia z aplikacji i Essentials", substring = true).assertExists()
         composeRule.onNodeWithText("{", substring = true).assertDoesNotExist()
         composeRule.onNodeWithText("Anuluj").performClick()
         composeRule.onNodeWithText("Usuń wszystkie · Wszystkie rodzaje").assertExists()

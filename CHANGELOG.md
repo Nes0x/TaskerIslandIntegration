@@ -1,5 +1,46 @@
 # Changelog
 
+## 1.7.0 (unreleased)
+
+- Hold any part of the confirmation, appearance, preview, profile and library controls to translate them without running their actions.
+- Translate update controls across their full touch area. Keep status text in the current language and bound release metadata reads.
+- Save plugin actions, conditions and events from MacroDroid and Automate as well as Tasker. Keep the original Essentials connection, saved profiles and secure Tasker callback.
+- Match the editor save label to the calling app and make the full save button available to the translation editor.
+
+- Keep Test in the Creator's bottom dock across all steps, expanded previews and commands; remove the duplicate review action above.
+
+- Use the shared full-area translation targets and context-menu focus in the Creator dock.
+
+- Edit labels by holding a row or control in the app and plug-in editors. Review missing translations, validate formatting and export local changes as XML.
+- Remove event and Send Intent instruction panels from the Builder export step. JSON copy, Send Intent, profiles and event delivery remain available.
+
+- Search and select the app language in Settings. Keep the builder and plugin editors in sync and preserve parent scroll positions when navigating options.
+
+- Added the 41 shared language choices and reused compatible Island Kit translations; missing text uses English.
+
+- Replace remaining up/down ordering buttons in Creator with the shared drag reorder editor, preserving nested items, action order, Save and Cancel.
+
+- Restore expiry checks at startup and after clock changes. Drain overdue cards before replacing the same ID and ignore duplicate switch state callbacks.
+- Reject ambiguous documents, invalid SEND extras and empty dynamic targets. Omit retired extensions from raw JSON and library exports while retaining existing drafts.
+- Share typed Tasker XML records with the importer and keep the original Essentials package, editor names, action codes and SDK limits.
+
+- Hide empty compact content without sending a placeholder dot to Essentials. Preserve lines, expanded views and user-entered dots.
+- Use shared Tasker fields, confirmation dialogs and localized validation. Keep original Essentials capabilities and existing Tasker profiles.
+
+- Match the Nesland Builder with the shared layout, pinned preview, feedback and floating dock. Improve short-window navigation, initial keyboard focus and status icons while keeping the Essentials host adapter unchanged.
+
+- Share editor labels and validation messages with Island Kit. Localize exported task names and align English and Polish plugin labels.
+
+- Ignore callbacks from a replaced host connection, including option updates and late disconnects.
+- Share command, event and expiry rules with Island Kit. Retain the original SDK delivery and Brief interaction policies.
+
+## 1.7.0
+
+### Changes
+- Focus on the original Essentials provider SDK and remove non-standard timer and swipe callbacks from new configurations.
+- Remove host-variant choices and unsupported plugin filters; keep the existing Tasker package, supported actions, queries and events.
+- Preserve readable saved configurations and omit retired fields from exports and host publications. Previously granted SDK access keeps the same certificate verification.
+
 ## 1.6.0
 
 ### New Features

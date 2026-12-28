@@ -13,14 +13,28 @@ android {
     namespace = "pl.nes0x.taskerislandintegration"
     compileSdk = 37
     compileSdkMinor = 1
+    androidResources {
+        // Keep every region of a supported language; the locale picker controls
+        // the canonical choices and can distinguish Portuguese/Chinese variants.
+        val kit = providers.gradleProperty("islandKitDir")
+            .orElse(providers.environmentVariable("ISLAND_KIT_DIR"))
+            .orElse("../nesland-island-kit")
+        val localeConfig = rootProject.file(kit.get())
+            .resolve("island-cards-core/src/main/res/xml/island_kit_locales_config.xml")
+        localeFilters += Regex("android:name=\"([^\"]+)\"")
+            .findAll(localeConfig.readText())
+            .map { it.groupValues[1].substringBefore('-') }
+            .toSet()
+    }
+
     defaultConfig {
         // Keep the published spelling for in-place upgrades, Tasker profiles and Essentials grants.
         applicationId = "pl.nes0x.taskerislandintergration"
         minSdk = 30
         targetSdk = 35
-        val releaseCode = 10
+        val releaseCode = 12
         versionCode = (System.getenv("VERSION_CODE")?.toInt() ?: releaseCode).coerceAtLeast(releaseCode)
-        versionName = "1.6.0"
+        versionName = "1.7.0"
     }
     if (releaseKeystore != null) {
         signingConfigs.create("release") {
@@ -36,8 +50,14 @@ android {
             isDebuggable = false
             signingConfig = signingConfigs.findByName("release")
         }
+
+        // Private release-like build using the debug certificate, not the release key.
+        create("performance") {
+            initWith(getByName("release"))
+            matchingFallbacks += listOf("release")
+            signingConfig = signingConfigs.getByName("debug")
+        }
     }
-    lint { checkReleaseBuilds = false; abortOnError = false }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
@@ -47,8 +67,11 @@ android {
 }
 
 dependencies {
-    implementation(project(":island-sdk"))
-    implementation(project(":island-sdk-compose"))
+    implementation("pl.nes0x.islandkit:island-sdk:1.0.0")
+    implementation("pl.nes0x.islandkit:island-sdk-compose:1.0.0")
+    implementation("pl.nes0x.islandkit:island-cards-core:1.0.0")
+    implementation("pl.nes0x.islandkit:island-cards-ui:1.0.0")
+    implementation("pl.nes0x.islandkit:island-tasker-plugin:1.0.0")
     implementation(libs.tasker.plugin)
     implementation(libs.gson)
     implementation(libs.kotlinx.coroutines.android)
@@ -56,7 +79,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.activity.compose)
 
-    // Keep the Compose BOM aligned with island-sdk-compose via sync_essentials.py.
+    // Keep the Compose BOM aligned with the Island Kit.
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.ui)

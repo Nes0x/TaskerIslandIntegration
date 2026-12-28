@@ -14,10 +14,12 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.core.R as CoreR
+import pl.nes0x.islandkit.cards.model.Pill
+import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
 import pl.nes0x.taskerislandintegration.island.IslandBridge
-import pl.nes0x.taskerislandintegration.island.model.Pill
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 import pl.nes0x.taskerislandintegration.storage.Project
 import pl.nes0x.taskerislandintergration.EditIslandAction
@@ -65,7 +67,7 @@ class BuilderUiTest {
         ui.onNodeWithText("JSON / json:").performTextReplacement("""{"kind":"option"}""")
         ui.onNodeWithText("Cancel").performClick()
         ui.onNode(hasText("Report") and hasSetTextAction()).assertExists()
-        ui.onNodeWithText("Next: options").performClick()
+        ui.onNodeWithText("Next").performClick()
         ui.onNodeWithText("Buttons").assertDoesNotExist()
     }
 
@@ -98,7 +100,7 @@ class BuilderUiTest {
     }
 
     @Test fun nestedOptionPagesKeepTheirParentAndLeaveSingleOptionsInline() {
-        ui.onNodeWithText("Next: options").performClick()
+        ui.onNodeWithText("Next").performClick()
         click("Page shown when opening the card")
         click("View content")
         ui.onNodeWithText("Back to section").assertIsDisplayed()
@@ -118,7 +120,7 @@ class BuilderUiTest {
     }
 
     @Test fun headerIconOffersMaterialSearchAndStillAcceptsEmoji() {
-        ui.onNodeWithText("Next: options").performClick()
+        ui.onNodeWithText("Next").performClick()
         click("Page shown when opening the card")
         click("View content")
         click("Header icon")
@@ -133,11 +135,11 @@ class BuilderUiTest {
     }
 
     @Test fun rightIconUsesOneFieldAndPreservesAnImageVariable() {
-        ui.onNodeWithText("Next: options").performClick()
+        ui.onNodeWithText("Next").performClick()
         click("Brief card")
         click("Brief card appearance")
         ui.onNodeWithText("Custom right icon").assertDoesNotExist()
-        click(ui.activity.getString(R.string.inline_right_side_emoji_icon_5a0b52f8))
+        click(ui.activity.getString(CoreR.string.inline_right_side_emoji_icon_5a0b52f8))
         ui.onNodeWithText("Custom").performClick()
         click("Image")
         ui.onNodeWithText("Choose image file").assertExists()
@@ -147,7 +149,7 @@ class BuilderUiTest {
         click("From a Tasker variable")
         ui.onNodeWithText("Base64 image or variable").performTextInput("%right_icon")
         click("Use")
-        click(ui.activity.getString(R.string.inline_right_side_emoji_icon_5a0b52f8))
+        click(ui.activity.getString(CoreR.string.inline_right_side_emoji_icon_5a0b52f8))
         ui.onNodeWithText("%right_icon").assertExists()
         ui.onNodeWithText("Close").performClick()
         ui.onNodeWithText("Export").performClick()
@@ -156,7 +158,7 @@ class BuilderUiTest {
     }
 
     @Test fun expandedPanelImageSharesThePickerAndUsesTheExistingTaskerField() {
-        ui.onNodeWithText("Next: options").performClick()
+        ui.onNodeWithText("Next").performClick()
         click("Page shown when opening the card")
         click("View content")
         click("Panel image")
@@ -183,11 +185,11 @@ class BuilderUiTest {
         ui.onNodeWithText("Phone battery").assertExists()
         ui.onNodeWithText("Charging indicator").assertExists()
         ui.onNodeWithText("How do I import a profile?").performScrollTo().performClick()
-        ui.onNodeWithText("open each Island action", substring = true).assertExists()
+        ui.onNodeWithText("open each Island Action", substring = true).assertExists()
         ui.onNodeWithText("Phone battery").performScrollTo().performClick()
         ui.onNodeWithText("Only for me").assertExists()
         ui.onNodeWithText("Save without token").assertExists()
-        ui.onNodeWithText("includes your API token", substring = true).assertExists()
+        ui.onNodeWithText(ui.activity.getString(R.string.profile_private_warning)).assertExists()
     }
 
     @Test fun batteryTemplateCanBeUsedWithoutSavingAProfile() {
@@ -215,7 +217,7 @@ class BuilderUiTest {
         click("Start with a template")
         click("Square battery card")
         ui.onNode(hasText("%BATT%") and hasSetTextAction()).assertExists()
-        ui.onNodeWithText("Next: options").performClick()
+        ui.onNodeWithText("Next").performClick()
         click("Brief card")
         click("Brief card appearance")
         ui.onNodeWithText("Square").performScrollTo().assertIsSelected()
@@ -272,13 +274,30 @@ class BuilderUiTest {
     @Test
     @Config(sdk = [34], qualifiers = "en-w320dp-h568dp-night")
     fun pagesCanBeAddedMovedAndRemovedOnSmallScreens() {
-        ui.onNodeWithText("Next: options").performClick()
+        ui.onNodeWithText("Next").performClick()
         click("Page shown when opening the card")
         click("View pages")
         click("Add page")
         click("Add page")
+        click("Change order")
+        ui.onNodeWithText("Move up").assertDoesNotExist()
+        ui.onNodeWithText("Move down").assertDoesNotExist()
+        val firstHandle = ui.onNodeWithTag("builder_order_handle_0")
+        val secondHandle = ui.onNodeWithTag("builder_order_handle_1")
+        firstHandle.assertExists()
+        secondHandle.assertExists()
+        click("Cancel")
+        click("Change order")
+        firstHandle.performScrollTo()
+        val firstCenter = firstHandle.fetchSemanticsNode().boundsInRoot.center
+        val secondCenter = secondHandle.fetchSemanticsNode().boundsInRoot.center
+        firstHandle.performTouchInput {
+            swipe(center, center + (secondCenter - firstCenter), durationMillis = 600)
+        }
+        ui.waitForIdle()
+        assertTrue(firstHandle.fetchSemanticsNode().boundsInRoot.center.y > secondHandle.fetchSemanticsNode().boundsInRoot.center.y)
+        click("Save")
         ui.onNodeWithText("#2 ·", substring = true).performScrollTo().performClick()
-        click("Move up")
         click("Remove")
         ui.onNodeWithText("#2 ·", substring = true).assertDoesNotExist()
         ui.onNodeWithText("#1 ·", substring = true).assertExists()
@@ -288,17 +307,17 @@ class BuilderUiTest {
         ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextInput("My card")
         ui.onNodeWithText("Export").performClick()
         ui.onNode(hasStateDescription("Step 3 of 3 · Export")).assertExists()
-        ui.onNodeWithText("Basics").performClick()
+        ui.onNodeWithText("Content").performClick()
         ui.onNode(hasText("My card") and hasSetTextAction()).assertExists()
         ui.onNodeWithText("Options").performClick()
         ui.onNode(hasStateDescription("Step 2 of 3 · Options")).assertExists()
-        ui.onNodeWithText("Basics").performClick()
+        ui.onNodeWithText("Content").performClick()
         ui.onNode(hasText("My card") and hasSetTextAction()).assertExists()
     }
 
     @Test fun characterLimitErrorIsInFeedbackAndClearsAfterCorrection() {
         val title = ui.onNode(hasText("Card title") and hasSetTextAction())
-        val reason = "Basics · Card title · Use no more than 32 characters."
+        val reason = "Content · Card title · Use no more than 32 characters."
         title.performScrollTo().performTextInput("x".repeat(33))
         ui.onNodeWithText("Feedback (", substring = true).performClick()
         ui.onNodeWithText(reason).assertExists()
@@ -315,22 +334,22 @@ class BuilderUiTest {
         ui.runOnIdle { dispatcher.onBackPressed() }
         ui.onNode(hasStateDescription("Step 2 of 3 · Options")).assertExists()
         ui.runOnIdle { ui.activity.onBackPressedDispatcher.onBackPressed() }
-        ui.onNode(hasStateDescription("Step 1 of 3 · Basics")).assertExists()
+        ui.onNode(hasStateDescription("Step 1 of 3 · Content")).assertExists()
         ui.onNode(hasText("Back test") and hasSetTextAction()).assertExists()
     }
 
     @Test fun wizardShowsPreviewFeedbackAndTestAtEveryStep() {
         val preview = ui.onNodeWithTag("builder_inline_preview")
         val details = ui.onNodeWithTag("builder_preview_details")
-        val review = ui.onNodeWithText("Check before adding")
+        val review = ui.onNodeWithTag("builder_test")
         inlinePreviewText(ui.activity.getString(R.string.builder_shape_empty_preview)).assertExists()
         ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextInput("Demo card")
         inlinePreviewText("Demo card").assertExists()
 
-        for (step in listOf("Basics", "Options", "Export")) {
+        for (step in listOf("Content", "Options", "Export")) {
             ui.onNodeWithText(step).performClick()
             preview.assertIsDisplayed()
-            review.assertDoesNotExist()
+            review.assertIsDisplayed().assertIsEnabled()
             preview.performClick()
             details.assertExists()
             review.assertIsDisplayed().assertIsEnabled()
@@ -355,7 +374,7 @@ class BuilderUiTest {
         )
         ui.onNodeWithText("Import").performClick()
         ui.onNodeWithText("Options").performClick()
-        val lineSettings = ui.activity.getString(R.string.inline_line_and_actions_after_sendi_9e9c5b1f)
+        val lineSettings = ui.activity.getString(CoreR.string.inline_line_and_actions_after_sendi_9e9c5b1f)
         click(lineSettings)
         ui.onNodeWithTag("builder_options_back").assertIsDisplayed()
         ui.onNodeWithTag("builder_inline_preview").assertIsDisplayed()
@@ -383,7 +402,7 @@ class BuilderUiTest {
         ui.onNodeWithText("Tap the pill").assertExists()
         ui.onNodeWithText("Long press").assertExists()
         ui.onNodeWithTag("builder_options_back").performScrollTo().performClick()
-        click(ui.activity.getString(R.string.inline_line_and_actions_after_sendi_9e9c5b1f))
+        click(ui.activity.getString(CoreR.string.inline_line_and_actions_after_sendi_9e9c5b1f))
         val lineHint = ui.activity.getString(R.string.builder_line_tap_note)
         ui.onNodeWithText(lineHint).assertDoesNotExist()
         ui.onNodeWithText("Feedback (", substring = true).performClick()
@@ -451,7 +470,7 @@ class BuilderUiTest {
         ui.onNodeWithTag("builder_preview_brief_page").assertDoesNotExist()
         ui.onNodeWithTag("builder_preview_brief_card").performScrollTo().performClick()
         ui.onNodeWithTag("builder_preview_brief_page").assertExists()
-        ui.onNodeWithText("Next").performScrollTo().performClick()
+        ui.onNode(hasText("Next") and hasAnyAncestor(hasTestTag("builder_preview_brief_page"))).performScrollTo().performClick()
         ui.onNodeWithText("Second").assertExists()
         ui.onNodeWithText("Page changed · 2").assertExists()
         ui.onAllNodes(hasText("Header") and hasAnyAncestor(hasTestTag("builder_preview_details"))).assertCountEquals(1)
@@ -470,9 +489,9 @@ class BuilderUiTest {
             """{"kind":"attach","exp_title":"Audio panel","exp_body":"Lyrics"}""",
         )
         ui.onNodeWithText("Import").performClick()
-        inlinePreviewText(ui.activity.getString(R.string.preview_audio_fallback)).assertExists()
+        inlinePreviewText(ui.activity.getString(KitR.string.preview_audio_fallback)).assertExists()
         ui.onNodeWithTag("builder_inline_preview").performClick()
-        ui.onNodeWithText("Check before adding").performClick()
+        ui.onNodeWithTag("builder_test").performClick()
         ui.onNode(hasText("Lyrics") and hasAnyAncestor(isDialog())).assertExists()
         ui.onNodeWithText("Save in app").assertDoesNotExist()
     }
@@ -496,10 +515,10 @@ class BuilderUiTest {
     }
 
     @Test fun fieldHelpIsOptionalAndDoesNotChangeTheDraft() {
-        val detail = ui.activity.getString(R.string.inline_give_the_item_an_id_such_as_c006808f)
-        ui.onNodeWithText("Item ID").performScrollTo().performTextReplacement("report")
+        val detail = ui.activity.getString(CoreR.string.inline_give_the_item_an_id_such_as_c006808f)
+        ui.onNodeWithText("Element ID").performScrollTo().performTextReplacement("report")
         ui.onNodeWithText(detail).assertDoesNotExist()
-        ui.onNodeWithContentDescription("Help for Item ID").performScrollTo().performClick()
+        ui.onNodeWithContentDescription("Help for Element ID").performScrollTo().performClick()
         ui.onNodeWithText(detail).assertExists()
         ui.onNodeWithText("Close").performClick()
         ui.onNodeWithText("report").assertExists()
@@ -507,29 +526,29 @@ class BuilderUiTest {
 
     @Test fun pageSwitchPreservesExplicitValuesAndVariables() {
         ui.onNodeWithText("Options").performClick()
-        val pageLabel = ui.activity.getString(R.string.inline_enable_card_page_f5236807)
+        val pageLabel = ui.activity.getString(CoreR.string.inline_enable_card_page_f5236807)
         ui.onNodeWithText(pageLabel).assertIsOn().performClick()
         ui.onNodeWithText("Buttons").assertDoesNotExist()
-        ui.onNodeWithContentDescription(ui.activity.getString(R.string.more_for, pageLabel)).performClick()
+        ui.onNodeWithContentDescription(ui.activity.getString(KitR.string.more_for, pageLabel)).performClick()
         ui.onNodeWithText("Tasker variable").performClick()
         ui.onNodeWithText("true (Yes), false (No)", substring = true).assertExists()
         ui.onNodeWithText("Tasker variable").performTextReplacement("%showpage")
         click("Page shown when opening the card")
         ui.onNodeWithText("Buttons").assertExists()
         ui.onNodeWithText("Export").performClick()
-        ui.onNodeWithText("Basics").performClick()
+        ui.onNodeWithText("Content").performClick()
         ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextReplacement("Battery %BATT%")
         ui.onNodeWithText("Export").performClick()
         val before = ui.runOnIdle { IslandStore.load(ui.activity, "brief") }
         ui.onNodeWithTag("builder_inline_preview").performClick()
-        ui.onNodeWithText("Check before adding").assertIsDisplayed().assertIsEnabled().performClick()
+        ui.onNodeWithTag("builder_test").assertIsDisplayed().assertIsEnabled().performClick()
         ui.onNodeWithText("This preview uses sample data.", substring = true).assertExists()
         ui.onNodeWithText("Battery 75%").assertExists()
         ui.onNodeWithText("Send command").assertDoesNotExist()
         ui.onNodeWithText("Save in app").assertDoesNotExist()
         ui.onNodeWithText("Close").performClick()
         ui.onNodeWithText("Save in Tasker").assertIsEnabled()
-        ui.onNodeWithText("Basics").performClick()
+        ui.onNodeWithText("Content").performClick()
         ui.onNode(hasText("Battery %BATT%") and hasSetTextAction()).assertExists()
         ui.runOnIdle { org.junit.Assert.assertEquals(before, IslandStore.load(ui.activity, "brief")) }
     }
@@ -537,11 +556,11 @@ class BuilderUiTest {
     @Test fun taskerEditorCanSaveLiteralTextWithoutChangingTheDraft() {
         val key = "test_tasker_literal"
         try {
-            ui.onNodeWithText("Item ID").performScrollTo().performTextReplacement(key)
+            ui.onNodeWithText("Element ID").performScrollTo().performTextReplacement(key)
             ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextReplacement("Battery %BATT%")
             ui.onNodeWithText("Export").performClick()
             ui.onNodeWithTag("builder_inline_preview").performClick()
-            ui.onNodeWithText("Check before adding").performClick()
+            ui.onNodeWithTag("builder_test").performClick()
             ui.onNodeWithText("Battery 75%").assertExists()
             ui.runOnIdle { org.junit.Assert.assertFalse(IslandStore.load(ui.activity, "brief").any { it["key"] == key }) }
             ui.onNodeWithText("Save anyway").performClick()
@@ -560,9 +579,9 @@ class BuilderUiTest {
 
     @Test fun partialUpdateDistinguishesUnchangedFromExplicitOff() {
         ui.onNodeWithText("Options").performClick()
-        click(ui.activity.getString(R.string.builder_update_item))
+        click(ui.activity.getString(CoreR.string.builder_update_item))
         ui.onNodeWithTag("builder_options_back").assertDoesNotExist()
-        click(ui.activity.getString(R.string.inline_update_supplied_fields_only_a1da7613))
+        click(ui.activity.getString(CoreR.string.inline_update_supplied_fields_only_a1da7613))
         ui.onNodeWithText("Keep current").assertIsSelected()
         click("No")
         ui.onNodeWithText("No").assertIsSelected()
@@ -578,7 +597,7 @@ class BuilderUiTest {
         ui.onNodeWithText("Save in Tasker").assertIsNotEnabled()
         ui.onNodeWithText("Feedback (", substring = true).performClick()
         ui.onNodeWithText("Needs fixing").assertExists()
-        ui.onNodeWithText("Basics · Card title · Use no more than 32 characters.").assertExists()
+        ui.onNodeWithText("Content · Card title · Use no more than 32 characters.").assertExists()
     }
     @Test fun colorPickerFillsTheFieldWithoutRemovingManualInput() {
         ui.onNodeWithText("Options").performClick()

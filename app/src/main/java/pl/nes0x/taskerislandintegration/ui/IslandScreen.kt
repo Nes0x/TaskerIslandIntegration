@@ -1,5 +1,8 @@
 package pl.nes0x.taskerislandintegration.ui
 
+import pl.nes0x.taskerislandintegration.design.HostTextButton
+import pl.nes0x.taskerislandintegration.design.HostActionTarget
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -9,12 +12,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.unit.dp
+import pl.nes0x.islandkit.cards.configuration.CardCommand
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.validation.modeLabelResource
+import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.stringValue
-import pl.nes0x.taskerislandintegration.configuration.validation.modeLabelResource
+import pl.nes0x.taskerislandintegration.builder.CommandDialog
+import pl.nes0x.taskerislandintegration.builder.EssentialsButton
+import pl.nes0x.taskerislandintegration.builder.VisibilityHelp
+import pl.nes0x.taskerislandintegration.builder.currentConnection
+import pl.nes0x.taskerislandintegration.design.appListItemMotion
+import pl.nes0x.taskerislandintegration.host.Connection
+import pl.nes0x.taskerislandintegration.host.instructions
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.island.IslandEntries
 import pl.nes0x.taskerislandintegration.storage.IslandStore
@@ -61,16 +73,16 @@ internal fun IslandScreen(onCreate: () -> Unit) {
             }
         }
         item(key = "create") {
-            Button(onClick = onCreate, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                Text(stringResource(R.string.plugin_open_builder))
+            HostActionTarget(KitR.string.plugin_open_builder) { target ->
+                Button(onClick = onCreate, modifier = target.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(KitR.string.plugin_open_builder)) }
             }
         }
         item(key = "separator") { HorizontalDivider() }
         if (items.isEmpty()) {
             item(key = "empty") {
                 Column(appListItemMotion(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Text(stringResource(R.string.main_saved_items_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(stringResource(R.string.main_navigation_tip), style = MaterialTheme.typography.bodyMedium)
+                    HostTranslatableText(R.string.main_saved_items_empty, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    HostTranslatableText(R.string.main_navigation_tip, style = MaterialTheme.typography.bodyMedium)
                 }
             }
         } else {
@@ -94,9 +106,9 @@ internal fun IslandScreen(onCreate: () -> Unit) {
                         Text(if (title == id) type else "$type · $id")
                     },
                     trailingContent = {
-                        TextButton(onClick = {
-                            pending = mapOf("action" to "remove", "kind" to kind, "key" to item.stringValue("key"))
-                        }) { Text(stringResource(R.string.main_remove)) }
+                        HostTextButton(R.string.main_remove, onClick = {
+                            pending = mapOf(CardCommand.FIELD to CardCommand.REMOVE.wire, "kind" to kind, "key" to item.stringValue("key"))
+                        })
                     },
                 )
                 if (IslandBridge.connected) VisibilityHelp(kind, item)
@@ -104,10 +116,10 @@ internal fun IslandScreen(onCreate: () -> Unit) {
             }
         }
         if (items.isNotEmpty()) item(key = "clear") {
-            TextButton(
-                onClick = { pending = mapOf("action" to "clear") },
+            HostTextButton(R.string.main_remove_all_items,
+                onClick = { pending = mapOf(CardCommand.FIELD to CardCommand.CLEAR.wire) },
                 modifier = appListItemMotion(),
-            ) { Text(stringResource(R.string.main_remove_all_items)) }
+            )
         }
     }
     pending?.let { CommandDialog(it) { pending = null } }

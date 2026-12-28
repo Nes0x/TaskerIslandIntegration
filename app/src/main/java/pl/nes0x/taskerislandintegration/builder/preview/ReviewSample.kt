@@ -2,11 +2,12 @@ package pl.nes0x.taskerislandintegration.builder.preview
 
 import org.json.JSONArray
 import org.json.JSONException
-import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.stringValue
-import pl.nes0x.taskerislandintegration.configuration.dynamic
-import pl.nes0x.taskerislandintegration.configuration.taskerVariable
+import pl.nes0x.islandkit.cards.configuration.CardCommand
+import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.dynamic
+import pl.nes0x.islandkit.cards.configuration.taskerVariable
 
 private val previewLists = setOf("compact_cells", "exp_pages", "exp_rows", "exp_buttons")
 private val previewTextFields = setOf(
@@ -71,7 +72,7 @@ private val literalListFields = mapOf(
 
 /** Allow unresolved display text, never an unresolved target, action or typed value. */
 internal fun IslandConfiguration.canSendLiteralPreview(): Boolean =
-    stringValue("action").isBlank() && entries.all { (key, value) ->
+    stringValue(CardCommand.FIELD).isBlank() && entries.all { (key, value) ->
         !value.dynamic() || key in literalTextFields ||
             literalListFields[key]?.let { allowed ->
                 runCatching {

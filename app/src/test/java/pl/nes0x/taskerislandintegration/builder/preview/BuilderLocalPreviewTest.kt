@@ -10,7 +10,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import pl.nes0x.taskerislandintegration.island.IslandBridge
-import pl.nes0x.taskerislandintegration.island.model.Pill
+import pl.nes0x.islandkit.cards.model.Pill
 import pl.nes0x.taskerislandintergration.EditIslandAction
 
 @RunWith(RobolectricTestRunner::class)
@@ -21,8 +21,9 @@ class BuilderLocalPreviewTest {
 
     private fun loadPreview(json: String) {
         ui.onNodeWithText("More ways to start").performScrollTo().performClick()
-        ui.onNodeWithText("Import JSON").performClick()
-        ui.onNodeWithText("JSON / json:").performTextReplacement(json)
+        ui.onNodeWithText("Import JSON").performScrollTo().assertIsDisplayed().performClick()
+        ui.onNode(isDialog()).assertExists()
+        ui.onNodeWithTag("builder_json_input").assertExists().performTextReplacement(json)
         ui.onNodeWithText("Import").performClick()
         ui.onNodeWithTag("builder_inline_preview").performClick()
     }

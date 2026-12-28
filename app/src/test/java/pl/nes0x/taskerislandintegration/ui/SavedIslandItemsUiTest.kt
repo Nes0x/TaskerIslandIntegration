@@ -9,6 +9,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.storage.IslandStore
@@ -45,7 +46,7 @@ class SavedIslandItemsUiTest {
         ui.runOnIdle {
             IslandBridge.handle(ui.activity, mapOf("kind" to "item", "key" to "sample", "text" to "Test pill"))
         }
-        scrollTo("Remove all items").performClick()
+        scrollTo("Remove all elements").performClick()
         ui.onNode(hasText("Remove") and hasAnyAncestor(isDialog())).performClick()
         closeResult()
         scrollTo(ui.activity.getString(R.string.main_saved_items_empty)).assertIsDisplayed()
@@ -53,7 +54,7 @@ class SavedIslandItemsUiTest {
     }
 
     private fun closeResult() {
-        ui.onNodeWithText(ui.activity.getString(R.string.inline_close_573daf18)).performClick()
+        ui.onNodeWithText(ui.activity.getString(KitR.string.inline_close_573daf18)).performClick()
     }
 
     private fun scrollTo(label: String): SemanticsNodeInteraction {

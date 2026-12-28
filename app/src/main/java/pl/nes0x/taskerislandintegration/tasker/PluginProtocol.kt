@@ -9,17 +9,19 @@ import android.widget.Toast
 import com.joaomgcd.taskerpluginlibrary.TaskerPluginConstants
 import net.dinglisch.android.tasker.TaskerPlugin
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.CheckedImages
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.MAX_TASKER_RESULT_BYTES
-import pl.nes0x.taskerislandintegration.configuration.checkEmbeddedImages
-import pl.nes0x.taskerislandintegration.configuration.normalizeBriefTap
-import pl.nes0x.taskerislandintegration.configuration.parseConfiguration
-import pl.nes0x.taskerislandintegration.configuration.stringValue
-import pl.nes0x.taskerislandintegration.configuration.validation.BuilderRules
-import pl.nes0x.taskerislandintegration.configuration.validation.actionLabelResource
-import pl.nes0x.taskerislandintegration.configuration.validation.configurationMode
-import pl.nes0x.taskerislandintegration.configuration.validation.modeLabelResource
+import pl.nes0x.taskerislandintegration.events.PendingEvents
+import pl.nes0x.taskerislandintegration.events.IslandEventFilter
+import pl.nes0x.islandkit.cards.configuration.CardCommand
+import pl.nes0x.islandkit.cards.configuration.CardEventData
+import pl.nes0x.islandkit.cards.configuration.CheckedImages
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.MAX_TASKER_RESULT_BYTES
+import pl.nes0x.islandkit.cards.configuration.checkEmbeddedImages
+import pl.nes0x.islandkit.cards.configuration.parseConfiguration
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.validation.actionLabelResource
+import pl.nes0x.islandkit.cards.configuration.validation.configurationMode
+import pl.nes0x.islandkit.cards.configuration.validation.modeLabelResource
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.island.IslandCommand
 import pl.nes0x.taskerislandintegration.storage.IslandStore
@@ -36,7 +38,7 @@ internal object PluginProtocol {
         IslandBridge.note(notice)
         Toast.makeText(context.applicationContext, notice, Toast.LENGTH_SHORT).show()
     }
-    private val eventKeys = listOf("kind", "key", "gesture", "id", "value", "data")
+    private val eventKeys = CardEventData.names
     private val variableDescriptions = mapOf(
         "delivery" to R.string.variable_delivery_description,
         "feedback" to R.string.variable_feedback_description,
@@ -80,7 +82,7 @@ internal object PluginProtocol {
             }.orEmpty()
         } else ""
         val operation = when (block) {
-            TaskerBlock.IslandAction -> configuration.stringValue("action").takeIf { it.isNotBlank() }?.let { action ->
+            TaskerBlock.IslandAction -> configuration.stringValue(CardCommand.FIELD).takeIf { it.isNotBlank() }?.let { action ->
                 actionLabelResource(action)?.let(context::getString) ?: action
             }
                 ?: modeLabelResource(configurationMode(context, configuration))?.let(context::getString)
@@ -114,7 +116,7 @@ internal object PluginProtocol {
 
     internal fun relevantVariables(context: Context, outputs: List<String>): Array<String> =
         outputs.map { output ->
-            val description = context.getString(requireNotNull(variableDescriptions[output]) { "Unknown Tasker variable: $output" })
+            val description = context.getString(requireNotNull(variableDescriptions[output]) { context.getString(R.string.unknown_tasker_variable, output) })
             "%ti_$output\n$output\n$description"
         }.toTypedArray()
 
@@ -128,23 +130,16 @@ internal object PluginProtocol {
         return block to TaskerFields.read(bundle)
     }
 
-    private fun request(context: Context, block: TaskerBlock, nonce: String? = null) {
-        val request = Intent(TaskerPluginConstants.ACTION_REQUEST_QUERY).setPackage(TASKER_PACKAGE)
-            .addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
-            .putExtra(TaskerPluginConstants.EXTRA_ACTIVITY, block.activity)
-        if (nonce != null) {
-            TaskerPlugin.Event.addPassThroughMessageID(request)
-            TaskerPlugin.Event.addPassThroughData(request, Bundle().apply { putString("ti_nonce", nonce) })
-        }
-        context.sendBroadcast(request)
-    }
+    private fun request(context: Context, block: TaskerBlock, nonce: String? = null) =
+        requestPluginQuery(context, block.activity, "ti_nonce", nonce)
 
     private val pending = PendingEvents()
 
-    fun emit(context: Context, kind: String, key: String, gesture: String, identifier: String, value: String, data: String) {
-        val event = mapOf("kind" to kind, "key" to key, "gesture" to gesture, "id" to identifier, "value" to value, "data" to data)
-        val nonce = pending.add(event)
-        request(context, TaskerBlock.AnyEvent, nonce)
+    fun emit(context: Context, kind: String, key: String, gesture: String, identifier: String, value: String, data: String) =
+        emit(context, CardEventData(kind, key, gesture, identifier, value, data))
+
+    fun emit(context: Context, event: CardEventData) {
+        request(context, TaskerBlock.AnyEvent, pending.add(event.fields()))
     }
 
     fun refreshStates(context: Context, hostChanged: Boolean = false) {
@@ -159,20 +154,18 @@ internal object PluginProtocol {
     private fun eventResult(configuration: IslandConfiguration, intent: Intent): Bundle? {
         val nonce = TaskerPlugin.Event.retrievePassThroughData(intent)?.getString("ti_nonce") ?: return null
         val entry = pending[nonce] ?: return null
-        val filter = configuration.stringValue(IslandEventFilter.FIELD)
-        if (filter.isNotBlank() && filter != entry["gesture"]) return null
-        if (listOf("kind", "key", "id").any { configuration.stringValue(it).isNotBlank() && configuration[it] != entry[it] }) return null
+        if (!configuration.matchesEvent(entry, IslandEventFilter.FIELD)) return null
         return Bundle().apply { entry.forEach { (variableName, variableValue) -> putString("%ti_$variableName", variableValue) } }
     }
 
     fun execute(context: Context, intent: Intent): Bundle? {
-        val bundle = requireNotNull(intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE))
+        val bundle = requireNotNull(intent.getBundleExtra(TaskerPluginConstants.EXTRA_BUNDLE)) { context.getString(R.string.invalid_configuration) }
         require(IslandStore.isAuthorized(context, TaskerFields.token(bundle)?.takeIf(String::isNotBlank))) {
             context.getString(R.string.invalid_tasker_token)
         }
-        val (block, configuration) = requireNotNull(read(bundle))
+        val (block, configuration) = requireNotNull(read(bundle)) { context.getString(R.string.invalid_configuration) }
         val condition = block.type == TaskerBlockType.EVENT || block.type == TaskerBlockType.STATE
-        require(intent.action == if (condition) TaskerPluginConstants.ACTION_QUERY_CONDITION else TaskerPluginConstants.ACTION_FIRE_SETTING)
+        require(intent.action == if (condition) TaskerPluginConstants.ACTION_QUERY_CONDITION else TaskerPluginConstants.ACTION_FIRE_SETTING) { context.getString(R.string.invalid_configuration) }
         return when (block.type) {
             TaskerBlockType.EVENT -> eventResult(configuration, intent)
             TaskerBlockType.QUERY, TaskerBlockType.STATE -> queryResult(context, block, configuration)
@@ -186,13 +179,8 @@ internal object PluginProtocol {
             val json = checkTaskerEditorImages(block, configuration)
             CheckedImages(parseConfiguration(context, json.configuration.stringValue("json")) - "token", json.omitted)
         } else checkEmbeddedImages(configuration - "token")
-        val effective = if (block == TaskerBlock.Json) checked.configuration else {
-            val mode = configurationMode(context, checked.configuration)
-            val fields = if (mode == "brief" && "tap" in checked.configuration) {
-                checked.configuration.toMutableMap().apply { normalizeBriefTap() }
-            } else checked.configuration
-            BuilderRules(mode, fields).payload()
-        }
+        val effective = if (block == TaskerBlock.Json) checked.configuration
+            else TaskerFields.resolvedAction(context, checked.configuration)
         // Preserve the acceptance code for existing profiles. These outputs are a snapshot at dispatch.
         val result = IslandBridge.submit(context, IslandCommand.parse(context, effective))
         val imageNotice = if (checked.omitted) context.getString(R.string.image_size_omitted) else ""

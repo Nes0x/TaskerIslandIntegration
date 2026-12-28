@@ -1,6 +1,10 @@
 # Security audit
 
-## Executive summary
+## Changes for 1.7.0
+
+Credential-bearing editor results now allow the Android-reported callers Tasker, MacroDroid and Automate. Unknown or absent callers cannot save a credential-bearing result. The contract still uses the Tasker/Locale action names. Events use a separate query per host. The secure legacy `TAPPED` callback stays scoped to Tasker. A caller package check does not verify its publisher certificate. Test with authentic installations, check token rotation and revoke access before sharing a device. Never share a saved automation containing a token.
+
+## Historical 1.0 summary
 
 The review and hardening focused on the exported Intent API, Tasker plugin IPC,
 callback broadcasts, input validation, saved data, the Essentials SDK boundary,

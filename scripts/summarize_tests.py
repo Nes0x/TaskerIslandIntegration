@@ -5,6 +5,7 @@ import xml.etree.ElementTree as ET
 
 totals = dict(tests=0, failures=0, errors=0, skipped=0)
 reports = list(Path(".").glob("**/build/test-results/testDebugUnitTest/*.xml"))
+reports += list(Path("../nesland-island-kit").glob("*/build/test-results/testDebugUnitTest/*.xml"))
 for report in reports:
     suite = ET.parse(report).getroot()
     for key in totals:

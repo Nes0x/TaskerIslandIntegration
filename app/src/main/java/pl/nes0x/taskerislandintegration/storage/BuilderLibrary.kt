@@ -3,10 +3,10 @@ package pl.nes0x.taskerislandintegration.storage
 import android.content.Context
 import androidx.core.content.edit
 import java.util.UUID
-import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
-import pl.nes0x.taskerislandintegration.configuration.requestDocument
-import pl.nes0x.taskerislandintegration.configuration.validation.ListValidator
-import pl.nes0x.taskerislandintegration.configuration.validation.configurationMode
+import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.configuration.requestDocument
+import pl.nes0x.islandkit.cards.configuration.validation.ListValidator
+import pl.nes0x.islandkit.cards.configuration.validation.configurationMode
 
 internal data class Project(val identifier: String, val name: String, val mode: String, val json: String)
 

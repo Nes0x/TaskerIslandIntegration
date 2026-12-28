@@ -17,6 +17,7 @@ concurrency:
 jobs:
   dispatch:
     if: >-
+      github.repository == 'Nes0x/TaskerIslandIntegration' &&
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest

@@ -1,5 +1,7 @@
 package pl.nes0x.taskerislandintegration.builder
 
+import pl.nes0x.taskerislandintegration.design.HostTextButton
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -12,25 +14,30 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.testTag
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.unit.dp
 import java.io.Reader
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.configuration.configurationMessage
+import pl.nes0x.islandkit.cards.configuration.parseConfiguration
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.validation.ListValidator
+import pl.nes0x.islandkit.cards.configuration.validation.MODES
+import pl.nes0x.islandkit.cards.configuration.validation.modeLabelResource
+import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.builder.feedback.BuilderOperation
-import pl.nes0x.taskerislandintegration.configuration.ConfigurationJson
-import pl.nes0x.taskerislandintegration.configuration.parseConfiguration
-import pl.nes0x.taskerislandintegration.configuration.stringValue
-import pl.nes0x.taskerislandintegration.configuration.validation.ListValidator
-import pl.nes0x.taskerislandintegration.configuration.validation.MODES
-import pl.nes0x.taskerislandintegration.configuration.validation.modeLabelResource
+import pl.nes0x.taskerislandintegration.design.IslandInputShape
+import pl.nes0x.taskerislandintegration.host.forExport
+import pl.nes0x.taskerislandintegration.host.extendedFields
 import pl.nes0x.taskerislandintegration.island.IslandEntries
 import pl.nes0x.taskerislandintegration.storage.BuilderLibrary
 import pl.nes0x.taskerislandintegration.storage.IslandStore
-import pl.nes0x.taskerislandintegration.ui.IslandInputShape
 
 internal fun Reader.readDocument(context: Context): String = buildString {
     val buffer = CharArray(DEFAULT_BUFFER_SIZE)
@@ -54,7 +61,7 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
     val editable = !importing && !reading
     var discard by remember { mutableStateOf(false) }
     fun reportError(failure: Throwable) {
-        error = failure.message?.takeIf(String::isNotBlank) ?: context.getString(R.string.builder_document_failed)
+        error = failure.configurationMessage(context, R.string.builder_document_failed)
         // Keep the correction next to the active editor, and a short record in Feedback later.
         builderState.report(BuilderOperation.DOCUMENT, listOf(context.getString(R.string.builder_document_failed)), attention = true)
     }
@@ -67,7 +74,7 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
     fun export(): String {
         val jsonObject = ConfigurationJson.parse(input)
         ListValidator.checkLists(parseConfiguration(jsonObject))
-        return ConfigurationJson.publicDocument(jsonObject)
+        return ConfigurationJson.publicDocument(jsonObject, extendedFields)
     }
     var pending by builderState::pendingFile
     fun documentOperation(block: suspend () -> Unit) {
@@ -104,26 +111,26 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
             }
         }
     }
-    AlertDialog(onDismissRequest = close, title = { Text(context.getString(R.string.builder_json_dialog_title)) }, text = {
+    AlertDialog(onDismissRequest = close, title = { HostTranslatableText(KitR.string.builder_json_dialog_title) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState())) {
-            Text(context.getString(R.string.inline_export_excludes_the_token_im_ca5153a6))
-            OutlinedTextField(input, ::edit, enabled = editable, maxLines = 8, label = { Text(context.getString(R.string.builder_json_field_label)) },
-                supportingText = { Text(stringResource(R.string.variable_json_hint)) }, shape = IslandInputShape)
+            HostTranslatableText(R.string.inline_export_excludes_the_token_im_ca5153a6)
+            OutlinedTextField(input, ::edit, modifier = Modifier.testTag("builder_json_input"), enabled = editable, maxLines = 8, label = { HostTranslatableText(R.string.builder_json_field_label) },
+                supportingText = { HostTranslatableText(KitR.string.variable_json_hint) }, shape = IslandInputShape)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(enabled = editable, onClick = { clipboard.primaryClip?.getItemAt(0)?.text?.let { edit(it.toString()) } }) { Text(context.getString(R.string.inline_paste_2e1acf23)) }
+                HostTextButton(R.string.inline_paste_2e1acf23, enabled = editable, onClick = { clipboard.primaryClip?.getItemAt(0)?.text?.let { edit(it.toString()) } })
                 for (prefix in listOf("", "json:")) TextButton(enabled = editable, onClick = {
                     runCatching { clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.app_name), prefix + export())) }
                         .onSuccess { builderState.report(BuilderOperation.DOCUMENT, listOf(context.getString(
                             if (prefix.isEmpty()) R.string.inline_json_copied_4e2e2521 else R.string.inline_tasker_extra_copied_7bd412db,
                         ))) }
                         .onFailure(::reportError)
-                }) { Text(if (prefix.isEmpty()) context.getString(R.string.inline_copy_9aafa61c) else context.getString(R.string.builder_send_intent_button)) }
+                }) { HostTranslatableText(if (prefix.isEmpty()) R.string.inline_copy_9aafa61c else R.string.builder_send_intent_button) }
             }
             FlowRow {
-                TextButton(enabled = editable, onClick = { read.launch(arrayOf("*/*")) }) { Text(context.getString(R.string.inline_open_file_18ec11d2)) }
-                TextButton(enabled = editable, onClick = {
+                HostTextButton(R.string.inline_open_file_18ec11d2, enabled = editable, onClick = { read.launch(arrayOf("*/*")) })
+                HostTextButton(R.string.inline_save_file_14bfef85, enabled = editable, onClick = {
                     runCatching { pending = export(); write.launch("island.json") }.onFailure(::reportError)
-                }) { Text(context.getString(R.string.inline_save_file_14bfef85)) }
+                })
             }
             if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
         }
@@ -151,13 +158,13 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
                     throw cancelled
                 } catch (failure: Exception) {
                     reportError(failure)
-                    discard = error.startsWith(context.getString(R.string.inline_unsupported_fields_8f387403))
+                    discard = failure is UnknownDraftFields
                 } finally {
                     importing = false
                 }
             }
-        }) { Text(if (discard) context.getString(R.string.inline_skip_these_fields_46bfbaba) else context.getString(R.string.inline_import_580ed47d)) }
-    }, dismissButton = { TextButton(onClick = close) { Text(context.getString(R.string.inline_cancel_369629f8)) } })
+        }) { HostTranslatableText(if (discard) KitR.string.inline_skip_these_fields_46bfbaba else R.string.inline_import_580ed47d) }
+    }, dismissButton = { HostTextButton(R.string.inline_cancel_369629f8, onClick = close) })
 }
 
 @Composable
@@ -178,7 +185,7 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
             builderState.clearFeedback(BuilderOperation.LIBRARY)
         }.onFailure {
             val message = context.getString(R.string.builder_library_failed)
-            error = it.message?.takeIf(String::isNotBlank) ?: message
+            error = it.configurationMessage(context, R.string.builder_library_failed)
             builderState.report(BuilderOperation.LIBRARY, listOf(message), attention = true)
         }
     }
@@ -188,7 +195,7 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
             builderState.importJson(context, json)
         } catch (_: IllegalArgumentException) {
             builderState.editingJson = json
-            builderState.dialog = "import"
+            builderState.activeDialog = BuilderDialog.Import
             return@change
         }
         if (token != null) builderState.values["token"] = token
@@ -198,24 +205,24 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
     }
     val saved = IslandEntries.kinds.associateWith { IslandStore.load(context, it) }
     val types = projects.map { it.mode }.toSet() + saved.filterValues { it.isNotEmpty() }.keys
-    val valid = name.isNotBlank() && builderState.unsupported.isEmpty() && builderState.errors(context).isEmpty()
-    AlertDialog(onDismissRequest = close, title = { Text(context.getString(R.string.inline_library_7fbb546c)) }, text = {
+    val exportRules = builderState.rules().forExport()
+    val valid = name.isNotBlank() && builderState.unsupported.isEmpty() && builderState.errors(context, exportRules).isEmpty()
+    fun projectJson() = builderState.json(exportRules.payload()).toString()
+    AlertDialog(onDismissRequest = close, title = { HostTranslatableText(KitR.string.inline_library_7fbb546c) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(context.getString(R.string.inline_saved_locally_without_token_1ac3d92c))
-            OutlinedTextField(name, { name = it }, label = { Text(context.getString(R.string.inline_project_name_4dfc9d1b)) }, shape = IslandInputShape)
+            HostTranslatableText(R.string.inline_saved_locally_without_token_1ac3d92c)
+            OutlinedTextField(name, { name = it }, label = { HostTranslatableText(R.string.inline_project_name_4dfc9d1b) }, shape = IslandInputShape)
             FlowRow {
-                TextButton(enabled = valid, onClick = { change {
-                    builderState.projectIdentifier = library.save(name, builderState.mode, builderState.json().toString())
-                } }) { Text(context.getString(R.string.inline_save_as_new_b866dc44)) }
+                HostTextButton(R.string.inline_save_as_new_b866dc44, enabled = valid, onClick = { change {
+                    builderState.projectIdentifier = library.save(name, builderState.mode, projectJson())
+                } })
                 builderState.projectIdentifier?.let { identifier ->
-                    TextButton(enabled = valid, onClick = { change { library.save(name, builderState.mode, builderState.json().toString(), identifier) } }) {
-                        Text(context.getString(R.string.inline_update_42940a34))
-                    }
+                    HostTextButton(R.string.inline_update_42940a34, enabled = valid, onClick = { change { library.save(name, builderState.mode, projectJson(), identifier) } })
                 }
             }
             if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
             if (types.isNotEmpty() || query.isNotEmpty()) {
-                OutlinedTextField(query, { query = it }, label = { Text(context.getString(R.string.inline_search_a52581e4)) }, shape = IslandInputShape)
+                OutlinedTextField(query, { query = it }, label = { HostTranslatableText(R.string.inline_search_a52581e4) }, shape = IslandInputShape)
             }
             if (types.size > 1 || mode.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 (listOf("" to context.getString(R.string.inline_all_b05db1a9)) + MODES.filter { it.first in types }.map { (identifier, label) -> identifier to context.getString(label) }).forEach { (identifier, label) ->
@@ -227,24 +234,24 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
                 HorizontalDivider()
                 TextButton(onClick = { load(project.json, project.identifier) }) { Text(project.name + " · " + (modeLabelResource(project.mode)?.let(context::getString) ?: project.mode)) }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (name.isNotBlank() && name != project.name) TextButton(onClick = { change {
+                    if (name.isNotBlank() && name != project.name) HostTextButton(R.string.inline_rename_3b70a9be, onClick = { change {
                         library.save(name, project.mode, project.json, project.identifier)
-                    } }) { Text(context.getString(R.string.inline_rename_3b70a9be)) }
-                    TextButton(onClick = { change {
+                    } })
+                    HostTextButton(R.string.inline_duplicate_ae837577, onClick = { change {
                         library.save(project.name + " (2)", project.mode, project.json)
-                    } }) { Text(context.getString(R.string.inline_duplicate_ae837577)) }
+                    } })
                     TextButton(onClick = {
                         if (deleting != project.identifier) deleting = project.identifier else change {
                             library.delete(project.identifier)
                             if (builderState.projectIdentifier == project.identifier) builderState.projectIdentifier = null
                         }
-                    }) { Text(if (deleting == project.identifier) context.getString(R.string.inline_confirm_deletion_e53754be) else context.getString(R.string.inline_delete_df25eeee)) }
+                    }) { HostTranslatableText(if (deleting == project.identifier) R.string.inline_confirm_deletion_e53754be else R.string.inline_delete_df25eeee) }
                 }
             }
             val islandMatches = saved.filterKeys { mode.isEmpty() || mode == it }
                 .mapValues { (_, entries) -> entries.filter { it.stringValue("key").contains(query, true) } }
             if (islandMatches.values.any { it.isNotEmpty() }) {
-                Text(stringResource(R.string.inline_saved_island_entries_0316348b))
+                HostTranslatableText(R.string.inline_saved_island_entries_0316348b)
                 islandMatches.forEach { (kind, entries) ->
                     entries.forEach { item ->
                         TextButton(onClick = { load(ConfigurationJson.encode(item + ("kind" to kind)).toString(), null) }) {
@@ -253,8 +260,8 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
                     }
                 }
             } else if (matches.isEmpty() && (query.isNotBlank() || mode.isNotEmpty())) {
-                Text(stringResource(R.string.no_matches))
+                HostTranslatableText(R.string.no_matches)
             }
         }
-    }, confirmButton = { TextButton(onClick = close) { Text(context.getString(R.string.inline_close_573daf18)) } })
+    }, confirmButton = { HostTextButton(KitR.string.inline_close_573daf18, onClick = close) })
 }

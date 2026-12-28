@@ -1,8 +1,8 @@
 # Codex Cloud
 
-Use a private Linux x86_64 workspace with Bash, Git, Python 3.11+, curl, unzip, tar and sha256sum. Review the [Android SDK terms](https://developer.android.com/studio/terms). Allow standard package hosts (Google, Gradle and Maven Central), `corretto.aws` and `github.com` for the SDK checkout.
+Use a private Linux x86_64 workspace with Bash, Git, Python 3.11+, curl, unzip, tar and sha256sum. Review the [Android SDK terms](https://developer.android.com/studio/terms). Allow standard package hosts (Google, Gradle and Maven Central), `corretto.aws` and `github.com` for the sibling Island Kit checkout.
 
-From the checkout root, save `bash scripts/codex-install.sh` as the installation command. It verifies and installs Corretto 21 and Android CLI tools if missing, then calls `bash scripts/setup.sh` to install missing SDK packages, run tests and build Debug once. With tools installed, use setup alone to refresh dependencies. Publish the tested Cloud environment again after changing prerequisites.
+From the checkout root, save `bash scripts/codex-install.sh` as the installation command. It verifies and installs Corretto 21 and Android CLI tools if missing, then calls `bash scripts/setup.sh` to install missing SDK packages and verify the sibling kit. Setup does not build or run tests. Publish the tested Cloud environment again after changing prerequisites.
 
 ## Reusing a workspace
 
@@ -13,10 +13,10 @@ source scripts/codex-env.sh
 test -x "$JAVA_HOME/bin/javac" &&
 test -x "$ANDROID_HOME/platform-tools/adb" &&
 test -f gradle/wrapper/gradle-wrapper.jar &&
-test -d "$ESSENTIALS_DIR/island-sdk-compose" &&
-test "$(git -C "$ESSENTIALS_DIR" rev-parse HEAD)" = "$sdk_pin"
+test -d "$ISLAND_KIT_DIR/island-sdk-compose" &&
+test -d "$ISLAND_KIT_DIR/island-cards-core"
 ```
 
-Cloud uses `/workspace/tasker-essentials-<revision>` and exports the Gradle project property. To select a separate clean checkout, set `ESSENTIALS_DIR` before sourcing. Use `bash scripts/verify.sh --prepare-sdk` to prepare a missing pin without rebuilding. See [SDK setup](DEVELOPMENT_GUIDE.md#build).
+Cloud uses `/workspace/nesland-island-kit`. To select an existing checkout, set `ISLAND_KIT_DIR` before sourcing. Setup never clones or modifies the kit. Use `bash scripts/verify.sh --check-kit` to validate it. Run `bash scripts/verify.sh full` only after a whole phase is complete; it runs the full unit-test suite and Debug Build without a clean build. See [Island Kit setup](DEVELOPMENT_GUIDE.md#build).
 
-Keep the SDK, JDK, incremental outputs, `/workspace/.gradle` and Robolectric's `~/.m2/repository`. For diagnostics only, `bash scripts/verify.sh tests` runs unit tests and `full` also builds Debug. Append `--offline --build-cache` to diagnose cache completeness. Follow [AGENTS.md](../AGENTS.md) for routine verification.
+Keep the Island Kit checkout, JDK, incremental outputs, `/workspace/.gradle` and Robolectric's `~/.m2/repository`. Do not run builds or tests between subtasks. Use Gradle Daemon, build cache and incremental compilation; avoid clean builds. Release Build is only for a release. Follow [AGENTS.md](../AGENTS.md) for mandatory phase-end verification.

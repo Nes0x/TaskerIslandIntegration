@@ -2,15 +2,29 @@
 
 **English** · [Polski](README.pl.md)
 
-Show Tasker data on the Essentials Island. Display your battery level next to the camera or add a card with buttons that run Tasker tasks.
+Show data from **Tasker, MacroDroid or Automate** on the Essentials Island. Display your battery level next to the camera or add a card with interactive buttons.
+
+In MacroDroid, add a **Tasker/Locale Plugin** action or trigger. In Automate, use **Plug-in action** or **Plug-in event**. Select Tasker Island Integration, configure the element and save it back to the calling app. Available variables and event support depend on the host. Profile XML and the secure raw TAPPED callback remain specific to Tasker. [Plugin guide](DOCS.md#automation-hosts) · [Release notes](RELEASE_NOTES.md)
+
+In **Settings > App language**, search by language name or code. The app and plugin editors share the selection. Missing translations use English.
+
+In **Settings > Translations**, enable editing and hold a row, button or label in the app or plugin editor. Compare it with the English original, edit missing strings in sequence and export your local changes to XML.
 
 ## Get started
 
-Requires Android 11 or later and Essentials with support for Island apps. You will need Tasker for the example below.
+Requires Android 11 or later and the [original Essentials](https://github.com/sameerasw/essentials) with support for Island apps. You will need Tasker for the example below.
 
 1. Install the APK from [GitHub Releases](https://github.com/Nes0x/TaskerIslandIntegration/releases/latest).
 2. In Essentials, open **Island → Island apps**, enable **Tasker Island Integration** and approve access.
-3. In a Tasker task, add **Plugin → Tasker Island Integration → Island action**. Choose **Pill**, set the item ID to `battery` and the text to `%BATT%`. Choose **Next: options → Next: export → Save in Tasker**, then run the task.
+3. In a Tasker task, add **Plugin → Tasker Island Integration → Island Action**. Choose **Pill**, set the element ID to `battery` and the text to `%BATT%`. Choose **Export → Save in Tasker**, then run the task.
+
+Choose **Test** to review the element before sending it. Tap the pinned preview to try the controls locally. Use the bottom dock to move between steps.
+
+You can show just a line. Leave the pill text and icon empty, then enter the line text. The dot in an empty preview stays in the editor.
+
+After reconnecting, Essentials receives the saved items that are still active. A pending preview or expansion from the previous connection is cancelled.
+
+When using Tasker variables for an action, element type or ID, provide a non-empty value. Display text can be cleared with an empty value.
 
 ## Screenshots
 
@@ -45,12 +59,12 @@ Requires Android 11 or later and Essentials with support for Island apps. You wi
 
 <table>
   <tr>
-    <th>Basics</th>
+    <th>Content</th>
     <th>Options</th>
     <th>Export and preview</th>
   </tr>
   <tr>
-    <td align="center" valign="top"><img src="screenshots/en-basics.png" alt="Basics" width="220"></td>
+    <td align="center" valign="top"><img src="screenshots/en-basics.png" alt="Content" width="220"></td>
     <td align="center" valign="top"><img src="screenshots/en-options.png" alt="Options" width="220"></td>
     <td align="center" valign="top"><img src="screenshots/en-export.png" alt="Export and preview" width="220"></td>
   </tr>

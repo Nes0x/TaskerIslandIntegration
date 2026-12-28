@@ -18,10 +18,10 @@ class PluginEventUiTest {
 
     @Test fun eventKeyFilterShowsAndClearsCharacterLimitError() {
         ui.onNodeWithText("Filters").performClick()
-        val key = ui.onNodeWithText("Item ID")
+        val key = ui.onNodeWithText("Element ID")
         key.performTextReplacement("x".repeat(41))
         ui.onNodeWithText("Filters").performClick()
-        ui.onNodeWithText("Item ID · Use no more than 40 characters.").assertExists()
+        ui.onNodeWithText("Element ID · Use no more than 40 characters.").assertExists()
         ui.onNodeWithText("Filters").performClick()
         ui.onNodeWithText("Save in Tasker").assertIsNotEnabled()
         key.performTextReplacement("x".repeat(40))
@@ -30,7 +30,7 @@ class PluginEventUiTest {
     }
 
     @Test fun filtersFollowTheSelectedEventAndKeepConflictingValuesEditable() {
-        ui.onNodeWithText("Item ID").assertDoesNotExist()
+        ui.onNodeWithText("Element ID").assertDoesNotExist()
         ui.onNodeWithText("Any event").performClick()
         ui.onNodeWithText("Button pressed").performClick()
         ui.onNodeWithText("Filters").performClick()
@@ -41,7 +41,7 @@ class PluginEventUiTest {
         ui.onNodeWithText("refresh").performTextClearance()
         ui.onNodeWithText("A filter does not match", substring = true).assertDoesNotExist()
         ui.onNodeWithText("Button or switch ID").assertDoesNotExist()
-        ui.onNodeWithText("Item type").assertDoesNotExist()
+        ui.onNodeWithText("Element type").assertDoesNotExist()
     }
 
     @Test fun taskVariableHelpListsTheActualPluginVariables() {

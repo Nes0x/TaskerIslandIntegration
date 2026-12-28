@@ -1,10 +1,8 @@
 # Source from Bash. Keep local developer settings outside Codex unchanged.
 codex_repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 if [[ "$codex_repo_root" == /workspace/* && -w /workspace ]]; then
-    # Keep a dedicated, revision-specific checkout; do not reset another repository.
-    sdk_pin=$(python3 "$codex_repo_root/scripts/sdk_revision.py") || return 1
-    export ESSENTIALS_DIR="${ESSENTIALS_DIR:-/workspace/tasker-essentials-$sdk_pin}"
-    export ORG_GRADLE_PROJECT_essentialsDir="$ESSENTIALS_DIR"
+    # Use the independent sibling checkout without cloning or modifying it.
+    export ISLAND_KIT_DIR="${ISLAND_KIT_DIR:-/workspace/nesland-island-kit}"
     export GRADLE_USER_HOME="${GRADLE_USER_HOME:-/workspace/.gradle}"
     export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/workspace/android}}"
     export ANDROID_USER_HOME="${ANDROID_USER_HOME:-/workspace/.android}"

@@ -5,8 +5,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import pl.nes0x.taskerislandintegration.configuration.compactCellConfigurations
-import pl.nes0x.taskerislandintegration.configuration.expandedPages
+import pl.nes0x.islandkit.cards.configuration.compactCellConfigurations
+import pl.nes0x.islandkit.cards.configuration.expandedPages
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])

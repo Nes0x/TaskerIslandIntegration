@@ -30,14 +30,15 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import pl.nes0x.taskerislandintegration.builder.BuilderState
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.SurfaceButton
-import pl.nes0x.taskerislandintegration.configuration.briefTap
-import pl.nes0x.taskerislandintegration.configuration.integerOrNull
-import pl.nes0x.taskerislandintegration.configuration.stringValue
-import pl.nes0x.taskerislandintegration.configuration.surfaceField
-import pl.nes0x.taskerislandintegration.island.Delivery
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.SurfaceButton
+import pl.nes0x.islandkit.cards.configuration.briefTap
+import pl.nes0x.islandkit.cards.configuration.integerOrNull
+import pl.nes0x.islandkit.cards.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.surfaceField
+import pl.nes0x.taskerislandintegration.host.Delivery
 import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.island.IslandCommand
 import pl.nes0x.taskerislandintegration.storage.IslandStore
@@ -45,7 +46,7 @@ import pl.nes0x.taskerislandintegration.tasker.PluginProtocol
 import pl.nes0x.taskerislandintegration.tasker.SEND_ACTION
 import pl.nes0x.taskerislandintegration.tasker.TaskerBlock
 import pl.nes0x.taskerislandintegration.tasker.TaskerEvents
-import pl.nes0x.taskerislandintegration.ui.AppTheme
+import pl.nes0x.taskerislandintegration.design.AppTheme
 import pl.nes0x.taskerislandintergration.HostLaunchActivity
 import pl.nes0x.taskerislandintergration.MainActivity
 import pl.nes0x.taskerislandintergration.SendReceiver
@@ -54,6 +55,36 @@ import pl.nes0x.taskerislandintergration.TaskerIslandIntegrationService
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class BriefInteractionTest {
+    @Test fun overdueActionRunsOnceBeforeSameKeyReplacementCanBeRemoved() {
+        val due = mapOf("key" to "desk", "_exp" to "1", "on_expire" to "callback+remove", "data" to "old")
+        IslandStore.save(application, "item", listOf(due))
+        send("""{"key":"desk","text":"new","merge":true}""")
+        IslandBridge.refreshExpiry(application)
+        IslandBridge.refreshExpiry(application)
+        assertEquals("new", IslandStore.load(application, "item").single()["text"])
+        val expired = callbacks().filter { it.getStringExtra("gesture") == "expire" }
+        assertEquals("old", expired.single().getStringExtra("data"))
+    }
+
+    @Test fun switchEchoDoesNotRepeatAnEventOrPublication() {
+        send("""{"kind":"option","key":"lamp","title":"Lamp","checked":false}""")
+        val initial = publications
+        IslandBridge.optionChanged(application, "lamp", true)
+        IslandBridge.optionChanged(application, "lamp", true)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(initial + 1, publications)
+        assertEquals("true", IslandStore.load(application, "option").single()["checked"])
+        assertEquals(1, callbacks().count { it.getStringExtra("gesture") == "option" })
+    }
+
+    @Test fun aDuplicateActionInCustomJsonCannotTurnAnUpdateIntoClear() {
+        send("""{"key":"a","text":"saved"}""")
+        val initial = publications
+        send("""{"action":"republish","action":"clear"}""")
+        assertEquals(initial, publications)
+        assertEquals("saved", IslandStore.load(application, "item").single()["text"])
+    }
+
     private val application get() = RuntimeEnvironment.getApplication()
     private val surfaceKey = "brief.desk"
     private val requests = mutableListOf<Pair<String, String>>()
@@ -85,7 +116,7 @@ class BriefInteractionTest {
         IslandStore.setAllowUnauthenticatedAccess(application, false)
         val handle = IslandHostHandle::class.java.getConstructor(IIslandHost::class.java).newInstance(host)
         IslandBridge.attach(application, handle, HostInfo(ESSENTIALS, supportsAttachments = true),
-            identify = { _, _ -> EssentialsHost(Publisher.NES0X, "22.1-beta.3", 76) })
+            identify = { _, _ -> EssentialsHost(Publisher.ORIGINAL, "22.1-beta.3", 76) })
         shadowOf(Looper.getMainLooper()).idle()
         IslandBridge.handle(application, mapOf("action" to "clear"))
     }
@@ -180,40 +211,40 @@ class BriefInteractionTest {
     }
 
     @Test
-    fun expandedTimeoutCanCallbackAndRemoveTheItem() {
+    fun retiredTimeoutDoesNotCallbackOrRemoveTheItem() {
         send("""{"key":"timer","expanded":"true","expanded_timeout_s":5,"on_timeout":"callback+remove","data":"timer"}""")
 
         val payload = published?.items?.single()
-        assertEquals(5_000L, payload?.expandedTimeoutMs)
-        assertEquals("timeout:timer", payload?.onExpandedTimeout?.target)
+        assertNull(payload?.expandedTimeoutMs)
+        assertNull(payload?.onExpandedTimeout)
 
         IslandBridge.dispatch(application, "timeout", "timer")
         shadowOf(Looper.getMainLooper()).idle()
 
-        assertNull(IslandBridge.surfaceConfiguration("timer"))
-        assertEquals("timeout", callbacks().single().getStringExtra("gesture"))
-        assertEquals("timer", callbacks().single().getStringExtra("data"))
+        assertNotNull(IslandBridge.surfaceConfiguration("timer"))
+        assertTrue(callbacks().isEmpty())
     }
 
     @Test
-    fun timeoutActionCanUseTheEssentialsDefaultDuration() {
+    fun legacyTimeoutActionIsOmittedEvenWithDefaultDuration() {
         send("""{"key":"timer","expanded":"true","on_timeout":"callback"}""")
 
         val payload = published?.items?.single()
         assertNull(payload?.expandedTimeoutMs)
-        assertEquals("timeout:timer", payload?.onExpandedTimeout?.target)
+        assertNull(payload?.onExpandedTimeout)
     }
 
     @Test
-    fun dismissGestureCanCallbackAndRemoveTheItem() {
+    fun retiredDismissCallbackIsIgnoredWhileDismissibleRemainsSupported() {
         send("""{"key":"dismiss-me","dismissible":true,"on_dismiss":"callback+remove"}""")
 
-        assertEquals("dismiss:dismiss-me", published?.items?.single()?.interactions?.onDismiss?.target)
+        assertTrue(requireNotNull(published).items.single().dismissible)
+        assertNull(published?.items?.single()?.interactions?.onDismiss)
         IslandBridge.dispatch(application, "dismiss", "dismiss-me")
         shadowOf(Looper.getMainLooper()).idle()
 
-        assertNull(IslandBridge.surfaceConfiguration("dismiss-me"))
-        assertEquals("dismiss", callbacks().single().getStringExtra("gesture"))
+        assertTrue(requireNotNull(published).items.any { it.key == "dismiss-me" })
+        assertTrue(callbacks().isEmpty())
     }
 
     @Test
@@ -413,6 +444,32 @@ class BriefInteractionTest {
     }
 
     @Test
+    fun publishingLineOnlyReplacesOldContentWithoutInventingADot() {
+        send("""{"key":"status","text":"•"}""")
+        val initial = requireNotNull(published).items.single()
+        assertTrue(initial.compactVisible)
+        assertEquals("•", initial.compact.single().text)
+
+        send("""{"key":"status","line_start":"Details","line_visible":true}""")
+        val updated = requireNotNull(published).items.single()
+        assertFalse(updated.compactVisible)
+        assertTrue(updated.compact.single().text.isNullOrBlank())
+        assertNull(updated.compact.single().iconId)
+        assertEquals("Details", updated.line?.start)
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE) // The legacy shadow invents a bitmap for invalid bytes.
+    fun missingImageKeepsBothTextCellsAndNeverReservesAnIcon() {
+        val assets = mutableMapOf<String, Bitmap>()
+        val item = HostPayloadFactory.item(
+            mapOf("key" to "test", "icon_b64" to "invalid", "text" to "A", "text2" to "B"), assets,
+        )
+        assertEquals(listOf("A", "B"), item.compact.map { it.text })
+        assertTrue(assets.isEmpty())
+    }
+
+    @Test
     fun customCellsOnlySendReferencedIconsAndPreserveLineFallback() {
         val fields = mapOf("key" to "a", "emoji" to "A", "line_emoji" to "B", "compact_cells" to """[{"text":"X"}]""")
         val assets = mutableMapOf<String, Bitmap>()
@@ -510,6 +567,11 @@ class BriefInteractionTest {
         intent.putExtra("action", "clear").putExtra("kind", Bundle())
         SendReceiver().onReceive(application, intent)
         assertNotNull(IslandBridge.surfaceConfiguration("typed"))
+        intent.putExtra("kind", null as String?)
+        SendReceiver().onReceive(application, intent)
+        assertNotNull(IslandBridge.surfaceConfiguration("typed"))
+        send("""{"action":"clear","kind":null}""")
+        assertNotNull(IslandBridge.surfaceConfiguration("typed"))
     }
 
     @Test
@@ -563,7 +625,7 @@ class BriefInteractionTest {
     }
 
     @Test
-    fun upgradingFromOriginalToFork231RestoresExtensionsWithoutReplayingRequests() {
+    fun reconnectDoesNotRestoreRetiredExtensionsOrReplayRequests() {
         fun attach(publisher: Publisher, code: Long) {
             val handle = IslandHostHandle::class.java.getConstructor(IIslandHost::class.java).newInstance(host)
             IslandBridge.attach(application, handle, HostInfo(ESSENTIALS, supportsCardShapes = true),
@@ -582,19 +644,20 @@ class BriefInteractionTest {
         assertNull(original.expandedTimeoutMs)
         assertNull(original.interactions.onDismiss)
 
-        attach(Publisher.NES0X, 84)
+        attach(Publisher.UNKNOWN, 84)
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(350))
         assertEquals(Delivery.CANCELLED, result.followUp?.delivery)
         assertTrue(requests.isEmpty())
         val restored = requireNotNull(published).items.single()
         assertEquals(original.compact, restored.compact)
-        assertEquals(5_000L, restored.expandedTimeoutMs)
-        assertEquals("timeout:timer", restored.onExpandedTimeout?.target)
-        assertEquals("dismiss:timer", restored.interactions.onDismiss?.target)
+        assertNull(restored.expandedTimeoutMs)
+        assertNull(restored.onExpandedTimeout)
+        assertNull(restored.interactions.onDismiss)
+        assertTrue(restored.dismissible)
         IslandBridge.dispatch(application, "dismiss", "timer")
         shadowOf(Looper.getMainLooper()).idle()
-        assertEquals("dismiss", callbacks().single().getStringExtra("gesture"))
-        assertTrue(requireNotNull(published).items.isEmpty())
+        assertTrue(callbacks().isEmpty())
+        assertEquals("timer", requireNotNull(published).items.single().key)
     }
 
     @Test
@@ -603,7 +666,7 @@ class BriefInteractionTest {
         IslandBridge.briefPageShown(surfaceKey)
         val replacement = IslandHostHandle::class.java.getConstructor(IIslandHost::class.java).newInstance(host)
         IslandBridge.attach(application, replacement, HostInfo(ESSENTIALS),
-            identify = { _, _ -> EssentialsHost(Publisher.NES0X, "22.1-beta.3", 76) })
+            identify = { _, _ -> EssentialsHost(Publisher.ORIGINAL, "22.1-beta.3", 76) })
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(350))
         assertTrue(requests.isEmpty())
         assertEquals("timer", published?.items?.single()?.key)
@@ -612,6 +675,33 @@ class BriefInteractionTest {
         send("""{"action":"peek","key":"timer"}""")
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(350))
         assertEquals(listOf("timer" to HostRequestType.PEEK), requests)
+    }
+
+    @Test
+    fun queuedCallbacksFromReplacedHandleCannotChangeTheNewSession() {
+        val old = IslandHostHandle::class.java.getConstructor(IIslandHost::class.java).newInstance(host)
+        val replacement = IslandHostHandle::class.java.getConstructor(IIslandHost::class.java).newInstance(host)
+        fun connectHandle(handle: IslandHostHandle) {
+            IslandBridge.attach(application, handle, HostInfo(ESSENTIALS, supportsAttachments = true),
+                identify = { _, _ -> EssentialsHost(Publisher.ORIGINAL, "22.1-beta.3", 76) })
+        }
+        connectHandle(old)
+        shadowOf(Looper.getMainLooper()).idle()
+        send("""{"kind":"option","key":"desk","checked":false}""")
+        send("""{"key":"timer","text":"Ready","tap":"remove"}""")
+        connectHandle(replacement)
+        IslandBridge.optionChanged(old, application, "desk", true)
+        IslandBridge.dispatch(old, application, "tap", "timer")
+        IslandBridge.updateHostInfo(old, HostInfo(ESSENTIALS, supportsAttachments = false))
+        IslandBridge.detach(old)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertTrue(IslandBridge.connected)
+        assertTrue(IslandBridge.previewHostInfo?.supportsAttachments == true)
+        assertEquals("false", IslandStore.load(application, "option").single()["checked"])
+        assertEquals("timer", IslandStore.load(application, "item").single()["key"])
+        IslandBridge.optionChanged(replacement, application, "desk", true)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("true", IslandStore.load(application, "option").single()["checked"])
     }
 
     @Test

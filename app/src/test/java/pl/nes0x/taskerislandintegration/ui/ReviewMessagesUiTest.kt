@@ -1,6 +1,7 @@
 package pl.nes0x.taskerislandintegration.ui
 
 import androidx.annotation.StringRes
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -13,6 +14,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintergration.MainActivity
 
@@ -52,12 +54,13 @@ class ReviewMessagesUiTest {
 
     private fun openReview(json: String, hasPreview: Boolean = false) {
         ui.onNodeWithText("Open builder").performClick()
-        text(R.string.inline_more_ways_to_start_025aa8ea).performScrollTo().performClick()
+        text(KitR.string.inline_more_ways_to_start_025aa8ea).performScrollTo().performClick()
         ui.onNodeWithText("Import JSON").performScrollTo().performClick()
         ui.onNodeWithText("JSON / json:").performTextReplacement(json)
         ui.onNodeWithText("Import").performClick()
-        text(R.string.inline_export_b1c93ae4).performClick()
+        text(KitR.string.builder_step_export).performClick()
         if (hasPreview) ui.onNodeWithTag("builder_inline_preview").performClick()
-        text(R.string.review_test).performClick()
+        text(R.string.review_test).assertDoesNotExist()
+        ui.onNodeWithTag("builder_test").assertIsDisplayed().performClick()
     }
 }

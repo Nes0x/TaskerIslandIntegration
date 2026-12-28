@@ -9,7 +9,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import pl.nes0x.taskerislandintegration.island.model.Pill
+import pl.nes0x.islandkit.cards.model.Pill
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 import pl.nes0x.taskerislandintergration.MainActivity
 
@@ -32,7 +32,7 @@ class ReduceMotionUiTest {
         ui.onNodeWithText("Builder").performClick()
         ui.onNode(hasText("Pill text") and hasSetTextAction()).performScrollTo().performTextReplacement("Draft")
         ui.onNodeWithText("Options").performClick().assertIsSelected()
-        ui.onNodeWithText("Basics").performClick().assertIsSelected()
+        ui.onNodeWithText("Content").performClick().assertIsSelected()
         ui.onNode(hasText("Draft") and hasSetTextAction()).assertExists()
     }
 }

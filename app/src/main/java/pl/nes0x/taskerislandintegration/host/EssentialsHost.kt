@@ -3,36 +3,35 @@ package pl.nes0x.taskerislandintegration.host
 import android.content.Context
 import android.content.pm.PackageManager
 import com.sameerasw.island.sdk.IslandIdentity
+import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.validation.BuilderRules
+import pl.nes0x.islandkit.cards.configuration.CardCommand
+import pl.nes0x.islandkit.cards.configuration.LEGACY_HOST_FIELDS
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.ConfigurationJson
+import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
 
 internal const val ESSENTIALS = "com.sameerasw.essentials"
-internal val extendedFields = setOf("expanded_timeout_s", "on_timeout", "on_dismiss")
+// Retired fields remain readable in existing profiles but are not part of the upstream SDK.
+internal val extendedFields = LEGACY_HOST_FIELDS
 
-internal enum class Publisher { ORIGINAL, NES0X, UNKNOWN, ABSENT }
+internal enum class Publisher { ORIGINAL, UNKNOWN, ABSENT }
 
 internal data class EssentialsHost(val publisher: Publisher, val version: String, val code: Long) {
-    // Both GitHub builds of 22.1-beta.3 report code 76 and the same SDK schema.
-    val extended get() = publisher == Publisher.NES0X && code >= 76L
-
-    fun compatible(item: IslandConfiguration): IslandConfiguration = if (extended) item else item - extendedFields
+    fun compatible(item: IslandConfiguration): IslandConfiguration = item - extendedFields
 
     fun description(context: Context): String {
         val name = when (publisher) {
             Publisher.ORIGINAL -> context.getString(R.string.essentials_original)
-            Publisher.NES0X -> "Essentials · Nes0x"
             Publisher.UNKNOWN -> context.getString(R.string.essentials_unknown_publisher)
             Publisher.ABSENT -> return context.getString(R.string.essentials_not_found)
         }
-        val support = context.getString(if (extended) R.string.essentials_extended_supported else R.string.essentials_extended_unsupported)
-        return "$name $version\n$support"
+        return "$name $version"
     }
 
     companion object {
         fun identify(packageName: String, fingerprint: String?, version: String, code: Long): EssentialsHost {
             val publisher = when (if (packageName == ESSENTIALS) fingerprint else null) {
-                "730588a4e15b3726179abf13851e1bf984d6e0d3b9641e307abd286f7487436d" -> Publisher.NES0X
                 "85aa83a986206e5ba82d2f765c27cb1d14eb754b2150476fa4282aa15a0a1cea" -> Publisher.ORIGINAL
                 else -> Publisher.UNKNOWN
             }
@@ -50,5 +49,26 @@ internal data class EssentialsHost(val publisher: Publisher, val version: String
     }
 }
 
-internal fun BuilderRules.forExport(host: EssentialsHost, portable: Boolean): BuilderRules =
-    if (mode == "item" && !portable && !host.extended) excluding(extendedFields) else this
+/** Export only upstream capabilities. A legacy draft stays intact until the user saves it. */
+internal fun BuilderRules.forExport(): BuilderRules {
+    if (mode == CardKind.ITEM.wire) return excluding(extendedFields)
+    if (mode != CardCommand.MODE) return this
+    val original = payload()
+    if (original[CardCommand.FIELD] != CardCommand.BATCH.wire) return this
+    val entries = original["entries"] ?: return this
+    val filtered = runCatching {
+        val array = ConfigurationJson.array(entries)
+        var changed = false
+        for (index in 0 until array.length()) {
+            val item = array.getJSONObject(index)
+            extendedFields.forEach { field ->
+                if (item.has(field)) {
+                    item.remove(field)
+                    changed = true
+                }
+            }
+        }
+        array.toString().takeIf { changed }
+    }.getOrNull() ?: return this
+    return BuilderRules(mode, original + ("entries" to filtered))
+}

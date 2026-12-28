@@ -1,0 +1,8 @@
+<resources>
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - Show</string>
+    <string name="profile_remove">%1$s - Remove</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">Save element</string>
+</resources>

@@ -16,15 +16,15 @@ if [[ -n "${JAVA_HOME:-}" ]]; then
     [[ "$home_version" =~ ^javac[[:space:]]21([.]|$) ]] || fail "JAVA_HOME must point to JDK 21."
 fi
 
-bash scripts/verify.sh --prepare-sdk
-# Derive the compile platform from the checked-out project, not a stale environment.
+bash scripts/verify.sh --check-kit
+# Derive the compile platform from the app and sibling Island Kit sources.
 platforms=$(python3 - <<'PY'
 import re
 from pathlib import Path
 import os
-sdk = Path(os.environ.get("ESSENTIALS_DIR", "../essentials"))
+kit = Path(os.environ.get("ISLAND_KIT_DIR", "../nesland-island-kit"))
 platforms = set()
-for file in (Path("app/build.gradle.kts"), sdk / "island-sdk/build.gradle.kts", sdk / "island-sdk-compose/build.gradle.kts"):
+for file in (Path("app/build.gradle.kts"), kit / "island-sdk/build.gradle.kts", kit / "island-sdk-compose/build.gradle.kts", kit / "island-cards-core/build.gradle.kts"):
     text = file.read_text()
     major = re.search(r"^\s*compileSdk\s*=\s*(\d+)\s*$", text, re.M)
     minor = re.search(r"^\s*compileSdkMinor\s*=\s*(\d+)\s*$", text, re.M)
@@ -53,14 +53,8 @@ if (("${#packages[@]}" > 0)); then
         sdkmanager=$(command -v sdkmanager) || fail "Install Android command-line tools."
     fi
     # Do not silently accept SDK licenses on behalf of the owner.
-    cli_home="$HOME"
-    if [[ ! -w "$cli_home" ]]; then
-        cli_home="$ANDROID_HOME/.cli-home"
-        mkdir -p "$cli_home"
-    fi
-    HOME="$cli_home" "$sdkmanager" --sdk_root="$ANDROID_HOME" --install "${packages[@]}"
+    "$sdkmanager" --sdk_root="$ANDROID_HOME" --install "${packages[@]}"
 fi
 [[ -f gradle/wrapper/gradle-wrapper.jar ]] || fail "Gradle wrapper JAR missing; restore it using the repository's documented CI procedure."
 printf 'JDK: %s\nSDK: %s\nGradle cache: %s\n' "$java_version" "$ANDROID_HOME" "${GRADLE_USER_HOME:-$HOME/.gradle}"
-# Warm the dependency caches with real test and debug build tasks.
-bash scripts/verify.sh full "$@"
+printf 'Setup complete. Run phase-end verification only after the whole phase is implemented.\n'

@@ -38,7 +38,6 @@ jobs:
       contents: read
     outputs:
       android: ${{ steps.paths.outputs.android }}
-      compatibility: ${{ steps.paths.outputs.compatibility }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: github.event_name == 'pull_request'
@@ -63,20 +62,11 @@ jobs:
     permissions:
       contents: read
 
-  compatibility:
-    needs: [pr-scope, security]
-    if: github.event_name == 'pull_request' && needs.pr-scope.outputs.compatibility == 'true'
-    uses: ./.github/workflows/compatibility.yml
-    with:
-      tasker_wrapper_validated: true
-      pinned_sdk_ci_required: ${{ needs.pr-scope.outputs.android == 'true' }}
-    permissions:
-      contents: read
 
   pr-ci-gate:
     name: PR CI gate
-    if: always() && !cancelled() && github.event_name == 'pull_request'
-    needs: [pr-scope, documentation, security, compatibility, plan, release, debug, emulator]
+    if: always() && !cancelled() && github.repository == 'Nes0x/TaskerIslandIntegration' && github.event_name == 'pull_request'
+    needs: [pr-scope, documentation, security, plan, release, debug, emulator]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
@@ -91,10 +81,7 @@ jobs:
           jobs = json.loads(os.environ["JOBS"])
           scope = jobs["pr-scope"]["outputs"]
           required = {"pr-scope", "documentation", "security"}
-          for output, names in {
-              "android": {"plan", "release", "debug", "emulator"},
-              "compatibility": {"compatibility"},
-          }.items():
+          for output, names in {"android": {"plan", "release", "debug", "emulator"}}.items():
               value = scope.get(output)
               if value not in {"true", "false"}:
                   raise SystemExit(f"Missing CI scope: {output}")
@@ -182,25 +169,35 @@ jobs:
           mkdir -p ../dist
           python3 scripts/release_notes.py --mode "$MODE" --output ../dist/release-notes.md >> "$GITHUB_STEP_SUMMARY"
 
-      - &read-sdk-pin
-        name: Read pinned Essentials SDK revision
-        id: sdk-pin
+      - &read-kit-pin
+        name: Read pinned Island Kit revision
+        id: kit-pin
         working-directory: project
-        run: echo "revision=$(python3 scripts/sdk_revision.py)" >> "$GITHUB_OUTPUT"
+        run: echo "revision=$(python3 scripts/island_kit_revision.py)" >> "$GITHUB_OUTPUT"
 
-      - &checkout-sdk
-        name: Check out Essentials SDK
+      - &checkout-kit
+        name: Check out Island Kit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: Nes0x/essentials
-          ref: ${{ steps.sdk-pin.outputs.revision }}
-          path: essentials
+          repository: Nes0x/nesland-island-kit
+          # Read-only deploy key while Kit is private; public checkout works without it.
+          ssh-key: ${{ secrets.ISLAND_KIT_DEPLOY_KEY }}
+          ref: ${{ steps.kit-pin.outputs.revision }}
+          path: nesland-island-kit
           persist-credentials: false
 
-      - &verify-sdk
-        name: Verify pinned SDK toolchain
+      - &verify-kit
+        name: Verify pinned Island Kit checkout
         working-directory: project
-        run: python3 scripts/sync_essentials.py
+        env:
+          ISLAND_KIT_DIR: ../nesland-island-kit
+          ISLAND_KIT_REQUIRE_PIN: "1"
+        run: |
+          python3 scripts/sync_island_kit.py
+          python3 scripts/check_project.py
+          python3 ../nesland-island-kit/scripts/check_locales.py .
+          python3 ../nesland-island-kit/scripts/generate_translation_catalog.py .
+          git diff --exit-code -- app/src/main/assets app/src/main/res/raw
 
       - &java
         name: Set up Java 21
@@ -240,7 +237,7 @@ jobs:
         working-directory: project
         env:
           VERSION_CODE: ${{ needs.plan.outputs.code }}
-        run: python3 scripts/ci_gradle.py bash ./gradlew --no-daemon --build-cache -PessentialsDir=../essentials :app:assembleRelease
+        run: python3 scripts/ci_gradle.py bash ./gradlew --no-daemon --build-cache :app:assembleRelease
 
       - name: Identify the built source tree
         if: >-
@@ -282,7 +279,7 @@ jobs:
           set -euo pipefail
           mkdir -p source-bundle
           git -C project archive --format=zip --prefix=TaskerIslandIntegration/ HEAD > source-bundle/TaskerIslandIntegration-source.zip
-          git -C essentials archive --format=zip --prefix=essentials/ HEAD > source-bundle/Essentials-source.zip
+          git -C nesland-island-kit archive --format=zip --prefix=nesland-island-kit/ HEAD > source-bundle/nesland-island-kit-source.zip
           version=$(python3 -c 'import tomllib; print(tomllib.load(open("project/gradle/libs.versions.toml", "rb"))["versions"]["taskerPlugin"])')
           path="com/joaomgcd/taskerpluginlibrary/$version"
           for file in "taskerpluginlibrary-$version-sources.jar" "taskerpluginlibrary-$version.pom"; do
@@ -291,7 +288,13 @@ jobs:
             fi
           done
           unzip -tq "source-bundle/taskerpluginlibrary-$version-sources.jar"
-          (cd project && python3 scripts/ci_gradle.py bash ./gradlew --no-daemon -PessentialsDir=../essentials :app:dependencies --configuration releaseRuntimeClasspath) > source-bundle/runtime-dependencies.txt
+          # The published source JAR omits the matching build files, wrapper and resources.
+          dependency_source="project/docs/third-party/TaskerPluginLibrary-$version-corresponding-source.zip"
+          test "$version" = '0.4.10'
+          printf '%s  %s\n' '9648e3c4d952b70520751c3107c229434b08f6fba32f7fd784f928cb71b1a4bb' "$dependency_source" | sha256sum -c -
+          unzip -tq "$dependency_source"
+          cp "$dependency_source" source-bundle/
+          (cd project && python3 scripts/ci_gradle.py bash ./gradlew --no-daemon :app:dependencies --configuration releaseRuntimeClasspath) > source-bundle/runtime-dependencies.txt
           cp project/LICENSE project/app/src/main/assets/licenses/{THIRD_PARTY_NOTICES.md,GPL-3.0.txt,APACHE-2.0.txt} source-bundle/
           (cd source-bundle && zip -q ../dist/source.zip *)
           unzip -tq dist/source.zip
@@ -322,9 +325,9 @@ jobs:
         with:
           path: project
           persist-credentials: false
-      - *read-sdk-pin
-      - *checkout-sdk
-      - *verify-sdk
+      - *read-kit-pin
+      - *checkout-kit
+      - *verify-kit
 
       - *java
       - *gradle
@@ -335,17 +338,18 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/robolectric-maven/org/robolectric
-          key: robolectric-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project/gradle/libs.versions.toml', 'project/app/build.gradle.kts', 'project/app/src/test/**') }}
+          key: robolectric-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project/gradle/libs.versions.toml', 'project/app/build.gradle.kts', 'project/app/src/test/**', 'nesland-island-kit/gradle/libs.versions.toml', 'nesland-island-kit/**/*.gradle.kts', 'nesland-island-kit/**/src/test/**') }}
           restore-keys: |
             robolectric-v1-${{ runner.os }}-${{ runner.arch }}-
 
-      - name: Run unit tests and build Debug for emulator checks
+      - name: Run Island Kit and app unit tests and Debug builds
         working-directory: project
         env:
           JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2 -Dmaven.repo.local=${{ runner.temp }}/robolectric-maven
         shell: bash
         run: |
-          python3 scripts/ci_gradle.py bash ./gradlew --no-daemon --build-cache -PessentialsDir=../essentials :app:testDebugUnitTest :app:assembleDebug
+          python3 scripts/ci_gradle.py bash ./gradlew --no-daemon --build-cache -p ../nesland-island-kit testDebugUnitTest assembleDebug
+          python3 scripts/ci_gradle.py bash ./gradlew --no-daemon --build-cache :app:testDebugUnitTest :app:assembleDebug :app:assemblePerformance
 
       - name: Save Robolectric Android runtime cache
         # Internal PR caches are isolated by GitHub to the pull request merge ref.
@@ -365,7 +369,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android-unit-test-reports
-          path: project/app/build/test-results/testDebugUnitTest/*.xml
+          path: |
+            project/app/build/test-results/testDebugUnitTest/*.xml
+            nesland-island-kit/**/build/test-results/testDebugUnitTest/*.xml
           retention-days: 7
           if-no-files-found: warn
 
@@ -380,9 +386,9 @@ jobs:
       - name: Build the previous app when the SDK pin matches
         if: github.event_name == 'pull_request'
         run: |
-          if cmp -s baseline/config/essentials-sdk.toml project/config/essentials-sdk.toml; then
+          if cmp -s baseline/config/island-kit.toml project/config/island-kit.toml; then
             python3 project/scripts/ci_gradle.py \
-              bash project/gradlew -p baseline --no-daemon --build-cache -PessentialsDir=../essentials :app:assembleDebug
+              bash project/gradlew -p baseline --no-daemon --build-cache :app:assembleDebug
             cp baseline/app/build/outputs/apk/debug/app-debug.apk project/app/build/outputs/apk/debug/baseline.apk
           fi
 
@@ -403,6 +409,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Read reviewed Island Kit revision
+        id: emulator-kit-pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          revision=$(python3 scripts/island_kit_revision.py)
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Nes0x/nesland-island-kit
+          ref: ${{ steps.emulator-kit-pin.outputs.revision }}
+          path: .island-kit
+          persist-credentials: false
+      - name: Verify the shared library checkout
+        shell: bash
+        run: |
+          ISLAND_KIT_DIR="$GITHUB_WORKSPACE/.island-kit" ISLAND_KIT_REQUIRE_PIN=1 python3 scripts/sync_island_kit.py
+          echo "ISLAND_KIT_DIR=$GITHUB_WORKSPACE/.island-kit" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: android-emulator-apk
@@ -443,6 +467,7 @@ jobs:
     if: >-
       !cancelled() && github.repository == 'Nes0x/TaskerIslandIntegration' &&
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      contains(fromJSON('["draft","prerelease","stable"]'), inputs.release_mode) &&
       needs.plan.result == 'success' && needs.release.result == 'success' &&
       (needs.emulator.result == 'success' ||
        (needs.plan.outputs.artifact != '' && needs.emulator.result == 'skipped'))

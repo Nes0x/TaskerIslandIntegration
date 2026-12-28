@@ -19,23 +19,7 @@ assert_screen() {
 }
 # Match the English UI on the default CI emulator, including the empty list.
 screen_label() {
-    python3 - "$(dirname "${BASH_SOURCE[0]}")/../app/src/main/res/values" "$1" <<'PY'
-import sys
-from pathlib import Path
-import xml.etree.ElementTree as ET
-from xml.sax.saxutils import quoteattr
-
-name = sys.argv[2]
-file = "whats_new_strings.xml" if name.startswith("whats_new_") else "strings.xml"
-resources = ET.parse(Path(sys.argv[1]) / file)
-if name == "saved_items_count":
-    label = resources.findtext("./plurals[@name='saved_items_count']/item[@quantity='one']").replace("%1$d", "1")
-else:
-    label = resources.findtext(f"./string[@name='{name}']")
-if not label:
-    sys.exit(f"Missing {name}")
-print("text=" + quoteattr(label.replace(r"\'", "'")))
-PY
+    python3 "$(dirname "${BASH_SOURCE[0]}")/emulator_ui_label.py" "$1"
 }
 empty_items_label=$(screen_label main_saved_items_empty)
 one_item_label=$(screen_label saved_items_count)
@@ -85,20 +69,25 @@ unset token
 adb shell am start -W -n "$pkg/.MainActivity"
 assert_screen "$empty_items_label"
 
-for pair in com.twofortyfouram.locale.intent.action.EDIT_SETTING:3 \
-            net.dinglisch.android.tasker.ACTION_EDIT_EVENT:1 \
-            com.twofortyfouram.locale.intent.action.EDIT_CONDITION:4; do
-    editors=$(adb shell cmd package query-activities --components -a "${pair%:*}" -p "$pkg")
-    echo "$editors"
-    [[ $(grep -c '/.*Edit' <<<"$editors") == "${pair#*:}" ]]
-    if [[ "${pair%:*}" == com.twofortyfouram.locale.intent.action.EDIT_SETTING ]]; then
-        grep -Fx "$pkg/.EditIslandAction" <<<"$editors"
-        grep -Fx "$pkg/.EditIslandQuery" <<<"$editors"
-        grep -Fx "$pkg/.EditJson" <<<"$editors"
+assert_editors() {
+    local action=$1
+    shift
+    local found expected editor
+    found=$(adb shell cmd package query-activities --components -a "$action" -p "$pkg" | tr -d '\r' | grep -F "$pkg/.Edit" | sort)
+    expected=$(for editor in "$@"; do printf '%s/.Edit%s\n' "$pkg" "$editor"; done | sort)
+    if [[ "$found" != "$expected" ]]; then
+        printf 'Unexpected editors for %s\nExpected:\n%s\nFound:\n%s\n' "$action" "$expected" "$found" >&2
+        return 1
     fi
-done
-start_editor IslandAction com.twofortyfouram.locale.intent.action.EDIT_SETTING 'Next: options'
-start_editor IslandQuery com.twofortyfouram.locale.intent.action.EDIT_SETTING 'What would you like to check?'
+    printf '%s\n' "$found"
+}
+assert_editors com.twofortyfouram.locale.intent.action.EDIT_SETTING IslandAction IslandQuery Json
+assert_editors net.dinglisch.android.tasker.ACTION_EDIT_EVENT AnyEvent
+assert_editors com.twofortyfouram.locale.intent.action.EDIT_CONDITION InstalledState ConnectedState ActiveState
+# The retired ForkState remains explicitly addressable by old profiles, but is no longer discoverable.
+start_editor ForkState com.twofortyfouram.locale.intent.action.EDIT_CONDITION "$(screen_label plugin_forkstate)"
+start_editor IslandAction com.twofortyfouram.locale.intent.action.EDIT_SETTING "$(screen_label builder_next)"
+start_editor IslandQuery com.twofortyfouram.locale.intent.action.EDIT_SETTING "$(screen_label plugin_query_prompt)"
 start_editor AnyEvent net.dinglisch.android.tasker.ACTION_EDIT_EVENT "$event_label"
 assert_screen "$variables_label"
 start_editor ActiveState com.twofortyfouram.locale.intent.action.EDIT_CONDITION '%ti_active'

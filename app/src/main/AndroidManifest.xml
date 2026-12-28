@@ -10,12 +10,15 @@
 
     <queries>
         <package android:name="net.dinglisch.android.taskerm" />
+        <package android:name="com.arlosoft.macrodroid" />
+        <package android:name="com.llamalab.automate" />
         <package android:name="com.sameerasw.essentials" />
     </queries>
 
     <application
         android:allowBackup="false"
-        android:localeConfig="@xml/locales_config"
+        android:name="pl.nes0x.taskerislandintegration.app.TaskerIslandIntegrationApp"
+        android:localeConfig="@xml/island_kit_locales_config"
         android:label="@string/app_name"
         android:icon="@drawable/ic_tasker_island"
         android:theme="@android:style/Theme.Material.NoActionBar">
@@ -115,12 +118,7 @@
             </intent-filter>
         </activity>
 
-        <activity android:name="pl.nes0x.taskerislandintergration.EditForkState" android:exported="true" android:icon="@drawable/ic_plugin_fork" android:label="@string/plugin_forkstate">
-            <intent-filter>
-                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_CONDITION" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
+        <activity android:name="pl.nes0x.taskerislandintergration.EditForkState" android:exported="true" android:icon="@drawable/ic_plugin_fork" android:label="@string/plugin_forkstate" />
 
         <activity android:name="pl.nes0x.taskerislandintergration.EditActiveState" android:exported="true" android:icon="@drawable/ic_plugin_active" android:label="@string/plugin_activestate">
             <intent-filter>

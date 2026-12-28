@@ -1,28 +1,17 @@
 <resources>
+    <string name="update_channel_name">App updates</string>
     <string name="app_name">Tasker Island Integration</string>
     <string name="island_label">@string/app_name</string>
-    <string name="island_description">Displays content from Tasker on the island.</string>
-    <string name="builder_json_dialog_title">JSON</string>
+    <string name="island_description">Show content from Tasker, MacroDroid or Automate on the Island.</string>
     <string name="builder_json_field_label">JSON / json:</string>
     <string name="builder_send_intent_button">Copy for Send Intent</string>
-    <string name="tasker_setup_action_label">Action</string>
-    <string name="tasker_setup_package_label">Package</string>
-    <string name="tasker_setup_class_label">Class</string>
-    <string name="tasker_setup_target_label">Target</string>
-    <string name="tasker_setup_broadcast_receiver">Broadcast Receiver</string>
-    <string name="page_previous">Previous</string>
-    <string name="page_next">Next</string>
-    <string name="theme_system">System</string>
-    <string name="theme_light">Light</string>
-    <string name="theme_dark">Dark</string>
-    <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">Version %1$s available</string>
     <string name="update_notification_text">See what changed and get the update on GitHub.</string>
     <string name="essentials_original">Original Essentials</string>
-    <string name="essentials_unknown_publisher">This Essentials signature is not recognized. Check where you installed it from before you grant access.</string>
-    <string name="essentials_not_found">Essentials is not installed. Install it to show items on the island.</string>
-    <string name="essentials_extended_supported">You can set how long the panel stays open and what happens when you swipe it away.</string>
-    <string name="essentials_extended_unsupported">Panel timers and swipe actions require Essentials by Nes0x (22.1-beta.3 or later).</string>
+    <string name="essentials_unknown_publisher">Unrecognized Essentials signature. Check where the app came from before granting access.</string>
+    <string name="essentials_not_found">Install Essentials to show elements on the Island.</string>
+    <string name="essentials_extended_supported">Essentials controls display time and swipe gestures.</string>
+    <string name="essentials_extended_unsupported">Essentials no longer supports this option. Choose another one.</string>
     <string name="host_connected">Connected to Essentials.</string>
     <string name="host_disconnected">Disconnected from Essentials.</string>
     <string name="host_access_revoked">Access revoked: %1$s</string>
@@ -35,36 +24,19 @@
     <string name="updates_current">You are up to date.</string>
     <string name="updates_checking">Checking…</string>
     <string name="updates_check">Check for updates</string>
+    <string name="updates_settings_unavailable">Could not open notification settings.</string>
     <string name="updates_no_browser">Could not open the release page.</string>
     <string name="updates_download">Open release %1$s on GitHub</string>
-    <string name="plugin_event_support">The task runs when the item sends this event. Some events need a newer version of Essentials.</string>
-    <string name="plugin_optional_filters">Fill in a field to limit which events match. Leave it blank to match any value.</string>
-    <string name="plugin_kind">Item type</string>
-    <string name="plugin_all">All</string>
-    <string name="plugin_key">Item ID</string>
-    <string name="plugin_identifier">Button or switch ID</string>
-    <string name="plugin_open_builder">Open builder</string>
-    <string name="plugin_task_variables">Task variables</string>
-    <string name="plugin_save">Save in Tasker</string>
-    <string name="plugin_event_type">Event</string>
-    <string name="plugin_event_open_description">Essentials requested that the item open. The view may not be visible yet.</string>
-    <string name="plugin_event_view_description">This event can repeat when you reopen the view. Closing the view does not remove the item.</string>
-    <string name="plugin_event_dismiss_description">The view was closed with a gesture. The item may still be saved.</string>
-    <string name="plugin_event_timeout_description">The timer ended for this view. The item may still be saved.</string>
-    <string name="plugin_event_expire_description">The saved item expired and was removed.</string>
-    <string name="plugin_event_any_description">Runs this task for every event that matches the filters.</string>
-    <string name="plugin_query_prompt">What would you like to check?</string>
-    <string name="plugin_choose_query">Choose what to check</string>
-    <string name="plugin_active_entry_description">An item is active if it is still saved and has not expired. It does not have to be visible.</string>
+    <string name="plugin_event_support">The selected Island event starts your task. Available events depend on Essentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials no longer sends this event.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
     <string name="main_tab_island">Island</string>
-    <string name="main_tab_builder">Builder</string>
     <string name="main_tab_settings">Settings</string>
-    <string name="main_back_to_island">Back to island</string>
-    <string name="main_essentials_connected">Essentials connected</string>
+    <string name="main_essentials_connected">Connected to Essentials</string>
     <string name="main_connect_essentials">Connect to Essentials</string>
-    <string name="main_saved_items_empty">Items appear here when you send them from the builder or Tasker.</string>
+    <string name="main_saved_items_empty">Elements appear here when you send them from the builder or Tasker.</string>
     <string name="main_remove">Remove</string>
-    <string name="main_remove_all_items">Remove all items</string>
+    <string name="main_remove_all_items">Remove all elements</string>
     <string name="main_appearance">Appearance</string>
     <string name="main_appearance_summary">App theme and colors</string>
     <string name="main_host">Essentials connection</string>
@@ -72,404 +44,70 @@
     <string name="main_api">Access and integration</string>
     <string name="main_api_summary">App opening and command permissions</string>
     <string name="main_diagnostics">Diagnostics</string>
-    <string name="main_diagnostics_summary">Send a test or see recent events</string>
+    <string name="main_diagnostics_summary">Send a test or check recent events</string>
     <string name="main_updates">Updates</string>
     <string name="main_updates_summary">Version and notifications</string>
     <string name="main_about">About</string>
     <string name="main_about_summary">Licenses and source</string>
     <string name="main_back_to_settings">Back to settings</string>
-    <string name="color_custom">Custom color</string>
-    <string name="color_hue">Hue</string>
-    <string name="color_saturation">Saturation</string>
-    <string name="color_brightness">Brightness</string>
-    <string name="color_opacity">Opacity</string>
-    <string name="color_fine_adjust">Fine adjustments</string>
-    <string name="color_hex">HEX color</string>
-    <string name="color_apply">Use color</string>
-    <string name="color_use_variable">Use variable</string>
-    <string name="variable_shape_name" formatted="false">%shape</string>
-    <string name="variable_choices">Enter a variable name such as %1$s. Before this action, set it in Tasker to one of these values.\n%2$s</string>
-    <string name="variable_list_hint">You can enter a variable name such as %1$s. Set it in Tasker to a JSON array like this one.\n%2$s</string>
-    <string name="variable_text_hint" formatted="false">Enter a name such as %status and set it to text such as Ready in Tasker.</string>
-    <string name="variable_id_hint" formatted="false">Use the exact ID, e.g. enter %item_id here and set it to plan in Tasker.</string>
-    <string name="variable_progress_hint" formatted="false">Use a whole number from 0 to 100 without a percent sign. For example, %BATT gives the battery level.</string>
-    <string name="variable_priority_hint" formatted="false">Essentials uses whole numbers from 11 to 100. For example, set %priority to 30.</string>
-    <string name="variable_height_hint" formatted="false">Use a whole number without the dp suffix. For example, set %height to 120.</string>
-    <string name="variable_seconds_hint" formatted="false">Use whole seconds. For example, set %seconds to 60 for one minute.</string>
-    <string name="variable_peek_hint" formatted="false">Set a variable such as %duration to 0 or a whole number from 1000 to 8000, e.g. 2000 for 2 seconds.</string>
-    <string name="variable_decimal_hint" formatted="false">Use milliseconds and a decimal point. For example, set %pulse to 500.5.</string>
-    <string name="variable_emoji_hint" formatted="false">For example, enter %symbol here and set it to 🔋 in Tasker.</string>
-    <string name="variable_json_hint" formatted="false">In JSON, put variable names in quotes. For example, use {\"text\":\"%BATT\"} to show the battery level.</string>
-    <string name="color_tasker_variable">Tasker variable</string>
-    <string name="color_tasker_variable_hint" formatted="false">Enter a variable such as %card_color. When Tasker runs the task, the variable needs a color code such as #1E88E5.</string>
-    <string name="palette_custom">Custom</string>
     <string name="palette_custom_contrast">The app adjusts the chosen color to keep text readable.</string>
     <string name="appearance_palette">Color scheme</string>
-    <string name="palette_forest">Forest</string>
-    <string name="palette_ocean">Ocean</string>
-    <string name="palette_lavender">Lavender</string>
-    <string name="palette_rose">Rose</string>
-    <string name="palette_graphite">Graphite</string>
-    <string name="palette_system">System colors</string>
-    <string name="choose_form_color_for">Choose color for %1$s</string>
-    <string name="form_color_default">Default</string>
-    <string name="form_color_host">Essentials background</string>
-    <string name="form_color_transparent">Transparent</string>
     <string name="main_app_theme">App theme</string>
     <string name="main_api_token">API token</string>
-    <string name="main_api_token_description">The Tasker plugin adds the token for you. For Send Intent, paste it yourself. If you change it, save your actions again.</string>
+    <string name="main_api_token_description">The plugin adds the token automatically. Paste it manually in Send Intent. After changing it, save your actions again.</string>
     <string name="main_generate_token">Generate a new token</string>
     <string name="main_allow_unauthenticated">Allow commands without a token</string>
-    <string name="main_unauthenticated_warning">When enabled, any app can send commands and read event data. Other apps can fake TAPPED events even when this is off.</string>
-    <string name="main_allow_open_app">Let the island open this app</string>
-    <string name="main_open_app_note">When off, a gesture set to open the app sends an event to Tasker instead.</string>
+    <string name="main_unauthenticated_warning">Any app will be able to send commands and read event data. Other apps can send fake TAPPED events even with this option off.</string>
+    <string name="main_allow_open_app">Let the Island open this app</string>
+    <string name="main_open_app_note">When this is off, the gesture sends an event to Tasker without opening the app.</string>
     <string name="main_manual_json_test">Test with JSON</string>
     <string name="main_paste_configuration">Paste JSON</string>
     <string name="main_configuration_error">Configuration error: %1$s</string>
     <string name="main_event_log">Recent events</string>
-    <string name="main_no_events">No events.</string>
+    <string name="main_no_events">No events yet.</string>
     <string name="main_gpl_notice">No warranty. You may redistribute and modify this program under GPLv3.</string>
     <string name="main_no_active_connection">Not connected to Essentials.</string>
     <string name="main_connected_schema">Connected to Essentials · SDK %1$s</string>
     <string name="main_host_supports_attachments">Audio attachments available.</string>
-    <string name="main_host_no_attachments">This version of Essentials does not report support for music-player panels.</string>
+    <string name="main_host_no_attachments">Audio attachments are unavailable in this version of Essentials.</string>
     <string name="main_revoke_access">Revoke access</string>
     <string name="main_revoke_title">Disconnect Essentials?</string>
-    <string name="main_revoke_body">Items from this add-on will disappear from the island. To bring them back, enable the add-on in Essentials and approve the connection again.</string>
-    <string name="main_cancel">Cancel</string>
-    <string name="builder_mode_item_description">A small item next to the camera, such as a battery level.</string>
-    <string name="builder_mode_brief_description">A card in Brief that can open a page with buttons.</string>
-    <string name="builder_mode_attach_description">A panel below the music player.</string>
-    <string name="builder_mode_option_description">A switch in Essentials that notifies Tasker when its state changes.</string>
-    <string name="builder_mode_action_description">Control the island, for example by expanding a pill or removing an item.</string>
-    <string name="builder_action_callback">Send event</string>
-    <string name="builder_action_collapse">Collapse</string>
-    <string name="builder_action_ignore">Ignore</string>
-    <string name="builder_action_default">Essentials behavior</string>
-    <string name="builder_action_expand">Expand</string>
-    <string name="builder_action_dismiss">Dismiss</string>
-    <string name="builder_action_remove">Remove item</string>
-    <string name="builder_action_peek">Show line</string>
-    <string name="builder_action_keep_alive">Keep the panel open longer</string>
-    <string name="builder_action_clear">Remove all</string>
-    <string name="builder_action_open_app">Open app</string>
-    <string name="builder_action_republish">Resend saved items</string>
-    <string name="builder_action_batch">Send items together</string>
-    <string name="builder_choice_default">Default</string>
-    <string name="builder_choice_yes">Yes</string>
-    <string name="builder_choice_no">No</string>
-    <string name="builder_choice_accent">Island accent</string>
-    <string name="builder_choice_warning">Alert color</string>
-    <string name="builder_choice_original_colors">Original icon color</string>
-    <string name="builder_choice_dynamic">Dynamic</string>
-    <string name="builder_choice_pinned">Pinned</string>
-    <string name="preview_audio_fallback">When no track title matches</string>
-    <string name="preview_audio_track">For the track “%1$s”</string>
-    <string name="warn_track_title_limit">Essentials uses only the first 120 characters of the track title.</string>
-    <string name="warn_cell_text_limit">Essentials shows up to 32 characters of text in each pill cell.</string>
-    <string name="warn_switch_title_limit">Essentials shows up to 48 characters of the switch label.</string>
-    <string name="invalid_button_action">Check the actions for button %1$d.</string>
+    <string name="main_revoke_body">This removes the add-on’s elements from the Island. To restore them, enable the add-on in Essentials and approve access again.</string>
+    <string name="warn_track_title_limit">Essentials checks the first 120 characters of the title.</string>
+    <string name="warn_cell_text_limit">Each pill field shows up to 32 characters.</string>
+    <string name="warn_switch_title_limit">Switch names can show up to 48 characters.</string>
     <string name="preview_approximate">Approximate preview</string>
     <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
     <plurals name="saved_items_count">
-        <item quantity="one">%1$d saved item</item>
-        <item quantity="other">%1$d saved items</item>
+        <item quantity="one">%1$d saved element</item>
+        <item quantity="other">%1$d saved elements</item>
     </plurals>
-    <string name="invalid_tasker_token">This action does not have access. Open it in Tasker and save it again.</string>
-    <string name="invalid_configuration">Invalid configuration</string>
-    <string name="send_invalid_json">SEND rejected: invalid JSON.</string>
-    <string name="send_rejected">SEND rejected: %1$s</string>
-    <string name="plugin_island_action">Island action</string>
-    <string name="plugin_island_query">Get information</string>
-    <string name="query_installed">Is Essentials installed?</string>
-    <string name="query_connected">Connection to Essentials</string>
-    <string name="query_version">Essentials version</string>
-    <string name="query_fork">Is the Nes0x version installed?</string>
-    <string name="query_active">Is an item active?</string>
-    <string name="query_items">List active items</string>
-    <string name="plugin_json">Custom JSON</string>
-    <string name="plugin_anyevent">Island event</string>
-    <string name="event_any">Any event</string>
-    <string name="event_tap">Tap</string>
-    <string name="event_card_tap">Brief card tapped</string>
-    <string name="event_long">Long press</string>
-    <string name="event_background_tap">View background tapped</string>
-    <string name="event_open">Open request from Essentials</string>
-    <string name="event_button">Button pressed</string>
-    <string name="event_input">Text submitted</string>
-    <string name="event_page">Page changed</string>
-    <string name="event_switch">Switch changed</string>
-    <string name="event_shown">View appeared</string>
-    <string name="event_hidden">View disappeared</string>
-    <string name="event_dismiss">Dismissed by gesture</string>
-    <string name="event_timeout">View timed out</string>
-    <string name="event_expire">Item expired</string>
-    <string name="plugin_installedstate">Essentials installed</string>
-    <string name="plugin_connectedstate">Essentials connected</string>
-    <string name="plugin_forkstate">Essentials by Nes0x installed</string>
-    <string name="plugin_activestate">Item active</string>
-    <string name="variable_kind_description">Type of island item: item, brief, attach or option</string>
-    <string name="variable_key_description">Item ID</string>
-    <string name="variable_gesture_description">Name of the action or gesture that triggered the event</string>
-    <string name="variable_id_description">Button or switch identifier</string>
+    <string name="invalid_tasker_token">Reopen this action in your automation app and save it again.</string>
+    <string name="invalid_configuration">Check the action settings and save again.</string>
+    <string name="send_invalid_json">Command rejected. Check the JSON format.</string>
+    <string name="send_rejected">Command rejected: %1$s</string>
+    <string name="query_fork">Retired query</string>
+    <string name="plugin_forkstate">Retired state</string>
+    <string name="variable_kind_description">Island element type: item, brief, attach or option</string>
+    <string name="variable_key_description">Element ID</string>
+    <string name="variable_gesture_description">Action or gesture that triggered the event</string>
+    <string name="variable_id_description">Button or switch ID</string>
     <string name="variable_value_description">Button value, submitted text, page number or switch state</string>
-    <string name="variable_data_description">Custom data attached to the island item</string>
+    <string name="variable_data_description">Extra data from the element</string>
     <string name="variable_installed_description">Whether Essentials is installed</string>
     <string name="variable_connected_description">Whether the app is connected to Essentials</string>
     <string name="variable_version_description">Version of Essentials</string>
-    <string name="variable_fork_description">Whether the installed Essentials version is the Nes0x fork</string>
-    <string name="variable_active_description">Whether the specified item is saved and has not expired</string>
-    <string name="variable_items_description">IDs of items that are still saved and have not expired</string>
-    <string name="inline_send_the_gesture_name_item_t_9d03939c" formatted="false">Tell Tasker what happened, such as a tap. It also gets the item type, ID and any extra data.</string>
-    <string name="inline_collapse_the_island_for_an_i_d6cfb1d8" formatted="false">Collapse the panel or Brief page without removing the item.</string>
-    <string name="inline_skip_this_action_used_alone_058a1980" formatted="false">Do not run an action. On its own, Skip does not use the default Essentials action.</string>
-    <string name="inline_use_essentials_defaults_expa_6a138d1f" formatted="false">Use Essentials defaults. Expand a pill with a view or open a Brief card.</string>
-    <string name="inline_expand_this_item_use_expand_0a2f0b45" formatted="false">Expand this item. Use expand:key for a different item. From a pill, expand:brief alone opens the Brief overview.</string>
-    <string name="inline_close_the_current_item_or_br_828f0d7e" formatted="false">Close the current item or Brief page without deleting it.</string>
-    <string name="inline_remove_this_item_and_update_e865d2d1" formatted="false">Remove this item and update Essentials.</string>
-    <string name="inline_show_the_current_line_essent_50486bbd" formatted="false">Show the line briefly. Wait 10 seconds before trying again.</string>
-    <string name="inline_delay_automatic_collapse_6f664029" formatted="false">Keep the current panel open a little longer.</string>
-    <string name="inline_remove_all_saved_items_cards_88e2a0cf" formatted="false">Remove all saved items, cards, attachments and options.</string>
-    <string name="inline_open_tasker_island_integrati_345243e6" formatted="false">Open Tasker Island Integration if allowed in Settings. Otherwise send an event.</string>
-    <string name="inline_pill_4b10a36b" formatted="false">Pill</string>
-    <string name="inline_brief_card_ad60bbee" formatted="false">Brief card</string>
-    <string name="inline_audio_attachment_49344fe4" formatted="false">Audio attachment</string>
-    <string name="inline_switch_b512e941" formatted="false">Switch</string>
-    <string name="inline_command_58bbd39f" formatted="false">Command</string>
-    <string name="inline_action_e2921b20" formatted="false">Action</string>
-    <string name="inline_choose_what_to_do_with_islan_fecaac00" formatted="false">Choose what to do with island items, such as expanding a pill or removing a card.</string>
-    <string name="inline_item_type_e03a0a34" formatted="false">Item type</string>
-    <string name="inline_choose_the_type_of_item_to_c_a379e1b8" formatted="false">Choose the type of item to control. For Remove all, leave blank to include every type.</string>
-    <string name="inline_identifier_94d2ff5f" formatted="false">Item ID</string>
-    <string name="inline_enter_the_identifier_of_the_e9be7e54" formatted="false">Enter the ID of the item you want to control.</string>
-    <string name="inline_items_to_send_8aa196fd" formatted="false">Items to send</string>
-    <string name="inline_add_1_23_items_to_save_and_p_e0c18166" formatted="false">Add 1 to 23 items to save and send together.</string>
-    <string name="inline_line_duration_ms_ab1c9a18" formatted="false">Line duration (ms)</string>
-    <string name="inline_1000_8000_ms_1_8_seconds_ent_2b831722" formatted="false">Enter 1000 to 8000 ms (1 to 8 seconds). Leave blank for 5 seconds or enter 0 to use the Essentials setting.</string>
-    <string name="inline_access_token_8c39b13c" formatted="false">Access token</string>
-    <string name="inline_required_for_api_intents_unl_48225a87" formatted="false">Send Intent needs a token unless you allow commands without one.</string>
-    <string name="inline_general_4847f71b" formatted="false">General</string>
-    <string name="inline_give_the_item_an_id_such_as_c006808f" formatted="false">Give the item a name, such as battery. Reuse it to update the same item.</string>
-    <string name="inline_extra_data_for_tasker_123b51b4" formatted="false">Extra data for Tasker</string>
-    <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">Enter text to pass along with the event. In the Tasker plugin, read it from %ti_data.</string>
-    <string name="inline_updates_and_expiry_4c74f8c2" formatted="false">Automatic removal</string>
-    <string name="builder_update_item">Updating an item</string>
-    <string name="builder_pill_position_priority">Position and order</string>
-    <string name="builder_brief_page">Brief card page</string>
-    <string name="builder_view_pages">View pages</string>
-    <string name="builder_view_input">Text input</string>
-    <string name="builder_view_events">View events</string>
-    <string name="inline_remove_after_s_529b2163" formatted="false">Remove after (s)</string>
-    <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">Enter 0 to turn off automatic removal. Leaving this blank keeps the current timer only if you update supplied fields. Leaving it blank when replacing the item clears the previous timer.</string>
-    <string name="inline_update_supplied_fields_only_a1da7613" formatted="false">Update only the fields you fill in</string>
-    <string name="inline_enable_to_change_only_the_su_bf9e0dce" formatted="false">Turn this on to keep the other settings. Turn it off to replace the whole item.</string>
-    <string name="inline_emoji_icon_85c7ffb2">Icon</string>
-    <string name="inline_emoji_displayed_on_the_pill_0d54ba4f" formatted="false">Choose an icon for the pill. If you leave both the icon and text blank, the pill shows a dot.</string>
-    <string name="inline_custom_icon_base64_9c5da66f" formatted="false">Custom icon</string>
-    <string name="inline_paste_a_base64_encoded_png_t_82e09814" formatted="false">Paste a Base64-encoded PNG to replace the pill emoji.</string>
-    <string name="inline_pill_text_90f6dd87" formatted="false">Pill text</string>
-    <string name="inline_short_information_next_to_th_e7c1793d" formatted="false">Text by the camera, such as 85% or the Tasker variable %BATT. An icon takes one of the two spots in the pill.</string>
-    <string name="inline_second_text_d894398a" formatted="false">Second text</string>
-    <string name="inline_additional_pill_text_up_to_3_a2f9b007" formatted="false">Additional pill text. Available when the icon and first text do not already fill both cells.</string>
-    <string name="inline_default_icon_tint_ae20abe1" formatted="false">Default icon color for line and custom layout</string>
-    <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">Applies to the line icon and icons in a custom pill layout when they have no color of their own. The standard pill icon has its own setting.</string>
-    <string name="inline_first_text_tint_3709e10c" formatted="false">First text tint</string>
-    <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">For compatible Essentials versions. The current version uses its theme\'s text color, so this setting may not affect appearance.</string>
-    <string name="inline_second_text_tint_a463a002" formatted="false">Second text tint</string>
-    <string name="inline_pill_icon_tint_30bdc967" formatted="false">Pill icon tint</string>
-    <string name="inline_set_the_pill_icon_tint_indep_ecbb8961" formatted="false">Material icons use the Island accent by default. Emoji and pasted images keep their original colors.</string>
-    <string name="inline_first_text_only_when_alone_1b92ca7b" formatted="false">First text only when alone</string>
-    <string name="inline_show_the_first_text_only_whe_27c2d82b" formatted="false">Show the first text only when this item is displayed alone on the island.</string>
-    <string name="inline_second_text_only_when_alone_7e7a4923" formatted="false">Second text only when alone</string>
-    <string name="inline_show_the_second_text_only_wh_c2d8656b" formatted="false">Show the second text only when this item is displayed alone on the island.</string>
-    <string name="inline_icon_only_when_alone_e2c02312" formatted="false">Icon only when alone</string>
-    <string name="inline_show_the_icon_only_when_this_20c56881" formatted="false">Show the icon only when this item is displayed alone on the island.</string>
-    <string name="inline_show_pill_809940d5" formatted="false">Show pill</string>
-    <string name="inline_turn_off_to_keep_this_item_o_5e45c902" formatted="false">Hide the pill by the camera. You can still ask Essentials to show its line or open its panel.</string>
-    <string name="inline_placement_33536f11" formatted="false">Placement</string>
-    <string name="inline_pinned_positioned_closer_to_e3302980" formatted="false">Pinned: positioned closer to the camera. Dynamic: Essentials chooses placement based on other items and available space.</string>
-    <string name="inline_priority_b6bcf758" formatted="false">Priority</string>
-    <string name="inline_determines_which_items_take_85049037" formatted="false">Essentials uses values from 11 to 100. Lower numbers come first. The default is 30. Your order in Essentials takes priority.</string>
-    <string name="inline_override_priority_87440d88" formatted="false">Override priority</string>
-    <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">Enter a priority from 11 to 100 to override your order in Essentials. Lower numbers come first.</string>
-    <string name="inline_allow_swipe_dismissal_777a228b" formatted="false">Close by swiping</string>
-    <string name="inline_allow_swiping_away_the_expan_b3eab170" formatted="false">Swipe to close the panel. The item stays saved unless you also set a Remove item action.</string>
-    <string name="inline_custom_pill_layout_417b4a21" formatted="false">Custom pill layout</string>
-    <string name="inline_custom_pill_cells_fb2ed2ab" formatted="false">Pill contents</string>
-    <string name="inline_create_one_or_two_cells_each_1c541ee6" formatted="false">Add one or two fields with text, an icon, or both. This replaces the regular pill text and icon.</string>
-    <string name="inline_line_and_actions_after_sendi_9e9c5b1f" formatted="false">Line settings</string>
-    <string name="inline_show_line_475147c5" formatted="false">Allow line</string>
-    <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">The line is a brief, wider preview next to the camera. Allowing it does not open it automatically.</string>
-    <string name="inline_line_icon_tint_f7744260" formatted="false">Line icon tint</string>
-    <string name="inline_change_the_icon_tint_in_the_fa6812a9" formatted="false">Change the icon tint in the wider bar. Without an override, the default icon tint is used.</string>
-    <string name="inline_line_emoji_abc35213">Line icon</string>
-    <string name="inline_separate_emoji_on_the_line_l_a67b1df6" formatted="false">Leave blank to use the pill icon.</string>
-    <string name="inline_base64_line_icon_186da059" formatted="false">Custom line icon</string>
-    <string name="inline_a_custom_base64_png_replaces_18e0b20c" formatted="false">A custom Base64 PNG replaces the line emoji. Without it, the line emoji or pill icon is used.</string>
-    <string name="inline_line_start_34fe97da" formatted="false">Text on the left</string>
-    <string name="inline_text_on_the_left_of_the_line_11b98c47" formatted="false">Text on the left of the line. Leave blank to use the pill text.</string>
-    <string name="inline_line_end_1df16211" formatted="false">Text on the right</string>
-    <string name="inline_extra_information_on_the_rig_77f09187" formatted="false">Extra information on the right of the line.</string>
-    <string name="inline_peek_after_sending_e2133952" formatted="false">Show line after sending</string>
-    <string name="inline_request_a_brief_line_display_b5f31c09" formatted="false">Ask Essentials to show the line briefly after sending. Wait 10 seconds between attempts. If the panel opens after sending, it takes priority.</string>
-    <string name="inline_expand_after_sending_d5e1ef95" formatted="false">Expand after sending</string>
-    <string name="inline_request_the_expanded_view_im_502fbc82" formatted="false">Ask Essentials to open the panel after sending. Turn on Expanded view first, and wait 30 seconds between attempts.</string>
-    <string name="inline_card_title_a29b34d2" formatted="false">Card title</string>
-    <string name="inline_up_to_32_characters_in_the_c_e6ff7677" formatted="false">Title shown in the card row.</string>
-    <string name="inline_subtitle_34dc44cc" formatted="false">Subtitle</string>
-    <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Extra text on the card. Its position depends on the card shape.</string>
-    <string name="inline_card_shape_sdk">Card shape</string>
-    <string name="inline_card_shape_help_sdk">Choose a shape for this card in Brief. Use a different ID for each card. Choosing a shape in Essentials → Island → Brief → Sections → Edit applies it to all cards from this add-on.</string>
-    <string name="inline_draw_card_content">Custom card content</string>
-    <string name="inline_draw_card_content_help">Show a custom title, description, image or progress bar on the card, even when its page is off. Essentials must support card shapes.</string>
+    <string name="variable_fork_description">This retired query always returns false.</string>
+    <string name="variable_active_description">Whether the element is saved and has not expired</string>
+    <string name="variable_items_description">IDs of saved elements that have not expired</string>
     <string name="inline_provider_card_preview_sdk">Custom card preview</string>
-    <string name="inline_card_tap_action_sdk">Instead of opening the card page</string>
-    <string name="inline_card_tap_action_help_sdk">On versions of Essentials that support card shapes, tapping the card runs this action instead of opening the page. Choose “Send event” to notify Tasker and close Brief.</string>
-    <string name="inline_brief_row_appearance_97c7870d" formatted="false">Brief card appearance</string>
-    <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">Emoji on the left of the card, such as 📅.</string>
-    <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">Paste a Base64-encoded PNG to replace the emoji on the left of the card.</string>
-    <string name="inline_right_side_text_f1472daa" formatted="false">Right-side text</string>
-    <string name="inline_right_text_up_to_16_characte_3c36940f" formatted="false">Text shown on the right of the card.</string>
-    <string name="inline_right_side_emoji_icon_5a0b52f8">Right icon</string>
-    <string name="inline_right_icon_9b3054f4" formatted="false">Right icon.</string>
-    <string name="inline_custom_right_icon_base64_e9569114" formatted="false">Custom right icon</string>
-    <string name="inline_base64_right_icon_fcae7c82" formatted="false">Base64 right icon.</string>
-    <string name="inline_left_icon_tint_bc70d84d" formatted="false">Left icon tint</string>
-    <string name="inline_change_the_tint_of_the_card_34e30201" formatted="false">Change the tint of the card\'s left icon. Text still follows the Essentials theme.</string>
-    <string name="inline_right_icon_tint_2d0540cc" formatted="false">Right icon tint</string>
-    <string name="inline_right_icon_tint_text_uses_es_b2fd29b7" formatted="false">Right icon tint. Text uses Essentials colors.</string>
-    <string name="inline_fallback_title_a5040ebe" formatted="false">Fallback title</string>
-    <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">Used when the card title is blank.</string>
-    <string name="inline_brief_tap_and_page_e1639034" formatted="false">Opening the Brief card</string>
-    <string name="inline_enable_card_page_f5236807" formatted="false">Open a page when tapped</string>
-    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">Add a page with space for buttons, input and more details. Turning the page off keeps the card visible.</string>
-    <string name="inline_on_card_tap_20bf2d80" formatted="false">When the card page opens</string>
-    <string name="inline_choose_what_happens_after_th_fd3d32e2" formatted="false">Choose whether to notify Tasker when the page opens. To use buttons or enter text, keep the page open.</string>
-    <string name="inline_use_card_header_6f6bc2ae" formatted="false">Use card header</string>
-    <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">Use the card title or subtitle when a page has no title or description.</string>
-    <string name="inline_initial_page_height_6063e6cf" formatted="false">Starting page height</string>
-    <string name="inline_80_640_dp_essentials_adjusts_5f63a9e2" formatted="false">Enter 80–640 dp. The page starts at 240 dp with custom content or 96 dp without it. Essentials may resize it after opening.</string>
-    <string name="inline_attachment_below_player_aa9133c0" formatted="false">Attachment below player</string>
-    <string name="inline_track_title_710fdcc4" formatted="false">Track title</string>
-    <string name="inline_enter_the_track_title_this_p_d37e1ca3" formatted="false">Enter the full track title. Essentials ignores case and spaces at the ends. Leave it blank to show this panel when no attachment matches.</string>
-    <string name="inline_glow_period_ms_961be7f2" formatted="false">Time between pulses (ms)</string>
-    <string name="inline_glow_cycle_duration_250_2000_7bb0c50e" formatted="false">Enter 250–2000 ms. Shorter intervals make the glow pulse faster.</string>
-    <string name="inline_glow_beat_offset_ms_5158d448" formatted="false">Pulse offset (ms)</string>
-    <string name="inline_shift_the_timing_of_the_puls_4043ddc9" formatted="false">Shifts when the glow pulses. Set a pulse period first. Essentials also needs to know the current position in the track.</string>
-    <string name="inline_moving_lights_4ef8d08f" formatted="false">Moving lights</string>
-    <string name="inline_turn_off_to_keep_the_glow_st_6a1b5c50" formatted="false">Turn off the moving spots of light. The glow can still pulse to the beat.</string>
-    <string name="inline_option_16dc3084">Quiet mode switch</string>
-    <string name="inline_switch_label_9130c3fb" formatted="false">Switch label</string>
-    <string name="inline_switch_label_up_to_48_charac_b2559b2e" formatted="false">Text shown beside the switch.</string>
-    <string name="inline_fallback_title_6b7d6ad9" formatted="false">Fallback title</string>
-    <string name="inline_shown_when_the_switch_label_816bd54d" formatted="false">Shown when the switch label is missing. If both fields are blank, the identifier is used.</string>
-    <string name="inline_initial_state_bcc18ca8" formatted="false">Initial state</string>
-    <string name="inline_choose_whether_the_switch_st_6bcf316e" formatted="false">Choose whether the switch starts on. Changes send an event to Tasker.</string>
-    <string name="inline_item_view_b3582fa1" formatted="false">Item view</string>
-    <string name="inline_expanded_view_ef24362a" formatted="false">Expanded view</string>
-    <string name="inline_enable_a_larger_panel_that_c_707d4205" formatted="false">Enable a larger panel that can open on a pill tap or command. Add text, images, progress and buttons.</string>
-    <string name="inline_expansion_timer_23431f0c" formatted="false">How long the panel stays open</string>
-    <string name="inline_expanded_duration_s_ad7ba371" formatted="false">Expanded view timer (s)</string>
-    <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">Enter 1–86400 seconds. Leave blank to use the Essentials timer or enter 0 to turn it off. When time runs out, the panel closes unless you choose another action.</string>
-    <string name="inline_on_timeout_3ffa7150" formatted="false">When the timer ends</string>
-    <string name="inline_choose_what_happens_when_the_e363762b" formatted="false">Choose what happens when time runs out. If you do not pick an action, the panel collapses.</string>
-    <string name="inline_view_content_13abc8d5" formatted="false">View content</string>
-    <string name="inline_large_emoji_icon_7f0e846f">Header icon</string>
-    <string name="inline_large_emoji_at_the_top_e4bcfc94" formatted="false">Icon above the panel content.</string>
-    <string name="inline_view_title_d7efa07f" formatted="false">View title</string>
-    <string name="inline_bold_heading_in_the_larger_p_4b9d2e8b" formatted="false">Text at the top of the panel.</string>
-    <string name="inline_view_description_91892d02" formatted="false">View description</string>
-    <string name="inline_main_panel_content_enter_a_l_f82f7981" formatted="false">Enter a description or use a Tasker variable, such as the current temperature.</string>
-    <string name="inline_view_image_base64_abfd3d55" formatted="false">Panel image</string>
-    <string name="inline_base64_image_up_to_180_dp_hi_32e1fdce" formatted="false">Image for the expanded view. Choose a file, use a web link or set a Tasker variable to Base64 image data.</string>
-    <string name="inline_progress_118079a6" formatted="false">Progress (%)</string>
-    <string name="inline_progress_bar_value_from_0_to_7621c58a" formatted="false">Progress bar value from 0 to 100, e.g. battery level or task progress.</string>
-    <string name="inline_progress_label_a36c45bf" formatted="false">Progress label</string>
-    <string name="inline_label_above_the_bar_requires_4c476414" formatted="false">This label appears above the bar on pages that show progress.</string>
-    <string name="inline_information_rows_4ab5aef4" formatted="false">Information rows</string>
-    <string name="inline_add_label_value_pairs_e_g_te_cb3c65b2" formatted="false">Add a label and a value, for example Temperature: 21°C.</string>
-    <string name="inline_content_pages_53b5dc3e" formatted="false">Content pages</string>
-    <string name="inline_add_up_to_eight_pages_naviga_21b619ee" formatted="false">Add up to eight pages navigated with buttons. Each can have its own title, text, image, progress, emoji and rows.</string>
-    <string name="inline_on_page_change_7379ea04" formatted="false">On page change</string>
-    <string name="inline_choose_an_action_after_navig_43ecda10" formatted="false">The Tasker plugin receives the new page number in %ti_value, starting at 1. Choose “Send event” to also send it in %value via TAPPED.</string>
-    <string name="inline_text_input_hint_a53d35df" formatted="false">Text input hint</string>
-    <string name="inline_enter_e_g_add_a_note_to_add_efe524e6" formatted="false">Enter a hint, such as Add a note, to show a text field. The Tasker plugin receives the submitted text in %ti_value.</string>
-    <string name="inline_text_input_button_label_84b9995c" formatted="false">Text input button label</string>
-    <string name="inline_input_button_label_defaults_9395f8b7" formatted="false">Leave blank to use “OK”. The button and the Done key both submit the text.</string>
-    <string name="inline_clear_after_sending_8c515041" formatted="false">Clear after sending</string>
-    <string name="inline_the_input_is_cleared_after_s_072ed98b" formatted="false">Choose whether to clear the text after submission.</string>
-    <string name="inline_buttons_b1d42693" formatted="false">Buttons</string>
-    <string name="inline_view_buttons_1f4ed7db" formatted="false">View buttons</string>
-    <string name="inline_buttons_per_row_ac89fb42" formatted="false">Buttons per row</string>
-    <string name="inline_defaults_to_2_on_brief_pages_2e7d66f2" formatted="false">Choose the maximum number of buttons per row. The default is two on Brief pages and four on other panels.</string>
-    <string name="inline_appearance_and_size_aecf0745" formatted="false">Appearance and size</string>
-    <string name="inline_height_dp_84464c55" formatted="false">Height (dp)</string>
-    <string name="inline_initial_view_height_80_640_d_b38c6afc" formatted="false">Initial view height: 80–640 dp, or 40–240 dp for audio attachments. A separate Brief page height takes precedence.</string>
-    <string name="inline_view_background_color_ede0b3f6" formatted="false">View background color</string>
-    <string name="inline_enter_a_color_such_as_101820_f4aa76c7" formatted="false">Pick a color or enter a code such as #101820. Essentials background uses the island colors.</string>
-    <string name="inline_view_text_color_13568e9e" formatted="false">View text color</string>
-    <string name="inline_enter_a_text_color_e_g_fffff_7c2d3001" formatted="false">Leave blank for automatic contrast with the background. To set your own color, choose one or enter a code such as #FFFFFF.</string>
-    <string name="inline_accent_color_6860f97f" formatted="false">Accent color</string>
-    <string name="inline_item_progress_and_button_col_deee680d" formatted="false">Item, progress and button color, e.g. #FF5722.</string>
-    <string name="inline_gestures_fb680a14" formatted="false">Island gestures</string>
-    <string name="inline_tap_1b5e4516" formatted="false">Tap the pill</string>
-    <string name="inline_choose_what_happens_on_tap_b_220c63d0" formatted="false">Choose what happens when you tap the pill. This does not change what tapping the line does.</string>
-    <string name="inline_long_press_ce20c8c4" formatted="false">Long press</string>
-    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">Choose what happens when you hold the item. On the pill, a long-press action set in Essentials takes priority.</string>
-    <string name="inline_background_tap_00675d1c" formatted="false">Background tap</string>
-    <string name="inline_action_on_tapping_the_expand_0ab620cc" formatted="false">Choose what happens when the expanded panel background is tapped.</string>
-    <string name="inline_on_open_f551468d" formatted="false">On open</string>
-    <string name="inline_action_when_essentials_deleg_5265c3e8" formatted="false">Choose what happens when Essentials requests that the item open. This is separate from the view appearing.</string>
-    <string name="inline_on_swipe_dismissal_6808316f" formatted="false">After swiping to close</string>
-    <string name="inline_choose_what_happens_after_th_024927e0" formatted="false">Choose what happens after the expanded view is swiped away. Without a remove action, the item stays saved and can return to the island.</string>
-    <string name="inline_on_shown_f06d50ae" formatted="false">When the panel opens</string>
-    <string name="inline_run_an_action_when_the_expan_9cde9b7d" formatted="false">Run an action when the expanded panel appears, e.g. notify Tasker to refresh data.</string>
-    <string name="inline_on_hidden_f8a79b7e" formatted="false">When the panel closes</string>
-    <string name="inline_run_an_action_when_the_expan_0c7310b3" formatted="false">Run an action when the expanded panel disappears. This does not mean the saved item was deleted.</string>
-    <string name="inline_on_expiry_60b5362b" formatted="false">After automatic removal</string>
-    <string name="inline_choose_an_action_when_the_it_e1f477a3" formatted="false">Choose what to do when the timer removes the item, such as notifying Tasker.</string>
-    <string name="inline_on_text_submission_6d936e18" formatted="false">On text submission</string>
-    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">The Tasker plugin always receives the submitted text in %ti_value. Choose “Send event” to also send it in %value via TAPPED.</string>
-    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Panel gestures and events</string>
-    <string name="inline_action_on_tapping_the_panel_811fb927" formatted="false">Choose what happens when the panel background is tapped.</string>
-    <string name="inline_run_an_action_when_the_panel_9e2026cf" formatted="false">Run an action when the panel loads. It may run again if Essentials recreates the view.</string>
-    <string name="inline_run_an_action_when_the_panel_a6dfb0b0" formatted="false">Run an action when the panel disappears. This does not mean the saved item was deleted.</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">View gestures and events</string>
     <string name="inline_option_expiry_5fe7e813" formatted="false">When the switch is removed</string>
-    <string name="inline_choose_an_action_when_the_sw_86b8114e" formatted="false">Choose an action when the switch is removed because its lifetime expired.</string>
-    <string name="inline_flashlight_70396801" formatted="false">Flashlight</string>
-    <string name="inline_remove_flashlight_6aa7b454" formatted="false">Remove the flashlight pill</string>
-    <string name="inline_battery_c7c51a33" formatted="false">Battery</string>
-<string name="inline_key_bateria_emoji_text_15_to_ca465857" formatted="false">{\"key\":\"bateria\",\"emoji\":\"🔋\",\"text\":\"15%\",\"tone\":\"alert\",\"line_start\":\"Battery\",\"line_end\":\"Connect charger\",\"peek\":\"true\",\"expire_s\":\"600\"}</string>
-<string name="inline_key_pizza_emoji_text_12_00_l_9277fa38" formatted="false">{\"key\":\"pizza\",\"emoji\":\"🍕\",\"text\":\"12:00\",\"line_start\":\"Pizza\",\"line_end\":\"12 min left\",\"exp_title\":\"Pizza in the oven\",\"exp_progress\":\"40\",\"exp_buttons\":\"More time=more;Done=done@collapse@remove\",\"data\":\"pizza-timer\",\"peek\":\"true\"}</string>
-<string name="inline_key_stream_emoji_exp_emoji_e_2d7cd996" formatted="false">{\"key\":\"stream\",\"emoji\":\"🎥\",\"exp_title\":\"Live stream\",\"exp_body\":\"The stream just started.\",\"exp_height\":\"140\",\"priority_override\":\"15\",\"expand\":\"true\",\"dismissible\":\"true\",\"expire_s\":\"3600\",\"exp_buttons\":\"Watch=youtube@remove;Later=later@collapse;Close=@remove\"}</string>
-    <string name="inline_note_04cdd747" formatted="false">Note</string>
-<string name="inline_key_notatka_emoji_text_note_df08918e" formatted="false">{\"key\":\"notatka\",\"emoji\":\"📝\",\"text\":\"Note\",\"exp_title\":\"Quick note\",\"exp_input\":\"Type here...\",\"exp_input_button\":\"Save\"}</string>
-    <string name="inline_brief_buttons_ecea4a88">Checklist buttons</string>
-<string name="inline_kind_brief_key_dzis_title_to_3306e037" formatted="false">{\"kind\":\"brief\",\"key\":\"dzis\",\"title\":\"Today\",\"subtitle\":\"3 tasks\",\"emoji\":\"📋\",\"exp_buttons\":\"Refresh=refresh;Done=done@collapse\",\"data\":\"lista-zadan\"}</string>
-    <string name="inline_brief_tap_and_collapse_4714b95d">Light control</string>
-<string name="inline_kind_brief_key_swiatlo_title_b1060427" formatted="false">{\"kind\":\"brief\",\"key\":\"swiatlo\",\"title\":\"Light\",\"subtitle\":\"Tap to toggle\",\"emoji\":\"💡\",\"brief_tap\":\"callback+collapse\",\"data\":\"toggle-light\"}</string>
-    <string name="inline_attachment_62ed0464">Track details</string>
-<string name="inline_kind_attach_key_tekst_match_0c572898" formatted="false">{\"kind\":\"attach\",\"key\":\"tekst\",\"match_title\":\"Track title\",\"exp_title\":\"Lyrics\",\"exp_height\":\"96\"}</string>
-    <string name="inline_brief_pages_1142ee3d">Daily plan</string>
-<string name="inline_kind_brief_key_plan_title_da_a6600a73" formatted="false">{\"kind\":\"brief\",\"key\":\"plan\",\"title\":\"Daily plan\",\"emoji\":\"📋\",\"exp_pages\":[{\"exp_title\":\"Morning\",\"exp_body\":\"Prepare tasks\"},{\"exp_title\":\"Afternoon\",\"exp_body\":\"Check progress\"}],\"on_page\":\"callback\"}</string>
-    <string name="inline_batch_pill_and_brief_d2d72390">Pill and card together</string>
-<string name="inline_action_batch_entries_key_sta_c182c240" formatted="false">{\"action\":\"batch\",\"entries\":[{\"key\":\"status\",\"text\":\"Done\"},{\"kind\":\"brief\",\"key\":\"plan\",\"title\":\"Daily plan\"}]}</string>
-<string name="inline_kind_option_key_ciche_title_06bca2c9" formatted="false">{\"kind\":\"option\",\"key\":\"ciche\",\"title\":\"Silent mode\",\"checked\":\"false\"}</string>
-    <string name="inline_basics_779f6fda" formatted="false">Basics</string>
-    <string name="inline_options_783f05fb" formatted="false">Options</string>
-    <string name="inline_export_b1c93ae4" formatted="false">Export</string>
-    <string name="inline_next_options_3f640b78" formatted="false">Next: options</string>
-    <string name="inline_next_export_040f0665" formatted="false">Next: export</string>
     <string name="inline_save_in_tasker_c1017bcf" formatted="false">Save in Tasker</string>
     <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Copy for Tasker</string>
     <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Copied. Paste it into the Extra field in Send Intent.</string>
     <string name="inline_json_copied_4e2e2521" formatted="false">JSON copied.</string>
-    <string name="inline_back_bd6aff21" formatted="false">Back</string>
-    <string name="inline_step_1_s_of_2_s_3_s_fcf6c614">Step %1$s of %2$s · %3$s</string>
-    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Export and testing skip the timer and swipe actions that require the Nes0x version of Essentials. Your draft keeps these settings.</string>
-    <string name="inline_unsupported_fields_8f387403" formatted="false">Unsupported fields</string>
-    <string name="inline_correct_json_03f12043" formatted="false">Correct JSON</string>
-    <string name="inline_skip_these_fields_46bfbaba" formatted="false">Skip these fields</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Export and test omit retired timer and swipe callbacks. Other settings remain in the draft.</string>
     <string name="inline_live_preview_approximate_bcee1a01" formatted="false">Preview (approximate)</string>
     <string name="inline_change_type_76b6f152" formatted="false">Change type?</string>
     <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">Unsaved changes will be lost.</string>
@@ -479,58 +117,16 @@
     <string name="inline_clear_the_form_a14da88f" formatted="false">Clear the form?</string>
     <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">This will discard the values entered in the builder.</string>
     <string name="inline_clear_7c4091b8" formatted="false">Clear</string>
-    <string name="inline_what_would_you_like_to_creat_0fafd524" formatted="false">What would you like to create?</string>
-    <string name="inline_fields_accept_tasker_variabl_9c6e5bab" formatted="false">Enter a variable name starting with %, such as %BATT for the battery level. For your own variables, use Variable Set in Tasker before the plugin action.</string>
-    <string name="inline_start_with_a_template_db97a523" formatted="false">Start with a template</string>
-    <string name="inline_more_ways_to_start_025aa8ea" formatted="false">More ways to start</string>
-    <string name="inline_library_7fbb546c" formatted="false">Library</string>
-    <string name="inline_import_json_8fd15d8a" formatted="false">Import JSON</string>
-    <string name="inline_clear_form_54b7be48" formatted="false">Clear form</string>
-    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Include Nes0x features</string>
-    <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">More actions after opening the card page</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Retired options</string>
     <string name="inline_view_preview_29c42fe5">When expanded</string>
     <string name="inline_warnings_1_s_ccf2942d">Warnings (%1$s)</string>
-    <string name="inline_events_sent_to_tasker_48afbac4" formatted="false">Events sent to Tasker</string>
-    <string name="inline_tasker_plugin_3f4a6469" formatted="false">Tasker plugin</string>
-    <string name="inline_configuration_details_6695a488" formatted="false">Configuration details</string>
-    <string name="inline_active_fields_681a355f" formatted="false">Fields included</string>
-    <string name="inline_show_json_ab3dcc66" formatted="false">Show JSON</string>
-    <string name="inline_copy_json_only_a917d7f1" formatted="false">Copy JSON only</string>
-    <string name="inline_set_up_tasker_df0571ea" formatted="false">Set up Tasker</string>
-    <string name="inline_add_system_send_intent_and_p_8a092722" formatted="false">In Tasker, choose System → Send Intent and paste the copied text into Extra.</string>
-    <string name="inline_templates_319428a4" formatted="false">Templates</string>
-    <string name="inline_close_573daf18" formatted="false">Close</string>
-    <string name="inline_move_up_7b00ca39" formatted="false">Move up</string>
-    <string name="inline_move_down_42344c33" formatted="false">Move down</string>
-    <string name="inline_label_39d86997" formatted="false">Label</string>
-    <string name="inline_value_c0a60e09" formatted="false">Value</string>
-    <string name="inline_text_3f7b586c" formatted="false">Text</string>
-    <string name="inline_actions_7c98da5b" formatted="false">Actions</string>
-    <string name="inline_remove_1eefacec" formatted="false">Remove</string>
-    <string name="inline_add_cell_b5128f5f" formatted="false">Add field</string>
-    <string name="inline_add_entry_34ffd82b" formatted="false">Add entry</string>
-    <string name="inline_add_page_7e5fe9d0" formatted="false">Add page</string>
-    <string name="inline_add_button_b49ead73" formatted="false">Add button</string>
-    <string name="inline_add_row_2a03a950" formatted="false">Add row</string>
-    <string name="inline_enter_button_labels_94db1118" formatted="false">Enter button labels</string>
-    <string name="inline_enter_row_labels_f4c628a6" formatted="false">Enter row labels</string>
-    <string name="inline_loaded_b73f304a" formatted="false">Loaded.</string>
-    <string name="inline_skipped_fields_5f56df1f" formatted="false">Skipped fields</string>
-    <string name="inline_invalid_json_1_s_af89acca">Invalid JSON: %1$s</string>
-    <string name="inline_option_id_option_key_value_t_2d0d3de5" formatted="false">option · %id = option key, %value = true/false</string>
-    <string name="inline_long_unavailable_if_essentia_003c8b1c" formatted="false">long · Tasker does not receive this event if Essentials handles the long press</string>
-    <string name="inline_tap_when_the_card_page_opens_cb44317a" formatted="false">tap · when the card page opens</string>
-    <string name="inline_input_value_entered_text_653cec3f" formatted="false">input: %value = entered text</string>
-    <string name="inline_empty_cbd61297" formatted="false">(empty)</string>
-    <string name="inline_page_value_page_number_5ecf6eb0" formatted="false">page · %value = page number</string>
     <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker supplies these values</string>
     <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">This action closes the page as soon as it opens.</string>
     <string name="inline_no_effect_a38d35e3" formatted="false">No effect</string>
     <string name="inline_review_action_order_58d95e93" formatted="false">Review action order</string>
-    <string name="inline_choose_an_action_02302009" formatted="false">Choose an action.</string>
-    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Add 1 to 23 valid items.</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Add 1 to 23 valid elements.</string>
     <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Leave the ID blank to use “default”.</string>
-    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Without an ID, the new item replaces the one with the ID “default”.</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Without an ID, the new element replaces the one with the ID “default”.</string>
     <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Enter progress from 0 to 100.</string>
     <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Enter a duration from 0 to 86400 seconds.</string>
     <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Enable the expanded view to set a timer.</string>
@@ -543,7 +139,7 @@
     <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: invalid color “%2$s”.</string>
     <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Add 1 to 8 pages with content.</string>
     <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Reduce the image size. The message limit is about 1 MB.</string>
-    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Swiping closes the view but keeps the item saved. Add Remove item to delete it.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Swiping closes the view but keeps the element saved.</string>
     <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Opening the app is off in Settings. The gesture will notify Tasker instead.</string>
     <string name="inline_file_too_large_dc04ba32" formatted="false">File too large</string>
     <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">Copied data does not include your token. Choose Import to apply pasted changes.</string>
@@ -552,7 +148,7 @@
     <string name="inline_open_file_18ec11d2" formatted="false">Open file</string>
     <string name="inline_save_file_14bfef85" formatted="false">Save file</string>
     <string name="inline_import_580ed47d" formatted="false">Import</string>
-    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Projects stay on this device. Saving does not send anything to the island or store the token.</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Projects stay on this device without the token. Saving does not send anything to the Island.</string>
     <string name="inline_project_name_4dfc9d1b" formatted="false">Project name</string>
     <string name="inline_save_as_new_b866dc44" formatted="false">Save as new</string>
     <string name="inline_update_42940a34" formatted="false">Update</string>
@@ -562,62 +158,15 @@
     <string name="inline_duplicate_ae837577" formatted="false">Duplicate</string>
     <string name="inline_confirm_deletion_e53754be" formatted="false">Confirm deletion</string>
     <string name="inline_delete_df25eeee" formatted="false">Delete</string>
-    <string name="inline_saved_island_entries_0316348b" formatted="false">Saved island items</string>
-    <string name="inline_check_field_1_s_7c59a4e9">Check field %1$s</string>
-    <string name="inline_field_too_long">Use no more than %1$d characters.</string>
-    <string name="inline_check_lists_1d93df50" formatted="false">Check the list values</string>
-    <string name="inline_payload_too_large_for_ipc_561879e4" formatted="false">Too much data to send. Reduce image sizes or split the group.</string>
-    <string name="inline_collapse_46838b30" formatted="false">Collapse</string>
-    <string name="inline_expand_a5bc43ba" formatted="false">Expand</string>
-    <string name="inline_expanded_aeea3495" formatted="false">Expanded</string>
-    <string name="inline_collapsed_3f545724" formatted="false">Collapsed</string>
-    <string name="inline_tasker_variable_69a258e5" formatted="false">Tasker variable</string>
-    <string name="inline_removes_the_specified_key_fr_ecf1a0b6" formatted="false">Deletes the item with this ID and type.</string>
-    <string name="inline_clears_the_selected_type_lea_16e29374" formatted="false">Removes items saved by this add-on. All types removes all of its items, not the rest of the Island.</string>
-    <string name="inline_republishes_saved_entries_an_bc97789e" formatted="false">Republishes saved entries and options.</string>
-    <string name="inline_saves_and_publishes_the_conf_739999be" formatted="false">Saves and sends all items together.</string>
-    <string name="inline_opens_tasker_island_integrat_75b91046" formatted="false">Asks Essentials to open Tasker Island Integration. Both apps must allow opening it from the Island.</string>
-    <string name="inline_uses_the_island_accent_color_55bde464" formatted="false">Island accent follows Essentials. When automatic colors are enabled, it can follow the album art.</string>
-    <string name="inline_uses_the_essentials_warning_bf001eab" formatted="false">Warning uses the alert color from Essentials.</string>
-    <string name="inline_keeps_the_original_icon_colo_50030151" formatted="false">Original colors leave the icon unchanged.</string>
-    <string name="inline_show_page_e4d3a604" formatted="false">Show page</string>
-    <string name="inline_send_and_show_7e8613c6" formatted="false">Send and show</string>
-    <string name="inline_send_and_collapse_b69d0e0d" formatted="false">Send and collapse</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">Saved Island elements</string>
     <string name="inline_custom_action_c1beb7c4" formatted="false">Custom action: </string>
-    <string name="inline_send_event_967dab18" formatted="false">Send event</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
     <string name="inline_ignore_6968b73c" formatted="false">Ignore</string>
     <string name="inline_hide_action_options_190deb30" formatted="false">Hide action options</string>
     <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">All actions and order</string>
-    <string name="inline_actions_in_execution_order_ebbdeaae" formatted="false">Actions in execution order</string>
-    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">Join actions with +. You can also enter %actions and set it to callback in Tasker to send an event.</string>
-    <string name="inline_buttons_up_to_4_05d1d25c" formatted="false">Buttons (up to 4)</string>
-    <string name="inline_add_buttons_to_the_view_each_15ca830d" formatted="false">The Tasker plugin receives a button event with %ti_id and %ti_value, even if the button has no extra action.</string>
-    <string name="inline_button_label_e19d60a5" formatted="false">Button label</string>
-    <string name="inline_identifier_id_6787905b" formatted="false">Button ID</string>
-    <string name="inline_value_value_optional_eb60c812" formatted="false">Value (optional)</string>
-    <string name="inline_remove_button_c6cfa41e" formatted="false">Remove button</string>
-    <string name="inline_label_and_value_rows_the_bui_0b06aaea" formatted="false">Label and value rows. The builder switches to JSON for labels or values containing ; or =.</string>
-    <string name="inline_remove_row_9ed817e8" formatted="false">Remove row</string>
-    <string name="inline_add_row_8184648e" formatted="false">Add row</string>
-    <string name="inline_too_many_input_fields_3ec04918" formatted="false">Too many fields to send.</string>
-    <string name="inline_payload_too_large_for_ipc_19cbeff0" formatted="false">Too much data to send. Reduce image sizes or split the group.</string>
-    <string name="inline_invalid_token_adc51146" formatted="false">Invalid token.</string>
-    <string name="inline_unsupported_fields_1_s_83004d87">Unsupported fields: %1$s</string>
-    <string name="inline_unknown_type_1_s_3e255b07">Unknown type: %1$s</string>
-    <string name="inline_pill_keys_cannot_start_with_73925d19" formatted="false">A pill ID cannot start with brief. or attach.</string>
-    <string name="inline_switch_keys_cannot_contain_53832a4b" formatted="false">A switch ID cannot contain =.</string>
-    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Provide 1 to 23 items in entries.</string>
-    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">A group saves items only. Send commands, such as opening a panel, separately.</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Provide 1 to 23 elements in entries.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">A group saves elements only. Send commands, such as opening a panel, separately.</string>
     <string name="inline_unknown_action_1_s_d764d85a">Unknown action: %1$s</string>
-    <string name="inline_timer_077434ef" formatted="false">Timer</string>
-    <string name="inline_stream_1a753dd5" formatted="false">Stream</string>
-<string name="preset_flashlight" formatted="false">{\"key\":\"latarka\",\"emoji\":\"🔦\",\"tap\":\"callback\",\"long_press\":\"ignore\",\"data\":\"latarka\",\"expire_s\":\"3600\"}</string>
-<string name="preset_remove_flashlight" formatted="false">{\"action\":\"remove\",\"key\":\"latarka\"}</string>
-    <string name="help_for">Help for %1$s</string>
-    <string name="more_for">More options for %1$s</string>
-    <string name="default_pill">Default (pill)</string>
-    <string name="keep_current">Keep current</string>
-    <string name="command_expand">Asks Essentials to open the pill’s expanded view. Wait 30 seconds before trying again.</string>
     <string name="manage_token">Show or change token</string>
     <string name="token_value">Token</string>
     <string name="save_token">Save token</string>
@@ -625,47 +174,32 @@
     <string name="token_warning">Saved Tasker actions and profiles will stop working until you save them again. Update the token in Send Intent too.</string>
     <string name="licenses">Licenses</string>
     <string name="signature_detail">Signing certificate fingerprint\n%1$s</string>
-    <string name="all_types">All item types</string>
-    <string name="send_token_note">Send Intent also needs the token from Settings → Access and integration.</string>
-    <string name="compatibility">Other versions of Essentials</string>
-    <string name="portable_explanation">Include timer and swipe actions in the export. They only work in compatible Nes0x versions.</string>
-    <string name="filters">Filters</string>
-    <string name="filter_conflict">A filter does not match this event. Clear it or choose another event.</string>
-    <string name="switch_id">Switch ID</string>
-    <string name="query_result">Result in %1$s</string>
-    <string name="query_default_key">Leave blank to check the item named “default”.</string>
-    <string name="cell_id">Cell ID</string>
-    <string name="no_matches">No matching items</string>
-    <string name="intent_events">Send Intent events</string>
-    <string name="tasker_data">Tasker data</string>
-    <string name="choose_command">What should happen?</string>
+    <string name="portable_explanation">These retired options are not available in new Essentials configurations.</string>
+    <string name="no_matches">No matching elements</string>
     <string name="unsupported_target">Choose another type. This command cannot be used with %1$s.</string>
-    <string name="edit_list_text">Edit as text</string>
-    <string name="json_or_variable">JSON or Tasker variable</string>
-    <string name="list_variable">%1$s from a variable</string>
-    <string name="variable_delivery_description">Whether the add-on could send the command to Essentials</string>
-    <string name="variable_feedback_description">What was saved, sent or skipped</string>
-    <string name="delivery_sent">Sent to Essentials. Essentials does not confirm whether it worked.</string>
-    <string name="delivery_offline">Not sent. There is no connection to Essentials.</string>
-    <string name="delivery_pending">Waiting to send the request.</string>
-    <string name="delivery_cancelled">Not sent. The item or connection changed. Try again.</string>
+    <string name="variable_delivery_description">Command status code</string>
+    <string name="variable_feedback_description">Command result and skipped changes</string>
+    <string name="delivery_sent">Sent to Essentials. Check the Island for the result.</string>
+    <string name="delivery_offline">Not sent. Essentials is disconnected.</string>
+    <string name="delivery_pending">Waiting to send.</string>
+    <string name="delivery_cancelled">Not sent. The connection or element changed. Try again.</string>
     <string name="delivery_failed">Could not confirm delivery. Check the connection to Essentials.</string>
-    <string name="delivery_blocked">Opening the app is disabled. Enable it in integration settings.</string>
-    <string name="delivery_wrong_type">This command does not apply to this type. Choose a pill.</string>
-    <string name="delivery_brief_inactive">This Brief page is not open. Open the card and try again.</string>
-    <string name="delivery_missing">No matching pill. Check the ID or save the pill first.</string>
+    <string name="delivery_blocked">Allow the app to open in integration settings.</string>
+    <string name="delivery_wrong_type">This command only works with pills.</string>
+    <string name="delivery_brief_inactive">Open this Brief card and try again.</string>
+    <string name="delivery_missing">Pill not found. Check the ID or save the pill first.</string>
     <string name="delivery_no_line">The line is off. In Options, turn on “Allow line”.</string>
-    <string name="delivery_no_view">This pill has no expanded view. Enable it in Options and add content.</string>
+    <string name="delivery_no_view">Enable the expanded view and add content to the pill.</string>
     <string name="delivery_saved">Saved in the app.</string>
-    <string name="delivery_no_match">There is no matching item to remove.</string>
-    <string name="delivery_removed">Removed from the app (%1$d).</string>
-    <string name="delivery_resync">The app will resend the current list when it connects.</string>
-    <string name="delivery_follow_up">Follow-up request</string>
-    <string name="delivery_no_audio">Skipped the panel below the player. Check whether your version of Essentials supports music-player panels.</string>
-    <string name="delivery_no_extensions">Custom timer or swipe actions were omitted. They require Essentials by Nes0x (22.1-beta.3 or later).</string>
-    <string name="connection_approval">Access has not been granted. In Essentials, go to Island → Island apps, enable Tasker Island Integration and approve access.</string>
-    <string name="connection_verify">The saved approval could not be verified. Check where Essentials came from. If you trust it, approve access again under Island apps.</string>
-    <string name="connection_disconnected">Access is approved, but the add-on is not connected. Check that the island is running and the add-on is enabled under Island apps.</string>
+    <string name="delivery_no_match">No matching element to remove.</string>
+    <string name="delivery_removed">Removed from the app · %1$d.</string>
+    <string name="delivery_resync">The list will update on reconnection.</string>
+    <string name="delivery_follow_up">Next request</string>
+    <string name="delivery_no_audio">Audio panel skipped. Check whether Essentials supports audio attachments.</string>
+    <string name="delivery_no_extensions">Retired timer or swipe actions were skipped. Other settings were kept.</string>
+    <string name="connection_approval">In Essentials, open Island → Island apps, turn on Tasker Island Integration and allow access.</string>
+    <string name="connection_verify">Could not verify access. Check where Essentials came from. If you trust it, allow access again under Island apps.</string>
+    <string name="connection_disconnected">Access granted. To reconnect, check that the Island and this add-on are on in Essentials.</string>
     <string name="essentials_github">Essentials on GitHub</string>
     <string name="settings_brief">Brief settings</string>
     <string name="settings_attach">Attachment settings</string>
@@ -676,97 +210,49 @@
     <string name="help_attach">Expand the player and allow audio attachments in the Island settings.</string>
     <string name="help_track">Play the selected track and expand the player.</string>
     <string name="help_pill">In Island apps, make sure this add-on is visible.</string>
-    <string name="help_missing">Can’t see the item?</string>
+    <string name="help_missing">Can’t see the element?</string>
     <string name="help_hidden">The pill is hidden. Enable “Show pill” in the builder and send again.</string>
     <string name="help_page">Enable the card page in Options to use buttons.</string>
-    <string name="help_unsupported">Essentials does not report attachment support. Check for an Essentials update.</string>
-    <string name="help_view">Does the panel open but stay blank? Check that Essentials allows custom views for this add-on.</string>
-    <string name="impact_batch">Save several items together. Matching IDs in the same type update existing items.</string>
-    <string name="impact_new">You’ll add an item.</string>
+    <string name="help_unsupported">Audio attachments are unavailable. Check for an Essentials update.</string>
+    <string name="help_view">If the panel is empty, check whether Essentials allows custom views for this add-on.</string>
+    <string name="impact_batch">Saves the group. Elements with the same type and ID will be updated.</string>
+    <string name="impact_new">You’ll add an element.</string>
     <string name="impact_merge">Only the fields you fill in will change.</string>
-    <string name="impact_replace">You’ll replace the saved item with this ID.</string>
+    <string name="impact_replace">You’ll replace the saved element with this ID.</string>
     <string name="impact_lost">To make room, the app will remove</string>
     <string name="impact_expand">After sending, the app will request expansion.</string>
     <string name="impact_peek">After sending, the app will request the line.</string>
-    <string name="impact_expiry">Removal in</string>
-    <string name="impact_remove">Entries to remove from the app and its list for Essentials - %1$d. Projects and Tasker profiles will be kept.</string>
-    <string name="impact_resend">The app will send its current list to Essentials.</string>
+    <string name="impact_expiry">The element will disappear after %1$s s.</string>
+    <string name="impact_remove">Elements to remove from the app and Essentials: %1$d. Projects and Tasker profiles will be kept.</string>
+    <string name="impact_resend">Sends the current list to Essentials.</string>
     <string name="impact_open">Ask Essentials to open Tasker Island Integration.</string>
-    <string name="impact_line">Request a brief look at the line. Wait 10 seconds between attempts.</string>
-    <string name="impact_view">Request the expanded view. Wait 30 seconds between attempts.</string>
+    <string name="impact_line">Asks to show the line. Wait 10 seconds between requests.</string>
+    <string name="impact_view">Asks to expand the view. Wait 30 seconds between requests.</string>
     <string name="review_check">Check the configuration</string>
     <string name="review_invalid">Not sent. Check the type, ID and field values.</string>
     <string name="review_details">Details</string>
-    <string name="review_failed">Could not finish. Check saved items before trying again.</string>
-    <string name="review_offline_remove">Items will be removed from the app. Essentials gets the updated list when it reconnects.</string>
-    <string name="review_offline">This saves the item in the app only. When Essentials reconnects, it gets the item list, but commands such as Expand do not run again.</string>
+    <string name="review_offline_remove">Elements will be removed from the app. Essentials gets the updated list when it reconnects.</string>
+    <string name="review_offline">Saved elements will reach Essentials when it reconnects. One-time commands such as Expand will not run again.</string>
     <string name="help_no_effect">Nothing happened?</string>
     <string name="help_open">Check the permission to open apps from Island in Essentials.</string>
     <string name="help_expand">Wait 30 seconds and check custom view access in Essentials.</string>
-    <string name="help_peek">No line? Turn on “Line peek” in Essentials. If it’s already on, close any open Island panel and wait 10 seconds before trying again. Also check that Essentials lets this add-on show a line.</string>
+    <string name="help_peek">Allow this add-on to show a line and turn on “Line peek” in Essentials. Close any open Island panel and wait 10 seconds before retrying.</string>
     <string name="review_save">Save in app</string>
     <string name="review_send">Send command</string>
-    <string name="warn_panel_only">The pill and line are off. If the expanded view is enabled, you can request it with a command.</string>
-    <string name="warn_both_hidden">Both pill and line are hidden. Enable at least one in Options.</string>
-    <string name="warn_hidden">The pill is hidden. Enable “Show pill” to see it by the camera.</string>
-    <string name="warn_expand_priority">Both options are on. Opening the panel takes priority over showing the line.</string>
+    <string name="warn_panel_only">The pill and line are off. Use a command to open the expanded view if available.</string>
+    <string name="warn_hidden">Turn on “Show pill” to see it by the camera.</string>
     <string name="after_send_choose_one">After sending, you can show the line or open the expanded view, not both.</string>
-    <string name="after_send_variable_conflict">If Tasker turns both options on, the add-on asks Essentials to expand the view, not show the line.</string>
-    <string name="warn_slots">The icon and first text fill both slots. Remove one to show the second text.</string>
-    <string name="warn_cells">Custom cells replace the standard pill text and icon. Remove the cells to restore them.</string>
-    <string name="warn_expanded">Expanded content will be skipped. Enable the expanded view to use it.</string>
-    <string name="warn_timer">The timer is off. Clear the duration or enter 1–86400 seconds to use this action.</string>
-    <string name="warn_swipe">Turn on Close by swiping to use this action.</string>
+    <string name="warn_swipe">This event is no longer available.</string>
     <string name="warn_long_press">A long press action set in Essentials takes priority.</string>
-    <string name="warn_tone">Essentials controls pill text color. It does not use text tints from the add-on.</string>
+    <string name="warn_tone">Essentials sets the pill text color.</string>
     <string name="warn_brief_card_tap_replaces_page">On supported versions of Essentials, the card runs its tap action instead of opening the page.</string>
     <string name="warn_brief_card_tap_unsupported">This version of Essentials doesn’t support custom tap actions on Brief cards.</string>
-    <string name="warn_page">The page is off. Turn it on to use page controls and actions.</string>
-    <string name="warn_emoji">The image replaces the emoji. Remove the image to use the emoji.</string>
-    <string name="warn_expire">Set a removal timer. Without it, this action will not run.</string>
-    <string name="warn_pages">Add at least two pages to use the page change action.</string>
-    <string name="warn_input">Enter a prompt to add a text field to the panel.</string>
+    <string name="warn_emoji">Remove the image to show the emoji.</string>
     <string name="review_test">Check before adding</string>
     <string name="review_json">Could not read the configuration. Check the JSON format.</string>
     <string name="warn_priority">Clear the priority override to use the regular priority.</string>
-    <string name="builder_shape_wide">Wide</string>
-    <string name="builder_shape_square">Square</string>
     <string name="builder_shape_empty_preview">Card title</string>
-    <string name="brief_shape_preview">Preview of the selected shape</string>
     <string name="brief_shape_unsupported">Your version of Essentials shows only wide cards and uses its own layout.</string>
-    <string name="template_group_phone">Island</string>
-    <string name="template_group_brief">Brief cards</string>
-    <string name="template_group_other">Other</string>
-    <string name="template_intro">Pick an example to fill in the form. Nothing is sent yet.</string>
-    <string name="template_live_battery">Phone battery</string>
-    <string name="template_live_battery_desc">Show the battery level when the task runs.</string>
-    <string name="template_charging_desc">Show a charging pill. Its Tasker profile adds it when you plug in the charger and removes it when you unplug.</string>
-    <string name="template_charging_json" formatted="false">{\"key\":\"charging_example\",\"emoji\":\"⚡\",\"text\":\"Charging\"}</string>
-    <string name="template_brief_battery">Square battery card</string>
-    <string name="template_brief_battery_desc">Show the battery in Brief. Pair with another square card.</string>
-    <string name="template_room_climate">Room temperature</string>
-    <string name="template_room_climate_desc">Show a temperature from your own sensor.</string>
-    <string name="template_next_bus">Next departure</string>
-    <string name="template_next_bus_desc">Show a line number and wait time from your timetable.</string>
-    <string name="template_laundry">Laundry is done</string>
-    <string name="template_laundry_desc">Show when the washer is done. Tap Done to remove it.</string>
-    <string name="template_flashlight_desc">Handle a tap in Tasker to toggle the torch.</string>
-    <string name="template_timer_desc">Example countdown. Refresh it from a Tasker timer to show real progress.</string>
-    <string name="template_low_battery_desc">Use this sample with a low-battery profile.</string>
-    <string name="template_buttons_desc">Send button events to tasks such as refreshing or clearing a list.</string>
-    <string name="template_pages_desc">Show separate morning and afternoon pages.</string>
-    <string name="template_light_desc">Handle the Brief page tap in Tasker to toggle a light.</string>
-    <string name="template_note_desc">Keep a short note available on the island.</string>
-    <string name="template_stream_desc">Show buttons when a stream starts. Connect them to a Tasker profile.</string>
-    <string name="template_music_desc">Show extra content for a matching track in the player.</string>
-    <string name="template_switch_desc">Handle a switch event in Tasker to change a setting.</string>
-    <string name="template_batch_desc">Send a pill and a card in one Tasker action.</string>
-    <string name="template_remove_desc">Remove the flashlight pill, not the Android torch.</string>
-    <string name="template_live_battery_json" formatted="false">{\"key\":\"battery_live\",\"emoji\":\"🔋\",\"text\":\"%BATT%\",\"line_start\":\"Phone battery\"}</string>
-    <string name="template_brief_battery_json" formatted="false">{\"kind\":\"brief\",\"key\":\"brief_battery\",\"title\":\"%BATT%\",\"subtitle\":\"Phone battery\",\"emoji\":\"🔋\",\"shape\":\"square\",\"page\":false}</string>
-    <string name="template_room_climate_json" formatted="false">{\"kind\":\"brief\",\"key\":\"room_climate\",\"title\":\"%room_temp °C\",\"subtitle\":\"Room temperature\",\"emoji\":\"🌡️\",\"shape\":\"square\",\"page\":false}</string>
-    <string name="template_next_bus_json" formatted="false">{\"kind\":\"brief\",\"key\":\"next_bus\",\"title\":\"%bus_line\",\"subtitle\":\"Next departure\",\"trailing_text\":\"%bus_minutes min\",\"emoji\":\"🚌\",\"shape\":\"wide\",\"page\":false}</string>
-    <string name="template_laundry_json" formatted="false">{\"kind\":\"brief\",\"key\":\"laundry_done\",\"title\":\"Laundry is done\",\"subtitle\":\"Ready to hang\",\"emoji\":\"🧺\",\"shape\":\"wide\",\"exp_buttons\":[{\"label\":\"Done\",\"id\":\"done\",\"actions\":\"remove\"}]}</string>
     <string name="review_audio_unavailable">To try this attachment, connect to a version of Essentials that supports audio attachments.</string>
     <string name="export_preview_tasker_values">Tasker fills in variables when the task runs. Set your own variables before the add-on action.</string>
     <string name="brief_shape_pair_hint">To mix square and wide cards, give each card a different ID and choose its shape here. A shape set for this add-on in Essentials overrides individual choices.</string>
@@ -777,28 +263,11 @@
     <string name="review_send_literal_warning">The test uses the variable names as written, not the sample values.</string>
     <string name="review_literal_unavailable">Tasker needs to fill in fields other than text before this test can run. Run the task in Tasker.</string>
     <string name="review_command_not_run">Tasker fills in variables when the task runs. This command won’t run in the preview.</string>
-    <string name="symbol_material">Material icons</string>
-    <string name="symbol_custom_value">Emoji or Tasker variable</string>
-    <string name="symbol_apply">Use</string>
-    <string name="symbol_clear">Remove icon</string>
-    <string name="export_preview_section">Preview</string>
     <string name="review_sent_short">Sent to Essentials</string>
     <string name="review_saved_offline">Saved in the app. Not sent.</string>
     <string name="review_audio_skipped">Essentials could not use this attachment</string>
-    <string name="review_extensions_short">Some options need a compatible version of Essentials.</string>
+    <string name="review_extensions_short">Retired options are omitted when exporting for Essentials.</string>
     <string name="review_follow_up_short">Preview or opening: %1$s</string>
-    <string name="symbol_selected_icon">Selected icon</string>
-    <string name="symbol_custom_tab">Custom</string>
-    <string name="symbol_search">Search icons</string>
-    <string name="symbol_search_hint">For example, battery or clock</string>
-    <string name="symbol_no_matches">No icons match that search.</string>
-    <string name="builder_content_section">Content</string>
-    <string name="builder_visibility_section">What to show</string>
-    <plurals name="symbol_result_count">
-        <item quantity="one">%1$d icon</item>
-        <item quantity="other">%1$d icons</item>
-    </plurals>
-    <string name="template_profiles">Tasker profiles</string>
     <string name="profile_offer_title">Save a Tasker profile too?</string>
     <string name="profile_offer_description">The template is ready. The profile includes a task and tells Tasker when to run it.</string>
     <string name="profile_offer_save">Save profile file</string>
@@ -806,13 +275,12 @@
     <string name="profile_intro">Choose a profile, save the file, then import it in Tasker.</string>
     <string name="profile_battery">Live battery level</string>
     <string name="profile_battery_desc">Updates the pill when the battery level changes.</string>
-    <string name="profile_charging">Charging indicator</string>
     <string name="profile_charging_desc">Appears when you plug in. Disappears when you unplug.</string>
     <string name="profile_help">How do I import a profile?</string>
     <string name="profile_import_step">Hold the Profiles tab in Tasker and choose Import. Do not import from the project bar.</string>
-    <string name="profile_setup_step">If you saved without a token, open each Island action in Tasker. Choose Export → Save in Tasker, then enable the profile.</string>
+    <string name="profile_setup_step">If you saved without a token, open each Island Action in Tasker. Choose Export → Save in Tasker, then enable the profile.</string>
     <string name="profile_open_tasker">Open Tasker</string>
-    <string name="profile_private_warning">“Only for me” includes your API token so the profile can run after import. Save it on this device, do not share it, and delete the file after importing.</string>
+    <string name="profile_private_warning">The private file contains your access token. Do not share it. Delete it after importing the profile.</string>
     <string name="profile_save_private">Only for me</string>
     <string name="profile_save_shareable">Save without token</string>
     <string name="profile_private_saved">Private file saved. In Tasker, hold Profiles and choose Import. Delete the file after importing.</string>
@@ -820,86 +288,36 @@
     <string name="profile_saved">File saved. In Tasker, hold Profiles and choose Import.</string>
     <string name="profile_save_failed">Could not save the profile file.</string>
     <string name="image_size_title">Image too large</string>
-    <string name="image_size_field_warning">This image is too large and will be skipped. Use a smaller image to keep it.</string>
     <string name="image_size_confirm">This image is too large for Tasker. Save the rest without it, or go back and use a smaller image.</string>
     <string name="image_size_save_without">Save without image</string>
     <string name="image_size_omitted">Image skipped because it was too large.</string>
-    <string name="image_size_variable_help" formatted="false">For images, use a variable such as %image containing Base64 data. Resize or compress the image before encoding it in Tasker.</string>
     <string name="tasker_size_title">Configuration too large</string>
     <string name="tasker_size_reduce">There is too much data to send to Tasker. Use smaller or fewer images and try again.</string>
-    <string name="line_hint_disabled">The line is off. Enable it before asking to show it after sending.</string>
-    <string name="builder_hint_tasker_value">Tasker fills this in when the task runs. The preview does not use live values.</string>
-    <string name="line_hint_enable_after_send">Allowing a line does not open it. To show it briefly, turn on “Show line after sending”, then send the item.</string>
-    <string name="line_hint_add_content">There is nothing to show on the line. Add line text, pill text, or an icon.</string>
-    <string name="line_hint_host_controls">For the line to appear, turn on “Line peek” in Essentials.</string>
     <string name="line_preview_label">Line preview</string>
     <string name="pill_text_colors_from_essentials">Essentials controls the pill text color.</string>
     <string name="pill_icon_chip_hint">For icons using the Island accent, chip mode puts the accent on the background and draws the icon black. Turn off “Show as a chip” for this add-on to use the accent on the icon.</string>
     <string name="tone_follows_essentials">This follows the current color of the Island. It can change with the music.</string>
     <string name="export_save_does_not_run">Saving here configures the action. Run the task in Tasker to send the element.</string>
-    <string name="export_copy_does_not_send">Copying does not send anything. To try it now, use “Check before adding”.</string>
-    <string name="builder_shared_colors">Shared colors</string>
-    <string name="builder_pill_options">Pill</string>
-    <string name="builder_brief_options">Brief card</string>
-    <string name="builder_expanded_options">Expanded view settings</string>
-    <string name="builder_brief_panel_options">Page shown when opening the card</string>
-    <string name="builder_brief_custom_content">Custom card content</string>
-    <string name="builder_pill_appearance">Pill appearance</string>
+    <string name="export_copy_does_not_send">Copying does not send anything. To try it now, choose Test.</string>
     <string name="builder_line_tap_note">Tapping the line opens the expanded view if it’s enabled. It doesn’t run the pill’s tap action.</string>
-    <string name="builder_panel_gestures">View gestures</string>
-    <string name="builder_player_lighting">Lighting effects</string>
-    <string name="builder_feedback_count">Feedback (%1$d)</string>
-    <string name="builder_feedback_title">Feedback</string>
-    <string name="builder_feedback_none">Nothing to flag for this setup.</string>
-    <string name="builder_feedback_fix">Needs fixing</string>
-    <string name="builder_feedback_display">What might not work</string>
     <string name="builder_document_failed">Could not use that JSON or file. Open Import JSON to try again.</string>
     <string name="builder_document_saved">JSON file saved.</string>
     <string name="builder_library_failed">Could not update the library. Open it to try again.</string>
     <string name="builder_feedback_topic_line">Line</string>
     <string name="builder_feedback_topic_colors">Icon colors</string>
     <string name="builder_feedback_topic_gestures">Gestures</string>
-    <string name="builder_feedback_topic_id">Item ID</string>
+    <string name="builder_feedback_topic_id">Element ID</string>
     <string name="builder_feedback_topic_tasker">Tasker variables</string>
     <string name="builder_feedback_topic_export">Export</string>
     <string name="builder_feedback_topic_brief">Brief card</string>
     <string name="builder_feedback_topic_image">Images</string>
-    <string name="builder_feedback_results">Recent results</string>
-    <string name="builder_feedback_tips">Good to know</string>
-    <string name="builder_expand_preview">Expand preview</string>
-    <string name="builder_collapse_preview">Collapse preview</string>
-    <string name="builder_preview_expanded">Expanded</string>
-    <string name="builder_preview_collapsed">Collapsed</string>
     <string name="builder_inline_full_preview_hint">Expand the preview to see the full view.</string>
     <string name="builder_appearance_preview_note">Try the controls here. The preview sends nothing to Tasker or Essentials.</string>
     <string name="builder_feedback_open">See feedback</string>
-    <string name="symbol_source_emoji">Emoji</string>
-    <string name="symbol_source_image">Image</string>
-    <string name="image_source_file">From a file</string>
-    <string name="image_source_web">From the web</string>
-    <string name="image_source_variable">From a Tasker variable</string>
-    <string name="image_source_choose_file">Choose image file</string>
-    <string name="image_source_link">Direct image link</string>
-    <string name="image_source_web_help">Use an HTTPS link to the image itself. The app does not save a separate file.</string>
-    <string name="image_source_link_invalid">Use a direct HTTPS image link.</string>
-    <string name="image_source_use_link">Use image from link</string>
-    <string name="image_source_search_web">Search the web</string>
-    <string name="image_source_no_browser">Could not open a browser.</string>
-    <string name="image_source_working">Preparing image…</string>
-    <string name="image_source_file_failed">Could not open this image. Try a smaller file or another format.</string>
-    <string name="image_source_web_failed">Image selected</string>
-    <string name="image_source_selected">Image for the expanded view. Choose a file, use a web link or set a Tasker variable to Base64 image data.</string>
-    <string name="symbol_image_value">Base64 image or variable</string>
-    <string name="symbol_image_help" formatted="false">Paste a Base64 image or enter a variable such as %icon. In Tasker, set it to the Base64 data.</string>
-    <string name="symbol_image_invalid">Couldn’t read this image. Check the Base64 or enter a Tasker variable.</string>
     <string name="main_navigation_tip">New gestures · Swipe left anywhere on the screen to open the builder and move through steps. Swipe right to go back.</string>
     <string name="appearance_reduce_motion">Reduce motion</string>
     <string name="appearance_reduce_motion_description">Show pages and panels without transitions. Feedback stays visible.</string>
-    <string name="builder_back_to_all_options">Back to options</string>
-    <string name="builder_back_to_category">Back to section</string>
     <string name="preview_interaction_note">Tap or hold the pill or line to see its action. Nothing is sent.</string>
-    <string name="preview_interaction_pill">Pill</string>
-    <string name="preview_interaction_line">Line</string>
     <string name="preview_interaction_tap">Try a tap</string>
     <string name="preview_interaction_hold">Try a long press</string>
     <string name="preview_interaction_tapped">Tap</string>
@@ -921,4 +339,14 @@
     <string name="preview_line_opens_view">Opens the expanded view</string>
     <string name="preview_line_no_view">No expanded view to open</string>
     <string name="preview_brief_opened">Brief page opened</string>
+    <string name="unknown_tasker_variable">Unknown Tasker variable: %1$s</string>
+    <string name="invalid_tasker_query">Choose what to check in Tasker.</string>
+    <string name="app_language">App language</string>
+    <string name="language_no_results">No matching languages</string>
+    <string name="whats_new_language_body">Search by name or language code. The builder and Tasker editors use your selection.</string>
+    <string name="whats_new_translation_body">Hold a row to translate it or review missing labels in Settings. You can export your changes as XML. The export step now focuses on your configuration.</string>
+    <string name="plugin_save_macrodroid">Save in MacroDroid</string>
+    <string name="plugin_save_automate">Save in Automate</string>
+    <string name="whats_new_hosts">Automation apps</string>
+    <string name="whats_new_hosts_body">Use the same plug-in in Tasker, MacroDroid or Automate. Choose an Island action, event or condition.</string>
 </resources>

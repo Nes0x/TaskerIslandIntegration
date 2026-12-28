@@ -13,12 +13,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.w3c.dom.Element
-import pl.nes0x.taskerislandintegration.builder.CreateLocalTaskerProfile
-import pl.nes0x.taskerislandintegration.builder.isLocalTaskerProfileDestination
 import pl.nes0x.taskerislandintegration.builder.templateGroups
-import pl.nes0x.taskerislandintegration.configuration.IslandConfiguration
-import pl.nes0x.taskerislandintegration.configuration.parseConfiguration
-import pl.nes0x.taskerislandintegration.configuration.stringValue
+import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.parseConfiguration
+import pl.nes0x.islandkit.cards.configuration.stringValue
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 import pl.nes0x.taskerislandintegration.storage.Project
 
@@ -39,6 +37,18 @@ class TaskerProfilesTest {
         val payload = task.payload()
         assertEquals("tasker_starter_battery", payload.stringValue("key"))
         assertEquals("%BATT%", payload.stringValue("text"))
+    }
+
+    @Test
+    @Config(qualifiers = "pl")
+    fun polishTaskNamesKeepTheOriginalCommandAndKey() {
+        val root = TaskerProfile.CHARGING.document(context).root()
+        val show = root.element("Task")
+        val remove = root.element("Task", 1)
+        assertTrue(show.text("nme").endsWith(" - Pokaż"))
+        assertTrue(remove.text("nme").endsWith(" - Usuń"))
+        assertEquals("tasker_starter_charging", show.payload().stringValue("key"))
+        assertEquals("remove", remove.payload().stringValue("action"))
     }
 
     @Test fun chargingUsesTheSameKeyForTheEnterAndExitTasks() {
