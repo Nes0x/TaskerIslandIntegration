@@ -85,16 +85,11 @@ fun BuilderScreen(
         onSave != null -> R.string.inline_save_in_tasker_c1017bcf
         else -> R.string.inline_copy_for_tasker_6c1fd501
     })
-    val scroll = rememberScrollState()
-    val optionsListScroll = key(builderState.mode) { rememberScrollState() }
     var focusedOption by rememberSaveable(builderState.mode) { mutableStateOf<String?>(null) }
     var focusedSubgroup by rememberSaveable(builderState.mode) { mutableStateOf<Int?>(null) }
     val activeOption = focusedOption.takeIf { builderState.step == 1 }
     val activeSubgroup = focusedSubgroup.takeIf { activeOption != null }
-    // Keep parent scroll states composed while a more specific page is visible.
-    val sectionScroll = activeOption?.let { key(it) { rememberScrollState() } }
-    val subgroupScroll = activeSubgroup?.let { key(activeOption, it) { rememberScrollState() } }
-    val formScroll = subgroupScroll ?: sectionScroll ?: if (builderState.step == 1) optionsListScroll else scroll
+    val formScroll = rememberBuilderFormScroll(builderState.mode, builderState.step, activeOption, activeSubgroup)
     var previewExpanded by rememberSaveable { mutableStateOf(false) }
     var reviewing by remember { mutableStateOf(false) }
     LaunchedEffect(dialog) {
@@ -134,7 +129,6 @@ fun BuilderScreen(
     fun goTo(step: Int) {
         focusOptions(null, null)
         builderState.step = step
-        scope.launch { scroll.scrollTo(0) }
     }
 
     val backAction = builderBackAction(activeOption, activeSubgroup, hasPreview, previewExpanded, previousStep)
@@ -200,6 +194,7 @@ fun BuilderScreen(
             previousStep ?: onBoundary?.let { -1 },
             nextStep ?: onBoundary?.let { -2 },
             enabled = dialog == BuilderDialog.Closed && !reviewing,
+            rejectLongPress = true,
         ) { target ->
             when (target) {
                 -1 -> if (previewExpanded) previewExpanded = false else onBoundary?.invoke(0)

@@ -79,6 +79,7 @@ internal fun WhatsNewDialog(versionName: String, onDismiss: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.labelLarge,
                 )
+                WhatsNewHighlight("appearance", R.string.app_language, R.string.whats_new_language_body)
                 WhatsNewHighlight("peek", R.string.whats_new_compact, R.string.whats_new_compact_body)
                 WhatsNewHighlight("tap", R.string.whats_new_fields, R.string.whats_new_fields_body)
                 WhatsNewHighlight("settings", R.string.whats_new_original, R.string.whats_new_original_body)

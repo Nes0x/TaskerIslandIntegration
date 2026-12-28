@@ -4,6 +4,8 @@
 
 ## Build
 
+For local release-like testing, run `./gradlew :app:assemblePerformance`. This non-debuggable variant uses the debug signing certificate and preserves the published package ID. It cannot update a release-signed installation.
+
 Use JDK 21, Python 3.11+, Git and Android command-line tools. From the project root run `bash scripts/setup.sh` to install missing SDK packages and verify the sibling Island Kit checkout. Setup does not build or run tests. Use `bash scripts/verify.sh --check-kit` to check the pinned kit without changing it.
 
 The build consumes `../nesland-island-kit` through Gradle composite build. Set `ISLAND_KIT_DIR` to use an existing alternate checkout. The repository does not clone, reset or modify the kit or the upstream Essentials repository.
@@ -75,7 +77,9 @@ For code changes, obey [phase-end verification](../AGENTS.md#verification): do n
 
 Keep the kit revision and Tasker application/component contracts recorded in the phase completion notes. Test an existing Tasker profile against both the original Essentials host and compatible Nesland where a device is available; record device results separately from unit tests.
 
-## Builder rules and verification
+## Build
+
+For local release-like testing, run `./gradlew :app:assemblePerformance`. This non-debuggable variant uses the debug signing certificate and preserves the published package ID. It cannot update a release-signed installation.er rules and verification
 
 BuilderSchema supplies field types and groups. BuilderState retains edits. BuilderRules.active
 controls field visibility and payload inclusion. BuilderRules.errors blocks submission.
@@ -143,6 +147,10 @@ component names, SDK overrides, Tasker variables, JSON keys and persisted prefer
 ## CI dependency resolution
 
 CI uses the normal Maven Central endpoint first to retain Gradle's cache identity. For recognized transient dependency failures, `scripts/ci_gradle.py` switches to the documented Google Cloud Maven Central mirror, including Robolectric downloads, then makes one final attempt at the original endpoint. Release and debug builds share this policy. Internal PR cache writes are scoped to their merge refs; external forks are read-only. Actual compile/test failures are not retried. CI checks the pinned Island Kit revision and does not fetch or build a host application.
+
+## Language selection
+
+Settings uses the shared Kit catalog, region icons and localized search terms. LocalizedActivity delegates to Android app locales from API 33 and applies a private activity configuration on APIs 30 to 32. The main and plugin activities share this base. Keep language tags outside profile JSON. Check LanguagePickerUiTest and SharedLocaleResourcesTest, then verify recreation with a partially edited draft on both API paths.
 
 ## English and Polish resources
 

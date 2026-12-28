@@ -25,6 +25,10 @@ class SharedLocaleResourcesTest {
             }
         }
         assertEquals(41, tags.size)
+        val catalog = pl.nes0x.taskerislandintegration.design.LanguageUtils
+        assertEquals(tags, catalog.languages.map { it.code }.toSet())
+        assertNull(catalog.getLanguage("en").flagEmoji)
+        assertNotEquals(catalog.getLanguage("pt-BR").flagEmoji, catalog.getLanguage("pt-PT").flagEmoji)
         assertTrue(tags.containsAll(listOf("en", "pl", "de", "pt-BR", "pt-PT", "zh-CN", "zh-TW")))
         val german = app.createConfigurationContext(Configuration(app.resources.configuration).apply { setLocale(Locale.GERMAN) })
         val english = app.createConfigurationContext(Configuration(app.resources.configuration).apply { setLocale(Locale.ENGLISH) })

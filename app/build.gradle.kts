@@ -46,6 +46,13 @@ android {
             isDebuggable = false
             signingConfig = signingConfigs.findByName("release")
         }
+
+        // Private release-like build using the debug certificate, not the release key.
+        create("performance") {
+            initWith(getByName("release"))
+            matchingFallbacks += listOf("release")
+            signingConfig = signingConfigs.getByName("debug")
+        }
     }
     lint { checkReleaseBuilds = false; abortOnError = false }
     compileOptions {

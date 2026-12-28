@@ -352,4 +352,7 @@
     <string name="tasker_event_details">%1$s (%2$s)</string>
     <string name="unknown_tasker_variable">Unknown Tasker variable: %1$s</string>
     <string name="invalid_tasker_query">Choose what to check in Tasker.</string>
+    <string name="app_language">App language</string>
+    <string name="language_no_results">No matching languages</string>
+    <string name="whats_new_language_body">Search by name or language code. The builder and Tasker editors use your selection.</string>
 </resources>

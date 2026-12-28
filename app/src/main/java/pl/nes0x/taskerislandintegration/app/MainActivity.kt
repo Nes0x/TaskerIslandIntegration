@@ -1,7 +1,6 @@
 package pl.nes0x.taskerislandintegration.app
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -50,7 +49,7 @@ import pl.nes0x.taskerislandintegration.ui.WhatsNewOnUpdate
 import pl.nes0x.taskerislandintegration.ui.settings.SettingsScreen
 import pl.nes0x.taskerislandintegration.ui.settings.settingsSections
 
-abstract class MainActivityBase : ComponentActivity() {
+abstract class MainActivityBase : LocalizedActivity() {
     override fun onResume() {
         super.onResume()
         IslandBridge.refreshHost(this)

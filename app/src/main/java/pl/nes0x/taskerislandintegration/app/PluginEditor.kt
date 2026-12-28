@@ -1,7 +1,6 @@
 package pl.nes0x.taskerislandintegration.app
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -28,7 +27,7 @@ import pl.nes0x.taskerislandintegration.tasker.TaskerBlock
 import pl.nes0x.taskerislandintegration.tasker.checkTaskerEditorImages
 import pl.nes0x.taskerislandintegration.tasker.editor.PluginForm
 
-abstract class PluginEditor internal constructor(private val block: TaskerBlock) : ComponentActivity() {
+abstract class PluginEditor internal constructor(private val block: TaskerBlock) : LocalizedActivity() {
     private val draft by viewModels<BuilderViewModel>()
     private var saveNotice by mutableStateOf<Int?>(null)
     private var saveWithoutImages by mutableStateOf<IslandConfiguration?>(null)

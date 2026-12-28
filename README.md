@@ -4,6 +4,8 @@
 
 Show Tasker data on the Essentials Island. Display your battery level next to the camera or add a card with buttons that run Tasker tasks.
 
+In **Settings > App language**, search by language name or code. The app and Tasker editors share the selection. Missing translations use English.
+
 ## Get started
 
 Requires Android 11 or later and the [original Essentials](https://github.com/sameerasw/essentials) with support for Island apps. You will need Tasker for the example below.

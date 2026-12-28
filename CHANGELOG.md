@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Search and select the app language in Settings. Keep the builder and plugin editors in sync and preserve parent scroll positions when navigating options.
+
 - Added the 41 shared language choices and reused compatible Island Kit translations; missing text uses English.
 
 - Replace remaining up/down ordering buttons in Creator with the shared drag reorder editor, preserving nested items, action order, Save and Cancel.
