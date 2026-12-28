@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.builder
 
+import pl.nes0x.taskerislandintegration.design.HostTextButton
 import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -116,7 +117,7 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
             OutlinedTextField(input, ::edit, modifier = Modifier.testTag("builder_json_input"), enabled = editable, maxLines = 8, label = { HostTranslatableText(R.string.builder_json_field_label) },
                 supportingText = { HostTranslatableText(KitR.string.variable_json_hint) }, shape = IslandInputShape)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(enabled = editable, onClick = { clipboard.primaryClip?.getItemAt(0)?.text?.let { edit(it.toString()) } }) { HostTranslatableText(R.string.inline_paste_2e1acf23) }
+                HostTextButton(R.string.inline_paste_2e1acf23, enabled = editable, onClick = { clipboard.primaryClip?.getItemAt(0)?.text?.let { edit(it.toString()) } })
                 for (prefix in listOf("", "json:")) TextButton(enabled = editable, onClick = {
                     runCatching { clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.app_name), prefix + export())) }
                         .onSuccess { builderState.report(BuilderOperation.DOCUMENT, listOf(context.getString(
@@ -126,10 +127,10 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
                 }) { HostTranslatableText(if (prefix.isEmpty()) R.string.inline_copy_9aafa61c else R.string.builder_send_intent_button) }
             }
             FlowRow {
-                TextButton(enabled = editable, onClick = { read.launch(arrayOf("*/*")) }) { HostTranslatableText(R.string.inline_open_file_18ec11d2) }
-                TextButton(enabled = editable, onClick = {
+                HostTextButton(R.string.inline_open_file_18ec11d2, enabled = editable, onClick = { read.launch(arrayOf("*/*")) })
+                HostTextButton(R.string.inline_save_file_14bfef85, enabled = editable, onClick = {
                     runCatching { pending = export(); write.launch("island.json") }.onFailure(::reportError)
-                }) { HostTranslatableText(R.string.inline_save_file_14bfef85) }
+                })
             }
             if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
         }
@@ -163,7 +164,7 @@ internal fun JsonDialog(builderState: BuilderState, close: () -> Unit) {
                 }
             }
         }) { HostTranslatableText(if (discard) KitR.string.inline_skip_these_fields_46bfbaba else R.string.inline_import_580ed47d) }
-    }, dismissButton = { TextButton(onClick = close) { HostTranslatableText(R.string.inline_cancel_369629f8) } })
+    }, dismissButton = { HostTextButton(R.string.inline_cancel_369629f8, onClick = close) })
 }
 
 @Composable
@@ -212,13 +213,11 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
             HostTranslatableText(R.string.inline_saved_locally_without_token_1ac3d92c)
             OutlinedTextField(name, { name = it }, label = { HostTranslatableText(R.string.inline_project_name_4dfc9d1b) }, shape = IslandInputShape)
             FlowRow {
-                TextButton(enabled = valid, onClick = { change {
+                HostTextButton(R.string.inline_save_as_new_b866dc44, enabled = valid, onClick = { change {
                     builderState.projectIdentifier = library.save(name, builderState.mode, projectJson())
-                } }) { HostTranslatableText(R.string.inline_save_as_new_b866dc44) }
+                } })
                 builderState.projectIdentifier?.let { identifier ->
-                    TextButton(enabled = valid, onClick = { change { library.save(name, builderState.mode, projectJson(), identifier) } }) {
-                        HostTranslatableText(R.string.inline_update_42940a34)
-                    }
+                    HostTextButton(R.string.inline_update_42940a34, enabled = valid, onClick = { change { library.save(name, builderState.mode, projectJson(), identifier) } })
                 }
             }
             if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
@@ -235,12 +234,12 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
                 HorizontalDivider()
                 TextButton(onClick = { load(project.json, project.identifier) }) { Text(project.name + " · " + (modeLabelResource(project.mode)?.let(context::getString) ?: project.mode)) }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (name.isNotBlank() && name != project.name) TextButton(onClick = { change {
+                    if (name.isNotBlank() && name != project.name) HostTextButton(R.string.inline_rename_3b70a9be, onClick = { change {
                         library.save(name, project.mode, project.json, project.identifier)
-                    } }) { HostTranslatableText(R.string.inline_rename_3b70a9be) }
-                    TextButton(onClick = { change {
+                    } })
+                    HostTextButton(R.string.inline_duplicate_ae837577, onClick = { change {
                         library.save(project.name + " (2)", project.mode, project.json)
-                    } }) { HostTranslatableText(R.string.inline_duplicate_ae837577) }
+                    } })
                     TextButton(onClick = {
                         if (deleting != project.identifier) deleting = project.identifier else change {
                             library.delete(project.identifier)
@@ -264,5 +263,5 @@ internal fun LibraryDialog(builderState: BuilderState, close: () -> Unit) {
                 HostTranslatableText(R.string.no_matches)
             }
         }
-    }, confirmButton = { TextButton(onClick = close) { HostTranslatableText(KitR.string.inline_close_573daf18) } })
+    }, confirmButton = { HostTextButton(KitR.string.inline_close_573daf18, onClick = close) })
 }

@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.ui
 
+import pl.nes0x.taskerislandintegration.design.HostOutlinedButton
 import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,7 +12,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -54,9 +54,7 @@ internal fun WhatsNewAboutButton() {
     if (!WhatsNewState.hasHighlights(version)) return
 
     var open by rememberSaveable { mutableStateOf(false) }
-    OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth()) {
-        HostTranslatableText(R.string.whats_new_title)
-    }
+    HostOutlinedButton(R.string.whats_new_title, onClick = { open = true }, modifier = Modifier.fillMaxWidth())
     if (open) WhatsNewDialog(version.name, onDismiss = {
         WhatsNewState.record(context, version)
         open = false

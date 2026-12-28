@@ -1,5 +1,7 @@
 package pl.nes0x.taskerislandintegration.ui.settings
 
+import pl.nes0x.taskerislandintegration.design.HostTextButton
+import pl.nes0x.taskerislandintegration.design.HostOutlinedButton
 import pl.nes0x.taskerislandintegration.design.HostActionTarget
 import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.activity.compose.BackHandler
@@ -130,7 +132,7 @@ internal fun SettingsScreen(
                 HorizontalDivider()
             }
         } else {
-            TextButton(onClick = { section = null }) { HostTranslatableText(R.string.main_back_to_settings) }
+            HostTextButton(R.string.main_back_to_settings, onClick = { section = null })
             HostTranslatableText(settingsSections.first { it.id == section }.title, style = MaterialTheme.typography.headlineSmall)
         }
         if (section == "appearance") {
@@ -138,7 +140,10 @@ internal fun SettingsScreen(
                 HostTranslatableText(R.string.main_app_theme, style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AppTheme.entries.forEach { option ->
-                        FilterChip(selected = theme == option, onClick = { onThemeChange(option) }, label = { HostTranslatableText(option.label) })
+                        HostActionTarget(option.label) { target ->
+                            FilterChip(modifier = target, selected = theme == option, onClick = { onThemeChange(option) },
+                                label = { Text(stringResource(option.label)) })
+                        }
                     }
                 }
             }
@@ -153,12 +158,15 @@ internal fun SettingsScreen(
                             option.swatch != Color.Unspecified -> option.swatch
                             else -> MaterialTheme.colorScheme.primary
                         }
-                        FilterChip(
-                            selected = palette == option,
-                            onClick = { if (option == AppPalette.CUSTOM) chooseCustom = true else onPaletteChange(option) },
-                            label = { HostTranslatableText(option.label) },
-                            leadingIcon = { Box(Modifier.size(14.dp).background(swatch, CircleShape)) },
-                        )
+                        HostActionTarget(option.label) { target ->
+                            FilterChip(
+                                modifier = target,
+                                selected = palette == option,
+                                onClick = { if (option == AppPalette.CUSTOM) chooseCustom = true else onPaletteChange(option) },
+                                label = { Text(stringResource(option.label)) },
+                                leadingIcon = { Box(Modifier.size(14.dp).background(swatch, CircleShape)) },
+                            )
+                        }
                     }
                 }
                 if (palette == AppPalette.CUSTOM) {
@@ -197,12 +205,12 @@ internal fun SettingsScreen(
                     singleLine = true, modifier = Modifier.fillMaxWidth(),
                     label = { HostTranslatableText(R.string.token_value) }, shape = IslandInputShape)
                 if (token != savedToken) {
-                    Button(enabled = token.isNotBlank(), onClick = { tokenChange = token }) {
-                        HostTranslatableText(R.string.save_token)
+                    HostActionTarget(R.string.save_token) { target ->
+                        Button(modifier = target, enabled = token.isNotBlank(), onClick = { tokenChange = token }) { Text(stringResource(R.string.save_token)) }
                     }
-                    TextButton(onClick = { token = savedToken }) { HostTranslatableText(KitR.string.main_cancel) }
+                    HostTextButton(KitR.string.main_cancel, onClick = { token = savedToken })
                 } else {
-                    OutlinedButton(onClick = { tokenChange = "" }) { HostTranslatableText(R.string.main_generate_token) }
+                    HostOutlinedButton(R.string.main_generate_token, onClick = { tokenChange = "" })
                 }
             }
             SwitchRow(R.string.main_allow_unauthenticated, allowUnauthenticated) {
@@ -212,9 +220,9 @@ internal fun SettingsScreen(
             HostTranslatableText(R.string.main_unauthenticated_warning, style = MaterialTheme.typography.bodySmall)
             tokenChange?.let { replacement ->
                 ConfirmationDialog(
-                    title = stringResource(R.string.change_token),
-                    message = stringResource(R.string.token_warning),
-                    confirmLabel = stringResource(R.string.inline_change_de2d4f3d),
+                    title = R.string.change_token,
+                    message = R.string.token_warning,
+                    confirmLabel = R.string.inline_change_de2d4f3d,
                     onDismiss = { tokenChange = null },
                 ) {
                     if (replacement.isEmpty()) IslandStore.rotateToken(context) else IslandStore.setToken(context, replacement)
@@ -226,10 +234,12 @@ internal fun SettingsScreen(
         if (section == "host") HostAccessPanel()
         if (section == "diagnostics") ExpandablePanel(stringResource(R.string.main_manual_json_test), initiallyExpanded = true) {
             OutlinedTextField(json, { json = it; status = "" }, label = { HostTranslatableText(R.string.main_paste_configuration) }, minLines = 3, maxLines = 8, modifier = Modifier.fillMaxWidth(), shape = IslandInputShape)
-            Button(enabled = json.isNotBlank(), onClick = {
-                pending = runCatching { parseConfiguration(context, json.trim().removePrefix("json:")) - "token" }.getOrNull()
-                status = if (pending == null) context.getString(R.string.review_json) else ""
-            }) { HostTranslatableText(R.string.review_test) }
+            HostActionTarget(R.string.review_test) { target ->
+                Button(modifier = target, enabled = json.isNotBlank(), onClick = {
+                    pending = runCatching { parseConfiguration(context, json.trim().removePrefix("json:")) - "token" }.getOrNull()
+                    status = if (pending == null) context.getString(R.string.review_json) else ""
+                }) { Text(stringResource(R.string.review_test)) }
+            }
             pending?.let { CommandDialog(it) { pending = null } }
             if (status.isNotEmpty()) Text(status, style = MaterialTheme.typography.bodySmall)
         }
@@ -286,15 +296,16 @@ private fun HostAccessPanel() {
         EssentialsButton()
         grants.forEach { (packageName, fingerprint) ->
             FieldTitle(packageName, context.getString(R.string.signature_detail, fingerprint))
-            OutlinedButton(onClick = { revokePackage = packageName }) { HostTranslatableText(R.string.main_revoke_access) }
+            HostOutlinedButton(R.string.main_revoke_access, onClick = { revokePackage = packageName })
         }
     }
 
     revokePackage?.let { packageName ->
         ConfirmationDialog(
-            title = stringResource(R.string.main_revoke_title),
-            message = "$packageName\n" + stringResource(R.string.main_revoke_body),
-            confirmLabel = stringResource(R.string.main_revoke_access),
+            title = R.string.main_revoke_title,
+            message = R.string.main_revoke_body,
+            messagePrefix = "$packageName\n",
+            confirmLabel = R.string.main_revoke_access,
             onDismiss = { revokePackage = null },
         ) {
             IslandBridge.revokeHost(context, packageName)

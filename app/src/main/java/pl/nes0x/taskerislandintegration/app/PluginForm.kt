@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.tasker.editor
 
+import pl.nes0x.taskerislandintegration.design.HostOutlinedButton
 import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -80,14 +81,14 @@ internal fun PluginForm(block: TaskerBlock, state: BuilderState, onExit: () -> U
                     Text(stringResource(KitR.string.variable_json_hint) + "\n" + stringResource(KitR.string.image_size_variable_help))
                 }, shape = IslandInputShape)
             if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
-            OutlinedButton(onClick = {
+            HostOutlinedButton(KitR.string.plugin_open_builder, onClick = {
                 val authorizationToken = values["token"]
                 runCatching {
                     state.importJson(context, values["json"].orEmpty().ifBlank { "{}" })
                     if (authorizationToken != null) state.setField("token", authorizationToken)
                     graphical = true
                 }.onFailure { error = it.configurationMessage(context, R.string.review_json) }
-            }) { HostTranslatableText(KitR.string.plugin_open_builder) }
+            })
         }
         val label = pl.nes0x.taskerislandintegration.app.LocalPluginSaveLabel.current
         pl.nes0x.taskerislandintegration.design.HostActionTarget(label, modifier = Modifier.fillMaxWidth()) { target ->

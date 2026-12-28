@@ -46,7 +46,7 @@ App Kotlin subpackages follow feature folders under the application namespace an
 | App `builder/preview/` | Essentials-backed renderer and local host interactions | ReviewSampleTest, PreviewStripTest, BuilderLocalPreviewTest, BuilderStepSwipeTest |
 | `storage/` | Preferences, library and draft recovery | BuilderIntegrationTest, BriefInteractionTest |
 | `surface/` | Remote views, buttons and images | ButtonContrastTest, BriefInteractionTest |
-| `updates/` | Stable GitHub releases, settings and scheduled notifications | StableReleaseTest, UpdateNotificationsTest |
+| `updates/` | Stable GitHub releases, settings and scheduled notifications | StableReleaseTest (including response limits), UpdateNotificationsTest, TranslationUiTest (whole-button hold) |
 | Release automation | `scripts/release_notes.py`, `.github/scripts/release_candidate.py` | `test_release_notes.py`, `test_release_candidate.py`. Check [beta and stable ranges, preview, versions and reuse](RELEASING.md). |
 | Kit `island-cards-ui` and app `app/` | Shared Compose visuals/theme and Android app entry points | MaterialUiTest, EnglishUiTest, SavedIslandItemsUiTest |
 

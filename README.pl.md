@@ -8,7 +8,7 @@ W MacroDroid dodaj akcję lub wyzwalacz **Tasker/Locale Plugin**. W Automate uż
 
 Wybierz **Ustawienia > Język aplikacji** i wyszukaj nazwę lub kod języka. Zmiana obejmuje też edytory wtyczki. Brakujące tłumaczenia wyświetlają się po angielsku.
 
-Włącz edycję w **Ustawieniach > Tłumaczenia**. Przytrzymaj wiersz lub etykietę w aplikacji albo edytorze wtyczki, aby porównać tekst z angielskim oryginałem. Brakujące tłumaczenia możesz uzupełniać kolejno i wyeksportować swoje zmiany do XML.
+Włącz edycję w **Ustawieniach > Tłumaczenia**. Przytrzymaj wiersz, przycisk lub etykietę w aplikacji albo edytorze wtyczki, aby porównać tekst z angielskim oryginałem. Brakujące tłumaczenia możesz uzupełniać kolejno i wyeksportować swoje zmiany do XML.
 
 ## Szybki start
 

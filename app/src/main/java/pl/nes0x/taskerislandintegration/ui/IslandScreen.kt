@@ -1,5 +1,7 @@
 package pl.nes0x.taskerislandintegration.ui
 
+import pl.nes0x.taskerislandintegration.design.HostTextButton
+import pl.nes0x.taskerislandintegration.design.HostActionTarget
 import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -71,8 +73,8 @@ internal fun IslandScreen(onCreate: () -> Unit) {
             }
         }
         item(key = "create") {
-            Button(onClick = onCreate, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                HostTranslatableText(KitR.string.plugin_open_builder)
+            HostActionTarget(KitR.string.plugin_open_builder) { target ->
+                Button(onClick = onCreate, modifier = target.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(KitR.string.plugin_open_builder)) }
             }
         }
         item(key = "separator") { HorizontalDivider() }
@@ -104,9 +106,9 @@ internal fun IslandScreen(onCreate: () -> Unit) {
                         Text(if (title == id) type else "$type · $id")
                     },
                     trailingContent = {
-                        TextButton(onClick = {
+                        HostTextButton(R.string.main_remove, onClick = {
                             pending = mapOf(CardCommand.FIELD to CardCommand.REMOVE.wire, "kind" to kind, "key" to item.stringValue("key"))
-                        }) { HostTranslatableText(R.string.main_remove) }
+                        })
                     },
                 )
                 if (IslandBridge.connected) VisibilityHelp(kind, item)
@@ -114,10 +116,10 @@ internal fun IslandScreen(onCreate: () -> Unit) {
             }
         }
         if (items.isNotEmpty()) item(key = "clear") {
-            TextButton(
+            HostTextButton(R.string.main_remove_all_items,
                 onClick = { pending = mapOf(CardCommand.FIELD to CardCommand.CLEAR.wire) },
                 modifier = appListItemMotion(),
-            ) { HostTranslatableText(R.string.main_remove_all_items) }
+            )
         }
     }
     pending?.let { CommandDialog(it) { pending = null } }

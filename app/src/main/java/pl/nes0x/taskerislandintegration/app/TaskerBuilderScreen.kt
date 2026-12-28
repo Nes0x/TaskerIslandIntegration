@@ -1,8 +1,8 @@
 package pl.nes0x.taskerislandintegration.app
 
+import pl.nes0x.taskerislandintegration.design.HostTextButton
 import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,14 +43,10 @@ internal fun TaskerBuilderScreen(
             title = { HostTranslatableText(R.string.profile_offer_title) },
             text = { HostTranslatableText(R.string.profile_offer_description) },
             confirmButton = {
-                TextButton(onClick = { profileOffer = null; exportProfile = profile }) {
-                    HostTranslatableText(R.string.profile_offer_save)
-                }
+                HostTextButton(R.string.profile_offer_save, onClick = { profileOffer = null; exportProfile = profile })
             },
             dismissButton = {
-                TextButton(onClick = { profileOffer = null }) {
-                    HostTranslatableText(R.string.profile_offer_skip)
-                }
+                HostTextButton(R.string.profile_offer_skip, onClick = { profileOffer = null })
             },
         )
     }

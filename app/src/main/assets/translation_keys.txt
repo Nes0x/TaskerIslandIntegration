@@ -940,6 +940,7 @@ updates_enable_again|app/src/main/res/values/strings.xml
 updates_heading|app/src/main/res/values/strings.xml
 updates_no_browser|app/src/main/res/values/strings.xml
 updates_notification_switch|app/src/main/res/values/strings.xml
+updates_settings_unavailable|app/src/main/res/values/strings.xml
 variable_active_description|app/src/main/res/values/strings.xml
 variable_choices|nesland-island-kit/island-cards-ui/src/main/res/values/strings.xml
 variable_connected_description|app/src/main/res/values/strings.xml

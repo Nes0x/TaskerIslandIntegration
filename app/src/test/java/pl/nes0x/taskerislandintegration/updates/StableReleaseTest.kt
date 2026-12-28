@@ -10,6 +10,14 @@ class StableReleaseTest {
          "assets":[{"name":"SHA256SUMS.txt"},{"name":"TaskerIslandIntegration-$version.apk"}]}
     """)
 
+    @Test fun rejectsOversizedMetadataWithoutTruncatingValidResponses() {
+        val content = "x".repeat(1_048_576)
+        assertEquals(content, readReleaseMetadata(content.reader()))
+        assertThrows(IllegalArgumentException::class.java) {
+            readReleaseMetadata((content + "x").reader())
+        }
+    }
+
     @Test fun patchUpdateIsOfferedOnlyAfterStablePublication() {
         val patch = release("1.4.1")
         assertEquals("1.4.1", newerVersion("1.4.0", patch))

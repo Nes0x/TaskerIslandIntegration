@@ -8,7 +8,7 @@ In MacroDroid, add a **Tasker/Locale Plugin** action or trigger. In Automate, us
 
 In **Settings > App language**, search by language name or code. The app and plugin editors share the selection. Missing translations use English.
 
-In **Settings > Translations**, enable editing and hold a row or label in the app or plugin editor. Compare it with the English original, edit missing strings in sequence and export your local changes to XML.
+In **Settings > Translations**, enable editing and hold a row, button or label in the app or plugin editor. Compare it with the English original, edit missing strings in sequence and export your local changes to XML.
 
 ## Get started
 

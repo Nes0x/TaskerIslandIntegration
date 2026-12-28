@@ -3,6 +3,7 @@ package pl.nes0x.taskerislandintegration.updates
 import android.content.Context
 import android.content.Intent
 import androidx.core.net.toUri
+import java.io.Reader
 import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 import org.json.JSONObject
@@ -42,6 +43,17 @@ internal fun newerVersion(installed: String, release: JSONObject): String? {
     return null
 }
 
+// Do not retain an arbitrarily large response from the update endpoint.
+internal fun readReleaseMetadata(reader: Reader): String = buildString {
+    val buffer = CharArray(8192)
+    while (true) {
+        val count = reader.read(buffer)
+        if (count < 0) break
+        require(length + count <= 1_048_576) { "Release metadata is too large" }
+        append(buffer, 0, count)
+    }
+}
+
 internal fun checkForUpdate(installed: String): Result<String?> = runCatching {
     val connection = URL("https://api.github.com/repos/$REPOSITORY/releases/latest")
         .openConnection() as HttpsURLConnection
@@ -51,7 +63,7 @@ internal fun checkForUpdate(installed: String): Result<String?> = runCatching {
         connection.readTimeout = 10_000
         connection.setRequestProperty("User-Agent", "TaskerIslandIntegration")
         check(connection.responseCode == 200)
-        val metadata = connection.inputStream.bufferedReader().use { it.readText() }
+        val metadata = connection.inputStream.bufferedReader().use(::readReleaseMetadata)
         newerVersion(installed, JSONObject(metadata))
     } finally {
         connection.disconnect()

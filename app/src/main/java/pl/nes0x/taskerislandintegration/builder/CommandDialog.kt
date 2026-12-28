@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.builder
 
+import pl.nes0x.taskerislandintegration.design.HostTextButton
 import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import android.content.Context
 import androidx.compose.foundation.layout.*
@@ -159,9 +160,9 @@ internal fun CommandDialog(
                 connection != Connection.CONNECTED -> context.getString(R.string.review_save)
                 else -> context.getString(R.string.review_send)
             }) }
-            else TextButton(onClick = close) { HostTranslatableText(KitR.string.inline_close_573daf18) }
+            else HostTextButton(KitR.string.inline_close_573daf18, onClick = close)
         },
-        dismissButton = { if (canSend) TextButton(onClick = close) { HostTranslatableText(KitR.string.main_cancel) } },
+        dismissButton = { if (canSend) HostTextButton(KitR.string.main_cancel, onClick = close) },
     )
 }
 

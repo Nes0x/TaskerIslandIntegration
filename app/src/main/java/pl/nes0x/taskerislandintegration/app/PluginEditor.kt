@@ -1,5 +1,7 @@
 package pl.nes0x.taskerislandintegration.app
 
+import pl.nes0x.taskerislandintegration.design.HostTextButton
+import pl.nes0x.taskerislandintegration.design.HostActionTarget
 import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import android.os.Bundle
 import androidx.activity.compose.setContent
@@ -92,16 +94,12 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
                             title = { Text(stringResource(if (cleaned == null) R.string.tasker_size_title else R.string.image_size_title)) },
                             text = { HostTranslatableText(notice) },
                             confirmButton = {
-                                if (cleaned != null) Button(onClick = { dismissSaveNotice(); finishSave(cleaned) }) {
-                                    HostTranslatableText(R.string.image_size_save_without)
-                                } else TextButton(onClick = ::dismissSaveNotice) {
-                                    HostTranslatableText(KitR.string.inline_close_573daf18)
-                                }
+                                if (cleaned != null) HostActionTarget(R.string.image_size_save_without) { target ->
+                                    Button(modifier = target, onClick = { dismissSaveNotice(); finishSave(cleaned) }) { Text(stringResource(R.string.image_size_save_without)) }
+                                } else HostTextButton(KitR.string.inline_close_573daf18, onClick = ::dismissSaveNotice)
                             },
                             dismissButton = {
-                                if (cleaned != null) TextButton(onClick = ::dismissSaveNotice) {
-                                    HostTranslatableText(KitR.string.main_cancel)
-                                }
+                                if (cleaned != null) HostTextButton(KitR.string.main_cancel, onClick = ::dismissSaveNotice)
                             },
                         )
                     }

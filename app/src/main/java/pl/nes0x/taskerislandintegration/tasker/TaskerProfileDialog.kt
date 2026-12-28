@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.tasker
 
+import pl.nes0x.taskerislandintegration.design.HostTextButton
 import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import android.content.ActivityNotFoundException
 import android.content.ContentResolver
@@ -10,7 +11,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
@@ -101,10 +101,10 @@ internal fun TaskerProfileSaveDialog(profile: TaskerProfile, close: () -> Unit, 
         title = { HostTranslatableText(profile.templateTitle) },
         text = { HostTranslatableText(R.string.profile_private_warning) },
         confirmButton = {
-            TextButton(onClick = { save(withCredential = true) }) { HostTranslatableText(R.string.profile_save_private) }
+            HostTextButton(R.string.profile_save_private, onClick = { save(withCredential = true) })
         },
         dismissButton = {
-            TextButton(onClick = { save(withCredential = false) }) { HostTranslatableText(R.string.profile_save_shareable) }
+            HostTextButton(R.string.profile_save_shareable, onClick = { save(withCredential = false) })
         },
     )
 }
@@ -133,8 +133,6 @@ internal fun TaskerProfileList() {
         HostTranslatableText(R.string.profile_import_step)
         HostTranslatableText(R.string.profile_setup_step)
         val launch = remember(context) { context.packageManager.getLaunchIntentForPackage(TASKER_PACKAGE) }
-        if (launch != null) TextButton(onClick = { context.tryOpen(launch) }) {
-            HostTranslatableText(R.string.profile_open_tasker)
-        }
+        if (launch != null) HostTextButton(R.string.profile_open_tasker, onClick = { context.tryOpen(launch) })
     }
 }

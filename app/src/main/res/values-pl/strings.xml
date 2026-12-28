@@ -24,6 +24,7 @@
     <string name="updates_current">Masz aktualną wersję.</string>
     <string name="updates_checking">Sprawdzanie…</string>
     <string name="updates_check">Sprawdź aktualizacje</string>
+    <string name="updates_settings_unavailable">Nie udało się otworzyć ustawień powiadomień.</string>
     <string name="updates_no_browser">Nie udało się otworzyć strony wydania.</string>
     <string name="updates_download">Otwórz wydanie %1$s na GitHubie</string>
     <string name="plugin_event_support">Wybrany event wyspy uruchamia zadanie. Dostępne eventy zależą od wersji Essentials.</string>

@@ -30,9 +30,9 @@ internal fun BuilderDialogs(
     when (val current = dialog) {
         BuilderDialog.Closed, BuilderDialog.Preview, BuilderDialog.Save -> Unit
         is BuilderDialog.ChangeMode -> ConfirmationDialog(
-            title = stringResource(R.string.inline_change_type_76b6f152),
-            message = stringResource(R.string.inline_unsaved_changes_will_be_lost_b7b9e089),
-            confirmLabel = stringResource(R.string.inline_change_de2d4f3d),
+            title = R.string.inline_change_type_76b6f152,
+            message = R.string.inline_unsaved_changes_will_be_lost_b7b9e089,
+            confirmLabel = R.string.inline_change_de2d4f3d,
             onDismiss = { dialog = BuilderDialog.Closed },
             onConfirm = {
                 builderState.reset(current.mode)
@@ -76,9 +76,9 @@ internal fun BuilderDialogs(
             profileContent = profileContent,
         )
         BuilderDialog.Reset -> ConfirmationDialog(
-            title = stringResource(R.string.inline_clear_the_form_a14da88f),
-            message = stringResource(R.string.inline_this_will_discard_the_values_00fc9f66),
-            confirmLabel = stringResource(R.string.inline_clear_7c4091b8),
+            title = R.string.inline_clear_the_form_a14da88f,
+            message = R.string.inline_this_will_discard_the_values_00fc9f66,
+            confirmLabel = R.string.inline_clear_7c4091b8,
             onDismiss = { dialog = BuilderDialog.Closed },
         ) {
             builderState.reset(builderState.mode)

@@ -1,6 +1,6 @@
 package pl.nes0x.taskerislandintegration.builder.preview
 
-import pl.nes0x.taskerislandintegration.design.HostTranslatableText
+import pl.nes0x.taskerislandintegration.design.HostTextButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -52,9 +52,7 @@ internal fun InteractiveBriefPreview(
     val pageMotion = Modifier.appPageMotion(if (pageOpen) 1 else 0)
     if (pageOpen) {
         Column(pageMotion.fillMaxWidth().testTag("builder_preview_brief_page")) {
-            TextButton(onClick = { pageOpen = false }) {
-                HostTranslatableText(KitR.string.builder_back)
-            }
+            HostTextButton(KitR.string.builder_back, onClick = { pageOpen = false })
             SurfaceBody(
                 configuration.surfaceKey(CardKind.BRIEF.wire), CardKind.BRIEF.wire, configuration,
                 info = IslandBridge.previewHostInfo, preview = onAction,

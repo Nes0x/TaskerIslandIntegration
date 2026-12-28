@@ -48,6 +48,24 @@ class TranslationUiTest {
         }
     }
 
+    @Test fun holdingTheUpdateButtonPaddingOffersTranslationWithoutStartingACheck() {
+        val store = TranslationStore.get(ui.activity)
+        try {
+            ui.runOnIdle { store.setEditingEnabled(true) }
+            ui.onNodeWithText("Settings").performClick()
+            ui.onNodeWithText("Updates").performScrollTo().performClick()
+            val button = ui.onNode(hasText("Check for updates") and hasClickAction()).performScrollTo()
+            button.performTouchInput { down(Offset(width - 12f, center.y)) }
+            ui.mainClock.advanceTimeBy(900)
+            button.performTouchInput { up() }
+            ui.onNodeWithText("Edit translation").assertExists()
+            ui.onNodeWithText("Checking…").assertDoesNotExist()
+            ui.onNodeWithText("Check for updates").assertIsEnabled()
+        } finally {
+            ui.runOnIdle { store.setEditingEnabled(false) }
+        }
+    }
+
     @Test fun translationSettingsOpenTheSharedSequentialEditor() {
         ui.onNodeWithText("Settings").performClick()
         ui.onNodeWithText("Translations").performClick()

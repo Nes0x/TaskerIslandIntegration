@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.builder.preview
 
+import pl.nes0x.taskerislandintegration.design.HostTextButton
 import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -47,7 +48,7 @@ internal fun BuilderPreviewOnlyDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = close) { HostTranslatableText(KitR.string.inline_close_573daf18) }
+            HostTextButton(KitR.string.inline_close_573daf18, onClick = close)
         },
     )
 }

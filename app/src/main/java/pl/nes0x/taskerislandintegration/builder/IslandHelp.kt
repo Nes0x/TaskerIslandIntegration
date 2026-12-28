@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.builder
 
+import pl.nes0x.taskerislandintegration.design.HostTextButton
 import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import android.content.Context
 import android.content.Intent
@@ -99,9 +100,9 @@ internal const val OPEN_INTEGRATION = "open_integration_settings"
 @Composable
 internal fun IntegrationButton() {
     val context = LocalContext.current
-    TextButton(onClick = {
+    HostTextButton(R.string.main_api, onClick = {
         context.tryOpen(Intent(context, MainActivity::class.java).putExtra(OPEN_INTEGRATION, true))
-    }) { HostTranslatableText(R.string.main_api) }
+    })
 }
 
 internal fun placementHint(context: Context, kind: String, entry: IslandConfiguration): String = when (kind) {
