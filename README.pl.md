@@ -13,6 +13,17 @@ Wybierz **Ustawienia > Język aplikacji** i wyszukaj nazwę lub kod języka. Zmi
 
 Włącz edycję w **Ustawieniach > Tłumaczenia**. Przytrzymaj wiersz, przycisk lub etykietę w aplikacji albo edytorze wtyczki, aby porównać tekst z angielskim oryginałem. Brakujące tłumaczenia możesz uzupełniać kolejno i wyeksportować swoje zmiany do XML.
 
+## Migracja do Nesland
+
+Korzystasz już z Tasker Island Integration? Wyeksportuj istniejący profil, zadanie lub projekt Taskera jako XML. W Nesland przejdź do **Ustawienia → Kopia zapasowa → Wczytaj konfigurację → Z Tasker Island Integration**, wybierz eksport i sprawdź przekonwertowaną kopię przed wczytaniem jej w Taskerze. Obsługiwane akcje wyspy i profile zostaną dostosowane, a nieobsługiwane bloki pozostaną bez zmian.
+
+<details>
+<summary>Gdzie znaleźć migrację</summary>
+
+<p align="center"><a href="screenshots/pl-tasker-migration.png"><img src="screenshots/pl-tasker-migration.png" width="420" alt="Menu Wczytaj konfigurację w Nesland z importem Tasker Island Integration"></a></p>
+
+</details>
+
 ## Szybki start
 
 Potrzebujesz Androida 11 lub nowszego i [oryginalnego Essentials](https://github.com/sameerasw/essentials) z obsługą aplikacji na wyspie. Do przykładu poniżej potrzebujesz też Taskera.
