@@ -288,6 +288,12 @@ jobs:
             fi
           done
           unzip -tq "source-bundle/taskerpluginlibrary-$version-sources.jar"
+          # The published source JAR omits the matching build files, wrapper and resources.
+          dependency_source="project/docs/third-party/TaskerPluginLibrary-$version-corresponding-source.zip"
+          test "$version" = '0.4.10'
+          printf '%s  %s\n' '9648e3c4d952b70520751c3107c229434b08f6fba32f7fd784f928cb71b1a4bb' "$dependency_source" | sha256sum -c -
+          unzip -tq "$dependency_source"
+          cp "$dependency_source" source-bundle/
           (cd project && python3 scripts/ci_gradle.py bash ./gradlew --no-daemon :app:dependencies --configuration releaseRuntimeClasspath) > source-bundle/runtime-dependencies.txt
           cp project/LICENSE project/app/src/main/assets/licenses/{THIRD_PARTY_NOTICES.md,GPL-3.0.txt,APACHE-2.0.txt} source-bundle/
           (cd source-bundle && zip -q ../dist/source.zip *)
