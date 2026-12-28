@@ -19,6 +19,8 @@ if os.environ.get("ISLAND_KIT_REQUIRE_PIN") == "1":
 root_build = (KIT / "build.gradle.kts").read_text()
 if 'val kitGroup = "pl.nes0x.islandkit"' not in root_build:
     raise SystemExit("Island Kit Maven group is not pl.nes0x.islandkit")
+if 'val kitVersion = "1.0.0"' not in root_build:
+    raise SystemExit("Pin the reviewed Island Kit 1.0.0 commit before building a release")
 if not all((KIT / module).is_dir() for module in (
     "island-sdk", "island-sdk-compose", "island-cards-core", "island-cards-ui", "island-tasker-plugin",
 )):

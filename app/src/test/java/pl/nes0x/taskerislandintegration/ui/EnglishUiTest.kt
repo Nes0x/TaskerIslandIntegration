@@ -39,7 +39,7 @@ class EnglishUiTest {
             composeRule.onNodeWithText("Next").performClick()
             composeRule.onNodeWithText("Next").performClick()
             composeRule.onNodeWithTag("builder_inline_preview").performClick()
-            composeRule.onNodeWithText("Check before adding").performClick()
+            composeRule.onNodeWithTag("builder_test").performClick()
             composeRule.onNodeWithText(composeRule.activity.getString(R.string.review_offline)).assertExists()
             composeRule.runOnIdle { assertEquals(0, IslandStore.load(composeRule.activity, "item").size) }
             composeRule.onNodeWithText("Save in app").performClick()
@@ -61,7 +61,7 @@ class EnglishUiTest {
             composeRule.onNodeWithText("Pill text").performScrollTo().performTextReplacement("%BATT%")
             composeRule.onNodeWithText("Export").performClick()
             composeRule.onNodeWithTag("builder_inline_preview").performClick()
-            composeRule.onNodeWithText("Check before adding").performClick()
+            composeRule.onNodeWithTag("builder_test").performClick()
             composeRule.onNodeWithText("75%").assertExists()
             composeRule.onNodeWithText("Save anyway").performClick()
             composeRule.runOnIdle {

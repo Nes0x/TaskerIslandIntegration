@@ -774,6 +774,8 @@ plugin_open_builder|nesland-island-kit/island-cards-ui/src/main/res/values/strin
 plugin_optional_filters|nesland-island-kit/island-cards-ui/src/main/res/values/strings.xml
 plugin_query_prompt|nesland-island-kit/island-cards-ui/src/main/res/values/strings.xml
 plugin_save|nesland-island-kit/island-cards-ui/src/main/res/values/strings.xml
+plugin_save_automate|app/src/main/res/values/strings.xml
+plugin_save_macrodroid|app/src/main/res/values/strings.xml
 plugin_task_variables|nesland-island-kit/island-cards-ui/src/main/res/values/strings.xml
 portable_explanation|app/src/main/res/values/strings.xml
 preset_flashlight|nesland-island-kit/island-cards-ui/src/main/res/values/strings.xml
@@ -998,6 +1000,8 @@ whats_new_fields|app/src/main/res/values/whats_new_strings.xml
 whats_new_fields_body|app/src/main/res/values/whats_new_strings.xml
 whats_new_fixes|app/src/main/res/values/whats_new_strings.xml
 whats_new_fixes_body|app/src/main/res/values/whats_new_strings.xml
+whats_new_hosts|app/src/main/res/values/strings.xml
+whats_new_hosts_body|app/src/main/res/values/strings.xml
 whats_new_images|app/src/main/res/values/whats_new_strings.xml
 whats_new_images_body|app/src/main/res/values/whats_new_strings.xml
 whats_new_language_body|app/src/main/res/values/strings.xml

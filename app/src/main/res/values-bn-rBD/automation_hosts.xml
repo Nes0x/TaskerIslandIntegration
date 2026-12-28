@@ -1,0 +1,7 @@
+<resources>
+    <string name="plugin_save_macrodroid">MacroDroid-এ সেভ করুন</string>
+    <string name="plugin_save_automate">Automate-এ সেভ করুন</string>
+    <string name="inline_save_in_tasker_c1017bcf">Tasker-এ সেভ করুন</string>
+    <string name="whats_new_title">নতুন কী আছে?</string>
+    <string name="whats_new_done">ঠিক আছে</string>
+</resources>

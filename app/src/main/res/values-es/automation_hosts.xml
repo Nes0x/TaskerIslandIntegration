@@ -1,0 +1,6 @@
+<resources>
+    <string name="plugin_save_macrodroid">Guardar en MacroDroid</string>
+    <string name="plugin_save_automate">Guardar en Automate</string>
+    <string name="inline_save_in_tasker_c1017bcf">Guardar en Tasker</string>
+    <string name="whats_new_title">Novedades</string>
+</resources>

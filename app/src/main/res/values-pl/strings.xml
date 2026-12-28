@@ -2,7 +2,7 @@
     <string name="update_channel_name">Aktualizacje aplikacji</string>
     <string name="app_name">Tasker Island Integration</string>
     <string name="island_label">@string/app_name</string>
-    <string name="island_description">Pokazuje na wyspie treści wysyłane z Taskera.</string>
+    <string name="island_description">Pokazuj na wyspie treści z Taskera, MacroDroid lub Automate.</string>
     <string name="builder_json_field_label">JSON / json:</string>
     <string name="builder_send_intent_button">Kopiuj do Send Intent</string>
     <string name="update_notification_title">Dostępna wersja %1$s</string>
@@ -83,7 +83,7 @@
         <item quantity="many">%1$d zapisanych elementów</item>
         <item quantity="other">%1$d zapisanego elementu</item>
     </plurals>
-    <string name="invalid_tasker_token">Ta akcja nie ma dostępu. Otwórz ją w Taskerze i zapisz ponownie.</string>
+    <string name="invalid_tasker_token">Otwórz tę akcję w aplikacji do automatyzacji i zapisz ją ponownie.</string>
     <string name="invalid_configuration">Sprawdź ustawienia akcji i zapisz ją ponownie.</string>
     <string name="send_invalid_json">Odrzucono polecenie. Sprawdź format JSON.</string>
     <string name="send_rejected">Odrzucono polecenie: %1$s</string>
@@ -299,7 +299,7 @@
     <string name="pill_icon_chip_hint">Jeśli ikona korzysta z akcentu wyspy, kapsułka ma kolorowe tło i czarną ikonę. Wyłącz „Pokazuj jako kapsułkę” dla tego dodatku, żeby akcent trafił na ikonę.</string>
     <string name="tone_follows_essentials">Ikona przejmuje aktualny kolor wyspy. Może się zmieniać razem z muzyką.</string>
     <string name="export_save_does_not_run">Zapisujesz tylko ustawienia akcji. Uruchom zadanie w Taskerze, żeby wysłać element.</string>
-    <string name="export_copy_does_not_send">Kopiowanie niczego nie wysyła. Aby od razu wypróbować element, wybierz „Sprawdź przed dodaniem”.</string>
+    <string name="export_copy_does_not_send">Kopiowanie niczego nie wysyła. Aby wypróbować element, wybierz Testuj.</string>
     <string name="builder_line_tap_note">Dotknięcie linii otwiera widok rozwinięty, jeśli jest włączony. Nie uruchamia akcji przypisanej do pigułki.</string>
     <string name="builder_document_failed">Nie udało się użyć tego pliku lub JSON-u. Spróbuj ponownie w sekcji Importuj JSON.</string>
     <string name="builder_document_saved">Zapisano plik JSON.</string>
@@ -346,4 +346,8 @@
     <string name="language_no_results">Nie znaleziono języków</string>
     <string name="whats_new_language_body">Wyszukaj nazwę lub kod języka. Wybrany język obowiązuje w Kreatorze i edytorach Taskera.</string>
     <string name="whats_new_translation_body">Przytrzymaj wiersz, aby go przetłumaczyć, lub uzupełnij brakujące tłumaczenia w ustawieniach. Zmiany możesz zapisać w XML. Ekran eksportu pokazuje teraz samą konfigurację.</string>
+    <string name="plugin_save_macrodroid">Zapisz w MacroDroid</string>
+    <string name="plugin_save_automate">Zapisz w Automate</string>
+    <string name="whats_new_hosts">Aplikacje do automatyzacji</string>
+    <string name="whats_new_hosts_body">W Taskerze, MacroDroid i Automate użyjesz tej samej wtyczki. Wybierz akcję, zdarzenie lub warunek wyspy.</string>
 </resources>

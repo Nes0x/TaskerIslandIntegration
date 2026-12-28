@@ -62,10 +62,10 @@ class BuilderNavigationTest {
         assertTrue(targetBounds.bottom - targetBounds.top >= 48.dp)
 
         preview.performClick()
-        ui.onNodeWithTag("builder_test").assertDoesNotExist()
+        ui.onNodeWithTag("builder_test").assertIsDisplayed().assertIsEnabled()
         ui.onNodeWithTag("builder_preview_details").assertIsDisplayed()
         ui.onNode(isDialog()).assertDoesNotExist()
-        ui.onNodeWithText("Check before adding").assertIsDisplayed()
+        ui.onNodeWithText("Check before adding").assertDoesNotExist()
     }
 
     @Test fun reviewingBlankDefaultPillShowsItOnceAndKeepsOtherLivePills() {
@@ -78,7 +78,7 @@ class BuilderNavigationTest {
         try {
             preview.performClick()
             draftDots().assertCountEquals(1)
-            ui.onNodeWithText("Check before adding").performClick()
+            ui.onNodeWithTag("builder_test").performClick()
             ui.onNodeWithText(context.getString(R.string.review_save)).performClick()
             ui.onNode(isDialog()).assertDoesNotExist()
             ui.runOnIdle {
@@ -182,6 +182,10 @@ class BuilderNavigationTest {
         step("Export").performClick().assertIsSelected()
         action("Save in Tasker").assertIsDisplayed()
         ui.onNodeWithTag("builder_inline_preview").performClick()
-        ui.onNode(top and hasText("Check before adding")).assertIsDisplayed()
+        ui.onNode(top and hasText("Check before adding")).assertDoesNotExist()
+        ui.onNode(footer and hasTestTag("builder_test")).assertIsDisplayed().performClick()
+        ui.onNode(isDialog()).assertExists()
+        ui.onNodeWithText("Cancel").performClick()
+        ui.onNodeWithTag("builder_preview_details").assertIsDisplayed()
     }
 }

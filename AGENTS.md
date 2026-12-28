@@ -55,7 +55,7 @@
 
 ## Island Kit
 
-- SDK, SDK Compose, card core, card UI and Tasker plugin come from the sibling repository `../nesland-island-kit` via `includeBuild`, as `pl.nes0x.islandkit:*:0.1.0-alpha.1`. The app retains the Essentials host adapter, stable component wrappers and host-aware plugin dispatch; the Kit provides reusable editor and Tasker contracts. This repository no longer builds against `../essentials`.
+- SDK, SDK Compose, card core, card UI and Tasker plugin come from the sibling repository `../nesland-island-kit` via `includeBuild`, as `pl.nes0x.islandkit:*:1.0.0`. The app retains the Essentials host adapter, stable component wrappers and host-aware plugin dispatch; the Kit provides reusable editor and Tasker contracts. This repository no longer builds against `../essentials`.
 - Run the Kit's complete unit-test and Debug Build tasks alongside the app checks at the end of the phase. The new modules have standalone CI in the Kit repository and are also checked by the app workflow.
-- The local Island Kit repository has no remote and no artifacts have been published. CI definitions pin the intended repository but cannot run until the owner creates or authorizes that remote; never create a remote or publish artifacts independently.
+- The Island Kit repository is staged privately at Nes0x/nesland-island-kit. The staging CI checks the pinned revision using a read-only deploy key stored in GitHub Secrets. No artifacts have been published. Do not change visibility or publish independently.
 - Do not re-add local copies of those packages. Change shared code in the kit and keep the wire contract (`com.sameerasw.island.*`, AIDL), `applicationId`, and Tasker component names unchanged.

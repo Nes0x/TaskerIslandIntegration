@@ -14,3 +14,10 @@ local.properties
 keystore.properties
 __pycache__/
 .DS_Store
+*.pfx
+*.pem
+*.key
+signing.properties
+.env
+.env.*
+*.hprof

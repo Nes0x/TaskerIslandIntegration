@@ -2,7 +2,7 @@
     <string name="update_channel_name">App updates</string>
     <string name="app_name">Tasker Island Integration</string>
     <string name="island_label">@string/app_name</string>
-    <string name="island_description">Displays content from Tasker on the Island.</string>
+    <string name="island_description">Show content from Tasker, MacroDroid or Automate on the Island.</string>
     <string name="builder_json_field_label">JSON / json:</string>
     <string name="builder_send_intent_button">Copy for Send Intent</string>
     <string name="update_notification_title">Version %1$s available</string>
@@ -81,7 +81,7 @@
         <item quantity="one">%1$d saved element</item>
         <item quantity="other">%1$d saved elements</item>
     </plurals>
-    <string name="invalid_tasker_token">This action does not have access. Open it in Tasker and save it again.</string>
+    <string name="invalid_tasker_token">Reopen this action in your automation app and save it again.</string>
     <string name="invalid_configuration">Check the action settings and save again.</string>
     <string name="send_invalid_json">Command rejected. Check the JSON format.</string>
     <string name="send_rejected">Command rejected: %1$s</string>
@@ -297,7 +297,7 @@
     <string name="pill_icon_chip_hint">For icons using the Island accent, chip mode puts the accent on the background and draws the icon black. Turn off “Show as a chip” for this add-on to use the accent on the icon.</string>
     <string name="tone_follows_essentials">This follows the current color of the Island. It can change with the music.</string>
     <string name="export_save_does_not_run">Saving here configures the action. Run the task in Tasker to send the element.</string>
-    <string name="export_copy_does_not_send">Copying does not send anything. To try it now, use “Check before adding”.</string>
+    <string name="export_copy_does_not_send">Copying does not send anything. To try it now, choose Test.</string>
     <string name="builder_line_tap_note">Tapping the line opens the expanded view if it’s enabled. It doesn’t run the pill’s tap action.</string>
     <string name="builder_document_failed">Could not use that JSON or file. Open Import JSON to try again.</string>
     <string name="builder_document_saved">JSON file saved.</string>
@@ -344,4 +344,8 @@
     <string name="language_no_results">No matching languages</string>
     <string name="whats_new_language_body">Search by name or language code. The builder and Tasker editors use your selection.</string>
     <string name="whats_new_translation_body">Hold a row to translate it or review missing labels in Settings. You can export your changes as XML. The export step now focuses on your configuration.</string>
+    <string name="plugin_save_macrodroid">Save in MacroDroid</string>
+    <string name="plugin_save_automate">Save in Automate</string>
+    <string name="whats_new_hosts">Automation apps</string>
+    <string name="whats_new_hosts_body">Use the same plug-in in Tasker, MacroDroid or Automate. Choose an Island action, event or condition.</string>
 </resources>

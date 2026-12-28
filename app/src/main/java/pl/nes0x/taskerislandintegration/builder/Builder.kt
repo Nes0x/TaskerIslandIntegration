@@ -80,7 +80,7 @@ fun BuilderScreen(
     val nextStep = steps.getOrNull(steps.indexOf(builderState.step) + 1)
     val nextLabelRes = when {
         nextStep != null -> KitR.string.builder_next
-        onSave != null -> R.string.inline_save_in_tasker_c1017bcf
+        onSave != null -> pl.nes0x.taskerislandintegration.app.LocalPluginSaveLabel.current
         else -> R.string.inline_copy_for_tasker_6c1fd501
     }
     var focusedOption by rememberSaveable(builderState.mode) { mutableStateOf<String?>(null) }
@@ -212,10 +212,8 @@ fun BuilderScreen(
                 nextEnabled = nextStep != null || canExport,
                 onExit = onExit,
                 onBack = ::backStep,
-                // Expanded previews and commands already offer review in the top panel.
-                onTest = if (hasPreview && !previewExpanded) ({ reviewing = true }) else null,
+                onTest = { reviewing = true },
                 testEnabled = canExport,
-                testDescription = stringResource(R.string.review_test),
                 onNext = {
                     when {
                         nextStep != null -> goTo(nextStep)
@@ -228,9 +226,8 @@ fun BuilderScreen(
         preview = { modifier, maxHeight, scrollState ->
             TaskerPreviewPanel(
                 builderState, configuration, rules.surface, feedback, TaskerIslandPreviewRenderer,
-                modifier, maxHeight, scrollState, canExport, previewExpanded,
+                modifier, maxHeight, scrollState, previewExpanded,
                 onToggle = { previewExpanded = !previewExpanded },
-                onReview = { reviewing = true },
             )
         },
     ) {

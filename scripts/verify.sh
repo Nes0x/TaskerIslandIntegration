@@ -20,7 +20,7 @@ if [[ "$mode" == "--check-kit" ]]; then
 fi
 git diff --check
 git diff --cached --check
-python3 scripts/check_project.py
+if [[ "$mode" == static ]]; then python3 scripts/check_project.py --app-only; else python3 scripts/check_project.py; fi
 python3 scripts/check_release_hygiene.py
 python3 -B -m unittest discover -s scripts
 python3 -B -m unittest discover -s .github/scripts

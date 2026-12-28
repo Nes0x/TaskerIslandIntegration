@@ -5,7 +5,7 @@ import android.content.Intent
 import pl.nes0x.islandkit.cards.configuration.CardEventData
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 
-internal const val TASKER_PACKAGE = "net.dinglisch.android.taskerm"
+internal const val TASKER_PACKAGE = AutomationHosts.TASKER
 
 object TaskerEvents {
     const val ACTION = "pl.nes0x.taskerislandintegration.TAPPED"

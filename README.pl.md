@@ -2,11 +2,13 @@
 
 [English](README.md) · **Polski**
 
-Pokaż dane z Taskera na wyspie Essentials. Wyświetl poziom baterii obok aparatu albo dodaj kartę z przyciskami, które uruchamiają zadania w Taskerze.
+Pokaż na wyspie Essentials dane z **Taskera, MacroDroid lub Automate**. Wyświetl poziom baterii obok aparatu albo dodaj kartę z przyciskami.
 
-Wybierz **Ustawienia > Język aplikacji** i wyszukaj nazwę lub kod języka. Zmiana obejmuje też edytory Taskera. Brakujące tłumaczenia wyświetlają się po angielsku.
+W MacroDroid dodaj akcję lub wyzwalacz **Tasker/Locale Plugin**. W Automate użyj bloku **Plug-in action** albo **Plug-in event**. Wybierz Tasker Island Integration, skonfiguruj element i zapisz go w aplikacji, z której otwarto wtyczkę. Dostępność zmiennych i zdarzeń zależy od aplikacji. Pliki profili XML i bezpośrednie powiadomienia TAPPED w trybie bezpiecznym są przeznaczone dla Taskera. [Instrukcja](DOCS.md#automation-hosts) · [Informacje o wydaniu](RELEASE_NOTES.md)
 
-Włącz edycję w **Ustawieniach > Tłumaczenia**. Przytrzymaj wiersz lub etykietę w aplikacji albo edytorze Taskera, aby porównać tekst z angielskim oryginałem. Brakujące tłumaczenia możesz uzupełniać kolejno i wyeksportować swoje zmiany do XML.
+Wybierz **Ustawienia > Język aplikacji** i wyszukaj nazwę lub kod języka. Zmiana obejmuje też edytory wtyczki. Brakujące tłumaczenia wyświetlają się po angielsku.
+
+Włącz edycję w **Ustawieniach > Tłumaczenia**. Przytrzymaj wiersz lub etykietę w aplikacji albo edytorze wtyczki, aby porównać tekst z angielskim oryginałem. Brakujące tłumaczenia możesz uzupełniać kolejno i wyeksportować swoje zmiany do XML.
 
 ## Szybki start
 

@@ -341,7 +341,7 @@ class BuilderUiTest {
     @Test fun wizardShowsPreviewFeedbackAndTestAtEveryStep() {
         val preview = ui.onNodeWithTag("builder_inline_preview")
         val details = ui.onNodeWithTag("builder_preview_details")
-        val review = ui.onNodeWithText("Check before adding")
+        val review = ui.onNodeWithTag("builder_test")
         inlinePreviewText(ui.activity.getString(R.string.builder_shape_empty_preview)).assertExists()
         ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextInput("Demo card")
         inlinePreviewText("Demo card").assertExists()
@@ -349,7 +349,7 @@ class BuilderUiTest {
         for (step in listOf("Content", "Options", "Export")) {
             ui.onNodeWithText(step).performClick()
             preview.assertIsDisplayed()
-            review.assertDoesNotExist()
+            review.assertIsDisplayed().assertIsEnabled()
             preview.performClick()
             details.assertExists()
             review.assertIsDisplayed().assertIsEnabled()
@@ -491,7 +491,7 @@ class BuilderUiTest {
         ui.onNodeWithText("Import").performClick()
         inlinePreviewText(ui.activity.getString(KitR.string.preview_audio_fallback)).assertExists()
         ui.onNodeWithTag("builder_inline_preview").performClick()
-        ui.onNodeWithText("Check before adding").performClick()
+        ui.onNodeWithTag("builder_test").performClick()
         ui.onNode(hasText("Lyrics") and hasAnyAncestor(isDialog())).assertExists()
         ui.onNodeWithText("Save in app").assertDoesNotExist()
     }
@@ -541,7 +541,7 @@ class BuilderUiTest {
         ui.onNodeWithText("Export").performClick()
         val before = ui.runOnIdle { IslandStore.load(ui.activity, "brief") }
         ui.onNodeWithTag("builder_inline_preview").performClick()
-        ui.onNodeWithText("Check before adding").assertIsDisplayed().assertIsEnabled().performClick()
+        ui.onNodeWithTag("builder_test").assertIsDisplayed().assertIsEnabled().performClick()
         ui.onNodeWithText("This preview uses sample data.", substring = true).assertExists()
         ui.onNodeWithText("Battery 75%").assertExists()
         ui.onNodeWithText("Send command").assertDoesNotExist()
@@ -560,7 +560,7 @@ class BuilderUiTest {
             ui.onNode(hasText("Card title") and hasSetTextAction()).performScrollTo().performTextReplacement("Battery %BATT%")
             ui.onNodeWithText("Export").performClick()
             ui.onNodeWithTag("builder_inline_preview").performClick()
-            ui.onNodeWithText("Check before adding").performClick()
+            ui.onNodeWithTag("builder_test").performClick()
             ui.onNodeWithText("Battery 75%").assertExists()
             ui.runOnIdle { org.junit.Assert.assertFalse(IslandStore.load(ui.activity, "brief").any { it["key"] == key }) }
             ui.onNodeWithText("Save anyway").performClick()

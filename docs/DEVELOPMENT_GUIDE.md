@@ -24,7 +24,7 @@ Apply the shared swipe detector to the screen scaffold. Observe consumed presses
 - **Builder feedback:** Put validation, display limitations and operation results in Feedback. Keep field help, correction messages inside an active dialog, and confirmations next to their controls. Use one short, tappable highlight for new important feedback or an operation result, not a repeating animation.
 - **Options navigation:** Open a focused page for a section or subgroup with several visible settings. Keep a single setting in its current list. Keep the pinned preview and Feedback available; Back returns to the preceding category or list at the same scroll position.
 - **Motion:** Keep editor transitions short. Respect the Reduce motion preference and Android's animation setting; never make a state change depend on an animation finishing. Animate the smallest changing area, with one resize owner per panel. Use stable keys for animated saved rows and remove outgoing controls immediately.
-- **Actions and accessibility:** The shared dock offers **Test** while the preview is collapsed. Keep **Check before adding** in the expanded preview bar in both editors, or directly in the top navigation for a command without a preview. Keep the editor scrollable with the keyboard open and reserve its inset only once. Use simple English and Polish string resources. Give icon-only actions localized accessibility labels and 48 dp touch targets; don't announce decorative icons twice. Verify both editors at a narrow width, with large text and light and dark themes. Use `BuilderUiTest`, `MaterialUiTest` and `EnglishUiTest` for relevant changes; distinguish tests from what you actually saw on a device.
+- **Actions and accessibility:** The shared bottom dock always offers **Test** in both editors, including expanded previews and commands without a preview. The preview stays interactive without duplicating or moving the test action. Keep the editor scrollable with the keyboard open and reserve its inset only once. Use simple English and Polish string resources. Give icon-only actions localized accessibility labels and 48 dp touch targets; don't announce decorative icons twice. Verify both editors at a narrow width, with large text and light and dark themes. Use `BuilderUiTest`, `MaterialUiTest` and `EnglishUiTest` for relevant changes; distinguish tests from what you actually saw on a device.
 
 ## Code and tests
 
@@ -55,6 +55,8 @@ including the button ID and value. Repeat after an in-place update. Test revocat
 
 ## Tasker and builder contracts
 
+AutomationHostsTest in the Kit checks caller eligibility and per-recipient isolation. PluginEditorTest saves from all three supported apps and rejects unknown callers. PluginProtocolTest exercises event lookup across profiles and package-scoped state queries. BriefInteractionTest checks that secure raw callbacks stay scoped to Tasker. Run all four suites when adding a host.
+
 The kit's Tasker block and field contracts define stable action names and variable substitution; app components and `PluginProtocol` remain responsible for host dispatch. IslandAction is a free-mode builder and IslandQuery uses IslandQueryType. AnyEvent retains its activity identity and adds the optional event_filter. PluginProtocol matches that filter only for AnyEvent, then applies kind/key/ID filters. Preserve unfiltered AnyEvent configurations. Kit `PluginIcons`, `BuilderPresentation` and `AppAppearance` provide display-only icons and localized labels; do not write display labels into persisted JSON or bundles. The app supplies its Essentials-backed renderer through `IslandPreviewRenderer`.
 
 When editing these areas, cover current blocks and rejection of removed blocks in PluginProtocolTest and step navigation and labels in BuilderUiTest, MaterialUiTest and EnglishUiTest. Keep the public contract and manifest routes intact.
@@ -77,9 +79,7 @@ For code changes, obey [phase-end verification](../AGENTS.md#verification): do n
 
 Keep the kit revision and Tasker application/component contracts recorded in the phase completion notes. Test an existing Tasker profile against both the original Essentials host and compatible Nesland where a device is available; record device results separately from unit tests.
 
-## Build
-
-For local release-like testing, run `./gradlew :app:assemblePerformance`. This non-debuggable variant uses the debug signing certificate and preserves the published package ID. It cannot update a release-signed installation.er rules and verification
+## Builder rules and verification
 
 BuilderSchema supplies field types and groups. BuilderState retains edits. BuilderRules.active
 controls field visibility and payload inclusion. BuilderRules.errors blocks submission.

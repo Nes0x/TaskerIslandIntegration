@@ -5,7 +5,7 @@
     <string name="whats_new_preview">Pill and line at a glance</string>
     <string name="whats_new_preview_body">The pinned preview shows the wider pill and the line together when both fit. Tap or swipe down to expand. Switch on Capsule to see the colored look.</string>
     <string name="whats_new_test">Preview or test on the Island</string>
-    <string name="whats_new_test_body">Try Brief cards, switches, buttons and pages in the preview without sending anything. Use “Check before adding” for a real test in Essentials.</string>
+    <string name="whats_new_test_body">Try Brief cards, switches, buttons and pages in the preview without sending anything. Choose Test for a real test in Essentials.</string>
     <string name="whats_new_feedback">Feedback in one place</string>
     <string name="whats_new_feedback_body">Feedback shows warnings, reasons an element may be hidden and the latest test result.</string>
     <string name="whats_new_navigation">Clearer options and navigation</string>

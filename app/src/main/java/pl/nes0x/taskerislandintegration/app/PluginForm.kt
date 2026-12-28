@@ -89,16 +89,18 @@ internal fun PluginForm(block: TaskerBlock, state: BuilderState, onExit: () -> U
                 }.onFailure { error = it.configurationMessage(context, R.string.review_json) }
             }) { HostTranslatableText(KitR.string.plugin_open_builder) }
         }
-        Button(
-            onClick = { save(values.toMap()) },
-            enabled = !keyTooLong && (!customJson || !values["json"].isNullOrBlank()) &&
-                (block != TaskerBlock.IslandQuery || selectedQuery != null) &&
-                !retired,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-        ) {
-            PluginIcon("save", tint = LocalContentColor.current)
-            Spacer(Modifier.width(8.dp))
-            HostTranslatableText(KitR.string.plugin_save)
+        val label = pl.nes0x.taskerislandintegration.app.LocalPluginSaveLabel.current
+        pl.nes0x.taskerislandintegration.design.HostActionTarget(label, modifier = Modifier.fillMaxWidth()) { target ->
+            Button(
+                onClick = { save(values.toMap()) },
+                enabled = !keyTooLong && (!customJson || !values["json"].isNullOrBlank()) &&
+                    (block != TaskerBlock.IslandQuery || selectedQuery != null) && !retired,
+                modifier = target.fillMaxWidth().heightIn(min = 52.dp),
+            ) {
+                PluginIcon("save", tint = LocalContentColor.current)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(label))
+            }
         }
     }
 }

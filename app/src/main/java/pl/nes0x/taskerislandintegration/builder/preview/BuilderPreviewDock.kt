@@ -29,7 +29,6 @@ import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
 import pl.nes0x.islandkit.cards.model.Pill
 import pl.nes0x.islandkit.cards.ui.preview.IslandPreviewRenderer
 import pl.nes0x.taskerislandintegration.R
-import pl.nes0x.taskerislandintegration.builder.ReviewBeforeAddingButton
 import pl.nes0x.taskerislandintegration.builder.actionSummary
 import pl.nes0x.taskerislandintegration.design.appExpansionMotion
 import pl.nes0x.taskerislandintegration.design.appPageMotion
@@ -44,11 +43,9 @@ internal fun BuilderPreviewDetails(
     hasSurface: Boolean,
     detailsMaxHeight: Dp,
     scroll: ScrollState,
-    canTest: Boolean,
     capsulePreview: Boolean,
     onCapsulePreviewChange: (Boolean) -> Unit,
     previewRenderer: IslandPreviewRenderer,
-    onTest: () -> Unit,
 ) {
     val context = LocalContext.current
     var previewEvent by remember(mode, configuration) { mutableStateOf("") }
@@ -80,7 +77,6 @@ internal fun BuilderPreviewDetails(
             BuilderLocalContent(mode, configuration, hasSurface, capsulePreview, previewRenderer) { previewEvent = it }
         }
         BuilderLocalPreviewFeedback(previewEvent)
-        ReviewBeforeAddingButton(enabled = canTest, onClick = onTest)
     }
 }
 

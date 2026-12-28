@@ -1,10 +1,14 @@
 # Build and release
 
+## First release with Island Kit
+
+Use the approved clean Kit 1.0.0 commit in config/island-kit.toml. Use the exact reviewed Kit commit. While staging privately, use a read-only Kit deploy key through the ISLAND_KIT_DEPLOY_KEY Actions secret; preserve the public production repository and signing environment. Run the strict Kit check, regenerate the translation catalog, then run the checks below. Read [1.7.0 notes](../RELEASE_NOTES.md). Use version code 12 or a higher unused code if required by the last signed APK. Preserve the existing certificate and historical application ID. Check an in-place upgrade, all three editors, event filtering and revoked access on original Essentials. Only distribute TaskerIslandIntegration-1.7.0.apk with source for both checkouts. Never distribute Performance.
+
 [Android CI & Release APK](../.github/workflows/android-release.yml) groups all applicable checks for PRs to `main`. Pushes never publish. Only a manual run on `main` can sign in the protected `android-release` environment. Check existing runs for the commit first and retry failed jobs only.
 
 | `release_mode` | Notes start after | Result |
 | --- | --- | --- |
-| `build` (default) | Latest published release | Signed artifact and preview only. The summary also shows the stable scope when different. |
+| `build` (default) | Latest published release | Unsigned artifact and preview only. Signing requires an explicit draft, prerelease or stable dispatch. The summary also shows the stable scope when different. |
 | `draft` | Latest published release | Verified, unpublished prerelease draft |
 | `prerelease` | Latest published release, including a beta | Verified draft, then a public beta |
 | `stable` | Latest published stable release | Verified draft, then a public stable release covering all intervening betas |
@@ -40,7 +44,7 @@ Update the release name, minimum version code, and localized highlights in `What
 ## Verification and reuse
 
 - `plan` resolves the version, build number and APK reuse. PR static checks run in Documentation; a dispatched Build runs them in `plan` if no tested APK is reused. Keep the workflow path to preserve run numbering.
-- `release` builds an unsigned APK in parallel with `debug` unit tests and Debug assembly. `emulator` smoke-tests Debug on Android 14. The temporary `android-emulator-apk` expires after one day. Unit and compatibility XML reports are retained for seven days.
+- `release` builds an unsigned APK in parallel with `debug` unit tests and Debug and Performance assembly. `emulator` smoke-tests Debug on Android 14. The temporary `android-emulator-apk` expires after one day. Unit and compatibility XML reports are retained for seven days.
 - Use merge commits for PR reuse. The second parent must match a successful same-repository PR run with passing release, debug, emulator and PR gate jobs. If it does not match, a previous full Build at the exact same main commit may be reused instead. An APK is only reusable when the tree, Android version code and checksum match, and its build number is newer than earlier numbered tags. Otherwise CI builds and tests again. Source and notes come from the selected main revision, even when it reuses an APK.
 - An app PR validates its Gradle wrapper once in Security and runs the hygiene scan in Documentation. A manual or scheduled standalone check still performs its own validations. For the companion compatibility job, identical pinned and current SDK inputs are covered by the pinned Android checks; a different or unknown SDK runs the full separate compatibility check. Scheduled and manual compatibility runs still execute the requested SDK checks.
 - In PR CI, Debug builds the base APK separately for the emulator upgrade test when the SDK configuration is byte-identical. This is a different APK, not a second build of the current code.

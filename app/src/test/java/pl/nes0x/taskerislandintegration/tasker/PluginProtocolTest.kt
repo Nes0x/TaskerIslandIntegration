@@ -297,12 +297,31 @@ class PluginProtocolTest {
         assertTrue(runCatching { runBlock(TaskerBlock.IslandAction, "action" to "unknown") }.isFailure)
     }
 
+    @Test fun eachHostCanQueryTheSameEventButNeedsItsOwnAuthorizedBundle() {
+        val before = shadowOf(application).broadcastIntents.size
+        PluginProtocol.emit(application, "item", "a", "tap", "ok", "1", "private")
+        val requests = shadowOf(application).broadcastIntents.drop(before)
+        assertEquals(AutomationHosts.packages, requests.map { it.getPackage() })
+        requests.forEach { request ->
+            assertFalse(request.hasExtra("data"))
+            assertFalse(request.hasExtra("token"))
+            assertThrows(IllegalArgumentException::class.java) {
+                PluginProtocol.execute(application, Intent(request).setAction(TaskerPluginConstants.ACTION_QUERY_CONDITION))
+            }
+            val result = PluginProtocol.execute(application, config(TaskerBlock.AnyEvent).putExtras(request))
+            assertEquals("private", result?.getString("%ti_data"))
+        }
+        val count = shadowOf(application).broadcastIntents.size
+        PluginProtocol.refreshStates(application)
+        assertEquals(AutomationHosts.packages, shadowOf(application).broadcastIntents.drop(count).map { it.getPackage() })
+    }
+
     @Test fun filteredEventsAreCorrelatedAcrossProfiles() {
         val block = TaskerBlock.AnyEvent
         for (gesture in IslandEventFilter.entries.map { it.gesture }.filter { it.isNotBlank() }) {
             PluginProtocol.emit(application, "item", "a", gesture, "ok", "1", "payload")
             val request = shadowOf(application).broadcastIntents.last { it.getStringExtra(TaskerPluginConstants.EXTRA_ACTIVITY) == block.activity }
-            assertEquals("net.dinglisch.android.taskerm", request.`package`)
+            assertTrue(AutomationHosts.accepts(request.`package`))
             fun query(key: String, identifier: String) = PluginProtocol.execute(application,
                 config(block, "key" to key, "id" to identifier).putExtras(request))
             assertNull(query("other", "ok"))

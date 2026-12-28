@@ -1,6 +1,7 @@
 """Check the Tasker contract without an Android SDK."""
 from pathlib import Path
 import json
+import os
 import re
 import sys
 import tomllib
@@ -70,7 +71,16 @@ for folder in ("values", "values-pl"):
         default_keys = keys
     elif keys != default_keys:
         sys.exit("English and Polish resources differ")
-catalog = (sources / "builder/BuilderTemplates.kt").read_text()
+kit = Path(os.environ.get("ISLAND_KIT_DIR", root.parent / "nesland-island-kit"))
+if not kit.exists() and "--app-only" in sys.argv:
+    print("Application metadata checked. Shared contracts require the pinned Kit job.")
+    sys.exit(0)
+ui = kit / "island-cards-ui/src/main"
+for folder, strings in resource_strings.items():
+    for path in (ui / "res" / folder).glob("*.xml"):
+        strings.update({node.get("name"): node.text or "" for node in ET.parse(path).getroot().findall("string")})
+default_keys = resource_strings["values"].keys() & resource_strings["values-pl"].keys()
+catalog = (ui / "java/pl/nes0x/taskerislandintegration/builder/BuilderTemplates.kt").read_text()
 template_refs = re.findall(
     r"BuilderTemplate\(\s*R\.string\.\w+,\s*R\.string\.\w+,\s*R\.drawable\.\w+,\s*R\.string\.(\w+)\s*,?\s*\)",
     catalog,
@@ -84,7 +94,7 @@ for folder, strings in resource_strings.items():
             sys.exit(f"Invalid builder template: {folder}/{template_ref}")
 print(f"Tasker contract, Island Kit revision, resources and {len(template_refs)} template variants OK")
 
-plugin = sources / "tasker"
+plugin = kit / "island-tasker-plugin/src/main/java/pl/nes0x/taskerislandintegration/tasker"
 blocks = (plugin / "PluginBlocks.kt").read_text()
 routes = {
     "COMMAND": "com.twofortyfouram.locale.intent.action.EDIT_SETTING",
@@ -114,7 +124,8 @@ for name, kind, label in declared:
     node = manifest.find(f"./application/activity[@{android}name='{package}.Edit{name}']")
     if (node is None or node.get(android + "exported") != "true"
             or node.get(android + "label") != "@string/" + label or label not in default_keys
-            or node.find(f"./intent-filter/action[@{android}name='{routes[kind]}']") is None
+            or (name == "ForkState" and node.find("./intent-filter") is not None)
+            or (name != "ForkState" and node.find(f"./intent-filter/action[@{android}name='{routes[kind]}']") is None)
             or f"class Edit{name} : PluginEditor(TaskerBlock.{name})" not in components):
         sys.exit(f"Invalid editor for {name}")
 print(f"Verified {len(declared)} Tasker editor routes and bilingual labels")

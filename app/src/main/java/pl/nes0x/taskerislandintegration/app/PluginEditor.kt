@@ -23,10 +23,18 @@ import pl.nes0x.taskerislandintegration.island.IslandBridge
 import pl.nes0x.taskerislandintegration.storage.IslandStore
 import pl.nes0x.taskerislandintegration.tasker.IslandQueryType
 import pl.nes0x.taskerislandintegration.tasker.PluginProtocol
-import pl.nes0x.taskerislandintegration.tasker.TASKER_PACKAGE
+import pl.nes0x.taskerislandintegration.tasker.AutomationHosts
 import pl.nes0x.taskerislandintegration.tasker.TaskerBlock
 import pl.nes0x.taskerislandintegration.tasker.checkTaskerEditorImages
 import pl.nes0x.taskerislandintegration.tasker.editor.PluginForm
+
+internal val LocalPluginSaveLabel = staticCompositionLocalOf { R.string.inline_save_in_tasker_c1017bcf }
+
+internal fun pluginSaveLabel(caller: String?) = when (caller) {
+    AutomationHosts.MACRODROID -> R.string.plugin_save_macrodroid
+    AutomationHosts.AUTOMATE -> R.string.plugin_save_automate
+    else -> R.string.inline_save_in_tasker_c1017bcf
+}
 
 abstract class PluginEditor internal constructor(private val block: TaskerBlock) : LocalizedActivity() {
     private val draft by viewModels<BuilderViewModel>()
@@ -42,7 +50,7 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
         super.onCreate(savedInstanceState)
         val state = draft.state
         if (!draft.initialized) {
-            val previous = if (callingPackage == TASKER_PACKAGE) {
+            val previous = if (AutomationHosts.accepts(callingPackage)) {
                 runCatching { PluginProtocol.read(intent) }.getOrNull()?.takeIf { it.first == block }?.second.orEmpty()
             } else emptyMap()
             if (!draft.restore(this, savedInstanceState)) {
@@ -69,10 +77,12 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
                     WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
                 } else WindowInsets.safeDrawing
                 Surface(Modifier.fillMaxSize().windowInsetsPadding(safeInsets)) {
-                    if (block == TaskerBlock.IslandAction) {
-                        TaskerBuilderScreen(state, onExit = ::finish, onSave = ::save)
-                    } else {
-                        PluginForm(block, state, ::finish, ::save)
+                    CompositionLocalProvider(LocalPluginSaveLabel provides pluginSaveLabel(callingPackage)) {
+                        if (block == TaskerBlock.IslandAction) {
+                            TaskerBuilderScreen(state, onExit = ::finish, onSave = ::save)
+                        } else {
+                            PluginForm(block, state, ::finish, ::save)
+                        }
                     }
                     val notice = saveNotice
                     if (notice != null) {
@@ -106,8 +116,8 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
     }
 
     private fun save(configuration: IslandConfiguration) {
-        // Only the OS-reported Tasker activity caller may receive the API token.
-        if (callingPackage != TASKER_PACKAGE) {
+        // Only an OS-reported supported editor caller may receive the API token.
+        if (!AutomationHosts.accepts(callingPackage)) {
             setResult(RESULT_CANCELED)
             finish()
             return
@@ -133,6 +143,12 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
     }
 
     private fun finishSave(configuration: IslandConfiguration) {
+        // The image confirmation can finish on a different frame. Check before attaching the token.
+        if (!AutomationHosts.accepts(callingPackage)) {
+            setResult(RESULT_CANCELED)
+            finish()
+            return
+        }
         // Check the whole result, including structured Tasker variable metadata, before finish().
         if (configuration.values.sumOf { it.length.toLong() } > MAX_TASKER_RESULT_BYTES / 2) {
             reportSaveSize()

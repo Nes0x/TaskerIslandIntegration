@@ -13,7 +13,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -80,6 +79,7 @@ internal fun WhatsNewDialog(versionName: String, onDismiss: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.labelLarge,
                 )
+                WhatsNewHighlight(PluginGlyph.ACTION.wire, R.string.whats_new_hosts, R.string.whats_new_hosts_body)
                 WhatsNewHighlight("appearance", R.string.app_language, R.string.whats_new_language_body)
                 WhatsNewHighlight("settings", pl.nes0x.islandkit.cards.ui.R.string.local_translation_title, R.string.whats_new_translation_body)
                 WhatsNewHighlight("peek", R.string.whats_new_compact, R.string.whats_new_compact_body)
@@ -91,7 +91,7 @@ internal fun WhatsNewDialog(versionName: String, onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { HostTranslatableText(R.string.whats_new_done) }
+            pl.nes0x.taskerislandintegration.design.HostTextButton(R.string.whats_new_done, onDismiss)
         },
     )
 }

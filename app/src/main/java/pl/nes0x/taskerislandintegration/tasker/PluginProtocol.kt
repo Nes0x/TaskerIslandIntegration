@@ -130,16 +130,8 @@ internal object PluginProtocol {
         return block to TaskerFields.read(bundle)
     }
 
-    private fun request(context: Context, block: TaskerBlock, nonce: String? = null) {
-        val request = Intent(TaskerPluginConstants.ACTION_REQUEST_QUERY).setPackage(TASKER_PACKAGE)
-            .addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
-            .putExtra(TaskerPluginConstants.EXTRA_ACTIVITY, block.activity)
-        if (nonce != null) {
-            TaskerPlugin.Event.addPassThroughMessageID(request)
-            TaskerPlugin.Event.addPassThroughData(request, Bundle().apply { putString("ti_nonce", nonce) })
-        }
-        context.sendBroadcast(request)
-    }
+    private fun request(context: Context, block: TaskerBlock, nonce: String? = null) =
+        requestPluginQuery(context, block.activity, "ti_nonce", nonce)
 
     private val pending = PendingEvents()
 

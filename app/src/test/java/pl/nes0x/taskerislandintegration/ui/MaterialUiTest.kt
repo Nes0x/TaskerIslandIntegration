@@ -2,6 +2,7 @@ package pl.nes0x.taskerislandintegration.ui
 
 import android.content.ClipboardManager
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -242,7 +243,8 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Dalej").performClick()
         composeRule.onNode(hasStateDescription("Krok 3 z 3 · Eksport")).assertExists()
         composeRule.onNodeWithTag("builder_inline_preview").performClick()
-        composeRule.onNodeWithText("Sprawdź przed dodaniem").assertExists()
+        composeRule.onNodeWithText("Sprawdź przed dodaniem").assertDoesNotExist()
+        composeRule.onNodeWithTag("builder_test").assertIsDisplayed().assertIsEnabled()
     }
 
     @Test
@@ -323,7 +325,7 @@ class MaterialUiTest {
             .performScrollTo().performTextReplacement("Deszcz")
         composeRule.onNodeWithText("Dla utworu „Deszcz”").assertIsDisplayed()
         composeRule.onNodeWithTag("builder_inline_preview").performClick()
-        composeRule.onNodeWithText("Sprawdź przed dodaniem").performClick()
+        composeRule.onNodeWithTag("builder_test").assertIsDisplayed().performClick()
         composeRule.onNodeWithText(composeRule.activity.getString(R.string.review_audio_unavailable)).assertExists()
         composeRule.onNodeWithText("Zamknij").performClick()
     }
@@ -334,7 +336,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Polecenie").performClick()
         composeRule.onNodeWithText("Usuń wszystkie").performScrollTo().performClick()
         composeRule.onNodeWithText("Eksport").performClick()
-        composeRule.onNodeWithText("Sprawdź przed dodaniem").performClick()
+        composeRule.onNodeWithTag("builder_test").assertIsDisplayed().performClick()
         composeRule.onNodeWithText("elementów do usunięcia z aplikacji i Essentials", substring = true).assertExists()
         composeRule.onNodeWithText("{", substring = true).assertDoesNotExist()
         composeRule.onNodeWithText("Anuluj").performClick()

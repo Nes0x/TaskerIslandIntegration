@@ -1,6 +1,7 @@
 package pl.nes0x.taskerislandintegration.ui
 
 import androidx.annotation.StringRes
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -59,6 +60,7 @@ class ReviewMessagesUiTest {
         ui.onNodeWithText("Import").performClick()
         text(KitR.string.builder_step_export).performClick()
         if (hasPreview) ui.onNodeWithTag("builder_inline_preview").performClick()
-        text(R.string.review_test).performClick()
+        text(R.string.review_test).assertDoesNotExist()
+        ui.onNodeWithTag("builder_test").assertIsDisplayed().performClick()
     }
 }

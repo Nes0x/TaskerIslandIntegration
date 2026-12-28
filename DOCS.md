@@ -2,6 +2,12 @@
 
 [Quick start](README.md#get-started) · [Tasker blocks and filters](#tasker-plugin)
 
+## Automation hosts
+
+The Tasker/Locale plugin accepts Tasker, MacroDroid and Automate. Choose a plugin action to publish a test element with a fixed key. Save it, run the automation and verify it on the Essentials Island. Configure an Island event with the same key, tap the element and check the returned fields. Test the Active condition before and after removing the element. Variable substitution and event delivery require support from the installed host version. Tasker XML export and import remain specific to Tasker.
+
+Only a supported Android calling package can save a plugin result with the API token. Treat saved automation files as sensitive. The Kit routes state refreshes and event queries to each package separately. A query contains the editor component and optionally an event identifier. The receiver checks the credential before returning event data. The separate SEND and TAPPED transports below keep their existing access rules.
+
 ## Send and receive
 
 Use **System → Send Intent** with action `pl.nes0x.taskerislandintegration.SEND`, package
@@ -315,7 +321,7 @@ repeating an icon-only preview line. Review details still distinguish sending a 
 confirmation that Essentials displayed it. The small preview stays above the form as you scroll. Tap the bar to expand or collapse it in place. In the expanded bar, try page navigation, text input and
 buttons locally. The preview shows the page number even without an extra page change action.
 **Export** shows the Tasker events and JSON. **Feedback** lists problems and tips.
-In both editors, choose **Test** in the bottom bar or expand the preview and choose **Check before adding**. Both open the same review before anything is sent. Commands without a preview show that action directly in the top navigation. Swipe across the form, or tap a step, to move between steps.
+In both editors, choose **Test** in the bottom bar at any step, even with an expanded preview or a command without a preview. This opens a review before anything is sent. Swipe across the form, or tap a step, to move between steps.
 Confirming a test can replace, evict or delete real entries. Use disposable keys for testing.
 You can also open the review when you use a variable. When values are still unknown, the preview uses samples. **Send anyway** sends the original display text to Essentials without substituting values. With Essentials disconnected, **Save anyway** saves it locally. Neither happens until you confirm. Variables in targets, commands or fields that require a typed value must be resolved by running the saved task in Tasker.
 

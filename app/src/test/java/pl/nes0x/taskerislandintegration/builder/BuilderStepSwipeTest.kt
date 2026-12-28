@@ -64,14 +64,15 @@ class BuilderStepSwipeTest {
         ui.onNodeWithText("Content").assertIsSelected()
     }
 
-    @Test fun draggingUpFromTheTestButtonCollapsesAShortPreviewWithoutOpeningTheTest() {
+    @Test fun draggingUpFromExpandedPreviewHeaderCollapsesWithoutOpeningTheTest() {
         ui.onNodeWithTag("builder_inline_preview").performClick()
         val preview = ui.onNodeWithTag("builder_preview_details").assertIsDisplayed()
-        ui.onNodeWithText("Check before adding").performTouchInput {
+        ui.onNodeWithTag("builder_inline_preview").performTouchInput {
             val start = Offset(centerX, centerY)
             swipe(start, start - Offset(0f, 80.dp.toPx()), durationMillis = 480)
         }
         preview.assertDoesNotExist()
+        ui.onNodeWithTag("builder_test").assertIsDisplayed()
         ui.onNode(isDialog()).assertDoesNotExist()
         ui.onNodeWithText("Content").assertIsSelected()
     }

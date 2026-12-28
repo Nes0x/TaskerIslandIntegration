@@ -21,18 +21,23 @@ import pl.nes0x.taskerislandintergration.EditIslandAction
 class PluginEditorTest {
     @get:Rule val ui = createAndroidComposeRule<EditIslandAction>()
 
-    @Test fun saveReturnsIslandActionToHost() {
+    @Test fun saveReturnsIslandActionToHost() = saveFrom(AutomationHosts.TASKER)
+    @Test fun macroDroidCanSaveAnAction() = saveFrom(AutomationHosts.MACRODROID)
+    @Test fun automateCanSaveAnAction() = saveFrom(AutomationHosts.AUTOMATE)
+
+    private fun saveFrom(host: String) {
         val editor = shadowOf(ui.activity)
-        editor.setCallingPackage("net.dinglisch.android.taskerm")
+        editor.setCallingPackage(host)
         ui.onNodeWithText("Next").performClick()
         ui.onNodeWithText("Next").performClick()
+        // The test rule creates the activity before Robolectric sets the caller.
         ui.onNodeWithText("Save in Tasker").performClick()
         ui.waitForIdle()
         assertEquals(Activity.RESULT_OK, editor.resultCode)
         assertEquals(TaskerBlock.IslandAction, PluginProtocol.read(editor.resultIntent!!)!!.first)
     }
 
-    @Test fun nonTaskerCallerCannotReceiveToken() {
+    @Test fun untrustedCallerCannotReceiveToken() {
         val editor = shadowOf(ui.activity)
         editor.setCallingPackage("example.untrusted")
         ui.onNodeWithText("Next").performClick()

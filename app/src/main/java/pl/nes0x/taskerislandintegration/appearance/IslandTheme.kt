@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package pl.nes0x.taskerislandintegration.appearance
 
 import android.app.Activity
@@ -46,6 +48,6 @@ internal fun Activity.IslandTheme(
         appPaletteColors(palette, dark, pickerHexColor(customColor, allowAlpha = false))
     }
     CompositionLocalProvider(LocalAppMotionEnabled provides appMotionEnabled(reduceMotion)) {
-        MaterialTheme(colorScheme = colors) { TranslationHost(content = content) }
+        MaterialTheme(colorScheme = colors, motionScheme = androidx.compose.material3.MotionScheme.expressive()) { TranslationHost(content = content) }
     }
 }

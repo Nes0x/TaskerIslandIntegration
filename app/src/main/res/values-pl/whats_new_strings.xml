@@ -5,7 +5,7 @@
     <string name="whats_new_preview">Pigułka i linia w podglądzie</string>
     <string name="whats_new_preview_body">Przypięty podgląd pokazuje szerszą pigułkę i linię obok siebie, gdy jest miejsce. Rozwiń go dotknięciem lub gestem w dół. Włącz „Kapsułka”, by zobaczyć pigułkę na kolorowym tle.</string>
     <string name="whats_new_test">Podgląd i test na wyspie</string>
-    <string name="whats_new_test_body">Wypróbuj karty podsumowania, przełączniki, przyciski i strony bez wysyłania. Aby sprawdzić element w Essentials, wybierz „Sprawdź przed dodaniem”.</string>
+    <string name="whats_new_test_body">Wypróbuj karty podsumowania, przełączniki, przyciski i strony bez wysyłania. Aby sprawdzić element w Essentials, wybierz Testuj.</string>
     <string name="whats_new_feedback">Uwagi w jednym miejscu</string>
     <string name="whats_new_feedback_body">W sekcji Uwagi znajdziesz ostrzeżenia, przyczyny ukrycia elementu i wynik ostatniego testu.</string>
     <string name="whats_new_navigation">Prostsze opcje i nawigacja</string>

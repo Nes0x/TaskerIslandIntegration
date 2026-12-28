@@ -16,7 +16,11 @@ android {
     androidResources {
         // Keep every region of a supported language; the locale picker controls
         // the canonical choices and can distinguish Portuguese/Chinese variants.
-        val localeConfig = rootProject.file("../nesland-island-kit/island-cards-core/src/main/res/xml/island_kit_locales_config.xml")
+        val kit = providers.gradleProperty("islandKitDir")
+            .orElse(providers.environmentVariable("ISLAND_KIT_DIR"))
+            .orElse("../nesland-island-kit")
+        val localeConfig = rootProject.file(kit.get())
+            .resolve("island-cards-core/src/main/res/xml/island_kit_locales_config.xml")
         localeFilters += Regex("android:name=\"([^\"]+)\"")
             .findAll(localeConfig.readText())
             .map { it.groupValues[1].substringBefore('-') }
@@ -28,7 +32,7 @@ android {
         applicationId = "pl.nes0x.taskerislandintergration"
         minSdk = 30
         targetSdk = 35
-        val releaseCode = 11
+        val releaseCode = 12
         versionCode = (System.getenv("VERSION_CODE")?.toInt() ?: releaseCode).coerceAtLeast(releaseCode)
         versionName = "1.7.0"
     }
@@ -54,7 +58,6 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
-    lint { checkReleaseBuilds = false; abortOnError = false }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
@@ -64,11 +67,11 @@ android {
 }
 
 dependencies {
-    implementation("pl.nes0x.islandkit:island-sdk:0.1.0-alpha.1")
-    implementation("pl.nes0x.islandkit:island-sdk-compose:0.1.0-alpha.1")
-    implementation("pl.nes0x.islandkit:island-cards-core:0.1.0-alpha.1")
-    implementation("pl.nes0x.islandkit:island-cards-ui:0.1.0-alpha.1")
-    implementation("pl.nes0x.islandkit:island-tasker-plugin:0.1.0-alpha.1")
+    implementation("pl.nes0x.islandkit:island-sdk:1.0.0")
+    implementation("pl.nes0x.islandkit:island-sdk-compose:1.0.0")
+    implementation("pl.nes0x.islandkit:island-cards-core:1.0.0")
+    implementation("pl.nes0x.islandkit:island-cards-ui:1.0.0")
+    implementation("pl.nes0x.islandkit:island-tasker-plugin:1.0.0")
     implementation(libs.tasker.plugin)
     implementation(libs.gson)
     implementation(libs.kotlinx.coroutines.android)
