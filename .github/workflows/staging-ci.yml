@@ -48,7 +48,7 @@ jobs:
           python3 scripts/sync_island_kit.py
           bash scripts/verify.sh static
           python3 ../nesland-island-kit/scripts/check_locales.py .
-          python3 scripts/generate_translation_catalog.py
+          python3 ../nesland-island-kit/scripts/generate_translation_catalog.py .
           git diff --exit-code -- app/src/main/assets app/src/main/res/raw
 
       - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
