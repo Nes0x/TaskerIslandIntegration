@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Use the shared full-area translation targets and context-menu focus in the Creator dock.
+
 - Edit labels by holding a row or control in the app and plug-in editors. Review missing translations, validate formatting and export local changes as XML.
 - Remove event and Send Intent instruction panels from the Builder export step. JSON copy, Send Intent, profiles and event delivery remain available.
 

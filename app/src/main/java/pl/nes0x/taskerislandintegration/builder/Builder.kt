@@ -78,11 +78,11 @@ fun BuilderScreen(
     val steps = builderSteps(hasPreview)
     val previousStep = steps.getOrNull(steps.indexOf(builderState.step) - 1)
     val nextStep = steps.getOrNull(steps.indexOf(builderState.step) + 1)
-    val nextLabel = stringResource(when {
+    val nextLabelRes = when {
         nextStep != null -> KitR.string.builder_next
         onSave != null -> R.string.inline_save_in_tasker_c1017bcf
         else -> R.string.inline_copy_for_tasker_6c1fd501
-    })
+    }
     var focusedOption by rememberSaveable(builderState.mode) { mutableStateOf<String?>(null) }
     var focusedSubgroup by rememberSaveable(builderState.mode) { mutableStateOf<Int?>(null) }
     val activeOption = focusedOption.takeIf { builderState.step == 1 }
@@ -208,7 +208,7 @@ fun BuilderScreen(
         dock = {
             BuilderDock(
                 canGoBack = backAction != BuilderBackAction.Exit,
-                nextLabel = nextLabel,
+                nextLabelRes = nextLabelRes,
                 nextEnabled = nextStep != null || canExport,
                 onExit = onExit,
                 onBack = ::backStep,
