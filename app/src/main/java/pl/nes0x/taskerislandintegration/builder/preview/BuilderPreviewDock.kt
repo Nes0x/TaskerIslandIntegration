@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.builder.preview
 
+import pl.nes0x.taskerislandintegration.design.hostTranslationEditTarget
 import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import android.content.Context
 import androidx.compose.foundation.ScrollState
@@ -67,8 +68,8 @@ internal fun BuilderPreviewDetails(
                     FilterChip(
                         selected = capsulePreview,
                         onClick = { onCapsulePreviewChange(!capsulePreview) },
-                        label = { HostTranslatableText(R.string.preview_capsule_toggle) },
-                        modifier = Modifier.testTag("builder_preview_capsule_toggle"),
+                        label = { Text(stringResource(R.string.preview_capsule_toggle)) },
+                        modifier = Modifier.hostTranslationEditTarget(R.string.preview_capsule_toggle).testTag("builder_preview_capsule_toggle"),
                     )
                 }
             } else {

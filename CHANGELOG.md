@@ -2,7 +2,7 @@
 
 ## 1.7.0 (unreleased)
 
-- Hold any part of the confirmation, appearance, profile and library controls to translate them without running their actions.
+- Hold any part of the confirmation, appearance, preview, profile and library controls to translate them without running their actions.
 - Translate update controls across their full touch area. Keep status text in the current language and bound release metadata reads.
 - Save plugin actions, conditions and events from MacroDroid and Automate as well as Tasker. Keep the original Essentials connection, saved profiles and secure Tasker callback.
 - Match the editor save label to the calling app and make the full save button available to the translation editor.
