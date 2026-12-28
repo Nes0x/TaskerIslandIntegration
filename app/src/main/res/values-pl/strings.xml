@@ -5,11 +5,6 @@
     <string name="island_description">Pokazuje na wyspie treści wysyłane z Taskera.</string>
     <string name="builder_json_field_label">JSON / json:</string>
     <string name="builder_send_intent_button">Kopiuj do Send Intent</string>
-    <string name="tasker_setup_action_label">Akcja</string>
-    <string name="tasker_setup_package_label">Pakiet</string>
-    <string name="tasker_setup_class_label">Klasa</string>
-    <string name="tasker_setup_target_label">Cel</string>
-    <string name="tasker_setup_broadcast_receiver">Odbiornik rozgłoszeniowy</string>
     <string name="update_notification_title">Dostępna wersja %1$s</string>
     <string name="update_notification_text">Zobacz, co nowego, i pobierz aktualizację z GitHuba.</string>
     <string name="essentials_original">Oryginalny Essentials</string>
@@ -126,10 +121,6 @@
     <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Wycofane opcje</string>
     <string name="inline_view_preview_29c42fe5">Po rozwinięciu</string>
     <string name="inline_warnings_1_s_ccf2942d">Uwagi (%1$s)</string>
-    <string name="inline_events_sent_to_tasker_48afbac4" formatted="false">Eventy wysyłane do Taskera</string>
-    <string name="inline_tasker_plugin_3f4a6469" formatted="false">Wtyczka Taskera</string>
-    <string name="inline_set_up_tasker_df0571ea" formatted="false">Konfiguracja Taskera</string>
-    <string name="inline_add_system_send_intent_and_p_8a092722" formatted="false">W Taskerze wybierz System → Send Intent i wklej skopiowany tekst do pola Extra.</string>
     <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker wstawi te wartości przy uruchomieniu zadania</string>
     <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Akcja zamknie stronę zaraz po otwarciu.</string>
     <string name="inline_no_effect_a38d35e3" formatted="false">Bez efektu</string>
@@ -184,10 +175,8 @@
     <string name="token_warning">Zapisane akcje i profile Taskera przestaną działać. Zapisz je ponownie i zmień token w Send Intent.</string>
     <string name="licenses">Licencje</string>
     <string name="signature_detail">Odcisk certyfikatu podpisu\n%1$s</string>
-    <string name="send_token_note">Do Send Intent dodaj też token z Ustawień → Dostęp i integracja.</string>
     <string name="portable_explanation">Te wycofane opcje nie są dostępne w nowych konfiguracjach Essentials.</string>
     <string name="no_matches">Brak pasujących elementów</string>
-    <string name="intent_events">Zdarzenia przez intencje</string>
     <string name="unsupported_target">Wybierz inny rodzaj. To polecenie nie obsługuje elementu typu „%1$s”.</string>
     <string name="variable_delivery_description">Kod wyniku polecenia</string>
     <string name="variable_feedback_description">Wynik polecenia i pominięte zmiany</string>
@@ -351,10 +340,10 @@
     <string name="preview_line_opens_view">Otwiera widok rozwinięty</string>
     <string name="preview_line_no_view">Brak widoku rozwiniętego</string>
     <string name="preview_brief_opened">Otwarto stronę podsumowania</string>
-    <string name="tasker_event_details">%1$s (%2$s)</string>
     <string name="unknown_tasker_variable">Nieznana zmienna Taskera: %1$s</string>
     <string name="invalid_tasker_query">Wybierz w Taskerze, co chcesz sprawdzić.</string>
     <string name="app_language">Język aplikacji</string>
     <string name="language_no_results">Nie znaleziono języków</string>
     <string name="whats_new_language_body">Wyszukaj nazwę lub kod języka. Wybrany język obowiązuje w Kreatorze i edytorach Taskera.</string>
+    <string name="whats_new_translation_body">Przytrzymaj wiersz, aby go przetłumaczyć, lub uzupełnij brakujące tłumaczenia w ustawieniach. Zmiany możesz zapisać w XML. Ekran eksportu pokazuje teraz samą konfigurację.</string>
 </resources>

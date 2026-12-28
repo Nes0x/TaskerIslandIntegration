@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.ui
 
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,7 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.unit.dp
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.design.BuilderIcon
@@ -55,7 +56,7 @@ internal fun WhatsNewAboutButton() {
 
     var open by rememberSaveable { mutableStateOf(false) }
     OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.whats_new_title))
+        HostTranslatableText(R.string.whats_new_title)
     }
     if (open) WhatsNewDialog(version.name, onDismiss = {
         WhatsNewState.record(context, version)
@@ -68,7 +69,7 @@ internal fun WhatsNewDialog(versionName: String, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { DesignIcon("refresh", Modifier.size(28.dp)) },
-        title = { Text(stringResource(R.string.whats_new_title)) },
+        title = { HostTranslatableText(R.string.whats_new_title) },
         text = {
             Column(
                 Modifier.verticalScroll(rememberScrollState()),
@@ -80,6 +81,7 @@ internal fun WhatsNewDialog(versionName: String, onDismiss: () -> Unit) {
                     style = MaterialTheme.typography.labelLarge,
                 )
                 WhatsNewHighlight("appearance", R.string.app_language, R.string.whats_new_language_body)
+                WhatsNewHighlight("settings", pl.nes0x.islandkit.cards.ui.R.string.local_translation_title, R.string.whats_new_translation_body)
                 WhatsNewHighlight("peek", R.string.whats_new_compact, R.string.whats_new_compact_body)
                 WhatsNewHighlight("tap", R.string.whats_new_fields, R.string.whats_new_fields_body)
                 WhatsNewHighlight("settings", R.string.whats_new_original, R.string.whats_new_original_body)
@@ -89,7 +91,7 @@ internal fun WhatsNewDialog(versionName: String, onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.whats_new_done)) }
+            TextButton(onClick = onDismiss) { HostTranslatableText(R.string.whats_new_done) }
         },
     )
 }
@@ -111,9 +113,8 @@ private fun WhatsNewHighlight(icon: String, title: Int, description: Int) {
                 BuilderIcon(icon, Modifier.size(22.dp))
             }
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
-                Text(
-                    stringResource(description),
+                HostTranslatableText(title, style = MaterialTheme.typography.titleSmall)
+                HostTranslatableText(description,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

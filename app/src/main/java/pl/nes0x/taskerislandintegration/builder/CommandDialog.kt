@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.builder
 
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import android.content.Context
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -9,7 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -111,21 +112,21 @@ internal fun CommandDialog(
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite },
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (images.omitted) Text(stringResource(KitR.string.image_size_field_warning))
+                if (images.omitted) HostTranslatableText(KitR.string.image_size_field_warning)
                 when {
                     command == null -> {
-                        Text(context.getString(R.string.review_invalid))
+                        HostTranslatableText(R.string.review_invalid)
                         ExpandablePanel(context.getString(R.string.review_details)) { Text(parsed.exceptionOrNull()?.message.orEmpty()) }
                     }
-                    failed -> Text(context.getString(KitR.string.review_failed))
+                    failed -> HostTranslatableText(KitR.string.review_failed)
                     result != null -> ReviewResult(result!!)
                     blocked -> { Text(Delivery.BLOCKED.message(context)); IntegrationButton() }
                     currentTargetIssue != null -> Text(currentTargetIssue.message(context))
                     canSend -> {
                         if (literalPreviewMode != null) {
-                            Text(stringResource(R.string.review_sample_warning))
+                            HostTranslatableText(R.string.review_sample_warning)
                             BuilderSamplePreview(literalPreviewMode, configuration)
-                            Text(stringResource(R.string.review_send_literal_warning))
+                            HostTranslatableText(R.string.review_send_literal_warning)
                         }
                         Text(remember(command, IslandBridge.version, connection) {
                             command.impact(context, System.currentTimeMillis(), connection == Connection.CONNECTED) { IslandStore.load(context, it) }
@@ -158,9 +159,9 @@ internal fun CommandDialog(
                 connection != Connection.CONNECTED -> context.getString(R.string.review_save)
                 else -> context.getString(R.string.review_send)
             }) }
-            else TextButton(onClick = close) { Text(context.getString(KitR.string.inline_close_573daf18)) }
+            else TextButton(onClick = close) { HostTranslatableText(KitR.string.inline_close_573daf18) }
         },
-        dismissButton = { if (canSend) TextButton(onClick = close) { Text(context.getString(KitR.string.main_cancel)) } },
+        dismissButton = { if (canSend) TextButton(onClick = close) { HostTranslatableText(KitR.string.main_cancel) } },
     )
 }
 

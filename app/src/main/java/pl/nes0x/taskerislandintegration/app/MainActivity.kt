@@ -1,5 +1,7 @@
 package pl.nes0x.taskerislandintegration.app
 
+import pl.nes0x.taskerislandintegration.design.HostActionTarget
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import android.os.Bundle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -22,7 +24,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -119,7 +121,7 @@ private fun ApplicationScreen(
         },
         topBar = {
             if (tab != 1) TopAppBar(
-                title = { Text(if (tab == 0) stringResource(R.string.app_short_name) else stringResource(R.string.main_tab_settings)) },
+                title = { HostTranslatableText(if (tab == 0) R.string.app_short_name else R.string.main_tab_settings) },
             )
         },
         contentWindowInsets = if (tab == 1) {
@@ -154,26 +156,27 @@ private fun DockedAppNavigation(selected: Int, onSelect: (Int) -> Unit) {
                 val active = selected == index
                 val selection = appTabSelection(active)
                 val textColor = lerp(colors.onSurfaceVariant, colors.onPrimary, selection)
-                Column(
-                    modifier = Modifier.weight(1f)
-                        .heightIn(min = 52.dp)
-                        .clip(CircleShape)
-                        .background(colors.primary.copy(alpha = selection))
-                        .selectable(selected = active, onClick = { onSelect(index) }, role = Role.Tab)
-                        .padding(horizontal = 4.dp, vertical = 6.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    CompositionLocalProvider(LocalContentColor provides textColor) {
-                        DestinationIcon(index)
-                        Text(
-                            stringResource(label),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = textColor,
-                            textAlign = TextAlign.Center,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+                HostActionTarget(label, modifier = Modifier.weight(1f)) { target ->
+                    Column(
+                        modifier = Modifier.fillMaxWidth()
+                            .heightIn(min = 52.dp)
+                            .clip(CircleShape)
+                            .background(colors.primary.copy(alpha = selection))
+                            .selectable(selected = active, onClick = { onSelect(index) }, role = Role.Tab)
+                            .then(target).padding(horizontal = 4.dp, vertical = 6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        CompositionLocalProvider(LocalContentColor provides textColor) {
+                            DestinationIcon(index)
+                            Text(stringResource(label),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = textColor,
+                                textAlign = TextAlign.Center,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
                 }
             }

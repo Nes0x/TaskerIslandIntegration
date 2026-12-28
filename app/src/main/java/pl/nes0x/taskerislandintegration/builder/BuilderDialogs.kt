@@ -2,7 +2,7 @@ package pl.nes0x.taskerislandintegration.builder
 
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.configurationMessage
 import pl.nes0x.taskerislandintegration.design.ConfirmationDialog

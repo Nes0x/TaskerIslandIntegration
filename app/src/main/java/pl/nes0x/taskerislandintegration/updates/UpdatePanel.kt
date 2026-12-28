@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.updates
 
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import android.Manifest
 import android.content.Intent
 import android.os.Build
@@ -15,7 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.Dispatchers
@@ -56,7 +57,7 @@ internal fun UpdatePanel() {
     Column {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             FieldTitle(stringResource(R.string.updates_heading, installed), stringResource(R.string.updates_description))
-            SwitchRow(stringResource(R.string.updates_notification_switch), scheduled) { enabled ->
+            SwitchRow(R.string.updates_notification_switch, scheduled) { enabled ->
                 if (!enabled) {
                     UpdateNotifications.cancel(context)
                     scheduled = false
@@ -69,9 +70,9 @@ internal fun UpdatePanel() {
                 TextButton(onClick = {
                     context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                         .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
-                }) { Text(stringResource(R.string.updates_allow_notifications)) }
+                }) { HostTranslatableText(R.string.updates_allow_notifications) }
             } else if (denied && !scheduled) {
-                Text(stringResource(R.string.updates_enable_again))
+                HostTranslatableText(R.string.updates_enable_again)
             }
             Button(enabled = !checking, onClick = {
                 checking = true
@@ -100,7 +101,7 @@ internal fun UpdatePanel() {
                             runCatching { context.startActivity(releaseIntent(version)) }.onFailure {
                                 status = context.getString(R.string.updates_no_browser)
                             }
-                        }) { Text(stringResource(R.string.updates_download, version)) }
+                        }) { HostTranslatableText(R.string.updates_download, formatArgs = arrayOf(version)) }
                     }
                 }
             }

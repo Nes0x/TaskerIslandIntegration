@@ -6,6 +6,8 @@ Show Tasker data on the Essentials Island. Display your battery level next to th
 
 In **Settings > App language**, search by language name or code. The app and Tasker editors share the selection. Missing translations use English.
 
+In **Settings > Translations**, enable editing and hold a row or label in the app or Tasker editor. Compare it with the English original, edit missing strings in sequence and export your local changes to XML.
+
 ## Get started
 
 Requires Android 11 or later and the [original Essentials](https://github.com/sameerasw/essentials) with support for Island apps. You will need Tasker for the example below.

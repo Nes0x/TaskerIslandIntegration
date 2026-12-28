@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Edit labels by holding a row or control in the app and plug-in editors. Review missing translations, validate formatting and export local changes as XML.
+- Remove event and Send Intent instruction panels from the Builder export step. JSON copy, Send Intent, profiles and event delivery remain available.
+
 - Search and select the app language in Settings. Keep the builder and plugin editors in sync and preserve parent scroll positions when navigating options.
 
 - Added the 41 shared language choices and reused compatible Island Kit translations; missing text uses English.

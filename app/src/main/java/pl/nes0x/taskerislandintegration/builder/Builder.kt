@@ -12,7 +12,7 @@ import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import kotlinx.coroutines.launch
 import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.islandkit.cards.ui.R as KitR
@@ -25,7 +25,6 @@ import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.MAX_TASKER_RESULT_BYTES
 import pl.nes0x.islandkit.cards.configuration.dynamic
-import pl.nes0x.islandkit.cards.configuration.validation.BuilderRules
 import pl.nes0x.taskerislandintegration.host.extendedFields
 import pl.nes0x.taskerislandintegration.host.forExport
 import pl.nes0x.taskerislandintegration.host.Delivery
@@ -45,7 +44,6 @@ fun BuilderScreen(
     onSave: ((IslandConfiguration) -> Unit)? = null,
     profileContent: (@Composable () -> Unit)? = null,
     onTemplateLoaded: (String) -> Unit = {},
-    taskerExport: @Composable (BuilderState, BuilderRules, Boolean) -> Unit = { _, _, _ -> },
 ) {
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
@@ -257,7 +255,7 @@ fun BuilderScreen(
             2 -> BuilderExport(
                 builderState, rules, IslandBridge.essentials.description(context), canExport,
                 onJsonCopy = { copy(extra = false) },
-                extensionContent = { taskerExport(builderState, rules, plugin) },
+                extensionContent = {},
             )
         }
     }

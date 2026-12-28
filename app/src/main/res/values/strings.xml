@@ -5,11 +5,6 @@
     <string name="island_description">Displays content from Tasker on the Island.</string>
     <string name="builder_json_field_label">JSON / json:</string>
     <string name="builder_send_intent_button">Copy for Send Intent</string>
-    <string name="tasker_setup_action_label">Action</string>
-    <string name="tasker_setup_package_label">Package</string>
-    <string name="tasker_setup_class_label">Class</string>
-    <string name="tasker_setup_target_label">Target</string>
-    <string name="tasker_setup_broadcast_receiver">Broadcast Receiver</string>
     <string name="update_notification_title">Version %1$s available</string>
     <string name="update_notification_text">See what changed and get the update on GitHub.</string>
     <string name="essentials_original">Original Essentials</string>
@@ -124,10 +119,6 @@
     <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Retired options</string>
     <string name="inline_view_preview_29c42fe5">When expanded</string>
     <string name="inline_warnings_1_s_ccf2942d">Warnings (%1$s)</string>
-    <string name="inline_events_sent_to_tasker_48afbac4" formatted="false">Events sent to Tasker</string>
-    <string name="inline_tasker_plugin_3f4a6469" formatted="false">Tasker plugin</string>
-    <string name="inline_set_up_tasker_df0571ea" formatted="false">Set up Tasker</string>
-    <string name="inline_add_system_send_intent_and_p_8a092722" formatted="false">In Tasker, choose System → Send Intent and paste the copied text into Extra.</string>
     <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker supplies these values</string>
     <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">This action closes the page as soon as it opens.</string>
     <string name="inline_no_effect_a38d35e3" formatted="false">No effect</string>
@@ -182,10 +173,8 @@
     <string name="token_warning">Saved Tasker actions and profiles will stop working until you save them again. Update the token in Send Intent too.</string>
     <string name="licenses">Licenses</string>
     <string name="signature_detail">Signing certificate fingerprint\n%1$s</string>
-    <string name="send_token_note">Send Intent also needs the token from Settings → Access and integration.</string>
     <string name="portable_explanation">These retired options are not available in new Essentials configurations.</string>
     <string name="no_matches">No matching elements</string>
-    <string name="intent_events">Send Intent events</string>
     <string name="unsupported_target">Choose another type. This command cannot be used with %1$s.</string>
     <string name="variable_delivery_description">Command status code</string>
     <string name="variable_feedback_description">Command result and skipped changes</string>
@@ -349,10 +338,10 @@
     <string name="preview_line_opens_view">Opens the expanded view</string>
     <string name="preview_line_no_view">No expanded view to open</string>
     <string name="preview_brief_opened">Brief page opened</string>
-    <string name="tasker_event_details">%1$s (%2$s)</string>
     <string name="unknown_tasker_variable">Unknown Tasker variable: %1$s</string>
     <string name="invalid_tasker_query">Choose what to check in Tasker.</string>
     <string name="app_language">App language</string>
     <string name="language_no_results">No matching languages</string>
     <string name="whats_new_language_body">Search by name or language code. The builder and Tasker editors use your selection.</string>
+    <string name="whats_new_translation_body">Hold a row to translate it or review missing labels in Settings. You can export your changes as XML. The export step now focuses on your configuration.</string>
 </resources>

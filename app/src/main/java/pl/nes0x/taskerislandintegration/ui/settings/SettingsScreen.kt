@@ -1,5 +1,7 @@
 package pl.nes0x.taskerislandintegration.ui.settings
 
+import pl.nes0x.taskerislandintegration.design.HostActionTarget
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -15,7 +17,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.painterResource
+import pl.nes0x.taskerislandintegration.translation.TranslationSettingsSheet
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
@@ -82,50 +86,66 @@ internal fun SettingsScreen(
     Column(
         Modifier.fillMaxSize().imePadding().appPageMotion(settingsSections.indexOfFirst { it.id == section } + 1)
             .verticalScroll(key(section) { rememberScrollState() }).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        // ListItem supplies its own vertical padding. Reserve extra spacing for detail forms.
+        verticalArrangement = Arrangement.spacedBy(if (section == null) 0.dp else 12.dp),
     ) {
         if (section == null) {
             AppLanguagePicker()
             HorizontalDivider()
-            settingsSections.forEach { (id, title, description, icon) ->
+            var translations by rememberSaveable { mutableStateOf(false) }
+            HostActionTarget(KitR.string.local_translation_title, descriptionRes = KitR.string.local_translation_summary) { target ->
                 ListItem(
-                    headlineContent = { Text(stringResource(title)) },
-                    supportingContent = { Text(stringResource(description)) },
+                    headlineContent = { Text(stringResource(KitR.string.local_translation_title)) },
+                    supportingContent = { Text(stringResource(KitR.string.local_translation_summary)) },
                     leadingContent = {
-                        Box(
-                            Modifier.size(36.dp).background(
-                                MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.shapes.small,
-                            ),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            if (icon == "appearance" || icon == "info") {
-                                BuilderIcon(icon, Modifier.size(22.dp))
-                            } else DesignIcon(icon, Modifier.size(22.dp))
-                        }
+                        Icon(painterResource(KitR.drawable.rounded_translate_24), null, tint = MaterialTheme.colorScheme.primary)
                     },
-                    trailingContent = { Text("›", Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.headlineSmall) },
-                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
-                    modifier = Modifier.clickable { section = id },
+                    modifier = Modifier.clickable { translations = true }.then(target),
                 )
+            }
+            if (translations) TranslationSettingsSheet("tasker-island", "Nes0x/TaskerIslandIntegration") { translations = false }
+            HorizontalDivider()
+            settingsSections.forEach { (id, title, description, icon) ->
+                HostActionTarget(title, descriptionRes = description) { target ->
+                    ListItem(
+                        headlineContent = { Text(stringResource(title)) },
+                        supportingContent = { Text(stringResource(description)) },
+                        leadingContent = {
+                            Box(
+                                Modifier.size(36.dp).background(
+                                    MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.shapes.small,
+                                ),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                if (icon == "appearance" || icon == "info") {
+                                    BuilderIcon(icon, Modifier.size(22.dp))
+                                } else DesignIcon(icon, Modifier.size(22.dp))
+                            }
+                        },
+                        trailingContent = { Text("›", Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.headlineSmall) },
+                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
+                        modifier = Modifier.clickable { section = id }.then(target),
+                    )
+                }
                 HorizontalDivider()
             }
         } else {
-            TextButton(onClick = { section = null }) { Text(stringResource(R.string.main_back_to_settings)) }
-            Text(stringResource(settingsSections.first { it.id == section }.title), style = MaterialTheme.typography.headlineSmall)
+            TextButton(onClick = { section = null }) { HostTranslatableText(R.string.main_back_to_settings) }
+            HostTranslatableText(settingsSections.first { it.id == section }.title, style = MaterialTheme.typography.headlineSmall)
         }
         if (section == "appearance") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.main_app_theme), style = MaterialTheme.typography.titleMedium)
+                HostTranslatableText(R.string.main_app_theme, style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AppTheme.entries.forEach { option ->
-                        FilterChip(selected = theme == option, onClick = { onThemeChange(option) }, label = { Text(stringResource(option.label)) })
+                        FilterChip(selected = theme == option, onClick = { onThemeChange(option) }, label = { HostTranslatableText(option.label) })
                     }
                 }
             }
             var chooseCustom by rememberSaveable { mutableStateOf(false) }
             val seed = pickerHexColor(customColor, allowAlpha = false) ?: AppPalette.FOREST.swatch
             Column(Modifier.appExpansionMotion(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.appearance_palette), style = MaterialTheme.typography.titleMedium)
+                HostTranslatableText(R.string.appearance_palette, style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AppPalette.entries.filter { it.isAvailable }.forEach { option ->
                         val swatch = when {
@@ -136,23 +156,25 @@ internal fun SettingsScreen(
                         FilterChip(
                             selected = palette == option,
                             onClick = { if (option == AppPalette.CUSTOM) chooseCustom = true else onPaletteChange(option) },
-                            label = { Text(stringResource(option.label)) },
+                            label = { HostTranslatableText(option.label) },
                             leadingIcon = { Box(Modifier.size(14.dp).background(swatch, CircleShape)) },
                         )
                     }
                 }
                 if (palette == AppPalette.CUSTOM) {
-                    Text(stringResource(R.string.palette_custom_contrast),
+                    HostTranslatableText(R.string.palette_custom_contrast,
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            ListItem(
-                headlineContent = { Text(stringResource(R.string.appearance_reduce_motion)) },
-                supportingContent = { Text(stringResource(R.string.appearance_reduce_motion_description)) },
-                trailingContent = { Switch(checked = reduceMotion, onCheckedChange = null) },
-                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
-                modifier = Modifier.toggleable(value = reduceMotion, role = Role.Switch, onValueChange = onReduceMotionChange),
-            )
+            HostActionTarget(R.string.appearance_reduce_motion, descriptionRes = R.string.appearance_reduce_motion_description) { target ->
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.appearance_reduce_motion)) },
+                    supportingContent = { Text(stringResource(R.string.appearance_reduce_motion_description)) },
+                    trailingContent = { Switch(checked = reduceMotion, onCheckedChange = null) },
+                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
+                    modifier = Modifier.toggleable(value = reduceMotion, role = Role.Switch, onValueChange = onReduceMotionChange).then(target),
+                )
+            }
             if (chooseCustom) CustomColorDialog(
                 initial = seed, title = stringResource(KitR.string.color_custom), allowAlpha = false,
                 onDismiss = { chooseCustom = false },
@@ -160,34 +182,34 @@ internal fun SettingsScreen(
             )
         }
         if (section == "api") Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            SwitchRow(stringResource(R.string.main_allow_open_app), allowOpen) {
+            SwitchRow(R.string.main_allow_open_app, allowOpen) {
                 allowOpen = it
                 IslandStore.setAllowOpen(context, it)
                 IslandBridge.republish(context)
             }
-            Text(stringResource(R.string.main_open_app_note), style = MaterialTheme.typography.bodySmall)
+            HostTranslatableText(R.string.main_open_app_note, style = MaterialTheme.typography.bodySmall)
             HorizontalDivider()
-            Text(stringResource(R.string.main_api_token), style = MaterialTheme.typography.titleMedium)
-            Text(stringResource(R.string.main_api_token_description))
-            ExpandablePanel(stringResource(R.string.manage_token)) {
+            HostTranslatableText(R.string.main_api_token, style = MaterialTheme.typography.titleMedium)
+            HostTranslatableText(R.string.main_api_token_description)
+            ExpandablePanel(stringResource(R.string.manage_token), labelRes = R.string.manage_token) {
                 var token by remember(savedToken) { mutableStateOf(savedToken) }
                 OutlinedTextField(token, { if (it.length <= 256) token = it },
                     singleLine = true, modifier = Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(R.string.token_value)) }, shape = IslandInputShape)
+                    label = { HostTranslatableText(R.string.token_value) }, shape = IslandInputShape)
                 if (token != savedToken) {
                     Button(enabled = token.isNotBlank(), onClick = { tokenChange = token }) {
-                        Text(stringResource(R.string.save_token))
+                        HostTranslatableText(R.string.save_token)
                     }
-                    TextButton(onClick = { token = savedToken }) { Text(stringResource(KitR.string.main_cancel)) }
+                    TextButton(onClick = { token = savedToken }) { HostTranslatableText(KitR.string.main_cancel) }
                 } else {
-                    OutlinedButton(onClick = { tokenChange = "" }) { Text(stringResource(R.string.main_generate_token)) }
+                    OutlinedButton(onClick = { tokenChange = "" }) { HostTranslatableText(R.string.main_generate_token) }
                 }
             }
-            SwitchRow(stringResource(R.string.main_allow_unauthenticated), allowUnauthenticated) {
+            SwitchRow(R.string.main_allow_unauthenticated, allowUnauthenticated) {
                 allowUnauthenticated = it
                 IslandStore.setAllowUnauthenticatedAccess(context, it)
             }
-            Text(stringResource(R.string.main_unauthenticated_warning), style = MaterialTheme.typography.bodySmall)
+            HostTranslatableText(R.string.main_unauthenticated_warning, style = MaterialTheme.typography.bodySmall)
             tokenChange?.let { replacement ->
                 ConfirmationDialog(
                     title = stringResource(R.string.change_token),
@@ -203,25 +225,25 @@ internal fun SettingsScreen(
         }
         if (section == "host") HostAccessPanel()
         if (section == "diagnostics") ExpandablePanel(stringResource(R.string.main_manual_json_test), initiallyExpanded = true) {
-            OutlinedTextField(json, { json = it; status = "" }, label = { Text(stringResource(R.string.main_paste_configuration)) }, minLines = 3, maxLines = 8, modifier = Modifier.fillMaxWidth(), shape = IslandInputShape)
+            OutlinedTextField(json, { json = it; status = "" }, label = { HostTranslatableText(R.string.main_paste_configuration) }, minLines = 3, maxLines = 8, modifier = Modifier.fillMaxWidth(), shape = IslandInputShape)
             Button(enabled = json.isNotBlank(), onClick = {
                 pending = runCatching { parseConfiguration(context, json.trim().removePrefix("json:")) - "token" }.getOrNull()
                 status = if (pending == null) context.getString(R.string.review_json) else ""
-            }) { Text(stringResource(R.string.review_test)) }
+            }) { HostTranslatableText(R.string.review_test) }
             pending?.let { CommandDialog(it) { pending = null } }
             if (status.isNotEmpty()) Text(status, style = MaterialTheme.typography.bodySmall)
         }
-        if (section == "diagnostics") ExpandablePanel(stringResource(R.string.main_event_log)) {
-            if (IslandBridge.log.isEmpty()) Text(stringResource(R.string.main_no_events), style = MaterialTheme.typography.bodySmall)
+        if (section == "diagnostics") ExpandablePanel(stringResource(R.string.main_event_log), labelRes = R.string.main_event_log) {
+            if (IslandBridge.log.isEmpty()) HostTranslatableText(R.string.main_no_events, style = MaterialTheme.typography.bodySmall)
             IslandBridge.log.take(15).forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
         }
         if (section == "updates") UpdatePanel()
         if (section == "about") {
             WhatsNewAboutButton()
-            Text(stringResource(R.string.main_copyright))
-            Text(stringResource(R.string.main_gpl_notice))
-            Text(stringResource(R.string.project_url))
-            ExpandablePanel(stringResource(R.string.licenses)) {
+            HostTranslatableText(R.string.main_copyright)
+            HostTranslatableText(R.string.main_gpl_notice)
+            HostTranslatableText(R.string.project_url)
+            ExpandablePanel(stringResource(R.string.licenses), labelRes = R.string.licenses) {
                 for (file in listOf("GPL-3.0.txt", "THIRD_PARTY_NOTICES.md")) {
                     val text = remember(context, file) { context.assets.open("licenses/$file").bufferedReader().use { it.readText() } }
                     Text(text, style = MaterialTheme.typography.bodySmall)
@@ -234,7 +256,7 @@ internal fun SettingsScreen(
 @Composable
 internal fun HostWarning() {
     if (IslandBridge.essentials.publisher == Publisher.UNKNOWN) {
-        Text(stringResource(R.string.essentials_unknown_publisher), color = MaterialTheme.colorScheme.error)
+        HostTranslatableText(R.string.essentials_unknown_publisher, color = MaterialTheme.colorScheme.error)
     }
 }
 
@@ -264,7 +286,7 @@ private fun HostAccessPanel() {
         EssentialsButton()
         grants.forEach { (packageName, fingerprint) ->
             FieldTitle(packageName, context.getString(R.string.signature_detail, fingerprint))
-            OutlinedButton(onClick = { revokePackage = packageName }) { Text(stringResource(R.string.main_revoke_access)) }
+            OutlinedButton(onClick = { revokePackage = packageName }) { HostTranslatableText(R.string.main_revoke_access) }
         }
     }
 

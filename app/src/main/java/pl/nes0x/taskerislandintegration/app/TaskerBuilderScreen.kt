@@ -1,7 +1,7 @@
 package pl.nes0x.taskerislandintegration.app
 
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -9,13 +9,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.taskerislandintegration.builder.BuilderScreen
 import pl.nes0x.taskerislandintegration.builder.BuilderState
 import pl.nes0x.taskerislandintegration.builder.feedback.BuilderOperation
-import pl.nes0x.taskerislandintegration.tasker.TaskerBuilderExport
 import pl.nes0x.taskerislandintegration.tasker.TaskerProfile
 import pl.nes0x.taskerislandintegration.tasker.TaskerProfileList
 import pl.nes0x.taskerislandintegration.tasker.TaskerProfileSaveDialog
@@ -37,21 +36,20 @@ internal fun TaskerBuilderScreen(
         onSave = onSave,
         profileContent = { TaskerProfileList() },
         onTemplateLoaded = { json -> profileOffer = TaskerProfile.entries.firstOrNull { context.getString(it.templateJson) == json } },
-        taskerExport = { builder, rules, plugin -> TaskerBuilderExport(builder, rules, plugin) },
     )
     profileOffer?.let { profile ->
         AlertDialog(
             onDismissRequest = { profileOffer = null },
-            title = { Text(stringResource(R.string.profile_offer_title)) },
-            text = { Text(stringResource(R.string.profile_offer_description)) },
+            title = { HostTranslatableText(R.string.profile_offer_title) },
+            text = { HostTranslatableText(R.string.profile_offer_description) },
             confirmButton = {
                 TextButton(onClick = { profileOffer = null; exportProfile = profile }) {
-                    Text(stringResource(R.string.profile_offer_save))
+                    HostTranslatableText(R.string.profile_offer_save)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { profileOffer = null }) {
-                    Text(stringResource(R.string.profile_offer_skip))
+                    HostTranslatableText(R.string.profile_offer_skip)
                 }
             },
         )

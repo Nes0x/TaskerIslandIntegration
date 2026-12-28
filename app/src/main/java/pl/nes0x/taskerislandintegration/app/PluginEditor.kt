@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.app
 
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -8,7 +9,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.MAX_TASKER_RESULT_BYTES
 import pl.nes0x.islandkit.cards.ui.R as KitR
@@ -79,17 +80,17 @@ abstract class PluginEditor internal constructor(private val block: TaskerBlock)
                         AlertDialog(
                             onDismissRequest = ::dismissSaveNotice,
                             title = { Text(stringResource(if (cleaned == null) R.string.tasker_size_title else R.string.image_size_title)) },
-                            text = { Text(stringResource(notice)) },
+                            text = { HostTranslatableText(notice) },
                             confirmButton = {
                                 if (cleaned != null) Button(onClick = { dismissSaveNotice(); finishSave(cleaned) }) {
-                                    Text(stringResource(R.string.image_size_save_without))
+                                    HostTranslatableText(R.string.image_size_save_without)
                                 } else TextButton(onClick = ::dismissSaveNotice) {
-                                    Text(stringResource(KitR.string.inline_close_573daf18))
+                                    HostTranslatableText(KitR.string.inline_close_573daf18)
                                 }
                             },
                             dismissButton = {
                                 if (cleaned != null) TextButton(onClick = ::dismissSaveNotice) {
-                                    Text(stringResource(KitR.string.main_cancel))
+                                    HostTranslatableText(KitR.string.main_cancel)
                                 }
                             },
                         )

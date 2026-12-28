@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.builder.preview
 
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -14,7 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -62,7 +63,7 @@ internal fun ComponentPreview(
 ) {
     if (mode == CardCommand.MODE) return
     val previewAction = onPreviewAction.takeUnless { compact }
-    if (showCaption) Text(stringResource(R.string.preview_approximate), style = MaterialTheme.typography.labelSmall)
+    if (showCaption) HostTranslatableText(R.string.preview_approximate, style = MaterialTheme.typography.labelSmall)
     Card {
         Column(Modifier.padding(if (compact) 4.dp else 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when (mode) {
@@ -95,8 +96,7 @@ internal fun ComponentPreview(
 
 @Composable
 internal fun FullPreviewHint() {
-    Text(
-        stringResource(R.string.builder_inline_full_preview_hint),
+    HostTranslatableText(R.string.builder_inline_full_preview_hint,
         style = MaterialTheme.typography.bodySmall,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,

@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.tasker.editor
 
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -7,7 +8,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.unit.dp
 import pl.nes0x.islandkit.cards.configuration.ITEM_KEY_LIMIT
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
@@ -70,10 +71,10 @@ internal fun PluginForm(block: TaskerBlock, state: BuilderState, onExit: () -> U
         }
         val retired = block == TaskerBlock.ForkState || selectedQuery == IslandQueryType.Fork ||
             values[IslandEventFilter.FIELD] in setOf("dismiss", "timeout")
-        if (retired) Text(stringResource(R.string.essentials_extended_unsupported), color = MaterialTheme.colorScheme.error)
+        if (retired) HostTranslatableText(R.string.essentials_extended_unsupported, color = MaterialTheme.colorScheme.error)
         if (customJson) {
             OutlinedTextField(values["json"].orEmpty(), { state.setField("json", it); error = "" },
-                label = { Text(stringResource(KitR.string.builder_json_dialog_title)) },
+                label = { HostTranslatableText(KitR.string.builder_json_dialog_title) },
                 minLines = 5, modifier = Modifier.fillMaxWidth(),
                 supportingText = {
                     Text(stringResource(KitR.string.variable_json_hint) + "\n" + stringResource(KitR.string.image_size_variable_help))
@@ -86,7 +87,7 @@ internal fun PluginForm(block: TaskerBlock, state: BuilderState, onExit: () -> U
                     if (authorizationToken != null) state.setField("token", authorizationToken)
                     graphical = true
                 }.onFailure { error = it.configurationMessage(context, R.string.review_json) }
-            }) { Text(stringResource(KitR.string.plugin_open_builder)) }
+            }) { HostTranslatableText(KitR.string.plugin_open_builder) }
         }
         Button(
             onClick = { save(values.toMap()) },
@@ -97,7 +98,7 @@ internal fun PluginForm(block: TaskerBlock, state: BuilderState, onExit: () -> U
         ) {
             PluginIcon("save", tint = LocalContentColor.current)
             Spacer(Modifier.width(8.dp))
-            Text(stringResource(KitR.string.plugin_save))
+            HostTranslatableText(KitR.string.plugin_save)
         }
     }
 }

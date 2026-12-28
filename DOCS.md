@@ -307,7 +307,9 @@ fill in the primary content. **More ways to start** contains the library and JSO
 interactions and lifetime. Commands go straight to **Export**. Tap any step in the step bar
 to jump directly to it, or use **Back** and **Next**. Android system Back also returns to the previous applicable step (commands skip Options); on Content, Back returns to the island or leaves the Tasker editor. Your draft is retained and export and live
 testing still require valid fields. The component picker explains each type and displays an icon.
-Field and choice labels are translated; the original API keys and values remain in JSON.
+In Settings > Translations, enable editing and hold a supported label, control or row. The menu opens the shared editor with the English original and a separate translation field. Keep all format markers. You can show or hide your local edits, reset the current language, review missing translations in order and export an XML file. The browser link opens the companion project without uploading anything. Each app stores its own edits.
+
+The export step shows the configuration and JSON. Instructions for Send Intent and events remain in this reference. API keys, literal templates, profile data and Tasker variables keep their original values.
 Enter your own symbol in **Custom**, or search the complete bundled Material Icons Round catalog in a pill, preview line, Brief card or expanded header. English icon names and aliases are searchable, along with common Polish search terms. The catalog works offline. Material icons are sent as PNGs; existing Tasker profiles and the Essentials SDK do not need to change. The preview groups the compact and expanded content without
 repeating an icon-only preview line. Review details still distinguish sending a request from
 confirmation that Essentials displayed it. The small preview stays above the form as you scroll. Tap the bar to expand or collapse it in place. In the expanded bar, try page navigation, text input and

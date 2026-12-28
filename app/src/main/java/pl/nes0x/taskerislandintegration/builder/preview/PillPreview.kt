@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.builder.preview
 
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
@@ -12,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -88,7 +89,7 @@ internal fun ItemPreview(
     }
     if (item.compactVisible) PillThumbnail(configuration, item, assets, capsulePreview = capsulePreview, onGesture = onGesture)
     if (line != null) {
-        if (!compact) Text(stringResource(R.string.line_preview_label), style = MaterialTheme.typography.labelSmall)
+        if (!compact) HostTranslatableText(R.string.line_preview_label, style = MaterialTheme.typography.labelSmall)
         LineThumbnail(line, assets, compact, onGesture = onGesture)
     } else if (compact && !item.compactVisible && !emptyDraft) {
         FullPreviewHint()

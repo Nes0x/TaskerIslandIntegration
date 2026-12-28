@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.builder
 
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.compose.foundation.ScrollState
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import androidx.compose.foundation.layout.*
@@ -10,7 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -76,6 +77,6 @@ internal fun ReviewBeforeAddingButton(enabled: Boolean, modifier: Modifier = Mod
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 10.dp),
     ) {
-        Text(stringResource(R.string.review_test), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelMedium)
+        HostTranslatableText(R.string.review_test, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelMedium)
     }
 }

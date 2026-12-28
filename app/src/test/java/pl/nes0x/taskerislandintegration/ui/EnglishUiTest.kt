@@ -84,7 +84,7 @@ class EnglishUiTest {
         composeRule.onNodeWithText("Appearance").performClick()
         composeRule.onNodeWithText("App theme").assertExists()
         composeRule.onNodeWithText("Back to settings").performClick()
-        composeRule.onNodeWithText("Access and integration").performClick()
+        composeRule.onNodeWithText("Access and integration").performScrollTo().assertIsDisplayed().performClick()
         composeRule.onNodeWithText("API token").assertExists()
     }
 
@@ -134,7 +134,7 @@ class EnglishUiTest {
     @Test fun editingOrCancellingTokenRotationLeavesExistingActionsAuthorized() {
         val original = IslandStore.token(composeRule.activity)
         composeRule.onNodeWithText("Settings").performClick()
-        composeRule.onNodeWithText("Access and integration").performClick()
+        composeRule.onNodeWithText("Access and integration").performScrollTo().assertIsDisplayed().performClick()
         composeRule.onNodeWithText(original).assertDoesNotExist()
         composeRule.onNodeWithText("Show or change token").performScrollTo().performClick()
         composeRule.onNodeWithText("Token").performTextReplacement("edited")

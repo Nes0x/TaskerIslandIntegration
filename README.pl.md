@@ -6,6 +6,8 @@ Pokaż dane z Taskera na wyspie Essentials. Wyświetl poziom baterii obok aparat
 
 Wybierz **Ustawienia > Język aplikacji** i wyszukaj nazwę lub kod języka. Zmiana obejmuje też edytory Taskera. Brakujące tłumaczenia wyświetlają się po angielsku.
 
+Włącz edycję w **Ustawieniach > Tłumaczenia**. Przytrzymaj wiersz lub etykietę w aplikacji albo edytorze Taskera, aby porównać tekst z angielskim oryginałem. Brakujące tłumaczenia możesz uzupełniać kolejno i wyeksportować swoje zmiany do XML.
+
 ## Szybki start
 
 Potrzebujesz Androida 11 lub nowszego i [oryginalnego Essentials](https://github.com/sameerasw/essentials) z obsługą aplikacji na wyspie. Do przykładu poniżej potrzebujesz też Taskera.

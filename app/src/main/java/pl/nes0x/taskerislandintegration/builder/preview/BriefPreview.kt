@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.builder.preview
 
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -12,7 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -52,7 +53,7 @@ internal fun InteractiveBriefPreview(
     if (pageOpen) {
         Column(pageMotion.fillMaxWidth().testTag("builder_preview_brief_page")) {
             TextButton(onClick = { pageOpen = false }) {
-                Text(stringResource(KitR.string.builder_back))
+                HostTranslatableText(KitR.string.builder_back)
             }
             SurfaceBody(
                 configuration.surfaceKey(CardKind.BRIEF.wire), CardKind.BRIEF.wire, configuration,

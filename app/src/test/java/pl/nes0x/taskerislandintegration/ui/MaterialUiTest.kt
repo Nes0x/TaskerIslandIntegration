@@ -91,7 +91,7 @@ class MaterialUiTest {
         composeRule.onNodeWithText("Ustawienia").performClick()
         composeRule.onNodeWithText("Wygląd").assertExists()
         composeRule.onNodeWithText("Token API").assertDoesNotExist()
-        composeRule.onNodeWithText("Dostęp i integracja").performClick()
+        composeRule.onNodeWithText("Dostęp i integracja").performScrollTo().assertIsDisplayed().performClick()
         composeRule.onNodeWithText("Token API").assertExists()
         composeRule.onNodeWithText("Motyw aplikacji").assertDoesNotExist()
         composeRule.onNodeWithText("Wróć do ustawień").performClick()

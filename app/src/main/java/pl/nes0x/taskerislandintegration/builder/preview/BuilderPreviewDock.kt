@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.builder.preview
 
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import android.content.Context
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.*
@@ -10,7 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -64,17 +65,17 @@ internal fun BuilderPreviewDetails(
             if (mode == CardKind.ITEM.wire && !configuration.isDisabled("compact_visible")) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(R.string.preview_interaction_short_note), Modifier.weight(1f),
+                    HostTranslatableText(R.string.preview_interaction_short_note, Modifier.weight(1f),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     FilterChip(
                         selected = capsulePreview,
                         onClick = { onCapsulePreviewChange(!capsulePreview) },
-                        label = { Text(stringResource(R.string.preview_capsule_toggle)) },
+                        label = { HostTranslatableText(R.string.preview_capsule_toggle) },
                         modifier = Modifier.testTag("builder_preview_capsule_toggle"),
                     )
                 }
             } else {
-                Text(stringResource(note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                HostTranslatableText(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             BuilderLocalContent(mode, configuration, hasSurface, capsulePreview, previewRenderer) { previewEvent = it }
         }
@@ -136,7 +137,7 @@ private fun BuilderLocalContent(
     val attachmentMotion = if (mode == CardKind.ATTACH.wire) Modifier.appPageMotion(if (attachmentVisible) 1 else 0) else Modifier
     if (hasSurface && (mode == CardKind.ITEM.wire || mode == CardKind.ATTACH.wire && attachmentVisible)) {
         Column(attachmentMotion, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.inline_view_preview_29c42fe5), style = MaterialTheme.typography.labelLarge)
+            HostTranslatableText(R.string.inline_view_preview_29c42fe5, style = MaterialTheme.typography.labelLarge)
             previewRenderer.Surface(configuration.surfaceKey(mode), mode, configuration, onAction)
         }
     }

@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.tasker
 
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import android.content.ActivityNotFoundException
 import android.content.ContentResolver
 import android.content.Context
@@ -9,12 +10,11 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -98,13 +98,13 @@ internal fun TaskerProfileSaveDialog(profile: TaskerProfile, close: () -> Unit, 
 
     if (!waitingForFile) AlertDialog(
         onDismissRequest = close,
-        title = { Text(stringResource(profile.templateTitle)) },
-        text = { Text(stringResource(R.string.profile_private_warning)) },
+        title = { HostTranslatableText(profile.templateTitle) },
+        text = { HostTranslatableText(R.string.profile_private_warning) },
         confirmButton = {
-            TextButton(onClick = { save(withCredential = true) }) { Text(stringResource(R.string.profile_save_private)) }
+            TextButton(onClick = { save(withCredential = true) }) { HostTranslatableText(R.string.profile_save_private) }
         },
         dismissButton = {
-            TextButton(onClick = { save(withCredential = false) }) { Text(stringResource(R.string.profile_save_shareable)) }
+            TextButton(onClick = { save(withCredential = false) }) { HostTranslatableText(R.string.profile_save_shareable) }
         },
     )
 }
@@ -125,17 +125,16 @@ internal fun TaskerProfileList() {
     choice?.let { profile ->
         TaskerProfileSaveDialog(profile, close = { choice = null }, onResult = { status = it })
     }
-    if (status != 0) Text(
-        stringResource(status), style = MaterialTheme.typography.bodyMedium,
+    if (status != 0) HostTranslatableText(status, style = MaterialTheme.typography.bodyMedium,
         color = if (status in setOf(R.string.profile_save_failed, R.string.profile_private_local_only))
             MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
     )
     ExpandablePanel(stringResource(R.string.profile_help), icon = "info", card = true) {
-        Text(stringResource(R.string.profile_import_step))
-        Text(stringResource(R.string.profile_setup_step))
+        HostTranslatableText(R.string.profile_import_step)
+        HostTranslatableText(R.string.profile_setup_step)
         val launch = remember(context) { context.packageManager.getLaunchIntentForPackage(TASKER_PACKAGE) }
         if (launch != null) TextButton(onClick = { context.tryOpen(launch) }) {
-            Text(stringResource(R.string.profile_open_tasker))
+            HostTranslatableText(R.string.profile_open_tasker)
         }
     }
 }

@@ -1,5 +1,7 @@
 package pl.nes0x.taskerislandintegration.ui.settings
 
+import pl.nes0x.taskerislandintegration.design.HostActionTarget
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -12,7 +14,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import pl.nes0x.islandkit.cards.core.R as CoreR
@@ -33,12 +35,14 @@ internal fun AppLanguagePicker() {
     val globe: @Composable () -> Unit = {
         Icon(painterResource(R.drawable.ic_language), null, tint = MaterialTheme.colorScheme.primary)
     }
-    ListItem(
-        headlineContent = { Text(title) },
-        supportingContent = { Text(current.nativeName) },
-        leadingContent = globe,
-        modifier = Modifier.clickable { open = true },
-    )
+    HostActionTarget(R.string.app_language) { target ->
+        ListItem(
+            headlineContent = { Text(title) },
+            supportingContent = { Text(current.nativeName) },
+            leadingContent = globe,
+            modifier = Modifier.clickable { open = true }.then(target),
+        )
+    }
     if (!open) return
     val choices = rememberLanguageChoices()
     var query by rememberSaveable { mutableStateOf("") }
@@ -50,10 +54,10 @@ internal fun AppLanguagePicker() {
                 Text(title, style = MaterialTheme.typography.headlineSmall)
                 Text(notice, Modifier.padding(vertical = 12.dp), style = MaterialTheme.typography.bodyMedium)
                 OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth().padding(bottom = 16.dp),
-                    placeholder = { Text(stringResource(R.string.inline_search_a52581e4)) },
+                    placeholder = { HostTranslatableText(R.string.inline_search_a52581e4) },
                     shape = MaterialTheme.shapes.medium, singleLine = true)
             }
-            if (results.isEmpty()) item { Text(stringResource(R.string.language_no_results)) }
+            if (results.isEmpty()) item { HostTranslatableText(R.string.language_no_results) }
             items(results, key = { it.language.code }) { choice ->
                 val language = choice.language
                 val selected = current == language

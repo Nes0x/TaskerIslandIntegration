@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.builder
 
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -100,7 +101,7 @@ internal fun IntegrationButton() {
     val context = LocalContext.current
     TextButton(onClick = {
         context.tryOpen(Intent(context, MainActivity::class.java).putExtra(OPEN_INTEGRATION, true))
-    }) { Text(context.getString(R.string.main_api)) }
+    }) { HostTranslatableText(R.string.main_api) }
 }
 
 internal fun placementHint(context: Context, kind: String, entry: IslandConfiguration): String = when (kind) {
@@ -117,10 +118,10 @@ internal fun VisibilityHelp(kind: String, entry: IslandConfiguration, afterSendL
     val context = LocalContext.current
     ExpandablePanel(context.getString(R.string.help_missing), initiallyExpanded = afterSendLine, icon = "query", card = true) {
         if (kind == CardKind.ATTACH.wire && IslandBridge.previewHostInfo?.supportsAttachments == false) {
-            Text(context.getString(R.string.help_unsupported))
+            HostTranslatableText(R.string.help_unsupported)
         } else {
             if (kind == CardKind.ITEM.wire && entry.isDisabled("compact_visible")) {
-                Text(context.getString(R.string.help_hidden))
+                HostTranslatableText(R.string.help_hidden)
             } else {
                 Text(placementHint(context, kind, entry))
             }
@@ -129,10 +130,10 @@ internal fun VisibilityHelp(kind: String, entry: IslandConfiguration, afterSendL
                     R.string.help_peek else KitR.string.line_hint_enable_after_send), style = MaterialTheme.typography.bodySmall)
             }
             if (kind == CardKind.BRIEF.wire && !entry.hasBriefPage()) {
-                Text(context.getString(R.string.help_page), style = MaterialTheme.typography.bodySmall)
+                HostTranslatableText(R.string.help_page, style = MaterialTheme.typography.bodySmall)
             }
             if (kind == CardKind.ITEM.wire && entry.hasExpanded() || kind == CardKind.BRIEF.wire && entry.hasBriefPage()) {
-                Text(context.getString(R.string.help_view), style = MaterialTheme.typography.bodySmall)
+                HostTranslatableText(R.string.help_view, style = MaterialTheme.typography.bodySmall)
             }
             EssentialsButton(kind)
         }

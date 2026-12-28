@@ -1,12 +1,13 @@
 package pl.nes0x.taskerislandintegration.builder.preview
 
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.unit.dp
 import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
@@ -25,7 +26,7 @@ internal fun BuilderPreviewOnlyDialog(
 ) {
     AlertDialog(
         onDismissRequest = close,
-        title = { Text(stringResource(R.string.review_test)) },
+        title = { HostTranslatableText(R.string.review_test) },
         text = {
             Column(
                 Modifier.verticalScroll(rememberScrollState()),
@@ -37,16 +38,16 @@ internal fun BuilderPreviewOnlyDialog(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                if (attachmentUnavailable) Text(stringResource(R.string.review_audio_unavailable))
+                if (attachmentUnavailable) HostTranslatableText(R.string.review_audio_unavailable)
                 if (mode == CardCommand.MODE) Text(configurationSummary(mode, configuration))
                 else if (hasVariables) {
-                    if (!attachmentUnavailable) Text(stringResource(R.string.review_literal_unavailable))
+                    if (!attachmentUnavailable) HostTranslatableText(R.string.review_literal_unavailable)
                     BuilderSamplePreview(mode, configuration)
                 } else BuilderLocalPreview(mode, configuration, hasSurface = BuilderRules(mode, configuration).surface)
             }
         },
         confirmButton = {
-            TextButton(onClick = close) { Text(stringResource(KitR.string.inline_close_573daf18)) }
+            TextButton(onClick = close) { HostTranslatableText(KitR.string.inline_close_573daf18) }
         },
     )
 }

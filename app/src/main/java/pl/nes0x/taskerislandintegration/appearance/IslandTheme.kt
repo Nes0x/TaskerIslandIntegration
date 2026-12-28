@@ -18,6 +18,7 @@ import pl.nes0x.taskerislandintegration.design.appMotionEnabled
 import pl.nes0x.taskerislandintegration.design.appPaletteColors
 import pl.nes0x.taskerislandintegration.design.pickerHexColor
 import pl.nes0x.taskerislandintegration.storage.IslandStore
+import pl.nes0x.taskerislandintegration.translation.TranslationHost
 
 // The app and Tasker plugin share their appearance; configured island colors remain independent.
 @Composable
@@ -45,6 +46,6 @@ internal fun Activity.IslandTheme(
         appPaletteColors(palette, dark, pickerHexColor(customColor, allowAlpha = false))
     }
     CompositionLocalProvider(LocalAppMotionEnabled provides appMotionEnabled(reduceMotion)) {
-        MaterialTheme(colorScheme = colors, content = content)
+        MaterialTheme(colorScheme = colors) { TranslationHost(content = content) }
     }
 }

@@ -37,7 +37,7 @@ App Kotlin subpackages follow feature folders under the application namespace an
 | Island Kit `island-cards-core` (`pl.nes0x.islandkit.cards.*`) | Wire fields, models, JSON, validation, storage, batches and merge rules | ConfigurationJsonTest, CardEntryStoreTest, EntryRulesTest, BriefTapPolicyTest, CompactCellsTest |
 | Kit `island-tasker-plugin` | Shared Tasker block/field contracts, substitution and image checks | TaskerFieldsTest, TaskerEventBufferTest, PluginProtocolTest and TaskerProfilesTest |
 | `tasker/`, `tasker/editor/` | Host dispatch, queries, filters, profile export, SEND and TAPPED | PluginProtocolTest, PluginEditorTest, TaskerProfilesTest |
-| App and shared editor resources | Bilingual labels, action aliases, import confirmation and validation | LocalizationResourcesTest, BuilderRulesTest |
+| App and shared editor resources | Bilingual labels, local edits, action aliases, import confirmation and validation | LocalizationResourcesTest, TranslationUiTest, LanguagePickerUiTest, BuilderRulesTest |
 | `events/` | Tasker-independent notifications, event correlation and filters | BriefInteractionTest, PluginProtocolTest |
 | `island/` | Entry transitions, deadline recovery, commands and publication through IslandBridge | IslandEntriesTest, BriefConfigurationTest, BriefInteractionTest |
 | `host/` | Binder session, host delivery state and SDK mapping | EssentialsHostTest, BriefInteractionTest, PillTest, BuilderMatrixTest |
@@ -151,6 +151,8 @@ CI uses the normal Maven Central endpoint first to retain Gradle's cache identit
 ## Language selection
 
 Settings uses the shared Kit catalog, region icons and localized search terms. LocalizedActivity delegates to Android app locales from API 33 and applies a private activity configuration on APIs 30 to 32. The main and plugin activities share this base. Keep language tags outside profile JSON. Check LanguagePickerUiTest and SharedLocaleResourcesTest, then verify recreation with a partially edited draft on both API paths.
+
+Both activities mount the Island Kit TranslationHost in IslandTheme. The app supplies its settings entry and contribution destination. Run `python ../nesland-island-kit/scripts/generate_translation_catalog.py .` from the app checkout after changing strings. Commit the generated catalog, locale coverage and resource keep file together. Resolve display labels through the shared UI helpers. Do not feed translated strings into commands, credentials, profile XML or SDK payloads.
 
 ## English and Polish resources
 

@@ -1,5 +1,6 @@
 package pl.nes0x.taskerislandintegration.ui
 
+import pl.nes0x.taskerislandintegration.design.HostTranslatableText
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -9,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.res.stringResource
+import pl.nes0x.taskerislandintegration.design.hostStringResource as stringResource
 import androidx.compose.ui.unit.dp
 import pl.nes0x.islandkit.cards.configuration.CardCommand
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
@@ -71,15 +72,15 @@ internal fun IslandScreen(onCreate: () -> Unit) {
         }
         item(key = "create") {
             Button(onClick = onCreate, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                Text(stringResource(KitR.string.plugin_open_builder))
+                HostTranslatableText(KitR.string.plugin_open_builder)
             }
         }
         item(key = "separator") { HorizontalDivider() }
         if (items.isEmpty()) {
             item(key = "empty") {
                 Column(appListItemMotion(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Text(stringResource(R.string.main_saved_items_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(stringResource(R.string.main_navigation_tip), style = MaterialTheme.typography.bodyMedium)
+                    HostTranslatableText(R.string.main_saved_items_empty, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    HostTranslatableText(R.string.main_navigation_tip, style = MaterialTheme.typography.bodyMedium)
                 }
             }
         } else {
@@ -105,7 +106,7 @@ internal fun IslandScreen(onCreate: () -> Unit) {
                     trailingContent = {
                         TextButton(onClick = {
                             pending = mapOf(CardCommand.FIELD to CardCommand.REMOVE.wire, "kind" to kind, "key" to item.stringValue("key"))
-                        }) { Text(stringResource(R.string.main_remove)) }
+                        }) { HostTranslatableText(R.string.main_remove) }
                     },
                 )
                 if (IslandBridge.connected) VisibilityHelp(kind, item)
@@ -116,7 +117,7 @@ internal fun IslandScreen(onCreate: () -> Unit) {
             TextButton(
                 onClick = { pending = mapOf(CardCommand.FIELD to CardCommand.CLEAR.wire) },
                 modifier = appListItemMotion(),
-            ) { Text(stringResource(R.string.main_remove_all_items)) }
+            ) { HostTranslatableText(R.string.main_remove_all_items) }
         }
     }
     pending?.let { CommandDialog(it) { pending = null } }
