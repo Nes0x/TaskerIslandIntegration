@@ -197,7 +197,7 @@
     <string name="delivery_wrong_type">මේ විධානය ක් රියාත්මක වෙන්නේ සංයුක්ත බාර් වල විතරයි.</string>
     <string name="delivery_brief_inactive">මේ විස්තර කාඩ් එක ඇරලා ආයෙත් උත්සහ කරන්න.</string>
     <string name="delivery_missing">කොම්පැක්ට් බාර් හොයාගන්න බැරිවුණා. මුලින්ම හැඳුනුම්පත පරීක්ෂා කරන්න, නැත්නම් කොම්පැක්ට් බාර් එක save කරන්න.</string>
-    <string name="delivery_no_line">රේඛාව පෙන්වන්න, විකල්ප වල ]] රේඛාව ඉඩ දෙන්න ]] ක් රියාත්මක කරන්න.</string>
+    <string name="delivery_no_line">රේඛාව අක්‍රියයි. විකල්ප යටතේ “රේඛාවට ඉඩ දෙන්න” සක්‍රිය කරන්න.</string>
     <string name="delivery_no_view">පුළුල් දර්ශනය සක් රිය කර සංයුක්ත තීරුවට අන්තර්ගතය එක් කරන්න.</string>
     <string name="delivery_saved">යෙදුම තුළ සුරකින ලදි.</string>
     <string name="delivery_no_match">ඉවත් කිරීමට ගැලපෙන අංගයක් නැත.</string>

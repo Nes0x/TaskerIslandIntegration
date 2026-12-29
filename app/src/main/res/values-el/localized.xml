@@ -133,7 +133,7 @@
     <string name="inline_no_effect_a38d35e3" formatted="false">Κανένα αποτέλεσμα</string>
     <string name="inline_review_action_order_58d95e93" formatted="false">Αναθεώρηση της εντολής δράσης</string>
     <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Προσθέστε 1 έως 23 έγκυρα στοιχεία.</string>
-    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Αφήστε το κενό ταυτότητας για να χρησιμοποιήσετε το “default”.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Αφήστε το ID κενό για να χρησιμοποιήσετε το «default».</string>
     <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Χωρίς ταυτότητα, το νέο στοιχείο αντικαθιστά αυτό με την ταυτότητα «default».</string>
     <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Εισάγετε την πρόοδο από 0 έως 100.</string>
     <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Εισάγετε μια διάρκεια από 0 έως 86400 δευτερόλεπτα.</string>

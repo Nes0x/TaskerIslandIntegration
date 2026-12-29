@@ -129,7 +129,7 @@
     <string name="inline_no_effect_a38d35e3" formatted="false">無效果</string>
     <string name="inline_review_action_order_58d95e93" formatted="false">審查行動命令</string>
     <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">將 1 個至 23 個有效元素加入。</string>
-    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">將 ID 留空白以使用「[default」。</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">將 ID 留空即可使用「default」。</string>
     <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">沒有 ID 後,新元素會將該元素替換為「default」。</string>
     <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">從 0 到 100 進行進度。</string>
     <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">輸入 0 到 86400 秒的持續時間。</string>
