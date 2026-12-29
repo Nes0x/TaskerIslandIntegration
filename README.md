@@ -11,7 +11,7 @@ In MacroDroid, add a **Tasker/Locale Plugin** action or trigger. In Automate, us
 
 Choose from 41 languages in **Settings > App language**. Search by name or language code. Your choice also applies to the plugin editors.
 
-In **Settings > Translations**, enable editing and hold a row, button or label in the app or plugin editor. Compare it with the English original, edit missing strings in sequence and export your local changes to XML.
+In **Settings > Translations**, enable editing and hold a row, button or label in the app or plugin editor. Compare it with the English original, edit missing strings in sequence and export your local changes to JSON. Submit the file through [one pull request in Island Kit](https://github.com/Nes0x/nesland-island-kit/tree/main/translations/contributions).
 
 ## Migrating to Nesland
 
