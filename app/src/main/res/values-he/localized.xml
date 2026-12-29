@@ -353,8 +353,8 @@
     <string name="invalid_tasker_query">בחר מה יש לבדוק Tasker.</string>
     <string name="app_language">שפת האפליקציה</string>
     <string name="language_no_results">אין שפות תואמות</string>
-    <string name="whats_new_language_body">חיפוש לפי שם או קוד שפה. העורך ו- Tasker עורכים משתמשים בבחירה שלך.</string>
-    <string name="whats_new_translation_body">החזק שורה כדי לתרגם אותו או לסקור תוויות חסרות בהגדרות. אתה יכול לייצא את השינויים שלך כ- XML. שלב היצוא מתמקד כעת בתצורה שלך.</string>
+    <string name="whats_new_language_body">תפריטים, הגדרות וטיפים נוספים זמינים כעת בשפה שלך.</string>
+    <string name="whats_new_translation_body">החזק שורה כדי לתרגם אותו או לסקור תוויות חסרות בהגדרות. אתה יכול לייצא את השינויים שלך כ- JSON. שלב היצוא מתמקד כעת בתצורה שלך.</string>
     <string name="whats_new_hosts">אפליקציות אוטומציה</string>
     <string name="whats_new_hosts_body">השתמש באותו תוסף בTasker, MacroDroid או Automate. בחר פעולה, אירוע או מצב של האי.</string>
 

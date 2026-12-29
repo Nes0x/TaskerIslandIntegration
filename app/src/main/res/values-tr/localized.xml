@@ -346,8 +346,8 @@
     <string name="invalid_tasker_query">Ne kontrol edileceğini seçin Tasker.</string>
     <string name="app_language">Uygulama dili</string>
     <string name="language_no_results">Eşleşen diller yok</string>
-    <string name="whats_new_language_body">İsim veya dil koduyla arayın. Editör ve Tasker editörler seçiminizi kullanır.</string>
-    <string name="whats_new_translation_body">Bunu çevirmek için bir sıra tutun veya Ayarlar\'daki eksik etiketleri gözden geçirin. Değişikliklerinizi XML olarak dışa aktarabilirsiniz. İhracat adımı şimdi yapılandırmanıza odaklanıyor.</string>
+    <string name="whats_new_language_body">Artık dilinizde daha fazla menü, ayar ve ipucu mevcuttur.</string>
+    <string name="whats_new_translation_body">Bunu çevirmek için bir sıra tutun veya Ayarlar\'daki eksik etiketleri gözden geçirin. Değişikliklerinizi JSON olarak dışa aktarabilirsiniz. İhracat adımı şimdi yapılandırmanıza odaklanıyor.</string>
     <string name="whats_new_hosts">Otomasyon uygulamaları</string>
     <string name="whats_new_hosts_body">Aynı eklentiyi Tasker, MacroDroid veya Automate\'de kullanın. Bir Ada eylemi, olay veya koşul seçin.</string>
 

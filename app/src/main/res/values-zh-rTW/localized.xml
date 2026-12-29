@@ -347,8 +347,8 @@
     <string name="invalid_tasker_query">選擇要入住的Tasker。</string>
     <string name="app_language">應用程式語言</string>
     <string name="language_no_results">無對應語言</string>
-    <string name="whats_new_language_body">按名稱或語言代碼進行搜尋。 編輯和Tasker編輯使用您的選擇。</string>
-    <string name="whats_new_translation_body">請保留一行文字來翻譯,或在「設定」中檢視遺失的標籤。 您可以將變更匯出為 XML。 匯出步驟現在會著重於您的設定。</string>
+    <string name="whats_new_language_body">更多選單、設定和提示已支援繁體中文。</string>
+    <string name="whats_new_translation_body">請保留一行文字來翻譯,或在「設定」中檢視遺失的標籤。 您可以將變更匯出為 JSON。 匯出步驟現在會著重於您的設定。</string>
     <string name="whats_new_hosts">自動化應用程式</string>
     <string name="whats_new_hosts_body">在 Tasker、MacroDroid 或 Automate 中使用相同的外掛程式。 選擇島行動、事件或狀況。</string>
 

@@ -351,8 +351,8 @@
     <string name="invalid_tasker_query">Tasker এ কী চেক করবেন তা চয়ন করুন।</string>
     <string name="app_language">অ্যাপের ভাষা</string>
     <string name="language_no_results">কোন ম্যাচিং ভাষা নেই</string>
-    <string name="whats_new_language_body">নাম বা ভাষা কোড দ্বারা অনুসন্ধান করুন। সম্পাদক এবং Tasker সম্পাদক আপনার নির্বাচন ব্যবহার করে।</string>
-    <string name="whats_new_translation_body">এটি অনুবাদ করতে বা সেটিংসে অনুপস্থিত লেবেলগুলি পর্যালোচনা করতে একটি সারি ধরে রাখুন। আপনি XML হিসাবে আপনার পরিবর্তনগুলি রপ্তানি করতে পারেন। রপ্তানি পদক্ষেপ এখন আপনার বিন্যাস উপর দৃষ্টি নিবদ্ধ করে।</string>
+    <string name="whats_new_language_body">আরও মেনু, সেটিংস এবং টিপস এখন আপনার ভাষায় উপলব্ধ।</string>
+    <string name="whats_new_translation_body">এটি অনুবাদ করতে বা সেটিংসে অনুপস্থিত লেবেলগুলি পর্যালোচনা করতে একটি সারি ধরে রাখুন। আপনি JSON হিসাবে আপনার পরিবর্তনগুলি রপ্তানি করতে পারেন। রপ্তানি পদক্ষেপ এখন আপনার বিন্যাস উপর দৃষ্টি নিবদ্ধ করে।</string>
     <string name="whats_new_hosts">অটোমেশন অ্যাপ্লিকেশন</string>
     <string name="whats_new_hosts_body">Tasker, MacroDroid বা Automate এ একই প্লাগ-ইন ব্যবহার করুন। একটি দ্বীপ কর্ম, ইভেন্ট বা শর্ত নির্বাচন করুন।</string>
 

@@ -351,8 +351,8 @@
     <string name="invalid_tasker_query">Válassza ki, hogy mit kell ellenőrizni Tasker.</string>
     <string name="app_language">Alkalmazás nyelve</string>
     <string name="language_no_results">Nincs megfelelő nyelv</string>
-    <string name="whats_new_language_body">Keresés név vagy nyelvkód alapján. A szerkesztő és az Tasker szerkesztők az Ön kiválasztását használják.</string>
-    <string name="whats_new_translation_body">Tartson lenyomva egy sort a lefordításához, vagy tekintse át a hiányzó címkéket a Beállításokban. A módosításokat exportálhatja XML néven. Az exportálási lépés most a konfigurációra összpontosít.</string>
+    <string name="whats_new_language_body">Több menü, beállítás és tipp már elérhető az Ön nyelvén.</string>
+    <string name="whats_new_translation_body">Tartson lenyomva egy sort a lefordításához, vagy tekintse át a hiányzó címkéket a Beállításokban. A módosításokat exportálhatja JSON néven. Az exportálási lépés most a konfigurációra összpontosít.</string>
     <string name="whats_new_hosts">Automatizálási alkalmazások</string>
     <string name="whats_new_hosts_body">Ugyanazt a beépülő modult használja a Tasker, MacroDroid vagy Automate fájlban. Válasszon egy szigeti műveletet, eseményt vagy feltételt.</string>
 

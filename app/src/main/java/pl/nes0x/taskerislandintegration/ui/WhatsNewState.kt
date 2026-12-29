@@ -9,8 +9,8 @@ internal object WhatsNewState {
     private const val PREFS = "whats_new"
     private const val NAME = "last_version_name"
     private const val CODE = "last_version_code"
-    private const val FIRST_NOTES_NAME = "1.7.0"
-    private const val FIRST_NOTES_CODE = 11L
+    private const val FIRST_NOTES_NAME = "1.7.1"
+    private const val FIRST_NOTES_CODE = 13L
 
     data class Install(val version: WhatsNewVersion, val updatedInPlace: Boolean)
 

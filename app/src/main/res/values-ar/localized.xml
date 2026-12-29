@@ -350,8 +350,8 @@
     <string name="invalid_tasker_query">اختر ما تريد تسجيله Tasker.</string>
     <string name="app_language">لغة التطبيق</string>
     <string name="language_no_results">لا توجد لغات مطابقة</string>
-    <string name="whats_new_language_body">البحث بالاسم أو رمز اللغة. يستخدم المحرر و Tasker المحررين اختيارك.</string>
-    <string name="whats_new_translation_body">استمر في الضغط على صف لترجمته أو مراجعة التصنيفات المفقودة في الإعدادات. يمكنك تصدير تغييراتك كـ XML. تركز خطوة التصدير الآن على التكوين الخاص بك.</string>
+    <string name="whats_new_language_body">تتوفر الآن قوائم وإعدادات ونصائح إضافية باللغة العربية.</string>
+    <string name="whats_new_translation_body">استمر في الضغط على صف لترجمته أو مراجعة التصنيفات المفقودة في الإعدادات. يمكنك تصدير تغييراتك كـ JSON. تركز خطوة التصدير الآن على التكوين الخاص بك.</string>
     <string name="whats_new_hosts">تطبيقات الأتمتة</string>
     <string name="whats_new_hosts_body">استخدم نفس البرنامج الإضافي في Tasker أو MacroDroid أو Automate. اختر إجراءً أو حدثًا أو شرطًا على الجزيرة.</string>
 

@@ -349,8 +349,8 @@
     <string name="invalid_tasker_query">무엇을 체크인할지 선택 Tasker.</string>
     <string name="app_language">앱 언어</string>
     <string name="language_no_results">일치하는 언어 없음</string>
-    <string name="whats_new_language_body">이름 또는 언어 코드로 검색합니다. 편집자와 Tasker 편집자는 당신의 선택을 사용합니다.</string>
-    <string name="whats_new_translation_body">행을 길게 눌러 번역하거나 설정에서 누락된 레이블을 검토합니다. 변경 내용을 XML로 내보낼 수 있습니다. 내보내기 단계는 이제 구성에 중점을 둡니다.</string>
+    <string name="whats_new_language_body">더 많은 메뉴, 설정 및 팁은 이제 귀하의 언어로 제공됩니다.</string>
+    <string name="whats_new_translation_body">행을 길게 눌러 번역하거나 설정에서 누락된 레이블을 검토합니다. 변경 내용을 JSON로 내보낼 수 있습니다. 내보내기 단계는 이제 구성에 중점을 둡니다.</string>
     <string name="whats_new_hosts">자동화 앱</string>
     <string name="whats_new_hosts_body">같은 플러그인을 사용 Tasker, MacroDroid 또는 Automate. 아일랜드 액션, 이벤트 또는 조건을 선택합니다.</string>
 

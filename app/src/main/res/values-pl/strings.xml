@@ -345,8 +345,8 @@
     <string name="invalid_tasker_query">Wybierz w Taskerze, co chcesz sprawdzić.</string>
     <string name="app_language">Język aplikacji</string>
     <string name="language_no_results">Nie znaleziono języków</string>
-    <string name="whats_new_language_body">Wyszukaj nazwę lub kod języka. Wybrany język obowiązuje w Kreatorze i edytorach Taskera.</string>
-    <string name="whats_new_translation_body">Przytrzymaj wiersz, aby go przetłumaczyć, lub uzupełnij brakujące tłumaczenia w ustawieniach. Zmiany możesz zapisać w XML. Ekran eksportu pokazuje teraz samą konfigurację.</string>
+    <string name="whats_new_language_body">Więcej ustawień, menu i wskazówek jest teraz dostępnych w Twoim języku.</string>
+    <string name="whats_new_translation_body">Przytrzymaj wiersz, aby go przetłumaczyć, lub uzupełnij brakujące tłumaczenia w ustawieniach. Zmiany możesz zapisać w JSON. Ekran eksportu pokazuje teraz samą konfigurację.</string>
     <string name="plugin_save_macrodroid">Zapisz w MacroDroid</string>
     <string name="plugin_save_automate">Zapisz w Automate</string>
     <string name="whats_new_hosts">Aplikacje do automatyzacji</string>

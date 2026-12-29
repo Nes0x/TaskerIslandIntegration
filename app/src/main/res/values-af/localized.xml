@@ -351,8 +351,8 @@
     <string name="invalid_tasker_query">Kies wat om in te meld Tasker.</string>
     <string name="app_language">Programtaal</string>
     <string name="language_no_results">Geen ooreenstemmende tale nie</string>
-    <string name="whats_new_language_body">Soek volgens naam of taalkode. Die redakteur en Tasker redakteurs gebruik u keuse.</string>
-    <string name="whats_new_translation_body">Hou \'n ry om dit te vertaal of hersien ontbrekende etikette in Instellings. Jy kan jou veranderinge uitvoer as XML. Die uitvoerstap fokus nou op jou konfigurasie.</string>
+    <string name="whats_new_language_body">Meer spyskaarte, instellings en wenke is nou in jou taal beskikbaar.</string>
+    <string name="whats_new_translation_body">Hou \'n ry om dit te vertaal of hersien ontbrekende etikette in Instellings. Jy kan jou veranderinge uitvoer as JSON. Die uitvoerstap fokus nou op jou konfigurasie.</string>
     <string name="whats_new_hosts">Outomatiese toepassings</string>
     <string name="whats_new_hosts_body">Gebruik dieselfde inprop in Tasker, MacroDroid of Automate. Kies \'n eilandaksie, gebeurtenis of toestand.</string>
 

@@ -352,8 +352,8 @@
     <string name="invalid_tasker_query">Alegeți ce să verificați Tasker.</string>
     <string name="app_language">Limba aplicației</string>
     <string name="language_no_results">Nu există limbi de potrivire</string>
-    <string name="whats_new_language_body">Caută după nume sau cod de limbă. Editorul și Tasker editorii folosesc selecția dvs.</string>
-    <string name="whats_new_translation_body">Țineți un rând pentru a traduce sau pentru a revizui etichetele lipsă din Setări. Puteți exporta modificările dvs. ca XML. Pasul de export se concentrează acum pe configurația dvs.</string>
+    <string name="whats_new_language_body">Mai multe meniuri, setări și sfaturi sunt acum disponibile în limba dvs.</string>
+    <string name="whats_new_translation_body">Țineți un rând pentru a traduce sau pentru a revizui etichetele lipsă din Setări. Puteți exporta modificările dvs. ca JSON. Pasul de export se concentrează acum pe configurația dvs.</string>
     <string name="whats_new_hosts">Aplicații de automatizare</string>
     <string name="whats_new_hosts_body">Utilizați același plug-in Tasker, MacroDroid sau Automate. Alegeți o acțiune, un eveniment sau o condiție insulară.</string>
 
