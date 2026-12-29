@@ -59,3 +59,8 @@
 - Run the Kit's complete unit-test and Debug Build tasks alongside the app checks at the end of the phase. The new modules have standalone CI in the Kit repository and are also checked by the app workflow.
 - The Island Kit repository is staged privately at Nes0x/nesland-island-kit. The staging CI checks the pinned revision using a read-only deploy key stored in GitHub Secrets. No artifacts have been published. Do not change visibility or publish independently.
 - Do not re-add local copies of those packages. Change shared code in the kit and keep the wire contract (`com.sameerasw.island.*`, AIDL), `applicationId`, and Tasker component names unchanged.
+
+
+## Owner-controlled CI and release
+
+CI only validates PRs; no automatic merge, APK assembly on PRs, or Build dispatch on main. Only the owner may request a manual Build, signed-test or published release. Keep signing isolated in android-release on main. Never change the existing production certificate.
