@@ -14,9 +14,6 @@ android {
     compileSdk = 37
     compileSdkMinor = 1
 
-    // Translations for library resources that the pinned Island Kit does not localize.
-    sourceSets.getByName("main").res.directories.add("../island-kit-translations/src/main/res")
-
     androidResources {
         // A language-only filter drops regional resources. Keep both the base
         // language for library fallbacks and each selectable Android qualifier.
