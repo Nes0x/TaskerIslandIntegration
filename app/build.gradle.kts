@@ -13,6 +13,10 @@ android {
     namespace = "pl.nes0x.taskerislandintegration"
     compileSdk = 37
     compileSdkMinor = 1
+
+    // Translations for library resources that the pinned Island Kit does not localize.
+    sourceSets.getByName("main").res.directories.add("../island-kit-translations/src/main/res")
+
     androidResources {
         // Keep every region of a supported language; the locale picker controls
         // the canonical choices and can distinguish Portuguese/Chinese variants.

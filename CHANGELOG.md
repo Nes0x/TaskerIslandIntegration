@@ -2,6 +2,7 @@
 
 ## 1.7.0 (unreleased)
 
+- Translate missing app and plugin labels, editor controls and messages across the 41 supported languages. Shorten setup and update instructions.
 - Hold any part of the confirmation, appearance, preview, profile and library controls to translate them without running their actions.
 - Translate update controls across their full touch area. Keep status text in the current language and bound release metadata reads.
 - Save plugin actions, conditions and events from MacroDroid and Automate as well as Tasker. Keep the original Essentials connection, saved profiles and secure Tasker callback.

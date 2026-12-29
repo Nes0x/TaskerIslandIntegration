@@ -34,5 +34,8 @@ class SharedLocaleResourcesTest {
         val english = app.createConfigurationContext(Configuration(app.resources.configuration).apply { setLocale(Locale.ENGLISH) })
         assertNotEquals(english.getString(KitR.string.builder_preview), german.getString(KitR.string.builder_preview))
         assertNotEquals(english.getString(CoreR.string.language_community_translation_notice), german.getString(CoreR.string.language_community_translation_notice))
+        assertEquals("Inhalt", german.getString(KitR.string.builder_step_content))
+        assertEquals("2 gespeicherte Elemente", german.resources.getQuantityString(R.plurals.saved_items_count, 2, 2))
+        assertEquals("2 Symbole", german.resources.getQuantityString(KitR.plurals.symbol_result_count, 2, 2))
     }
 }

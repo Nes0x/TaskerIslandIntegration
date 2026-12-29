@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - দেখান</string>
+    <string name="profile_remove">%1$s - সরান</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">উপাদান সংরক্ষণ করুন</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">অ্যাপ আপডেট</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">দ্বীপে Tasker, MacroDroid বা Automate থেকে সামগ্রী প্রদর্শন করুন।</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">জন্য অনুলিপি Send Intent</string>
+    <string name="update_notification_title">সংস্করণ %1$s উপলব্ধ</string>
+    <string name="update_notification_text">দেখুন কি পরিবর্তন হয়েছে এবং GitHub এ আপডেটটি পান।</string>
+    <string name="essentials_original">মূল Essentials</string>
+    <string name="essentials_unknown_publisher">অস্বীকৃত Essentials স্বাক্ষর। অ্যাক্সেস দেওয়ার আগে অ্যাপটি কোথা থেকে এসেছে তা পরীক্ষা করে দেখুন।</string>
+    <string name="essentials_not_found">দ্বীপে উপাদান দেখানোর জন্য Essentials ইনস্টল করুন।</string>
+    <string name="essentials_extended_supported">Essentials নিয়ন্ত্রণ প্রদর্শন সময় এবং সোয়াইপ অঙ্গভঙ্গি।</string>
+    <string name="essentials_extended_unsupported">Essentials আর এই বিকল্পটি সমর্থন করে না। অন্য একটি বেছে নিন।</string>
+    <string name="host_connected">Essentials-এর সঙ্গে সংযুক্ত।</string>
+    <string name="host_disconnected">Essentials-এর সঙ্গে সংযোগ বিচ্ছিন্ন হয়েছে।</string>
+    <string name="host_access_revoked">অ্যাক্সেস বাতিল করা হয়েছে: %1$s</string>
+    <string name="updates_heading">ইনস্টল সংস্করণ %1$s</string>
+    <string name="updates_description">পরীক্ষা করুন GitHub প্রতিদিন একবার একটি নতুন স্থিতিশীল সংস্করণের জন্য।</string>
+    <string name="updates_notification_switch">প্রতিদিন চেক করুন এবং আমাকে অবহিত করুন</string>
+    <string name="updates_allow_notifications">বিজ্ঞপ্তিগুলির অনুমতি দিন</string>
+    <string name="updates_enable_again">আপডেট সতর্কতা পেতে চেকগুলি আবার চালু করুন।</string>
+    <string name="updates_check_failed">আপডেটের জন্য চেক করতে পারছি না। পরে আবার চেষ্টা করুন।</string>
+    <string name="updates_current">আপনি এখন পর্যন্ত আছেন।</string>
+    <string name="updates_checking">চেক করা…</string>
+    <string name="updates_check">আপডেট খুঁজুন</string>
+    <string name="updates_settings_unavailable">বিজ্ঞপ্তি সেটিংস খুলতে পারছিল না।</string>
+    <string name="updates_no_browser">রিলিজ পেজ খুলতে পারলাম না।</string>
+    <string name="updates_download">সংস্করণ দেখুন %1$s উপর GitHub</string>
+    <string name="plugin_event_support">নির্বাচিত দ্বীপ ইভেন্ট আপনার কাজ শুরু করে। উপলব্ধ ইভেন্টগুলি Essentials এর উপর নির্ভর করে।</string>
+    <string name="plugin_event_dismiss_description">Essentials এই ইভেন্টটি আর প্রেরণ করে না।</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">আইল্যান্ড</string>
+    <string name="main_tab_settings">সেটিংস</string>
+    <string name="main_essentials_connected">Essentials-এর সঙ্গে সংযুক্ত</string>
+    <string name="main_connect_essentials">Essentials-এর সঙ্গে সংযোগ করুন</string>
+    <string name="main_saved_items_empty">এটি এখানে দেখতে সম্পাদক বা Tasker থেকে একটি উপাদান পাঠান।</string>
+    <string name="main_remove">সরান</string>
+    <string name="main_remove_all_items">সমস্ত উপাদান মুছে ফেলুন</string>
+    <string name="main_appearance">দেখতে কেমন হবে</string>
+    <string name="main_appearance_summary">থিম এবং রং</string>
+    <string name="main_host">Essentials-এর সঙ্গে সংযোগ</string>
+    <string name="main_host_summary">সংযোগ অবস্থা এবং অনুমতি</string>
+    <string name="main_api">অ্যাক্সেস এবং ইন্টিগ্রেশন</string>
+    <string name="main_api_summary">কে অ্যাপটি খুলতে এবং কমান্ড পাঠাতে পারে</string>
+    <string name="main_diagnostics">ডায়গনিস্টিক</string>
+    <string name="main_diagnostics_summary">একটি পরীক্ষা পাঠান বা সাম্প্রতিক ঘটনা পর্যালোচনা করুন</string>
+    <string name="main_updates_summary">সংস্করণ এবং বিজ্ঞপ্তি</string>
+    <string name="main_about">এই অ্যাপ সম্পর্কে</string>
+    <string name="main_about_summary">লাইসেন্স এবং উৎস</string>
+    <string name="main_back_to_settings">সেটিংসে ফিরে যান</string>
+    <string name="palette_custom_contrast">অ্যাপ্লিকেশনটি পাঠ্য পাঠযোগ্য রাখতে নির্বাচিত রঙটি সামঞ্জস্য করে।</string>
+    <string name="appearance_palette">রঙ স্কিম</string>
+    <string name="main_app_theme">অ্যাপ থিম</string>
+    <string name="main_api_token">API টোকেন</string>
+    <string name="main_api_token_description">প্লাগইনটি আপনার জন্য টোকেন যুক্ত করে। Send Intent, এটি নিজে পেস্ট করুন। আপনি যদি টোকেন পরিবর্তন করেন তবে আপনার ক্রিয়াগুলি আবার সংরক্ষণ করুন।</string>
+    <string name="main_generate_token">একটি নতুন টোকেন তৈরি করুন</string>
+    <string name="main_allow_unauthenticated">টোকেন ছাড়া কমান্ডের অনুমতি দিন</string>
+    <string name="main_unauthenticated_warning">যে কোনও অ্যাপ কমান্ড প্রেরণ এবং ইভেন্ট ডেটা পড়তে সক্ষম হবে। অন্যান্য অ্যাপ্লিকেশনগুলি এই বিকল্পটি বন্ধ করে এমনকি জাল TAPPED ইভেন্ট পাঠাতে পারে।</string>
+    <string name="main_allow_open_app">দ্বীপ এই অ্যাপটি খুলতে দিন</string>
+    <string name="main_open_app_note">যখন এটি বন্ধ হয়, তখন অঙ্গভঙ্গি অ্যাপটি খোলার ছাড়াই Tasker এ একটি ইভেন্ট প্রেরণ করে।</string>
+    <string name="main_manual_json_test">সঙ্গে পরীক্ষা JSON</string>
+    <string name="main_paste_configuration">পেস্ট JSON</string>
+    <string name="main_configuration_error">কনফিগারেশন ত্রুটি: %1$s</string>
+    <string name="main_event_log">সাম্প্রতিক ঘটনা</string>
+    <string name="main_no_events">এখনও কোনো ঘটনা ঘটেনি।</string>
+    <string name="main_gpl_notice">কনপর র্থনই। আপনি GPLv3 এর অধীনে এই প্রোগ্রামটি পুনরায় বিতরণ এবং সংশোধন করতে পারেন।</string>
+    <string name="main_no_active_connection">Essentials এর সাথে সংযুক্ত নয়।</string>
+    <string name="main_connected_schema">Essentials · SDK %1$s এর সাথে সংযুক্ত</string>
+    <string name="main_host_supports_attachments">অডিও সংযুক্তি উপলব্ধ।</string>
+    <string name="main_host_no_attachments">অডিও সংযুক্তিগুলি Essentials এর এই সংস্করণে অনুপলব্ধ।</string>
+    <string name="main_revoke_access">অ্যাক্সেস প্রত্যাহার করুন</string>
+    <string name="main_revoke_title">Essentials-এর সঙ্গে সংযোগ বিচ্ছিন্ন করবেন?</string>
+    <string name="main_revoke_body">এটি দ্বীপ থেকে অ্যাড-অনের উপাদানগুলি সরিয়ে দেয়। তাদের ফিরিয়ে আনতে, অ্যাড-অনটি Essentials এ সক্ষম করুন এবং আবার অ্যাক্সেসের অনুমতি দিন।</string>
+    <string name="warn_track_title_limit">Essentials শিরোনামের প্রথম 120 অক্ষর পরীক্ষা করে।</string>
+    <string name="warn_cell_text_limit">প্রতিটি কমপ্যাক্ট বার ক্ষেত্র 32 অক্ষর পর্যন্ত ফিট করে।</string>
+    <string name="warn_switch_title_limit">সুইচ নাম 48 অক্ষর পর্যন্ত প্রদর্শিত হতে পারে।</string>
+    <string name="preview_approximate">আনুমানিক প্রিভিউ</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d সংরক্ষিত উপাদান</item>
+        <item quantity="other">%1$d সংরক্ষিত উপাদান</item>
+    </plurals>
+    <string name="invalid_tasker_token">আপনার অটোমেশন অ্যাপে এই ক্রিয়াটি পুনরায় চালু করুন এবং এটি আবার সংরক্ষণ করুন।</string>
+    <string name="invalid_configuration">অ্যাকশন সেটিংস পরীক্ষা করুন এবং আবার সংরক্ষণ করুন।</string>
+    <string name="send_invalid_json">কমান্ড প্রত্যাখ্যান করেছে। JSON ফর্ম্যাটটি পরীক্ষা করুন।</string>
+    <string name="send_rejected">কমান্ড প্রত্যাখ্যান: %1$s</string>
+    <string name="query_fork">অবসরপ্রাপ্ত ক্যোয়ারী</string>
+    <string name="plugin_forkstate">অবসরপ্রাপ্ত রাষ্ট্র</string>
+    <string name="variable_kind_description">দ্বীপ উপাদান প্রকার: item, brief, attach or option</string>
+    <string name="variable_key_description">এলিমেন্ট আইডি</string>
+    <string name="variable_gesture_description">ঘটনাকে ট্রিগার করে এমন ক্রিয়া বা অঙ্গভঙ্গি</string>
+    <string name="variable_id_description">বাটন বা সুইচ আইডি</string>
+    <string name="variable_value_description">বোতাম মান, জমা টেক্সট, পৃষ্ঠা নম্বর বা সুইচ রাষ্ট্র</string>
+    <string name="variable_data_description">উপাদান থেকে অতিরিক্ত তথ্য</string>
+    <string name="variable_installed_description">Essentials ইনস্টল করা হয় কিনা</string>
+    <string name="variable_connected_description">অ্যাপটির সাথে সংযুক্ত কিনা Essentials</string>
+    <string name="variable_version_description">সংস্করণ Essentials</string>
+    <string name="variable_fork_description">এই অবসরপ্রাপ্ত ক্যোয়ারী সর্বদা ফিরে আসে false।</string>
+    <string name="variable_active_description">উপাদান সংরক্ষণ করা হয় কিনা এবং মেয়াদ শেষ হয়নি</string>
+    <string name="variable_items_description">সংরক্ষিত উপাদানগুলির আইডি যা মেয়াদ শেষ হয়নি</string>
+    <string name="inline_provider_card_preview_sdk">কাস্টম কার্ড পূর্বরূপ</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">অঙ্গভঙ্গী এবং ঘটনা দেখুন</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">যখন সুইচ মুছে ফেলা হয়</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">জন্য অনুলিপি Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">কপড। এটি অতিরিক্ত ক্ষেত্রে পেস্ট করুন Send Intent।</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON কপি করা।</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">অবসরপ্রাপ্ত টাইমার এবং সোয়াইপ কলব্যাকগুলি বাদ দিন রফতানি ও পরীক্ষা। অন্যান্য সেটিংস এখনও প্রকল্পে রয়েছে।</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">প্রিভিউ (আনুমান)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">ধরন বদলাবেন?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">অমীমাংসিত পরিবর্তন হারিয়ে যাবে।</string>
+    <string name="inline_change_de2d4f3d" formatted="false">পরিবর্তন</string>
+    <string name="inline_cancel_369629f8" formatted="false">বাতিল করুন</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">অবৈধ JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">ফর্ম পরিষ্কার?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">আপনি যে মূল্যবোধগুলি প্রবেশ করেছেন তা হারাবেন।</string>
+    <string name="inline_clear_7c4091b8" formatted="false">পরিষ্কার</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">অবসরপ্রাপ্ত বিকল্প</string>
+    <string name="inline_view_preview_29c42fe5">প্রসারিত করা হলে</string>
+    <string name="inline_warnings_1_s_ccf2942d">সতর্কতা (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker এই মানগুলি সরবরাহ করে</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">এটি খোলার সাথে সাথে পৃষ্ঠাটি বন্ধ করে দেয়।</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">কোন প্রভাব নেই</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">পর্যালোচনা অ্যাকশন অর্ডার</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">1 থেকে 23 বৈধ উপাদান যোগ করুন।</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">“default” ব্যবহার করার জন্য আইডি ফাঁকা ছেড়ে দিন।</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">একটি আইডি ছাড়া, নতুন উপাদান আইডি “default” সঙ্গে এক প্রতিস্থাপন করে।</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">0 থেকে 100 পর্যন্ত অগ্রগতি প্রবেশ করুন।</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">0 থেকে 86400 সেকেন্ড পর্যন্ত একটি সময়কাল প্রবেশ করুন।</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">একটি টাইমার সেট করার জন্য প্রসারিত দৃশ্য সক্ষম করুন।</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">%1$s এবং %2$s dp এর মধ্যে উচ্চতা নির্ধারণ করুন।</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">পৃষ্ঠার উচ্চতা 80 থেকে 640 dp এর মধ্যে সেট করুন।</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">বিভিন্ন আইডি সহ একটি বা দুটি কোষ ব্যবহার করুন। অন্যথায় কম্প্যাক্ট বার তার স্ট্যান্ডার্ড লেআউট ব্যবহার করে।</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">আপনি বোতামগুলি ব্যবহার করার আগে পৃষ্ঠাটি বন্ধ হয়ে যায়। এটি খোলা রাখতে শো পৃষ্ঠা নির্বাচন করুন।</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">প্যানেলটি খোলার জন্য প্রসারিত দৃশ্যটি সক্ষম করুন।</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">আপনি যে সেটিংস প্রবেশ করেছেন তা কেবল পরিবর্তিত হবে।</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: অবৈধ রঙ “%2$s”।</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">বিষয়বস্তু সহ 1 থেকে 8 পৃষ্ঠা যোগ করুন।</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · চিত্রের আকার হ্রাস করুন। বার্তা সীমা প্রায় 1 MB।</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">সোয়াইপিং দৃশ্যটি বন্ধ করে দেয় তবে উপাদানটি সংরক্ষণ করে।</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">সেটিংসে অ্যাপটি ওপেন করা বন্ধ রয়েছে। অঙ্গভঙ্গি পরিবর্তে Tasker অবহিত করা হবে।</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">ফাইল খুব বড়</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">কপি করা ডেটা আপনার টোকেন অন্তর্ভুক্ত করে না। পেস্ট পরিবর্তন প্রয়োগ করতে আমদানি নির্বাচন করুন।</string>
+    <string name="inline_paste_2e1acf23" formatted="false">পেস্ট</string>
+    <string name="inline_copy_9aafa61c" formatted="false">অনুলিপি</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">ওপেন ফাইল</string>
+    <string name="inline_save_file_14bfef85" formatted="false">ফাইল সংরক্ষণ করুন</string>
+    <string name="inline_import_580ed47d" formatted="false">আমদানি</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">টোকেন ছাড়াই এই ডিভাইসে প্রকল্পগুলি সংরক্ষণ করা হয়। একটি প্রকল্প সংরক্ষণ দ্বীপে কিছুই পাঠায় না।</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">প্রকল্পের নাম</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">নতুন হিসাবে সংরক্ষণ করুন</string>
+    <string name="inline_update_42940a34" formatted="false">আপডেট</string>
+    <string name="inline_search_a52581e4" formatted="false">খুঁজুন</string>
+    <string name="inline_all_b05db1a9" formatted="false">সব</string>
+    <string name="inline_rename_3b70a9be" formatted="false">পুনঃনামকরণ</string>
+    <string name="inline_duplicate_ae837577" formatted="false">ডুপ্লিকেট</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">মুছে ফেলার বিষয়টি নিশ্চিত করুন</string>
+    <string name="inline_delete_df25eeee" formatted="false">মুছুন</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">সংরক্ষিত দ্বীপ উপাদান</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">কাস্টম কর্ম:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">উপেক্ষা করুন</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">অ্যাকশন অপশন লুকান</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">সমস্ত কর্ম এবং আদেশ</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">এন্ট্রিগুলিতে 1 থেকে 23 টি উপাদান সরবরাহ করুন।</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">একটি গ্রুপ শুধুমাত্র উপাদান সংরক্ষণ করে। কমান্ড পাঠান, যেমন একটি প্যানেল খোলার, আলাদাভাবে।</string>
+    <string name="inline_unknown_action_1_s_d764d85a">অজানা কর্ম: %1$s</string>
+    <string name="manage_token">টোকেন দেখান বা পরিবর্তন করুন</string>
+    <string name="token_value">টোকেন</string>
+    <string name="save_token">টোকেন সংরক্ষণ করুন</string>
+    <string name="change_token">টোকেন পরিবর্তন করুন?</string>
+    <string name="token_warning">সংরক্ষিত Tasker কর্ম এবং প্রোফাইলগুলি আবার সংরক্ষণ না করা পর্যন্ত কাজ করা বন্ধ করবে। Send Intent এ টোকেন আপডেট করুন।</string>
+    <string name="licenses">লাইসেন্স</string>
+    <string name="signature_detail">স্বাক্ষর সার্টিফিকেট ফিঙ্গারপ্রিন্ট\n%1$s</string>
+    <string name="portable_explanation">এই অবসরপ্রাপ্ত বিকল্পগুলি নতুন Essentials কনফিগারেশনে পাওয়া যায় না।</string>
+    <string name="no_matches">কোন ম্যাচিং উপাদান</string>
+    <string name="unsupported_target">অন্য টাইপ নির্বাচন করুন। এই কমান্ডটি %1$s দিয়ে ব্যবহার করা যাবে না।</string>
+    <string name="variable_delivery_description">কমান্ড স্ট্যাটাস কোড</string>
+    <string name="variable_feedback_description">কমান্ড ফলাফল এবং বাদ পরিবর্তন</string>
+    <string name="delivery_sent">Essentials এ পাঠানো হয়েছে। ফলাফলের জন্য দ্বীপটি পরীক্ষা করুন।</string>
+    <string name="delivery_offline">পাঠানো হয়নি। প্রথমে Essentials এর সাথে সংযোগ করুন।</string>
+    <string name="delivery_pending">পাঠানোর অপেক্ষায়।</string>
+    <string name="delivery_cancelled">পাঠানো হয়নি। সংযোগ বা উপাদান পরিবর্তন। আবার চেষ্টা করুন।</string>
+    <string name="delivery_failed">ডেলিভারি নিশ্চিত করতে পারিনি। Essentials এর সাথে সংযোগটি পরীক্ষা করুন।</string>
+    <string name="delivery_blocked">অ্যাপ্লিকেশন ইন্টিগ্রেশন সেটিংসে খুলতে দিন।</string>
+    <string name="delivery_wrong_type">এই কমান্ডটি শুধুমাত্র কম্প্যাক্ট বারগুলির সাথে কাজ করে।</string>
+    <string name="delivery_brief_inactive">এই ওভারভিউ কার্ডটি খুলুন এবং আবার চেষ্টা করুন।</string>
+    <string name="delivery_missing">কমপ্যাক্ট বার পাওয়া যায়নি। আইডি চেক করুন বা প্রথমে কমপ্যাক্ট বারটি সংরক্ষণ করুন।</string>
+    <string name="delivery_no_line">লাইনটি দেখানোর জন্য, বিকল্পগুলিতে “লাইন অনুমতি দিন” সক্ষম করুন।</string>
+    <string name="delivery_no_view">প্রসারিত দৃশ্যটি সক্ষম করুন এবং কমপ্যাক্ট বারে সামগ্রী যুক্ত করুন।</string>
+    <string name="delivery_saved">অ্যাপে সংরক্ষিত।</string>
+    <string name="delivery_no_match">অপসারণ করার জন্য কোন মিল উপাদান নেই।</string>
+    <string name="delivery_removed">অ্যাপ থেকে সরানো · %1$d।</string>
+    <string name="delivery_resync">আপনি যখন পুনরায় সংযোগ করবেন তখন তালিকাটি আপডেট হবে।</string>
+    <string name="delivery_follow_up">পরবর্তী অনুরোধ</string>
+    <string name="delivery_no_audio">অডিও প্যানেল এড়িয়ে গেছে। Essentials অডিও সংযুক্তি সমর্থন করে কিনা তা পরীক্ষা করুন।</string>
+    <string name="delivery_no_extensions">অবসর সময় বা সোয়াইপ অ্যাকশনগুলি এড়িয়ে যাওয়া হয়েছিল। অন্যান্য সেটিংস রাখা হয়।</string>
+    <string name="connection_approval">Essentials এ, ওপেন আইল্যান্ড → দ্বীপ অ্যাপ্লিকেশনগুলি, চালু করুন Tasker Island Integration এবং অ্যাক্সেসের অনুমতি দিন।</string>
+    <string name="connection_verify">অ্যাক্সেস যাচাই করতে পারিনি। Essentials কোথা থেকে এসেছে তা পরীক্ষা করুন। আপনি যদি এটি বিশ্বাস করেন তবে দ্বীপ অ্যাপ্লিকেশনগুলির অধীনে আবার অ্যাক্সেসের অনুমতি দিন।</string>
+    <string name="connection_disconnected">প্রবেশাধিকার মঞ্জুর করা হয়। পুনরায় সংযোগ করার জন্য, দ্বীপটি এবং এই অ্যাড-অনটি Essentials এ রয়েছে তা পরীক্ষা করুন।</string>
+    <string name="essentials_github">Essentials উপর GitHub</string>
+    <string name="settings_brief">ওভারভিউ সেটিংস</string>
+    <string name="settings_attach">সংযুক্তি সেটিংস</string>
+    <string name="settings_island">দ্বীপ সেটিংস</string>
+    <string name="settings_failed">সেটিংস খুলতে পারছি না। খুলুন Essentials এবং দ্বীপ নির্বাচন করুন।</string>
+    <string name="help_brief">Essentials এ, ওপেন আইল্যান্ড → সংক্ষিপ্ত বিবরণ → বিভাগগুলি এবং অ্যাড-অনটি সক্ষম করা হয়েছে তা পরীক্ষা করুন।</string>
+    <string name="help_option">সুইচটি খুঁজে পেতে দ্বীপ অ্যাপ্লিকেশনগুলিতে অ্যাড-অন খুলুন।</string>
+    <string name="help_attach">প্লেয়ারটি প্রসারিত করুন এবং দ্বীপ সেটিংসে অডিও সংযুক্তিগুলির অনুমতি দিন।</string>
+    <string name="help_track">নির্বাচিত ট্র্যাকটি খেলুন এবং প্লেয়ারটি প্রসারিত করুন।</string>
+    <string name="help_pill">দ্বীপ অ্যাপ্লিকেশনগুলিতে, নিশ্চিত করুন যে এই অ্যাড-অনটি দৃশ্যমান।</string>
+    <string name="help_missing">উপাদান দেখতে পাচ্ছেন না?</string>
+    <string name="help_hidden">সম্পাদকের মধ্যে “কম্প্যাক্ট বার দেখান” চালু করুন এবং এটি আবার পাঠান।</string>
+    <string name="help_page">বোতামগুলি ব্যবহার করতে বিকল্পগুলিতে কার্ড পৃষ্ঠাটি সক্ষম করুন।</string>
+    <string name="help_unsupported">অডিও সংযুক্তিগুলি অনুপলব্ধ। একটি Essentials আপডেটের জন্য চেক করুন।</string>
+    <string name="help_view">যদি প্যানেলটি খালি থাকে তবে Essentials এই অ্যাড-অনের জন্য কাস্টম মতামতের অনুমতি দেয় কিনা তা পরীক্ষা করুন।</string>
+    <string name="impact_batch">গ্রুপকে বাঁচান। একই টাইপ এবং আইডি সহ উপাদানগুলি আপডেট করা হবে।</string>
+    <string name="impact_new">আপনি একটি উপাদান যোগ করা হবে।</string>
+    <string name="impact_merge">আপনি যে ক্ষেত্রগুলি পূরণ করেন তা কেবল পরিবর্তিত হবে।</string>
+    <string name="impact_replace">আপনি এই আইডি দিয়ে সংরক্ষিত উপাদান প্রতিস্থাপন করবেন।</string>
+    <string name="impact_lost">রুম তৈরি করতে, অ্যাপটি মুছে ফেলা হবে</string>
+    <string name="impact_expand">পাঠানোর পরে, অ্যাপটি সম্প্রসারণের অনুরোধ করবে।</string>
+    <string name="impact_peek">পাঠানোর পরে, অ্যাপটি লাইনের জন্য অনুরোধ করবে।</string>
+    <string name="impact_expiry">উপাদান %1$s s পরে অদৃশ্য হয়ে যাবে।</string>
+    <string name="impact_remove">অ্যাপ্লিকেশন থেকে অপসারণ উপাদান এবং Essentials: %1$d। প্রকল্প এবং Tasker প্রোফাইল রাখা হবে।</string>
+    <string name="impact_resend">বর্তমান তালিকা Essentials এ প্রেরণ করুন।</string>
+    <string name="impact_open">Essentials খুলতে বলুন Tasker Island Integration।</string>
+    <string name="impact_line">লাইনটা দেখাতে বলে। অনুরোধগুলির মধ্যে 10 সেকেন্ড অপেক্ষা করুন।</string>
+    <string name="impact_view">দৃশ্যটি প্রসারিত করতে বলা হয়েছে। অনুরোধের মধ্যে 30 সেকেন্ড অপেক্ষা করুন।</string>
+    <string name="review_check">কনফিগারেশন চেক করুন</string>
+    <string name="review_invalid">পাঠানো হয়নি। টাইপ, আইডি এবং ফিল্ড মান পরীক্ষা করুন।</string>
+    <string name="review_details">বিস্তারিত</string>
+    <string name="review_offline_remove">অ্যাপ্লিকেশন থেকে উপাদান মুছে ফেলা হবে। Essentials এটি পুনরায় সংযোগ করার সময় আপডেট তালিকা পায়।</string>
+    <string name="review_offline">সংরক্ষিত উপাদানগুলি Essentials এ পৌঁছাবে যখন এটি পুনরায় সংযোগ স্থাপন করবে। এক-সময়ের কমান্ড যেমন সম্প্রসারণ আবার চলবে না।</string>
+    <string name="help_no_effect">কছুইহয়ছ?</string>
+    <string name="help_open">দ্বীপ থেকে অ্যাপ্লিকেশন খোলার অনুমতি পরীক্ষা করুন Essentials।</string>
+    <string name="help_expand">30 সেকেন্ড অপেক্ষা করুন এবং Essentials এ কাস্টম ভিউ অ্যাক্সেস পরীক্ষা করুন।</string>
+    <string name="help_peek">এই অ্যাড-অনটি একটি লাইন প্রদর্শন করতে এবং Essentials এ “লাইন পিক” চালু করার অনুমতি দিন। যে কোনও খোলা দ্বীপ প্যানেল বন্ধ করুন এবং পুনরায় চেষ্টা করার আগে 10 সেকেন্ড অপেক্ষা করুন।</string>
+    <string name="review_save">অ্যাপে সংরক্ষণ করুন</string>
+    <string name="review_send">কমান্ড পাঠান</string>
+    <string name="warn_panel_only">কমপ্যাক্ট বার এবং লাইন বন্ধ। উপলব্ধ থাকলে প্রসারিত দৃশ্যটি খুলতে একটি কমান্ড ব্যবহার করুন।</string>
+    <string name="warn_hidden">ক্যামেরা দ্বারা এটি দেখতে “কম্প্যাক্ট বার দেখান” চালু করুন।</string>
+    <string name="after_send_choose_one">পাঠানোর পরে, আপনি লাইনটি প্রদর্শন করতে পারেন বা প্রসারিত দৃশ্যটি খুলতে পারেন, উভয় নয়।</string>
+    <string name="warn_swipe">এই অনুষ্ঠান আর পাওয়া যায় না।</string>
+    <string name="warn_long_press">Essentials এ একটি দীর্ঘ প্রেস অ্যাকশন সেট অগ্রাধিকার নেয়।</string>
+    <string name="warn_tone">Essentials কমপ্যাক্ট বার পাঠ্য রঙ সেট করে।</string>
+    <string name="warn_brief_card_tap_replaces_page">Essentials এর সমর্থিত সংস্করণগুলিতে, কার্ডটি পৃষ্ঠাটি খোলার পরিবর্তে তার ট্যাপ অ্যাকশন চালায়।</string>
+    <string name="warn_brief_card_tap_unsupported">Essentials এর এই সংস্করণটি ওভারভিউ কার্ডগুলিতে কাস্টম ট্যাপ ক্রিয়াগুলি সমর্থন করে না।</string>
+    <string name="warn_emoji">ইমোজি দেখানোর জন্য ছবিটি সরান।</string>
+    <string name="review_test">যোগ করার আগে চেক করুন</string>
+    <string name="review_json">আমি ফর্মটা পড়তে পারলাম না। JSON ফর্ম্যাটটি পরীক্ষা করুন।</string>
+    <string name="warn_priority">নিয়মিত অগ্রাধিকার ব্যবহার করার জন্য অগ্রাধিকার ওভাররাইড পরিষ্কার করুন।</string>
+    <string name="builder_shape_empty_preview">কার্ড শিরোনাম</string>
+    <string name="brief_shape_unsupported">Essentials এর আপনার সংস্করণটি কেবলমাত্র প্রশস্ত কার্ড দেখায় এবং তার নিজস্ব লেআউট ব্যবহার করে।</string>
+    <string name="review_audio_unavailable">এই সংযুক্তিটি চেষ্টা করতে, Essentials এর একটি সংস্করণে সংযোগ করুন যা অডিও সংযুক্তিগুলিকে সমর্থন করে।</string>
+    <string name="export_preview_tasker_values">Tasker টাস্ক চলে যখন ভেরিয়েবল পূরণ করে। অ্যাড-অন অ্যাকশনের আগে আপনার নিজের ভেরিয়েবল সেট করুন।</string>
+    <string name="brief_shape_pair_hint">বর্গক্ষেত্র এবং প্রশস্ত কার্ডগুলি মিশ্রিত করতে, প্রতিটি কার্ডকে একটি আলাদা আইডি দিন এবং এখানে এর আকৃতি চয়ন করুন। Essentials এ এই অ্যাড-অনের জন্য একটি আকৃতি সেট পৃথক পছন্দগুলি ওভাররাইড করে।</string>
+    <string name="review_sample_value">উদাহরণ</string>
+    <string name="review_sample_warning">এই প্রিভিউ নমুনা ডেটা ব্যবহার করে। আসল মানগুলি দেখতে, কাজটি Tasker এ চালান।</string>
+    <string name="review_send_literal">যাইহোক পাঠান</string>
+    <string name="review_save_literal">যাইহোক সংরক্ষণ করুন</string>
+    <string name="review_send_literal_warning">পরীক্ষাটি লিখিত হিসাবে পরিবর্তনশীল নামগুলি ব্যবহার করে, নমুনা মান নয়।</string>
+    <string name="review_literal_unavailable">Tasker এই পরীক্ষাটি চালানোর আগে পাঠ্য ব্যতীত অন্য ক্ষেত্রগুলি পূরণ করতে হবে। কাজটি Tasker এ চালান।</string>
+    <string name="review_command_not_run">Tasker টাস্ক চলে যখন ভেরিয়েবল পূরণ করে। এই কমান্ডটি প্রিভিউতে চলবে না।</string>
+    <string name="review_sent_short">পাঠানো হয়েছে Essentials</string>
+    <string name="review_saved_offline">অ্যাপে সংরক্ষিত। পাঠানো হয়নি।</string>
+    <string name="review_audio_skipped">Essentials এই সংযুক্তি ব্যবহার করতে পারে না</string>
+    <string name="review_extensions_short">Essentials এর জন্য রপ্তানি করার সময় অবসরপ্রাপ্ত বিকল্পগুলি বাদ দেওয়া হয়।</string>
+    <string name="review_follow_up_short">পূর্বরূপ বা খোলার: %1$s</string>
+    <string name="profile_offer_title">একটি Tasker প্রোফাইল সংরক্ষণ করুন?</string>
+    <string name="profile_offer_description">টেমপ্লেট প্রস্তুত। প্রোফাইলটিতে একটি কাজ অন্তর্ভুক্ত রয়েছে এবং এটি কখন চালাতে হবে তা বলে Tasker।</string>
+    <string name="profile_offer_save">প্রোফাইল ফাইল সংরক্ষণ করুন</string>
+    <string name="profile_offer_skip">এখন না</string>
+    <string name="profile_intro">একটি প্রোফাইল চয়ন করুন, ফাইলটি সংরক্ষণ করুন, তারপরে এটি Tasker এ আমদানি করুন।</string>
+    <string name="profile_battery">লাইভ ব্যাটারি স্তর</string>
+    <string name="profile_battery_desc">ব্যাটারি স্তর পরিবর্তন হলে কমপ্যাক্ট বার আপডেট করে।</string>
+    <string name="profile_charging_desc">আপনি যখন প্লাগ ইন করেন তখন উপস্থিত হন। আপনি যখন আনপ্লাগ করেন তখন অদৃশ্য হয়ে যায়।</string>
+    <string name="profile_help">আমি কিভাবে একটি প্রোফাইল আমদানি করব?</string>
+    <string name="profile_import_step">Tasker প্রোফাইল ট্যাবটি ধরে রাখুন এবং আমদানি নির্বাচন করুন। প্রজেক্ট বার থেকে আমদানি করবেন না।</string>
+    <string name="profile_setup_step">আপনি যদি টোকেন ছাড়াই সংরক্ষণ করেন তবে প্রতিটি দ্বীপ অ্যাকশন খুলুন Tasker। রপ্তানি চয়ন করুন → Tasker মধ্যে সংরক্ষণ করুন, তারপর প্রোফাইল সক্ষম করুন।</string>
+    <string name="profile_open_tasker">খোলা Tasker</string>
+    <string name="profile_private_warning">ব্যক্তিগত ফাইলে আপনার অ্যাক্সেস টোকেন রয়েছে। শেয়ার করবেন না। প্রোফাইল আমদানি করার পর এটি মুছে ফেলুন।</string>
+    <string name="profile_save_private">শুধু আমার জন্য</string>
+    <string name="profile_save_shareable">টোকেন ছাড়া সংরক্ষণ করুন</string>
+    <string name="profile_private_saved">প্রাইভেট ফাইল উদ্ধার করা হয়েছে। Tasker এ, প্রোফাইল ধরে রাখুন এবং আমদানি চয়ন করুন। আমদানি করার পর ফাইলটি মুছে ফেলুন।</string>
+    <string name="profile_private_local_only">আপনার টোকেন সহ একটি ফাইলের জন্য এই ডিভাইসে একটি ফোল্ডার চয়ন করুন।</string>
+    <string name="profile_saved">ফাইল সংরক্ষিত। Tasker এ, প্রোফাইল ধরে রাখুন এবং আমদানি চয়ন করুন।</string>
+    <string name="profile_save_failed">প্রোফাইল ফাইলটি সংরক্ষণ করতে পারিনি।</string>
+    <string name="image_size_title">ছবি খুব বড়</string>
+    <string name="image_size_confirm">এই চিত্রটি Tasker এর জন্য খুব বড়। এটি ছাড়া বাকি সংরক্ষণ করুন, বা ফিরে যান এবং একটি ছোট ইমেজ ব্যবহার করুন।</string>
+    <string name="image_size_save_without">ইমেজ ছাড়া সংরক্ষণ করুন</string>
+    <string name="image_size_omitted">ছবিটি খুব বড় ছিল বলে এড়িয়ে গেছে।</string>
+    <string name="tasker_size_title">কনফিগারেশন খুব বড়</string>
+    <string name="tasker_size_reduce">Tasker এ প্রেরণের জন্য অনেক বেশি ডেটা রয়েছে। ছোট বা কম ছবি ব্যবহার করুন এবং আবার চেষ্টা করুন।</string>
+    <string name="line_preview_label">লাইন পূর্বরূপ</string>
+    <string name="pill_text_colors_from_essentials">Essentials কমপ্যাক্ট বার পাঠ্য রঙ নিয়ন্ত্রণ করে।</string>
+    <string name="pill_icon_chip_hint">দ্বীপ অ্যাকসেন্ট ব্যবহার করে আইকনগুলির জন্য, চিপ মোড পটভূমিতে অ্যাকসেন্ট রাখে এবং আইকনটি কালো আঁকে। আইকনে অ্যাকসেন্ট ব্যবহার করার জন্য এই অ্যাড-অনের জন্য “একটি চিপ হিসাবে দেখান” বন্ধ করুন।</string>
+    <string name="tone_follows_essentials">এটি দ্বীপের বর্তমান রঙ অনুসরণ করে। সংগীতের সাথে এটি পরিবর্তন হতে পারে।</string>
+    <string name="export_save_does_not_run">এখানে সংরক্ষণ কর্ম কনফিগার করে। উপাদান পাঠাতে Tasker টাস্ক চালান।</string>
+    <string name="export_copy_does_not_send">কপি কিছু পাঠায় না। এখন চেষ্টা করুন, পরীক্ষা নির্বাচন করুন।</string>
+    <string name="builder_line_tap_note">লাইন ট্যাপিং প্রসারিত দৃশ্য খোলে যদি এটি সক্ষম হয়। এটি কমপ্যাক্ট বারের ট্যাপ অ্যাকশন চালায় না।</string>
+    <string name="builder_document_failed">আমি এই JSON বা ফাইল ব্যবহার করতে পারি না। আবার চেষ্টা করার জন্য খোলা আমদানি JSON।</string>
+    <string name="builder_document_saved">JSON ফাইল সংরক্ষিত।</string>
+    <string name="builder_library_failed">লাইব্রেরি আপডেট করতে পারলাম না। আবার চেষ্টা করার জন্য এটি খুলুন।</string>
+    <string name="builder_feedback_topic_line">টেক্সটের লাইন</string>
+    <string name="builder_feedback_topic_colors">আইকন রং</string>
+    <string name="builder_feedback_topic_gestures">অঙ্গভঙ্গ</string>
+    <string name="builder_feedback_topic_id">এলিমেন্ট আইডি</string>
+    <string name="builder_feedback_topic_tasker">Tasker ভেরিয়েবল</string>
+    <string name="builder_feedback_topic_export">এক্সপোর্ট করুন</string>
+    <string name="builder_feedback_topic_brief">সংক্ষিপ্ত বিবরণ কার্ড</string>
+    <string name="builder_feedback_topic_image">চিত্র</string>
+    <string name="builder_inline_full_preview_hint">সম্পূর্ণ দৃশ্যটি দেখতে প্রাকদর্শনটি প্রসারিত করুন।</string>
+    <string name="builder_appearance_preview_note">এখানে নিয়ন্ত্রণগুলি চেষ্টা করুন। প্রিভিউ Tasker বা Essentials এ কিছুই পাঠায় না।</string>
+    <string name="builder_feedback_open">প্রতিক্রিয়া দেখুন</string>
+    <string name="main_navigation_tip">নতুন অঙ্গভঙ্গি · সোয়াইপ সম্পাদক খুলতে এবং পদক্ষেপের মধ্য দিয়ে যেতে পর্দায় যে কোনও জায়গায় ছেড়ে যায়। ফিরে যাওয়ার জন্য ডান দিকে সোয়াইপ করুন।</string>
+    <string name="appearance_reduce_motion">গতি হ্রাস করুন</string>
+    <string name="appearance_reduce_motion_description">ট্রানজিশন ছাড়াই পৃষ্ঠা এবং প্যানেলগুলি প্রদর্শন করুন। প্রতিক্রিয়া দৃশ্যমান।</string>
+    <string name="preview_interaction_note">তার কর্ম দেখতে কম্প্যাক্ট বার বা লাইন আলতো চাপুন বা ধরে রাখুন। কিছুই পাঠানো হয় না।</string>
+    <string name="preview_interaction_tap">একটি ট্যাপ চেষ্টা করুন</string>
+    <string name="preview_interaction_hold">একটি দীর্ঘ প্রেস চেষ্টা করুন</string>
+    <string name="preview_interaction_tapped">ট্যাপ করুন</string>
+    <string name="preview_interaction_held">প্রেস এবং ধরে রাখুন</string>
+    <string name="preview_interaction_host_default">Essentials সিদ্ধান্ত</string>
+    <string name="preview_interaction_variable">Tasker এটি চালানোর সময় কর্ম সেট করে</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">ক্যাপসুল</string>
+    <string name="preview_interaction_short_note">ট্যাপ করুন বা ধরে রাখুন। কিছুই পাঠানো হয় না।</string>
+    <string name="preview_controls_note">এখানে নিয়ন্ত্রণগুলি চেষ্টা করুন। কিছুই পাঠানো হয় না।</string>
+    <string name="preview_option_on">সুইচ অন</string>
+    <string name="preview_option_off">সুইচ অফ</string>
+    <string name="preview_brief_tapped">একটি ওভারভিউ কার্ডে আলতো চাপুন</string>
+    <string name="preview_panel_tapped">প্যানেল ট্যাপ করা</string>
+    <string name="preview_attachment_hide">অডিও প্যানেল লুকান</string>
+    <string name="preview_attachment_show">অডিও প্যানেল দেখান</string>
+    <string name="preview_attachment_hidden">প্রিভিউতে লুকানো অডিও প্যানেল</string>
+    <string name="preview_attachment_shown">প্রিভিউতে দেখানো অডিও প্যানেল</string>
+    <string name="preview_line_opens_view">প্রসারিত দৃশ্যটি খুলুন</string>
+    <string name="preview_line_no_view">খোলার জন্য কোন প্রসারিত দৃশ্য</string>
+    <string name="preview_brief_opened">সংক্ষিপ্ত বিবরণ পৃষ্ঠা খোলা</string>
+    <string name="unknown_tasker_variable">অজানা Tasker পরিবর্তনশীল: %1$s</string>
+    <string name="invalid_tasker_query">Tasker এ কী চেক করবেন তা চয়ন করুন।</string>
+    <string name="app_language">অ্যাপের ভাষা</string>
+    <string name="language_no_results">কোন ম্যাচিং ভাষা নেই</string>
+    <string name="whats_new_language_body">নাম বা ভাষা কোড দ্বারা অনুসন্ধান করুন। সম্পাদক এবং Tasker সম্পাদক আপনার নির্বাচন ব্যবহার করে।</string>
+    <string name="whats_new_translation_body">এটি অনুবাদ করতে বা সেটিংসে অনুপস্থিত লেবেলগুলি পর্যালোচনা করতে একটি সারি ধরে রাখুন। আপনি XML হিসাবে আপনার পরিবর্তনগুলি রপ্তানি করতে পারেন। রপ্তানি পদক্ষেপ এখন আপনার বিন্যাস উপর দৃষ্টি নিবদ্ধ করে।</string>
+    <string name="whats_new_hosts">অটোমেশন অ্যাপ্লিকেশন</string>
+    <string name="whats_new_hosts_body">Tasker, MacroDroid বা Automate এ একই প্লাগ-ইন ব্যবহার করুন। একটি দ্বীপ কর্ম, ইভেন্ট বা শর্ত নির্বাচন করুন।</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">সংস্করণ %1$s</string>
+    <string name="whats_new_preview">এক নজরে কম্প্যাক্ট বার এবং লাইন</string>
+    <string name="whats_new_preview_body">পিনড প্রিভিউ উভয় ফিট হলে বিস্তৃত কমপ্যাক্ট বার এবং লাইন একসাথে দেখায়। প্রসারিত করতে আলতো চাপুন বা সোয়াইপ করুন। রঙিন চেহারা দেখতে ক্যাপসুলে স্যুইচ করুন।</string>
+    <string name="whats_new_test">দ্বীপে প্রাকদর্শন বা পরীক্ষা</string>
+    <string name="whats_new_test_body">কিছু না পাঠিয়ে প্রাকদর্শনে ওভারভিউ কার্ড, সুইচ, বোতাম এবং পৃষ্ঠাগুলি চেষ্টা করুন। একটি বাস্তব পরীক্ষার জন্য পরীক্ষা নির্বাচন করুন Essentials।</string>
+    <string name="whats_new_feedback">এক জায়গায় প্রতিক্রিয়া</string>
+    <string name="whats_new_feedback_body">প্রতিক্রিয়া সতর্কতা দেখায়, কারণ একটি উপাদান লুকানো এবং সর্বশেষ পরীক্ষার ফলাফল হতে পারে।</string>
+    <string name="whats_new_navigation">পরিষ্কার বিকল্প এবং ন্যাভিগেশন</string>
+    <string name="whats_new_navigation_body">পদক্ষেপ বা স্ক্রিন পরিবর্তন করতে সোয়াইপ করুন। অ্যানিমেশন কমাতে, সেটিংস খুলুন → চেহারা → গতি হ্রাস করুন।</string>
+    <string name="whats_new_images">ছবি যোগ করার আরও উপায়</string>
+    <string name="whats_new_images_body">আপনার ফাইল, একটি ইমেজ লিঙ্ক, বা একটি Tasker পরিবর্তনশীল থেকে একটি চিত্র নির্বাচন করুন। লিঙ্কযুক্ত চিত্রগুলি ডাউনলোডগুলিতে সংরক্ষণ করা হয় না।</string>
+    <string name="whats_new_fixes">একটি অবিচলিত নির্মাতা</string>
+    <string name="whats_new_fixes_body">স্ক্রোলিং আর ভুল করে প্রিভিউ বন্ধ করে না। একটি পরীক্ষা আর ডিফল্ট কম্প্যাক্ট বার দুইবার দেখায় না।</string>
+    <string name="whats_new_original">মূল Essentials</string>
+    <string name="whats_new_original_body">অ্যাড-অনটি মূল Essentials দ্বারা সমর্থিত বৈশিষ্ট্যগুলি ব্যবহার করে।</string>
+    <string name="whats_new_options">ক্লিয়ারার সমর্থিত অপশন</string>
+    <string name="whats_new_options_body">নতুন কনফিগারেশন অবসরপ্রাপ্ত টাইমার, সোয়াইপ অ্যাকশন এবং অ্যাপ বৈকল্পিকগুলি বাদ দেয়। কমপ্যাক্ট বার, ওভারভিউ কার্ড, সংযুক্তি এবং সুইচগুলি এখনও উপলব্ধ।</string>
+    <string name="whats_new_profiles">বিদ্যমান প্রোফাইল</string>
+    <string name="whats_new_profiles_body">বিদ্যমান প্রোফাইলগুলি এখনও খোলা আছে। পাঠানো এবং রপ্তানি সমর্থিত সেটিংস রাখা এবং অবসরপ্রাপ্ত বিকল্পগুলি এড়িয়ে চলুন।</string>
+    <string name="whats_new_compact">কমপ্যাক্ট বারে কোনও ফাঁক নেই</string>
+    <string name="whats_new_compact_body">একটি অনুপস্থিত আইকনের স্থান অধিকার করে। একটি খালি কমপ্যাক্ট বার আর দ্বীপে একটি বিন্দু যুক্ত করে না।</string>
+    <string name="whats_new_fields">ক্লিয়ার ফর্ম</string>
+    <string name="whats_new_fields_body">বার্তাগুলি ঠিক করার জন্য ক্ষেত্রগুলিকে নির্দেশ করে। অ্যাকশন নামগুলি সম্পাদক এবং Tasker এ ম্যাচ।</string>
+    <string name="whats_new_expiry">সংরক্ষিত কার্ড এবং Tasker ভেরিয়েবল</string>
+    <string name="whats_new_expiry_body">একটি পুনঃসূচনা পরে আবার পরীক্ষা করা হয়। একটি লক্ষ্য পরিবর্তনশীল ফাঁকা হলে নতুন কর্ম বন্ধ। আপনি এখনও একটি খালি মান সঙ্গে প্রদর্শন টেক্সট পরিষ্কার করতে পারেন।</string>
+</resources>

@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - Прикажи</string>
+    <string name="profile_remove">%1$s - Уклони</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">Сачувај елемент</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">Ажурирања апликација</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">Прикажи садржај из Tasker, MacroDroid или Automate на острву.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Копирајте за Send Intent</string>
+    <string name="update_notification_title">Верзија %1$s доступна</string>
+    <string name="update_notification_text">Погледајте шта се променило и добијте ажурирање на GitHub.</string>
+    <string name="essentials_original">Оригинал Essentials</string>
+    <string name="essentials_unknown_publisher">Непризнати Essentials потпис. Проверите одакле је апликација дошла пре него што одобрите приступ.</string>
+    <string name="essentials_not_found">Инсталирајте Essentials да бисте приказали елементе на острву.</string>
+    <string name="essentials_extended_supported">Essentials контроле приказују време приказивања и покрете превлачења.</string>
+    <string name="essentials_extended_unsupported">Essentials више не подржава ову опцију. Изаберите другу.</string>
+    <string name="host_connected">Повезано са апликацијом Essentials.</string>
+    <string name="host_disconnected">Веза са апликацијом Essentials је прекинута.</string>
+    <string name="host_access_revoked">Приступ опозван: %1$s</string>
+    <string name="updates_heading">Инсталирана верзија %1$s</string>
+    <string name="updates_description">Проверите GitHub за нову стабилну верзију једном дневно.</string>
+    <string name="updates_notification_switch">Свакодневно проверавај и обавештавај ме</string>
+    <string name="updates_allow_notifications">Дозволите обавештења</string>
+    <string name="updates_enable_again">Поново укључите провере да бисте добили упозорења о ажурирању.</string>
+    <string name="updates_check_failed">Не могу да проверим да ли постоје исправке. Покушајте поново касније.</string>
+    <string name="updates_current">Ви сте у току.</string>
+    <string name="updates_checking">Провера…</string>
+    <string name="updates_check">Провери ажурирања</string>
+    <string name="updates_settings_unavailable">Не могу да отворим подешавања обавештења.</string>
+    <string name="updates_no_browser">Не могу да отворим страницу са објављивањем.</string>
+    <string name="updates_download">Погледајте верзију %1$s на GitHub</string>
+    <string name="plugin_event_support">Изабрани догађај на острву почиње ваш задатак. Доступни догађаји зависе од Essentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials више не шаље овај догађај.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">Острво</string>
+    <string name="main_essentials_connected">Повезано са апликацијом Essentials</string>
+    <string name="main_connect_essentials">Повежи са апликацијом Essentials</string>
+    <string name="main_saved_items_empty">Пошаљите елемент из уређивача или Tasker да га видите овде.</string>
+    <string name="main_remove">Уклони</string>
+    <string name="main_remove_all_items">Уклоните све елементе</string>
+    <string name="main_appearance">Изглед</string>
+    <string name="main_appearance_summary">Тема и боје</string>
+    <string name="main_host">Веза са апликацијом Essentials</string>
+    <string name="main_host_summary">Статус везе и дозволе</string>
+    <string name="main_api">Приступ и интеграција</string>
+    <string name="main_api_summary">Ко може да отвори апликацију и пошаље команде</string>
+    <string name="main_diagnostics">Дијагностика</string>
+    <string name="main_diagnostics_summary">Пошаљите тест или прегледајте недавне догађаје</string>
+    <string name="main_updates">Ажурирања</string>
+    <string name="main_updates_summary">Верзија и обавештења</string>
+    <string name="main_about">О овој апликацији</string>
+    <string name="main_about_summary">Лиценце и извор</string>
+    <string name="main_back_to_settings">Назад на подешавања</string>
+    <string name="palette_custom_contrast">Апликација прилагођава изабрану боју како би текст био читљив.</string>
+    <string name="appearance_palette">Шема боја</string>
+    <string name="main_app_theme">Тема апликације</string>
+    <string name="main_api_token">API Токен</string>
+    <string name="main_api_token_description">Додатак додаје токен за вас. У Send Intent, налепите га сами. Ако промените токен, сачувајте своје поступке поново.</string>
+    <string name="main_generate_token">Генеришите нови жетон</string>
+    <string name="main_allow_unauthenticated">Дозволите команде без токена</string>
+    <string name="main_unauthenticated_warning">Свака апликација ће моћи да шаље команде и чита податке о догађајима. Друге апликације могу да шаљу лажне TAPPED догађаје чак и са овом искљученом опцијом.</string>
+    <string name="main_allow_open_app">Нека острво отвори ову апликацију</string>
+    <string name="main_open_app_note">Када је ово искључено, гест шаље догађај на Tasker без отварања апликације.</string>
+    <string name="main_manual_json_test">Тест са JSON</string>
+    <string name="main_paste_configuration">Паста JSON</string>
+    <string name="main_configuration_error">Грешка конфигурације: %1$s</string>
+    <string name="main_event_log">Недавни догађаји</string>
+    <string name="main_no_events">Још нема догађаја.</string>
+    <string name="main_gpl_notice">Без гаранције. Овај програм можете редистрибуирати и изменити у оквиру GPLv3.</string>
+    <string name="main_no_active_connection">Није повезан са Essentials.</string>
+    <string name="main_connected_schema">Повезан са Essentials · SDK %1$s</string>
+    <string name="main_host_supports_attachments">Доступни аудио прилози.</string>
+    <string name="main_host_no_attachments">Аудио прилози нису доступни у овој верзији Essentials.</string>
+    <string name="main_revoke_access">Опозовите приступ</string>
+    <string name="main_revoke_title">Прекини везу са апликацијом Essentials?</string>
+    <string name="main_revoke_body">Ово уклања елементе додатка са острва. Да бисте их вратили, омогућите додатак Essentials и поново дозволите приступ.</string>
+    <string name="warn_track_title_limit">Essentials проверава првих 120 знакова наслова.</string>
+    <string name="warn_cell_text_limit">Свако компактно поље са шипком одговара до 32 карактера.</string>
+    <string name="warn_switch_title_limit">Имена прекидача могу приказати до 48 знакова.</string>
+    <string name="preview_approximate">Приближан преглед</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d сачуван елемент</item>
+        <item quantity="few">%1$d сачувана елемента</item>
+        <item quantity="other">%1$d сачуваних елемената</item>
+    </plurals>
+    <string name="invalid_tasker_token">Поново отворите ову радњу у апликацији за аутоматизацију и сачувајте је поново.</string>
+    <string name="invalid_configuration">Проверите подешавања радње и поново сачувајте.</string>
+    <string name="send_invalid_json">Команда је одбијена. Проверите JSON формат.</string>
+    <string name="send_rejected">Одбијена команда: %1$s</string>
+    <string name="query_fork">Пензионисани упит</string>
+    <string name="plugin_forkstate">Пензионисано стање</string>
+    <string name="variable_kind_description">Тип елемента острва: item, brief, attach or option</string>
+    <string name="variable_key_description">Елемент ИД</string>
+    <string name="variable_gesture_description">Акција или гест који је покренуо догађај</string>
+    <string name="variable_id_description">Дугме или прекидач ИД</string>
+    <string name="variable_value_description">Вредност дугмета, послати текст, број странице или стање прекидача</string>
+    <string name="variable_data_description">Додатни подаци из елемента</string>
+    <string name="variable_installed_description">Да ли је Essentials инсталиран</string>
+    <string name="variable_connected_description">Да ли је апликација повезана са Essentials</string>
+    <string name="variable_version_description">Верзија Essentials</string>
+    <string name="variable_fork_description">Овај пензионисани упит се увек враћа false.</string>
+    <string name="variable_active_description">Да ли је елемент сачуван и није истекао</string>
+    <string name="variable_items_description">ИД-ови сачуваних елемената који нису истекли</string>
+    <string name="inline_provider_card_preview_sdk">Преглед прилагођене картице</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Погледајте гестове и догађаје</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">Када се прекидач уклони</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Копирајте за Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Копиран. Залепите га у поље Ектра у Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON копирано.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Извоз и тестирање изостављају пензионисани тајмер и превлачење повратних позива. Остала подешавања остају у нацрту.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">Преглед (приближно)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">Променити тип?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">Несачуване промене ће бити изгубљене.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">Промена</string>
+    <string name="inline_cancel_369629f8" formatted="false">Откажи</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">Неважеће JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">Очистите форму?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Изгубићете вредности које сте унели.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">Јасно</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Пензионисане опције</string>
+    <string name="inline_view_preview_29c42fe5">Када се прошири</string>
+    <string name="inline_warnings_1_s_ccf2942d">Упозорења (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker испоручује ове вредности</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Ова радња затвара страницу чим се отвори.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">Нема ефекта</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">Преглед налога за акцију</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Додајте 1 до 23 важећа елемента.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Оставите ИД празан да користи \"default\".</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Без ИД-а, нови елемент замењује онај са ИД-ом \"default\".</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Уђите у напредак од 0 до 100.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Унесите трајање од 0 до 86400 секунди.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Омогућите проширени приказ да бисте подесили тајмер.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">Подесите висину између %1$s и %2$s dp.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">Подесите висину странице између 80 и 640 dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">Користите једну или две ћелије са различитим ИД-овима. У супротном компактна трака користи свој стандардни распоред.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">Страница се затвара пре него што можете да користите дугмад. Изаберите Прикажи страницу да бисте је држали отвореном.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">Омогућите проширени приказ да бисте отворили панел.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">Само подешавања која сте унели ће се променити.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: неважећа боја „%2$s“.</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Додајте 1 до 8 страница са садржајем.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Смањите величину слике. Ограничење поруке је око 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Превлачење затвара поглед, али задржава сачуван елемент.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Отварање апликације је искључено у подешавањима. Гест ће обавестити Tasker уместо тога.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">Датотека превелика</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">Копирани подаци не укључују ваш токен. Изаберите Увоз да бисте применили залепљене промене.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">Паста</string>
+    <string name="inline_copy_9aafa61c" formatted="false">Копирајте</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">Отворите датотеку</string>
+    <string name="inline_save_file_14bfef85" formatted="false">Сачувајте датотеку</string>
+    <string name="inline_import_580ed47d" formatted="false">Увоз</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Пројекти се чувају на овом уређају без токена. Чување пројекта не шаље ништа на острво.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">Назив пројекта</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">Сачувај као ново</string>
+    <string name="inline_update_42940a34" formatted="false">Ажурирање</string>
+    <string name="inline_search_a52581e4" formatted="false">Претрага</string>
+    <string name="inline_all_b05db1a9" formatted="false">Све</string>
+    <string name="inline_rename_3b70a9be" formatted="false">Преименовање</string>
+    <string name="inline_duplicate_ae837577" formatted="false">Дуплирајте</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">Потврди брисање</string>
+    <string name="inline_delete_df25eeee" formatted="false">Избриши</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">Сачувани елементи острва</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">Прилагођена акција:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">Игнориши</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">Сакриј опције акције</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Све акције и ред</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Обезбедите 1 до 23 елемента у уносима.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">Група штеди само елементе. Пошаљите команде, као што је отварање панела, одвојено.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">Непозната акција: %1$s</string>
+    <string name="manage_token">Покажите или промените токен</string>
+    <string name="token_value">Токен</string>
+    <string name="save_token">Сачувајте токен</string>
+    <string name="change_token">Промените токен?</string>
+    <string name="token_warning">Сачуване Tasker радње и профили ће престати да раде док их поново не сачувате. Ажурирајте токен у Send Intent такође.</string>
+    <string name="licenses">Лиценце</string>
+    <string name="signature_detail">Потписни отисак прста\n%1$s</string>
+    <string name="portable_explanation">Ове пензионисане опције нису доступне у новим Essentials конфигурацијама.</string>
+    <string name="no_matches">Нема елемената који се подударају</string>
+    <string name="unsupported_target">Изаберите другу врсту. Ова команда се не може користити са %1$s.</string>
+    <string name="variable_delivery_description">Командни статус код</string>
+    <string name="variable_feedback_description">Командни резултат и прескочене промене</string>
+    <string name="delivery_sent">Послато у Essentials. Проверите острво за резултат.</string>
+    <string name="delivery_offline">Није послат. Повежите се на Essentials прво.</string>
+    <string name="delivery_pending">Чекајући да пошаљем.</string>
+    <string name="delivery_cancelled">Није послат. Веза или елемент се променио. Покушај поново.</string>
+    <string name="delivery_failed">Нисам могао да потврдим испоруку. Проверите везу са Essentials.</string>
+    <string name="delivery_blocked">Дозволите апликацији да се отвори у подешавањима интеграције.</string>
+    <string name="delivery_wrong_type">Ова команда ради само са компактним шипкама.</string>
+    <string name="delivery_brief_inactive">Отворите ову прегледну картицу и покушајте поново.</string>
+    <string name="delivery_missing">Компактна трака није пронађена. Проверите ИД или прво сачувајте компактну траку.</string>
+    <string name="delivery_no_line">Да бисте приказали линију, омогућите \"Дозволи линију\" у опцијама.</string>
+    <string name="delivery_no_view">Омогућите проширени приказ и додајте садржај у компактну траку.</string>
+    <string name="delivery_saved">Сачувано у апликацији.</string>
+    <string name="delivery_no_match">Нема одговарајућег елемента за уклањање.</string>
+    <string name="delivery_removed">Уклоњен из апликације · %1$d.</string>
+    <string name="delivery_resync">Листа ће се ажурирати када се поново повежете.</string>
+    <string name="delivery_follow_up">Следећи захтев</string>
+    <string name="delivery_no_audio">Аудио панел је прескочио. Проверите да ли Essentials подржава аудио прилоге.</string>
+    <string name="delivery_no_extensions">Прескочене су пензионисани тајмер или акције превлачења. Остале поставке су задржане.</string>
+    <string name="connection_approval">У Essentials, отворите Исланд → Исланд апликације, укључите Tasker Island Integration и дозволите приступ.</string>
+    <string name="connection_verify">Нисам могао да проверим приступ. Проверите одакле је Essentials дошло. Ако му верујете, дозволите поново приступ под апликацијама Исланд.</string>
+    <string name="connection_disconnected">Приступ одобрен. Да бисте се поново повезали, проверите да ли су острво и овај додатак укључени у Essentials.</string>
+    <string name="essentials_github">Essentials на GitHub</string>
+    <string name="settings_brief">Преглед подешавања</string>
+    <string name="settings_attach">Подешавања прилога</string>
+    <string name="settings_island">Острвска подешавања</string>
+    <string name="settings_failed">Не могу да отворим подешавања. Отворите Essentials и изаберите Острво.</string>
+    <string name="help_brief">У Essentials, отворено острво → Преглед → Секције и проверите да ли је додатак омогућен.</string>
+    <string name="help_option">Отворите додатак у апликацијама Исланд да бисте пронашли прекидач.</string>
+    <string name="help_attach">Проширите плејер и дозволите аудио прилоге у подешавањима острва.</string>
+    <string name="help_track">Играјте изабрану нумеру и проширите плејер.</string>
+    <string name="help_pill">У апликацијама Исланд, уверите се да је овај додатак видљив.</string>
+    <string name="help_missing">Не могу да видим елемент?</string>
+    <string name="help_hidden">Укључите \"Прикажи компактну траку\" у уређивачу и пошаљите је поново.</string>
+    <string name="help_page">Омогућите страницу картице у опцијама да бисте користили дугмад.</string>
+    <string name="help_unsupported">Аудио прикључци нису доступни. Проверите да ли постоји Essentials ажурирање.</string>
+    <string name="help_view">Ако је панел празан, проверите да ли Essentials дозвољава прилагођене приказе за овај додатак.</string>
+    <string name="impact_batch">Спасава групу. Елементи истог типа и ИД-а ће бити ажурирани.</string>
+    <string name="impact_new">Додаћете један елемент.</string>
+    <string name="impact_merge">Само поља која попуните ће се променити.</string>
+    <string name="impact_replace">Заменићете сачувани елемент са овим ИД-ом.</string>
+    <string name="impact_lost">Да бисте направили простор, апликација ће се уклонити</string>
+    <string name="impact_expand">Након слања, апликација ће захтевати проширење.</string>
+    <string name="impact_peek">Након слања, апликација ће затражити линију.</string>
+    <string name="impact_expiry">Елемент ће нестати након %1$s с.</string>
+    <string name="impact_remove">Елементи које треба уклонити из апликације и Essentials: %1$d. Пројекти и Tasker профили ће се чувати.</string>
+    <string name="impact_resend">Шаље тренутну листу на Essentials.</string>
+    <string name="impact_open">Замолите Essentials да отворите Tasker Island Integration.</string>
+    <string name="impact_line">Тражи да покаже линију. Сачекајте 10 секунди између захтева.</string>
+    <string name="impact_view">Тражи да прошири поглед. Сачекајте 30 секунди између захтева.</string>
+    <string name="review_check">Проверите конфигурацију</string>
+    <string name="review_invalid">Није послат. Проверите вредности типа, личне карте и поља.</string>
+    <string name="review_details">Детаљи</string>
+    <string name="review_offline_remove">Елементи ће бити уклоњени из апликације. Essentials добија ажурирану листу када се поново повеже.</string>
+    <string name="review_offline">Сачувани елементи ће достићи Essentials када се поново повежу. Једнократне команде као што је Екпанд неће поново покренути.</string>
+    <string name="help_no_effect">Ништа се није догодило?</string>
+    <string name="help_open">Проверите дозволу за отварање апликација са острва у Essentials.</string>
+    <string name="help_expand">Сачекајте 30 секунди и проверите прилагођени приступ приказу у Essentials.</string>
+    <string name="help_peek">Дозволите овом додатку да покаже линију и укључи \"Лине пеек\" у Essentials. Затворите било који отворени панел острва и сачекајте 10 секунди пре поновног покушаја.</string>
+    <string name="review_save">Сачувај у апликацији</string>
+    <string name="review_send">Пошаљи команду</string>
+    <string name="warn_panel_only">Компактна шипка и линија су искључени. Користите команду да бисте отворили проширени приказ ако је доступан.</string>
+    <string name="warn_hidden">Укључите \"Прикажи компактну траку\" да бисте је видели поред камере.</string>
+    <string name="after_send_choose_one">Након слања, можете приказати линију или отворити проширени приказ, а не обоје.</string>
+    <string name="warn_swipe">Овај догађај више није доступан.</string>
+    <string name="warn_long_press">Дуга акција за штампу постављена у Essentials има приоритет.</string>
+    <string name="warn_tone">Essentials поставља боју текста компактне траке.</string>
+    <string name="warn_brief_card_tap_replaces_page">На подржаним верзијама Essentials, картица покреће своју акцију додира уместо да отвори страницу.</string>
+    <string name="warn_brief_card_tap_unsupported">Ова верзија Essentials не подржава прилагођене радње додира на картицама са прегледом.</string>
+    <string name="warn_emoji">Уклоните слику да бисте приказали емоји.</string>
+    <string name="review_test">Проверите пре додавања</string>
+    <string name="review_json">Нисам могао да прочитам конфигурацију. Проверите JSON формат.</string>
+    <string name="warn_priority">Очистите приоритет надјачати да бисте користили редовни приоритет.</string>
+    <string name="builder_shape_empty_preview">Наслов картице</string>
+    <string name="brief_shape_unsupported">Ваша верзија Essentials приказује само широке картице и користи сопствени изглед.</string>
+    <string name="review_audio_unavailable">Да бисте испробали овај прилог, повежите се са верзијом Essentials која подржава аудио прилоге.</string>
+    <string name="export_preview_tasker_values">Tasker попуњава варијабле када се задатак покрене. Поставите своје променљиве пре акције додатка.</string>
+    <string name="brief_shape_pair_hint">Да бисте помешали квадратне и широке картице, свакој картици дајте другачији ИД и изаберите њен облик овде. Сет облика за овај додатак у Essentials замењује индивидуалне изборе.</string>
+    <string name="review_sample_value">Пример</string>
+    <string name="review_sample_warning">Овај преглед користи узорке података. Да бисте видели стварне вредности, покрените задатак у Tasker.</string>
+    <string name="review_send_literal">Пошаљи у сваком случају</string>
+    <string name="review_save_literal">У сваком случају, Сачувај</string>
+    <string name="review_send_literal_warning">Тест користи променљива имена како је написано, а не вредности узорка.</string>
+    <string name="review_literal_unavailable">Tasker треба да попуните поља која нису текст пре него што овај тест може да се покрене. Покрените задатак у Tasker.</string>
+    <string name="review_command_not_run">Tasker попуњава варијабле када се задатак покрене. Ова команда неће радити у прегледу.</string>
+    <string name="review_sent_short">Послато у Essentials</string>
+    <string name="review_saved_offline">Сачувано у апликацији. Није послат.</string>
+    <string name="review_audio_skipped">Essentials није могао да користи овај прилог</string>
+    <string name="review_extensions_short">Пензионисане опције се изостављају приликом извоза за Essentials.</string>
+    <string name="review_follow_up_short">Преглед или отварање: %1$s</string>
+    <string name="profile_offer_title">Сачувајте и Tasker профил?</string>
+    <string name="profile_offer_description">Шаблон је спреман. Профил укључује задатак и говори Tasker када да га покренете.</string>
+    <string name="profile_offer_save">Сачувајте датотеку профила</string>
+    <string name="profile_offer_skip">Не сада</string>
+    <string name="profile_intro">Изаберите профил, сачувајте датотеку, а затим је увезите у Tasker.</string>
+    <string name="profile_battery">Ниво батерије уживо</string>
+    <string name="profile_battery_desc">Ажурира компактну траку када се ниво батерије промени.</string>
+    <string name="profile_charging_desc">Појављује се када се прикључите. Нестаје када се искључите.</string>
+    <string name="profile_help">Како да увезем профил?</string>
+    <string name="profile_import_step">Држите картицу Профили у Tasker и изаберите Увоз. Не увозите из пројектне траке.</string>
+    <string name="profile_setup_step">Ако сте сачували без жетона, отворите сваку акцију острва у Tasker. Изаберите Извези → Уштеди у Tasker, а затим омогућите профил.</string>
+    <string name="profile_open_tasker">Отворено Tasker</string>
+    <string name="profile_private_warning">Приватна датотека садржи ваш приступни токен. Не делите га. Избришите га након увоза профила.</string>
+    <string name="profile_save_private">Само за мене</string>
+    <string name="profile_save_shareable">Сачувај без токена</string>
+    <string name="profile_private_saved">Приватна датотека сачувана. У Tasker држите профиле и изаберите Увоз. Избришите датотеку након увоза.</string>
+    <string name="profile_private_local_only">Изаберите фасциклу на овом уређају за датотеку са својим токеном.</string>
+    <string name="profile_saved">Датотека сачувана. У Tasker држите профиле и изаберите Увоз.</string>
+    <string name="profile_save_failed">Не могу да сачувам датотеку профила.</string>
+    <string name="image_size_title">Слика превелика</string>
+    <string name="image_size_confirm">Ова слика је превелика за Tasker. Сачувајте остатак без њега, или се вратите и користите мању слику.</string>
+    <string name="image_size_save_without">Сачувај без слике</string>
+    <string name="image_size_omitted">Слика је прескочила јер је била превелика.</string>
+    <string name="tasker_size_title">Конфигурација превелика</string>
+    <string name="tasker_size_reduce">Превише је података за слање на Tasker. Користите мање или мање слика и покушајте поново.</string>
+    <string name="line_preview_label">Преглед линије</string>
+    <string name="pill_text_colors_from_essentials">Essentials контролише компактну боју текста траке.</string>
+    <string name="pill_icon_chip_hint">За иконе које користе нагласак на острву, режим чипа ставља акценат на позадину и црта икону у црно. Искључите \"Прикажи као чип\" за овај додатак да бисте користили акценат на икони.</string>
+    <string name="tone_follows_essentials">Ово прати тренутну боју острва. Може се променити са музиком.</string>
+    <string name="export_save_does_not_run">Штедња овде конфигурише радњу. Покрените задатак у Tasker да пошаљете елемент.</string>
+    <string name="export_copy_does_not_send">Копирање не шаље ништа. Да бисте га испробали сада, изаберите Тест.</string>
+    <string name="builder_line_tap_note">Тапкање линије отвара проширени приказ ако је омогућен. Не покреће акцију додирне траке са компактном шипком.</string>
+    <string name="builder_document_failed">Не могу да користим то JSON или фајл. Отворите Увоз JSON да покуша поново.</string>
+    <string name="builder_document_saved">JSON фајл сачуван.</string>
+    <string name="builder_library_failed">Нисам могао да ажурирам библиотеку. Отвори га да покуша поново.</string>
+    <string name="builder_feedback_topic_line">Линија текста</string>
+    <string name="builder_feedback_topic_colors">Икона боје</string>
+    <string name="builder_feedback_topic_gestures">Гестови</string>
+    <string name="builder_feedback_topic_id">Елемент ИД</string>
+    <string name="builder_feedback_topic_tasker">Tasker варијабле</string>
+    <string name="builder_feedback_topic_export">Извоз</string>
+    <string name="builder_feedback_topic_brief">Преглед картица</string>
+    <string name="builder_feedback_topic_image">Слике</string>
+    <string name="builder_inline_full_preview_hint">Проширите преглед да бисте видели цео приказ.</string>
+    <string name="builder_appearance_preview_note">Испробајте контроле овде. Преглед не шаље ништа Tasker или Essentials.</string>
+    <string name="builder_feedback_open">Погледајте повратне информације</string>
+    <string name="main_navigation_tip">Нови гестови · Превуците лево било где на екрану да бисте отворили уређивач и кренули кроз кораке. Превуците право да бисте се вратили.</string>
+    <string name="appearance_reduce_motion">Смањите кретање</string>
+    <string name="appearance_reduce_motion_description">Прикажи странице и панеле без прелаза. Повратне информације остају видљиве.</string>
+    <string name="preview_interaction_note">Додирните или држите компактну траку или линију да бисте видели њену акцију. Ништа се не шаље.</string>
+    <string name="preview_interaction_tap">Пробајте славину</string>
+    <string name="preview_interaction_hold">Пробајте дугу штампу</string>
+    <string name="preview_interaction_tapped">Додир</string>
+    <string name="preview_interaction_held">Притисните и држите</string>
+    <string name="preview_interaction_host_default">Essentials одлучује</string>
+    <string name="preview_interaction_variable">Tasker поставља акцију када ради</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Капсула</string>
+    <string name="preview_interaction_short_note">Додирните или држите. Ништа се не шаље.</string>
+    <string name="preview_controls_note">Испробајте контроле овде. Ништа се не шаље.</string>
+    <string name="preview_option_on">Укључи се</string>
+    <string name="preview_option_off">Искључите се</string>
+    <string name="preview_brief_tapped">Додирните картицу са прегледом</string>
+    <string name="preview_panel_tapped">Тапкање панела</string>
+    <string name="preview_attachment_hide">Сакриј аудио панел</string>
+    <string name="preview_attachment_show">Прикажи аудио панел</string>
+    <string name="preview_attachment_hidden">Аудио панел скривен у прегледу</string>
+    <string name="preview_attachment_shown">Аудио панел приказан у прегледу</string>
+    <string name="preview_line_opens_view">Отвара проширени приказ</string>
+    <string name="preview_line_no_view">Нема проширеног погледа за отварање</string>
+    <string name="preview_brief_opened">Отворила страница са прегледом</string>
+    <string name="unknown_tasker_variable">Непозната Tasker варијабла: %1$s</string>
+    <string name="invalid_tasker_query">Изаберите шта да проверите Tasker.</string>
+    <string name="app_language">Језик апликације</string>
+    <string name="language_no_results">Нема подударања језика</string>
+    <string name="whats_new_language_body">Претражите по имену или језичком коду. Уредник и Tasker уредници користе ваш избор.</string>
+    <string name="whats_new_translation_body">Држите ред да бисте га превели или прегледали недостајуће ознаке у подешавањима. Можете да извезете своје промене као XML. Корак извоза сада се фокусира на вашу конфигурацију.</string>
+    <string name="whats_new_hosts">Апликације за аутоматизацију</string>
+    <string name="whats_new_hosts_body">Користите исти додатак у Tasker, MacroDroid или Automate. Изаберите акцију на острву, догађај или стање.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">Верзија %1$s</string>
+    <string name="whats_new_preview">Компактна трака и линија на први поглед</string>
+    <string name="whats_new_preview_body">Закачени преглед приказује ширу компактну шипку и линију заједно када се обоје уклапају. Додирните или превуците надоле да бисте се проширили. Укључите Капсулу да бисте видели изглед боје.</string>
+    <string name="whats_new_test">Преглед или тестирање на острву</string>
+    <string name="whats_new_test_body">Покушајте преглед картице, прекидаче, дугмад и странице у прегледу без слања било чега. Изаберите Тест за прави тест у Essentials.</string>
+    <string name="whats_new_feedback">Повратне информације на једном месту</string>
+    <string name="whats_new_feedback_body">Повратне информације показују упозорења, разлоге због којих се елемент може сакрити и најновији резултат теста.</string>
+    <string name="whats_new_navigation">Јасније опције и навигација</string>
+    <string name="whats_new_navigation_body">Превуците да бисте променили кораке или екране. Да бисте смањили анимације, отворите Подешавања → Изглед → Смањите кретање.</string>
+    <string name="whats_new_images">Више начина за додавање слика</string>
+    <string name="whats_new_images_body">Изаберите слику из датотека, линк слике или Tasker променљиву. Повезане слике нису сачуване за преузимања.</string>
+    <string name="whats_new_fixes">Стабилнији градитељ</string>
+    <string name="whats_new_fixes_body">Померање више не затвара преглед грешком. Тест више не приказује подразумевану компактну траку два пута.</string>
+    <string name="whats_new_original">Оригинал Essentials</string>
+    <string name="whats_new_original_body">Додатак користи функције које подржава оригинал Essentials.</string>
+    <string name="whats_new_options">Јасније подржане опције</string>
+    <string name="whats_new_options_body">Нове конфигурације изостављају пензионисане тајмере, превлачење акција и варијанте апликација. Компактне траке, картице са прегледом, прилози и прекидачи су и даље доступни.</string>
+    <string name="whats_new_profiles">Постојећи профили</string>
+    <string name="whats_new_profiles_body">Постојећи профили су и даље отворени. Слање и извоз задржавају подржана подешавања и прескачу опције у пензији.</string>
+    <string name="whats_new_compact">Нема празнина у компактној траци</string>
+    <string name="whats_new_compact_body">Текст заузима место иконе која недостаје. Празна компактна шипка више не додаје тачку на острво.</string>
+    <string name="whats_new_fields">Јасније форме</string>
+    <string name="whats_new_fields_body">Поруке указују на поља која треба поправити. Акциона имена се подударају у уређивачу и Tasker.</string>
+    <string name="whats_new_expiry">Сачуване картице и Tasker варијабле</string>
+    <string name="whats_new_expiry_body">Истек се поново проверава након поновног покретања. Нове акције се заустављају ако је циљна променљива празна. Још увек можете да обришете текст приказа са празном вредношћу.</string>
+</resources>

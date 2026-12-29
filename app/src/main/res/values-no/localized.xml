@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - Vis</string>
+    <string name="profile_remove">%1$s - Fjern</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">Lagre element</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">Appoppdateringer</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">Vis innhold fra Tasker, MacroDroid eller Automate på øya.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Kopier til Send Intent</string>
+    <string name="update_notification_title">Versjon %1$s tilgjengelig</string>
+    <string name="update_notification_text">Se hva som endres og få oppdateringen på GitHub.</string>
+    <string name="essentials_original">Original Essentials</string>
+    <string name="essentials_unknown_publisher">Ukjent Essentials signatur. Sjekk hvor appen kom fra før du gir tilgang.</string>
+    <string name="essentials_not_found">Installere Essentials for å vise elementer på øya.</string>
+    <string name="essentials_extended_supported">Essentials styrer visningstid og sveipebevegelser.</string>
+    <string name="essentials_extended_unsupported">Essentials støtter ikke lenger dette alternativet. Velg et annet.</string>
+    <string name="host_connected">Koblet til Essentials.</string>
+    <string name="host_disconnected">Tilkoblingen til Essentials ble brutt.</string>
+    <string name="host_access_revoked">Tilgang tilbakekalt: %1$s</string>
+    <string name="updates_heading">Installert versjon %1$s</string>
+    <string name="updates_description">Sjekk GitHub for en ny stabil versjon om én gang om dagen.</string>
+    <string name="updates_notification_switch">Sjekk daglig og gi meg beskjed</string>
+    <string name="updates_allow_notifications">Tillat varsler</string>
+    <string name="updates_enable_again">Slå på sjekker igjen for å få oppdateringsvarsler.</string>
+    <string name="updates_check_failed">Kunne ikke se etter oppdateringer. Prøv igjen senere.</string>
+    <string name="updates_current">Du er oppdatert.</string>
+    <string name="updates_checking">Sjekker…</string>
+    <string name="updates_check">Se etter oppdateringer</string>
+    <string name="updates_settings_unavailable">Kan ikke åpne varslingsinnstillinger.</string>
+    <string name="updates_no_browser">Kunne ikke åpne utgivelsessiden.</string>
+    <string name="updates_download">Vis versjon %1$s på GitHub</string>
+    <string name="plugin_event_support">Den valgte Island-hendelsen starter din oppgave. Tilgjengelige hendelser avhenger av Essentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials sender ikke lenger denne hendelsen.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">Øy</string>
+    <string name="main_essentials_connected">Koblet til Essentials</string>
+    <string name="main_connect_essentials">Koble til Essentials</string>
+    <string name="main_saved_items_empty">Send et element fra redaktøren eller Tasker for å se det her.</string>
+    <string name="main_remove">Fjern</string>
+    <string name="main_remove_all_items">Fjern alle elementene</string>
+    <string name="main_appearance">Utseende</string>
+    <string name="main_appearance_summary">Tema og farger</string>
+    <string name="main_host">Tilkobling til Essentials</string>
+    <string name="main_host_summary">Tilkoblingsstatus og tillatelser</string>
+    <string name="main_api">Tilgang og integrering</string>
+    <string name="main_api_summary">Hvem kan åpne appen og sende kommandoer</string>
+    <string name="main_diagnostics">Diagnostikk</string>
+    <string name="main_diagnostics_summary">Send en test eller gjennomgå nylige hendelser</string>
+    <string name="main_updates_summary">Versjon og varslinger</string>
+    <string name="main_about">Om dette programmet</string>
+    <string name="main_about_summary">Lisenser og kilde</string>
+    <string name="main_back_to_settings">Tilbake til innstillingene</string>
+    <string name="palette_custom_contrast">Appen justerer den valgte fargen for å holde teksten lesbar.</string>
+    <string name="appearance_palette">Fargevalg</string>
+    <string name="main_app_theme">App tema</string>
+    <string name="main_api_token">API Token</string>
+    <string name="main_api_token_description">Plugin legger til token for deg. I Send Intent, lim det selv. Hvis du endrer token, lagre dine handlinger igjen.</string>
+    <string name="main_generate_token">Generere et nytt token</string>
+    <string name="main_allow_unauthenticated">Tillat kommandoer uten token</string>
+    <string name="main_unauthenticated_warning">Enhver app vil kunne sende kommandoer og lese hendelsesdata. Andre apper kan sende falske TAPPED hendelser selv med dette alternativet.</string>
+    <string name="main_allow_open_app">La øya åpne denne appen</string>
+    <string name="main_open_app_note">Når dette er av, sender gesten en hendelse til Tasker uten å åpne appen.</string>
+    <string name="main_manual_json_test">Test med JSON</string>
+    <string name="main_paste_configuration">Lim innen JSON</string>
+    <string name="main_configuration_error">Konfigurasjonsfeil: %1$s</string>
+    <string name="main_event_log">Nylige hendelser</string>
+    <string name="main_no_events">Ingen hendelser ennå.</string>
+    <string name="main_gpl_notice">Ingen garanti. Du kan omfordele og endre dette programmet under GPLv3.</string>
+    <string name="main_no_active_connection">Ikke knyttet til Essentials.</string>
+    <string name="main_connected_schema">Tilknyttet til Essentials · SDK %1$s</string>
+    <string name="main_host_supports_attachments">Tilgjengelige lydvedlegg.</string>
+    <string name="main_host_no_attachments">Lydvedlegg er ikke tilgjengelig i denne versjonen av Essentials.</string>
+    <string name="main_revoke_access">Tilbakekall tilgang</string>
+    <string name="main_revoke_title">Koble fra Essentials?</string>
+    <string name="main_revoke_body">Dette fjerner tilleggets elementer fra øya. For å bringe dem tilbake, aktivere tillegget i Essentials og gi tilgang igjen.</string>
+    <string name="warn_track_title_limit">Essentials sjekker de første 120 tegnene i tittelen.</string>
+    <string name="warn_cell_text_limit">Hvert kompaktfelt passer opptil 32 tegn.</string>
+    <string name="warn_switch_title_limit">Bytt navn kan vises opptil 48 tegn.</string>
+    <string name="preview_approximate">Omtrentlig forhåndsvisning</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d lagret element</item>
+        <item quantity="other">%1$d lagrede elementer</item>
+    </plurals>
+    <string name="invalid_tasker_token">Åpne denne handlingen i automasjonsappen din og lagre den igjen.</string>
+    <string name="invalid_configuration">Sjekk handlingsinnstillingene og lagre igjen.</string>
+    <string name="send_invalid_json">Kommandoen avvist. Sjekk JSON-formatet.</string>
+    <string name="send_rejected">Kommando avvist: %1$s</string>
+    <string name="query_fork">Pensjonert spørring</string>
+    <string name="plugin_forkstate">Pensjonert tilstand</string>
+    <string name="variable_kind_description">Øyelementtype: item, brief, attach or option</string>
+    <string name="variable_key_description">Element-ID-en</string>
+    <string name="variable_gesture_description">Handling eller gest som utløste hendelsen</string>
+    <string name="variable_id_description">Knapp eller bytte ID</string>
+    <string name="variable_value_description">Knappverdi, innsendt tekst, sidenummer eller brytertilstand</string>
+    <string name="variable_data_description">Ekstra data fra elementet</string>
+    <string name="variable_installed_description">Om Essentials er installert</string>
+    <string name="variable_connected_description">Om appen er koblet til Essentials</string>
+    <string name="variable_version_description">Versjon av Essentials</string>
+    <string name="variable_fork_description">Denne pensjonerte forespørselen returnerer alltid false.</string>
+    <string name="variable_active_description">Om elementet er lagret og ikke er utløpt</string>
+    <string name="variable_items_description">ID-er av lagrede elementer som ikke har utløpt</string>
+    <string name="inline_provider_card_preview_sdk">Forhåndsvisning av Egendefinerte kort</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Se bevegelser og hendelser</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">Når bryteren er fjernet</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Kopier til Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Kopiert. Lim det inn i det ekstra feltet i Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON kopiert.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Eksporter og test utelater pensjonert timer og sveip tilbakeringing. Andre innstillinger forblir i utkastet.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">Forhåndsvisning (ca.)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">Endre type?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">Unsadde endringer vil gå tapt.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">Endring</string>
+    <string name="inline_cancel_369629f8" formatted="false">Avbryt</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">Invalid JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">Rydde ut skjemaet?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Du vil miste verdiene du har skrevet inn.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">Klar</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Pensjonerte alternativer</string>
+    <string name="inline_view_preview_29c42fe5">Når utvidet</string>
+    <string name="inline_warnings_1_s_ccf2942d">Advarsler (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker leverer disse verdiene</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Denne handlingen lukker siden så snart den åpnes.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">Ingen effekt</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">Gjennomgå handlingsrekkefølge</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Legg til 1 til 23 gyldige elementer.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">La ID-en være tom for å bruke «default».</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Uten legitimasjon erstatter det nye elementet med ID «default».</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Skriv inn fremdrift fra 0 til 100.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Skriv inn en varighet fra 0 til 86400 sekunder.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Aktiver den utvidede utsikten for å sette en timer.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">Sett høyden mellom %1$s og %2$s dp.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">Sett sidehøyden mellom 80 og 640 dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">Bruk en eller to celler med forskjellige ID-er. Ellers bruker den kompakte linjen sin standard layout.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">Siden lukkes før du kan bruke knappene. Velg Vis side for å holde den åpen.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">Aktiver utvidet visning for å åpne panelet.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">Bare innstillingene du har skrevet inn, endres.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: ugyldig farge “%2$s”.</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Legg til 1 til 8 sider med innhold.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Redusere bildestørrelsen. Meldingsgrensen er ca. 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Sveiping lukker utsikten, men holder elementet lagret.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Å åpne appen er slått av i Innstillinger. Gesten vil varsle Tasker i stedet.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">Fil for stor</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">Kopierte data inkluderer ikke token. Velg Import for å bruke limte endringer.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">Lim inn</string>
+    <string name="inline_copy_9aafa61c" formatted="false">Kopier</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">Åpne fil</string>
+    <string name="inline_save_file_14bfef85" formatted="false">Lagre fil</string>
+    <string name="inline_import_580ed47d" formatted="false">Import</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Prosjekter lagres på denne enheten uten token. Å redde et prosjekt sender ingenting til øya.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">Prosjektnavn</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">Spar som ny</string>
+    <string name="inline_update_42940a34" formatted="false">Oppdatering</string>
+    <string name="inline_search_a52581e4" formatted="false">Søk</string>
+    <string name="inline_all_b05db1a9" formatted="false">Alt</string>
+    <string name="inline_rename_3b70a9be" formatted="false">Omdøp</string>
+    <string name="inline_duplicate_ae837577" formatted="false">Duplikat</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">Bekreft sletting</string>
+    <string name="inline_delete_df25eeee" formatted="false">Slett</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">Lagrede Øyelementer</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">Tilpasset handling:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">Ignorer</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">Skjul handlingsalternativer</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Alle handlinger og rekkefølge</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Gi 1 til 23 elementer i oppføringer.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">En gruppe lagrer bare elementer. Send kommandoer, for eksempel å åpne et panel, separat.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">Ukjent handling: %1$s</string>
+    <string name="manage_token">Vis eller endre token</string>
+    <string name="token_value">Token</string>
+    <string name="save_token">Lagre token</string>
+    <string name="change_token">Endre token?</string>
+    <string name="token_warning">Lagrede Tasker handlinger og profiler vil slutte å fungere til du lagrer dem igjen. Oppdater token i Send Intent også.</string>
+    <string name="licenses">Lisenser</string>
+    <string name="signature_detail">Signering av sertifikat fingeravtrykk\n%1$s</string>
+    <string name="portable_explanation">Disse pensjonerte alternativene er ikke tilgjengelige i nye Essentials konfigurasjoner.</string>
+    <string name="no_matches">Ingen matchende elementer</string>
+    <string name="unsupported_target">Velg en annen type. Denne kommandoen kan ikke brukes med %1$s.</string>
+    <string name="variable_delivery_description">Kommandostatuskode</string>
+    <string name="variable_feedback_description">Kommandoresultat og hoppet over endringer</string>
+    <string name="delivery_sent">Sendt til Essentials. Sjekk øya for resultatet.</string>
+    <string name="delivery_offline">Ikke sendt. Koble til Essentials først.</string>
+    <string name="delivery_pending">Venter på å sende.</string>
+    <string name="delivery_cancelled">Ikke sendt. Forbindelsen eller elementet endret seg. Prøv igjen.</string>
+    <string name="delivery_failed">Kunne ikke bekrefte levering. Sjekk forbindelsen til Essentials.</string>
+    <string name="delivery_blocked">La appen åpne i integrasjonsinnstillinger.</string>
+    <string name="delivery_wrong_type">Denne kommandoen fungerer bare med kompakte barer.</string>
+    <string name="delivery_brief_inactive">Åpne dette oversiktskortet og prøv igjen.</string>
+    <string name="delivery_missing">Kompakt bar ikke funnet. Sjekk ID-en eller lagre den kompakte linjen først.</string>
+    <string name="delivery_no_line">For å vise linjen, aktivere \"Tillat linje\" i alternativer.</string>
+    <string name="delivery_no_view">Aktiver utvidet visning og legg til innhold til den kompakte linjen.</string>
+    <string name="delivery_saved">Lagres i appen.</string>
+    <string name="delivery_no_match">Ingen matchende element å fjerne.</string>
+    <string name="delivery_removed">Fjernet fra appen · %1$d.</string>
+    <string name="delivery_resync">Listen oppdateres når du kobler til igjen.</string>
+    <string name="delivery_follow_up">Neste forespørsel</string>
+    <string name="delivery_no_audio">Lydpanelet hoppet over. Sjekk om Essentials støtter lydvedlegg.</string>
+    <string name="delivery_no_extensions">Pensjonert timer eller sveipehandlinger ble hoppet over. Andre innstillinger ble holdt.</string>
+    <string name="connection_approval">I Essentials, åpne Island apps → Island apps, slå på Tasker Island Integration og gi tilgang.</string>
+    <string name="connection_verify">Kunne ikke verifisere tilgangen. Sjekk hvor Essentials kommer fra. Hvis du stoler på det, gi tilgang igjen under Island-apper.</string>
+    <string name="connection_disconnected">Tilgang gitt. For å koble til igjen, sjekk at øya og dette tillegget er på i Essentials.</string>
+    <string name="essentials_github">Essentials på GitHub</string>
+    <string name="settings_brief">Oversikt Innstillinger</string>
+    <string name="settings_attach">Vedlegginnstillinger</string>
+    <string name="settings_island">Øyinnstillinger</string>
+    <string name="settings_failed">Kan ikke åpne innstillinger. Åpne Essentials og velg Island.</string>
+    <string name="help_brief">I Essentials, åpne Island → Oversikt → Seksjoner og kontroller at tillegget er aktivert.</string>
+    <string name="help_option">Åpne tilleggsprogrammer i Island for å finne bryteren.</string>
+    <string name="help_attach">Utvid spilleren og la lydvedlegg i øyinnstillingene.</string>
+    <string name="help_track">Spill det valgte sporet og utvid spilleren.</string>
+    <string name="help_pill">I Island-apper må du sørge for at dette tillegget er synlig.</string>
+    <string name="help_missing">Kan ikke se elementet?</string>
+    <string name="help_hidden">Slå på \"Vis kompakt bar\" i redaktøren og send den igjen.</string>
+    <string name="help_page">Aktiver kortsiden i Alternativer for å bruke knapper.</string>
+    <string name="help_unsupported">Lydvedlegg er utilgjengelige. Se etter en Essentials oppdatering.</string>
+    <string name="help_view">Hvis panelet er tomt, sjekk om Essentials tillater tilpassede visninger for dette tillegget.</string>
+    <string name="impact_batch">Redder gruppen. Elementer med samme type og ID vil bli oppdatert.</string>
+    <string name="impact_new">Du vil legge til et element.</string>
+    <string name="impact_merge">Bare feltene du fyller ut, vil endre seg.</string>
+    <string name="impact_replace">Du vil erstatte det lagrede elementet med denne ID-en.</string>
+    <string name="impact_lost">For å gjøre plass, vil appen fjerne</string>
+    <string name="impact_expand">Etter sending vil appen be om utvidelse.</string>
+    <string name="impact_peek">Etter sending vil appen be om linjen.</string>
+    <string name="impact_expiry">Elementet vil forsvinne etter %1$s s.</string>
+    <string name="impact_remove">Elementer å fjerne fra appen og Essentials: %1$d. Prosjekter og Tasker profiler vil bli holdt.</string>
+    <string name="impact_resend">Sender gjeldende liste til Essentials.</string>
+    <string name="impact_open">Be Essentials om å åpne Tasker Island Integration.</string>
+    <string name="impact_line">Ber om å vise streken. Vent 10 sekunder mellom forespørsler.</string>
+    <string name="impact_view">Ber om å utvide utsikten. Vent 30 sekunder mellom forespørsler.</string>
+    <string name="review_check">Sjekk konfigurasjonen</string>
+    <string name="review_invalid">Ikke sendt. Kontroller type, ID og feltverdier.</string>
+    <string name="review_details">Detaljer</string>
+    <string name="review_offline_remove">Elementer vil bli fjernet fra appen. Essentials får den oppdaterte listen når den kobler til igjen.</string>
+    <string name="review_offline">Lagrede elementer vil nå Essentials når den kobler til igjen. Engangskommandoer som Expand vil ikke kjøre igjen.</string>
+    <string name="help_no_effect">Det har ingenting skjedd?</string>
+    <string name="help_open">Sjekk tillatelsen til å åpne apper fra Island i Essentials.</string>
+    <string name="help_expand">Vent 30 sekunder og sjekk tilpasset visningstilgang i Essentials.</string>
+    <string name="help_peek">Tillat dette tillegget til å vise en linje og slå på \"Line peek\" i Essentials. Lukk et åpent Øypanel og vent 10 sekunder før du prøver på nytt.</string>
+    <string name="review_save">Lagre i app</string>
+    <string name="review_send">Send kommando</string>
+    <string name="warn_panel_only">Den kompakte linjen og linjen er av. Bruk en kommando for å åpne den utvidede visningen hvis tilgjengelig.</string>
+    <string name="warn_hidden">Slå på \"Vis kompakt bar\" for å se det av kameraet.</string>
+    <string name="after_send_choose_one">Etter sending kan du vise linjen eller åpne den utvidede utsikten, ikke begge.</string>
+    <string name="warn_swipe">Arrangementet er ikke lenger tilgjengelig.</string>
+    <string name="warn_long_press">En lang pressehandling satt i Essentials prioriteres.</string>
+    <string name="warn_tone">Essentials setter den kompakte linjetekstfargen.</string>
+    <string name="warn_brief_card_tap_replaces_page">På støttede versjoner av Essentials kjører kortet sin trykkhandling i stedet for å åpne siden.</string>
+    <string name="warn_brief_card_tap_unsupported">Denne versjonen av Essentials støtter ikke egendefinerte trykkhandlinger på kort av oversikt.</string>
+    <string name="warn_emoji">Fjern bildet for å vise emoji.</string>
+    <string name="review_test">Sjekk før du legger til</string>
+    <string name="review_json">Kunne ikke lese konfigurasjonen. Sjekk JSON-formatet.</string>
+    <string name="warn_priority">Fjern prioritert overstyring for å bruke den regelmessige prioriteten.</string>
+    <string name="builder_shape_empty_preview">Korttittel</string>
+    <string name="brief_shape_unsupported">Din versjon av Essentials viser bare brede kort og bruker sin egen layout.</string>
+    <string name="review_audio_unavailable">For å prøve dette vedlegget, koble til en versjon av Essentials som støtter lydvedlegg.</string>
+    <string name="export_preview_tasker_values">Tasker fyller ut variabler når oppgaven kjører. Angi dine egne variabler før tilleggshandlingen.</string>
+    <string name="brief_shape_pair_hint">For å blande firkantede og brede kort, gi hvert kort en annen ID og velg sin form her. Et formsett for dette tillegget i Essentials overstyrer individuelle valg.</string>
+    <string name="review_sample_value">Eksempel</string>
+    <string name="review_sample_warning">Denne forhåndsvisningen bruker eksempeldata. For å se de virkelige verdiene, kjør oppgaven i Tasker.</string>
+    <string name="review_send_literal">Send likevel</string>
+    <string name="review_save_literal">Spar likevel</string>
+    <string name="review_send_literal_warning">Testen bruker de variable navnene som skrevet, ikke utvalgsverdiene.</string>
+    <string name="review_literal_unavailable">Tasker må fylle ut andre felt enn tekst før denne testen kan kjøre. Kjør oppgaven i Tasker.</string>
+    <string name="review_command_not_run">Tasker fyller ut variabler når oppgaven kjører. Denne kommandoen vil ikke kjøre i forhåndsvisningen.</string>
+    <string name="review_sent_short">Sendt til Essentials</string>
+    <string name="review_saved_offline">Lagres i appen. Ikke sendt.</string>
+    <string name="review_audio_skipped">Essentials kunne ikke bruke dette vedlegget</string>
+    <string name="review_extensions_short">Pensjonerte opsjoner utelates ved eksport for Essentials.</string>
+    <string name="review_follow_up_short">Forhåndsvisning eller åpning: %1$s</string>
+    <string name="profile_offer_title">Lagre en Tasker profil også?</string>
+    <string name="profile_offer_description">Malen er klar. Profilen inneholder en oppgave og forteller Tasker når du skal kjøre den.</string>
+    <string name="profile_offer_save">Lagre profilfil</string>
+    <string name="profile_offer_skip">Ikke nå</string>
+    <string name="profile_intro">Velg en profil, lagre filen, og importer den deretter i Tasker.</string>
+    <string name="profile_battery">Live batterinivå</string>
+    <string name="profile_battery_desc">Oppdaterer den kompakte linjen når batterinivået endres.</string>
+    <string name="profile_charging_desc">Dukker opp når du kobler til. Forsvinner når du kobler fra.</string>
+    <string name="profile_help">Hvordan importerer jeg en profil?</string>
+    <string name="profile_import_step">Hold kategorien profiler i Tasker og velg Import. Ikke import fra prosjektlinjen.</string>
+    <string name="profile_setup_step">Hvis du har lagret uten token, åpne hver Island Action i Tasker. Velg Eksporter → Lagre inn Tasker, og deretter aktivere profilen.</string>
+    <string name="profile_open_tasker">Åpent Tasker</string>
+    <string name="profile_private_warning">Den private filen inneholder tilgangstoken. Ikke del den. Slett det etter å ha importert profilen.</string>
+    <string name="profile_save_private">Bare for meg</string>
+    <string name="profile_save_shareable">Spar uten token</string>
+    <string name="profile_private_saved">Privat fil lagret. I Tasker, hold profiler og velg Import. Slette filen etter import.</string>
+    <string name="profile_private_local_only">Velg en mappe på denne enheten for en fil med token.</string>
+    <string name="profile_saved">Fil lagret. I Tasker, hold profiler og velg Import.</string>
+    <string name="profile_save_failed">Kunne ikke lagre profilfilen.</string>
+    <string name="image_size_title">Bilde for stort</string>
+    <string name="image_size_confirm">Dette bildet er for stort for Tasker. Spar resten uten det, eller gå tilbake og bruk et mindre bilde.</string>
+    <string name="image_size_save_without">Spar uten bilde</string>
+    <string name="image_size_omitted">Bildet hoppet over fordi det var for stort.</string>
+    <string name="tasker_size_title">Konfigurasjon for stor</string>
+    <string name="tasker_size_reduce">Det er for mye data å sende til Tasker. Bruk mindre eller færre bilder og prøv igjen.</string>
+    <string name="line_preview_label">Linje forhåndsvisning</string>
+    <string name="pill_text_colors_from_essentials">Essentials styrer den kompakte linjetekstfargen.</string>
+    <string name="pill_icon_chip_hint">For ikoner ved hjelp av øya aksent, setter chip-modus aksenten på bakgrunnen og trekker ikonet svart. Slå av \"Vis som en chip\" for dette tillegget for å bruke aksenten på ikonet.</string>
+    <string name="tone_follows_essentials">Dette følger den nåværende fargen på øya. Det kan endre seg med musikken.</string>
+    <string name="export_save_does_not_run">Å spare her konfigurerer handlingen. Kjør oppgaven i Tasker for å sende elementet.</string>
+    <string name="export_copy_does_not_send">Kopiering sender ikke noe. For å prøve det nå, velg Test.</string>
+    <string name="builder_line_tap_note">Trykking av linjen åpner den utvidede utsikten hvis den er aktivert. Den kjører ikke den kompakte linjens trykkhandling.</string>
+    <string name="builder_document_failed">Kunne ikke bruke den JSON eller filen. Åpne import JSON for å prøve igjen.</string>
+    <string name="builder_document_saved">JSON Fil lagret.</string>
+    <string name="builder_library_failed">Kunne ikke oppdatere biblioteket. Åpne den for å prøve igjen.</string>
+    <string name="builder_feedback_topic_line">Linje av tekst</string>
+    <string name="builder_feedback_topic_colors">Ikon farger</string>
+    <string name="builder_feedback_topic_gestures">Gester</string>
+    <string name="builder_feedback_topic_id">Element-ID-en</string>
+    <string name="builder_feedback_topic_tasker">Tasker variabler</string>
+    <string name="builder_feedback_topic_export">Eksporter</string>
+    <string name="builder_feedback_topic_brief">Oversikt kort</string>
+    <string name="builder_feedback_topic_image">Bilder</string>
+    <string name="builder_inline_full_preview_hint">Utvid forhåndsvisningen for å se hele visningen.</string>
+    <string name="builder_appearance_preview_note">Prøv kontrollene her. Forhåndsvisningen sender ingenting til Tasker eller Essentials.</string>
+    <string name="builder_feedback_open">Se tilbakemelding</string>
+    <string name="main_navigation_tip">Nye bevegelser · Swipe venstre hvor som helst på skjermen for å åpne redaktøren og gå gjennom trinn. Sveip rett til å gå tilbake.</string>
+    <string name="appearance_reduce_motion">Redusere bevegelse</string>
+    <string name="appearance_reduce_motion_description">Vis sider og paneler uten overganger. Tilbakemeldingene holder seg synlig.</string>
+    <string name="preview_interaction_note">Trykk eller hold den kompakte linjen eller linjen for å se handlingen. Ingenting blir sendt.</string>
+    <string name="preview_interaction_tap">Prøv et trykk</string>
+    <string name="preview_interaction_hold">Prøv en lang presse</string>
+    <string name="preview_interaction_tapped">Trykk</string>
+    <string name="preview_interaction_held">Trykk og hold</string>
+    <string name="preview_interaction_host_default">Essentials Avgjør</string>
+    <string name="preview_interaction_variable">Tasker setter handlingen når den kjører</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Kapsel</string>
+    <string name="preview_interaction_short_note">Trykk eller hold. Ingenting blir sendt.</string>
+    <string name="preview_controls_note">Prøv kontrollene her. Ingenting blir sendt.</string>
+    <string name="preview_option_on">Slå på</string>
+    <string name="preview_option_off">Slå av</string>
+    <string name="preview_brief_tapped">Trykk på et oversiktskort</string>
+    <string name="preview_panel_tapped">Panel tappet</string>
+    <string name="preview_attachment_hide">Skjul lydpanel</string>
+    <string name="preview_attachment_show">Vis lydpanel</string>
+    <string name="preview_attachment_hidden">Lydpanel skjult i forhåndsvisning</string>
+    <string name="preview_attachment_shown">Lydpanel vist i forhåndsvisning</string>
+    <string name="preview_line_opens_view">Åpner den utvidede utsikten</string>
+    <string name="preview_line_no_view">Ingen utvidet syn på å åpne</string>
+    <string name="preview_brief_opened">Oversikt side åpnet</string>
+    <string name="unknown_tasker_variable">Ukjent Tasker variabel: %1$s</string>
+    <string name="invalid_tasker_query">Velg hva du skal sjekke inn Tasker.</string>
+    <string name="app_language">Appspråk</string>
+    <string name="language_no_results">Ingen matchende språk</string>
+    <string name="whats_new_language_body">Søk etter navn eller språkkode. Redaktøren og Tasker-redaktørene bruker ditt valg.</string>
+    <string name="whats_new_translation_body">Hold en rad for å oversette den eller se på manglende etiketter i Innstillinger. Du kan eksportere endringene dine som XML. Eksporttrinnet fokuserer nå på konfigurasjonen din.</string>
+    <string name="whats_new_hosts">Automatisering apps</string>
+    <string name="whats_new_hosts_body">Bruk samme plugin-modul i Tasker, MacroDroid eller Automate. Velg en øy handling, hendelse eller tilstand.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">Versjon %1$s</string>
+    <string name="whats_new_preview">Kompakt bar og linje med et blikk</string>
+    <string name="whats_new_preview_body">Den fastlåste forhåndsvisningen viser den bredere kompakte linjen og linjen sammen når begge passer. Trykk eller sveip ned for å utvide. Slå på Capsule for å se det fargede utseendet.</string>
+    <string name="whats_new_test">Forhåndsvisning eller test på øya</string>
+    <string name="whats_new_test_body">Prøv oversiktskort, brytere, knapper og sider i forhåndsvisningen uten å sende noe. Velg Test for en ekte test i Essentials.</string>
+    <string name="whats_new_feedback">Tilbakemelding på ett sted</string>
+    <string name="whats_new_feedback_body">Tilbakemelding viser advarsler, grunner til at et element kan være skjult og det siste testresultatet.</string>
+    <string name="whats_new_navigation">Klarere alternativer og navigasjon</string>
+    <string name="whats_new_navigation_body">Sveip for å endre trinn eller skjermer. For å redusere animasjoner, åpne Innstillinger → Utseende → Reduser bevegelse.</string>
+    <string name="whats_new_images">Flere måter å legge til bilder</string>
+    <string name="whats_new_images_body">Velg et bilde fra filene, en bildekobling eller en Tasker variabel. Koblede bilder lagres ikke til nedlastinger.</string>
+    <string name="whats_new_fixes">En stødig byggmester</string>
+    <string name="whats_new_fixes_body">Rulling lukker ikke lenger forhåndsvisningen ved en feiltakelse. En test viser ikke lenger standard kompaktlinje to ganger.</string>
+    <string name="whats_new_original">Original Essentials</string>
+    <string name="whats_new_original_body">Tillegget bruker funksjonene som støttes av originalen Essentials.</string>
+    <string name="whats_new_options">Klarere støttealternativer</string>
+    <string name="whats_new_options_body">Nye konfigurasjoner utelater pensjonerte tidtakere, sveipe handlinger og app varianter. Kompakte barer, oversiktskort, vedlegg og brytere er fortsatt tilgjengelige.</string>
+    <string name="whats_new_profiles">Eksisterende profiler</string>
+    <string name="whats_new_profiles_body">Eksisterende profiler er fortsatt åpne. Sending og eksport av, hold støttede innstillinger og hopp over pensjonsalternativer.</string>
+    <string name="whats_new_compact">Ingen hull i den kompakte stangen</string>
+    <string name="whats_new_compact_body">Teksten tar plassen til et manglende ikon. En tom kompakt bar legger ikke lenger til en prikk til øya.</string>
+    <string name="whats_new_fields">Klarere former</string>
+    <string name="whats_new_fields_body">Meldinger peker på feltene for å fikse. Handlingsnavn samsvarer i redaktøren og Tasker.</string>
+    <string name="whats_new_expiry">Lagrede kort og Tasker variabler</string>
+    <string name="whats_new_expiry_body">Utløpet kontrolleres igjen etter en omstart. Nye handlinger stopper hvis en målvariabel er tom. Du kan fortsatt fjerne visningstekst med tom verdi.</string>
+</resources>

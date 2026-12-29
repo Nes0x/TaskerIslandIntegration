@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - Zobraziť</string>
+    <string name="profile_remove">%1$s - Odstrániť</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">Uložiť prvok</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">Aktualizácie aplikácií</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">Zobrazenie obsahu z Tasker, MacroDroid alebo Automate na ostrove.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Kopírovať pre Send Intent</string>
+    <string name="update_notification_title">Verzia %1$s k dispozícii</string>
+    <string name="update_notification_text">Pozrite sa, čo sa zmenilo a získajte aktualizáciu GitHub.</string>
+    <string name="essentials_original">Originálne Essentials</string>
+    <string name="essentials_unknown_publisher">Nerozpoznaný Essentials Podpis. Skontrolujte, odkiaľ aplikácia prišla pred udelením prístupu.</string>
+    <string name="essentials_not_found">Nainštalujte Essentials na zobrazenie prvkov na ostrove.</string>
+    <string name="essentials_extended_supported">Essentials Ovládanie času zobrazenia a gestá potiahnutia prstom.</string>
+    <string name="essentials_extended_unsupported">Essentials už túto možnosť nepodporuje. Vyberte inú.</string>
+    <string name="host_connected">Pripojené k Essentials.</string>
+    <string name="host_disconnected">Pripojenie k Essentials sa prerušilo.</string>
+    <string name="host_access_revoked">Prístup zrušený: %1$s</string>
+    <string name="updates_heading">Inštalovaná verzia %1$s</string>
+    <string name="updates_description">Skontrolujte GitHub pre novú stabilnú verziu asi raz denne.</string>
+    <string name="updates_notification_switch">Kontrolujte sa denne a informujte ma</string>
+    <string name="updates_allow_notifications">Povoliť oznámenia</string>
+    <string name="updates_enable_again">Zapnite kontroly späť, aby ste získali upozornenia na aktualizáciu.</string>
+    <string name="updates_check_failed">Nepodarilo sa skontrolovať aktualizácie. Skúste to znova neskôr.</string>
+    <string name="updates_current">Ste v aktuálnom stave.</string>
+    <string name="updates_checking">Kontrola …</string>
+    <string name="updates_check">Vyhľadať aktualizácie</string>
+    <string name="updates_settings_unavailable">Nemohli by sme otvoriť nastavenia upozornení.</string>
+    <string name="updates_no_browser">Stránka na vydanie nemôže otvoriť.</string>
+    <string name="updates_download">Zobraziť verziu %1$s na GitHub</string>
+    <string name="plugin_event_support">Vybraná udalosť na ostrove spustí vašu úlohu. Dostupné udalosti závisia od Essentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials Táto udalosť už neposiela.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">Ostrovček</string>
+    <string name="main_tab_settings">Nastavenia</string>
+    <string name="main_essentials_connected">Pripojené k Essentials</string>
+    <string name="main_connect_essentials">Pripojiť k Essentials</string>
+    <string name="main_saved_items_empty">Odoslať prvok z editora alebo Tasker, aby ste si ho mohli pozrieť tu.</string>
+    <string name="main_remove">Odstrániť</string>
+    <string name="main_remove_all_items">Odstráňte všetky prvky</string>
+    <string name="main_appearance">Vzhľad</string>
+    <string name="main_appearance_summary">Tematika a farby</string>
+    <string name="main_host">Pripojenie k Essentials</string>
+    <string name="main_host_summary">Stav pripojenia a povolenia</string>
+    <string name="main_api">Prístup a integrácia</string>
+    <string name="main_api_summary">Kto môže otvoriť aplikáciu a odosielať príkazy</string>
+    <string name="main_diagnostics">Diagnostika</string>
+    <string name="main_diagnostics_summary">Odoslať test alebo skontrolovať nedávne udalosti</string>
+    <string name="main_updates">Aktualizácie</string>
+    <string name="main_updates_summary">Verzia a oznámenia</string>
+    <string name="main_about">O tejto aplikácii</string>
+    <string name="main_about_summary">Licencie a zdroj</string>
+    <string name="main_back_to_settings">Späť na nastavenia</string>
+    <string name="palette_custom_contrast">Aplikácia nastaví zvolenú farbu tak, aby bol text čitateľný.</string>
+    <string name="appearance_palette">Farebná schéma</string>
+    <string name="main_app_theme">Aplikácia téma</string>
+    <string name="main_api_token">API Token</string>
+    <string name="main_api_token_description">Zásuvný modul pridáva token pre vás. V bode Send Intent si ho prilepte sami. Ak zmeníte token, znova uložte svoje akcie.</string>
+    <string name="main_generate_token">Vytvorte nový token</string>
+    <string name="main_allow_unauthenticated">Povoliť príkazy bez tokenu</string>
+    <string name="main_unauthenticated_warning">Každá aplikácia bude môcť odosielať príkazy a čítať údaje o udalostiach. Iné aplikácie môžu odosielať falošné udalosti TAPPED aj pri tejto možnosti.</string>
+    <string name="main_allow_open_app">Nechajte ostrov otvoriť túto aplikáciu</string>
+    <string name="main_open_app_note">Keď je to vypnuté, gesto odošle udalosť Tasker bez otvorenia aplikácie.</string>
+    <string name="main_manual_json_test">Skúška s JSON</string>
+    <string name="main_paste_configuration">Pasta JSON</string>
+    <string name="main_configuration_error">Chyba pri konfigurácii: %1$s</string>
+    <string name="main_event_log">Nedávne udalosti</string>
+    <string name="main_no_events">Zatiaľ žiadne udalosti.</string>
+    <string name="main_gpl_notice">Žiadna záruka. Tento program môžete prerozdeliť a upraviť v časti GPLv3.</string>
+    <string name="main_no_active_connection">Nie je to spojené s Essentials.</string>
+    <string name="main_connected_schema">Pripojené k Essentials · SDK %1$s</string>
+    <string name="main_host_supports_attachments">Audio prílohy sú k dispozícii.</string>
+    <string name="main_host_no_attachments">Audio prídavné zariadenia nie sú k dispozícii v tejto verzii Essentials.</string>
+    <string name="main_revoke_access">Zrušiť prístup</string>
+    <string name="main_revoke_title">Odpojiť od Essentials?</string>
+    <string name="main_revoke_body">Tým sa odstránia prvky doplnkovej položky z ostrova. Ak ich chcete vrátiť späť, zapnite doplnok v Essentials a znova povoľte prístup.</string>
+    <string name="warn_track_title_limit">Essentials Kontroluje prvých 120 znakov názvu.</string>
+    <string name="warn_cell_text_limit">Každé kompaktné čiarové pole sa zmestí až do 32 znakov.</string>
+    <string name="warn_switch_title_limit">Prepínacie mená môžu zobrazovať až 48 znakov.</string>
+    <string name="preview_approximate">Približný náhľad</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d uložený prvok</item>
+        <item quantity="few">%1$d uložené prvky</item>
+        <item quantity="other">%1$d uložených prvkov</item>
+    </plurals>
+    <string name="invalid_tasker_token">Opätovné otvorenie tejto akcie v aplikácii automatizácie a jej opätovné uloženie.</string>
+    <string name="invalid_configuration">Skontrolujte nastavenia akcie a znova uložte.</string>
+    <string name="send_invalid_json">Veliteľstvo bolo zamietnuté. Skontrolujte formát JSON.</string>
+    <string name="send_rejected">Zamietnuté príkazy: %1$s</string>
+    <string name="query_fork">Dôchodkový dotaz</string>
+    <string name="plugin_forkstate">Štát na dôchodku</string>
+    <string name="variable_kind_description">Typ ostrovného prvku: item, brief, attach or option</string>
+    <string name="variable_key_description">ID prvku</string>
+    <string name="variable_gesture_description">Akcia alebo gesto, ktoré spustilo udalosť</string>
+    <string name="variable_id_description">Tlačidlo alebo prepínanie ID</string>
+    <string name="variable_value_description">Hodnota tlačidla, odoslaný text, číslo strany alebo stav prepínača</string>
+    <string name="variable_data_description">Ďalšie údaje z prvku</string>
+    <string name="variable_installed_description">Či je nainštalovaný Essentials</string>
+    <string name="variable_connected_description">Či je aplikácia pripojená Essentials</string>
+    <string name="variable_version_description">Verzia pre Essentials</string>
+    <string name="variable_fork_description">Tento dotaz na dôchodku sa vždy vráti false.</string>
+    <string name="variable_active_description">Či je prvok uložený a nevypršal</string>
+    <string name="variable_items_description">Identifikačné údaje o uložených prvkoch, ktoré nevypršali</string>
+    <string name="inline_provider_card_preview_sdk">Vlastná ukážka karty</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Zobraziť gestá a udalosti</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">Keď je prepínač odstránený</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Kopírovať pre Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Kopírované. Prilepte ho do extra poľa Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON Skopírované.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Export a test vynechanie vyradeného časovača a swipe callback. Ďalšie nastavenia zostávajú v návrhu.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">Náhľad (približný)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">Zmeniť typ?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">Neuspokojené zmeny sa stratia.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">Zmena</string>
+    <string name="inline_cancel_369629f8" formatted="false">Zrušiť</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">Neplatné JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">Vyčistiť formulár?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Stratíte hodnoty, ktoré ste zadali.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">Jasné</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Možnosti odchodu do dôchodku</string>
+    <string name="inline_view_preview_29c42fe5">Keď sa rozšíri</string>
+    <string name="inline_warnings_1_s_ccf2942d">Výstrahy (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker dodáva tieto hodnoty</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Táto akcia zatvorí stránku hneď, ako sa otvorí.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">Žiadny účinok</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">Preskúmanie akčného príkazu</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Pridať 1 k 23 platných prvkov.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Ponechajte ID prázdne na použitie „default“.</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Bez ID, nový prvok nahrádza ten s ID \"default\".</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Zadajte pokrok od 0 do 100.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Zadajte trvanie od 0 do 86400 sekúnd.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Povoľte rozšírenému pohľadu nastaviť časovač.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">Nastavte výšku medzi %1$s a %2$s dp.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">Nastavte výšku stránky medzi 80 a 640 dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">Použite jednu alebo dve bunky s rôznymi identifikátormi. V opačnom prípade kompaktný pruh používa svoje štandardné usporiadanie.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">Stránka sa zatvorí skôr, ako budete môcť použiť tlačidlá. Vyberte položku Zobraziť stránku, aby ste ju udržali otvorenú.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">Povoľte rozšírenému pohľadu na otvorenie panelu.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">Zmenia sa iba nastavenia, ktoré ste zadali.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: neplatná farba „%2$s“.</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Pridať 1 k 8 stránkam s obsahom.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Znížiť veľkosť obrázka. Limit na správu je približne 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Posúvanie završí pohľad, ale udrží prvok zachránený.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Otvorenie aplikácie je vypnuté v Nastaveniach. Gesto bude namiesto toho informovať Tasker.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">Súbor príliš veľký</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">Kópiované údaje nezahŕňajú váš token. Vyberte položku Importovať pre použitie prilepených zmien.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">Pasta</string>
+    <string name="inline_copy_9aafa61c" formatted="false">Kópia</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">Otvorený súbor</string>
+    <string name="inline_save_file_14bfef85" formatted="false">Uložiť súbor</string>
+    <string name="inline_import_580ed47d" formatted="false">Importovať</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Projekty sa ukladajú na tomto zariadení bez tokenu. Záchrana projektu neposiela na ostrov nič.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">Názov projektu</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">Ušetrite ako nový</string>
+    <string name="inline_update_42940a34" formatted="false">Aktualizácia</string>
+    <string name="inline_search_a52581e4" formatted="false">Hľadať</string>
+    <string name="inline_all_b05db1a9" formatted="false">Všetky</string>
+    <string name="inline_rename_3b70a9be" formatted="false">Premenovanie</string>
+    <string name="inline_duplicate_ae837577" formatted="false">Duplicitný</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">Potvrdiť vymazanie</string>
+    <string name="inline_delete_df25eeee" formatted="false">Odstrániť</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">Zachránené ostrovné prvky</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">Vlastná akcia:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">Ignorovať</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">Skryť možnosti akcie</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Všetky akcie a poriadok</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Poskytnúť 1 až 23 prvkov v záznamoch.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">Skupina šetrí iba prvky. Odosielajte príkazy, napríklad otvorenie panelu, samostatne.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">Neznáma akcia: %1$s</string>
+    <string name="manage_token">Zobrazenie alebo zmena tokenu</string>
+    <string name="token_value">Token (Spojené kráľovstvo)</string>
+    <string name="save_token">Uložiť token</string>
+    <string name="change_token">Zmeňte ten token?</string>
+    <string name="token_warning">Uložené Tasker akcie a profily prestanú fungovať, kým ich znova neuložíte. Aktualizujte aj token v Send Intent.</string>
+    <string name="licenses">Licencie</string>
+    <string name="signature_detail">Odtlačok odtlačku podpisového certifikátu\n%1$s</string>
+    <string name="portable_explanation">Tieto možnosti odchodu do dôchodku nie sú k dispozícii v nových konfiguráciách Essentials.</string>
+    <string name="no_matches">Žiadne zodpovedajúce prvky</string>
+    <string name="unsupported_target">Vyberte si iný typ. Tento príkaz nie je možné použiť %1$s.</string>
+    <string name="variable_delivery_description">Kód stavu príkazu</string>
+    <string name="variable_feedback_description">Výsledok príkazu a preskočenie zmien</string>
+    <string name="delivery_sent">Odoslané na Essentials. Pozrite sa na ostrov pre výsledok.</string>
+    <string name="delivery_offline">Nie je poslaný. Pripojte sa k Essentials prvý.</string>
+    <string name="delivery_pending">Čakajúc na odoslanie.</string>
+    <string name="delivery_cancelled">Nie je poslaný. Pripojenie alebo prvok sa zmenil. Skúste to znova.</string>
+    <string name="delivery_failed">Nepotvrdilo sa to pri doručení. Skontrolujte pripojenie k Essentials.</string>
+    <string name="delivery_blocked">Povoľte otvorenie aplikácie v nastaveniach integrácie.</string>
+    <string name="delivery_wrong_type">Tento príkaz funguje len s kompaktnými tyčami.</string>
+    <string name="delivery_brief_inactive">Otvorte túto prehľadovú kartu a skúste to znova.</string>
+    <string name="delivery_missing">Kompaktný bar sa nenašiel. Skontrolujte ID alebo najprv uložte kompaktný pruh.</string>
+    <string name="delivery_no_line">Ak chcete zobraziť riadok, povoľte možnosť „Povoliť riadok“ v možnostiach.</string>
+    <string name="delivery_no_view">Povoľte rozšírený pohľad a pridajte obsah do kompaktného panela.</string>
+    <string name="delivery_saved">Uložené v aplikácii.</string>
+    <string name="delivery_no_match">Žiadny zodpovedajúci prvok na odstránenie.</string>
+    <string name="delivery_removed">Odstránené z aplikácie · %1$d.</string>
+    <string name="delivery_resync">Zoznam sa aktualizuje, keď sa znova pripojíte.</string>
+    <string name="delivery_follow_up">Ďalšia žiadosť</string>
+    <string name="delivery_no_audio">Audio panel preskočil. Skontrolujte, či Essentials podporuje zvukové prílohy.</string>
+    <string name="delivery_no_extensions">Vyradený časovač alebo akcie boli preskočené. Ostatné nastavenia boli zachované.</string>
+    <string name="connection_approval">V Essentials otvorené aplikácie Island → Island zapnite Tasker Island Integration a umožnite prístup.</string>
+    <string name="connection_verify">Nepodarilo sa overiť prístup. Pozrite sa, odkiaľ pochádza Essentials. Ak tomu dôverujete, povoľte opätovný prístup v rámci aplikácií Island.</string>
+    <string name="connection_disconnected">Prístup je umožnený. Ak sa chcete znova pripojiť, skontrolujte, či je ostrov a tento doplnok zapnutý Essentials.</string>
+    <string name="essentials_github">Essentials z GitHub</string>
+    <string name="settings_brief">Prehľad nastavení</string>
+    <string name="settings_attach">Nastavenia pripojenia</string>
+    <string name="settings_island">Nastavenie ostrova</string>
+    <string name="settings_failed">Nemohla som otvoriť nastavenia. Otvoriť Essentials a vybrať ostrov.</string>
+    <string name="help_brief">V Essentials otvorený ostrov → Prehľad → Sekcie a skontrolujte, či je doplnok povolený.</string>
+    <string name="help_option">Otvorte doplnok v aplikáciách Island a nájdite prepínač.</string>
+    <string name="help_attach">Rozšírte prehrávač a povoľte zvukové prílohy v nastaveniach ostrova.</string>
+    <string name="help_track">Zahrajte si vybranú skladbu a rozšírte hráča.</string>
+    <string name="help_pill">V aplikácii Island sa uistite, že tento doplnok je viditeľný.</string>
+    <string name="help_missing">Nevidíš ten prvok?</string>
+    <string name="help_hidden">Zapnite \"Zobraziť kompaktný panel\" v editore a pošlite ho znova.</string>
+    <string name="help_page">Povoliť kartu stránka v Možnosti použiť tlačidlá.</string>
+    <string name="help_unsupported">Audio prídavné zariadenia nie sú k dispozícii. Skontrolujte aktualizáciu Essentials.</string>
+    <string name="help_view">Ak je panel prázdny, skontrolujte, či Essentials umožňuje prispôsobenie tohto doplnku.</string>
+    <string name="impact_batch">Zachrániť skupinu. Prvky s rovnakým typom a ID sa budú aktualizovať.</string>
+    <string name="impact_new">Budete pridávať prvok.</string>
+    <string name="impact_merge">Zmenia sa len polia, ktoré vyplníte.</string>
+    <string name="impact_replace">Uloženým prvkom sa nahradí toto ID.</string>
+    <string name="impact_lost">Ak chcete vytvoriť priestor, aplikácia odstráni</string>
+    <string name="impact_expand">Po odoslaní bude aplikácia požadovať rozšírenie.</string>
+    <string name="impact_peek">Po odoslaní bude aplikácia požadovať linku.</string>
+    <string name="impact_expiry">Prvok zmizne po %1$s s.</string>
+    <string name="impact_remove">Prvky na odstránenie z aplikácie a Essentials: %1$d. Projekty a Tasker profily sa budú uchovávať.</string>
+    <string name="impact_resend">Odosláte aktuálny zoznam Essentials.</string>
+    <string name="impact_open">Požiadajte Essentials o otvorenie Tasker Island Integration.</string>
+    <string name="impact_line">Žiada sa, aby ukázal čiaru. Počkajte 10 sekúnd medzi žiadosťami.</string>
+    <string name="impact_view">Žiada sa o rozšírenie výhľadu. Počkajte 30 sekúnd medzi žiadosťami.</string>
+    <string name="review_check">Skontrolujte konfiguráciu</string>
+    <string name="review_invalid">Nie je poslaný. Skontrolujte hodnoty typu, ID a poľa.</string>
+    <string name="review_details">Podrobnosti</string>
+    <string name="review_offline_remove">Prvky budú odstránené z aplikácie. Essentials dostane aktualizovaný zoznam, keď sa znovu pripojí.</string>
+    <string name="review_offline">Uložené prvky dosiahnu Essentials, keď sa znovu pripojí. Jednorazové príkazy, ako napríklad Expand, už nebudú bežať.</string>
+    <string name="help_no_effect">Nič sa nestalo?</string>
+    <string name="help_open">Skontrolujte povolenie na otvorenie aplikácií z Islandu v Essentials.</string>
+    <string name="help_expand">Počkajte 30 sekúnd a skontrolujte prístup na mieru Essentials.</string>
+    <string name="help_peek">Nechajte tento doplnok zobraziť čiaru a zapnúť \"Line peek\" v Essentials. Zatvorte akýkoľvek otvorený ostrovný panel a počkajte 10 sekúnd pred opätovným pokusom.</string>
+    <string name="review_save">Uložiť v aplikácii</string>
+    <string name="review_send">Odoslať príkaz</string>
+    <string name="warn_panel_only">Kompaktná tyč a linka sú vypnuté. Použite príkaz na otvorenie rozšíreného zobrazenia, ak je k dispozícii.</string>
+    <string name="warn_hidden">Zapnite \"Zobraziť kompaktný panel\", aby ste ho videli pri fotoaparáte.</string>
+    <string name="after_send_choose_one">Po odoslaní môžete zobraziť linku alebo otvoriť rozšírený pohľad, nie oboje.</string>
+    <string name="warn_swipe">Táto udalosť už nie je k dispozícii.</string>
+    <string name="warn_long_press">Dlhá tlačová akcia stanovená v Essentials má prioritu.</string>
+    <string name="warn_tone">Essentials Nastavíme kompaktnú farbu textu.</string>
+    <string name="warn_brief_card_tap_replaces_page">V podporovaných verziách Essentials karta spustí svoju akciu klepnutím namiesto otvorenia stránky.</string>
+    <string name="warn_brief_card_tap_unsupported">Táto verzia Essentials nepodporuje vlastné ťuknutie na akcie na prehľadových kartách.</string>
+    <string name="warn_emoji">Odstráňte obrázok, aby ste ukázali emoji.</string>
+    <string name="review_test">Skontrolujte pred pridaním</string>
+    <string name="review_json">Nedokázal som prečítať konfiguráciu. Skontrolujte formát JSON.</string>
+    <string name="warn_priority">Zrušiť prepísanie priority na použitie pravidelnej priority.</string>
+    <string name="builder_shape_empty_preview">Názov karty</string>
+    <string name="brief_shape_unsupported">Vaša verzia Essentials zobrazuje iba široké karty a používa vlastné rozloženie.</string>
+    <string name="review_audio_unavailable">Ak chcete vyskúšať tento prílohu, pripojte sa k verzii Essentials, ktorá podporuje zvukové prílohy.</string>
+    <string name="export_preview_tasker_values">Tasker vypĺňa premenné, keď úloha prebieha. Nastavte si vlastné premenné pred akciou doplnku.</string>
+    <string name="brief_shape_pair_hint">Ak chcete zmiešať štvorcové a široké karty, dajte každej karte iný ID a vyberte jeho tvar tu. Tvarová sada pre tento doplnok Essentials prevažuje nad jednotlivými možnosťami.</string>
+    <string name="review_sample_value">Príklad</string>
+    <string name="review_sample_warning">Tento náhľad využíva vzorové údaje. Ak chcete zobraziť skutočné hodnoty, spustite úlohu v Tasker.</string>
+    <string name="review_send_literal">Pošlite aj tak</string>
+    <string name="review_save_literal">Ušetrite v každom prípade</string>
+    <string name="review_send_literal_warning">V teste sa používajú názvy premenných ako písomné, nie hodnoty vzoriek.</string>
+    <string name="review_literal_unavailable">Tasker je potrebné vyplniť iné polia ako text pred spustením tohto testu. Spustite úlohu v Tasker.</string>
+    <string name="review_command_not_run">Tasker vypĺňa premenné, keď úloha prebieha. Tento príkaz nebude bežať v náhľade.</string>
+    <string name="review_sent_short">Odoslané na Essentials</string>
+    <string name="review_saved_offline">Uložené v aplikácii. Nie je poslaný.</string>
+    <string name="review_audio_skipped">Essentials nemohol použiť túto prílohu</string>
+    <string name="review_extensions_short">Možnosti odchodu do dôchodku sa vynechávajú pri vývoze Essentials.</string>
+    <string name="review_follow_up_short">Náhľad alebo otvorenie: %1$s</string>
+    <string name="profile_offer_title">Uložiť aj profil Tasker?</string>
+    <string name="profile_offer_description">Šablóna je pripravená. Profil obsahuje úlohu a povie Tasker, kedy ju spustiť.</string>
+    <string name="profile_offer_save">Uložiť profilový súbor</string>
+    <string name="profile_offer_skip">Nie teraz</string>
+    <string name="profile_intro">Vyberte profil, uložiť súbor a potom ho importovať v Tasker.</string>
+    <string name="profile_battery">Živá úroveň batérie</string>
+    <string name="profile_battery_desc">Aktualizuje kompaktný panel, keď sa zmení úroveň batérie.</string>
+    <string name="profile_charging_desc">Objaví sa, keď sa zapojíte. Zmizne, keď sa odpojíte.</string>
+    <string name="profile_help">Ako importovať profil?</string>
+    <string name="profile_import_step">Držte kartu Profily v Tasker a vyberte položku Importovať. Nedovážajte sa z projektového baru.</string>
+    <string name="profile_setup_step">Ak ste uložili bez tokenu, otvorte každú akciu na ostrove Tasker. Vyberte položku Exportovať → Uložiť v Tasker a potom povoľte profil.</string>
+    <string name="profile_open_tasker">Otvoriť Tasker</string>
+    <string name="profile_private_warning">Súkromný súbor obsahuje prístupový token. Nezdieľajte ho. Odstráňte ho po importe profilu.</string>
+    <string name="profile_save_private">Len pre mňa</string>
+    <string name="profile_save_shareable">Ušetrite bez tokenu</string>
+    <string name="profile_private_saved">Súkromný súbor uložený. V Tasker podržte profily a vyberte položku Importovať. Odstráňte súbor po importe.</string>
+    <string name="profile_private_local_only">Vyberte priečinok v tomto zariadení pre súbor s tokenom.</string>
+    <string name="profile_saved">Súbor uložený. V Tasker podržte profily a vyberte položku Importovať.</string>
+    <string name="profile_save_failed">Nepodarilo sa uložiť súbor profilu.</string>
+    <string name="image_size_title">Obrázok príliš veľký</string>
+    <string name="image_size_confirm">Tento obrázok je príliš veľký na Tasker. Uložte zvyšok bez neho, alebo sa vráťte a použite menší obrázok.</string>
+    <string name="image_size_save_without">Ušetrite bez obrázka</string>
+    <string name="image_size_omitted">Obraz preskočil, pretože bol príliš veľký.</string>
+    <string name="tasker_size_title">Konfigurácia je príliš veľká</string>
+    <string name="tasker_size_reduce">K dispozícii je príliš veľa údajov na odoslanie Tasker. Použite menšie alebo menej obrázkov a skúste to znova.</string>
+    <string name="line_preview_label">Ukážka linky</string>
+    <string name="pill_text_colors_from_essentials">Essentials ovláda kompaktnú farbu textu tyče.</string>
+    <string name="pill_icon_chip_hint">Pre ikony pomocou Island prízvuku, režim čipu kladie prízvuk na pozadí a kreslí ikonu čierne. Vypnite „Zobraziť ako čip“ pre tento doplnok použiť akcent na ikone.</string>
+    <string name="tone_follows_essentials">Nasleduje súčasná farba ostrova. To sa môže zmeniť s hudbou.</string>
+    <string name="export_save_does_not_run">Uloženie tu nakonfiguruje akciu. Spustite úlohu v Tasker pre odoslanie prvku.</string>
+    <string name="export_copy_does_not_send">Kopírovanie nič neposiela. Ak to chcete vyskúšať teraz, vyberte si test.</string>
+    <string name="builder_line_tap_note">Klepnutím na riadok sa otvorí rozšírený pohľad, ak je povolený. Nespúšťa akciu kompaktného kohútika.</string>
+    <string name="builder_document_failed">Nemohlo by sa použiť JSON alebo súbor. Otvoriť Import JSON pre skúsiť znova.</string>
+    <string name="builder_document_saved">JSON Súbor uložený.</string>
+    <string name="builder_library_failed">Nemohla som aktualizovať knižnicu. Otvorte ho, aby ste to skúsili znova.</string>
+    <string name="builder_feedback_topic_line">Riadok textu</string>
+    <string name="builder_feedback_topic_colors">Ikonické farby</string>
+    <string name="builder_feedback_topic_gestures">Gestá</string>
+    <string name="builder_feedback_topic_id">ID prvku</string>
+    <string name="builder_feedback_topic_tasker">Tasker Premenné</string>
+    <string name="builder_feedback_topic_export">Export</string>
+    <string name="builder_feedback_topic_brief">Prehľadná karta</string>
+    <string name="builder_feedback_topic_image">Obrázky</string>
+    <string name="builder_inline_full_preview_hint">Rozšírte náhľad a pozrite si celý pohľad.</string>
+    <string name="builder_appearance_preview_note">Vyskúšajte ovládacie prvky tu. Náhľad neposiela nič Tasker alebo Essentials.</string>
+    <string name="builder_feedback_open">Pozrite si spätnú väzbu</string>
+    <string name="main_navigation_tip">Nové gestá · Potiahnutím prstom ponechaný kdekoľvek na obrazovke otvorte editor a prechádzajte krokmi. Potiahnutím prstom doprava sa vráťte.</string>
+    <string name="appearance_reduce_motion">Znížiť pohyb</string>
+    <string name="appearance_reduce_motion_description">Zobraziť stránky a panely bez prechodov. Spätná väzba zostáva viditeľná.</string>
+    <string name="preview_interaction_note">Klepnite alebo podržte kompaktnú lištu alebo linku, aby ste videli jeho akciu. Nič nie je poslané.</string>
+    <string name="preview_interaction_tap">Vyskúšajte si klepnutie</string>
+    <string name="preview_interaction_hold">Vyskúšajte si dlhú tlač</string>
+    <string name="preview_interaction_tapped">Ťuknutie</string>
+    <string name="preview_interaction_held">Stlačte a držte</string>
+    <string name="preview_interaction_host_default">Essentials rozhoduje</string>
+    <string name="preview_interaction_variable">Tasker Nastavenie akcie, keď beží</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Kapsula</string>
+    <string name="preview_interaction_short_note">Klepnite alebo podržte. Nič nie je poslané.</string>
+    <string name="preview_controls_note">Vyskúšajte ovládacie prvky tu. Nič nie je poslané.</string>
+    <string name="preview_option_on">Zapnutie</string>
+    <string name="preview_option_off">Vypnúť</string>
+    <string name="preview_brief_tapped">Klepnite na kartu prehľadu</string>
+    <string name="preview_panel_tapped">Panel poklepáva</string>
+    <string name="preview_attachment_hide">Skryť zvukový panel</string>
+    <string name="preview_attachment_show">Zobraziť audio panel</string>
+    <string name="preview_attachment_hidden">Zvukový panel skrytý v náhľade</string>
+    <string name="preview_attachment_shown">Zvukový panel zobrazený v náhľade</string>
+    <string name="preview_line_opens_view">Otvorí rozšírený pohľad</string>
+    <string name="preview_line_no_view">Žiadny rozšírený výhľad na otvorenie</string>
+    <string name="preview_brief_opened">Otvorená stránka s prehľadom</string>
+    <string name="unknown_tasker_variable">Neznáma Tasker Premenná: %1$s</string>
+    <string name="invalid_tasker_query">Vyberte si, čo si môžete zaregistrovať Tasker.</string>
+    <string name="app_language">Jazyk aplikácie</string>
+    <string name="language_no_results">Žiadne zodpovedajúce jazyky</string>
+    <string name="whats_new_language_body">Vyhľadávanie podľa mena alebo jazykového kódu. Editor a Tasker editori používajú váš výber.</string>
+    <string name="whats_new_translation_body">Držte riadok na preklad alebo skontrolujte chýbajúce štítky v Nastaveniach. Svoje zmeny môžete exportovať ako XML. Krok exportu sa teraz zameriava na vašu konfiguráciu.</string>
+    <string name="whats_new_hosts">Automatizačné aplikácie</string>
+    <string name="whats_new_hosts_body">Použite rovnaký zásuvný modul v Tasker, MacroDroid alebo Automate. Vyberte si akciu, udalosť alebo stav na ostrove.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">Verzia %1$s</string>
+    <string name="whats_new_preview">Kompaktný bar a linka na prvý pohľad</string>
+    <string name="whats_new_preview_body">Pripnutý náhľad zobrazuje širšiu kompaktnú tyč a čiaru spolu, keď sa obe zmestia. Klepnite alebo potiahnite prstom nadol a rozšírte. Zapnite kapsulu a pozrite sa na farebný vzhľad.</string>
+    <string name="whats_new_test">Náhľad alebo test na ostrove</string>
+    <string name="whats_new_test_body">Vyskúšajte prehľad karty, prepínače, tlačidlá a stránky v náhľade bez toho, aby ste niečo poslali. Vyberte test pre skutočný test v Essentials.</string>
+    <string name="whats_new_feedback">Spätná väzba na jednom mieste</string>
+    <string name="whats_new_feedback_body">Spätná väzba ukazuje varovania, dôvody, prečo môže byť prvok skrytý a najnovší výsledok testu.</string>
+    <string name="whats_new_navigation">Jasnejšie možnosti a navigácia</string>
+    <string name="whats_new_navigation_body">Potiahnutím a zmenou krokov alebo obrazoviek. Ak chcete znížiť počet animácií, otvorte Nastavenia → Vzhľad → Znížiť pohyb.</string>
+    <string name="whats_new_images">Viac spôsobov, ako pridať obrázky</string>
+    <string name="whats_new_images_body">Vyberte obrázok zo súborov, prepojenie na obrázok alebo Tasker premennú. Prepojené obrázky nie sú uložené na stiahnutie.</string>
+    <string name="whats_new_fixes">- stabilnejší staviteľ</string>
+    <string name="whats_new_fixes_body">Posúvanie už neuzatvára náhľad omylom. Test už nevykazuje predvolený kompaktný panel dvakrát.</string>
+    <string name="whats_new_original">Originálne Essentials</string>
+    <string name="whats_new_original_body">Doplnok využíva funkcie podporované originálom Essentials.</string>
+    <string name="whats_new_options">Jasnejšie podporované možnosti</string>
+    <string name="whats_new_options_body">Nové konfigurácie vynechávajú vystúpené časovače, akcie a varianty aplikácií. Kompaktné tyče, karty s prehľadom, prílohy a spínače sú stále k dispozícii.</string>
+    <string name="whats_new_profiles">Existujúce profily</string>
+    <string name="whats_new_profiles_body">Existujúce profily sú stále otvorené. Odosielanie a export zachovávajú podporované nastavenia a preskočia možnosti odchodu do dôchodku.</string>
+    <string name="whats_new_compact">Žiadne medzery v kompaktnom bare</string>
+    <string name="whats_new_compact_body">Text nahrádza chýbajúcu ikonu. Prázdny kompaktný bar už na ostrov nepridáva bodku.</string>
+    <string name="whats_new_fields">Jasnejšie formy</string>
+    <string name="whats_new_fields_body">Správy poukazujú na polia na opravu. Názvy akcií sa zhodujú v editore a Tasker.</string>
+    <string name="whats_new_expiry">Uložené karty a Tasker premenné</string>
+    <string name="whats_new_expiry_body">Expirácia sa po reštarte opäť skontroluje. Nové akcie sa zastavia, ak je cieľová premenná prázdna. Stále môžete vymazať zobrazovací text s prázdnou hodnotou.</string>
+</resources>

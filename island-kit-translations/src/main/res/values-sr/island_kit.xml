@@ -1,0 +1,655 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- island-cards-core / list_errors.xml -->
+    <string name="document_duplicate">JSON објекат садржи исто поље два пута. Задржите једну вредност за свако поље.</string>
+    <string name="document_invalid">Проверите структуру JSON и гнежђење.</string>
+    <string name="stored_list_unreadable">Сачувана листа није могла да се прочита. Остало је непромењено.</string>
+    <string name="invalid_action_target">Проверите радњу, тип елемента и ИД након променљиве замене.</string>
+    <string name="list_limit">%1$s · Користите до %2$d уноса.</string>
+    <string name="list_invalid_entry">%1$s · Проверите унос %2$d.</string>
+    <string name="list_token">%1$s · Уклоните приступни токен са уноса %2$d.</string>
+    <string name="list_missing_label">%1$s · Додајте ознаку у унос %2$d.</string>
+    <string name="list_nested_command">Уклоните команду или угнежђену групу из уласка %1$d.</string>
+    <string name="document_too_large">Датотека је превелика. Увезите мање елемената истовремено.</string>
+    <string name="document_missing">Прво унесите или налепите JSON.</string>
+
+    <!-- island-cards-core / native_presentation.xml -->
+    <string name="native_element_capsule">Прикажи у капсули</string>
+    <string name="native_element_presentation_help">Користите изворну поставку, укључите или искључите ову опцију или унесите променљиву (inherit, on, off, true, false, 1 or 0). Главна поставка острва мора бити укључена.</string>
+
+    <!-- island-cards-core / strings.xml -->
+    <string name="builder_action_callback">Пошаљи догађај</string>
+    <string name="builder_action_ignore">Игнориши</string>
+    <string name="builder_action_default">Essentials понашање</string>
+    <string name="builder_action_remove">Уклони елемент</string>
+    <string name="builder_action_peek">Прикажи линију</string>
+    <string name="builder_action_keep_alive">Држите панел отворен дуже</string>
+    <string name="builder_action_clear">Уклоните све</string>
+    <string name="builder_action_open_app">Отворите апликацију</string>
+    <string name="builder_action_republish">Обновите сачуване елементе</string>
+    <string name="builder_action_batch">Пошаљите елементе заједно</string>
+    <string name="invalid_button_action">Проверите радње за дугме %1$d.</string>
+    <string name="inline_send_the_gesture_name_item_t_9d03939c" formatted="false">Пошаљите Tasker догађај, тип елемента, ИД и додатне податке.</string>
+    <string name="inline_collapse_the_island_for_an_i_d6cfb1d8" formatted="false">Затворите проширени приказ или страницу прегледа без уклањања елемента.</string>
+    <string name="inline_skip_this_action_used_alone_058a1980" formatted="false">Не води акцију. Сам по себи, Скип не користи подразумевану Essentials радњу.</string>
+    <string name="inline_use_essentials_defaults_expa_6a138d1f" formatted="false">Користите Essentials подразумеване вредности. Проширите компактну траку са приказом или отворите картицу за преглед.</string>
+    <string name="inline_expand_this_item_use_expand_0a2f0b45" formatted="false">Проширите овај елемент. Користите expand:key за другачији елемент. Из компактне шипке, expand:brief само отвара дневни преглед.</string>
+    <string name="inline_close_the_current_item_or_br_828f0d7e" formatted="false">Затворите тренутни приказ или страницу са прегледом. Сачувани елемент се може поново појавити.</string>
+    <string name="inline_remove_this_item_and_update_e865d2d1" formatted="false">Уклоните овај елемент и ажурирајте Essentials.</string>
+    <string name="inline_show_the_current_line_essent_50486bbd" formatted="false">Укратко покажите линију. Сачекајте 10 секунди пре него што покушате поново.</string>
+    <string name="inline_delay_automatic_collapse_6f664029" formatted="false">Држите тренутни панел отворен мало дуже.</string>
+    <string name="inline_remove_all_saved_items_cards_88e2a0cf" formatted="false">Уклоните све сачуване елементе, картице, прилоге и опције.</string>
+    <string name="inline_open_tasker_island_integrati_345243e6" formatted="false">Отворите Tasker Island Integration ако је дозвољено. У супротном, пошаљите догађај на Tasker.</string>
+    <string name="inline_pill_4b10a36b" formatted="false">Компактна трака</string>
+    <string name="inline_brief_card_ad60bbee" formatted="false">Преглед картица</string>
+    <string name="inline_audio_attachment_49344fe4" formatted="false">Аудио прилог</string>
+    <string name="inline_switch_b512e941" formatted="false">Пребаци</string>
+    <string name="inline_command_58bbd39f" formatted="false">Команда</string>
+    <string name="inline_action_e2921b20" formatted="false">Акција</string>
+    <string name="inline_choose_what_to_do_with_islan_fecaac00" formatted="false">Изаберите шта да радите са елементима острва, као што је проширење компактне шипке или уклањање картице.</string>
+    <string name="inline_item_type_e03a0a34" formatted="false">Тип елемента</string>
+    <string name="inline_choose_the_type_of_item_to_c_a379e1b8" formatted="false">Изаберите тип елемента за контролу. За Уклони све, оставите празно да укључите сваки тип.</string>
+    <string name="inline_identifier_94d2ff5f" formatted="false">Елемент ИД</string>
+    <string name="inline_enter_the_identifier_of_the_e9be7e54" formatted="false">Унесите ИД елемента који желите да контролишете.</string>
+    <string name="inline_items_to_send_8aa196fd" formatted="false">Елементи за слање</string>
+    <string name="inline_add_1_23_items_to_save_and_p_e0c18166" formatted="false">Додајте 1 до 23 елемента да бисте сачували и послали заједно.</string>
+    <string name="inline_line_duration_ms_ab1c9a18" formatted="false">Трајање линије (ms)</string>
+    <string name="inline_1000_8000_ms_1_8_seconds_ent_2b831722" formatted="false">Унесите 1000 до 8000 ms (1 до 8 секунди). Оставите празно 5 секунди или унесите 0 да бисте користили Essentials подешавање.</string>
+    <string name="inline_access_token_8c39b13c" formatted="false">Приступни токен</string>
+    <string name="inline_required_for_api_intents_unl_48225a87" formatted="false">Send Intent треба токен осим ако не дозволите команде без њега.</string>
+    <string name="inline_general_4847f71b" formatted="false">Генерал</string>
+    <string name="inline_give_the_item_an_id_such_as_c006808f" formatted="false">Дајте елементу ИД као што је батерија. Поново користите овај ИД да бисте га ажурирали.</string>
+    <string name="inline_extra_data_for_tasker_123b51b4" formatted="false">Додатни подаци за Tasker</string>
+    <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">Tasker прима овај текст у %ti_data са догађајем.</string>
+    <string name="inline_updates_and_expiry_4c74f8c2" formatted="false">Аутоматско уклањање</string>
+    <string name="builder_update_item">Ажурирање елемента</string>
+    <string name="builder_pill_position_priority">Положај и ред</string>
+    <string name="builder_brief_page">Преглед картица страница</string>
+    <string name="builder_view_pages">Погледајте странице</string>
+    <string name="builder_view_input">Улаз текста</string>
+    <string name="builder_view_events">Приказ догађаја</string>
+    <string name="inline_remove_after_s_529b2163" formatted="false">Уклоните после (с)</string>
+    <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">Унесите 0 да бисте искључили аутоматско уклањање. Празно поље задржава тајмер на делимичним ажурирањима и чисти га приликом замене.</string>
+    <string name="inline_update_supplied_fields_only_a1da7613" formatted="false">Ажурирајте само поља која попуните</string>
+    <string name="inline_enable_to_change_only_the_su_bf9e0dce" formatted="false">Држите поља која не мењате. Искључите ово да бисте заменили цео елемент.</string>
+    <string name="inline_emoji_icon_85c7ffb2">Икона</string>
+    <string name="inline_emoji_displayed_on_the_pill_0d54ba4f" formatted="false">Изаберите икону за компактну траку. Тачка означава празну компактну траку само у прегледу.</string>
+    <string name="inline_custom_icon_base64_9c5da66f" formatted="false">Прилагођена икона</string>
+    <string name="inline_paste_a_base64_encoded_png_t_82e09814" formatted="false">Налепите Base64 кодирано PNG да бисте заменили компактни емотикон бара.</string>
+    <string name="inline_pill_text_90f6dd87" formatted="false">Компактни текст траке</string>
+    <string name="inline_short_information_next_to_th_e7c1793d" formatted="false">Текст по камеру, као што је 85% или Tasker променљива %BATT. Икона заузима једно од два места у компактној траци.</string>
+    <string name="inline_second_text_d894398a" formatted="false">Други текст</string>
+    <string name="inline_additional_pill_text_up_to_3_a2f9b007" formatted="false">Додатни компактни текст траке. Доступно када икона и први текст већ не испуњавају обе ћелије.</string>
+    <string name="inline_default_icon_tint_ae20abe1" formatted="false">Подразумевана боја икона за линију и прилагођени распоред</string>
+    <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">Користи се за линије и прилагођене иконе распореда без своје боје. Икона компактне траке има засебну поставку.</string>
+    <string name="inline_first_text_tint_3709e10c" formatted="false">Први текстуални нијанс</string>
+    <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">Неке верзије Essentials увек користе боју текста теме.</string>
+    <string name="inline_second_text_tint_a463a002" formatted="false">Друга текстуална нијанса</string>
+    <string name="inline_pill_icon_tint_30bdc967" formatted="false">Компактна трака икона нијанса</string>
+    <string name="inline_set_the_pill_icon_tint_indep_ecbb8961" formatted="false">Иконе материјала подразумевано користе нагласак на острву. Емоји и залепљене слике задржавају своје оригиналне боје.</string>
+    <string name="inline_first_text_only_when_alone_1b92ca7b" formatted="false">Први текст само када је сам</string>
+    <string name="inline_show_the_first_text_only_whe_27c2d82b" formatted="false">Прикажи први текст само када се овај елемент приказује сам на острву.</string>
+    <string name="inline_second_text_only_when_alone_7e7a4923" formatted="false">Други текст само када је сам</string>
+    <string name="inline_show_the_second_text_only_wh_c2d8656b" formatted="false">Прикажи други текст само када се овај елемент приказује сам на острву.</string>
+    <string name="inline_icon_only_when_alone_e2c02312" formatted="false">Икона само када је сам</string>
+    <string name="inline_show_the_icon_only_when_this_20c56881" formatted="false">Прикажи икону само када је овај елемент приказан сам на острву.</string>
+    <string name="inline_show_pill_809940d5" formatted="false">Прикажи компактну траку</string>
+    <string name="inline_turn_off_to_keep_this_item_o_5e45c902" formatted="false">Сакријте компактну шипку поред камере. И даље можете тражити Essentials да покаже своју линију или отвори панел.</string>
+    <string name="inline_placement_33536f11" formatted="false">Постављање</string>
+    <string name="inline_pinned_positioned_closer_to_e3302980" formatted="false">Закачене компактне шипке остају близу камере. Динамичке компактне шипке користе расположиви простор.</string>
+    <string name="inline_priority_b6bcf758" formatted="false">Приоритет</string>
+    <string name="inline_determines_which_items_take_85049037" formatted="false">Унесите 11 до 100 (подразумевано 30). Доњи бројеви долазе први осим ако не подесите налог у Essentials.</string>
+    <string name="inline_override_priority_87440d88" formatted="false">Превладати приоритет</string>
+    <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">Унесите приоритет од 11 до 100 да бисте заменили своју поруџбину у Essentials. Нижи бројеви су на првом месту.</string>
+    <string name="inline_allow_swipe_dismissal_777a228b" formatted="false">Затворите превлачењем</string>
+    <string name="inline_allow_swiping_away_the_expan_b3eab170" formatted="false">Превуците да бисте затворили панел. Елемент остаје сачуван осим ако такође не подесите акцију Уклони елемент.</string>
+    <string name="inline_custom_pill_layout_417b4a21" formatted="false">Прилагођени компактни распоред трака</string>
+    <string name="inline_custom_pill_cells_fb2ed2ab" formatted="false">Компактни садржај траке</string>
+    <string name="inline_create_one_or_two_cells_each_1c541ee6" formatted="false">Додајте једно или два поља са текстом, иконом или оба. Ово замењује обичан компактни текст и икону траке.</string>
+    <string name="inline_line_and_actions_after_sendi_9e9c5b1f" formatted="false">Подешавања линије</string>
+    <string name="inline_show_line_475147c5" formatted="false">Дозволи линију</string>
+    <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">Линија је кратак, шири преглед поред камере. Дозволити му да га не отвори аутоматски.</string>
+    <string name="inline_line_icon_tint_f7744260" formatted="false">Лине икона нијанса</string>
+    <string name="inline_change_the_icon_tint_in_the_fa6812a9" formatted="false">Промените нијансу иконе у широј траци. Без преклапања, користи се подразумевана нијанса иконе.</string>
+    <string name="inline_line_emoji_abc35213">Лине икона</string>
+    <string name="inline_separate_emoji_on_the_line_l_a67b1df6" formatted="false">Оставите празно да користите икону компактне траке.</string>
+    <string name="inline_base64_line_icon_186da059" formatted="false">Икона прилагођене линије</string>
+    <string name="inline_a_custom_base64_png_replaces_18e0b20c" formatted="false">Прилагођени Base64 PNG замењује емоји линије. Без тога се користи линија емоји или компактна икона траке.</string>
+    <string name="inline_line_start_34fe97da" formatted="false">Текст са леве стране</string>
+    <string name="inline_text_on_the_left_of_the_line_11b98c47" formatted="false">Текст са леве стране линије. Оставите празно да користите компактни текст траке.</string>
+    <string name="inline_line_end_1df16211" formatted="false">Текст са десне стране</string>
+    <string name="inline_extra_information_on_the_rig_77f09187" formatted="false">Додатне информације о десној страни линије.</string>
+    <string name="inline_peek_after_sending_e2133952" formatted="false">Прикажи линију након слања</string>
+    <string name="inline_request_a_brief_line_display_b5f31c09" formatted="false">Замолите Essentials да покаже линију након слања. Сачекајте 10 секунди између захтева. Проширење има приоритет.</string>
+    <string name="inline_expand_after_sending_d5e1ef95" formatted="false">Проширите се након слања</string>
+    <string name="inline_request_the_expanded_view_im_502fbc82" formatted="false">Замолите Essentials да отворите панел након слања. Прво укључите проширени поглед и сачекајте 30 секунди између покушаја.</string>
+    <string name="inline_card_title_a29b34d2" formatted="false">Наслов картице</string>
+    <string name="inline_up_to_32_characters_in_the_c_e6ff7677" formatted="false">Наслов приказан у реду картице.</string>
+    <string name="inline_subtitle_34dc44cc" formatted="false">Поднаслов</string>
+    <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Додатни текст на картици. Његов положај зависи од облика картице.</string>
+    <string name="inline_card_shape_sdk">Облик картице</string>
+    <string name="inline_card_shape_help_sdk">Дајте свакој картици јединствену личну карту. Облик постављен у Essentials → Острво → Преглед → Одељци → Измена се примењује на све картице из овог додатка.</string>
+    <string name="inline_draw_card_content">Прилагођени садржај картице</string>
+    <string name="inline_draw_card_content_help">Додајте наслов, опис, траку са сликама или напретком чак и без странице. Захтева подршку за облике картица.</string>
+    <string name="inline_card_tap_action_sdk">Уместо отварања странице картице</string>
+    <string name="inline_card_tap_action_help_sdk">На верзијама Essentials који подржавају облике картица, ово замењује отварање странице. „Пошаљи догађај“ обавештава Tasker и затвара преглед.</string>
+    <string name="inline_brief_row_appearance_97c7870d" formatted="false">Преглед изгледа картице</string>
+    <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">Емоји са леве стране картице, као што су 📅.</string>
+    <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">Налепите Base64 кодиран PNG да бисте заменили емоџије са леве стране картице.</string>
+    <string name="inline_right_side_text_f1472daa" formatted="false">Текст на десној страни</string>
+    <string name="inline_right_text_up_to_16_characte_3c36940f" formatted="false">Текст приказан на десној страни картице.</string>
+    <string name="inline_right_side_emoji_icon_5a0b52f8">Десна икона</string>
+    <string name="inline_right_icon_9b3054f4" formatted="false">Права икона.</string>
+    <string name="inline_custom_right_icon_base64_e9569114" formatted="false">Прилагођена десна икона</string>
+    <string name="inline_base64_right_icon_fcae7c82" formatted="false">Base64 права икона.</string>
+    <string name="inline_left_icon_tint_bc70d84d" formatted="false">Лева икона нијанса</string>
+    <string name="inline_change_the_tint_of_the_card_34e30201" formatted="false">Промените нијансу леве иконе картице. Текст и даље прати Essentials тему.</string>
+    <string name="inline_right_icon_tint_2d0540cc" formatted="false">Десна икона нијанса</string>
+    <string name="inline_right_icon_tint_text_uses_es_b2fd29b7" formatted="false">Десна икона нијанса. Текст користи Essentials боје.</string>
+    <string name="inline_fallback_title_a5040ebe" formatted="false">Алтернативни наслов</string>
+    <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">Користи се када је наслов картице празан.</string>
+    <string name="inline_brief_tap_and_page_e1639034" formatted="false">Отварање картице прегледа</string>
+    <string name="inline_enable_card_page_f5236807" formatted="false">Отворите страницу када је додирнуто</string>
+    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">Додајте страницу са размаком за дугмад, унос и више детаља. Искључивање странице одржава видљиву картицу.</string>
+    <string name="inline_on_card_tap_20bf2d80" formatted="false">Када се страница са картицом отвори</string>
+    <string name="inline_choose_what_happens_after_th_fd3d32e2" formatted="false">Изаберите да ли да обавестите Tasker када се страница отвори. Да бисте користили дугмад или унели текст, држите страницу отвореном.</string>
+    <string name="inline_use_card_header_6f6bc2ae" formatted="false">Користите заглавље картице</string>
+    <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">Користите наслов картице или титл када страница нема наслов или опис.</string>
+    <string name="inline_initial_page_height_6063e6cf" formatted="false">Висина почетне странице</string>
+    <string name="inline_80_640_dp_essentials_adjusts_5f63a9e2" formatted="false">Унесите 80 до 640 dp. Страница почиње од 240 dp са прилагођеним садржајем или 96 dp без ње. Essentials може да га промени величину.</string>
+    <string name="inline_attachment_below_player_aa9133c0" formatted="false">Прилог испод играча</string>
+    <string name="inline_track_title_710fdcc4" formatted="false">Наслов стазе</string>
+    <string name="inline_enter_the_track_title_this_p_d37e1ca3" formatted="false">Унесите цео наслов. Случај и простори на оба краја нису битни. Оставите празно да користите овај панел када се ниједан други не подудара.</string>
+    <string name="inline_glow_period_ms_961be7f2" formatted="false">Време између импулса (ms)</string>
+    <string name="inline_glow_cycle_duration_250_2000_7bb0c50e" formatted="false">Унесите 250-2000 ms. Краћи интервали чине пулс сјаја бржим.</string>
+    <string name="inline_glow_beat_offset_ms_5158d448" formatted="false">Пулс офсет (ms)</string>
+    <string name="inline_shift_the_timing_of_the_puls_4043ddc9" formatted="false">Прво поставите интервал импулса. Да бисте померили пулс, Essentials је потребна позиција репродукције.</string>
+    <string name="inline_moving_lights_4ef8d08f" formatted="false">Покретна светла</string>
+    <string name="inline_turn_off_to_keep_the_glow_st_6a1b5c50" formatted="false">Искључите покретне тачке светлости. Сјај и даље може пулсирати у ритму.</string>
+    <string name="inline_option_16dc3084">Тихи прекидач у режиму</string>
+    <string name="inline_switch_label_9130c3fb" formatted="false">Пребаците ознаку</string>
+    <string name="inline_switch_label_up_to_48_charac_b2559b2e" formatted="false">Текст приказан поред прекидача.</string>
+    <string name="inline_fallback_title_6b7d6ad9" formatted="false">Алтернативни назив</string>
+    <string name="inline_shown_when_the_switch_label_816bd54d" formatted="false">Приказано када недостаје ознака прекидача. Ако су оба поља празна, идентификатор се користи.</string>
+    <string name="inline_initial_state_bcc18ca8" formatted="false">Почетно стање</string>
+    <string name="inline_choose_whether_the_switch_st_6bcf316e" formatted="false">Изаберите почетно стање. Свака промена шаље догађај на Tasker.</string>
+    <string name="inline_item_view_b3582fa1" formatted="false">Елемент поглед</string>
+    <string name="inline_expanded_view_ef24362a" formatted="false">Проширен поглед</string>
+    <string name="inline_enable_a_larger_panel_that_c_707d4205" formatted="false">Омогућите већи панел који се може отворити на компактној славини или команди. Додајте текст, слике, напредак и дугмад.</string>
+    <string name="inline_expansion_timer_23431f0c" formatted="false">Колико дуго панел остаје отворен</string>
+    <string name="inline_expanded_duration_s_ad7ba371" formatted="false">Проширени тајмер приказа (с)</string>
+    <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">Унесите 1 до 86400 секунди, оставите празно за Essentials тајмер или унесите 0 да бисте га искључили. Панел се затвара када време истекне, осим ако не подесите другу акцију.</string>
+    <string name="inline_on_timeout_3ffa7150" formatted="false">Када се тајмер заврши</string>
+    <string name="inline_choose_what_happens_when_the_e363762b" formatted="false">Изаберите шта се дешава када време истекне. Ако не изаберете акцију, панел се сруши.</string>
+    <string name="inline_view_content_13abc8d5" formatted="false">Погледај садржај</string>
+    <string name="inline_large_emoji_icon_7f0e846f">Икона заглавља</string>
+    <string name="inline_large_emoji_at_the_top_e4bcfc94" formatted="false">Икона изнад садржаја панела.</string>
+    <string name="inline_view_title_d7efa07f" formatted="false">Погледај наслов</string>
+    <string name="inline_bold_heading_in_the_larger_p_4b9d2e8b" formatted="false">Текст на врху панела.</string>
+    <string name="inline_view_description_91892d02" formatted="false">Приказ описа</string>
+    <string name="inline_main_panel_content_enter_a_l_f82f7981" formatted="false">Унесите опис или користите Tasker променљиву, као што је тренутна температура.</string>
+    <string name="inline_view_image_base64_abfd3d55" formatted="false">Панел слика</string>
+    <string name="inline_base64_image_up_to_180_dp_hi_32e1fdce" formatted="false">Слика за проширени приказ. Изаберите датотеку, користите веб везу или подесите Tasker променљиву на Base64 податке о слици.</string>
+    <string name="inline_progress_118079a6" formatted="false">Напредак (%)</string>
+    <string name="inline_progress_bar_value_from_0_to_7621c58a" formatted="false">Вредност траке напретка од 0 до 100, нпр. ниво батерије или напредак задатка.</string>
+    <string name="inline_progress_label_a36c45bf" formatted="false">Ознака напретка</string>
+    <string name="inline_label_above_the_bar_requires_4c476414" formatted="false">Ова ознака се појављује изнад траке на страницама које показују напредак.</string>
+    <string name="inline_information_rows_4ab5aef4" formatted="false">Информациони редови</string>
+    <string name="inline_add_label_value_pairs_e_g_te_cb3c65b2" formatted="false">Додајте ознаку и вредност, на пример Температура: 21°Ц.</string>
+    <string name="inline_content_pages_53b5dc3e" formatted="false">Странице са садржајем</string>
+    <string name="inline_add_up_to_eight_pages_naviga_21b619ee" formatted="false">Додајте до осам страница са дугмадима. Сваки може имати свој наслов, текст, слику, напредак, емоји и редове.</string>
+    <string name="inline_on_page_change_7379ea04" formatted="false">На страници промена</string>
+    <string name="inline_choose_an_action_after_navig_43ecda10" formatted="false">Tasker добија број странице у %ti_value, почевши од 1. \"Пошаљи догађај\" такође га шаље у %value преко TAPPED.</string>
+    <string name="inline_text_input_hint_a53d35df" formatted="false">Наговештај уноса текста</string>
+    <string name="inline_enter_e_g_add_a_note_to_add_efe524e6" formatted="false">Унесите наговештај, као што је Додај белешку, да бисте приказали поље за текст. Додатак Tasker прима достављени текст у %ti_value.</string>
+    <string name="inline_text_input_button_label_84b9995c" formatted="false">Налепница за унос текста</string>
+    <string name="inline_input_button_label_defaults_9395f8b7" formatted="false">Оставите празно да бисте користили \"ОК\". Дугме и тастер Готово су послали текст.</string>
+    <string name="inline_clear_after_sending_8c515041" formatted="false">Јасно након слања</string>
+    <string name="inline_the_input_is_cleared_after_s_072ed98b" formatted="false">Изаберите да ли да обришете текст након подношења.</string>
+    <string name="inline_buttons_b1d42693" formatted="false">Дугмад</string>
+    <string name="inline_view_buttons_1f4ed7db" formatted="false">Погледајте дугмад</string>
+    <string name="inline_buttons_per_row_ac89fb42" formatted="false">Дугмад по реду</string>
+    <string name="inline_defaults_to_2_on_brief_pages_2e7d66f2" formatted="false">Изаберите максимални број дугмади по реду. Подразумевана је два на страницама са прегледом и четири на другим панелима.</string>
+    <string name="inline_appearance_and_size_aecf0745" formatted="false">Изглед и величина</string>
+    <string name="inline_height_dp_84464c55" formatted="false">Висина (dp)</string>
+    <string name="inline_initial_view_height_80_640_d_b38c6afc" formatted="false">Подесите висину на 80-640 dp, или 40-240 dp за аудио додатак. Засебна висина странице са прегледом има приоритет.</string>
+    <string name="inline_view_background_color_ede0b3f6" formatted="false">Погледај боју позадине</string>
+    <string name="inline_enter_a_color_such_as_101820_f4aa76c7" formatted="false">Изаберите боју или унесите код као што је #101820. Essentials позадина користи боје острва.</string>
+    <string name="inline_view_text_color_13568e9e" formatted="false">Погледајте боју текста</string>
+    <string name="inline_enter_a_text_color_e_g_fffff_7c2d3001" formatted="false">Оставите празно за аутоматски контраст или изаберите боју, као што је #FFFFFF.</string>
+    <string name="inline_accent_color_6860f97f" formatted="false">Акцентна боја</string>
+    <string name="inline_item_progress_and_button_col_deee680d" formatted="false">Елемент, напредак и боја дугмета, нпр. #FF5722.</string>
+    <string name="inline_gestures_fb680a14" formatted="false">Острвски гестови</string>
+    <string name="inline_tap_1b5e4516" formatted="false">Додирните компактну траку</string>
+    <string name="inline_choose_what_happens_on_tap_b_220c63d0" formatted="false">Изаберите шта ће се десити када додирнете компактну траку. Ово не мења оно што додиривање линије ради.</string>
+    <string name="inline_long_press_ce20c8c4" formatted="false">Дуги притисак</string>
+    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">Изаберите шта се дешава када држите елемент. На компактној траци приоритет је постављена акција дугог притиска Essentials.</string>
+    <string name="inline_background_tap_00675d1c" formatted="false">Позадинска славина</string>
+    <string name="inline_action_on_tapping_the_expand_0ab620cc" formatted="false">Изаберите шта се дешава када се додирне проширена позадина панела.</string>
+    <string name="inline_on_open_f551468d" formatted="false">На отвореном</string>
+    <string name="inline_action_when_essentials_deleg_5265c3e8" formatted="false">Изаберите шта се дешава када Essentials захтева да се елемент отвори. Ово је одвојено од приказа који се појављује.</string>
+    <string name="inline_on_swipe_dismissal_6808316f" formatted="false">Након превлачења до затварања</string>
+    <string name="inline_choose_what_happens_after_th_024927e0" formatted="false">Превлачење затвара поглед. Елемент остаје сачуван осим ако не изаберете и \"Уклони елемент\".</string>
+    <string name="inline_on_shown_f06d50ae" formatted="false">Када се панел отвори</string>
+    <string name="inline_run_an_action_when_the_expan_9cde9b7d" formatted="false">Покрените радњу када се појави проширени панел, нпр. обавестите Tasker да бисте освежили податке.</string>
+    <string name="inline_on_hidden_f8a79b7e" formatted="false">Када се панел затвори</string>
+    <string name="inline_run_an_action_when_the_expan_0c7310b3" formatted="false">Покрените акцију када проширени панел нестане. То не значи да је сачувани елемент избрисан.</string>
+    <string name="inline_on_expiry_60b5362b" formatted="false">Након аутоматског уклањања</string>
+    <string name="inline_choose_an_action_when_the_it_e1f477a3" formatted="false">Изаберите шта да радите када тајмер уклони елемент, као што је обавештавање Tasker.</string>
+    <string name="inline_on_text_submission_6d936e18" formatted="false">О текстуалном поднеску</string>
+    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">Tasker добија текст у %ti_value. \"Пошаљи догађај\" такође га шаље у %value преко TAPPED.</string>
+    <string name="inline_action_on_tapping_the_panel_811fb927" formatted="false">Изаберите шта се дешава када се позадина панела додирне.</string>
+    <string name="inline_run_an_action_when_the_panel_9e2026cf" formatted="false">Покрените акцију када се панел учита. Може се поново покренути ако Essentials поново створи поглед.</string>
+    <string name="inline_run_an_action_when_the_panel_a6dfb0b0" formatted="false">Покрените акцију када панел нестане. То не значи да је сачувани елемент избрисан.</string>
+    <string name="inline_choose_an_action_when_the_sw_86b8114e" formatted="false">Изаберите радњу када је прекидач уклоњен јер му је истекао животни век.</string>
+    <string name="inline_unsupported_fields_8f387403" formatted="false">Неподржана поља</string>
+    <string name="inline_check_field_1_s_7c59a4e9">Проверите „%1$s“.</string>
+    <string name="inline_check_lists_1d93df50" formatted="false">Проверите уносе на листи.</string>
+    <string name="inline_payload_too_large_for_ipc_561879e4" formatted="false">Превише података. Користите мање слике или поделите групу.</string>
+    <string name="inline_too_many_input_fields_3ec04918" formatted="false">Превише поља за слање.</string>
+    <string name="inline_payload_too_large_for_ipc_19cbeff0" formatted="false">@string/inline_payload_too_large_for_ipc_561879e4</string>
+    <string name="inline_invalid_token_adc51146" formatted="false">Неважећи токен.</string>
+    <string name="inline_unsupported_fields_1_s_83004d87">Неподржана поља: %1$s</string>
+    <string name="inline_unknown_type_1_s_3e255b07">Непознат тип: %1$s</string>
+    <string name="inline_pill_keys_cannot_start_with_73925d19" formatted="false">ИД компактне траке не може почети са brief. или attach..</string>
+    <string name="inline_switch_keys_cannot_contain_53832a4b" formatted="false">ИД прекидача не може да садржи =.</string>
+    <string name="builder_shared_colors">Заједничке боје</string>
+    <string name="builder_panel_gestures">Погледај гестове</string>
+    <string name="builder_haptics_item">Елемент вибрације</string>
+    <string name="builder_haptics_brief">Вибрације картице</string>
+    <string name="builder_haptics_attach">Панел вибрације</string>
+    <string name="builder_haptics_option">Пребаците вибрације</string>
+    <string name="builder_haptic_pill">Компактна трака славина</string>
+    <string name="builder_haptic_line">Тапкање на линију</string>
+    <string name="builder_haptic_card">Тапкање картицом</string>
+    <string name="builder_haptic_long">Дуги притисак</string>
+    <string name="builder_haptic_background">Позадинска славина</string>
+    <string name="builder_haptic_button">Вибрација дугмета</string>
+    <string name="builder_haptic_switch">Пребаците прекидач</string>
+    <string name="builder_haptic_pill_help">Користите поставке вибрација на острву, искључите вибрације или изаберите свој образац.</string>
+    <string name="builder_haptic_line_help">Вибрација када се линија завири.</string>
+    <string name="builder_haptic_card_help">Вибрације када се ова прегледна картица прислушкује.</string>
+    <string name="builder_haptic_long_help">Вибрације када се овај елемент одржава.</string>
+    <string name="builder_haptic_background_help">Вибрације када се проширена позадина додирне.</string>
+    <string name="builder_haptic_button_help">Подесите вибрације за све тастере. Можете га променити за свако дугме посебно.</string>
+    <string name="builder_haptic_switch_help">Вибрације када прекидач промени стање.</string>
+
+    <!-- island-cards-ui / builder_errors.xml -->
+    <string name="builder_invalid_document">Нисам могао да прочитам конфигурацију. Проверите JSON.</string>
+
+    <!-- island-cards-ui / builder_navigation.xml -->
+    <string name="builder_title">Уређивач</string>
+    <string name="builder_step_content">Садржај</string>
+    <string name="builder_step_options">Опције</string>
+    <string name="builder_step_export">Извоз</string>
+    <string name="builder_next">Даље</string>
+    <string name="builder_test">Тест на острву</string>
+    <string name="builder_test_short">Испробај</string>
+    <string name="builder_exit">Излазни градитељ</string>
+
+    <!-- island-cards-ui / builder_order.xml -->
+    <string name="builder_change_order">Промена редоследа</string>
+    <string name="builder_drag_order_hint">Превуците ручке да бисте променили редослед, а затим сачувајте.</string>
+    <string name="builder_order_unnamed_item">Елемент %1$d</string>
+
+    <!-- island-cards-ui / local_translation.xml -->
+    <string name="local_translation_summary">Промените текст апликације на језику. Ваше промене остају на овом уређају.</string>
+    <string name="local_translation_edit_mode">Држите контролу или ознаку да бисте је превели</string>
+    <string name="local_translation_visible">Користите моје преводе</string>
+    <string name="local_translation_count">Ваше промене: %1$d</string>
+    <string name="local_translation_english">Енглески Original</string>
+    <string name="local_translation_value">Ваш превод</string>
+    <string name="local_translation_invalid">Задржите све маркере за форматирање и унесите неки текст.</string>
+    <string name="local_translation_reset">Вратите оригинални текст</string>
+    <string name="local_translation_reset_all">Вратите све оригиналне текстове</string>
+    <string name="local_translation_reset_confirm">Уклоните промене за тренутни језик?</string>
+    <string name="local_translation_sequential">Преведите један по један</string>
+    <string name="local_translation_progress">%1$d од %2$d</string>
+    <string name="local_translation_next">Сачувај и следеће</string>
+    <string name="local_translation_previous">Претходна</string>
+    <string name="local_translation_skip">Прескочи</string>
+    <string name="local_translation_complete">Дошли сте до краја каталога.</string>
+    <string name="local_translation_done">Готово</string>
+    <string name="local_translation_export">Извези моје преводе</string>
+    <string name="local_translation_exported">Преводи сачувани</string>
+    <string name="local_translation_export_error">Не могу да сачувам датотеку</string>
+    <string name="local_translation_github">Допринесите на GitHub</string>
+    <string name="local_translation_github_info">Извезите датотеку XML и отворите пројекат на GitHub ако имате приступ. Креирајте сопствени захтев за виљушку и повлачење. Само ви одлучујете шта да пошаљете.</string>
+    <string name="local_translation_browser_error">Нисам могао да отворим GitHub</string>
+    <string name="local_translation_missing_only">Недостају само преводи у пакету</string>
+    <string name="local_translation_missing_entry">Недостаје превод у апликацији</string>
+
+    <!-- island-cards-ui / strings.xml -->
+    <string name="builder_json_dialog_title">JSON</string>
+    <string name="theme_system">Систем</string>
+    <string name="theme_light">Светла</string>
+    <string name="theme_dark">Тамна</string>
+    <string name="plugin_optional_filters">Оставите поље празно да одговара било којој вредности.</string>
+    <string name="plugin_kind">Тип елемента</string>
+    <string name="plugin_all">Све</string>
+    <string name="plugin_key">Елемент ИД</string>
+    <string name="plugin_identifier">Дугме или прекидач ИД</string>
+    <string name="plugin_open_builder">Отвори уређивач</string>
+    <string name="plugin_task_variables">Варијабле задатака</string>
+    <string name="plugin_save">Сачувај у Tasker</string>
+    <string name="plugin_event_type">Тип догађаја</string>
+    <string name="plugin_event_open_description">Essentials затражио је да отвори елемент. Његов поглед је можда још увек скривен.</string>
+    <string name="plugin_event_view_description">Поновно отварање приказа може поново покренути догађај. Затварање га држи сачуваним елементом.</string>
+    <string name="plugin_event_expire_description">Елемент је уклоњен када му је истекло време.</string>
+    <string name="plugin_event_any_description">Покреће задатак за сваки догађај подударања.</string>
+    <string name="plugin_query_prompt">Шта желите да проверите?</string>
+    <string name="plugin_choose_query">Изаберите упит</string>
+    <string name="plugin_active_entry_description">Елемент је активан док је сачуван и неистекао, чак и када је скривен.</string>
+    <string name="color_custom">Прилагођена боја</string>
+    <string name="color_hue">Хуе</string>
+    <string name="color_saturation">Засићење</string>
+    <string name="color_brightness">Сјај</string>
+    <string name="color_opacity">Непрозирност</string>
+    <string name="color_fine_adjust">Фина подешавања</string>
+    <string name="color_hex">ХЕКС боја</string>
+    <string name="color_apply">Користите боју</string>
+    <string name="color_use_variable">Користите променљиву</string>
+    <string name="variable_shape_name" formatted="false">%shape</string>
+    <string name="variable_choices">Унесите име променљиве као што је %1$s. Пре ове акције, подесите је на Tasker на једну од ових вредности.\n%2$s</string>
+    <string name="variable_list_hint">Можете да унесете име променљиве као што је %1$s. Поставите га у Tasker на JSON низ попут овог.\n%2$s</string>
+    <string name="variable_text_hint" formatted="false">Унесите име као што је %status и подесите га на текст као што је Спремни у Tasker.</string>
+    <string name="variable_id_hint" formatted="false">Користите променљиву као што је %element_id. У Tasker, подесите га на тачан ИД елемента.</string>
+    <string name="variable_progress_hint" formatted="false">Користите цео број од 0 до 100 без знака процента. На пример, %BATT даје ниво батерије.</string>
+    <string name="variable_priority_hint" formatted="false">Essentials користи целе бројеве од 11 до 100. На пример, скуп %priority до 30.</string>
+    <string name="variable_height_hint" formatted="false">Користите цео број без dp суфикса. На пример, подесите %height на 120.</string>
+    <string name="variable_seconds_hint" formatted="false">Користите целе секунде. На пример, подесите %seconds на 60 за један минут.</string>
+    <string name="variable_peek_hint" formatted="false">Поставите променљиву као што је %duration на 0 или цео број од 1000 до 8000, нпр. 2000 за 2 секунде.</string>
+    <string name="variable_decimal_hint" formatted="false">Користите милисекунде и децимални зарез. На пример, подесите %pulse на 500.5.</string>
+    <string name="variable_emoji_hint" formatted="false">На пример, унесите %symbol овде и подесите га на 🔋 у Tasker.</string>
+    <string name="variable_json_hint" formatted="false">У JSON, ставите променљива имена у цитате. На пример, користите {\\\"text\\\":\\\"%BATT\\\"} да бисте приказали ниво батерије.</string>
+    <string name="color_tasker_variable">Tasker променљива</string>
+    <string name="color_tasker_variable_hint" formatted="false">Унесите променљиву као што је %card_color. Када Tasker покрене задатак, променљивој је потребан код боје као што је #1E88E5.</string>
+    <string name="palette_custom">Цустом</string>
+    <string name="palette_forest">Шума</string>
+    <string name="palette_ocean">Океан</string>
+    <string name="palette_lavender">Лаванда</string>
+    <string name="palette_rose">Роуз</string>
+    <string name="palette_graphite">Графит</string>
+    <string name="palette_system">Системске боје</string>
+    <string name="choose_form_color_for">Изаберите боју за %1$s</string>
+    <string name="form_color_default">Подразумевано</string>
+    <string name="form_color_host">Essentials позадина</string>
+    <string name="form_color_transparent">Транспарент</string>
+    <string name="builder_mode_item_description">Мали елемент поред камере, као што је ниво батерије.</string>
+    <string name="builder_mode_brief_description">Прегледна картица која може отворити страницу са дугмадима.</string>
+    <string name="builder_mode_attach_description">Панел испод музичког плејера.</string>
+    <string name="builder_mode_option_description">Прекидач у Essentials који говори Tasker када се његово стање промени.</string>
+    <string name="builder_mode_action_description">Контролишите острво, на пример, проширењем компактне шипке или уклањањем елемента.</string>
+    <string name="builder_choice_default">Подразумевано</string>
+    <string name="builder_choice_yes">Да</string>
+    <string name="builder_choice_no">Не</string>
+    <string name="builder_choice_accent">Исланд акценат</string>
+    <string name="builder_choice_warning">Боја упозорења</string>
+    <string name="builder_choice_original_colors">Оригинална боја икона</string>
+    <string name="builder_choice_dynamic">Динамика</string>
+    <string name="builder_choice_pinned">Пиннед</string>
+    <string name="preview_audio_fallback">Када се наслов песме не подудара</string>
+    <string name="preview_audio_track">За стазу „%1$s“</string>
+    <string name="plugin_island_action">Исланд Акција</string>
+    <string name="plugin_island_query">Добијте информације</string>
+    <string name="query_installed">Да ли је Essentials инсталиран?</string>
+    <string name="query_connected">Повезивање са Essentials</string>
+    <string name="query_version">Essentials верзија</string>
+    <string name="query_active">Да ли је елемент активан?</string>
+    <string name="query_items">Наведите активне елементе</string>
+    <string name="plugin_json">Прилагођено JSON</string>
+    <string name="plugin_anyevent">Догађај на острву</string>
+    <string name="event_any">Било који догађај</string>
+    <string name="event_tap">Додир</string>
+    <string name="event_card_tap">Додирните картицу са прегледом</string>
+    <string name="event_long">Дуги притисак</string>
+    <string name="event_background_tap">Погледај позадину прислушкиван</string>
+    <string name="event_open">Отворени захтев од Essentials</string>
+    <string name="event_button">Притиснуто дугме</string>
+    <string name="event_input">Текст достављен</string>
+    <string name="event_page">Страница је промењена</string>
+    <string name="event_switch">Прекидач се променио</string>
+    <string name="event_shown">Појавио се приказ</string>
+    <string name="event_hidden">Поглед је нестао</string>
+    <string name="event_dismiss">Одбачен по гесту</string>
+    <string name="event_timeout">Поглед темпиран</string>
+    <string name="event_expire">Елемент је истекао</string>
+    <string name="plugin_installedstate">Essentials инсталиран</string>
+    <string name="plugin_connectedstate">Essentials повезан</string>
+    <string name="plugin_activestate">Елемент активан</string>
+    <string name="inline_flashlight_70396801" formatted="false">Фласхлигхт</string>
+    <string name="inline_remove_flashlight_6aa7b454" formatted="false">Уклоните компактну траку батеријске лампе</string>
+    <string name="inline_battery_c7c51a33" formatted="false">Батерија</string>
+    <string name="inline_key_bateria_emoji_text_15_to_ca465857" formatted="false">{\"key\":\"bateria\",\"emoji\":\"🔋\",\"text\":\"15%\",\"tone\":\"alert\",\"line_start\":\"Батерија\",\"line_end\":\"Повежите пуњач\",\"peek\":\"true\",\"expire_s\":\"600\"}</string>
+    <string name="inline_key_pizza_emoji_text_12_00_l_9277fa38" formatted="false">{\"key\":\"pizza\",\"emoji\":\"🍕\",\"text\":\"12:00\",\"line_start\":\"Пица\",\"line_end\":\"12 минута лево\",\"exp_title\":\"Пица у рерни\",\"exp_progress\":\"40\",\"exp_buttons\":\"Више времена=more;Готово=done@collapse@remove\",\"data\":\"pizza-timer\",\"peek\":\"true\"}</string>
+    <string name="inline_key_stream_emoji_exp_emoji_e_2d7cd996" formatted="false">{\"key\":\"stream\",\"emoji\":\"🎥\",\"exp_title\":\"Пренос уживо\",\"exp_body\":\"Поток је управо почео.\",\"exp_height\":\"140\",\"priority_override\":\"15\",\"expand\":\"true\",\"dismissible\":\"true\",\"expire_s\":\"3600\",\"exp_buttons\":\"Гледај=youtube@remove;Касније=later@collapse;Затвори=@remove\"}</string>
+    <string name="inline_note_04cdd747" formatted="false">Напомена</string>
+    <string name="inline_key_notatka_emoji_text_note_df08918e" formatted="false">{\"key\":\"notatka\",\"emoji\":\"📝\",\"text\":\"Напомена\",\"exp_title\":\"Брза напомена\",\"exp_input\":\"Тип овде…\",\"exp_input_button\":\"Сачувај\"}</string>
+    <string name="inline_brief_buttons_ecea4a88">Дугмад за контролну листу</string>
+    <string name="inline_kind_brief_key_dzis_title_to_3306e037" formatted="false">{\"kind\":\"brief\",\"key\":\"dzis\",\"title\":\"Данас\",\"subtitle\":\"3 задатка\",\"emoji\":\"📋\",\"exp_buttons\":\"Освежи=refresh;Готово=done@collapse\",\"data\":\"lista-zadan\"}</string>
+    <string name="inline_brief_tap_and_collapse_4714b95d">Контрола светлости</string>
+    <string name="inline_kind_brief_key_swiatlo_title_b1060427" formatted="false">{\"kind\":\"brief\",\"key\":\"swiatlo\",\"title\":\"Светло\",\"subtitle\":\"Додирните да бисте укључили прекидач\",\"emoji\":\"💡\",\"brief_tap\":\"callback+collapse\",\"data\":\"toggle-light\"}</string>
+    <string name="inline_attachment_62ed0464">Детаљи о стази</string>
+    <string name="inline_kind_attach_key_tekst_match_0c572898" formatted="false">{\"kind\":\"attach\",\"key\":\"tekst\",\"match_title\":\"Наслов стазе\",\"exp_title\":\"Текстови\",\"exp_height\":\"96\"}</string>
+    <string name="inline_brief_pages_1142ee3d">Дневни план</string>
+    <string name="inline_kind_brief_key_plan_title_da_a6600a73" formatted="false">{\"kind\":\"brief\",\"key\":\"plan\",\"title\":\"Дневни план\",\"emoji\":\"📋\",\"exp_pages\":[{\"exp_title\":\"Јутро\",\"exp_body\":\"Припремите задатке\"},{\"exp_title\":\"Поподне\",\"exp_body\":\"Проверите напредак\"}],\"on_page\":\"callback\"}</string>
+    <string name="inline_batch_pill_and_brief_d2d72390">Компактна трака и картица заједно</string>
+    <string name="inline_action_batch_entries_key_sta_c182c240" formatted="false">{\"action\":\"batch\",\"entries\":[{\"key\":\"status\",\"text\":\"Готово\"},{\"kind\":\"brief\",\"key\":\"plan\",\"title\":\"Дневни план\"}]}</string>
+    <string name="inline_kind_option_key_ciche_title_06bca2c9" formatted="false">{\"kind\":\"option\",\"key\":\"ciche\",\"title\":\"Тихи режим\",\"checked\":\"false\"}</string>
+    <string name="inline_step_1_s_of_2_s_3_s_fcf6c614">Корак %1$s од %2$s · %3$s</string>
+    <string name="inline_correct_json_03f12043" formatted="false">Тачно JSON</string>
+    <string name="inline_skip_these_fields_46bfbaba" formatted="false">Прескочите ова поља</string>
+    <string name="inline_what_would_you_like_to_creat_0fafd524" formatted="false">Шта бисте желели да створите?</string>
+    <string name="inline_fields_accept_tasker_variabl_9c6e5bab" formatted="false">Унесите име променљиве почевши од %, као што је %BATT за ниво батерије. За сопствене варијабле, користите Variable Set у Tasker пре акције додатка.</string>
+    <string name="inline_start_with_a_template_db97a523" formatted="false">Почните са шаблоном</string>
+    <string name="inline_more_ways_to_start_025aa8ea" formatted="false">Више начина за почетак</string>
+    <string name="inline_library_7fbb546c" formatted="false">Библиотека</string>
+    <string name="inline_import_json_8fd15d8a" formatted="false">Увоз JSON</string>
+    <string name="inline_clear_form_54b7be48" formatted="false">Јасан облик</string>
+    <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">Више радњи након отварања странице картице</string>
+    <string name="inline_configuration_details_6695a488" formatted="false">Детаљи конфигурације</string>
+    <string name="inline_active_fields_681a355f" formatted="false">Поља укључена</string>
+    <string name="inline_show_json_ab3dcc66" formatted="false">Прикажи JSON</string>
+    <string name="inline_copy_json_only_a917d7f1" formatted="false">Копирајте само JSON</string>
+    <string name="inline_templates_319428a4" formatted="false">Шаблони</string>
+    <string name="inline_close_573daf18" formatted="false">Затвори</string>
+    <string name="inline_label_39d86997" formatted="false">Ознака</string>
+    <string name="inline_value_c0a60e09" formatted="false">Вредност</string>
+    <string name="inline_text_3f7b586c" formatted="false">Текст</string>
+    <string name="inline_actions_7c98da5b" formatted="false">Акције</string>
+    <string name="inline_remove_1eefacec" formatted="false">Уклони</string>
+    <string name="inline_add_cell_b5128f5f" formatted="false">Додајте поље</string>
+    <string name="inline_add_entry_34ffd82b" formatted="false">Додајте унос</string>
+    <string name="inline_add_page_7e5fe9d0" formatted="false">Додај страницу</string>
+    <string name="inline_add_button_b49ead73" formatted="false">Додај дугме</string>
+    <string name="inline_add_row_2a03a950" formatted="false">Додајте ред</string>
+    <string name="inline_enter_button_labels_94db1118" formatted="false">Унесите ознаке дугмади</string>
+    <string name="inline_enter_row_labels_f4c628a6" formatted="false">Унесите ознаке редова</string>
+    <string name="inline_loaded_b73f304a" formatted="false">Напуњен.</string>
+    <string name="inline_skipped_fields_5f56df1f" formatted="false">Прескочена поља</string>
+    <string name="inline_invalid_json_1_s_af89acca">Неважеће JSON: %1$s</string>
+    <string name="inline_option_id_option_key_value_t_2d0d3de5" formatted="false">опција · %id = ИД прекидача, %value = true/false</string>
+    <string name="inline_long_unavailable_if_essentia_003c8b1c" formatted="false">дуго · Tasker не прима никакав догађај ако Essentials обрађује дугу штампу</string>
+    <string name="inline_tap_when_the_card_page_opens_cb44317a" formatted="false">додирните · када се страница са картицом отвори</string>
+    <string name="inline_input_value_entered_text_653cec3f" formatted="false">улаз · %value = достављени текст</string>
+    <string name="inline_empty_cbd61297" formatted="false">(празни)</string>
+    <string name="inline_page_value_page_number_5ecf6eb0" formatted="false">страница · %value = број странице</string>
+    <string name="inline_choose_an_action_02302009" formatted="false">Изаберите акцију.</string>
+    <string name="inline_field_too_long">Користите не више од %1$d знакова.</string>
+    <string name="inline_collapse_46838b30" formatted="false">Колапс</string>
+    <string name="inline_expand_a5bc43ba" formatted="false">Проширити</string>
+    <string name="inline_expanded_aeea3495" formatted="false">Проширен</string>
+    <string name="inline_collapsed_3f545724" formatted="false">Срушен</string>
+    <string name="inline_tasker_variable_69a258e5" formatted="false">Tasker променљива</string>
+    <string name="inline_removes_the_specified_key_fr_ecf1a0b6" formatted="false">Избрише елемент са овим ИД и тип.</string>
+    <string name="inline_clears_the_selected_type_lea_16e29374" formatted="false">Уклања елементе сачуване овим додатком. Све врсте уклањају све његове елементе, а не остатак острва.</string>
+    <string name="inline_republishes_saved_entries_an_bc97789e" formatted="false">Поново објављују сачуване уносе и опције.</string>
+    <string name="inline_saves_and_publishes_the_conf_739999be" formatted="false">Штеди и шаље све елементе заједно.</string>
+    <string name="inline_opens_tasker_island_integrat_75b91046" formatted="false">Тражи Essentials да се отвори Tasker Island Integration. Обе апликације морају дозволити да се отвори са острва.</string>
+    <string name="inline_uses_the_island_accent_color_55bde464" formatted="false">Користи боју острва. Са аутоматским бојама, може да одговара насловној уметности.</string>
+    <string name="inline_uses_the_essentials_warning_bf001eab" formatted="false">Користи боју упозорења од Essentials.</string>
+    <string name="inline_keeps_the_original_icon_colo_50030151" formatted="false">Оригиналне боје остављају икону непромењеном.</string>
+    <string name="inline_show_page_e4d3a604" formatted="false">Прикажи страницу</string>
+    <string name="inline_send_and_show_7e8613c6" formatted="false">Пошаљи и покажи</string>
+    <string name="inline_send_and_collapse_b69d0e0d" formatted="false">Пошаљи и сруши се</string>
+    <string name="inline_actions_in_execution_order_ebbdeaae" formatted="false">Радње у редоследу извршења</string>
+    <string name="action_sequence_add">Додајте акцију</string>
+    <string name="action_sequence_empty">Додајте радње редоследом који треба да раде.</string>
+    <string name="action_sequence_edit_text">Уреди као текст</string>
+    <string name="action_sequence_hide_text">Сакријте уређивач текста</string>
+    <string name="action_sequence_order_hint">Акције се одвијају од врха до дна. Користите стрелице да промените редослед.</string>
+    <string name="action_sequence_variable_note">Апликација за аутоматизацију поставља ову променљиву пре него што се радња покрене. Доступне акције · %1$s</string>
+    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">Придружите акције са +. Такође можете подесити %actions на callback у Tasker да бисте послали догађај.</string>
+    <string name="inline_buttons_up_to_4_05d1d25c" formatted="false">Дугмад (до 4)</string>
+    <string name="inline_add_buttons_to_the_view_each_15ca830d" formatted="false">Tasker прима %ti_id и %ti_value на свакој штампи, чак и без акције.</string>
+    <string name="inline_button_label_e19d60a5" formatted="false">Етикета дугмета</string>
+    <string name="inline_identifier_id_6787905b" formatted="false">Дугме ИД</string>
+    <string name="inline_value_value_optional_eb60c812" formatted="false">Вредност (опционо)</string>
+    <string name="inline_remove_button_c6cfa41e" formatted="false">Уклони дугме</string>
+    <string name="inline_label_and_value_rows_the_bui_0b06aaea" formatted="false">Ознака и вредни редови. Уређивач прелази на JSON за ознаке или вредности које садрже ; или =.</string>
+    <string name="inline_remove_row_9ed817e8" formatted="false">Уклоните ред</string>
+    <string name="inline_add_row_8184648e" formatted="false">Додајте ред</string>
+    <string name="inline_timer_077434ef" formatted="false">Тајмер</string>
+    <string name="inline_stream_1a753dd5" formatted="false">Стреам</string>
+    <string name="preset_flashlight" formatted="false">{\"key\":\"latarka\",\"emoji\":\"🔦\",\"tap\":\"callback\",\"long_press\":\"ignore\",\"data\":\"latarka\",\"expire_s\":\"3600\"}</string>
+    <string name="preset_remove_flashlight" formatted="false">{\"action\":\"remove\",\"key\":\"latarka\"}</string>
+    <string name="help_for">Помоћ за %1$s</string>
+    <string name="more_for">Више опција за %1$s</string>
+    <string name="default_pill">Подразумевано (компактна трака)</string>
+    <string name="keep_current">Држите се актуелно</string>
+    <string name="command_expand">Тражи Essentials да отвори проширени поглед компактне траке. Сачекајте 30 секунди пре него што покушате поново.</string>
+    <string name="all_types">Сви типови елемената</string>
+    <string name="compatibility">Остале верзије Essentials</string>
+    <string name="filters">Филтери</string>
+    <string name="filter_conflict">Филтер се не подудара са овим догађајем. Очистите га или изаберите други догађај.</string>
+    <string name="switch_id">Пребаци ИД</string>
+    <string name="query_result">Резултат у %1$s</string>
+    <string name="query_default_key">Оставите празно да бисте користили ИД „default“.</string>
+    <string name="cell_id">Ћелијски ИД</string>
+    <string name="tasker_data">Tasker подаци</string>
+    <string name="choose_command">Шта би требало да се деси?</string>
+    <string name="edit_list_text">Уреди као текст</string>
+    <string name="json_or_variable">JSON или Tasker променљива</string>
+    <string name="list_variable">%1$s из променљиве</string>
+    <string name="review_failed">Нисам могао да завршим. Проверите сачуване елементе пре него што покушате поново.</string>
+    <string name="warn_both_hidden">И компактна шипка и линија су скривени. Омогућите најмање једну у опцијама.</string>
+    <string name="warn_expand_priority">Обе опције су у току. Отварање панела има приоритет у односу на приказивање линије.</string>
+    <string name="after_send_variable_conflict">Ако Tasker укључи обе опције, проширени приказ има приоритет.</string>
+    <string name="warn_slots">Икона и први текст испуњавају оба слота. Уклоните један да бисте приказали други текст.</string>
+    <string name="warn_cells">Прилагођене ћелије замењују стандардни компактни текст и икону траке. Уклоните ћелије да их вратите.</string>
+    <string name="warn_expanded">Проширени садржај ће бити прескочен. Омогућите проширени приказ да бисте га користили.</string>
+    <string name="warn_timer">Тајмер је искључен. Очистите трајање или унесите 1-86400 секунди да бисте користили ову радњу.</string>
+    <string name="warn_page">Страница је искључена. Укључите га да бисте користили контроле и радње на страници.</string>
+    <string name="warn_expire">Подесите тајмер за уклањање. Без тога, ова акција неће трајати.</string>
+    <string name="warn_pages">Додајте најмање две странице да бисте користили радњу промене странице.</string>
+    <string name="warn_input">Унесите упит да бисте додали поље за текст на панел.</string>
+    <string name="builder_shape_wide">Широко</string>
+    <string name="builder_shape_square">Трг</string>
+    <string name="brief_shape_preview">Преглед изабраног облика</string>
+    <string name="template_group_phone">Острво</string>
+    <string name="template_group_brief">Преглед картице</string>
+    <string name="template_group_other">Други</string>
+    <string name="template_intro">Изаберите пример за попуњавање обрасца. Још ништа није послато.</string>
+    <string name="template_live_battery">Батерија телефона</string>
+    <string name="template_live_battery_desc">Покажите ниво батерије када се задатак покреће.</string>
+    <string name="template_charging_desc">Прикажи компактну траку за пуњење. Његов Tasker профил га додаје када прикључите пуњач и уклоните га када га искључите.</string>
+    <string name="template_brief_battery">Квадратна батерија картица</string>
+    <string name="template_brief_battery_desc">Приказује батерију телефона у прегледу. Додајте још једну квадратну картицу да бисте их показали један поред другог.</string>
+    <string name="template_room_climate">Собна температура</string>
+    <string name="template_room_climate_desc">Прикажите температуру са сопственог сензора.</string>
+    <string name="template_next_bus">Следећи одлазак</string>
+    <string name="template_next_bus_desc">Покажите број линије и време чекања из вашег распореда.</string>
+    <string name="template_laundry">Прање веша је готово</string>
+    <string name="template_laundry_desc">Показује када је веш завршен. Додирните Готово да бисте уклонили картицу.</string>
+    <string name="template_flashlight_desc">Рукујте додиром Tasker да бисте укључили бакљу.</string>
+    <string name="template_timer_desc">Пример одбројавања. Освежите га од Tasker тајмера да бисте показали прави напредак.</string>
+    <string name="template_low_battery_desc">Користите овај узорак са профилом ниске батерије.</string>
+    <string name="template_buttons_desc">Пошаљите догађаје са дугмадима на задатке као што су освежавање или брисање листе.</string>
+    <string name="template_pages_desc">Прикажи одвојене јутарње и поподневне странице.</string>
+    <string name="template_light_desc">Рукујте страницом прегледа додирните Tasker да бисте укључили светло.</string>
+    <string name="template_note_desc">Држите кратку белешку доступну на острву.</string>
+    <string name="template_stream_desc">Прикажи дугмад када се покрене стрим. Повежите их са Tasker профилом.</string>
+    <string name="template_music_desc">Прикажите додатни садржај за одговарајућу нумеру у плејеру.</string>
+    <string name="template_switch_desc">Рукујте са догађајем прекидача у Tasker да бисте променили подешавање.</string>
+    <string name="template_batch_desc">Пошаљите компактну траку и прегледну картицу у једној Tasker акцији.</string>
+    <string name="template_remove_desc">Уклоните компактну шипку батеријске лампе, а не Android бакљу.</string>
+    <string name="symbol_material">Материјалне иконе</string>
+    <string name="symbol_custom_value">Емоји или Tasker променљива</string>
+    <string name="symbol_apply">Употреба</string>
+    <string name="symbol_clear">Уклоните икону</string>
+    <string name="symbol_selected_icon">Изабрана икона</string>
+    <string name="symbol_custom_tab">Цустом</string>
+    <string name="symbol_search">Претражите иконе</string>
+    <string name="symbol_search_hint">На пример, батерија или сат</string>
+    <string name="symbol_no_matches">Ниједна икона се не подудара са том претрагом.</string>
+    <string name="builder_content_section">Детаљи</string>
+    <string name="builder_visibility_section">Шта да покажем</string>
+    <string name="builder_haptic_default">Подразумевано</string>
+    <string name="builder_haptic_off">Искљ.</string>
+    <string name="builder_haptic_custom">Цустом</string>
+    <string name="builder_haptic_intensity">Интензитет: %1$d%%</string>
+    <string name="builder_haptic_type_subtle">Суптилно</string>
+    <string name="builder_haptic_type_tick">Крпељ</string>
+    <string name="builder_haptic_type_click">Кликните</string>
+    <string name="builder_haptic_type_double">Двоструко</string>
+    <string name="builder_haptic_type_strong">Снажан</string>
+    <string name="builder_haptic_type_rumble">Румбле</string>
+    <plurals name="symbol_result_count">
+        <item quantity="one">%1$d икона</item>
+        <item quantity="few">%1$d иконе</item>
+        <item quantity="other">%1$d икона</item>
+    </plurals>
+    <string name="template_profiles">Tasker профили</string>
+    <string name="profile_charging">Индикатор пуњења</string>
+    <string name="image_size_field_warning">Ова слика је превелика и биће прескочена. Користите мању слику да бисте је задржали.</string>
+    <string name="image_size_variable_help" formatted="false">За слике користите променљиву као што је %image која садржи Base64 податке. Промените величину или компресијте слику пре него што је кодирате у Tasker.</string>
+    <string name="line_hint_disabled">Линија је искључена. Омогућите га пре него што затражите да га покажете након слања.</string>
+    <string name="builder_hint_tasker_value">Tasker попуњава ово када се задатак одвија. Преглед не користи вредности уживо.</string>
+    <string name="line_hint_enable_after_send">Дозвола линије га не отвара. Да бисте га кратко приказали, укључите \"Схов линију након слања\", а затим пошаљите елемент.</string>
+    <string name="line_hint_add_content">Нема шта да се покаже на линији. Додајте текст реда, компактни текст траке или икону.</string>
+    <string name="line_hint_host_controls">Да би се линија појавила, укључите \"Лине пеек\" у Essentials.</string>
+    <string name="builder_pill_options">Компактна трака</string>
+    <string name="builder_brief_options">Преглед картица</string>
+    <string name="builder_expanded_options">Проширена подешавања приказа</string>
+    <string name="builder_brief_panel_options">Страница приказана приликом отварања картице</string>
+    <string name="builder_brief_custom_content">Прилагођени садржај картице</string>
+    <string name="builder_pill_appearance">Компактан изглед траке</string>
+    <string name="builder_player_lighting">Ефекти осветљења</string>
+    <string name="builder_feedback_count">Повратне информације (%1$d)</string>
+    <string name="builder_feedback_title">Поруке</string>
+    <string name="builder_feedback_none">Није пронађен ниједан проблем.</string>
+    <string name="builder_feedback_fix">Потребно је поправити</string>
+    <string name="builder_feedback_display">Ограничења приказа</string>
+    <string name="builder_feedback_results">Недавни резултати</string>
+    <string name="builder_feedback_tips">Добро је знати</string>
+    <string name="builder_expand_preview">Прошири преглед</string>
+    <string name="builder_collapse_preview">Преглед колапса</string>
+    <string name="builder_preview_expanded">Проширен</string>
+    <string name="builder_preview_collapsed">Срушен</string>
+    <string name="symbol_source_emoji">Емоји</string>
+    <string name="symbol_source_image">Слика</string>
+    <string name="image_source_file">Из фајла</string>
+    <string name="image_source_web">Са интернета</string>
+    <string name="image_source_variable">Из Tasker променљиве</string>
+    <string name="image_source_choose_file">Изаберите датотеку слике</string>
+    <string name="image_source_link">Директна веза са сликама</string>
+    <string name="image_source_web_help">Користите ХТТС везу до саме слике. Апликација не чува засебну датотеку.</string>
+    <string name="image_source_link_invalid">Користите директну везу за ХТТПС слике.</string>
+    <string name="image_source_use_link">Користите слику са линка</string>
+    <string name="image_source_search_web">Претражите веб</string>
+    <string name="image_source_no_browser">Не могу да отворим прегледач.</string>
+    <string name="image_source_working">Припрема слике…</string>
+    <string name="image_source_file_failed">Нисам могао да отворим ову слику. Испробајте мањи фајл или неки други формат.</string>
+    <string name="image_source_web_failed">Слика изабрана</string>
+    <string name="image_source_selected">Слика за проширени приказ. Изаберите датотеку, користите веб везу или подесите Tasker променљиву на Base64 податке о слици.</string>
+    <string name="symbol_image_value">Base64 слика или променљива</string>
+    <string name="symbol_image_help" formatted="false">Налепите Base64 слику или унесите променљиву као што је %icon. У Tasker, подесите га на Base64 податке.</string>
+    <string name="symbol_image_invalid">Није могао да прочитам ову слику. Проверите Base64 или унесите Tasker променљиву.</string>
+    <string name="builder_back_to_all_options">Назад на опције</string>
+    <string name="builder_back_to_category">Назад на одељак</string>
+    <string name="preview_interaction_pill">Компактна трака</string>
+    <string name="preview_interaction_line">Линија текста</string>
+    <string name="page_previous">Претходна</string>
+    <string name="page_next">Даље</string>
+    <string name="page_position">%1$d / %2$d</string>
+</resources>

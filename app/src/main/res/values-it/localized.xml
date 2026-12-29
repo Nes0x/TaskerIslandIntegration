@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - Mostra</string>
+    <string name="profile_remove">%1$s - Rimuovi</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">Salva elemento</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">Aggiornamenti dell\'app</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">Mostra i contenuti di Tasker, MacroDroid o Automate sull\'isola.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Copia per Send Intent</string>
+    <string name="update_notification_title">Versione %1$s disponibile</string>
+    <string name="update_notification_text">Scopri cosa è cambiato e ricevi l\'aggiornamento su GitHub.</string>
+    <string name="essentials_original">Originale Essentials</string>
+    <string name="essentials_unknown_publisher">Firma Essentials non riconosciuta. Controlla da dove proviene l\'app prima di concedere l\'accesso.</string>
+    <string name="essentials_not_found">Installa Essentials per mostrare gli elementi sull\'isola.</string>
+    <string name="essentials_extended_supported">Essentials controlla l\'ora di visualizzazione e i gesti di scorrimento.</string>
+    <string name="essentials_extended_unsupported">Essentials non supporta più questa opzione. Scegline un’altra.</string>
+    <string name="host_connected">Connesso a Essentials.</string>
+    <string name="host_disconnected">Connessione a Essentials interrotta.</string>
+    <string name="host_access_revoked">Accesso revocato: %1$s</string>
+    <string name="updates_heading">Versione installata %1$s</string>
+    <string name="updates_description">Controlla GitHub per una nuova versione stabile circa una volta al giorno.</string>
+    <string name="updates_notification_switch">Controlla ogni giorno e avvisami</string>
+    <string name="updates_allow_notifications">Consenti notifiche</string>
+    <string name="updates_enable_again">Riattiva i controlli per ricevere avvisi di aggiornamento.</string>
+    <string name="updates_check_failed">Impossibile verificare la presenza di aggiornamenti. Riprova più tardi.</string>
+    <string name="updates_current">Sei aggiornato.</string>
+    <string name="updates_checking">Controllo…</string>
+    <string name="updates_check">Cerca aggiornamenti</string>
+    <string name="updates_settings_unavailable">Impossibile aprire le impostazioni di notifica.</string>
+    <string name="updates_no_browser">Impossibile aprire la pagina di rilascio.</string>
+    <string name="updates_download">Visualizza la versione %1$s su GitHub</string>
+    <string name="plugin_event_support">L\'evento dell\'isola selezionato avvia la tua attività. Gli eventi disponibili dipendono da Essentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials non invia più questo evento.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">Isola</string>
+    <string name="main_essentials_connected">Connesso a Essentials</string>
+    <string name="main_connect_essentials">Connetti a Essentials</string>
+    <string name="main_saved_items_empty">Invia un elemento dall\'editor o Tasker per vederlo qui.</string>
+    <string name="main_remove_all_items">Rimuovi tutti gli elementi</string>
+    <string name="main_appearance">Aspetto</string>
+    <string name="main_appearance_summary">Tema e colori</string>
+    <string name="main_host">Connessione a Essentials</string>
+    <string name="main_host_summary">Stato della connessione e autorizzazioni</string>
+    <string name="main_api">Accesso e integrazione</string>
+    <string name="main_api_summary">Chi può aprire l\'app e inviare comandi</string>
+    <string name="main_diagnostics_summary">Invia un test o rivedi gli eventi recenti</string>
+    <string name="main_updates_summary">Versione e notifiche</string>
+    <string name="main_about">A proposito di questa app</string>
+    <string name="main_about_summary">Licenze e fonte</string>
+    <string name="main_back_to_settings">Torna alle impostazioni</string>
+    <string name="palette_custom_contrast">L\'app regola il colore scelto per mantenere il testo leggibile.</string>
+    <string name="appearance_palette">Combinazione di colori</string>
+    <string name="main_app_theme">Tema dell\'app</string>
+    <string name="main_api_token">API gettone</string>
+    <string name="main_api_token_description">Il plugin aggiunge il token per te. In Send Intent, incollalo tu stesso. Se cambi il token, salva nuovamente le tue azioni.</string>
+    <string name="main_generate_token">Genera un nuovo token</string>
+    <string name="main_allow_unauthenticated">Consenti comandi senza token</string>
+    <string name="main_unauthenticated_warning">Qualsiasi app sarà in grado di inviare comandi e leggere i dati degli eventi. Altre app possono inviare eventi falsi TAPPED anche con questa opzione disattivata.</string>
+    <string name="main_allow_open_app">Lascia che l\'isola apra questa app</string>
+    <string name="main_open_app_note">Quando è disattivato, il gesto invia un evento a Tasker senza aprire l\'app.</string>
+    <string name="main_manual_json_test">Prova con JSON</string>
+    <string name="main_paste_configuration">Incolla JSON</string>
+    <string name="main_configuration_error">Errore di configurazione: %1$s</string>
+    <string name="main_event_log">Eventi recenti</string>
+    <string name="main_no_events">Nessun evento ancora</string>
+    <string name="main_gpl_notice">Nessuna garanzia. È possibile ridistribuire e modificare questo programma in GPLv3.</string>
+    <string name="main_no_active_connection">Non connesso a Essentials.</string>
+    <string name="main_connected_schema">Collegato a Essentials · SDK %1$s</string>
+    <string name="main_host_supports_attachments">Sono disponibili allegati audio.</string>
+    <string name="main_host_no_attachments">Gli allegati audio non sono disponibili in questa versione di Essentials.</string>
+    <string name="main_revoke_access">Revoca l\'accesso</string>
+    <string name="main_revoke_title">Disconnettersi da Essentials?</string>
+    <string name="main_revoke_body">Ciò rimuove gli elementi del componente aggiuntivo dall\'isola. Per ripristinarli, abilitare il componente aggiuntivo in Essentials e consentire nuovamente l\'accesso.</string>
+    <string name="warn_track_title_limit">Essentials controlla i primi 120 caratteri del titolo.</string>
+    <string name="warn_cell_text_limit">Ogni campo della barra compatta si adatta fino a 32 caratteri.</string>
+    <string name="warn_switch_title_limit">I nomi degli switch possono contenere fino a 48 caratteri.</string>
+    <string name="preview_approximate">Anteprima approssimativa</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d elemento salvato</item>
+        <item quantity="many">%1$d elementi salvati</item>
+        <item quantity="other">%1$d elementi salvati</item>
+    </plurals>
+    <string name="invalid_tasker_token">Riapri questa azione nella tua app di automazione e salvala di nuovo.</string>
+    <string name="invalid_configuration">Controlla le impostazioni dell\'azione e salva di nuovo.</string>
+    <string name="send_invalid_json">Comando rifiutato. Controllare il formato JSON.</string>
+    <string name="send_rejected">Comando rifiutato: %1$s</string>
+    <string name="query_fork">Domanda ritirata</string>
+    <string name="plugin_forkstate">Stato pensionato</string>
+    <string name="variable_kind_description">Tipo di elemento dell\'isola: item, brief, attach or option</string>
+    <string name="variable_key_description">Identificativo dell\'elemento</string>
+    <string name="variable_gesture_description">Azione o gesto che ha attivato l\'evento</string>
+    <string name="variable_id_description">Pulsante o interruttore ID</string>
+    <string name="variable_value_description">Valore del pulsante, testo inviato, numero di pagina o stato del cambio</string>
+    <string name="variable_data_description">Dati aggiuntivi dall\'elemento</string>
+    <string name="variable_installed_description">Se Essentials è installato</string>
+    <string name="variable_connected_description">Se l\'app è connessa a Essentials</string>
+    <string name="variable_version_description">Versione di Essentials</string>
+    <string name="variable_fork_description">Questa query ritirata restituisce sempre false.</string>
+    <string name="variable_active_description">Se l\'elemento è salvato e non è scaduto</string>
+    <string name="variable_items_description">ID degli elementi salvati che non sono scaduti</string>
+    <string name="inline_provider_card_preview_sdk">Anteprima della carta personalizzata</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Visualizza gesti ed eventi</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">Quando l\'interruttore viene rimosso</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Copia per Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Copiato. Incollalo nel campo Extra in Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON copiato.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">L\'esportazione e il test omettono il timer ritirato e le richiamate tramite scorrimento. Le altre impostazioni rimangono nella bozza.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">Anteprima (approssimativa)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">Cambiare tipo?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">Le modifiche non salvate andranno perse.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">Cambiare</string>
+    <string name="inline_cancel_369629f8" formatted="false">Annulla</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">Non valido JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">Cancellare il modulo?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Perderai i valori inseriti.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">Chiaro</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Opzioni in pensione</string>
+    <string name="inline_view_preview_29c42fe5">Quando espanso</string>
+    <string name="inline_warnings_1_s_ccf2942d">Avvertenze (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker fornisce questi valori</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Questa azione chiude la pagina non appena viene aperta.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">Nessun effetto</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">Rivedi l\'ordine delle azioni</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Aggiungi da 1 a 23 elementi validi.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Lasciare vuoto l\'ID per utilizzare \"default\".</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Senza ID, il nuovo elemento sostituisce quello con ID “default”.</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Immettere l\'avanzamento da 0 a 100.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Immettere una durata compresa tra 0 e 86400 secondi.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Abilita la visualizzazione espansa per impostare un timer.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">Impostare l\'altezza tra %1$s e %2$s dp.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">Impostare l\'altezza della pagina tra 80 e 640 dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">Utilizzare una o due celle con diversi ID. In caso contrario, la barra compatta utilizza il suo layout standard.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">La pagina si chiude prima che sia possibile utilizzare i pulsanti. Scegli Mostra pagina per mantenerla aperta.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">Abilita la visualizzazione espansa per aprire il pannello.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">Verranno modificate solo le impostazioni inserite.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: colore non valido “%2$s”.</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Aggiungi da 1 a 8 pagine con contenuto.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Ridurre le dimensioni dell\'immagine. Il limite dei messaggi è circa 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Lo scorrimento chiude la vista ma mantiene l\'elemento salvato.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">L\'apertura dell\'app è disattivata nelle Impostazioni. Il gesto avviserà invece Tasker.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">File troppo grande</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">I dati copiati non includono il tuo token. Scegli Importa per applicare le modifiche incollate.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">Incolla</string>
+    <string name="inline_copy_9aafa61c" formatted="false">Copia</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">Apri file</string>
+    <string name="inline_save_file_14bfef85" formatted="false">Salva file</string>
+    <string name="inline_import_580ed47d" formatted="false">Importa</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">I progetti vengono salvati su questo dispositivo senza il token. Il salvataggio di un progetto non invia nulla all\'isola.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">Nome del progetto</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">Salva come nuovo</string>
+    <string name="inline_update_42940a34" formatted="false">Aggiorna</string>
+    <string name="inline_search_a52581e4" formatted="false">Cerca</string>
+    <string name="inline_all_b05db1a9" formatted="false">Tutto</string>
+    <string name="inline_rename_3b70a9be" formatted="false">Rinominare</string>
+    <string name="inline_duplicate_ae837577" formatted="false">Duplicato</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">Conferma l\'eliminazione</string>
+    <string name="inline_delete_df25eeee" formatted="false">Elimina</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">Elementi dell\'isola salvati</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">Azione personalizzata:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">Ignora</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">Nascondi opzioni di azione</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Tutte le azioni e l\'ordine</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Fornire da 1 a 23 elementi nelle voci.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">Un gruppo salva solo gli elementi. Invia comandi, come l\'apertura di un pannello, separatamente.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">Azione sconosciuta: %1$s</string>
+    <string name="manage_token">Mostra o modifica token</string>
+    <string name="token_value">Gettone</string>
+    <string name="save_token">Salva gettone</string>
+    <string name="change_token">Cambiare il gettone?</string>
+    <string name="token_warning">Le azioni e i profili salvati Tasker smetteranno di funzionare finché non li salverai di nuovo. Aggiorna anche il token in Send Intent.</string>
+    <string name="licenses">Licenze</string>
+    <string name="signature_detail">Impronta digitale del certificato di firma\n%1$s</string>
+    <string name="portable_explanation">Queste opzioni ritirate non sono disponibili nelle nuove Essentials configurazioni.</string>
+    <string name="no_matches">Nessun elemento corrispondente</string>
+    <string name="unsupported_target">Scegli un altro tipo. Questo comando non può essere utilizzato con %1$s.</string>
+    <string name="variable_delivery_description">Codice di stato del comando</string>
+    <string name="variable_feedback_description">Risultato del comando e modifiche saltate</string>
+    <string name="delivery_sent">Inviato a Essentials. Controlla l\'isola per il risultato.</string>
+    <string name="delivery_offline">Non inviato. Connettersi prima a Essentials.</string>
+    <string name="delivery_pending">In attesa di invio.</string>
+    <string name="delivery_cancelled">Non inviato. La connessione o l\'elemento è cambiato. Riprova.</string>
+    <string name="delivery_failed">Impossibile confermare la consegna. Controllare la connessione a Essentials.</string>
+    <string name="delivery_blocked">Consenti l\'apertura dell\'app nelle impostazioni di integrazione.</string>
+    <string name="delivery_wrong_type">Questo comando funziona solo con barre compatte.</string>
+    <string name="delivery_brief_inactive">Apri questa scheda panoramica e riprova.</string>
+    <string name="delivery_missing">Barra compatta non trovata. Controllare l\'ID o salvare prima la barra compatta.</string>
+    <string name="delivery_no_line">Per visualizzare la riga, abilitare \"Consenti linea\" in Opzioni.</string>
+    <string name="delivery_no_view">Abilita la visualizzazione ampliata e aggiungi contenuto alla barra compatta.</string>
+    <string name="delivery_saved">Salvato nell\'app.</string>
+    <string name="delivery_no_match">Nessun elemento corrispondente da rimuovere.</string>
+    <string name="delivery_removed">Rimosso dall\'app · %1$d.</string>
+    <string name="delivery_resync">L\'elenco verrà aggiornato quando ti ricollegherai.</string>
+    <string name="delivery_follow_up">Prossima richiesta</string>
+    <string name="delivery_no_audio">Pannello audio saltato. Controlla se Essentials supporta gli allegati audio.</string>
+    <string name="delivery_no_extensions">Il timer ritirato o le azioni di scorrimento sono state saltate. Le altre impostazioni sono state mantenute.</string>
+    <string name="connection_approval">In Essentials, apri Isola → App isola, attiva Tasker Island Integration e consenti l\'accesso.</string>
+    <string name="connection_verify">Impossibile verificare l\'accesso. Controlla da dove viene Essentials. Se ti fidi, consenti nuovamente l\'accesso nelle app dell\'isola.</string>
+    <string name="connection_disconnected">Accesso concesso. Per riconnetterti, controlla che l\'isola e questo componente aggiuntivo siano attivi in ​​Essentials.</string>
+    <string name="essentials_github">Essentials su GitHub</string>
+    <string name="settings_brief">Impostazioni di panoramica</string>
+    <string name="settings_attach">Impostazioni degli allegati</string>
+    <string name="settings_island">Impostazioni dell\'isola</string>
+    <string name="settings_failed">Impossibile aprire le impostazioni. Apri Essentials e seleziona Isola.</string>
+    <string name="help_brief">In Essentials, aprire Island → Panoramica → Sezioni e controllare che il componente aggiuntivo sia abilitato.</string>
+    <string name="help_option">Apri il componente aggiuntivo nelle app dell\'isola per trovare l\'interruttore.</string>
+    <string name="help_attach">Espandi il player e consenti gli allegati audio nelle impostazioni dell\'isola.</string>
+    <string name="help_track">Riproduci la traccia selezionata ed espandi il player.</string>
+    <string name="help_pill">Nelle app dell\'isola, assicurati che questo componente aggiuntivo sia visibile.</string>
+    <string name="help_missing">Non riesci a vedere l\'elemento?</string>
+    <string name="help_hidden">Accendi \"Mostra barra compatta\" nell\'editor e invialo di nuovo.</string>
+    <string name="help_page">Abilita la pagina della scheda in Opzioni per utilizzare i pulsanti.</string>
+    <string name="help_unsupported">Gli allegati audio non sono disponibili. Verificare la presenza di un aggiornamento Essentials.</string>
+    <string name="help_view">Se il pannello è vuoto, controlla se Essentials consente visualizzazioni personalizzate per questo componente aggiuntivo.</string>
+    <string name="impact_batch">Salva il gruppo. Gli elementi con lo stesso tipo e ID verranno aggiornati.</string>
+    <string name="impact_new">Aggiungerai un elemento.</string>
+    <string name="impact_merge">Cambieranno solo i campi che compili.</string>
+    <string name="impact_replace">Sostituirai l\'elemento salvato con questo ID.</string>
+    <string name="impact_lost">Per fare spazio, l\'app rimuoverà</string>
+    <string name="impact_expand">Dopo l\'invio l\'app richiederà l\'espansione.</string>
+    <string name="impact_peek">Dopo l\'invio l\'app richiederà la linea.</string>
+    <string name="impact_expiry">L\'elemento scomparirà dopo %1$s s.</string>
+    <string name="impact_remove">Elementi da rimuovere dall\'app e Essentials: %1$d. I progetti e i profili Tasker verranno conservati.</string>
+    <string name="impact_resend">Invia l\'elenco corrente a Essentials.</string>
+    <string name="impact_open">Chiedi a Essentials di aprire Tasker Island Integration.</string>
+    <string name="impact_line">Chiede di mostrare la linea. Attendi 10 secondi tra una richiesta e l\'altra.</string>
+    <string name="impact_view">Chiede di espandere la vista. Attendi 30 secondi tra una richiesta e l\'altra.</string>
+    <string name="review_check">Controlla la configurazione</string>
+    <string name="review_invalid">Non inviato. Controlla il tipo, l\'ID e i valori del campo.</string>
+    <string name="review_details">Dettagli</string>
+    <string name="review_offline_remove">Gli elementi verranno rimossi dall\'app. Essentials ottiene l\'elenco aggiornato quando si riconnette.</string>
+    <string name="review_offline">Gli elementi salvati raggiungeranno Essentials quando si riconnetterà. I comandi una tantum come Espandi non verranno eseguiti nuovamente.</string>
+    <string name="help_no_effect">Non è successo niente?</string>
+    <string name="help_open">Controlla l\'autorizzazione per aprire app dall\'Isola in Essentials.</string>
+    <string name="help_expand">Attendi 30 secondi e verifica l\'accesso alla visualizzazione personalizzata in Essentials.</string>
+    <string name="help_peek">Consenti a questo componente aggiuntivo di mostrare una linea e attiva \"Line peek\" in Essentials. Chiudere qualsiasi pannello dell\'isola aperto e attendere 10 secondi prima di riprovare.</string>
+    <string name="review_save">Salva nell\'app</string>
+    <string name="review_send">Invia comando</string>
+    <string name="warn_panel_only">La barra compatta e la linea sono spente. Utilizzare un comando per aprire la visualizzazione ampliata, se disponibile.</string>
+    <string name="warn_hidden">Accendere “Mostra barra compatta” per vederlo dalla fotocamera.</string>
+    <string name="after_send_choose_one">Dopo l\'invio è possibile mostrare la riga o aprire la visualizzazione espansa, non entrambe.</string>
+    <string name="warn_swipe">Questo evento non è più disponibile.</string>
+    <string name="warn_long_press">L\'azione di pressione prolungata impostata in Essentials ha la priorità.</string>
+    <string name="warn_tone">Essentials imposta il colore compatto del testo della barra.</string>
+    <string name="warn_brief_card_tap_replaces_page">Nelle versioni supportate di Essentials, la scheda esegue l\'azione di tocco invece di aprire la pagina.</string>
+    <string name="warn_brief_card_tap_unsupported">Questa versione di Essentials non supporta le azioni di tocco personalizzate sulle schede di panoramica.</string>
+    <string name="warn_emoji">Rimuovi l\'immagine per mostrare l\'emoji.</string>
+    <string name="review_test">Controllare prima di aggiungere</string>
+    <string name="review_json">Impossibile leggere la configurazione. Controllare il formato JSON.</string>
+    <string name="warn_priority">Cancellare la priorità per utilizzare la priorità normale.</string>
+    <string name="builder_shape_empty_preview">Titolo della carta</string>
+    <string name="brief_shape_unsupported">La tua versione di Essentials mostra solo carte larghe e utilizza il proprio layout.</string>
+    <string name="review_audio_unavailable">Per provare questo allegato, connettiti a una versione di Essentials che supporti gli allegati audio.</string>
+    <string name="export_preview_tasker_values">Tasker compila le variabili durante l\'esecuzione dell\'attività. Imposta le tue variabili prima dell\'azione aggiuntiva.</string>
+    <string name="brief_shape_pair_hint">Per combinare carte quadrate e larghe, assegna a ciascuna carta un ID diverso e scegline la forma qui. Una forma impostata per questo componente aggiuntivo in Essentials sovrascrive le scelte individuali.</string>
+    <string name="review_sample_value">Esempio</string>
+    <string name="review_sample_warning">Questa anteprima utilizza dati di esempio. Per vedere i valori reali, eseguire l\'attività in Tasker.</string>
+    <string name="review_send_literal">Invia comunque</string>
+    <string name="review_save_literal">Risparmia comunque</string>
+    <string name="review_send_literal_warning">Il test utilizza i nomi delle variabili così come scritti, non i valori di esempio.</string>
+    <string name="review_literal_unavailable">Tasker deve compilare campi diversi dal testo prima di poter eseguire questo test. Eseguire l\'attività in Tasker.</string>
+    <string name="review_command_not_run">Tasker compila le variabili durante l\'esecuzione dell\'attività. Questo comando non verrà eseguito nell\'anteprima.</string>
+    <string name="review_sent_short">Inviato a Essentials</string>
+    <string name="review_saved_offline">Salvato nell\'app. Non inviato.</string>
+    <string name="review_audio_skipped">Essentials non è stato possibile utilizzare questo allegato</string>
+    <string name="review_extensions_short">Le opzioni ritirate vengono omesse durante l\'esportazione per Essentials.</string>
+    <string name="review_follow_up_short">Anteprima o apertura: %1$s</string>
+    <string name="profile_offer_title">Salvare anche un profilo Tasker?</string>
+    <string name="profile_offer_description">Il modello è pronto. Il profilo include un\'attività e indica Tasker quando eseguirla.</string>
+    <string name="profile_offer_save">Salva il file del profilo</string>
+    <string name="profile_offer_skip">Non ora</string>
+    <string name="profile_intro">Scegli un profilo, salva il file, quindi importalo in Tasker.</string>
+    <string name="profile_battery">Livello della batteria in tempo reale</string>
+    <string name="profile_battery_desc">Aggiorna la barra compatta quando il livello della batteria cambia.</string>
+    <string name="profile_charging_desc">Appare quando si collega. Scompare quando si scollega.</string>
+    <string name="profile_help">Come faccio a importare un profilo?</string>
+    <string name="profile_import_step">Tieni la scheda Profili in Tasker e scegli Importa. Non importare dalla barra del progetto.</string>
+    <string name="profile_setup_step">Se hai salvato senza gettone, apri ciascuna Azione dell\'Isola in Tasker. Scegli Esporta → Salva in Tasker, quindi abilita il profilo.</string>
+    <string name="profile_open_tasker">Apri Tasker</string>
+    <string name="profile_private_warning">Il file privato contiene il tuo token di accesso. Non condividerlo. Eliminalo dopo aver importato il profilo.</string>
+    <string name="profile_save_private">Solo per me</string>
+    <string name="profile_save_shareable">Risparmia senza gettone</string>
+    <string name="profile_private_saved">File privato salvato. In Tasker, tieni premuto Profili e scegli Importa. Elimina il file dopo l\'importazione.</string>
+    <string name="profile_private_local_only">Scegli una cartella su questo dispositivo per un file con il tuo token.</string>
+    <string name="profile_saved">File salvato. In Tasker, tieni premuto Profili e scegli Importa.</string>
+    <string name="profile_save_failed">Impossibile salvare il file del profilo.</string>
+    <string name="image_size_title">Immagine troppo grande</string>
+    <string name="image_size_confirm">Questa immagine è troppo grande per Tasker. Salva il resto senza di esso oppure torna indietro e utilizza un\'immagine più piccola.</string>
+    <string name="image_size_save_without">Salva senza immagine</string>
+    <string name="image_size_omitted">L\'immagine è stata saltata perché troppo grande.</string>
+    <string name="tasker_size_title">Configurazione troppo grande</string>
+    <string name="tasker_size_reduce">Ci sono troppi dati da inviare a Tasker. Utilizza immagini più piccole o meno e riprova.</string>
+    <string name="line_preview_label">Anteprima della linea</string>
+    <string name="pill_text_colors_from_essentials">Essentials controlla il colore compatto del testo della barra.</string>
+    <string name="pill_icon_chip_hint">Per le icone che utilizzano l\'accento dell\'isola, la modalità chip pone l\'accento sullo sfondo e disegna l\'icona in nero. Disattiva \"Mostra come chip\" per questo componente aggiuntivo per utilizzare l\'accento sull\'icona.</string>
+    <string name="tone_follows_essentials">Questo segue il colore attuale dell\'Isola. Può cambiare con la musica.</string>
+    <string name="export_save_does_not_run">Salvando qui si configura l\'azione. Esegui l\'attività in Tasker per inviare l\'elemento.</string>
+    <string name="export_copy_does_not_send">La copia non invia nulla. Per provarlo subito, scegli Test.</string>
+    <string name="builder_line_tap_note">Toccare la linea apre la vista ampliata se è abilitata. Non esegue l\'azione del rubinetto della barra compatta.</string>
+    <string name="builder_document_failed">Impossibile utilizzare quel JSON o il file. Apri Importa JSON per riprovare.</string>
+    <string name="builder_document_saved">JSON file salvato.</string>
+    <string name="builder_library_failed">Impossibile aggiornare la libreria. Aprilo per riprovare.</string>
+    <string name="builder_feedback_topic_line">Riga di testo</string>
+    <string name="builder_feedback_topic_colors">Colori delle icone</string>
+    <string name="builder_feedback_topic_id">Identificativo dell\'elemento</string>
+    <string name="builder_feedback_topic_tasker">Tasker variabili</string>
+    <string name="builder_feedback_topic_export">Esporta</string>
+    <string name="builder_feedback_topic_brief">Scheda panoramica</string>
+    <string name="builder_feedback_topic_image">Immagini</string>
+    <string name="builder_inline_full_preview_hint">Espandi l\'anteprima per vedere la vista completa.</string>
+    <string name="builder_appearance_preview_note">Prova i controlli qui. L\'anteprima non invia nulla a Tasker o Essentials.</string>
+    <string name="builder_feedback_open">Vedi feedback</string>
+    <string name="main_navigation_tip">Nuovi gesti · Swipe lasciato ovunque sullo schermo per aprire l\'editor e passare attraverso i passaggi. Scorrere a destra per tornare indietro.</string>
+    <string name="appearance_reduce_motion">Ridurre il movimento</string>
+    <string name="appearance_reduce_motion_description">Mostra pagine e pannelli senza transizioni. Il feedback rimane visibile.</string>
+    <string name="preview_interaction_note">Tocca o tieni la barra o la linea compatta per vedere la sua azione. Non viene mandato nulla.</string>
+    <string name="preview_interaction_tap">Prova un tocco</string>
+    <string name="preview_interaction_hold">Prova una pressione prolungata</string>
+    <string name="preview_interaction_tapped">Tocco</string>
+    <string name="preview_interaction_held">Premere e tenere premuto</string>
+    <string name="preview_interaction_host_default">Essentials decide</string>
+    <string name="preview_interaction_variable">Tasker imposta l\'azione quando viene eseguita</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Capsula</string>
+    <string name="preview_interaction_short_note">Tocca o tieni premuto. Non viene inviato nulla.</string>
+    <string name="preview_controls_note">Prova i controlli qui. Non viene inviato nulla.</string>
+    <string name="preview_option_on">Accendi</string>
+    <string name="preview_option_off">Spegni</string>
+    <string name="preview_brief_tapped">Tocca una scheda panoramica</string>
+    <string name="preview_panel_tapped">Pannello toccato</string>
+    <string name="preview_attachment_hide">Nascondi il pannello audio</string>
+    <string name="preview_attachment_show">Mostra pannello audio</string>
+    <string name="preview_attachment_hidden">Pannello audio nascosto nell\'anteprima</string>
+    <string name="preview_attachment_shown">Pannello audio mostrato in anteprima</string>
+    <string name="preview_line_opens_view">Apre la vista espansa</string>
+    <string name="preview_line_no_view">Nessuna visualizzazione espansa da aprire</string>
+    <string name="preview_brief_opened">Panoramica pagina aperta</string>
+    <string name="unknown_tasker_variable">Variabile sconosciuta Tasker: %1$s</string>
+    <string name="invalid_tasker_query">Scegli cosa controllare in Tasker.</string>
+    <string name="app_language">Lingua dell’app</string>
+    <string name="language_no_results">Nessuna lingua corrispondente</string>
+    <string name="whats_new_language_body">Ricerca per nome o codice di lingua. L\'editore e Tasker gli editor utilizzano la selezione.</string>
+    <string name="whats_new_translation_body">Tieni premuto una riga per tradurlo o rivedere le etichette mancanti nelle Impostazioni. Puoi esportare le modifiche come XML. La fase di esportazione ora si concentra sulla tua configurazione.</string>
+    <string name="whats_new_hosts">App di automazione</string>
+    <string name="whats_new_hosts_body">Utilizzare lo stesso plug-in in Tasker, MacroDroid o Automate. Scegli un\'azione, un evento o una condizione dell\'Isola.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">Versione %1$s</string>
+    <string name="whats_new_preview">Barra compatta e linea a colpo d\'occhio</string>
+    <string name="whats_new_preview_body">L\'anteprima appuntata mostra la barra compatta più ampia e la linea insieme quando entrambi si adattano. Toccare o scorrere verso il basso per espandere. Accendi Capsule per vedere il look colorato.</string>
+    <string name="whats_new_test">Anteprima o prova sull\'isola</string>
+    <string name="whats_new_test_body">Prova le schede di panoramica, gli switch, i pulsanti e le pagine nell\'anteprima senza inviare nulla. Scegli Test per un test reale in Essentials.</string>
+    <string name="whats_new_feedback">Feedback in un unico posto</string>
+    <string name="whats_new_feedback_body">Il feedback mostra avvisi, motivi per cui un elemento potrebbe essere nascosto e l\'ultimo risultato del test.</string>
+    <string name="whats_new_navigation">Opzioni e navigazione più chiare</string>
+    <string name="whats_new_navigation_body">Scorri per modificare passaggi o schermate. Per ridurre le animazioni, apri Impostazioni → Aspetto → Riduci movimento.</string>
+    <string name="whats_new_images">Altri modi per aggiungere immagini</string>
+    <string name="whats_new_images_body">Scegli un\'immagine dai tuoi file, un collegamento immagine o una variabile Tasker. Le immagini collegate non vengono salvate nei download.</string>
+    <string name="whats_new_fixes">Un costruttore più stabile</string>
+    <string name="whats_new_fixes_body">Lo scorrimento non chiude più l\'anteprima per errore. Un test non mostra più due volte la barra compatta predefinita.</string>
+    <string name="whats_new_original">Originale Essentials</string>
+    <string name="whats_new_original_body">Il componente aggiuntivo utilizza le funzionalità supportate dall\'originale Essentials.</string>
+    <string name="whats_new_options">Opzioni supportate più chiare</string>
+    <string name="whats_new_options_body">Le nuove configurazioni omettono timer in pensione, azioni di scorrimento e varianti di app. Sono ancora disponibili barre compatte, schede panoramiche, accessori e interruttori.</string>
+    <string name="whats_new_profiles">Profili esistenti</string>
+    <string name="whats_new_profiles_body">I profili esistenti sono ancora aperti. L\'invio e l\'esportazione mantengono le impostazioni supportate e ignorano le opzioni ritirate.</string>
+    <string name="whats_new_compact">Nessuna lacuna nella barra compatta</string>
+    <string name="whats_new_compact_body">Il testo prende il posto di un\'icona mancante. Una barra compatta vuota non aggiunge più un punto all\'Isola.</string>
+    <string name="whats_new_fields">Forme più chiare</string>
+    <string name="whats_new_fields_body">I messaggi indicano i campi da correggere. I nomi delle azioni corrispondono nell\'editor e Tasker.</string>
+    <string name="whats_new_expiry">Carte salvate e Tasker variabili</string>
+    <string name="whats_new_expiry_body">La scadenza viene controllata nuovamente dopo un riavvio. Le nuove azioni si interrompono se una variabile di destinazione è vuota. È comunque possibile cancellare il testo visualizzato con un valore vuoto.</string>
+</resources>

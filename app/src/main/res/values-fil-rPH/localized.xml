@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - Ipakita</string>
+    <string name="profile_remove">%1$s - Alisin</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">I-save ang elemento</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">Mga update sa app</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">Ipakita ang nilalaman mula sa Tasker, MacroDroid o Automate sa Isla.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Kopyahin para sa Send Intent</string>
+    <string name="update_notification_title">Bersyon %1$s magagamit</string>
+    <string name="update_notification_text">Tingnan kung ano ang nagbago at makuha ang pag-update sa GitHub.</string>
+    <string name="essentials_original">Orihinal Essentials</string>
+    <string name="essentials_unknown_publisher">Hindi nakikilala Essentials lagda. Suriin kung saan nagmula ang app bago magbigay ng pag-access.</string>
+    <string name="essentials_not_found">I-install Essentials upang ipakita ang mga elemento sa Isla.</string>
+    <string name="essentials_extended_supported">Essentials kinokontrol ang oras ng pagpapakita at mag-swipe ng mga kilos.</string>
+    <string name="essentials_extended_unsupported">Hindi na sinusuportahan ng Essentials ang opsyong ito. Pumili ng iba.</string>
+    <string name="host_connected">Nakakonekta sa Essentials.</string>
+    <string name="host_disconnected">Naputol ang koneksyon sa Essentials.</string>
+    <string name="host_access_revoked">Nabawi ang pag-access: %1$s</string>
+    <string name="updates_heading">Naka-install na bersyon %1$s</string>
+    <string name="updates_description">Suriin ang GitHub para sa isang bagong matatag na bersyon tungkol sa isang beses sa isang araw.</string>
+    <string name="updates_notification_switch">Suriin araw-araw at abisuhan ako</string>
+    <string name="updates_allow_notifications">Payagan ang mga notification</string>
+    <string name="updates_enable_again">Ibalik ang mga tseke upang makakuha ng mga alerto sa pag-update.</string>
+    <string name="updates_check_failed">Hindi ko ma-check ang mga update. Subukan muli mamaya.</string>
+    <string name="updates_current">Napapanahon ka na.</string>
+    <string name="updates_checking">Checking…</string>
+    <string name="updates_check">Tingnan kung may update</string>
+    <string name="updates_settings_unavailable">Hindi mabuksan ang mga setting ng notification.</string>
+    <string name="updates_no_browser">Hindi mabuksan ang pahina ng paglabas.</string>
+    <string name="updates_download">Tingnan ang bersyon %1$s sa GitHub</string>
+    <string name="plugin_event_support">Ang napiling kaganapan sa Island ay nagsisimula sa iyong gawain. Ang mga available na kaganapan ay depende sa Essentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials hindi na nagpapadala ng kaganapang ito.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">Isla</string>
+    <string name="main_tab_settings">Mga setting</string>
+    <string name="main_essentials_connected">Nakakonekta sa Essentials</string>
+    <string name="main_connect_essentials">Kumonekta sa Essentials</string>
+    <string name="main_saved_items_empty">Magpadala ng isang elemento mula sa editor o Tasker upang makita ito dito.</string>
+    <string name="main_remove">Alisin</string>
+    <string name="main_remove_all_items">Alisin ang lahat ng mga elemento</string>
+    <string name="main_appearance">Hitsura</string>
+    <string name="main_appearance_summary">Tema at mga kulay</string>
+    <string name="main_host">Koneksyon sa Essentials</string>
+    <string name="main_host_summary">Katayuan ng koneksyon at mga pahintulot</string>
+    <string name="main_api">Pag-access at pagsasama</string>
+    <string name="main_api_summary">Sino ang maaaring magbukas ng app at magpadala ng mga utos</string>
+    <string name="main_diagnostics">Mga Diagnostiko</string>
+    <string name="main_diagnostics_summary">Magpadala ng isang pagsubok o suriin ang mga kamakailang kaganapan</string>
+    <string name="main_updates">Mga Update</string>
+    <string name="main_updates_summary">Bersyon at mga abiso</string>
+    <string name="main_about">Tungkol sa app na ito</string>
+    <string name="main_about_summary">Mga lisensya at pinagmulan</string>
+    <string name="main_back_to_settings">Bumalik sa mga setting</string>
+    <string name="palette_custom_contrast">Inaayos ng app ang napiling kulay upang panatilihing nababasa ang teksto.</string>
+    <string name="appearance_palette">Scheme ng kulay</string>
+    <string name="main_app_theme">Tema ng app</string>
+    <string name="main_api_token">API token</string>
+    <string name="main_api_token_description">Ang plugin ay nagdaragdag ng token para sa iyo. Sa Send Intent, i-paste ito sa iyong sarili. Kung binago mo ang token, i-save muli ang iyong mga aksyon.</string>
+    <string name="main_generate_token">Bumuo ng bagong token</string>
+    <string name="main_allow_unauthenticated">Payagan ang mga utos na walang token</string>
+    <string name="main_unauthenticated_warning">Ang anumang app ay maaaring magpadala ng mga utos at basahin ang data ng kaganapan. Ang iba pang mga app ay maaaring magpadala ng mga pekeng TAPPED kaganapan kahit na sa pagpipiliang ito.</string>
+    <string name="main_allow_open_app">Hayaang buksan ng Island ang app na ito</string>
+    <string name="main_open_app_note">Kapag naka-off ito, ang kilos ay nagpapadala ng isang kaganapan sa Tasker nang hindi binubuksan ang app.</string>
+    <string name="main_manual_json_test">Subukan sa JSON</string>
+    <string name="main_paste_configuration">I-paste JSON</string>
+    <string name="main_configuration_error">Error sa configuration: %1$s</string>
+    <string name="main_event_log">Mga kamakailang kaganapan</string>
+    <string name="main_no_events">Wala pang events.</string>
+    <string name="main_gpl_notice">Walang warranty. Maaari mong muling ipamahagi at baguhin ang programang ito sa ilalim ng GPLv3.</string>
+    <string name="main_no_active_connection">Hindi konektado sa Essentials.</string>
+    <string name="main_connected_schema">Konektado sa Essentials · SDK %1$s</string>
+    <string name="main_host_supports_attachments">Available ang mga attachment ng audio.</string>
+    <string name="main_host_no_attachments">Ang mga attachment ng audio ay hindi magagamit sa bersyon na ito ng Essentials.</string>
+    <string name="main_revoke_access">Bawiin ang pag-access</string>
+    <string name="main_revoke_title">Idiskonekta sa Essentials?</string>
+    <string name="main_revoke_body">Tinatanggal nito ang mga elemento ng add-on mula sa Isla. Upang ibalik ang mga ito, paganahin ang add-on sa Essentials at payagan ang pag-access muli.</string>
+    <string name="warn_track_title_limit">Essentials Sinusuri ang unang 120 character ng pamagat.</string>
+    <string name="warn_cell_text_limit">Ang bawat compact bar field ay umaangkop hanggang sa 32 character.</string>
+    <string name="warn_switch_title_limit">Ang mga pangalan ng switch ay maaaring magpakita ng hanggang sa 48 mga character.</string>
+    <string name="preview_approximate">Tinatayang preview</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d na-save na elemento</item>
+        <item quantity="other">%1$d naka-save na mga elemento</item>
+    </plurals>
+    <string name="invalid_tasker_token">Buksan muli ang pagkilos na ito sa iyong automation app at i-save ito muli.</string>
+    <string name="invalid_configuration">Suriin ang mga setting ng pagkilos at i-save muli.</string>
+    <string name="send_invalid_json">Tinanggihan ang command. Suriin ang JSON format.</string>
+    <string name="send_rejected">Utos tinanggihan: %1$s</string>
+    <string name="query_fork">Nagretirong query</string>
+    <string name="plugin_forkstate">Retiradong estado</string>
+    <string name="variable_kind_description">Uri ng elemento ng isla: item, brief, attach or option</string>
+    <string name="variable_key_description">Elemento ID</string>
+    <string name="variable_gesture_description">Pagkilos o kilos na nag-trigger ng kaganapan</string>
+    <string name="variable_id_description">Pindutan o switch ID</string>
+    <string name="variable_value_description">Halaga ng pindutan, isinumite na teksto, numero ng pahina o switch state</string>
+    <string name="variable_data_description">Dagdag na data mula sa elemento</string>
+    <string name="variable_installed_description">Kung Essentials ay naka-install</string>
+    <string name="variable_connected_description">Kung ang app ay konektado sa Essentials</string>
+    <string name="variable_version_description">Bersyon ng Essentials</string>
+    <string name="variable_fork_description">Ang retiradong query na ito ay palaging nagbabalik false.</string>
+    <string name="variable_active_description">Kung ang elemento ay na-save at hindi pa nag-expire</string>
+    <string name="variable_items_description">Mga ID ng mga naka-save na elemento na hindi nag-expire</string>
+    <string name="inline_provider_card_preview_sdk">Pasilip ng custom na card</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Tingnan ang mga kilos at mga kaganapan</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">Kapag tinanggal ang switch</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Kopyahin para sa Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Kinopya. I-paste ito sa Extra field sa Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON kinopya.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">I-export at subukan alisin ang retiradong timer at mag-swipe callbacks. Ang iba pang mga setting ay mananatili sa draft.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">Preview (Humigi ng 300)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">Palitan ang uri?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">Mawawala ang mga hindi nai-save na pagbabago.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">Pagbabago</string>
+    <string name="inline_cancel_369629f8" formatted="false">Kanselahin</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">Hindi -Wasto JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">I-clear ang form?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Mawawalan ka ng mga halaga na iyong ipinasok.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">Malinaw</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Mga retiradong opsyon</string>
+    <string name="inline_view_preview_29c42fe5">Kapag pinalawak</string>
+    <string name="inline_warnings_1_s_ccf2942d">Mga Babala (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker nagbibigay ng mga halagang ito</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Isinasara ng pagkilos na ito ang pahina sa sandaling magbukas ito.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">Walang epekto</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">Suriin ang order ng pagkilos</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Magdagdag ng 1 hanggang 23 wastong elemento.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Iwanan ang ID na blangko upang gamitin ang “default”.</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Kung walang ID, pinapalitan ng bagong elemento ang isa ng ID “default”.</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Ipasok ang pag-unlad mula 0 hanggang 100.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Magpasok ng tagal mula 0 hanggang 86400 segundo.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Paganahin ang pinalawak na view upang magtakda ng isang timer.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">Itakda ang taas sa pagitan ng %1$s at %2$s dp.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">Itakda ang taas ng pahina sa pagitan ng 80 at 640 dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">Gumamit ng isa o dalawang selula na may iba\'t ibang mga ID. Kung hindi man ang compact bar ay gumagamit ng karaniwang layout nito.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">Nagsasara ang pahina bago mo magamit ang mga pindutan. Piliin ang Ipakita ang pahina upang panatilihing bukas ito.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">Paganahin ang pinalawak na view upang buksan ang panel.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">Tanging ang mga setting na iyong ipinasok ay magbabago.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: hindi wastong kulay “%2$s”.</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Magdagdag ng 1 hanggang 8 pahina na may nilalaman.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Bawasan ang laki ng imahe. Ang limitasyon ng mensahe ay tungkol sa 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Isinasara ng pag-swipe ang view ngunit pinapanatili ang elemento na naka-save.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Ang pagbubukas ng app ay naka-off sa Mga Setting. Ang kilos ay magpapaalam Tasker sa halip.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">Mag-file ng masyadong malaki</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">Hindi kasama sa kinopyang data ang iyong token. Piliin ang I-import upang ilapat ang mga na-pasteng pagbabago.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">I-paste</string>
+    <string name="inline_copy_9aafa61c" formatted="false">Kopyahin</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">Buksan ang file</string>
+    <string name="inline_save_file_14bfef85" formatted="false">I-save ang file</string>
+    <string name="inline_import_580ed47d" formatted="false">Mag-import</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Ang mga proyekto ay naka-save sa device na ito nang walang token. Ang pag-save ng isang proyekto ay walang ipinapadala sa isla.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">Pangalan ng proyekto</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">I-save bilang bago</string>
+    <string name="inline_update_42940a34" formatted="false">Update</string>
+    <string name="inline_search_a52581e4" formatted="false">Maghanap</string>
+    <string name="inline_all_b05db1a9" formatted="false">Lahat</string>
+    <string name="inline_rename_3b70a9be" formatted="false">Palitan ang pangalan</string>
+    <string name="inline_duplicate_ae837577" formatted="false">Duplicate</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">Kumpirmahin ang pagtanggal</string>
+    <string name="inline_delete_df25eeee" formatted="false">I-delete</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">Nai-save na mga elemento ng Island</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">Custom na pagkilos:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">Huwag Pansinin</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">Itago ang mga opsyon sa pagkilos</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Lahat ng mga aksyon at kaayusan</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Magbigay ng 1 hanggang 23 elemento sa mga entry.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">Ang isang grupo ay nakakatipid ng mga elemento lamang. Magpadala ng mga utos, tulad ng pagbubukas ng isang panel, nang hiwalay.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">Hindi kilalang aksyon: %1$s</string>
+    <string name="manage_token">Ipakita o baguhin ang token</string>
+    <string name="token_value">Token</string>
+    <string name="save_token">I-save ang token</string>
+    <string name="change_token">Baguhin ang token?</string>
+    <string name="token_warning">Ang mga naka-save na Tasker pagkilos at profile ay titigil sa pagtatrabaho hanggang sa mai-save mo muli ang mga ito. I-update din ang token sa Send Intent.</string>
+    <string name="licenses">Mga Lisensya</string>
+    <string name="signature_detail">Pagpirma ng fingerprint ng sertipiko\n%1$s</string>
+    <string name="portable_explanation">Ang mga retiradong pagpipilian na ito ay hindi magagamit sa mga bagong Essentials pagsasaayos.</string>
+    <string name="no_matches">Walang mga elemento ng pagtutugma</string>
+    <string name="unsupported_target">Pumili ng isa pang uri. Ang utos na ito ay hindi maaaring gamitin sa %1$s.</string>
+    <string name="variable_delivery_description">Code ng katayuan ng command</string>
+    <string name="variable_feedback_description">Resulta ng utos at nilaktawan ang mga pagbabago</string>
+    <string name="delivery_sent">Ipinadala sa Essentials. Suriin ang Island para sa resulta.</string>
+    <string name="delivery_offline">Hindi ipinadala. Kumonekta muna sa Essentials.</string>
+    <string name="delivery_pending">Naghihintay na magpadala.</string>
+    <string name="delivery_cancelled">Hindi ipinadala. Ang koneksyon o elemento ay nagbago. Subukan mo ulit.</string>
+    <string name="delivery_failed">Hindi kompirmahin ang delivery. Suriin ang koneksyon sa Essentials.</string>
+    <string name="delivery_blocked">Payagan ang app na magbukas sa mga setting ng pagsasama.</string>
+    <string name="delivery_wrong_type">Gumagana lamang ang utos na ito sa mga compact bar.</string>
+    <string name="delivery_brief_inactive">Buksan ang pangkalahatang-ideya card na ito at subukang muli.</string>
+    <string name="delivery_missing">Hindi natagpuan ang compact bar. Suriin muna ang ID o i-save muna ang compact bar.</string>
+    <string name="delivery_no_line">Upang ipakita ang linya, paganahin ang \"Payagan ang linya\" sa Mga Pagpipilian.</string>
+    <string name="delivery_no_view">Paganahin ang pinalawak na view at magdagdag ng nilalaman sa compact bar.</string>
+    <string name="delivery_saved">Nai-save sa app.</string>
+    <string name="delivery_no_match">Walang matching element para tanggalin.</string>
+    <string name="delivery_removed">Inalis mula sa app · %1$d.</string>
+    <string name="delivery_resync">Ang listahan ay mag-a-update kapag kumonekta ka muli.</string>
+    <string name="delivery_follow_up">Susunod na kahilingan</string>
+    <string name="delivery_no_audio">Lumaktaw ang audio panel. Suriin kung sinusuportahan ng Essentials ang mga attachment ng audio.</string>
+    <string name="delivery_no_extensions">Ang mga retiradong timer o mga pagkilos ng pag-swipe ay nilaktawan. Ang iba pang mga setting ay pinananatiling.</string>
+    <string name="connection_approval">Sa Essentials, buksan ang Island → Island apps, i-on Tasker Island Integration at payagan ang pag-access.</string>
+    <string name="connection_verify">Hindi ma-verify ang pag-access. Tingnan kung saan Essentials nanggaling. Kung pinagkakatiwalaan mo ito, payagan muli ang pag-access sa ilalim ng mga app ng Island.</string>
+    <string name="connection_disconnected">Nabigyan ng access. Upang muling kumonekta, suriin na ang Island at ang add-on na ito ay nasa Essentials.</string>
+    <string name="essentials_github">Essentials sa GitHub</string>
+    <string name="settings_brief">Mga setting ng Pangkalahatang-ideya</string>
+    <string name="settings_attach">Mga setting ng attachment</string>
+    <string name="settings_island">Mga setting ng isla</string>
+    <string name="settings_failed">Hindi mabuksan ang mga setting. Buksan Essentials at piliin ang Island.</string>
+    <string name="help_brief">Sa Essentials, bukas na Isla → Pangkalahatang-ideya → Mga Seksyon at suriin na pinagana ang add-on.</string>
+    <string name="help_option">Buksan ang add-on sa Island apps upang mahanap ang switch.</string>
+    <string name="help_attach">Palawakin ang player at payagan ang mga attachment ng audio sa mga setting ng Island.</string>
+    <string name="help_track">I-play ang napiling track at palawakin ang player.</string>
+    <string name="help_pill">Sa mga app ng Island, tiyaking nakikita ang add-on na ito.</string>
+    <string name="help_missing">Hindi ko makita ang elemento?</string>
+    <string name="help_hidden">I-on ang “Ipakita ang compact bar” sa editor at ipadala ito muli.</string>
+    <string name="help_page">Paganahin ang pahina ng card sa Mga Pagpipilian upang magamit ang mga pindutan.</string>
+    <string name="help_unsupported">Hindi magagamit ang mga attachment ng audio. Suriin para sa isang Essentials update.</string>
+    <string name="help_view">Kung ang panel ay walang laman, suriin kung pinapayagan ng Essentials ang mga pasadyang pananaw para sa add-on na ito.</string>
+    <string name="impact_batch">I-save ang grupo. Ang mga elemento na may parehong uri at ID ay maa-update.</string>
+    <string name="impact_new">Magdaragdag ka ng isang elemento.</string>
+    <string name="impact_merge">Tanging ang mga patlang na iyong pinupunan ay magbabago.</string>
+    <string name="impact_replace">Papalitan mo ang naka-save na elemento ng ID na ito.</string>
+    <string name="impact_lost">Upang magkaroon ng kuwarto, tatanggalin ng app</string>
+    <string name="impact_expand">Pagkatapos ipadala, ang app ay humiling ng pagpapalawak.</string>
+    <string name="impact_peek">Pagkatapos ipadala, hihilingin ng app ang linya.</string>
+    <string name="impact_expiry">Ang elemento ay mawawala pagkatapos ng %1$s s.</string>
+    <string name="impact_remove">Mga elemento upang alisin mula sa app at Essentials: %1$d. Ang mga proyekto at Tasker profile ay itatago.</string>
+    <string name="impact_resend">Ipadala ang kasalukuyang listahan sa Essentials.</string>
+    <string name="impact_open">Hilingin Essentials na buksan Tasker Island Integration.</string>
+    <string name="impact_line">Nagtatanong upang ipakita ang linya. Maghintay ng 10 segundo sa pagitan ng mga kahilingan.</string>
+    <string name="impact_view">Hinihiling na palawakin ang pananaw. Maghintay ng 30 segundo sa pagitan ng mga kahilingan.</string>
+    <string name="review_check">Suriin ang configuration</string>
+    <string name="review_invalid">Hindi ipinadala. Suriin ang mga halaga ng uri, ID at field.</string>
+    <string name="review_details">Mga Detalye</string>
+    <string name="review_offline_remove">Ang mga elemento ay aalisin mula sa app. Essentials ay makakakuha ng na-update na listahan kapag ito reconnects.</string>
+    <string name="review_offline">Ang mga naka-save na elemento ay aabot sa Essentials kapag ito ay muling kumonekta. Ang isang beses na utos tulad ng Expand ay hindi na tatakbo muli.</string>
+    <string name="help_no_effect">Walang nangyari?</string>
+    <string name="help_open">Suriin ang pahintulot na magbukas ng mga app mula sa Island sa Essentials.</string>
+    <string name="help_expand">Maghintay ng 30 segundo at suriin ang custom na pag-access sa view sa Essentials.</string>
+    <string name="help_peek">Payagan ang add-on na ito upang ipakita ang isang linya at i-on ang \"Line peek\" sa Essentials. Isara ang anumang bukas na panel ng Island at maghintay ng 10 segundo bago muling subukan.</string>
+    <string name="review_save">I-save sa app</string>
+    <string name="review_send">Magpadala ng utos</string>
+    <string name="warn_panel_only">Ang compact bar at linya ay naka-off. Gumamit ng utos upang buksan ang pinalawak na view kung magagamit.</string>
+    <string name="warn_hidden">I-on ang “Palabasin ang compact bar” upang makita ito sa pamamagitan ng camera.</string>
+    <string name="after_send_choose_one">Pagkatapos ng pagpapadala, maaari mong ipakita ang linya o buksan ang pinalawak na view, hindi pareho.</string>
+    <string name="warn_swipe">Hindi na available ang event na ito.</string>
+    <string name="warn_long_press">Ang isang mahabang pagkilos ng press na itinakda sa Essentials ay tumatagal ng priyoridad.</string>
+    <string name="warn_tone">Essentials nagtatakda ng compact bar text na kulay.</string>
+    <string name="warn_brief_card_tap_replaces_page">Sa mga suportadong bersyon ng Essentials, pinapatakbo ng card ang pagkilos ng pag-tap nito sa halip na buksan ang pahina.</string>
+    <string name="warn_brief_card_tap_unsupported">Ang bersyon na ito ng Essentials ay hindi sumusuporta sa mga pasadyang pagkilos ng pag-tap sa mga pangkalahatang-ideya ng card.</string>
+    <string name="warn_emoji">Alisin ang larawan upang ipakita ang emoji.</string>
+    <string name="review_test">Suriin bago magdagdag</string>
+    <string name="review_json">Hindi mabasa ang configuration. Suriin ang JSON format.</string>
+    <string name="warn_priority">I-clear ang priority override upang gamitin ang regular na priyoridad.</string>
+    <string name="builder_shape_empty_preview">Pamagat ng card</string>
+    <string name="brief_shape_unsupported">Ang iyong bersyon ng Essentials ay nagpapakita lamang ng malawak na mga card at gumagamit ng sarili nitong layout.</string>
+    <string name="review_audio_unavailable">Upang subukan ang attachment na ito, kumonekta sa isang bersyon ng Essentials na sumusuporta sa mga attachment ng audio.</string>
+    <string name="export_preview_tasker_values">Tasker ay pumupuno sa mga variable kapag tumatakbo ang gawain. Itakda ang iyong sariling mga variable bago ang pagkilos ng add-on.</string>
+    <string name="brief_shape_pair_hint">Upang ihalo ang parisukat at malawak na mga card, bigyan ang bawat card ng ibang ID at piliin ang hugis nito dito. Ang isang hugis na itinakda para sa add-on na ito sa Essentials ay nag-override ng mga indibidwal na pagpipilian.</string>
+    <string name="review_sample_value">Halimbawa</string>
+    <string name="review_sample_warning">Gumagamit ang preview na ito ng sample na data. Upang makita ang mga tunay na halaga, patakbuhin ang gawain sa Tasker.</string>
+    <string name="review_send_literal">Magpadala pa rin</string>
+    <string name="review_save_literal">I-save pa rin</string>
+    <string name="review_send_literal_warning">Ang pagsubok ay gumagamit ng mga variable na pangalan bilang nakasulat, hindi ang mga halimbawang halaga.</string>
+    <string name="review_literal_unavailable">Tasker kailangang punan ang mga patlang maliban sa teksto bago ang pagsubok na ito ay maaaring tumakbo. Patakbuhin ang gawain sa Tasker.</string>
+    <string name="review_command_not_run">Tasker ay pumupuno sa mga variable kapag tumatakbo ang gawain. Ang utos na ito ay hindi tatakbo sa preview.</string>
+    <string name="review_sent_short">Ipinadala sa Essentials</string>
+    <string name="review_saved_offline">Nai-save sa app. Hindi ipinadala.</string>
+    <string name="review_audio_skipped">Essentials ay hindi maaaring gamitin ang attachment na ito</string>
+    <string name="review_extensions_short">Ang mga retiradong pagpipilian ay tinanggal kapag nag-export para sa Essentials.</string>
+    <string name="review_follow_up_short">Preview o pagbubukas: %1$s</string>
+    <string name="profile_offer_title">I-save din ang isang Tasker profile?</string>
+    <string name="profile_offer_description">Handa na ang template. Kasama sa profile ang isang gawain at nagsasabi Tasker kung kailan ito tatakbo.</string>
+    <string name="profile_offer_save">I-save ang profile file</string>
+    <string name="profile_offer_skip">Hindi ngayon</string>
+    <string name="profile_intro">Pumili ng isang profile, i-save ang file, pagkatapos ay i-import ito sa Tasker.</string>
+    <string name="profile_battery">Antas ng live na baterya</string>
+    <string name="profile_battery_desc">Ina-update ang compact bar kapag nagbabago ang antas ng baterya.</string>
+    <string name="profile_charging_desc">Lumilitaw kapag nag-plug in ka. Nawawala kapag nag-unplug ka.</string>
+    <string name="profile_help">Paano ako mag-import ng isang profile?</string>
+    <string name="profile_import_step">Hawakan ang tab na Mga Profile sa Tasker at piliin ang I-import. Huwag mag-import mula sa Project Bar.</string>
+    <string name="profile_setup_step">Kung naka-save ka nang walang token, buksan ang bawat Island Action sa Tasker. Piliin ang I-export → I-save sa Tasker, pagkatapos ay paganahin ang profile.</string>
+    <string name="profile_open_tasker">Buksan Tasker</string>
+    <string name="profile_private_warning">Ang pribadong file ay naglalaman ng iyong access token. Huwag ibahagi ito. Tanggalin ito pagkatapos i-import ang profile.</string>
+    <string name="profile_save_private">Para lang sa akin</string>
+    <string name="profile_save_shareable">I-save nang walang token</string>
+    <string name="profile_private_saved">Nai-save ang pribadong file. Sa Tasker, humawak ng mga profile at piliin ang Pag-import. Tanggalin ang file pagkatapos mag-import.</string>
+    <string name="profile_private_local_only">Pumili ng isang folder sa device na ito para sa isang file gamit ang iyong token.</string>
+    <string name="profile_saved">Nai-save ang file. Sa Tasker, humawak ng mga profile at piliin ang Pag-import.</string>
+    <string name="profile_save_failed">Hindi mai-save ang file ng profile.</string>
+    <string name="image_size_title">Masyadong malaki ang imahe</string>
+    <string name="image_size_confirm">Ang imaheng ito ay masyadong malaki para sa Tasker. I-save ang natitira nang wala ito, o bumalik at gumamit ng isang mas maliit na imahe.</string>
+    <string name="image_size_save_without">I-save nang walang imahe</string>
+    <string name="image_size_omitted">Lumaktaw ang imahe dahil masyadong malaki.</string>
+    <string name="tasker_size_title">Configuration masyadong malaki</string>
+    <string name="tasker_size_reduce">Mayroong masyadong maraming data upang ipadala sa Tasker. Gumamit ng mas maliit o mas kaunting mga imahe at subukang muli.</string>
+    <string name="line_preview_label">Pasilip ng linya</string>
+    <string name="pill_text_colors_from_essentials">Essentials kumokontrol sa compact bar text na kulay.</string>
+    <string name="pill_icon_chip_hint">Para sa mga icon na gumagamit ng Island accent, inilalagay ng chip mode ang accent sa background at iginuhit ang icon na itim. I-off ang “Ipakita bilang isang chip” para sa add-on na ito upang gamitin ang accent sa icon.</string>
+    <string name="tone_follows_essentials">Ito ay sumusunod sa kasalukuyang kulay ng isla. Maaari itong magbago sa musika.</string>
+    <string name="export_save_does_not_run">Ang pag-save dito ay nag-configure ng pagkilos. Patakbuhin ang gawain sa Tasker upang ipadala ang elemento.</string>
+    <string name="export_copy_does_not_send">Ang pagkopya ay hindi nagpapadala ng anumang bagay. Upang subukan ito ngayon, piliin ang Pagsubok.</string>
+    <string name="builder_line_tap_note">Ang pag-tap sa linya ay nagbubukas ng pinalawak na tanawin kung ito ay pinagana. Hindi nito pinapatakbo ang pagkilos ng pag-tap ng compact bar.</string>
+    <string name="builder_document_failed">Hindi ko magamit iyon JSON o file. Buksan ang Import JSON upang subukang muli.</string>
+    <string name="builder_document_saved">JSON Nai-save ang file.</string>
+    <string name="builder_library_failed">Hindi ko ma-update ang library. Buksan ito upang subukang muli.</string>
+    <string name="builder_feedback_topic_line">Linya ng teksto</string>
+    <string name="builder_feedback_topic_colors">Mga kulay ng icon</string>
+    <string name="builder_feedback_topic_gestures">Mga Kilos</string>
+    <string name="builder_feedback_topic_id">Elemento ID</string>
+    <string name="builder_feedback_topic_tasker">Tasker Mga variable</string>
+    <string name="builder_feedback_topic_export">I-export</string>
+    <string name="builder_feedback_topic_brief">Pangkalahatang-ideya ng card</string>
+    <string name="builder_feedback_topic_image">Mga Larawan</string>
+    <string name="builder_inline_full_preview_hint">Palawakin ang preview upang makita ang buong view.</string>
+    <string name="builder_appearance_preview_note">Subukan ang mga kontrol dito. Ang preview ay hindi nagpapadala ng anuman sa Tasker o Essentials.</string>
+    <string name="builder_feedback_open">Tingnan ang feedback</string>
+    <string name="main_navigation_tip">Bagong kilos · Mag-swipe kaliwa kahit saan sa screen upang buksan ang editor at ilipat sa pamamagitan ng mga hakbang. Mag-swipe pakanan upang bumalik.</string>
+    <string name="appearance_reduce_motion">Bawasan ang paggalaw</string>
+    <string name="appearance_reduce_motion_description">Ipakita ang mga pahina at panel na walang mga transition. Ang feedback ay mananatiling nakikita.</string>
+    <string name="preview_interaction_note">I-tap o hawakan ang compact bar o linya upang makita ang pagkilos nito. Walang ipinadala.</string>
+    <string name="preview_interaction_tap">Subukan ang isang tap</string>
+    <string name="preview_interaction_hold">Subukan ang isang mahabang pindutin</string>
+    <string name="preview_interaction_tapped">I-tap</string>
+    <string name="preview_interaction_held">Pindutin at hawakan</string>
+    <string name="preview_interaction_host_default">Essentials nagpasiya</string>
+    <string name="preview_interaction_variable">Tasker nagtatakda ng pagkilos kapag ito ay tumatakbo</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Kapsula</string>
+    <string name="preview_interaction_short_note">Tapikin o hawakan. Walang ipinadala.</string>
+    <string name="preview_controls_note">Subukan ang mga kontrol dito. Walang ipinadala.</string>
+    <string name="preview_option_on">Lumipat sa</string>
+    <string name="preview_option_off">Lumipat</string>
+    <string name="preview_brief_tapped">Mag-tap sa isang pangkalahatang-ideya card</string>
+    <string name="preview_panel_tapped">Panel na-tap</string>
+    <string name="preview_attachment_hide">Itago ang audio panel</string>
+    <string name="preview_attachment_show">Ipakita ang audio panel</string>
+    <string name="preview_attachment_hidden">Audio panel na nakatago sa preview</string>
+    <string name="preview_attachment_shown">Audio panel na ipinapakita sa preview</string>
+    <string name="preview_line_opens_view">Binubuksan ang pinalawak na view</string>
+    <string name="preview_line_no_view">Walang pinalawak na view upang buksan</string>
+    <string name="preview_brief_opened">Binuksan ang pahina ng Pangkalahatang-ideya</string>
+    <string name="unknown_tasker_variable">Hindi kilalang Tasker variable: %1$s</string>
+    <string name="invalid_tasker_query">Piliin kung ano ang susuriin Tasker.</string>
+    <string name="app_language">Wika ng app</string>
+    <string name="language_no_results">Walang katugmang mga wika</string>
+    <string name="whats_new_language_body">Maghanap sa pamamagitan ng pangalan o code ng wika. Ginagamit ng editor at Tasker editor ang iyong pagpili.</string>
+    <string name="whats_new_translation_body">Hawakan ang isang hilera upang isalin ito o suriin ang mga nawawalang label sa Mga Setting. Maaari mong i-export ang iyong mga pagbabago bilang XML. Ang hakbang sa pag-export ngayon ay nakatuon sa iyong pagsasaayos.</string>
+    <string name="whats_new_hosts">Mga app ng automation</string>
+    <string name="whats_new_hosts_body">Gamitin ang parehong plug-in sa Tasker, MacroDroid o Automate. Pumili ng isang pagkilos, kaganapan o kondisyon ng Island.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">Bersyon %1$s</string>
+    <string name="whats_new_preview">Compact bar at linya sa isang sulyap</string>
+    <string name="whats_new_preview_body">Ipinapakita ng naka-pin na preview ang mas malawak na compact bar at ang linya nang magkasama kapag parehong magkasya. Mag-tap o mag-swipe pababa upang palawakin. Lumipat sa Capsule upang makita ang kulay na hitsura.</string>
+    <string name="whats_new_test">I-preview o subukan sa isla</string>
+    <string name="whats_new_test_body">Subukan ang mga pangkalahatang-ideya ng mga card, switch, button at pahina sa preview nang hindi nagpapadala ng anuman. Pumili ng Pagsubok para sa isang tunay na pagsubok sa Essentials.</string>
+    <string name="whats_new_feedback">Feedback sa isang lugar</string>
+    <string name="whats_new_feedback_body">Ang feedback ay nagpapakita ng mga babala, ang mga dahilan na maaaring itago ang isang elemento at ang pinakabagong resulta ng pagsubok.</string>
+    <string name="whats_new_navigation">Mas malinaw na mga pagpipilian at pag-navigate</string>
+    <string name="whats_new_navigation_body">Mag-swipe upang baguhin ang mga hakbang o screen. Upang mabawasan ang mga animation, buksan ang Mga Setting → Hitsura → Bawasan ang paggalaw.</string>
+    <string name="whats_new_images">Higit pang mga paraan upang magdagdag ng mga larawan</string>
+    <string name="whats_new_images_body">Pumili ng isang imahe mula sa iyong mga file, isang link ng imahe, o isang Tasker variable. Ang mga naka-link na larawan ay hindi nai-save sa Mga Pag-download.</string>
+    <string name="whats_new_fixes">Isang tagabuo ngsteadier</string>
+    <string name="whats_new_fixes_body">Ang pag-scroll ay hindi na nagsasara ng preview nang hindi sinasadya. Ang isang pagsubok ay hindi na nagpapakita ng default na compact bar nang dalawang beses.</string>
+    <string name="whats_new_original">Orihinal Essentials</string>
+    <string name="whats_new_original_body">Ang add-on ay gumagamit ng mga tampok na sinusuportahan ng orihinal na Essentials.</string>
+    <string name="whats_new_options">Mas malinaw na mga suportadong pagpipilian</string>
+    <string name="whats_new_options_body">Ang mga bagong pagsasaayos ay nag-aalis ng mga retiradong timer, mga pagkilos ng pag-swipe at mga variant ng app. Available pa rin ang mga compact bar, overview card, attachment at switch.</string>
+    <string name="whats_new_profiles">Umiiral na mga profile</string>
+    <string name="whats_new_profiles_body">Bukas pa rin ang mga umiiral na profile. Ang pagpapadala at pag-export ay nagpapanatili ng mga suportadong setting at laktawan ang mga retiradong opsyon.</string>
+    <string name="whats_new_compact">Walang mga puwang sa compact bar</string>
+    <string name="whats_new_compact_body">Ang teksto ay tumatagal ng lugar ng isang nawawalang icon. Ang isang walang laman na compact bar ay hindi na nagdaragdag ng isang tuldok sa Isla.</string>
+    <string name="whats_new_fields">Mas malinaw na mga form</string>
+    <string name="whats_new_fields_body">Ang mga mensahe ay tumutukoy sa mga patlang upang ayusin. Ang mga pangalan ng pagkilos ay tumutugma sa editor at Tasker.</string>
+    <string name="whats_new_expiry">Nai-save na mga card at Tasker variable</string>
+    <string name="whats_new_expiry_body">Ang pag-expire ay nasuri muli pagkatapos ng isang pag-restart. Huminto ang mga bagong pagkilos kung blangko ang isang variable ng target. Maaari mo pa ring i-clear ang display text na may walang laman na halaga.</string>
+</resources>

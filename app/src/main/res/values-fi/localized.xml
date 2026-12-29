@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - Näytä</string>
+    <string name="profile_remove">%1$s - Poista</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">Tallenna elementti</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">Sovelluspäivitykset</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">Näytä saaren sisältö Tasker, MacroDroid tai Automate.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Kopio Send Intent</string>
+    <string name="update_notification_title">Versio %1$s Saatavilla</string>
+    <string name="update_notification_text">Katso, mikä muuttui ja saat päivityksen GitHub.</string>
+    <string name="essentials_original">Alkuperäinen Essentials</string>
+    <string name="essentials_unknown_publisher">Tunnistamaton Essentials allekirjoitus. Tarkista, mistä sovellus on peräisin, ennen kuin myönnät käyttöoikeuden.</string>
+    <string name="essentials_not_found">Asenna Essentials näyttääksesi elementtejä saarella.</string>
+    <string name="essentials_extended_supported">Essentials ohjaa näyttöaikaa ja pyyhkäise eleitä.</string>
+    <string name="essentials_extended_unsupported">Essentials ei enää tue tätä vaihtoehtoa. Valitse toinen.</string>
+    <string name="host_connected">Yhteys Essentials-sovellukseen muodostettu.</string>
+    <string name="host_disconnected">Yhteys Essentials-sovellukseen katkesi.</string>
+    <string name="host_access_revoked">Pääsy peruutettu: %1$s</string>
+    <string name="updates_heading">Asennettu versio %1$s</string>
+    <string name="updates_description">Tarkista GitHub uusi vakaa versio noin kerran päivässä.</string>
+    <string name="updates_notification_switch">Tarkista päivittäin ja ilmoita minulle</string>
+    <string name="updates_allow_notifications">Salli ilmoitukset</string>
+    <string name="updates_enable_again">Ota tarkastukset käyttöön saadaksesi päivityshälytykset.</string>
+    <string name="updates_check_failed">Päivityksiä ei voitu tarkistaa. Yritä myöhemmin uudestaan.</string>
+    <string name="updates_current">Olet ajan tasalla.</string>
+    <string name="updates_checking">Tarkistan…</string>
+    <string name="updates_check">Tarkista päivitykset</string>
+    <string name="updates_settings_unavailable">Ilmoitusasetuksia ei voitu avata.</string>
+    <string name="updates_no_browser">Julkaisusivua ei voi avata.</string>
+    <string name="updates_download">Näytä versio %1$s GitHub</string>
+    <string name="plugin_event_support">Valittu Island-tapahtuma aloittaa tehtäväsi. Käytettävissä olevat tapahtumat riippuvat Essentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials ei enää lähetä tätä tapahtumaa.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">Saareke</string>
+    <string name="main_essentials_connected">Yhteys Essentials-sovellukseen muodostettu</string>
+    <string name="main_connect_essentials">Yhdistä Essentials-sovellukseen</string>
+    <string name="main_saved_items_empty">Lähetä elementti editorista tai Tasker nähdäksesi sen täällä.</string>
+    <string name="main_remove">Poista</string>
+    <string name="main_remove_all_items">Poista kaikki elementit</string>
+    <string name="main_appearance">Ulkoasu</string>
+    <string name="main_appearance_summary">Teema ja värit</string>
+    <string name="main_host">Yhteys Essentials-sovellukseen</string>
+    <string name="main_host_summary">Yhteyden tila ja käyttöoikeudet</string>
+    <string name="main_api">Pääsy ja integrointi</string>
+    <string name="main_api_summary">Kuka voi avata sovelluksen ja lähettää komentoja</string>
+    <string name="main_diagnostics">Diagnostiikka</string>
+    <string name="main_diagnostics_summary">Lähetä testi tai arvostele viimeaikaiset tapahtumat</string>
+    <string name="main_updates">Päivitykset</string>
+    <string name="main_updates_summary">Versio ja ilmoitukset</string>
+    <string name="main_about">Tietoja tästä sovelluksesta</string>
+    <string name="main_about_summary">Lisenssit ja lähde</string>
+    <string name="main_back_to_settings">Takaisin asetuksiin</string>
+    <string name="palette_custom_contrast">Sovellus säätää valitun värin niin, että teksti on luettavissa.</string>
+    <string name="appearance_palette">Värimaailma</string>
+    <string name="main_app_theme">Sovelluksen teema</string>
+    <string name="main_api_token">API token</string>
+    <string name="main_api_token_description">Laajennus lisää tokenin puolestasi. Send Intent:ssä liitä se itse. Jos vaihdat tokenin, tallenna toimintasi uudelleen.</string>
+    <string name="main_generate_token">Luo uusi token</string>
+    <string name="main_allow_unauthenticated">Salli komennot ilman tokenia</string>
+    <string name="main_unauthenticated_warning">Mikä tahansa sovellus voi lähettää komentoja ja lukea tapahtumatietoja. Muut sovellukset voivat lähettää väärennettyjä TAPPED tapahtumia jopa tämän vaihtoehdon ollessa pois päältä.</string>
+    <string name="main_allow_open_app">Anna saaren avata tämä sovellus</string>
+    <string name="main_open_app_note">Kun tämä on pois päältä, ele lähettää tapahtuman Tasker: lle avaamatta sovellusta.</string>
+    <string name="main_manual_json_test">Testaus JSON</string>
+    <string name="main_paste_configuration">Tahna JSON</string>
+    <string name="main_configuration_error">Konfiguraatiovirhe: %1$s</string>
+    <string name="main_event_log">Viimeaikaisia tapahtumia</string>
+    <string name="main_no_events">Ei vielä tapahtumia.</string>
+    <string name="main_gpl_notice">Ei takuuta. Voit jakaa ja muokata tätä ohjelmaa uudelleen kohdassa GPLv3.</string>
+    <string name="main_no_active_connection">Ei liity Essentials.</string>
+    <string name="main_connected_schema">Yhdistettynä Essentials · SDK %1$s</string>
+    <string name="main_host_supports_attachments">Ääniliitteet saatavilla.</string>
+    <string name="main_host_no_attachments">Äänen lisälaitteet eivät ole käytettävissä tässä versiossa Essentials.</string>
+    <string name="main_revoke_access">Peruuta pääsy</string>
+    <string name="main_revoke_title">Katkaistaanko yhteys Essentials-sovellukseen?</string>
+    <string name="main_revoke_body">Tämä poistaa lisäosan elementit saarelta. Jos haluat palauttaa ne, ota lisäosa käyttöön Essentials ja salli uudelleen käyttöoikeus.</string>
+    <string name="warn_track_title_limit">Essentials tarkistaa otsikon ensimmäiset 120 merkkiä.</string>
+    <string name="warn_cell_text_limit">Jokainen kompakti palkkikenttä sopii jopa 32 merkkiin.</string>
+    <string name="warn_switch_title_limit">Kytkimen nimet voivat näkyä jopa 48 merkkiä.</string>
+    <string name="preview_approximate">Arvioitu esikatselu</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d tallennettu elementti</item>
+        <item quantity="other">%1$d tallennettua elementtiä</item>
+    </plurals>
+    <string name="invalid_tasker_token">Avaa tämä toiminto uudelleen automaatiosovelluksessasi ja tallenna se uudelleen.</string>
+    <string name="invalid_configuration">Tarkista toimintoasetukset ja tallenna uudelleen.</string>
+    <string name="send_invalid_json">Komento hylättiin. Tarkista JSON-muoto.</string>
+    <string name="send_rejected">Komento hylätty: %1$s</string>
+    <string name="query_fork">Eläkkeelle jäänyt kysely</string>
+    <string name="plugin_forkstate">Eläkkeelle jäänyt valtio</string>
+    <string name="variable_kind_description">Saarielementtityyppi: item, brief, attach or option</string>
+    <string name="variable_key_description">Elementtitunnus</string>
+    <string name="variable_gesture_description">Toiminta tai ele, joka käynnisti tapahtuman</string>
+    <string name="variable_id_description">Painike tai kytkintunnus</string>
+    <string name="variable_value_description">Painikkeen arvo, lähetetty teksti, sivunumero tai kytkintila</string>
+    <string name="variable_data_description">Lisätietoja elementistä</string>
+    <string name="variable_installed_description">Onko Essentials asennettu</string>
+    <string name="variable_connected_description">Onko sovellus yhteydessä Essentials</string>
+    <string name="variable_version_description">Versio Essentials</string>
+    <string name="variable_fork_description">Tämä eläkkeellä oleva kysely palauttaa aina false.</string>
+    <string name="variable_active_description">Onko elementti tallennettu ja ei ole vanhentunut</string>
+    <string name="variable_items_description">Tallennettujen elementtien tunnisteet, jotka eivät ole vanhentuneet</string>
+    <string name="inline_provider_card_preview_sdk">Mukautetun kortin esikatselu</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Tarkastele eleitä ja tapahtumia</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">Kun kytkin on poistettu</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Kopio Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Kopioitu. Liitä se Extra-kenttään vuonna Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON kopioitu.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Vie ja testaa jättävät pois eläkkeellä olevan ajastimen ja pyyhkäisevät takaisinkutsuja. Muut asetukset ovat edelleen luonnoksessa.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">Esikatselu (likimääräinen)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">Vaihda tyyppi?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">Palvelemattomat muutokset menetetään.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">Muutos</string>
+    <string name="inline_cancel_369629f8" formatted="false">Peruuta</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">Virheellinen JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">Tyhjentääkö lomakkeen?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Menetät syöttämäsi arvot.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">Selkeä</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Eläkkeelle jääneet vaihtoehdot</string>
+    <string name="inline_view_preview_29c42fe5">Kun sitä laajennetaan</string>
+    <string name="inline_warnings_1_s_ccf2942d">Varoitukset (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker toimittaa nämä arvot</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Tämä toiminto sulkee sivun heti, kun se avautuu.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">Ei vaikutusta</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">Tarkista toimintajärjestys</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Lisää 1 - 23 kelvollista elementtiä.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Jätä tunnus tyhjäksi, jotta se voi käyttää ”default”.</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Ilman tunnusta uusi elementti korvaa sen, jonka tunnus on ”default”.</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Osallistu edistymiseen 0:sta 100:aan.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Syötä kesto 0-86400 sekuntia.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Ota laajennettu näkymä käyttöön, jos haluat asettaa ajastimen.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">Aseta korkeus väliin %1$s ja %2$s dp.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">Aseta sivun korkeus välille 80 ja 640 dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">Käytä yhtä tai kahta solua eri tunnuksilla. Muussa tapauksessa kompakti palkki käyttää vakioasetteluaan.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">Sivu sulkeutuu, ennen kuin voit käyttää painikkeita. Valitse Näytä sivu, niin se on auki.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">Ota laajennettu näkymä käyttöön paneelin avaamiseksi.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">Vain antamasi asetukset muuttuvat.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: virheellinen väri ”%2$s”.</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Lisää 1-8 sivua ja sisältöä.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Pienennä kuvan kokoa. Viestin raja on noin 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Pyyhkäisy sulkee näkymän, mutta pitää elementin tallennettuna.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Sovelluksen avaaminen on pois päältä asetuksissa. Ele ilmoittaa sen sijaan Tasker.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">Tiedosto liian suuri</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">Kopioitu data ei sisällä tokeniasi. Valitse Tuo, jos haluat tehdä liitettyjä muutoksia.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">Tahna</string>
+    <string name="inline_copy_9aafa61c" formatted="false">Kopioi</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">Avaa tiedosto</string>
+    <string name="inline_save_file_14bfef85" formatted="false">Tallenna tiedosto</string>
+    <string name="inline_import_580ed47d" formatted="false">Tuonti</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Projektit tallennetaan tähän laitteeseen ilman tokenia. Projektin pelastaminen ei lähetä saarelle mitään.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">Projektin nimi</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">Tallenna uutena</string>
+    <string name="inline_update_42940a34" formatted="false">Päivitys</string>
+    <string name="inline_search_a52581e4" formatted="false">Hae</string>
+    <string name="inline_all_b05db1a9" formatted="false">Kaikki</string>
+    <string name="inline_rename_3b70a9be" formatted="false">Nimeä uudelleen</string>
+    <string name="inline_duplicate_ae837577" formatted="false">Päällekkäisyys</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">Vahvista poistaminen</string>
+    <string name="inline_delete_df25eeee" formatted="false">Poista</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">Tallennettu saari -elementit</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">Mukautettu toiminto:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">Älä välitä</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">Piilota toimintavaihtoehdot</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Kaikki toimet ja järjestys</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Tarjoa 1-23 elementtiä merkinnöissä.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">Ryhmä tallentaa vain elementtejä. Lähetä komentoja, kuten paneelin avaaminen erikseen.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">Tuntematon toiminta: %1$s</string>
+    <string name="manage_token">Näytä tai vaihda token</string>
+    <string name="token_value">Tokenia</string>
+    <string name="save_token">Tallenna token</string>
+    <string name="change_token">Vaihdatko tokenia?</string>
+    <string name="token_warning">Tallennettu Tasker toiminnot ja profiilit lakkaavat toimimasta, kunnes tallennat ne uudelleen. Päivitä token myös Send Intent.</string>
+    <string name="licenses">Lisenssit</string>
+    <string name="signature_detail">Allekirjoitustodistuksen sormenjälki\n%1$s</string>
+    <string name="portable_explanation">Nämä eläkkeellä olevat vaihtoehdot eivät ole käytettävissä uusissa Essentials kokoonpanoissa.</string>
+    <string name="no_matches">Ei yhteensopivia elementtejä</string>
+    <string name="unsupported_target">Valitse toinen tyyppi. Tätä komentoa ei voi käyttää %1$s.</string>
+    <string name="variable_delivery_description">Komennon tilakoodi</string>
+    <string name="variable_feedback_description">Komentotulos ja ohitetut muutokset</string>
+    <string name="delivery_sent">Lähetetään osoitteeseen Essentials. Tarkista saarelta tulos.</string>
+    <string name="delivery_offline">Ei lähetetty. Muodosta yhteys ensin Essentials.</string>
+    <string name="delivery_pending">Odotan lähettämistä.</string>
+    <string name="delivery_cancelled">Ei lähetetty. Yhteys tai elementti muuttui. Yritä uudelleen.</string>
+    <string name="delivery_failed">Toimitusta ei voitu vahvistaa. Tarkista yhteys osoitteeseen Essentials.</string>
+    <string name="delivery_blocked">Anna sovelluksen avautua integraatioasetuksissa.</string>
+    <string name="delivery_wrong_type">Tämä komento toimii vain kompaktien palkkien kanssa.</string>
+    <string name="delivery_brief_inactive">Avaa tämä yleiskatsauskortti ja yritä uudelleen.</string>
+    <string name="delivery_missing">Kompaktia baaria ei löytynyt. Tarkista ensin tunnus tai tallenna kompaktipalkki.</string>
+    <string name="delivery_no_line">Jos haluat näyttää rivin, ota Käyttöönotossa Salli rivi.</string>
+    <string name="delivery_no_view">Ota laajennettu näkymä käyttöön ja lisää sisältöä kompaktiin palkkiin.</string>
+    <string name="delivery_saved">Tallennettu sovellukseen.</string>
+    <string name="delivery_no_match">Ei vastaavaa elementtiä poistettavaksi.</string>
+    <string name="delivery_removed">Poistettu sovelluksesta · %1$d.</string>
+    <string name="delivery_resync">Luettelo päivittyy, kun muodostat yhteyden uudelleen.</string>
+    <string name="delivery_follow_up">Seuraava pyyntö</string>
+    <string name="delivery_no_audio">Äänipaneeli ohitettiin. Tarkista, tukeeko Essentials ääniliitäntöjä.</string>
+    <string name="delivery_no_extensions">Eläkkeellä oleva ajastin tai pyyhkäisytoiminnot ohitettiin. Muita asetuksia pidettiin.</string>
+    <string name="connection_approval">Vuonna Essentials, avoin saari → Island-sovellukset, ota käyttöön Tasker Island Integration ja salli pääsy.</string>
+    <string name="connection_verify">Pääsyä ei voitu vahvistaa. Tarkista, mistä Essentials tuli. Jos luotat siihen, salli uudelleen pääsy Island-sovelluksissa.</string>
+    <string name="connection_disconnected">Pääsy myönnetty. Jos haluat muodostaa yhteyden uudelleen, tarkista, että saari ja tämä lisäosa ovat päällä Essentials.</string>
+    <string name="essentials_github">Essentials on GitHub</string>
+    <string name="settings_brief">Yleiskatsausasetukset</string>
+    <string name="settings_attach">Liitteen asetukset</string>
+    <string name="settings_island">Saariasetukset</string>
+    <string name="settings_failed">Asetus ei voinut avata. Avaa Essentials ja valitse Saari.</string>
+    <string name="help_brief">Vuonna Essentials, open Island → Overview → Osiot ja tarkista, että lisäosa on käytössä.</string>
+    <string name="help_option">Avaa lisäosa Island-sovelluksissa, niin löydät kytkimen.</string>
+    <string name="help_attach">Laajenna soitin ja salli ääniliitteet saaren asetuksissa.</string>
+    <string name="help_track">Toista valittua kappaletta ja laajenna soitinta.</string>
+    <string name="help_pill">Varmista Island-sovelluksissa, että tämä lisäosa on näkyvissä.</string>
+    <string name="help_missing">Etkö näe elementtiä?</string>
+    <string name="help_hidden">Kytke editorissa \"Näytä kompakti palkki\" päälle ja lähetä se uudelleen.</string>
+    <string name="help_page">Ota korttisivu käyttöön Asetukset-kohtaan, jos haluat käyttää painikkeita.</string>
+    <string name="help_unsupported">Ääniliitteet eivät ole käytettävissä. Tarkista Essentials päivitys.</string>
+    <string name="help_view">Jos paneeli on tyhjä, tarkista, salliiko Essentials tämän lisäosan mukautetut näkymät.</string>
+    <string name="impact_batch">Pelastaa ryhmän. Samantyyppiset ja -tunnukselliset elementit päivitetään.</string>
+    <string name="impact_new">Lisäät elementin.</string>
+    <string name="impact_merge">Vain kentät, jotka täytät, muuttuvat.</string>
+    <string name="impact_replace">Voit korvata tallennetun elementin tällä tunnuksella.</string>
+    <string name="impact_lost">Jotta tilaa, sovellus poistaa</string>
+    <string name="impact_expand">Lähetyksen jälkeen sovellus pyytää laajennusta.</string>
+    <string name="impact_peek">Lähetyksen jälkeen sovellus pyytää riviä.</string>
+    <string name="impact_expiry">Elementti katoaa %1$s s jälkeen.</string>
+    <string name="impact_remove">Sovelluksesta poistettavat elementit ja Essentials: %1$d. Projektit ja Tasker profiilit säilytetään.</string>
+    <string name="impact_resend">Lähettää nykyisen luettelon osoitteeseen Essentials.</string>
+    <string name="impact_open">Pyydä Essentials avaamaan Tasker Island Integration.</string>
+    <string name="impact_line">Pyytää näyttää linjan. Odota 10 sekuntia pyyntöjen välillä.</string>
+    <string name="impact_view">Pyytää laajentamaan näkymää. Odota 30 sekuntia pyyntöjen välillä.</string>
+    <string name="review_check">Tarkista kokoonpano</string>
+    <string name="review_invalid">Ei lähetetty. Tarkista tyyppi-, tunnus- ja kenttäarvot.</string>
+    <string name="review_details">Yksityiskohdat</string>
+    <string name="review_offline_remove">Elementit poistetaan sovelluksesta. Essentials saa päivitetyn luettelon, kun se muodostaa yhteyden uudelleen.</string>
+    <string name="review_offline">Tallennetut elementit saavuttavat Essentials, kun se yhdistyy uudelleen. Kertaluonteiset komennot, kuten Expand, eivät toimi uudelleen.</string>
+    <string name="help_no_effect">Mitään ei tapahtunut?</string>
+    <string name="help_open">Tarkista lupa avata sovelluksia Islandilta Essentials.</string>
+    <string name="help_expand">Odota 30 sekuntia ja tarkista mukautettu näkymän käyttö Essentials.</string>
+    <string name="help_peek">Salli tämän lisäosan näyttää viiva ja ota käyttöön ”Line peek” Essentials. Sulje mikä tahansa avoin saaren paneeli ja odota 10 sekuntia ennen uudelleen yrittämistä.</string>
+    <string name="review_save">Tallenna sovellukseen</string>
+    <string name="review_send">Lähetä komento</string>
+    <string name="warn_panel_only">Kompakti palkki ja linja ovat pois päältä. Avaa laajennettu näkymä, jos se on käytettävissä, komennolla.</string>
+    <string name="warn_hidden">Ota käyttöön “Näytä kompakti palkki” nähdäksesi sen kameran kautta.</string>
+    <string name="after_send_choose_one">Lähetyksen jälkeen voit näyttää rivin tai avata laajennetun näkymän, ei molempia.</string>
+    <string name="warn_swipe">Tapahtumaa ei ole enää saatavilla.</string>
+    <string name="warn_long_press">Pitkä lehdistötoiminto, joka on asetettu Essentials:ssä, on etusijalla.</string>
+    <string name="warn_tone">Essentials asettaa kompaktin palkin tekstin värin.</string>
+    <string name="warn_brief_card_tap_replaces_page">Tuetuissa Essentials versioissa kortti suorittaa napautustoimintonsa sivun avaamisen sijaan.</string>
+    <string name="warn_brief_card_tap_unsupported">Tämä versio Essentials ei tue mukautettuja napautustoimintoja yleiskäyttökorteissa.</string>
+    <string name="warn_emoji">Poista kuva, jotta voit näyttää emojin.</string>
+    <string name="review_test">Tarkista ennen lisäämistä</string>
+    <string name="review_json">Konfiguraatiota ei voitu lukea. Tarkista JSON-muoto.</string>
+    <string name="warn_priority">Poista ensisijainen ohitus, jotta säännöllistä prioriteettia voidaan käyttää.</string>
+    <string name="builder_shape_empty_preview">Kortin nimi</string>
+    <string name="brief_shape_unsupported">Versio Essentials näyttää vain leveät kortit ja käyttää omaa ulkoasua.</string>
+    <string name="review_audio_unavailable">Voit kokeilla tätä liitettä muodostamalla yhteyden Essentials versioon, joka tukee ääniliitteitä.</string>
+    <string name="export_preview_tasker_values">Tasker täyttää muuttujia, kun tehtävä suoritetaan. Määritä omat muuttujat ennen lisäosatoimintoa.</string>
+    <string name="brief_shape_pair_hint">Jos haluat sekoittaa neliön ja leveät kortit, anna jokaiselle kortille eri tunnus ja valitse sen muoto täältä. Tämän lisäosan muotosarja Essentials ohittaa yksittäiset valinnat.</string>
+    <string name="review_sample_value">Esimerkki</string>
+    <string name="review_sample_warning">Tämä esikatselu käyttää esimerkkitietoja. Jos haluat nähdä todelliset arvot, suorita tehtävä Tasker.</string>
+    <string name="review_send_literal">Lähetä joka tapauksessa</string>
+    <string name="review_save_literal">Säästä joka tapauksessa</string>
+    <string name="review_send_literal_warning">Testissä käytetään muuttujien nimiä kirjoitettuna, ei näytearvoja.</string>
+    <string name="review_literal_unavailable">Tasker on täytettävä muut kentät kuin teksti, ennen kuin tämä testi voidaan suorittaa. Suorita tehtävä Tasker.</string>
+    <string name="review_command_not_run">Tasker täyttää muuttujia, kun tehtävä suoritetaan. Tämä komento ei suorita esikatselussa.</string>
+    <string name="review_sent_short">Lähetetty Essentials</string>
+    <string name="review_saved_offline">Tallennettu sovellukseen. Ei lähetetty.</string>
+    <string name="review_audio_skipped">Essentials ei voinut käyttää tätä liitettä</string>
+    <string name="review_extensions_short">Eläkkeellä olevat vaihtoehdot jätetään pois, kun ne viedään Essentials:een.</string>
+    <string name="review_follow_up_short">Esikatselu tai avaaminen: %1$s</string>
+    <string name="profile_offer_title">Tallenna myös Tasker -profiili?</string>
+    <string name="profile_offer_description">Malli on valmis. Profiili sisältää tehtävän ja kertoo Tasker milloin se suoritetaan.</string>
+    <string name="profile_offer_save">Tallenna profiilitiedosto</string>
+    <string name="profile_offer_skip">Ei nyt</string>
+    <string name="profile_intro">Valitse profiili, tallenna tiedosto ja tuo se sitten Tasker.</string>
+    <string name="profile_battery">Elävä akun varaustaso</string>
+    <string name="profile_battery_desc">Päivittää kompaktin palkin, kun akun varaustaso muuttuu.</string>
+    <string name="profile_charging_desc">Ilmestyy, kun kytket sen. Katoaa, kun irrotat pistokkeen.</string>
+    <string name="profile_help">Miten tuon profiilin?</string>
+    <string name="profile_import_step">Pidä Profiilit-välilehteä painettuna Tasker ja valitse Tuo. Älä tuo projektipalkista.</string>
+    <string name="profile_setup_step">Jos olet tallentanut ilman tokenia, avaa jokainen Island Action Tasker. Valitse Vie → Tallenna sisään Tasker ja ota sitten profiili käyttöön.</string>
+    <string name="profile_open_tasker">Avoinna Tasker</string>
+    <string name="profile_private_warning">Yksityinen tiedosto sisältää pääsytunnuksesi. Älä jaa sitä. Poista se profiilin tuonnin jälkeen.</string>
+    <string name="profile_save_private">Vain minulle</string>
+    <string name="profile_save_shareable">Tallenna ilman tokenia</string>
+    <string name="profile_private_saved">Yksityinen tiedosto tallennettu. Pidä Tasker-kirjassa profiilit ja valitse Tuonti. Poista tiedosto tuonnin jälkeen.</string>
+    <string name="profile_private_local_only">Valitse tämän laitteen kansio tiedostolle, jossa on tunnus.</string>
+    <string name="profile_saved">Tiedosto tallennettu. Pidä Tasker-kirjassa profiilit ja valitse Tuonti.</string>
+    <string name="profile_save_failed">Profiilitiedostoa ei voitu tallentaa.</string>
+    <string name="image_size_title">Kuva liian suuri</string>
+    <string name="image_size_confirm">Tämä kuva on liian suuri Tasker. Tallenna loput ilman sitä tai palaa takaisin ja käytä pienempää kuvaa.</string>
+    <string name="image_size_save_without">Tallenna ilman kuvaa</string>
+    <string name="image_size_omitted">Kuva hyppäsi, koska se oli liian suuri.</string>
+    <string name="tasker_size_title">Konfigurointi liian suuri</string>
+    <string name="tasker_size_reduce">Tietoja on liikaa, jotta se voidaan lähettää Tasker. Käytä pienempiä tai vähemmän kuvia ja yritä uudelleen.</string>
+    <string name="line_preview_label">Rivin esikatselu</string>
+    <string name="pill_text_colors_from_essentials">Essentials ohjaa kompaktin palkin tekstin väriä.</string>
+    <string name="pill_icon_chip_hint">Island-aksenttia käyttävissä kuvakkeissa sirutila asettaa aksentin taustalle ja piirtää kuvakkeen mustaksi. Poista käytöstä ”Näytä siruna”, jos haluat käyttää kuvakkeen aksenttia.</string>
+    <string name="tone_follows_essentials">Tämä seuraa saaren nykyistä väriä. Se voi muuttua musiikin myötä.</string>
+    <string name="export_save_does_not_run">Tallenna tässä määrittää toiminnon. Suorita tehtävä Tasker lähettääksesi elementin.</string>
+    <string name="export_copy_does_not_send">Kopiointi ei lähetä mitään. Jos haluat kokeilla sitä nyt, valitse Testi.</string>
+    <string name="builder_line_tap_note">Viivan napauttaminen avaa laajennetun näkymän, jos se on käytössä. Se ei suorita kompaktin palkin napautustoimintoa.</string>
+    <string name="builder_document_failed">Tätä ei voi käyttää JSON tai tiedostoa. Avaa Tuonti JSON yrittää uudelleen.</string>
+    <string name="builder_document_saved">JSON tiedosto tallennettu.</string>
+    <string name="builder_library_failed">Kirjastoa ei voi päivittää. Avaa se yrittääksesi uudelleen.</string>
+    <string name="builder_feedback_topic_line">Tekstirivi</string>
+    <string name="builder_feedback_topic_colors">Kuvakkeen värit</string>
+    <string name="builder_feedback_topic_gestures">Eleitä</string>
+    <string name="builder_feedback_topic_id">Elementtitunnus</string>
+    <string name="builder_feedback_topic_tasker">Tasker muuttujat</string>
+    <string name="builder_feedback_topic_export">Vie</string>
+    <string name="builder_feedback_topic_brief">Yleiskatsauskortti</string>
+    <string name="builder_feedback_topic_image">Kuvat</string>
+    <string name="builder_inline_full_preview_hint">Laajenna esikatselu nähdäksesi koko näkymän.</string>
+    <string name="builder_appearance_preview_note">Kokeile ohjaimia täällä. Esikatselu ei lähetä mitään Tasker tai Essentials.</string>
+    <string name="builder_feedback_open">Katso palaute</string>
+    <string name="main_navigation_tip">Uudet eleet · Avaa editori pyyhkäisemällä vasemmalle missä tahansa näytöllä ja siirry vaiheiden läpi. Pyyhkäise oikealle palataksesi takaisin.</string>
+    <string name="appearance_reduce_motion">Vähennä liikettä</string>
+    <string name="appearance_reduce_motion_description">Näytä sivut ja paneelit ilman siirtymiä. Palaute pysyy näkyvissä.</string>
+    <string name="preview_interaction_note">Napauta tai pidä painettuna kompaktia palkkia tai viivaa nähdäksesi sen toiminnan. Mitään ei ole lähetetty.</string>
+    <string name="preview_interaction_tap">Kokeile napautusta</string>
+    <string name="preview_interaction_hold">Kokeile pitkää lehdistöä</string>
+    <string name="preview_interaction_tapped">Napautus</string>
+    <string name="preview_interaction_held">Paina ja pidä</string>
+    <string name="preview_interaction_host_default">Essentials Päättää</string>
+    <string name="preview_interaction_variable">Tasker asettaa toiminnan, kun se kulkee</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Kapseli</string>
+    <string name="preview_interaction_short_note">Napauta tai pidä. Mitään ei ole lähetetty.</string>
+    <string name="preview_controls_note">Kokeile ohjaimia täällä. Mitään ei ole lähetetty.</string>
+    <string name="preview_option_on">Kytke päälle</string>
+    <string name="preview_option_off">Sammuta</string>
+    <string name="preview_brief_tapped">Napauta yleiskatsauskorttia</string>
+    <string name="preview_panel_tapped">Paneeli napautettu</string>
+    <string name="preview_attachment_hide">Piilota äänipaneeli</string>
+    <string name="preview_attachment_show">Näytä äänipaneeli</string>
+    <string name="preview_attachment_hidden">Äänipaneeli piilotettu esikatseluun</string>
+    <string name="preview_attachment_shown">Äänipaneeli, joka näkyy esikatselussa</string>
+    <string name="preview_line_opens_view">Avaa laajennetun näkymän</string>
+    <string name="preview_line_no_view">Ei laajennettua näkymää avattavaksi</string>
+    <string name="preview_brief_opened">Yleiskatsaussivu avattu</string>
+    <string name="unknown_tasker_variable">Tuntematon Tasker muuttuja: %1$s</string>
+    <string name="invalid_tasker_query">Valitse, mitä kirjaudu sisään Tasker.</string>
+    <string name="app_language">Sovelluksen kieli</string>
+    <string name="language_no_results">Ei yhteensopivia kieliä</string>
+    <string name="whats_new_language_body">Hae nimen tai kielikoodin perusteella. Toimittaja ja Tasker toimittajat käyttävät valintaasi.</string>
+    <string name="whats_new_translation_body">Pidä riviä painettuna, jos haluat kääntää sitä tai tarkastella puuttuvia tarroja asetuksissa. Voit viedä muutokset XML. Vientivaihe keskittyy nyt kokoonpanoosi.</string>
+    <string name="whats_new_hosts">Automaatiosovellukset</string>
+    <string name="whats_new_hosts_body">Käytä samaa laajennusta Tasker, MacroDroid tai Automate. Valitse Saari-toiminto, tapahtuma tai ehto.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">Versio %1$s</string>
+    <string name="whats_new_preview">Kompakti tanko ja linja yhdellä silmäyksellä</string>
+    <string name="whats_new_preview_body">Kiinnitetty esikatselu näyttää leveämmän kompaktin palkin ja linjan yhdessä, kun molemmat sopivat. Laajenna napauttamalla tai pyyhkäisemällä alaspäin. Kytke Capsule päälle nähdäksesi värillisen ilmeen.</string>
+    <string name="whats_new_test">Esikatselu tai testi saarella</string>
+    <string name="whats_new_test_body">Kokeile yleiskatsauskortteja, kytkimiä, painikkeita ja sivuja esikatselussa lähettämättä mitään. Valitse testi todelliseen testiin Essentials.</string>
+    <string name="whats_new_feedback">Palaute yhdessä paikassa</string>
+    <string name="whats_new_feedback_body">Palaute osoittaa varoituksia, syitä, miksi elementti voi olla piilossa ja uusin testitulos.</string>
+    <string name="whats_new_navigation">Selkeämmät vaihtoehdot ja navigointi</string>
+    <string name="whats_new_navigation_body">Muuta vaiheita tai näyttöjä pyyhkäisemällä. Voit vähentää animaatioita avaamalla Asetukset → Ulkoasu → Vähennä liikettä.</string>
+    <string name="whats_new_images">Lisää tapoja lisätä kuvia</string>
+    <string name="whats_new_images_body">Valitse kuva tiedostoista, kuvalinkki tai Tasker-muuttuja. Linkitettyjä kuvia ei tallenneta Lataukset-kohtaan.</string>
+    <string name="whats_new_fixes">Vakaampi rakentaja</string>
+    <string name="whats_new_fixes_body">Vierittäminen ei enää sulje esikatselua vahingossa. Testissä ei enää näy oletusarvoista kompaktia palkkia kahdesti.</string>
+    <string name="whats_new_done">Valmis</string>
+    <string name="whats_new_original">Alkuperäinen Essentials</string>
+    <string name="whats_new_original_body">Lisäosa käyttää alkuperäisen Essentials tukemia ominaisuuksia.</string>
+    <string name="whats_new_options">Selkeämmät tuetut vaihtoehdot</string>
+    <string name="whats_new_options_body">Uudet kokoonpanot jättävät pois eläkkeellä olevat ajastimet, pyyhkäisytoiminnot ja sovellusversiot. Kompaktit palkit, yleiskäyttöiset kortit, lisälaitteet ja kytkimet ovat edelleen saatavilla.</string>
+    <string name="whats_new_profiles">Olemassa olevat profiilit</string>
+    <string name="whats_new_profiles_body">Olemassa olevat profiilit ovat vielä auki. Lähettäminen ja vieminen keep tuettuja asetuksia ja ohita eläkkeellä olevat asetukset.</string>
+    <string name="whats_new_compact">Kompaktissa baarissa ei ole aukkoja</string>
+    <string name="whats_new_compact_body">Teksti tulee puuttuvan kuvakkeen tilalle. Tyhjä kompakti baari ei enää lisää pistettä saarelle.</string>
+    <string name="whats_new_fields">Selkeämmät muodot</string>
+    <string name="whats_new_fields_body">Viestit osoittavat korjattavien kenttien. Toimintojen nimet täsmäävät toimittajassa ja Tasker.</string>
+    <string name="whats_new_expiry">Tallennetut kortit ja Tasker muuttujat</string>
+    <string name="whats_new_expiry_body">Vanhentuminen tarkistetaan uudelleen uudelleenkäynnistyksen jälkeen. Uudet toiminnot loppuvat, jos kohdemuuttuja on tyhjä. Voit silti tyhjentää näyttötekstin tyhjällä arvolla.</string>
+</resources>

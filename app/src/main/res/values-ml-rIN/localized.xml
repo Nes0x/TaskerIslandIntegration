@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - കാണിക്കുക</string>
+    <string name="profile_remove">%1$s - നീക്കം ചെയ്യുക</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">ഘടകം സംരക്ഷിക്കുക</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">ആപ്പ് അപ്ഡേറ്റുകൾ</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">ദ്വീപിലെ Tasker, MacroDroid അല്ലെങ്കിൽ Automate ൽ നിന്നുള്ള ഉള്ളടക്കം കാണിക്കുക.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">പകർപ്പിന്റെ പകർപ്പ്Send Intent</string>
+    <string name="update_notification_title">പതിപ്പ് %1$s ലഭ്യമാണ്</string>
+    <string name="update_notification_text">എന്താണ് മാറിയതെന്ന് കാണുക, അപ്ഡേറ്റ് നേടുക GitHub.</string>
+    <string name="essentials_original">യഥാർത്ഥ Essentials</string>
+    <string name="essentials_unknown_publisher">അംഗീകരിക്കാത്ത ഒപ്പ് Essentials ഒപ്പ്. ആക്സസ് ചെയ്യുന്നതിന് മുമ്പ് അപ്ലിക്കേഷൻ എവിടെ നിന്നാണ് വന്നതെന്ന് പരിശോധിക്കുക.</string>
+    <string name="essentials_not_found">ദ്വീപിൽ ഘടകങ്ങൾ പ്രദർശിപ്പിക്കുന്നതിന് ഇൻസ്റ്റാൾ ചെയ്യുക Essentials.</string>
+    <string name="essentials_extended_supported">Essentials സമയം പ്രദർശിപ്പിക്കുകയും ആംഗ്യങ്ങൾ സ്വൈപ്പുചെയ്യുകയും ചെയ്യുന്നു.</string>
+    <string name="essentials_extended_unsupported">Essentials ഇനി ഈ ഓപ്ഷൻ പിന്തുണയ്ക്കുന്നില്ല. മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="host_connected">Essentials-ലേക്ക് കണക്റ്റ് ചെയ്തു.</string>
+    <string name="host_disconnected">Essentials-ലേക്കുള്ള കണക്ഷൻ വിച്ഛേദിച്ചു.</string>
+    <string name="host_access_revoked">പ്രവേശനം റദ്ദാക്കിഃ %1$s</string>
+    <string name="updates_heading">ഇൻസ്റ്റാൾ ചെയ്ത പതിപ്പ് %1$s</string>
+    <string name="updates_description">GitHub ഒരു ദിവസം ഒരിക്കൽ ഒരു പുതിയ സ്ഥിരതയുള്ള പതിപ്പിനായി പരിശോധിക്കുക.</string>
+    <string name="updates_notification_switch">എല്ലാ ദിവസവും പരിശോധിച്ച് എന്നെ അറിയിക്കുക</string>
+    <string name="updates_allow_notifications">അറിയിപ്പുകൾ അനുവദിക്കുക</string>
+    <string name="updates_enable_again">അപ്ഡേറ്റ് അലേർട്ടുകൾ ലഭിക്കുന്നതിന് ചെക്കുകൾ വീണ്ടും ഓണാക്കുക.</string>
+    <string name="updates_check_failed">അപ്ഡേറ്റുകൾ പരിശോധിക്കാൻ കഴിഞ്ഞില്ല. പിന്നീട് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="updates_current">നിങ്ങൾ ഇതുവരെ എഴുന്നേറ്റു.</string>
+    <string name="updates_checking">പരിശോധന…</string>
+    <string name="updates_check">അപ്‌ഡേറ്റുകൾ പരിശോധിക്കുക</string>
+    <string name="updates_settings_unavailable">നോട്ടിഫിക്കേഷൻ ക്രമീകരണങ്ങൾ തുറക്കാൻ കഴിഞ്ഞില്ല.</string>
+    <string name="updates_no_browser">റിലീസ് പേജ് തുറക്കാൻ കഴിഞ്ഞില്ല.</string>
+    <string name="updates_download">കാണുക പതിപ്പ് %1$s GitHub</string>
+    <string name="plugin_event_support">തിരഞ്ഞെടുത്ത ദ്വീപ് ഇവന്റ് നിങ്ങളുടെ ജോലി ആരംഭിക്കുന്നു. ലഭ്യമായ ഇവന്റുകൾ Essentials ആശ്രയിച്ചിരിക്കുന്നു.</string>
+    <string name="plugin_event_dismiss_description">Essentials ഇനി ഈ ഇവന്റ് അയയ്ക്കില്ല.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">ഐലൻഡ്</string>
+    <string name="main_tab_settings">ക്രമീകരണങ്ങൾ</string>
+    <string name="main_essentials_connected">Essentials-ലേക്ക് കണക്റ്റ് ചെയ്തു</string>
+    <string name="main_connect_essentials">Essentials-ലേക്ക് കണക്റ്റ് ചെയ്യുക</string>
+    <string name="main_saved_items_empty">എഡിറ്ററിൽ നിന്ന് ഒരു ഘടകം അയയ്ക്കുക അല്ലെങ്കിൽ Tasker ഇവിടെ കാണാൻ.</string>
+    <string name="main_remove">നീക്കം ചെയ്യുക</string>
+    <string name="main_remove_all_items">എല്ലാ ഘടകങ്ങളും നീക്കം ചെയ്യുക</string>
+    <string name="main_appearance">രൂപം</string>
+    <string name="main_appearance_summary">തീം, നിറങ്ങൾ</string>
+    <string name="main_host">Essentials കണക്ഷൻ</string>
+    <string name="main_host_summary">കണക്ഷൻ നിലയും അനുമതികളും</string>
+    <string name="main_api">പ്രവേശനവും സംയോജനവും</string>
+    <string name="main_api_summary">ആർക്കാണ് അപ്ലിക്കേഷൻ തുറക്കാനും കമാൻഡുകൾ അയയ്ക്കാനും കഴിയുക</string>
+    <string name="main_diagnostics">ഡയഗ്നോസ്റ്റിക്സ്</string>
+    <string name="main_diagnostics_summary">ഒരു ടെസ്റ്റ് അയയ്ക്കുക അല്ലെങ്കിൽ സമീപകാല ഇവന്റുകൾ അവലോകനം ചെയ്യുക</string>
+    <string name="main_updates">അപ്ഡേറ്റുകൾ</string>
+    <string name="main_updates_summary">പതിപ്പും അറിയിപ്പുകളും</string>
+    <string name="main_about">ഈ ആപ്പിനെ കുറിച്ച്</string>
+    <string name="main_about_summary">ലൈസൻസുകളും ഉറവിടങ്ങളും</string>
+    <string name="main_back_to_settings">സെറ്റിംഗുകളിലേക്ക് മടങ്ങുക</string>
+    <string name="palette_custom_contrast">ടെക്സ്റ്റ് വായിക്കാൻ കഴിയുന്ന രീതിയിൽ അപ്ലിക്കേഷൻ തിരഞ്ഞെടുത്ത നിറം ക്രമീകരിക്കുന്നു.</string>
+    <string name="appearance_palette">കളർ സ്കീം</string>
+    <string name="main_app_theme">ആപ്പ് തീം</string>
+    <string name="main_api_token">API ടോക്കൺ</string>
+    <string name="main_api_token_description">പ്ലഗിൻ നിങ്ങൾക്കായി ടോക്കൺ ചേർക്കുന്നു. Send Intent, അത് സ്വയം ഒട്ടിക്കുക. നിങ്ങൾ ടോക്കൺ മാറ്റുകയാണെങ്കിൽ, നിങ്ങളുടെ പ്രവർത്തനങ്ങൾ വീണ്ടും സംരക്ഷിക്കുക.</string>
+    <string name="main_generate_token">ഒരു പുതിയ ടോക്കൺ സൃഷ്ടിക്കുക</string>
+    <string name="main_allow_unauthenticated">ടോക്കൺ ഇല്ലാതെ കമാൻഡുകൾ അനുവദിക്കുക</string>
+    <string name="main_unauthenticated_warning">ഏത് അപ്ലിക്കേഷനും കമാൻഡുകൾ അയയ്ക്കാനും ഇവന്റ് ഡാറ്റ വായിക്കാനും കഴിയും. മറ്റ് അപ്ലിക്കേഷനുകൾക്ക് ഈ ഓപ്ഷൻ ഓഫ് ചെയ്താലും വ്യാജ TAPPED ഇവന്റുകൾ അയയ്ക്കാൻ കഴിയും.</string>
+    <string name="main_allow_open_app">ദ്വീപ് ഈ അപ്ലിക്കേഷൻ തുറക്കട്ടെ</string>
+    <string name="main_open_app_note">ഇത് ഓഫായിരിക്കുമ്പോൾ, ആപ്ലിക്കേഷൻ തുറക്കാതെ ആംഗ്യം Tasker ലേക്ക് ഒരു ഇവന്റ് അയയ്ക്കുന്നു.</string>
+    <string name="main_manual_json_test">പരിശോധനJSON</string>
+    <string name="main_paste_configuration">പേസ്റ്റ് JSON</string>
+    <string name="main_configuration_error">കോൺഫിഗറേഷൻ പിശക്: %1$s</string>
+    <string name="main_event_log">സമീപകാല സംഭവങ്ങള്</string>
+    <string name="main_no_events">ഇതുവരെ സംഭവങ്ങളൊന്നും ഉണ്ടായിട്ടില്ല.</string>
+    <string name="main_gpl_notice">വാറന്റി ഇല്ല. നിങ്ങൾക്ക് ഈ പ്രോഗ്രാം പുനർവിതരണം ചെയ്യുകയും പരിഷ്കരിക്കുകയും ചെയ്യാം GPLv3.</string>
+    <string name="main_no_active_connection">ഇത് Essentials യുമായി ബന്ധപ്പെട്ടിട്ടില്ല.</string>
+    <string name="main_connected_schema">Essentials SDK %1$s</string>
+    <string name="main_host_supports_attachments">ഓഡിയോ അറ്റാച്ചുമെന്റുകൾ ലഭ്യമാണ്.</string>
+    <string name="main_host_no_attachments">ഓഡിയോ അറ്റാച്ചുമെന്റുകൾ ഈ പതിപ്പിൽ ലഭ്യമല്ല Essentials.</string>
+    <string name="main_revoke_access">ആക്സസ് റദ്ദാക്കുക</string>
+    <string name="main_revoke_title">Essentials-ലേക്കുള്ള കണക്ഷൻ വിച്ഛേദിക്കണോ?</string>
+    <string name="main_revoke_body">ഇത് ദ്വീപിൽ നിന്ന് ആഡ്-ഓൺ ഘടകങ്ങൾ നീക്കംചെയ്യുന്നു. അവ തിരികെ കൊണ്ടുവരാൻ, Essentials ൽ ആഡ്-ഓൺ പ്രവർത്തനക്ഷമമാക്കുക, വീണ്ടും ആക്സസ് അനുവദിക്കുക.</string>
+    <string name="warn_track_title_limit">Essentials ശീർഷകത്തിന്റെ ആദ്യ 120 പ്രതീകങ്ങൾ പരിശോധിക്കുന്നു.</string>
+    <string name="warn_cell_text_limit">ഓരോ കോംപാക്റ്റ് ബാർ ഫീൽഡും 32 പ്രതീകങ്ങൾ വരെ യോജിക്കുന്നു.</string>
+    <string name="warn_switch_title_limit">48 പ്രതീകങ്ങൾ വരെ പേര് ചേർക്കാൻ കഴിയും.</string>
+    <string name="preview_approximate">ഏകദേശ പ്രിവ്യൂ</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d സംരക്ഷിച്ച ഘടകം</item>
+        <item quantity="other">%1$d സംരക്ഷിച്ച ഘടകങ്ങൾ</item>
+    </plurals>
+    <string name="invalid_tasker_token">നിങ്ങളുടെ ഓട്ടോമേഷൻ അപ്ലിക്കേഷനിൽ ഈ പ്രവർത്തനം വീണ്ടും തുറക്കുക, അത് വീണ്ടും സംരക്ഷിക്കുക.</string>
+    <string name="invalid_configuration">ആക്ഷൻ ക്രമീകരണങ്ങൾ പരിശോധിച്ച് വീണ്ടും സംരക്ഷിക്കുക.</string>
+    <string name="send_invalid_json">എന്നാൽ കമാൻഡ് അത് നിരസിച്ചു. JSON ഫോർമാറ്റ് പരിശോധിക്കുക.</string>
+    <string name="send_rejected">കമാൻഡ് നിരസിച്ചു: %1$s</string>
+    <string name="query_fork">വിരമിച്ച ചോദ്യം</string>
+    <string name="plugin_forkstate">വിരമിച്ച സംസ്ഥാനം</string>
+    <string name="variable_kind_description">ദ്വീപ് മൂലക തരം: item, brief, attach or option</string>
+    <string name="variable_key_description">എലമെന്റ് ഐഡി</string>
+    <string name="variable_gesture_description">സംഭവം നടന്നതിന് കാരണമായ പ്രവർത്തനം അല്ലെങ്കിൽ ആംഗ്യം</string>
+    <string name="variable_id_description">ബട്ടൺ അല്ലെങ്കിൽ ഐഡി മാറ്റുക</string>
+    <string name="variable_value_description">ബട്ടൺ മൂല്യം, സമർപ്പിച്ച വാചകം, പേജ് നമ്പർ അല്ലെങ്കിൽ സ്വിച്ച് സ്റ്റേറ്റ്</string>
+    <string name="variable_data_description">മൂലകത്തിൽ നിന്നുള്ള അധിക ഡാറ്റ</string>
+    <string name="variable_installed_description">Essentials ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ടോ എന്ന്</string>
+    <string name="variable_connected_description">അപ്ലിക്കേഷൻ കണക്റ്റുചെയ്തിട്ടുണ്ടോ എന്ന് Essentials</string>
+    <string name="variable_version_description">പതിപ്പ് Essentials</string>
+    <string name="variable_fork_description">ഈ വിരമിച്ച അന്വേഷണം എല്ലായ്പ്പോഴും മടങ്ങിവരുന്നു false.</string>
+    <string name="variable_active_description">ഘടകം സംരക്ഷിച്ചിട്ടുണ്ടോ, കാലഹരണപ്പെട്ടിട്ടില്ല</string>
+    <string name="variable_items_description">കാലഹരണപ്പെടാത്ത സംരക്ഷിച്ച ഘടകങ്ങളുടെ ഐഡികൾ</string>
+    <string name="inline_provider_card_preview_sdk">കസ്റ്റം കാർഡ് പ്രിവ്യൂ</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">ആംഗ്യങ്ങളും സംഭവങ്ങളും കാണുക</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">സ്വിച്ച് ഓഫ് ചെയ്യുമ്പോൾ</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">പകർപ്പിന്റെ പകർപ്പ് Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">കോപ്പി ചെയ്തു. ഇത് അധിക ഫീൽഡിലേക്ക് ഒട്ടിക്കുക Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON പകർത്തി.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">കയറ്റുമതിയും ടെസ്റ്റും വിരമിച്ച ടൈമർ ഒഴിവാക്കുകയും കോൾബാക്കുകൾ സ്വൈപ്പ് ചെയ്യുകയും ചെയ്യുക. മറ്റ് സെറ്റിംഗ്സ് ഇപ്പോഴും പദ്ധതിയിൽ ഉണ്ട്.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">പ്രിവ്യൂ (ഏകദേശം)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">തരം മാറ്റണോ?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">ലാഭേച്ഛയില്ലാത്ത മാറ്റങ്ങൾ നഷ്ടപ്പെടും.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">മാറ്റം</string>
+    <string name="inline_cancel_369629f8" formatted="false">റദ്ദാക്കുക</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">ഇൻവാൽഡ് JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">ഫോം മായ്ക്കണോ?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">നിങ്ങൾ നൽകിയ മൂല്യങ്ങൾ നിങ്ങൾക്ക് നഷ്ടപ്പെടും.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">വ്യക്തമായ</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">വിരമിച്ച ഓപ്ഷനുകൾ</string>
+    <string name="inline_view_preview_29c42fe5">വിപുലീകരിക്കുമ്പോൾ</string>
+    <string name="inline_warnings_1_s_ccf2942d">മുന്നറിയിപ്പ് (%1$s</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker ഈ മൂല്യങ്ങൾ നൽകുന്നു</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">ഈ പ്രവർത്തനം ഉടൻ തന്നെ പേജ് അടയ്ക്കുന്നു.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">ഫലമില്ല</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">ആക്ഷൻ ഓർഡർ അവലോകനം ചെയ്യുക</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">1 മുതൽ 23 വരെ സാധുവായ ഘടകങ്ങൾ ചേർക്കുക.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">“default” ഉപയോഗിക്കാൻ ഐഡി ശൂന്യമായി വിടുക.</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">ഒരു ഐഡി ഇല്ലാതെ, പുതിയ ഘടകം “default” ഐഡി ഉപയോഗിച്ച് മാറ്റിസ്ഥാപിക്കുന്നു.</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">0 മുതൽ 100 വരെയുള്ള പുരോഗതിയിൽ പ്രവേശിക്കുക.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">0 മുതൽ 86400 സെക്കൻഡ് വരെ ദൈർഘ്യം നൽകുക.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">ഒരു ടൈമർ സജ്ജമാക്കാൻ വിപുലീകരിച്ച കാഴ്ച പ്രാപ്തമാക്കുക.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">%1$s %2$s dp എന്നിവയ്ക്കിടയിലുള്ള ഉയരം സജ്ജമാക്കുക.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">പേജ് 80 നും 640 നും ഇടയിൽ സജ്ജമാക്കുക dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">വ്യത്യസ്ത ഐഡികൾ ഉപയോഗിച്ച് ഒന്നോ രണ്ടോ സെല്ലുകൾ ഉപയോഗിക്കുക. അല്ലെങ്കിൽ, കോംപാക്റ്റ് ബാർ അതിന്റെ സ്റ്റാൻഡേർഡ് ലേഔട്ട് ഉപയോഗിക്കുന്നു.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">ബട്ടണുകൾ ഉപയോഗിക്കുന്നതിന് മുമ്പ് പേജ് അടയ്ക്കുന്നു. അത് തുറക്കാൻ ഒരു പേജ് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">പാനൽ തുറക്കാൻ വിപുലീകരിച്ച കാഴ്ച പ്രാപ്തമാക്കുക.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">നിങ്ങൾ പ്രവേശിച്ച ക്രമീകരണങ്ങൾ മാത്രമേ മാറ്റൂ.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: അസാധുവായ നിറം “%2$s”.</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">ഉള്ളടക്കം ഉപയോഗിച്ച് 1 മുതൽ 8 പേജുകൾ വരെ ചേർക്കുക.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · ചിത്രത്തിന്റെ വലുപ്പം കുറയ്ക്കുക. സന്ദേശ പരിധി ഏകദേശം 1 MB ആണ്.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">സ്വൈപ്പിംഗ് കാഴ്ച അടയ്ക്കുന്നു, പക്ഷേ ഘടകം സംരക്ഷിക്കുന്നു.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">അപ്ലിക്കേഷൻ തുറക്കുന്നത് ക്രമീകരണങ്ങളിൽ ഓഫാണ്. പകരം Tasker ആംഗ്യം അറിയിക്കും.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">ഫയല് വളരെ വലുതാണ്</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">കോപ്പി ചെയ്ത ഡാറ്റ നിങ്ങളുടെ ടോക്കൺ ഉൾപ്പെടുന്നില്ല. ഒട്ടിച്ച മാറ്റങ്ങൾ പ്രയോഗിക്കുന്നതിന് ഇറക്കുമതി തിരഞ്ഞെടുക്കുക.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">പേസ്റ്റ്</string>
+    <string name="inline_copy_9aafa61c" formatted="false">പകർപ്പ്</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">ഫയല് തുറക്കുക</string>
+    <string name="inline_save_file_14bfef85" formatted="false">ഫയല് സംരക്ഷിക്കുക</string>
+    <string name="inline_import_580ed47d" formatted="false">ഇറക്കുമതി</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">ടോക്കൺ ഇല്ലാതെ ഈ ഉപകരണത്തിൽ പ്രോജക്റ്റുകൾ സംരക്ഷിക്കുന്നു. ഒരു പദ്ധതി സംരക്ഷിക്കുന്നത് ദ്വീപിലേക്ക് ഒന്നും അയയ്ക്കുന്നില്ല.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">പദ്ധതിയുടെ പേര്</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">പുതിയതുപോലെ സംരക്ഷിക്കുക</string>
+    <string name="inline_update_42940a34" formatted="false">അപ്ഡേറ്റ്</string>
+    <string name="inline_search_a52581e4" formatted="false">തിരയുക</string>
+    <string name="inline_all_b05db1a9" formatted="false">എല്ലാം</string>
+    <string name="inline_rename_3b70a9be" formatted="false">പുനർനാമകരണം</string>
+    <string name="inline_duplicate_ae837577" formatted="false">തനിപ്പകർപ്പ്</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">ഇല്ലാതാക്കൽ സ്ഥിരീകരിക്കുക</string>
+    <string name="inline_delete_df25eeee" formatted="false">ഇല്ലാതാക്കുക</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">സംരക്ഷിച്ച ദ്വീപ് ഘടകങ്ങൾ</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">കസ്റ്റം പ്രവർത്തനം:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">അവഗണിക്കുക</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">പ്രവർത്തന ഓപ്ഷനുകൾ മറയ്ക്കുക</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">എല്ലാ പ്രവർത്തനങ്ങളും ക്രമവും</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">എൻട്രികളിൽ 1 മുതൽ 23 വരെ ഘടകങ്ങൾ നൽകുക.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">ഒരു ഗ്രൂപ്പ് ഘടകങ്ങൾ മാത്രം സംരക്ഷിക്കുന്നു. ഒരു പാനൽ തുറക്കുന്നത് പോലുള്ള കമാൻഡുകൾ പ്രത്യേകം അയയ്ക്കുക.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">അജ്ഞാത പ്രവർത്തനം: %1$s</string>
+    <string name="manage_token">ഷോ അല്ലെങ്കിൽ മാറ്റം ടോക്കൺ</string>
+    <string name="token_value">ടോക്കൺ</string>
+    <string name="save_token">ടോക്കൺ സംരക്ഷിക്കുക</string>
+    <string name="change_token">ടോക്കൺ മാറ്റണോ?</string>
+    <string name="token_warning">സംരക്ഷിച്ച Tasker പ്രവർത്തനങ്ങളും പ്രൊഫൈലുകളും നിങ്ങൾ വീണ്ടും സംരക്ഷിക്കുന്നതുവരെ പ്രവർത്തിക്കുന്നത് നിർത്തും. ടോക്കൺ അപ്ഡേറ്റ് Send Intent.</string>
+    <string name="licenses">ലൈസൻസുകൾ</string>
+    <string name="signature_detail">സര് ട്ടിഫിക്കറ്റ് ഫിംര് പ്രിന്റ് സ് പിന്\n%1$s</string>
+    <string name="portable_explanation">ഈ വിരമിച്ച ഓപ്ഷനുകൾ പുതിയ Essentials കോൺഫിഗറേഷനുകളിൽ ലഭ്യമല്ല.</string>
+    <string name="no_matches">പൊരുത്തപ്പെടുന്ന ഘടകങ്ങളില്ല</string>
+    <string name="unsupported_target">മറ്റൊരു തരം തിരഞ്ഞെടുക്കുക. ഈ കമാൻഡ് ഉപയോഗിക്കാൻ കഴിയില്ല %1$s.</string>
+    <string name="variable_delivery_description">കമാൻഡ് സ്റ്റാറ്റസ് കോഡ്</string>
+    <string name="variable_feedback_description">കമാൻഡ് ഫലവും ഒഴിവാക്കപ്പെട്ട മാറ്റങ്ങളും</string>
+    <string name="delivery_sent">അയച്ചത് Essentials. ഫലം അറിയാൻ ദ്വീപ് സന്ദർശിക്കുക.</string>
+    <string name="delivery_offline">അയച്ചില്ല. ആദ്യം Essentials ലേക്ക് കണക്റ്റുചെയ്യുക.</string>
+    <string name="delivery_pending">അയയ്ക്കുന്നത് വരെ കാത്തിരിക്കും.</string>
+    <string name="delivery_cancelled">അയച്ചില്ല. കണക്ഷൻ അല്ലെങ്കിൽ ഘടകം മാറി. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="delivery_failed">ഡെലിവറി സ്ഥിരീകരിക്കാൻ കഴിഞ്ഞില്ല. കണക്ഷൻ പരിശോധിക്കുക Essentials.</string>
+    <string name="delivery_blocked">സംയോജന ക്രമീകരണങ്ങളിൽ അപ്ലിക്കേഷൻ തുറക്കാൻ അനുവദിക്കുക.</string>
+    <string name="delivery_wrong_type">ഈ കമാൻഡ് കോംപാക്റ്റ് ബാറുകളിൽ മാത്രമേ പ്രവർത്തിക്കൂ.</string>
+    <string name="delivery_brief_inactive">ഈ ഓവർവ്യൂ കാർഡ് തുറന്ന് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="delivery_missing">കോംപാക്ട് ബാർ കണ്ടെത്തിയില്ല. ആദ്യം ഐഡി പരിശോധിക്കുക അല്ലെങ്കിൽ കോംപാക്റ്റ് ബാർ സംരക്ഷിക്കുക.</string>
+    <string name="delivery_no_line">ലൈൻ കാണിക്കുന്നതിന്, ഓപ്ഷനുകളിൽ “ലൈൻ അനുവദിക്കുക” പ്രാപ്തമാക്കുക.</string>
+    <string name="delivery_no_view">വിപുലീകരിച്ച കാഴ്ച പ്രാപ്തമാക്കുകയും കോംപാക്റ്റ് ബാറിലേക്ക് ഉള്ളടക്കം ചേർക്കുകയും ചെയ്യുക.</string>
+    <string name="delivery_saved">ആപ്പിൽ സംരക്ഷിച്ചു.</string>
+    <string name="delivery_no_match">നീക്കം ചെയ്യാൻ അനുയോജ്യമായ ഒരു ഘടകവുമില്ല.</string>
+    <string name="delivery_removed">അപ്ലിക്കേഷനിൽ നിന്ന് നീക്കം · %1$d.</string>
+    <string name="delivery_resync">നിങ്ങൾ വീണ്ടും ബന്ധിപ്പിക്കുമ്പോൾ പട്ടിക അപ്ഡേറ്റ് ചെയ്യും.</string>
+    <string name="delivery_follow_up">അടുത്ത അപേക്ഷ</string>
+    <string name="delivery_no_audio">ഓഡിയോ പാനൽ ഒഴിവാക്കി. Essentials ഓഡിയോ അറ്റാച്ചുമെന്റുകൾ പിന്തുണയ്ക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക.</string>
+    <string name="delivery_no_extensions">വിരമിച്ച ടൈമർ അല്ലെങ്കിൽ സ്വൈപ്പ് പ്രവർത്തനങ്ങൾ ഒഴിവാക്കി. മറ്റ് സെറ്റിങ്സ് മാറ്റിവച്ചു.</string>
+    <string name="connection_approval">Essentials ൽ, ഓപ്പൺ ഐലന്റ് → ദ്വീപ് അപ്ലിക്കേഷനുകൾ, ഓണാക്കുക Tasker Island Integration, ആക്സസ് അനുവദിക്കുക.</string>
+    <string name="connection_verify">ആക്സസ് പരിശോധിക്കാൻ കഴിഞ്ഞില്ല. Essentials എവിടെ നിന്നാണ് വന്നതെന്ന് പരിശോധിക്കുക. നിങ്ങൾ അത് വിശ്വസിക്കുന്നുവെങ്കിൽ, ദ്വീപ് അപ്ലിക്കേഷനുകൾക്ക് കീഴിൽ വീണ്ടും ആക്സസ് അനുവദിക്കുക.</string>
+    <string name="connection_disconnected">പ്രവേശനം അനുവദിച്ചു. വീണ്ടും കണക്റ്റുചെയ്യുന്നതിന്, ദ്വീപും ഈ ആഡ്-ഓണും ഉള്ളതായി പരിശോധിക്കുക Essentials.</string>
+    <string name="essentials_github">Essentials GitHub</string>
+    <string name="settings_brief">അവലോകനം ക്രമീകരണങ്ങൾ</string>
+    <string name="settings_attach">അറ്റാച്ചുമെന്റ് ക്രമീകരണങ്ങൾ</string>
+    <string name="settings_island">ദ്വീപ് ക്രമീകരണങ്ങൾ</string>
+    <string name="settings_failed">സെറ്റിങ്സ് തുറക്കാൻ കഴിഞ്ഞില്ല. Essentials തുറക്കുക, തിരഞ്ഞെടുക്കുക ദ്വീപ് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="help_brief">Essentials ൽ, ഓപ്പൺ ഐലന്റ് → അവലോകനം → വിഭാഗങ്ങൾ, ആഡ്-ഓൺ പ്രവർത്തനക്ഷമമാക്കിയിട്ടുണ്ടെന്ന് പരിശോധിക്കുക.</string>
+    <string name="help_option">സ്വിച്ച് കണ്ടെത്തുന്നതിന് ദ്വീപിലെ അപ്ലിക്കേഷനുകളിൽ ആഡ്-ഓൺ തുറക്കുക.</string>
+    <string name="help_attach">പ്ലെയർ വിപുലീകരിക്കുകയും ദ്വീപ് ക്രമീകരണങ്ങളിൽ ഓഡിയോ അറ്റാച്ചുമെന്റുകൾ അനുവദിക്കുകയും ചെയ്യുക.</string>
+    <string name="help_track">തിരഞ്ഞെടുത്ത ട്രാക്ക് പ്ലേ ചെയ്ത് കളിക്കാരനെ വിപുലീകരിക്കുക.</string>
+    <string name="help_pill">ഐലന്റ് അപ്ലിക്കേഷനുകളിൽ, ഈ ആഡ്-ഓൺ ദൃശ്യമാണെന്ന് ഉറപ്പാക്കുക.</string>
+    <string name="help_missing">ഘടകം കാണാൻ കഴിയില്ല?</string>
+    <string name="help_hidden">എഡിറ്ററിൽ “കോംപാക്റ്റ് ബാർ കാണിക്കുക” ഓണാക്കി വീണ്ടും അയയ്ക്കുക.</string>
+    <string name="help_page">ബട്ടണുകൾ ഉപയോഗിക്കുന്നതിനുള്ള ഓപ്ഷനുകളിൽ കാർഡ് പേജ് പ്രവർത്തനക്ഷമമാക്കുക.</string>
+    <string name="help_unsupported">ഓഡിയോ അറ്റാച്ചുമെന്റുകൾ ലഭ്യമല്ല. ഒരു അപ്ഡേറ്റ് പരിശോധിക്കുക Essentials അപ്ഡേറ്റ്.</string>
+    <string name="help_view">പാനൽ ശൂന്യമാണെങ്കിൽ, ഈ ആഡ്-ഓണിനായി ഇഷ്ടാനുസൃത കാഴ്ചകൾ Essentials അനുവദിക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക.</string>
+    <string name="impact_batch">അത് ഗ്രൂപ്പിനെ രക്ഷിക്കും. ഒരേ തരത്തിലുള്ള, ഐഡി ഉള്ള ഘടകങ്ങൾ അപ്ഡേറ്റ് ചെയ്യും.</string>
+    <string name="impact_new">നിങ്ങൾ ഒരു ഘടകം ചേർക്കും.</string>
+    <string name="impact_merge">നിങ്ങൾ പൂരിപ്പിക്കുന്ന ഫീൽഡുകൾ മാത്രമേ മാറുകയുള്ളൂ.</string>
+    <string name="impact_replace">ഈ ഐഡി ഉപയോഗിച്ച് നിങ്ങൾ സംരക്ഷിച്ച ഘടകം മാറ്റിസ്ഥാപിക്കും.</string>
+    <string name="impact_lost">റൂം എടുക്കുമ്പോൾ ആപ്പ് നീക്കം ചെയ്യും</string>
+    <string name="impact_expand">അയച്ച ശേഷം, അപ്ലിക്കേഷൻ വിപുലീകരണം അഭ്യർത്ഥിക്കും.</string>
+    <string name="impact_peek">അയച്ച ശേഷം, അപ്ലിക്കേഷൻ ലൈൻ അഭ്യർത്ഥിക്കും.</string>
+    <string name="impact_expiry">ഈ മൂലകം അപ്രത്യക്ഷമാകും %1$s s.</string>
+    <string name="impact_remove">അപ്ലിക്കേഷനിൽ നിന്ന് നീക്കംചെയ്യാനുള്ള ഘടകങ്ങളും Essentials: %1$d. Tasker പ്രോജക്ടുകളും പ്രൊഫൈലുകളും സൂക്ഷിക്കും.</string>
+    <string name="impact_resend">നിലവിലെ പട്ടികയിലേക്ക് അയയ്ക്കുക Essentials.</string>
+    <string name="impact_open">Essentials തുറക്കാൻ ആവശ്യപ്പെടുക Tasker Island Integration.</string>
+    <string name="impact_line">ലൈൻ കാണിക്കാൻ ആവശ്യപ്പെട്ടു. അഭ്യർത്ഥനകൾക്കിടയിൽ 10 സെക്കൻഡ് കാത്തിരിക്കുക.</string>
+    <string name="impact_view">കാഴ്ച വിപുലീകരിക്കാൻ ആവശ്യപ്പെടുക. അഭ്യർത്ഥനകൾക്കിടയിൽ 30 സെക്കൻഡ് കാത്തിരിക്കുക.</string>
+    <string name="review_check">ക്രമീകരണം പരിശോധിക്കുക</string>
+    <string name="review_invalid">അയച്ചില്ല. തരം, ഐഡി, ഫീൽഡ് മൂല്യങ്ങൾ എന്നിവ പരിശോധിക്കുക.</string>
+    <string name="review_details">വിശദാംശങ്ങൾ</string>
+    <string name="review_offline_remove">ഈ ആപ്പിൽ നിന്ന് ഘടകങ്ങൾ നീക്കം ചെയ്യും. Essentials അത് വീണ്ടും കണക്റ്റുചെയ്യുമ്പോൾ അപ്ഡേറ്റ് ചെയ്ത പട്ടിക ലഭിക്കുന്നു.</string>
+    <string name="review_offline">സംരക്ഷിച്ച ഘടകങ്ങൾ വീണ്ടും കണക്റ്റുചെയ്യുമ്പോൾ Essentials എത്തിച്ചേരും. വിപുലീകരണം പോലുള്ള ഒറ്റത്തവണ കമാൻഡുകൾ വീണ്ടും പ്രവർത്തിക്കില്ല.</string>
+    <string name="help_no_effect">ഒന്നും സംഭവിച്ചില്ല?</string>
+    <string name="help_open">ദ്വീപിൽ നിന്ന് അപ്ലിക്കേഷനുകൾ തുറക്കുന്നതിനുള്ള അനുമതി പരിശോധിക്കുക Essentials</string>
+    <string name="help_expand">30 സെക്കൻഡ് കാത്തിരിക്കുക, ഇഷ്ടാനുസൃത കാഴ്ച ആക്സസ് പരിശോധിക്കുക Essentials.</string>
+    <string name="help_peek">ഈ ആഡ്-ഓൺ ഒരു വരി കാണിക്കാനും Essentials ൽ “ലൈൻ പീക്ക്” ഓണാക്കാനും അനുവദിക്കുക. ഏതെങ്കിലും തുറന്ന ദ്വീപ് പാനൽ അടച്ച് വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് 10 സെക്കൻഡ് കാത്തിരിക്കുക.</string>
+    <string name="review_save">ആപ്പിൽ സംരക്ഷിക്കുക</string>
+    <string name="review_send">ആജ്ഞ അയയ്ക്കുക</string>
+    <string name="warn_panel_only">കോംപാക്ട് ബാറും ലൈനും ഓഫാണ്. ലഭ്യമാണെങ്കിൽ വിപുലീകരിച്ച കാഴ്ച തുറക്കാൻ ഒരു കമാൻഡ് ഉപയോഗിക്കുക.</string>
+    <string name="warn_hidden">ക്യാമറ ഉപയോഗിച്ച് കാണാൻ “കോംപാക്റ്റ് ബാർ കാണിക്കുക” ഓണാക്കുക.</string>
+    <string name="after_send_choose_one">അയച്ചതിനുശേഷം, നിങ്ങൾക്ക് ലൈൻ കാണിക്കാനോ വിപുലീകരിച്ച കാഴ്ച തുറക്കാനോ കഴിയും, രണ്ടും അല്ല.</string>
+    <string name="warn_swipe">ഈ ഇവന്റ് ഇനി ലഭ്യമല്ല.</string>
+    <string name="warn_long_press">Essentials ൽ സജ്ജീകരിച്ചിരിക്കുന്ന ഒരു നീണ്ട പ്രസ് ആക്ഷൻ മുൻഗണന നൽകുന്നു.</string>
+    <string name="warn_tone">Essentials കോംപാക്റ്റ് ബാർ ടെക്സ്റ്റ് നിറം സജ്ജമാക്കുക.</string>
+    <string name="warn_brief_card_tap_replaces_page">Essentials ന്റെ പിന്തുണയ്ക്കുന്ന പതിപ്പുകളിൽ, പേജ് തുറക്കുന്നതിനുപകരം കാർഡ് അതിന്റെ ടാപ്പ് പ്രവർത്തനം നടത്തുന്നു.</string>
+    <string name="warn_brief_card_tap_unsupported">Essentials ന്റെ ഈ പതിപ്പ് അവലോകന കാർഡുകളിലെ ഇഷ്ടാനുസൃത ടാപ്പ് പ്രവർത്തനങ്ങളെ പിന്തുണയ്ക്കുന്നില്ല.</string>
+    <string name="warn_emoji">ഇമോജി കാണിക്കുന്നതിന് ചിത്രം നീക്കം ചെയ്യുക.</string>
+    <string name="review_test">ചേർക്കുന്നതിന് മുമ്പ് പരിശോധിക്കുക</string>
+    <string name="review_json">എന്റെ രൂപം വായിക്കാൻ കഴിഞ്ഞില്ല. JSON ഫോർമാറ്റ് പരിശോധിക്കുക.</string>
+    <string name="warn_priority">മുൻഗണനാ മുൻഗണനകൾ ഉപയോഗിക്കുന്നതിന് മുൻഗണന മായ്ക്കുക.</string>
+    <string name="builder_shape_empty_preview">കാർഡ് ശീർഷകം</string>
+    <string name="brief_shape_unsupported">നിങ്ങളുടെ പതിപ്പ് Essentials വിശാലമായ കാർഡുകൾ മാത്രം കാണിക്കുകയും സ്വന്തം ലേഔട്ട് ഉപയോഗിക്കുകയും ചെയ്യുന്നു.</string>
+    <string name="review_audio_unavailable">ഈ അറ്റാച്ചുമെന്റ് പരീക്ഷിക്കാൻ, ഓഡിയോ അറ്റാച്ചുമെന്റുകളെ പിന്തുണയ്ക്കുന്ന Essentials ന്റെ ഒരു പതിപ്പിലേക്ക് കണക്റ്റുചെയ്യുക.</string>
+    <string name="export_preview_tasker_values">Tasker ചുമതല പ്രവർത്തിക്കുമ്പോൾ വേരിയബിളുകളിൽ പൂരിപ്പിക്കുന്നു. ആഡ്-ഓൺ പ്രവർത്തനത്തിന് മുമ്പ് നിങ്ങളുടെ സ്വന്തം വേരിയബിളുകൾ സജ്ജമാക്കുക.</string>
+    <string name="brief_shape_pair_hint">ചതുരവും വീതിയുള്ള കാർഡുകളും കലർത്തുന്നതിന്, ഓരോ കാർഡും വ്യത്യസ്ത ഐഡി നൽകുകയും അതിന്റെ ആകൃതി ഇവിടെ തിരഞ്ഞെടുക്കുകയും ചെയ്യുക. Essentials ലെ ഈ ആഡ്-ഓണിനുള്ള ഒരു ആകൃതി വ്യക്തിഗത തിരഞ്ഞെടുപ്പുകളെ അസാധുവാക്കുന്നു.</string>
+    <string name="review_sample_value">ഉദാഹരണം</string>
+    <string name="review_sample_warning">ഈ പ്രിവ്യൂ സാമ്പിൾ ഡാറ്റ ഉപയോഗിക്കുന്നു. യഥാർത്ഥ മൂല്യങ്ങൾ കാണാൻ, ചുമതല പ്രവർത്തിപ്പിക്കുക Tasker.</string>
+    <string name="review_send_literal">എന്തായാലും അയയ്ക്കുക</string>
+    <string name="review_save_literal">എന്തായാലും സംരക്ഷിക്കുക</string>
+    <string name="review_send_literal_warning">സാമ്പിൾ മൂല്യങ്ങളല്ല, എഴുതിയ വേരിയബിൾ നാമങ്ങളാണ് ടെസ്റ്റ് ഉപയോഗിക്കുന്നത്.</string>
+    <string name="review_literal_unavailable">Tasker ഈ ടെസ്റ്റ് പ്രവർത്തിപ്പിക്കുന്നതിന് മുമ്പ് വാചകം ഒഴികെയുള്ള ഫീൽഡുകൾ പൂരിപ്പിക്കേണ്ടതുണ്ട്. ഈ ദൌത്യം നിർവഹിക്കുക Tasker.</string>
+    <string name="review_command_not_run">Tasker ചുമതല പ്രവർത്തിക്കുമ്പോൾ വേരിയബിളുകളിൽ പൂരിപ്പിക്കുന്നു. ഈ കമാൻഡ് പ്രിവ്യൂവിൽ പ്രവർത്തിക്കില്ല.</string>
+    <string name="review_sent_short">അയച്ചത് Essentials</string>
+    <string name="review_saved_offline">ആപ്പിൽ സംരക്ഷിച്ചു. അയച്ചില്ല.</string>
+    <string name="review_audio_skipped">Essentials ഈ അറ്റാച്ചുമെന്റ് ഉപയോഗിക്കാൻ കഴിഞ്ഞില്ല</string>
+    <string name="review_extensions_short">കയറ്റുമതി ചെയ്യുമ്പോൾ വിരമിച്ച ഓപ്ഷനുകൾ ഒഴിവാക്കുന്നു Essentials.</string>
+    <string name="review_follow_up_short">പ്രിവ്യൂ അല്ലെങ്കിൽ തുറക്കൽ: %1$s</string>
+    <string name="profile_offer_title">ഒരു പ്രൊഫൈൽ സംരക്ഷിക്കുന്നതും Tasker?</string>
+    <string name="profile_offer_description">ടെമ്പ്ലേറ്റ് തയ്യാറാണ്. പ്രൊഫൈലിൽ ഒരു ടാസ്ക് ഉൾപ്പെടുന്നു, അത് എപ്പോൾ പ്രവർത്തിപ്പിക്കണമെന്ന് പറയുന്നു Tasker.</string>
+    <string name="profile_offer_save">പ്രൊഫൈൽ ഫയൽ സംരക്ഷിക്കുക</string>
+    <string name="profile_offer_skip">ഇപ്പോൾ ഇല്ല</string>
+    <string name="profile_intro">ഒരു പ്രൊഫൈൽ തിരഞ്ഞെടുക്കുക, ഫയൽ സംരക്ഷിക്കുക, തുടർന്ന് അത് ഇറക്കുമതി ചെയ്യുക Tasker.</string>
+    <string name="profile_battery">ലൈവ് ബാറ്ററി നില</string>
+    <string name="profile_battery_desc">ബാറ്ററി ലെവൽ മാറുമ്പോൾ കോംപാക്റ്റ് ബാർ അപ്ഡേറ്റ് ചെയ്യുക.</string>
+    <string name="profile_charging_desc">നിങ്ങൾ പ്രവേശിക്കുമ്പോൾ അത് പ്രത്യക്ഷപ്പെടുന്നു. നിങ്ങൾ അൺലോക്ക് ചെയ്യുമ്പോൾ അപ്രത്യക്ഷമാകും.</string>
+    <string name="profile_help">ഞാൻ എങ്ങനെ ഒരു പ്രൊഫൈൽ ഇറക്കുമതി ചെയ്യും?</string>
+    <string name="profile_import_step">പ്രൊഫൈലുകൾ ടാബ് Tasker ൽ സൂക്ഷിക്കുക, ഇറക്കുമതി തിരഞ്ഞെടുക്കുക. പ്രൊജക്ട് ബാറിൽ നിന്ന് ഇറക്കുമതി ചെയ്യരുത്.</string>
+    <string name="profile_setup_step">നിങ്ങൾ ഒരു ടോക്കൺ ഇല്ലാതെ സംരക്ഷിച്ചിട്ടുണ്ടെങ്കിൽ, ഓരോ ദ്വീപ് പ്രവർത്തനവും തുറക്കുക Tasker. കയറ്റുമതി തിരഞ്ഞെടുക്കുക → Tasker സംരക്ഷിക്കുക, തുടർന്ന് പ്രൊഫൈൽ പ്രവർത്തനക്ഷമമാക്കുക.</string>
+    <string name="profile_open_tasker">തുറന്ന Tasker</string>
+    <string name="profile_private_warning">സ്വകാര്യ ഫയലിൽ നിങ്ങളുടെ ആക്സസ് ടോക്കൺ അടങ്ങിയിരിക്കുന്നു. അത് പങ്കുവയ്ക്കരുത്. പ്രൊഫൈൽ ഇറക്കുമതി ചെയ്ത ശേഷം ഇത് ഇല്ലാതാക്കുക.</string>
+    <string name="profile_save_private">എനിക്ക് വേണ്ടി മാത്രം</string>
+    <string name="profile_save_shareable">ടോക്കൺ ഇല്ലാതെ സംരക്ഷിക്കുക</string>
+    <string name="profile_private_saved">സ്വകാര്യ ഫയൽ സംരക്ഷിച്ചു. Tasker ൽ, പ്രൊഫൈലുകൾ കൈവശം വയ്ക്കുക, ഇറക്കുമതി തിരഞ്ഞെടുക്കുക. ഇറക്കുമതി ചെയ്ത ശേഷം ഫയൽ നീക്കം ചെയ്യുക.</string>
+    <string name="profile_private_local_only">നിങ്ങളുടെ ടോക്കൺ ഉപയോഗിച്ച് ഒരു ഫയലിനായി ഈ ഉപകരണത്തിൽ ഒരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="profile_saved">ഫയൽ സംരക്ഷിച്ചു. Tasker ൽ, പ്രൊഫൈലുകൾ കൈവശം വയ്ക്കുക, ഇറക്കുമതി തിരഞ്ഞെടുക്കുക.</string>
+    <string name="profile_save_failed">പ്രൊഫൈൽ ഫയൽ സംരക്ഷിക്കാൻ കഴിയില്ല.</string>
+    <string name="image_size_title">ചിത്രം വളരെ വലുതാണ്</string>
+    <string name="image_size_confirm">ഈ ചിത്രം വളരെ വലുതാണ് Tasker. ബാക്കിയുള്ളവ ഇല്ലാതെ സംരക്ഷിക്കുക, അല്ലെങ്കിൽ തിരികെ പോയി ഒരു ചെറിയ ചിത്രം ഉപയോഗിക്കുക.</string>
+    <string name="image_size_save_without">ചിത്രം ഇല്ലാതെ സംരക്ഷിക്കുക</string>
+    <string name="image_size_omitted">ഇത് വളരെ വലുതായതിനാൽ ചിത്രം സ്വിച്ച് ഓഫ് ചെയ്തു.</string>
+    <string name="tasker_size_title">കോൺഫിഗറേഷൻ വളരെ വലുതാണ്</string>
+    <string name="tasker_size_reduce">Tasker ലേക്ക് അയയ്ക്കാൻ വളരെയധികം ഡാറ്റയുണ്ട്. ചെറിയതോ കുറഞ്ഞതോ ആയ ചിത്രങ്ങൾ ഉപയോഗിക്കുക, വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="line_preview_label">ലൈൻ പ്രിവ്യൂ</string>
+    <string name="pill_text_colors_from_essentials">Essentials കോംപാക്റ്റ് ബാർ ടെക്സ്റ്റ് നിറം നിയന്ത്രിക്കുന്നു.</string>
+    <string name="pill_icon_chip_hint">ദ്വീപ് ആക്സന്റ് ഉപയോഗിക്കുന്ന ഐക്കണുകൾക്കായി, ചിപ്പ് മോഡ് പശ്ചാത്തലത്തിൽ ഊന്നൽ നൽകുകയും ഐക്കൺ കറുപ്പിലേക്ക് ആകർഷിക്കുകയും ചെയ്യുന്നു. ഐക്കണിലെ ആക്സന്റ് ഉപയോഗിക്കുന്നതിന് ഈ ആഡ്-ഓൺ വേണ്ടി “ഒരു ചിപ്പായി കാണിക്കുക” ഓഫാക്കുക.</string>
+    <string name="tone_follows_essentials">ഇത് ദ്വീപിന്റെ നിലവിലെ നിറത്തെ പിന്തുടരുന്നു. സംഗീതത്തിലൂടെ അത് മാറാം.</string>
+    <string name="export_save_does_not_run">ഇവിടെ സംരക്ഷിക്കുന്നത് പ്രവർത്തനത്തെ ക്രമീകരിക്കുന്നു. ഘടകം അയയ്ക്കുന്നതിന് Tasker ടാസ്ക് പ്രവർത്തിപ്പിക്കുക.</string>
+    <string name="export_copy_does_not_send">കോപ്പി ഒന്നും അയക്കുന്നില്ല. ഇപ്പോൾ ഇത് പരീക്ഷിക്കുക, ടെസ്റ്റ് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="builder_line_tap_note">ലൈൻ ടാപ്പുചെയ്യുന്നത് അത് പ്രാപ്തമാക്കിയിട്ടുണ്ടെങ്കിൽ വിപുലീകരിച്ച കാഴ്ച തുറക്കുന്നു. ഇത് കോംപാക്റ്റ് ബാറിന്റെ ടാപ്പ് പ്രവർത്തനം പ്രവർത്തിപ്പിക്കുന്നില്ല.</string>
+    <string name="builder_document_failed">ഇത് ഉപയോഗിക്കാൻ കഴിയില്ല JSON അല്ലെങ്കിൽ ഫയൽ. വീണ്ടും ശ്രമിക്കാൻ ഇറക്കുമതി JSON തുറക്കുക.</string>
+    <string name="builder_document_saved">JSON ഫയൽ സംരക്ഷിച്ചു.</string>
+    <string name="builder_library_failed">ലൈബ്രറി അപ്ഡേറ്റ് ചെയ്യാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക, അത് തുറക്കുക.</string>
+    <string name="builder_feedback_topic_line">ടെക്സ്റ്റ് ലൈൻ</string>
+    <string name="builder_feedback_topic_colors">ഐക്കൺ നിറങ്ങൾ</string>
+    <string name="builder_feedback_topic_gestures">ആംഗ്യങ്ങൾ</string>
+    <string name="builder_feedback_topic_id">എലമെന്റ് ഐഡി</string>
+    <string name="builder_feedback_topic_tasker">Tasker വേരിയബിളുകൾ</string>
+    <string name="builder_feedback_topic_export">എക്‌സ്‌പോർട്ട്</string>
+    <string name="builder_feedback_topic_brief">അവലോകനം കാർഡ്</string>
+    <string name="builder_feedback_topic_image">ചിത്രങ്ങള്</string>
+    <string name="builder_inline_full_preview_hint">മുഴുവൻ കാഴ്ചയും കാണുന്നതിന് പ്രിവ്യൂ വിപുലീകരിക്കുക.</string>
+    <string name="builder_appearance_preview_note">ഇവിടെ നിയന്ത്രണങ്ങൾ ശ്രമിക്കുക. പ്രിവ്യൂ Tasker അല്ലെങ്കിൽ Essentials ലേക്ക് ഒന്നും അയയ്ക്കുന്നില്ല.</string>
+    <string name="builder_feedback_open">ഫീഡ്ബാക്ക് കാണുക</string>
+    <string name="main_navigation_tip">പുതിയ ആംഗ്യങ്ങൾ · എഡിറ്റർ തുറന്ന് ഘട്ടങ്ങളിലൂടെ നീങ്ങാൻ സ്ക്രീനിൽ എവിടെയും സ്വൈപ്പ് ചെയ്തു. തിരിച്ചു പോകാനുള്ള അവകാശം.</string>
+    <string name="appearance_reduce_motion">ചലനം കുറയ്ക്കുക</string>
+    <string name="appearance_reduce_motion_description">പരിവർത്തനങ്ങളില്ലാതെ പേജുകളും പാനലുകളും കാണിക്കുക. ഫീഡ്ബാക്ക് ദൃശ്യമായി തുടരുന്നു.</string>
+    <string name="preview_interaction_note">അതിന്റെ പ്രവർത്തനം കാണുന്നതിന് കോംപാക്റ്റ് ബാർ അല്ലെങ്കിൽ ലൈൻ ടാപ്പുചെയ്യുക അല്ലെങ്കിൽ പിടിക്കുക. ഒന്നും അയച്ചിട്ടില്ല.</string>
+    <string name="preview_interaction_tap">ഒരു ടാപ്പ് ശ്രമിക്കുക</string>
+    <string name="preview_interaction_hold">ഒരു നീണ്ട പ്രസ്സ് ശ്രമിക്കുക</string>
+    <string name="preview_interaction_tapped">ടാപ്പ് ചെയ്യുക</string>
+    <string name="preview_interaction_held">അമർത്തിപ്പിടിക്കുക</string>
+    <string name="preview_interaction_host_default">Essentials തീരുമാനിക്കുന്നത്</string>
+    <string name="preview_interaction_variable">Tasker അത് പ്രവർത്തിക്കുമ്പോൾ പ്രവർത്തനം സജ്ജമാക്കുക</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">കാപ്സ്യൂൾ</string>
+    <string name="preview_interaction_short_note">ടാപ്പ് ചെയ്യുക അല്ലെങ്കിൽ പിടിക്കുക. ഒന്നും അയച്ചിട്ടില്ല.</string>
+    <string name="preview_controls_note">ഇവിടെ നിയന്ത്രണങ്ങൾ ശ്രമിക്കുക. ഒന്നും അയച്ചിട്ടില്ല.</string>
+    <string name="preview_option_on">സ്വിച്ച് ഓൺ ചെയ്യുക</string>
+    <string name="preview_option_off">സ്വിച്ച് ഓഫ് ചെയ്യുക</string>
+    <string name="preview_brief_tapped">ഒരു ഓവർവ്യൂ കാർഡിൽ ടാപ്പുചെയ്യുക</string>
+    <string name="preview_panel_tapped">പാനൽ ടാപ്പുചെയ്തു</string>
+    <string name="preview_attachment_hide">ഓഡിയോ പാനൽ മറയ്ക്കുക</string>
+    <string name="preview_attachment_show">ഓഡിയോ പാനൽ കാണിക്കുക</string>
+    <string name="preview_attachment_hidden">പ്രിവ്യൂവിൽ ഒളിപ്പിച്ച ഓഡിയോ പാനൽ</string>
+    <string name="preview_attachment_shown">പ്രിവ്യൂവിൽ കാണിച്ചിരിക്കുന്ന ഓഡിയോ പാനൽ</string>
+    <string name="preview_line_opens_view">വിപുലീകരിച്ച കാഴ്ച തുറക്കുക</string>
+    <string name="preview_line_no_view">തുറക്കാൻ വിപുലീകരിച്ച കാഴ്ചയില്ല</string>
+    <string name="preview_brief_opened">അവലോകനം പേജ് തുറന്നു</string>
+    <string name="unknown_tasker_variable">അജ്ഞാത Tasker വേരിയബിൾ: %1$s</string>
+    <string name="invalid_tasker_query">Tasker ൽ എന്താണ് പരിശോധിക്കേണ്ടത് എന്ന് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="app_language">ആപ്പിന്റെ ഭാഷ</string>
+    <string name="language_no_results">പൊരുത്തപ്പെടുന്ന ഭാഷകളില്ല</string>
+    <string name="whats_new_language_body">പേര് അല്ലെങ്കിൽ ഭാഷാ കോഡ് ഉപയോഗിച്ച് തിരയുക. എഡിറ്ററും Tasker എഡിറ്റർമാരും നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ് ഉപയോഗിക്കുന്നു.</string>
+    <string name="whats_new_translation_body">ഇത് വിവർത്തനം ചെയ്യുന്നതിന് ഒരു വരി പിടിക്കുക അല്ലെങ്കിൽ ക്രമീകരണങ്ങളിൽ കാണാതായ ലേബലുകൾ അവലോകനം ചെയ്യുക. നിങ്ങളുടെ മാറ്റങ്ങൾ നിങ്ങൾക്ക് കയറ്റുമതി ചെയ്യാൻ കഴിയും XML. കയറ്റുമതി ഘട്ടം ഇപ്പോൾ നിങ്ങളുടെ കോൺഫിഗറേഷനിൽ ശ്രദ്ധ കേന്ദ്രീകരിക്കുന്നു.</string>
+    <string name="whats_new_hosts">ഓട്ടോമേഷൻ ആപ്പുകൾ</string>
+    <string name="whats_new_hosts_body">ഒരേ പ്ലഗ്-ഇൻ ഉപയോഗിക്കുക Tasker, MacroDroid അല്ലെങ്കിൽ Automate. ഒരു ദ്വീപ് പ്രവർത്തനം, ഇവന്റ് അല്ലെങ്കിൽ അവസ്ഥ തിരഞ്ഞെടുക്കുക.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">പതിപ്പ് %1$s</string>
+    <string name="whats_new_preview">ഒറ്റനോട്ടത്തിൽ കോംപാക്റ്റ് ബാറും ലൈനും</string>
+    <string name="whats_new_preview_body">പിൻ ചെയ്ത പ്രിവ്യൂ രണ്ടും അനുയോജ്യമാകുമ്പോൾ വിശാലമായ കോംപാക്റ്റ് ബാറും ലൈനും ഒരുമിച്ച് കാണിക്കുന്നു. വിപുലീകരിക്കാൻ ടാപ്പുചെയ്യുക അല്ലെങ്കിൽ സ്വൈപ്പുചെയ്യുക. ∙ പൂശിയ കാഴ്ച കാണാൻ കാപ്സ്യൂളിൽ മാറുക.</string>
+    <string name="whats_new_test">ദ്വീപിലെ പ്രിവ്യൂ അല്ലെങ്കിൽ ടെസ്റ്റ്</string>
+    <string name="whats_new_test_body">ഒന്നും അയയ്ക്കാതെ പ്രിവ്യൂവിലെ കാർഡുകൾ, സ്വിച്ചുകൾ, ബട്ടണുകൾ, പേജുകൾ എന്നിവ അവലോകനം ചെയ്യാൻ ശ്രമിക്കുക. ഒരു യഥാർത്ഥ പരീക്ഷയ്ക്കുള്ള ടെസ്റ്റ് തിരഞ്ഞെടുക്കുക Essentials.</string>
+    <string name="whats_new_feedback">ഒരു സ്ഥലത്ത് ഫീഡ്ബാക്ക്</string>
+    <string name="whats_new_feedback_body">ഫീഡ്ബാക്ക് മുന്നറിയിപ്പുകൾ കാണിക്കുന്നു, ഒരു ഘടകം മറയ്ക്കപ്പെടാനുള്ള കാരണങ്ങൾ, ഏറ്റവും പുതിയ പരിശോധനാ ഫലം.</string>
+    <string name="whats_new_navigation">വ്യക്തമായ ഓപ്ഷനുകളും നാവിഗേഷനും</string>
+    <string name="whats_new_navigation_body">സ്റ്റെപ്പുകൾ അല്ലെങ്കിൽ സ്ക്രീനുകൾ മാറ്റാൻ സ്വൈപ്പുചെയ്യുക. ആനിമേഷനുകൾ കുറയ്ക്കുന്നതിന്, തുറന്ന ക്രമീകരണങ്ങൾ → രൂപം → ചലനം കുറയ്ക്കുക.</string>
+    <string name="whats_new_images">ഇമേജുകൾ ചേർക്കുന്നതിനുള്ള കൂടുതൽ വഴികൾ</string>
+    <string name="whats_new_images_body">നിങ്ങളുടെ ഫയലുകൾ, ഒരു ഇമേജ് ലിങ്ക് അല്ലെങ്കിൽ ഒരു Tasker വേരിയബിൾ എന്നിവയിൽ നിന്ന് ഒരു ചിത്രം തിരഞ്ഞെടുക്കുക. ലിങ്കുചെയ്ത ഇമേജുകൾ ഡൌൺലോഡുകളിലേക്ക് സംരക്ഷിച്ചിട്ടില്ല.</string>
+    <string name="whats_new_fixes">ഒരു സ്റ്റീഡിയർ ബിൽഡർ</string>
+    <string name="whats_new_fixes_body">സ്ക്രോളിംഗ് ഇനി അബദ്ധത്തിൽ പ്രിവ്യൂ അടയ്ക്കില്ല. ഒരു ടെസ്റ്റ് ഇനി രണ്ടുതവണ സ്ഥിരസ്ഥിതി കോംപാക്റ്റ് ബാർ കാണിക്കില്ല.</string>
+    <string name="whats_new_original">യഥാർത്ഥ Essentials</string>
+    <string name="whats_new_original_body">ആഡ്-ഓൺ യഥാർത്ഥ പിന്തുണയ്ക്കുന്ന സവിശേഷതകൾ ഉപയോഗിക്കുന്നു Essentials.</string>
+    <string name="whats_new_options">ക്ലിയർ പിന്തുണയുള്ള ഓപ്ഷനുകൾ</string>
+    <string name="whats_new_options_body">പുതിയ കോൺഫിഗറേഷനുകൾ വിരമിച്ച ടൈമറുകൾ, പ്രവർത്തനങ്ങൾ, അപ്ലിക്കേഷൻ വേരിയന്റുകൾ എന്നിവ ഒഴിവാക്കുന്നു. കോംപാക്റ്റ് ബാറുകൾ, ഓവർവ്യൂ കാർഡുകൾ, അറ്റാച്ചുമെന്റുകൾ, സ്വിച്ചുകൾ എന്നിവ ഇപ്പോഴും ലഭ്യമാണ്.</string>
+    <string name="whats_new_profiles">നിലവിലുള്ള പ്രൊഫൈലുകൾ</string>
+    <string name="whats_new_profiles_body">നിലവിലുള്ള പ്രൊഫൈലുകൾ ഇപ്പോഴും തുറന്നിരിക്കുന്നു. അയയ്ക്കുന്നതും കയറ്റുമതി ചെയ്യുന്നതും പിന്തുണയ്ക്കുന്ന ക്രമീകരണങ്ങൾ നിലനിർത്തുകയും വിരമിച്ച ഓപ്ഷനുകൾ ഒഴിവാക്കുകയും ചെയ്യുന്നു.</string>
+    <string name="whats_new_compact">കോംപാക്ട് ബാറിൽ വിടവുകൾ ഇല്ല</string>
+    <string name="whats_new_compact_body">കാണാതായ ഒരു ഐക്കണിന്റെ ഔദ്യോഗിക രംഗമാണ് ചിത്രം. ഒരു ശൂന്യമായ കോംപാക്റ്റ് ബാർ ഇനി ദ്വീപിലേക്ക് ഒരു ഡോട്ട് ചേർക്കുന്നില്ല.</string>
+    <string name="whats_new_fields">വ്യക്തമായ ഫോമുകൾ</string>
+    <string name="whats_new_fields_body">സന്ദേശങ്ങൾ പരിഹരിക്കുന്നതിന് ഫീൽഡുകളിലേക്ക് വിരൽ ചൂണ്ടുന്നു. ആക്ഷൻ പേരുകൾ എഡിറ്ററിലും Tasker യിലും പൊരുത്തപ്പെടുന്നു.</string>
+    <string name="whats_new_expiry">സംരക്ഷിച്ച കാർഡുകളും Tasker വേരിയബിളുകളും</string>
+    <string name="whats_new_expiry_body">ഒരു റീസൈക്കിന് ശേഷം വീണ്ടും സമയം പരിശോധിക്കുന്നു. ഒരു ടാർഗെറ്റ് വേരിയബിൾ ശൂന്യമാണെങ്കിൽ പുതിയ പ്രവർത്തനങ്ങൾ നിർത്തുന്നു. നിങ്ങൾക്ക് ഇപ്പോഴും ഒരു ശൂന്യമായ മൂല്യത്തോടെ ഡിസ്പ്ലേ ടെക്സ്റ്റ് മായ്ക്കാൻ കഴിയും.</string>
+</resources>

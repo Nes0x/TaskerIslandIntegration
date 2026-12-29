@@ -150,6 +150,8 @@ CI uses the normal Maven Central endpoint first to retain Gradle's cache identit
 
 ## Language selection
 
+Keep app translations in `app/src/main/res` and translations of missing Kit labels in `island-kit-translations/src/main/res`. Both resource directories feed the same Android build and translation catalog. The extra directory contains only localized resources. Check for redundant overrides after a Kit update. The additional languages include machine-assisted translations and can benefit from native speaker review.
+
 Settings uses the shared Kit catalog, region icons and localized search terms. LocalizedActivity delegates to Android app locales from API 33 and applies a private activity configuration on APIs 30 to 32. The main and plugin activities share this base. Keep language tags outside profile JSON. Check LanguagePickerUiTest and SharedLocaleResourcesTest, then verify recreation with a partially edited draft on both API paths.
 
 Both activities mount the Island Kit TranslationHost in IslandTheme. The app supplies its settings entry and contribution destination. Run `python ../nesland-island-kit/scripts/generate_translation_catalog.py .` from the app checkout after changing strings. Commit the generated catalog, locale coverage and resource keep file together. Resolve display labels through the shared UI helpers. Do not feed translated strings into commands, credentials, profile XML or SDK payloads.

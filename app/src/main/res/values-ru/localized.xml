@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - Показать</string>
+    <string name="profile_remove">%1$s - Удалить</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">Сохранить элемент</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">Обновления приложений</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">Покажите контент из Tasker, MacroDroid или Automate на острове.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Копировать для Send Intent</string>
+    <string name="update_notification_title">Доступна версия %1$s</string>
+    <string name="update_notification_text">Посмотрите, что изменилось, и получите обновление на GitHub.</string>
+    <string name="essentials_original">Оригинал Essentials</string>
+    <string name="essentials_unknown_publisher">Нераспознанная Essentials подпись. Прежде чем предоставлять доступ, проверьте, откуда взялось приложение.</string>
+    <string name="essentials_not_found">Установите Essentials, чтобы показать элементы на острове.</string>
+    <string name="essentials_extended_supported">Essentials управляет временем отображения и жестами смахивания.</string>
+    <string name="essentials_extended_unsupported">Essentials больше не поддерживает эту настройку. Выберите другую.</string>
+    <string name="host_connected">Подключено к Essentials.</string>
+    <string name="host_disconnected">Соединение с Essentials прервано.</string>
+    <string name="host_access_revoked">Доступ отозван: %1$s</string>
+    <string name="updates_heading">Установленная версия %1$s</string>
+    <string name="updates_description">Проверяйте GitHub наличие новой стабильной версии примерно раз в день.</string>
+    <string name="updates_notification_switch">Проверяйте ежедневно и сообщайте мне</string>
+    <string name="updates_allow_notifications">Разрешить уведомления</string>
+    <string name="updates_enable_again">Снова включите проверки, чтобы получать оповещения об обновлениях.</string>
+    <string name="updates_check_failed">Не удалось проверить наличие обновлений. Повторите попытку позже.</string>
+    <string name="updates_current">Вы в курсе событий.</string>
+    <string name="updates_checking">Проверка…</string>
+    <string name="updates_check">Проверить обновления</string>
+    <string name="updates_settings_unavailable">Не удалось открыть настройки уведомлений.</string>
+    <string name="updates_no_browser">Не удалось открыть страницу релиза.</string>
+    <string name="updates_download">Посмотреть версию %1$s на GitHub</string>
+    <string name="plugin_event_support">Выбранное событие острова запускает вашу задачу. Доступные события зависят от Essentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials больше не отправляет это событие.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">Островок</string>
+    <string name="main_essentials_connected">Подключено к Essentials</string>
+    <string name="main_connect_essentials">Подключиться к Essentials</string>
+    <string name="main_saved_items_empty">Отправьте элемент из редактора или Tasker, чтобы увидеть его здесь.</string>
+    <string name="main_remove_all_items">Удалить все элементы</string>
+    <string name="main_appearance">Внешний вид</string>
+    <string name="main_appearance_summary">Тема и цвета</string>
+    <string name="main_host">Подключение к Essentials</string>
+    <string name="main_host_summary">Статус подключения и разрешения</string>
+    <string name="main_api">Доступ и интеграция</string>
+    <string name="main_api_summary">Кто может открывать приложение и отправлять команды</string>
+    <string name="main_diagnostics_summary">Отправьте тест или просмотрите последние события</string>
+    <string name="main_updates_summary">Версия и уведомления</string>
+    <string name="main_about">О приложении</string>
+    <string name="main_about_summary">Лицензии и исходный код</string>
+    <string name="main_back_to_settings">Вернуться к настройкам</string>
+    <string name="palette_custom_contrast">Приложение настраивает выбранный цвет, чтобы текст оставался читаемым.</string>
+    <string name="appearance_palette">Цветовая гамма</string>
+    <string name="main_app_theme">Тема приложения</string>
+    <string name="main_api_token">API жетон</string>
+    <string name="main_api_token_description">Плагин добавит токен за вас. В Send Intent вставьте сами. Если вы измените токен, сохраните свои действия еще раз.</string>
+    <string name="main_generate_token">Создать новый токен</string>
+    <string name="main_allow_unauthenticated">Разрешить команды без токена</string>
+    <string name="main_unauthenticated_warning">Любое приложение сможет отправлять команды и читать данные о событиях. Другие приложения могут отправлять ложные события TAPPED, даже если эта опция отключена.</string>
+    <string name="main_allow_open_app">Пусть Остров откроет это приложение</string>
+    <string name="main_open_app_note">Если этот параметр отключен, жест отправляет событие на Tasker без открытия приложения.</string>
+    <string name="main_manual_json_test">Тест с JSON</string>
+    <string name="main_paste_configuration">Вставить JSON</string>
+    <string name="main_configuration_error">Ошибка конфигурации: %1$s</string>
+    <string name="main_event_log">Недавние события</string>
+    <string name="main_no_events">Пока нет событий.</string>
+    <string name="main_gpl_notice">Никакой гарантии. Вы можете распространять и изменять эту программу в разделе GPLv3.</string>
+    <string name="main_no_active_connection">Не подключен к Essentials.</string>
+    <string name="main_connected_schema">Подключено к Essentials · SDK %1$s</string>
+    <string name="main_host_supports_attachments">Доступны аудио-приложения.</string>
+    <string name="main_host_no_attachments">Аудио вложения недоступны в этой версии Essentials.</string>
+    <string name="main_revoke_access">Отозвать доступ</string>
+    <string name="main_revoke_title">Отключиться от Essentials?</string>
+    <string name="main_revoke_body">Это удалит элементы дополнения с Острова. Чтобы вернуть их обратно, включите надстройку в Essentials и снова разрешите доступ.</string>
+    <string name="warn_track_title_limit">Essentials проверяет первые 120 символов заголовка.</string>
+    <string name="warn_cell_text_limit">Каждое компактное поле бара подходит до 32 символов.</string>
+    <string name="warn_switch_title_limit">Имена переключателей могут содержать до 48 символов.</string>
+    <string name="preview_approximate">Примерный предварительный просмотр</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d сохранённый элемент</item>
+        <item quantity="few">%1$d сохранённых элемента</item>
+        <item quantity="many">%1$d сохранённых элементов</item>
+        <item quantity="other">%1$d сохранённых элементов</item>
+    </plurals>
+    <string name="invalid_tasker_token">Снова откройте это действие в приложении автоматизации и сохраните его еще раз.</string>
+    <string name="invalid_configuration">Проверьте настройки действия и сохраните еще раз.</string>
+    <string name="send_invalid_json">Команда отклонена. Проверьте формат JSON.</string>
+    <string name="send_rejected">Команда отклонена: %1$s</string>
+    <string name="query_fork">Устаревший запрос</string>
+    <string name="plugin_forkstate">Пенсионное состояние</string>
+    <string name="variable_kind_description">Тип островного элемента: item, brief, attach or option</string>
+    <string name="variable_key_description">Идентификатор элемента</string>
+    <string name="variable_gesture_description">Действие или жест, вызвавший событие</string>
+    <string name="variable_id_description">Идентификатор кнопки или переключателя</string>
+    <string name="variable_value_description">Значение кнопки, отправленный текст, номер страницы или состояние переключения.</string>
+    <string name="variable_data_description">Дополнительные данные из элемента</string>
+    <string name="variable_installed_description">Установлен ли Essentials</string>
+    <string name="variable_connected_description">Подключено ли приложение к Essentials</string>
+    <string name="variable_version_description">Версия Essentials</string>
+    <string name="variable_fork_description">Этот устаревший запрос всегда возвращает false.</string>
+    <string name="variable_active_description">Сохранен ли элемент и не истек ли срок его действия</string>
+    <string name="variable_items_description">Идентификаторы сохраненных элементов, срок действия которых не истек</string>
+    <string name="inline_provider_card_preview_sdk">Предварительный просмотр пользовательской карты</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Просмотр жестов и событий</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">Когда переключатель снят</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Копировать для Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Скопировано. Вставьте его в поле «Дополнительно» в Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON скопировано.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Экспорт и тестирование исключают устаревший таймер и обратные вызовы смахивания. Остальные настройки остаются в черновике.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">Предварительный просмотр (приблизительный)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">Изменить тип?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">Несохраненные изменения будут потеряны.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">Изменить</string>
+    <string name="inline_cancel_369629f8" formatted="false">Отмена</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">Недействительно JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">Очистить форму?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Вы потеряете введенные вами значения.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">Очистить</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Устаревшие варианты</string>
+    <string name="inline_view_preview_29c42fe5">При расширении</string>
+    <string name="inline_warnings_1_s_ccf2942d">Предупреждения (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker предоставляет эти значения</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Это действие закрывает страницу сразу после ее открытия.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">Нет эффекта</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">Посмотреть порядок действий</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Добавьте от 1 до 23 допустимых элементов.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Оставьте идентификатор пустым, чтобы использовать «default».</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Без идентификатора новый элемент заменяет элемент с идентификатором «default».</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Введите прогресс от 0 до 100.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Введите продолжительность от 0 до 86400 секунд.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Включите расширенный вид, чтобы установить таймер.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">Установите высоту между %1$s и %2$s dp.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">Установите высоту страницы от 80 до 640 dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">Используйте одну или две ячейки с разными идентификаторами. В противном случае компактную панель использует свою стандартную компоновку.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">Страница закроется, прежде чем вы сможете использовать кнопки. Выберите «Показать страницу», чтобы она оставалась открытой.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">Включите расширенный вид, чтобы открыть панель.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">Изменятся только введенные вами настройки.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: неверный цвет «%2$s».</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Добавьте от 1 до 8 страниц с контентом.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Уменьшите размер изображения. Лимит сообщений составляет около 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Проведение закрывает вид, но сохраняет элемент.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Открытие приложения отключено в настройках. Вместо этого этот жест уведомит Tasker.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">Файл слишком большой</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">Скопированные данные не включают ваш токен. Выберите «Импорт», чтобы применить вставленные изменения.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">Вставить</string>
+    <string name="inline_copy_9aafa61c" formatted="false">Копировать</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">Открыть файл</string>
+    <string name="inline_save_file_14bfef85" formatted="false">Сохранить файл</string>
+    <string name="inline_import_580ed47d" formatted="false">Импорт</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Проекты сохраняются на этом устройстве без токена. Сохранение проекта ничего не отправляет на Остров.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">Название проекта</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">Сохранить как новый</string>
+    <string name="inline_update_42940a34" formatted="false">Обновить</string>
+    <string name="inline_search_a52581e4" formatted="false">Поиск</string>
+    <string name="inline_all_b05db1a9" formatted="false">Все</string>
+    <string name="inline_rename_3b70a9be" formatted="false">Переименовать</string>
+    <string name="inline_duplicate_ae837577" formatted="false">Дублировать</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">Подтвердить удаление</string>
+    <string name="inline_delete_df25eeee" formatted="false">Удалить</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">Элементы сохраненного острова</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">Пользовательское действие:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">Игнорировать</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">Скрыть варианты действий</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Все действия и порядок</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Укажите от 1 до 23 элементов в записях.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">Группа сохраняет только элементы. Отправляйте команды, например открытие панели, отдельно.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">Неизвестное действие: %1$s</string>
+    <string name="manage_token">Показать или изменить токен</string>
+    <string name="token_value">Токен</string>
+    <string name="save_token">Сохранить токен</string>
+    <string name="change_token">Изменить токен?</string>
+    <string name="token_warning">Сохраненные Tasker действия и профили перестанут работать, пока вы не сохраните их снова. Также обновите токен в Send Intent.</string>
+    <string name="licenses">Лицензии</string>
+    <string name="signature_detail">Отпечаток пальца сертификата подписи\n%1$s</string>
+    <string name="portable_explanation">Эти устаревшие опции недоступны в новых Essentials конфигурациях.</string>
+    <string name="no_matches">Нет соответствующих элементов</string>
+    <string name="unsupported_target">Выберите другой тип. Эту команду нельзя использовать с %1$s.</string>
+    <string name="variable_delivery_description">Код состояния команды</string>
+    <string name="variable_feedback_description">Результат команды и пропущенные изменения</string>
+    <string name="delivery_sent">Отправлено в Essentials. Проверьте остров на предмет результата.</string>
+    <string name="delivery_offline">Не отправлено. Сначала подключитесь к Essentials.</string>
+    <string name="delivery_pending">Жду отправки.</string>
+    <string name="delivery_cancelled">Не отправлено. Изменилось соединение или элемент. Попробуйте еще раз.</string>
+    <string name="delivery_failed">Не удалось подтвердить доставку. Проверьте подключение к Essentials.</string>
+    <string name="delivery_blocked">Разрешите запуск приложения в настройках интеграции.</string>
+    <string name="delivery_wrong_type">Эта команда работает только с компактными барами.</string>
+    <string name="delivery_brief_inactive">Откройте эту обзорную карту и попробуйте еще раз.</string>
+    <string name="delivery_missing">Компактный бар не найден. Сначала проверьте идентификатор или сохраните компактную панель.</string>
+    <string name="delivery_no_line">Чтобы показать линию, включите «Включить линию» в вариантах.</string>
+    <string name="delivery_no_view">Включите расширенный вид и добавьте контент в компактную панель.</string>
+    <string name="delivery_saved">Сохранено в приложении.</string>
+    <string name="delivery_no_match">Нет соответствующего элемента для удаления.</string>
+    <string name="delivery_removed">Удалено из приложения · %1$d.</string>
+    <string name="delivery_resync">Список обновится при повторном подключении.</string>
+    <string name="delivery_follow_up">Следующий запрос</string>
+    <string name="delivery_no_audio">Аудиопанель пропущена. Проверьте, поддерживает ли Essentials аудио вложения.</string>
+    <string name="delivery_no_extensions">Устаревший таймер или действия смахивания были пропущены. Остальные настройки сохранились.</string>
+    <string name="connection_approval">В Essentials откройте приложения Island → Island, включите Tasker Island Integration и разрешите доступ.</string>
+    <string name="connection_verify">Не удалось подтвердить доступ. Проверьте, откуда взялся Essentials. Если вы ему доверяете, снова разрешите доступ в разделе «Приложения острова».</string>
+    <string name="connection_disconnected">Доступ предоставлен. Чтобы повторно подключиться, убедитесь, что Island и это дополнение включены в Essentials.</string>
+    <string name="essentials_github">Essentials на GitHub</string>
+    <string name="settings_brief">Настройки обзора</string>
+    <string name="settings_attach">Настройки вложений</string>
+    <string name="settings_island">Настройки острова</string>
+    <string name="settings_failed">Не удалось открыть настройки. Откройте Essentials и выберите Остров.</string>
+    <string name="help_brief">В Essentials, открытый Остров → Обзор → Разделы и проверить, что дополнение включено.</string>
+    <string name="help_option">Откройте дополнение в приложениях Island, чтобы найти переключатель.</string>
+    <string name="help_attach">Разверните плеер и разрешите вложения аудио в настройках острова.</string>
+    <string name="help_track">Воспроизведите выбранный трек и разверните проигрыватель.</string>
+    <string name="help_pill">В островных приложениях убедитесь, что это дополнение отображается.</string>
+    <string name="help_missing">Не видите элемент?</string>
+    <string name="help_hidden">Включите «Показать компактную панель» в редакторе и отправить его снова.</string>
+    <string name="help_page">Включите страницу карточки в настройках, чтобы использовать кнопки.</string>
+    <string name="help_unsupported">Аудио вложения недоступны. Проверьте наличие обновления Essentials.</string>
+    <string name="help_view">Если панель пуста, проверьте, разрешает ли Essentials пользовательские представления для этого дополнения.</string>
+    <string name="impact_batch">Сохраняет группу. Элементы с тем же типом и идентификатором будут обновлены.</string>
+    <string name="impact_new">Вы добавите элемент.</string>
+    <string name="impact_merge">Изменятся только поля, которые вы заполняете.</string>
+    <string name="impact_replace">Вы замените сохраненный элемент этим идентификатором.</string>
+    <string name="impact_lost">Чтобы освободить место, приложение удалит</string>
+    <string name="impact_expand">После отправки приложение запросит расширение.</string>
+    <string name="impact_peek">После отправки приложение запросит линию.</string>
+    <string name="impact_expiry">Элемент исчезнет через %1$s с.</string>
+    <string name="impact_remove">Элементы, которые нужно удалить из приложения и Essentials: %1$d. Проекты и Tasker профили будут сохранены.</string>
+    <string name="impact_resend">Отправляет текущий список в Essentials.</string>
+    <string name="impact_open">Попросите Essentials открыть Tasker Island Integration.</string>
+    <string name="impact_line">Просит показать строку. Подождите 10 секунд между запросами.</string>
+    <string name="impact_view">Просит расширить обзор. Подождите 30 секунд между запросами.</string>
+    <string name="review_check">Проверьте конфигурацию</string>
+    <string name="review_invalid">Не отправлено. Проверьте тип, идентификатор и значения полей.</string>
+    <string name="review_details">Подробности</string>
+    <string name="review_offline_remove">Элементы будут удалены из приложения. Essentials получает обновленный список при повторном подключении.</string>
+    <string name="review_offline">Сохраненные элементы достигнут Essentials при повторном подключении. Одноразовые команды, такие как «Развернуть», больше не будут выполняться.</string>
+    <string name="help_no_effect">Ничего не произошло?</string>
+    <string name="help_open">Проверьте разрешение на открытие приложений Island в Essentials.</string>
+    <string name="help_expand">Подождите 30 секунд и проверьте доступ к пользовательскому представлению в Essentials.</string>
+    <string name="help_peek">Разрешите этому дополнению отображать линию и включите «Просмотр строки» в Essentials. Закройте любую открытую панель острова и подождите 10 секунд, прежде чем повторить попытку.</string>
+    <string name="review_save">Сохранить в приложении</string>
+    <string name="review_send">Отправить команду</string>
+    <string name="warn_panel_only">Компактный бар и линия выключены. Используйте команду, чтобы открыть расширенный вид, если таковой имеется.</string>
+    <string name="warn_hidden">Включите «Показать компактную панель», чтобы увидеть его у камеры.</string>
+    <string name="after_send_choose_one">После отправки вы можете показать строку или открыть развернутый вид, но не то и другое.</string>
+    <string name="warn_swipe">Это событие больше не доступно.</string>
+    <string name="warn_long_press">Длительное нажатие, установленное в Essentials, имеет приоритет.</string>
+    <string name="warn_tone">Essentials устанавливает компактный цвет текста.</string>
+    <string name="warn_brief_card_tap_replaces_page">В поддерживаемых версиях Essentials карточка выполняет действие касания вместо открытия страницы.</string>
+    <string name="warn_brief_card_tap_unsupported">Эта версия Essentials не поддерживает пользовательские действия на обзорных карточках.</string>
+    <string name="warn_emoji">Удалите изображение, чтобы показать смайлик.</string>
+    <string name="review_test">Проверьте перед добавлением</string>
+    <string name="review_json">Не удалось прочитать конфигурацию. Проверьте формат JSON.</string>
+    <string name="warn_priority">Отмените переопределение приоритета, чтобы использовать обычный приоритет.</string>
+    <string name="builder_shape_empty_preview">Название карты</string>
+    <string name="brief_shape_unsupported">Ваша версия Essentials показывает только широкие карты и использует свой собственный макет.</string>
+    <string name="review_audio_unavailable">Чтобы попробовать это вложение, подключитесь к версии Essentials, которая поддерживает аудио вложения.</string>
+    <string name="export_preview_tasker_values">Tasker заполняет переменные при запуске задачи. Установите свои собственные переменные перед дополнительным действием.</string>
+    <string name="brief_shape_pair_hint">Чтобы смешать квадратные и широкие карты, присвойте каждой карте отдельный идентификатор и выберите здесь ее форму. Набор форм для этого дополнения в Essentials имеет приоритет над индивидуальным выбором.</string>
+    <string name="review_sample_value">Пример</string>
+    <string name="review_sample_warning">В этом предварительном просмотре используются образцы данных. Чтобы увидеть реальные значения, запустите задачу из Tasker.</string>
+    <string name="review_send_literal">Все равно отправить</string>
+    <string name="review_save_literal">Все равно сохранить</string>
+    <string name="review_send_literal_warning">В тесте используются написанные имена переменных, а не примеры значений.</string>
+    <string name="review_literal_unavailable">Tasker необходимо заполнить поля, отличные от текста, прежде чем этот тест можно будет запустить. Запустите задачу из Tasker.</string>
+    <string name="review_command_not_run">Tasker заполняет переменные при запуске задачи. Эта команда не будет работать в предварительном просмотре.</string>
+    <string name="review_sent_short">Отправлено в Essentials</string>
+    <string name="review_saved_offline">Сохранено в приложении. Не отправлено.</string>
+    <string name="review_audio_skipped">Essentials не удалось использовать это вложение</string>
+    <string name="review_extensions_short">Устаревшие параметры опускаются при экспорте для Essentials.</string>
+    <string name="review_follow_up_short">Предварительный просмотр или открытие: %1$s</string>
+    <string name="profile_offer_title">Сохранить профиль Tasker тоже?</string>
+    <string name="profile_offer_description">Шаблон готов. Профиль включает задачу и сообщает Tasker, когда ее запускать.</string>
+    <string name="profile_offer_save">Сохранить файл профиля</string>
+    <string name="profile_offer_skip">Не сейчас</string>
+    <string name="profile_intro">Выберите профиль, сохраните файл, затем импортируйте его в Tasker.</string>
+    <string name="profile_battery">Живой уровень заряда батареи</string>
+    <string name="profile_battery_desc">Обновляется компактная полоса при изменении уровня заряда батареи.</string>
+    <string name="profile_charging_desc">Появляется при подключении. Исчезает при отключении.</string>
+    <string name="profile_help">Как импортировать профиль?</string>
+    <string name="profile_import_step">Удерживайте вкладку «Профили» в Tasker и выберите «Импорт». Не импортируйте из панели проекта.</string>
+    <string name="profile_setup_step">Если вы сохранили игру без жетона, откройте каждое действие острова в Tasker. Выберите «Экспорт» → «Сохранить в Tasker», затем включите профиль.</string>
+    <string name="profile_open_tasker">Открыть Tasker</string>
+    <string name="profile_private_warning">Частный файл содержит ваш токен доступа. Не делитесь этим. Удалите его после импорта профиля.</string>
+    <string name="profile_save_private">Только для меня</string>
+    <string name="profile_save_shareable">Сохранить без токена</string>
+    <string name="profile_private_saved">Личный файл сохранен. В Tasker удерживайте «Профили» и выберите «Импорт». Удалите файл после импорта.</string>
+    <string name="profile_private_local_only">Выберите папку на этом устройстве для файла с вашим токеном.</string>
+    <string name="profile_saved">Файл сохранен. В Tasker удерживайте «Профили» и выберите «Импорт».</string>
+    <string name="profile_save_failed">Не удалось сохранить файл профиля.</string>
+    <string name="image_size_title">Изображение слишком большое</string>
+    <string name="image_size_confirm">Это изображение слишком велико для Tasker. Остальное сохраните без него или вернитесь назад и используйте изображение меньшего размера.</string>
+    <string name="image_size_save_without">Сохранить без изображения</string>
+    <string name="image_size_omitted">Изображение пропущено, так как оно слишком большое.</string>
+    <string name="tasker_size_title">Конфигурация слишком большая</string>
+    <string name="tasker_size_reduce">Слишком много данных для отправки на Tasker. Используйте меньшие или меньшие изображения и повторите попытку.</string>
+    <string name="line_preview_label">Предварительный просмотр линии</string>
+    <string name="pill_text_colors_from_essentials">Essentials контролирует компактный цвет текста.</string>
+    <string name="pill_icon_chip_hint">Для значков, использующих островной акцент, режим чипа помещает акцент на фон и рисует значок черным. Отключите «Показать как чип» для этого дополнения, чтобы использовать акцент на значке.</string>
+    <string name="tone_follows_essentials">Это соответствует текущему цвету острова. Это может меняться вместе с музыкой.</string>
+    <string name="export_save_does_not_run">Сохранение здесь настраивает действие. Запустите задачу в Tasker, чтобы отправить элемент.</string>
+    <string name="export_copy_does_not_send">Копирование ничего не отправляет. Чтобы попробовать это сейчас, выберите «Тест».</string>
+    <string name="builder_line_tap_note">Нажатие на линию открывает расширенный вид, если он включен. Он не запускает действие компакт-бара.</string>
+    <string name="builder_document_failed">Не удалось использовать этот JSON или файл. Откройте «Импорт» JSON, чтобы повторить попытку.</string>
+    <string name="builder_document_saved">JSON файл сохранен.</string>
+    <string name="builder_library_failed">Не удалось обновить библиотеку. Откройте его, чтобы повторить попытку.</string>
+    <string name="builder_feedback_topic_line">Строка</string>
+    <string name="builder_feedback_topic_colors">Цвета значков</string>
+    <string name="builder_feedback_topic_id">Идентификатор элемента</string>
+    <string name="builder_feedback_topic_tasker">Tasker переменные</string>
+    <string name="builder_feedback_topic_export">Экспорт</string>
+    <string name="builder_feedback_topic_brief">Карточка сводки</string>
+    <string name="builder_feedback_topic_image">Изображения</string>
+    <string name="builder_inline_full_preview_hint">Разверните предварительный просмотр, чтобы увидеть полный вид.</string>
+    <string name="builder_appearance_preview_note">Попробуйте управление здесь. Предварительный просмотр ничего не отправляет на Tasker или Essentials.</string>
+    <string name="builder_feedback_open">Посмотреть отзыв</string>
+    <string name="main_navigation_tip">Новые жесты · Swipe оставили в любом месте на экране, чтобы открыть редактор и двигаться по шагам. Проведите пальцем прямо, чтобы вернуться.</string>
+    <string name="appearance_reduce_motion">Уменьшите движение</string>
+    <string name="appearance_reduce_motion_description">Показывать страницы и панели без переходов. Обратная связь остается видимой.</string>
+    <string name="preview_interaction_note">Нажмите или удержите компактную полосу или линию, чтобы увидеть его действие. Ничего не присылается.</string>
+    <string name="preview_interaction_tap">Попробуйте кран</string>
+    <string name="preview_interaction_hold">Попробуйте долгое нажатие</string>
+    <string name="preview_interaction_tapped">Нажатие</string>
+    <string name="preview_interaction_held">Нажмите и удерживай</string>
+    <string name="preview_interaction_host_default">Essentials решает</string>
+    <string name="preview_interaction_variable">Tasker устанавливает действие при запуске</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Капсула</string>
+    <string name="preview_interaction_short_note">Нажмите или удерживайте. Ничего не отправляется.</string>
+    <string name="preview_controls_note">Попробуйте управление здесь. Ничего не отправляется.</string>
+    <string name="preview_option_on">Включить</string>
+    <string name="preview_option_off">Выключить</string>
+    <string name="preview_brief_tapped">Нажмите на обзорную карту</string>
+    <string name="preview_panel_tapped">Панель постучала</string>
+    <string name="preview_attachment_hide">Скрыть панель звука</string>
+    <string name="preview_attachment_show">Показать панель звука</string>
+    <string name="preview_attachment_hidden">Аудиопанель скрыта в предварительном просмотре</string>
+    <string name="preview_attachment_shown">Аудиопанель, показанная в предварительном просмотре</string>
+    <string name="preview_line_opens_view">Открывает расширенный вид</string>
+    <string name="preview_line_no_view">Нет расширенного представления для открытия</string>
+    <string name="preview_brief_opened">Обзор страница открыта</string>
+    <string name="unknown_tasker_variable">Неизвестная Tasker переменная: %1$s</string>
+    <string name="invalid_tasker_query">Выберите, что проверить Tasker.</string>
+    <string name="app_language">Язык приложения</string>
+    <string name="language_no_results">Нет подходящих языков</string>
+    <string name="whats_new_language_body">Поиск по имени или языковому коду. Редактор и Tasker редакторы используют ваш выбор.</string>
+    <string name="whats_new_translation_body">Удерживайте строку, чтобы перевести ее, или просмотрите недостающие метки в настройках. Вы можете экспортировать свои изменения как XML. Шаг экспорта теперь фокусируется на вашей конфигурации.</string>
+    <string name="whats_new_hosts">Приложения для автоматизации</string>
+    <string name="whats_new_hosts_body">Используйте тот же плагин в Tasker, MacroDroid или Automate. Выберите действие, событие или состояние острова.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">Версия %1$s</string>
+    <string name="whats_new_preview">Компактный бар и линия с первого взгляда</string>
+    <string name="whats_new_preview_body">Прикрепленный предварительный просмотр показывает более широкий компактную панель и линию вместе, когда оба подходят. Нажмите или проведите пальцем вниз, чтобы расширить. Включите капсулу, чтобы увидеть цветной вид.</string>
+    <string name="whats_new_test">Предварительный просмотр или тестирование на острове</string>
+    <string name="whats_new_test_body">Попробуйте обзорные карты, переключатели, кнопки и страницы в предварительном просмотре, ничего не отправляя. Выберите тест для реального теста в Essentials.</string>
+    <string name="whats_new_feedback">Обратная связь в одном месте</string>
+    <string name="whats_new_feedback_body">Обратная связь показывает предупреждения, причины, по которым элемент может быть скрыт, а также последние результаты тестирования.</string>
+    <string name="whats_new_navigation">Более понятные параметры и навигация</string>
+    <string name="whats_new_navigation_body">Проведите пальцем по экрану, чтобы изменить шаги или экраны. Чтобы уменьшить анимацию, откройте «Настройки» → «Внешний вид» → «Уменьшить движение».</string>
+    <string name="whats_new_images">Дополнительные способы добавления изображений</string>
+    <string name="whats_new_images_body">Выберите изображение из своих файлов, ссылку на изображение или переменную Tasker. Связанные изображения не сохраняются в разделе «Загрузки».</string>
+    <string name="whats_new_fixes">Более устойчивый строитель</string>
+    <string name="whats_new_fixes_body">Прокрутка больше не закрывает предварительный просмотр по ошибке. Тест больше не показывает компактную полосу по умолчанию дважды.</string>
+    <string name="whats_new_original">Оригинал Essentials</string>
+    <string name="whats_new_original_body">Дополнение использует возможности, поддерживаемые оригиналом Essentials.</string>
+    <string name="whats_new_options">Более понятные поддерживаемые параметры</string>
+    <string name="whats_new_options_body">Новые конфигурации опускают отставные таймеры, смахивают действия и варианты приложений. Компактные батончики, обзорные карты, вложения и коммутаторы по-прежнему доступны.</string>
+    <string name="whats_new_profiles">Существующие профили</string>
+    <string name="whats_new_profiles_body">Существующие профили все еще открыты. При отправке и экспорте сохраняются поддерживаемые настройки и пропускаются устаревшие параметры.</string>
+    <string name="whats_new_compact">Никаких пробелов в компактной панели</string>
+    <string name="whats_new_compact_body">Текст занимает место отсутствующей иконки. Пустой компактную панель больше не добавляет точки на остров.</string>
+    <string name="whats_new_fields">Более четкие формы</string>
+    <string name="whats_new_fields_body">Сообщения указывают на поля для исправления. Имена действий совпадают в редакции и Tasker.</string>
+    <string name="whats_new_expiry">Сохраненные карты и Tasker переменные.</string>
+    <string name="whats_new_expiry_body">Срок действия проверяется снова после перезапуска. Новые действия прекращаются, если целевая переменная пуста. Вы по-прежнему можете очистить отображаемый текст пустым значением.</string>
+</resources>

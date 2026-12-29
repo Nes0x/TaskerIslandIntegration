@@ -1,0 +1,655 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- island-cards-core / list_errors.xml -->
+    <string name="document_duplicate">Un obiect JSON conține același câmp de două ori. Păstrați o valoare pentru fiecare domeniu.</string>
+    <string name="document_invalid">Verifică structura JSON și cuibăritul.</string>
+    <string name="stored_list_unreadable">Lista salvată nu a putut fi citită. A rămas neschimbată.</string>
+    <string name="invalid_action_target">Verificați acțiunea, tipul de element și ID-ul după înlocuirea variabilă.</string>
+    <string name="list_limit">%1$s · Utilizarea până la %2$d a introducerilor.</string>
+    <string name="list_invalid_entry">%1$s · Verifică elementul %2$d.</string>
+    <string name="list_token">%1$s · Eliminați contactul de la intrare %2$d.</string>
+    <string name="list_missing_label">%1$s · Adăugarea unei etichete la intrare %2$d.</string>
+    <string name="list_nested_command">Îndepărtați grupul de comandă sau cuibărit de la intrare %1$d.</string>
+    <string name="document_too_large">Fișierul este prea mare. Importați mai puține elemente la un moment dat.</string>
+    <string name="document_missing">Introduceți sau lipiți-vă JSON mai întâi.</string>
+
+    <!-- island-cards-core / native_presentation.xml -->
+    <string name="native_element_capsule">Afișează într-o capsulă</string>
+    <string name="native_element_presentation_help">Utilizați setarea sursă, porniți această opțiune sau opriți sau introduceți o variabilă (inherit, on, off, true, false, 1 or 0). Setarea principală a insulei trebuie să fie pornită.</string>
+
+    <!-- island-cards-core / strings.xml -->
+    <string name="builder_action_callback">Evenimentul de trimitere</string>
+    <string name="builder_action_ignore">Ignoră</string>
+    <string name="builder_action_default">Essentials comportament</string>
+    <string name="builder_action_remove">Eliminarea elementului</string>
+    <string name="builder_action_peek">Linie de spectacol</string>
+    <string name="builder_action_keep_alive">Păstrați panoul deschis mai mult</string>
+    <string name="builder_action_clear">Îndepărtează toate</string>
+    <string name="builder_action_open_app">Deschideți aplicația</string>
+    <string name="builder_action_republish">Resendinați elementele salvate</string>
+    <string name="builder_action_batch">Trimiterea elementelor împreună</string>
+    <string name="invalid_button_action">Verifică acțiunile pentru buton %1$d.</string>
+    <string name="inline_send_the_gesture_name_item_t_9d03939c" formatted="false">Trimite Tasker evenimentul, tipul elementului, ID-ul și datele suplimentare.</string>
+    <string name="inline_collapse_the_island_for_an_i_d6cfb1d8" formatted="false">Închide pagina de vizualizare extinsă sau de prezentare generală fără a elimina elementul.</string>
+    <string name="inline_skip_this_action_used_alone_058a1980" formatted="false">Nu conduceți o acțiune. Pe cont propriu, Skip nu utilizează acțiunea implicită Essentials.</string>
+    <string name="inline_use_essentials_defaults_expa_6a138d1f" formatted="false">Utilizarea Essentials implicit. Extindeți o bară compactă cu vedere sau deschideți un card de prezentare generală.</string>
+    <string name="inline_expand_this_item_use_expand_0a2f0b45" formatted="false">Extindeți acest element. Utilizarea expand:key pentru un element diferit. Dintr-un bar compact, expand:brief singur deschide prezentarea generală zilnică.</string>
+    <string name="inline_close_the_current_item_or_br_828f0d7e" formatted="false">Închide pagina de vizualizare sau de prezentare generală curentă. Elementul salvat poate apărea din nou.</string>
+    <string name="inline_remove_this_item_and_update_e865d2d1" formatted="false">Eliminați acest element și actualizați Essentials.</string>
+    <string name="inline_show_the_current_line_essent_50486bbd" formatted="false">Arată pe scurt replica. Așteaptă 10 secunde înainte de a încerca din nou.</string>
+    <string name="inline_delay_automatic_collapse_6f664029" formatted="false">Păstrați panoul actual puțin mai mult.</string>
+    <string name="inline_remove_all_saved_items_cards_88e2a0cf" formatted="false">Eliminați toate elementele salvate, cardurile, atașamentele și opțiunile.</string>
+    <string name="inline_open_tasker_island_integrati_345243e6" formatted="false">Deschis Tasker Island Integration dacă este permis. În caz contrar, trimiteți un eveniment la Tasker.</string>
+    <string name="inline_pill_4b10a36b" formatted="false">Bară compactă</string>
+    <string name="inline_brief_card_ad60bbee" formatted="false">Carte de ansamblu</string>
+    <string name="inline_audio_attachment_49344fe4" formatted="false">Atașament audio</string>
+    <string name="inline_switch_b512e941" formatted="false">Comutator</string>
+    <string name="inline_command_58bbd39f" formatted="false">Comandă</string>
+    <string name="inline_action_e2921b20" formatted="false">Acţiune</string>
+    <string name="inline_choose_what_to_do_with_islan_fecaac00" formatted="false">Alegeți ce să faceți cu elementele insulei, cum ar fi extinderea unei bare compacte sau eliminarea unui card.</string>
+    <string name="inline_item_type_e03a0a34" formatted="false">Tipul elementului</string>
+    <string name="inline_choose_the_type_of_item_to_c_a379e1b8" formatted="false">Alege tipul de element pe care să-l controlezi. Pentru scoateți toate, lăsați gol pentru a include fiecare tip.</string>
+    <string name="inline_identifier_94d2ff5f" formatted="false">ID-ul elementului</string>
+    <string name="inline_enter_the_identifier_of_the_e9be7e54" formatted="false">Introduceți ID-ul elementului pe care doriți să îl controlați.</string>
+    <string name="inline_items_to_send_8aa196fd" formatted="false">Elemente de trimis</string>
+    <string name="inline_add_1_23_items_to_save_and_p_e0c18166" formatted="false">Adaugă 1 la 23 de elemente pentru a salva și trimite împreună.</string>
+    <string name="inline_line_duration_ms_ab1c9a18" formatted="false">Durata liniei ms)</string>
+    <string name="inline_1000_8000_ms_1_8_seconds_ent_2b831722" formatted="false">Introduceți 1000 până la 8000 ms (1 până la 8 secunde). Lăsați gol timp de 5 secunde sau introduceți 0 pentru a utiliza setarea Essentials.</string>
+    <string name="inline_access_token_8c39b13c" formatted="false">Token de acces</string>
+    <string name="inline_required_for_api_intents_unl_48225a87" formatted="false">Send Intent are nevoie de un token, cu excepția cazului în care permiteți comenzi fără unul.</string>
+    <string name="inline_general_4847f71b" formatted="false">General</string>
+    <string name="inline_give_the_item_an_id_such_as_c006808f" formatted="false">Oferă elementului un ID cum ar fi bateria. Refolosește acest ID pentru a-l actualiza.</string>
+    <string name="inline_extra_data_for_tasker_123b51b4" formatted="false">Date suplimentare pentru Tasker</string>
+    <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">Tasker primește acest text în %ti_data cu evenimentul.</string>
+    <string name="inline_updates_and_expiry_4c74f8c2" formatted="false">Îndepărtarea automată</string>
+    <string name="builder_update_item">Actualizarea unui element</string>
+    <string name="builder_pill_position_priority">Poziție și ordine</string>
+    <string name="builder_brief_page">Pagina cardului de prezentare</string>
+    <string name="builder_view_pages">Vezi pagini</string>
+    <string name="builder_view_input">Intrarea textului</string>
+    <string name="builder_view_events">Vezi evenimentele</string>
+    <string name="inline_remove_after_s_529b2163" formatted="false">Se scoate după (s)</string>
+    <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">Introduceți 0 pentru a dezactiva îndepărtarea automată. Un câmp gol menține cronometrarea pe actualizări parțiale și îl elimină pe înlocuire.</string>
+    <string name="inline_update_supplied_fields_only_a1da7613" formatted="false">Actualizați numai câmpurile pe care le completați</string>
+    <string name="inline_enable_to_change_only_the_su_bf9e0dce" formatted="false">Păstrează câmpurile pe care nu le schimbi. Opriți acest lucru pentru a înlocui întregul element.</string>
+    <string name="inline_emoji_icon_85c7ffb2">Icoană</string>
+    <string name="inline_emoji_displayed_on_the_pill_0d54ba4f" formatted="false">Alege o pictograma pentru bara compacta. Un punct marchează o bară compactă goală numai în avanpremieră.</string>
+    <string name="inline_custom_icon_base64_9c5da66f" formatted="false">Pictogramă personalizată</string>
+    <string name="inline_paste_a_base64_encoded_png_t_82e09814" formatted="false">Lipiți un Base64-a codificat PNG pentru a înlocui emoji-ul compact de bare.</string>
+    <string name="inline_pill_text_90f6dd87" formatted="false">Textul barei compacte</string>
+    <string name="inline_short_information_next_to_th_e7c1793d" formatted="false">Textul de către cameră, cum ar fi 85% sau variabila Tasker %BATT. O pictogramă ia unul dintre cele două locuri din bara compactă.</string>
+    <string name="inline_second_text_d894398a" formatted="false">Al doilea text</string>
+    <string name="inline_additional_pill_text_up_to_3_a2f9b007" formatted="false">Text suplimentar de bare compacte. Disponibil atunci când pictograma și primul text nu umple deja ambele celule.</string>
+    <string name="inline_default_icon_tint_ae20abe1" formatted="false">Culoare implicită pentru linia și aspectul personalizat</string>
+    <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">Folosit pentru pictogramele de aspect de linie și personalizate, fără propria lor culoare. Pictograma barei compacte are o setare separată.</string>
+    <string name="inline_first_text_tint_3709e10c" formatted="false">Prima nuanță text</string>
+    <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">Unele versiuni de Essentials utilizează întotdeauna culoarea textului tematic.</string>
+    <string name="inline_second_text_tint_a463a002" formatted="false">A doua nuanță de text</string>
+    <string name="inline_pill_icon_tint_30bdc967" formatted="false">Nuanță compactă a pictogramei barei</string>
+    <string name="inline_set_the_pill_icon_tint_indep_ecbb8961" formatted="false">Pictogramele materiale folosesc accentul insulei în mod implicit. Emoji și imaginile lipite își păstrează culorile originale.</string>
+    <string name="inline_first_text_only_when_alone_1b92ca7b" formatted="false">Primul text numai atunci când este singur</string>
+    <string name="inline_show_the_first_text_only_whe_27c2d82b" formatted="false">Afișează primul text numai atunci când acest element este afișat singur pe insulă.</string>
+    <string name="inline_second_text_only_when_alone_7e7a4923" formatted="false">Al doilea text numai atunci când este singur</string>
+    <string name="inline_show_the_second_text_only_wh_c2d8656b" formatted="false">Afișează al doilea text numai atunci când acest element este afișat singur pe insulă.</string>
+    <string name="inline_icon_only_when_alone_e2c02312" formatted="false">Icoană numai atunci când este singur</string>
+    <string name="inline_show_the_icon_only_when_this_20c56881" formatted="false">Afișează pictograma numai atunci când acest element este afișat singur pe insulă.</string>
+    <string name="inline_show_pill_809940d5" formatted="false">Afișează bara compactă</string>
+    <string name="inline_turn_off_to_keep_this_item_o_5e45c902" formatted="false">Ascunde bara compactă de cameră. Puteți cere în continuare Essentials să-și arate linia sau să deschideți panoul.</string>
+    <string name="inline_placement_33536f11" formatted="false">Plasament</string>
+    <string name="inline_pinned_positioned_closer_to_e3302980" formatted="false">Barele compacte fixate stau lângă cameră. Barele compacte dinamice utilizează spațiul disponibil.</string>
+    <string name="inline_priority_b6bcf758" formatted="false">Prioritate</string>
+    <string name="inline_determines_which_items_take_85049037" formatted="false">Introduceți 11 la 100 (implicit 30). Numerele mai mici sunt pe primul loc, cu excepția cazului în care stabiliți o comandă Essentials.</string>
+    <string name="inline_override_priority_87440d88" formatted="false">Prioritate de anulare</string>
+    <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">Introduceți o prioritate de la 11 la 100 pentru a depăși comanda dvs. Essentials. Numerele mai mici sunt pe primul loc.</string>
+    <string name="inline_allow_swipe_dismissal_777a228b" formatted="false">În apropiere prin glisare</string>
+    <string name="inline_allow_swiping_away_the_expan_b3eab170" formatted="false">Gulge pentru a închide panoul. Elementul rămâne salvat, cu excepția cazului în care setați, de asemenea, o acțiune eliminare a elementului.</string>
+    <string name="inline_custom_pill_layout_417b4a21" formatted="false">Amenajarea barului compact personalizat</string>
+    <string name="inline_custom_pill_cells_fb2ed2ab" formatted="false">Conţinut compact de bară</string>
+    <string name="inline_create_one_or_two_cells_each_1c541ee6" formatted="false">Adăugați unul sau două câmpuri cu text, o pictogramă sau ambele. Aceasta înlocuiește textul și pictograma obișnuită compactă a barei.</string>
+    <string name="inline_line_and_actions_after_sendi_9e9c5b1f" formatted="false">Setări de linie</string>
+    <string name="inline_show_line_475147c5" formatted="false">Permiteți linia</string>
+    <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">Linia este o previzualizare scurtă, mai largă, lângă cameră. Permițându-l să nu-l deschidă automat.</string>
+    <string name="inline_line_icon_tint_f7744260" formatted="false">Nuanță de pictogramă de</string>
+    <string name="inline_change_the_icon_tint_in_the_fa6812a9" formatted="false">Modificați nuanța de pictogramă în barul mai larg. Fără o suprascriadă, se utilizează nuanța implicită a icoanei.</string>
+    <string name="inline_line_emoji_abc35213">Ictie de linie</string>
+    <string name="inline_separate_emoji_on_the_line_l_a67b1df6" formatted="false">Lăsați necompletat pentru a utiliza pictograma compactă a barei.</string>
+    <string name="inline_base64_line_icon_186da059" formatted="false">Pictograma liniei personalizate</string>
+    <string name="inline_a_custom_base64_png_replaces_18e0b20c" formatted="false">Un obicei Base64 PNG înlocuiește emoji-ul de linie. Fără ea, se utilizează emoji de linie sau pictograma compactă a barei.</string>
+    <string name="inline_line_start_34fe97da" formatted="false">Text din stânga</string>
+    <string name="inline_text_on_the_left_of_the_line_11b98c47" formatted="false">Text din stânga liniei. Lăsați gol pentru a utiliza textul compact al barei.</string>
+    <string name="inline_line_end_1df16211" formatted="false">Text din dreapta</string>
+    <string name="inline_extra_information_on_the_rig_77f09187" formatted="false">Informații suplimentare cu privire la dreptul liniei.</string>
+    <string name="inline_peek_after_sending_e2133952" formatted="false">Linie de spectacol după ce a trimis</string>
+    <string name="inline_request_a_brief_line_display_b5f31c09" formatted="false">Cereți Essentials pentru a afișa linia după trimitere. Așteptați 10 secunde între cereri. Extinderea are prioritate.</string>
+    <string name="inline_expand_after_sending_d5e1ef95" formatted="false">Extindeți-vă după trimitere</string>
+    <string name="inline_request_the_expanded_view_im_502fbc82" formatted="false">Cereți Essentials pentru a deschide panoul după trimitere. Activați mai întâi vederea extinsă și așteptați 30 de secunde între încercări.</string>
+    <string name="inline_card_title_a29b34d2" formatted="false">Titlul cărții</string>
+    <string name="inline_up_to_32_characters_in_the_c_e6ff7677" formatted="false">Titlul prezentat în rândul cărții.</string>
+    <string name="inline_subtitle_34dc44cc" formatted="false">Subtitrare</string>
+    <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Text suplimentar pe card. Poziția sa depinde de forma cardului.</string>
+    <string name="inline_card_shape_sdk">Forma cardului</string>
+    <string name="inline_card_shape_help_sdk">Oferă-i fiecărei cărţi un act de identitate unic. Forma setată în Essentials → Insulă → Prezentare → Secțiuni → Editare se aplică tuturor cardurilor din acest add-on.</string>
+    <string name="inline_draw_card_content">Conţinutul cardului personalizat</string>
+    <string name="inline_draw_card_content_help">Adăugați un titlu, o descriere, o imagine sau o bară de progres chiar și fără o pagină. Necesită suport pentru formele cardului.</string>
+    <string name="inline_card_tap_action_sdk">În loc să deschidă pagina cardului</string>
+    <string name="inline_card_tap_action_help_sdk">Pe versiunile de Essentials care suportă forme de card, aceasta înlocuiește deschiderea paginii. „Evenimentul de trimitere” este în conformitate cu Tasker și închide Prezentarea generală.</string>
+    <string name="inline_brief_row_appearance_97c7870d" formatted="false">Prezentare generală a cărții</string>
+    <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">Emoji din stânga cardului, cum sunt înrădăcinate.</string>
+    <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">Lipiți un Base64-conectat PNG pentru a înlocui emoji-ul din stânga cardului.</string>
+    <string name="inline_right_side_text_f1472daa" formatted="false">Textul de pe partea dreaptă</string>
+    <string name="inline_right_text_up_to_16_characte_3c36940f" formatted="false">Textul prezentat în dreapta cardului.</string>
+    <string name="inline_right_side_emoji_icon_5a0b52f8">Ipozitie dreapta</string>
+    <string name="inline_right_icon_9b3054f4" formatted="false">Icoana corectă.</string>
+    <string name="inline_custom_right_icon_base64_e9569114" formatted="false">Icoana dreptei personalizate</string>
+    <string name="inline_base64_right_icon_fcae7c82" formatted="false">Base64 Pictograma din dreapta.</string>
+    <string name="inline_left_icon_tint_bc70d84d" formatted="false">Nuanță de pictogramă stângă</string>
+    <string name="inline_change_the_tint_of_the_card_34e30201" formatted="false">Modificarea nuanţei pictogramei stângi a cardului. Textul urmează în continuare tema Essentials.</string>
+    <string name="inline_right_icon_tint_2d0540cc" formatted="false">Nuanță de pictogramă corectă</string>
+    <string name="inline_right_icon_tint_text_uses_es_b2fd29b7" formatted="false">Nuanță de pictogramă dreaptă. Text utilizează Essentials culori.</string>
+    <string name="inline_fallback_title_a5040ebe" formatted="false">Titlul alternativ</string>
+    <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">Folosit atunci când titlul cărții este în gol.</string>
+    <string name="inline_brief_tap_and_page_e1639034" formatted="false">Deschiderea cardului de prezentare generală</string>
+    <string name="inline_enable_card_page_f5236807" formatted="false">Deschide o pagină atunci când este ascultată</string>
+    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">Adaugă o pagină cu spațiu pentru butoane, intrare și mai multe detalii. Închiderea paginii ține apăsată cardul vizibil.</string>
+    <string name="inline_on_card_tap_20bf2d80" formatted="false">Când se deschide pagina cardului</string>
+    <string name="inline_choose_what_happens_after_th_fd3d32e2" formatted="false">Alegeți dacă să notificați Tasker când se deschide pagina. Pentru a utiliza butoanele sau a introduce textul, păstrați pagina deschisă.</string>
+    <string name="inline_use_card_header_6f6bc2ae" formatted="false">Utilizați antetul cardului</string>
+    <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">Utilizați titlul cardului sau subtitrul atunci când o pagină nu are titlu sau descriere.</string>
+    <string name="inline_initial_page_height_6063e6cf" formatted="false">Înălțimea paginii de pornire</string>
+    <string name="inline_80_640_dp_essentials_adjusts_5f63a9e2" formatted="false">Introduceți între anii 80 la 640 dp. Pagina începe la 240 dp cu conținut personalizat sau 96 dp fără acesta. Essentials o poate redimensiona.</string>
+    <string name="inline_attachment_below_player_aa9133c0" formatted="false">Atașament sub jucător</string>
+    <string name="inline_track_title_710fdcc4" formatted="false">Titlul piesei</string>
+    <string name="inline_enter_the_track_title_this_p_d37e1ca3" formatted="false">Intră în titlul complet. Cazurile și spațiile de la niciun capăt nu contează. Lăsați gol pentru a utiliza acest panou atunci când nimeni altul nu se potrivește.</string>
+    <string name="inline_glow_period_ms_961be7f2" formatted="false">Timp între impulsurile (ms)</string>
+    <string name="inline_glow_cycle_duration_250_2000_7bb0c50e" formatted="false">Intrați 250-2000 ms. Intervalele mai scurte fac ca pulsul de strălucire să fie mai rapid.</string>
+    <string name="inline_glow_beat_offset_ms_5158d448" formatted="false">Compensarea Pulsuluims</string>
+    <string name="inline_shift_the_timing_of_the_puls_4043ddc9" formatted="false">Setați mai întâi intervalul de puls. Pentru a schimba pulsul, Essentials are nevoie de poziția de redare.</string>
+    <string name="inline_moving_lights_4ef8d08f" formatted="false">Lumini în mișcare</string>
+    <string name="inline_turn_off_to_keep_the_glow_st_6a1b5c50" formatted="false">Închideţi punctele de mişcare ale luminii. Strălucirea poate pulsa în continuare la ritm.</string>
+    <string name="inline_option_16dc3084">Comutator de mod liniștit</string>
+    <string name="inline_switch_label_9130c3fb" formatted="false">Etichetă de comutare</string>
+    <string name="inline_switch_label_up_to_48_charac_b2559b2e" formatted="false">Textul afișat în afara comutatorului.</string>
+    <string name="inline_fallback_title_6b7d6ad9" formatted="false">Numele alternativ</string>
+    <string name="inline_shown_when_the_switch_label_816bd54d" formatted="false">Afișat când lipsește eticheta de comutator. Dacă ambele câmpuri sunt goale, identificatorul este utilizat.</string>
+    <string name="inline_initial_state_bcc18ca8" formatted="false">Starea inițială</string>
+    <string name="inline_choose_whether_the_switch_st_6bcf316e" formatted="false">Alege starea inițială. Fiecare modificare trimite un eveniment la Tasker.</string>
+    <string name="inline_item_view_b3582fa1" formatted="false">Vizualizarea elementului</string>
+    <string name="inline_expanded_view_ef24362a" formatted="false">Vedere extinsă</string>
+    <string name="inline_enable_a_larger_panel_that_c_707d4205" formatted="false">Activați un panou mai mare care se poate deschide pe un robinet compact de bară sau comandă. Adăugați text, imagini, progres și butoane.</string>
+    <string name="inline_expansion_timer_23431f0c" formatted="false">Cât timp rămâne deschis panoul</string>
+    <string name="inline_expanded_duration_s_ad7ba371" formatted="false">Un cronometru de vizualizare extins (s)</string>
+    <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">Introduceți 1 până la 86400 de secunde, lăsați gol pentru cronometru Essentials sau introduceți 0 pentru a-l dezactiva. Panoul se închide atunci când timpul se scurge, cu excepția cazului în care stabili o altă acțiune.</string>
+    <string name="inline_on_timeout_3ffa7150" formatted="false">Când se termină cronometrarea</string>
+    <string name="inline_choose_what_happens_when_the_e363762b" formatted="false">Alege ce se întâmplă când timpul se scurge. Dacă nu alegeți o acțiune, panoul se prăbușește.</string>
+    <string name="inline_view_content_13abc8d5" formatted="false">Vizualizarea conținutului</string>
+    <string name="inline_large_emoji_icon_7f0e846f">Pictograma antetului</string>
+    <string name="inline_large_emoji_at_the_top_e4bcfc94" formatted="false">Pictron deasupra conținutului panoului.</string>
+    <string name="inline_view_title_d7efa07f" formatted="false">Vezi titlul</string>
+    <string name="inline_bold_heading_in_the_larger_p_4b9d2e8b" formatted="false">Text în partea de sus a panoului.</string>
+    <string name="inline_view_description_91892d02" formatted="false">Vizualizarea descrierii</string>
+    <string name="inline_main_panel_content_enter_a_l_f82f7981" formatted="false">Introduceți o descriere sau utilizați o variabilă Tasker, cum ar fi temperatura curentă.</string>
+    <string name="inline_view_image_base64_abfd3d55" formatted="false">Imaginea panoului</string>
+    <string name="inline_base64_image_up_to_180_dp_hi_32e1fdce" formatted="false">Imagine pentru vederea extinsă. Alegeți un fișier, utilizați un link web sau setați o variabilă Tasker la Base64 date de imagine.</string>
+    <string name="inline_progress_118079a6" formatted="false">Progresul (%)</string>
+    <string name="inline_progress_bar_value_from_0_to_7621c58a" formatted="false">Progresează valoarea barei de la 0 la 100, de exemplu nivelul bateriei sau progresul sarcinii.</string>
+    <string name="inline_progress_label_a36c45bf" formatted="false">Etichetă de progres</string>
+    <string name="inline_label_above_the_bar_requires_4c476414" formatted="false">Această etichetă apare deasupra barei pe paginile care arată progresul.</string>
+    <string name="inline_information_rows_4ab5aef4" formatted="false">Rânduri de informare</string>
+    <string name="inline_add_label_value_pairs_e_g_te_cb3c65b2" formatted="false">Adăugați o etichetă și o valoare, de exemplu Temperatura: 21°C.</string>
+    <string name="inline_content_pages_53b5dc3e" formatted="false">Pagini de conținut</string>
+    <string name="inline_add_up_to_eight_pages_naviga_21b619ee" formatted="false">Adăugați până la opt pagini navigate cu butoane. Fiecare poate avea propriul titlu, text, imagine, progres, emoji și rânduri.</string>
+    <string name="inline_on_page_change_7379ea04" formatted="false">La schimbarea paginii</string>
+    <string name="inline_choose_an_action_after_navig_43ecda10" formatted="false">Tasker primește numărul paginii în %ti_value, începând cu 1. „Sfârșește evenimentul” îl trimite și în %value prin TAPPED.</string>
+    <string name="inline_text_input_hint_a53d35df" formatted="false">Indiciu de introducere text</string>
+    <string name="inline_enter_e_g_add_a_note_to_add_efe524e6" formatted="false">Introduceți un indiciu, cum ar fi Adăugarea unei note, pentru a afișa un câmp text. Transploul Tasker primește textul trimis în %ti_value.</string>
+    <string name="inline_text_input_button_label_84b9995c" formatted="false">Eticheta butonului de introducere a textului</string>
+    <string name="inline_input_button_label_defaults_9395f8b7" formatted="false">Lăsați gol pentru a utiliza \"OK\". Butonul și cheia Done trimit textul.</string>
+    <string name="inline_clear_after_sending_8c515041" formatted="false">Clar după ce a trimis</string>
+    <string name="inline_the_input_is_cleared_after_s_072ed98b" formatted="false">Alegeți dacă să ștergeți textul după depunere.</string>
+    <string name="inline_buttons_b1d42693" formatted="false">Butoane</string>
+    <string name="inline_view_buttons_1f4ed7db" formatted="false">Au văzut butoanele</string>
+    <string name="inline_buttons_per_row_ac89fb42" formatted="false">Butoane pe rând</string>
+    <string name="inline_defaults_to_2_on_brief_pages_2e7d66f2" formatted="false">Alegeți numărul maxim de butoane pe rând. Implicit este de două pagini de prezentare și patru pe alte panouri.</string>
+    <string name="inline_appearance_and_size_aecf0745" formatted="false">Aspect și dimensiune</string>
+    <string name="inline_height_dp_84464c55" formatted="false">Înălțimedp</string>
+    <string name="inline_initial_view_height_80_640_d_b38c6afc" formatted="false">Setați înălțimea la 80-640 dp sau 40-240 dp pentru un add-on audio. O înălțime de pagină de prezentare suplimentară separată are prioritate.</string>
+    <string name="inline_view_background_color_ede0b3f6" formatted="false">Vezi culoarea de fundal</string>
+    <string name="inline_enter_a_color_such_as_101820_f4aa76c7" formatted="false">Alegeți o culoare sau introduceți un cod precum #101820. Essentials fundalul utilizează culorile Insulei.</string>
+    <string name="inline_view_text_color_13568e9e" formatted="false">Vezi culoarea textului</string>
+    <string name="inline_enter_a_text_color_e_g_fffff_7c2d3001" formatted="false">Lăsați necompletat pentru contrast automat sau alegeți o culoare, cum ar fi #FFFFFF.</string>
+    <string name="inline_accent_color_6860f97f" formatted="false">Culoarea accentului</string>
+    <string name="inline_item_progress_and_button_col_deee680d" formatted="false">Element, progres și culoare buton, de ex. #FF5722.</string>
+    <string name="inline_gestures_fb680a14" formatted="false">Gesturi de insulă</string>
+    <string name="inline_tap_1b5e4516" formatted="false">Atingeți bara compactă</string>
+    <string name="inline_choose_what_happens_on_tap_b_220c63d0" formatted="false">Alegeți ce se întâmplă atunci când atingeți bara compactă. Acest lucru nu schimbă ceea ce face atingerea liniei.</string>
+    <string name="inline_long_press_ce20c8c4" formatted="false">Apăsare lungă</string>
+    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">Alege ce se întâmplă când deții elementul. Pe bara compactă, o acțiune de lungă presiune stabilită Essentials are prioritate.</string>
+    <string name="inline_background_tap_00675d1c" formatted="false">Atingere de fundal</string>
+    <string name="inline_action_on_tapping_the_expand_0ab620cc" formatted="false">Alegeți ce se întâmplă atunci când fundalul extins al panoului este ascultat.</string>
+    <string name="inline_on_open_f551468d" formatted="false">Pe deschis</string>
+    <string name="inline_action_when_essentials_deleg_5265c3e8" formatted="false">Alegeți ce se întâmplă atunci când Essentials solicită ca elementul să fie deschis. Acest lucru este separat de punctul de vedere.</string>
+    <string name="inline_on_swipe_dismissal_6808316f" formatted="false">După ce swiping să se închidă</string>
+    <string name="inline_choose_what_happens_after_th_024927e0" formatted="false">Gulfa închide priveliştea. Elementul rămâne salvat, cu excepția cazului în care alegeți și „Eliminați elementul”.</string>
+    <string name="inline_on_shown_f06d50ae" formatted="false">Când se deschide panoul</string>
+    <string name="inline_run_an_action_when_the_expan_9cde9b7d" formatted="false">Desfășește o acțiune atunci când apare panoul extins, de exemplu notifică Tasker pentru a reîmprospăta date.</string>
+    <string name="inline_on_hidden_f8a79b7e" formatted="false">Când se închide panoul</string>
+    <string name="inline_run_an_action_when_the_expan_0c7310b3" formatted="false">Desfășește o acțiune atunci când panoul extins dispare. Aceasta nu înseamnă că elementul salvat a fost șters.</string>
+    <string name="inline_on_expiry_60b5362b" formatted="false">După îndepărtarea automată</string>
+    <string name="inline_choose_an_action_when_the_it_e1f477a3" formatted="false">Alegeți ce să faceți atunci când cronatorul elimină elementul, cum ar fi notificarea Tasker.</string>
+    <string name="inline_on_text_submission_6d936e18" formatted="false">Despre trimiterea textului</string>
+    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">Tasker primește textul în %ti_value. „Sfârșește evenimentul” îl trimite și în %value prin TAPPED.</string>
+    <string name="inline_action_on_tapping_the_panel_811fb927" formatted="false">Alegeți ce se întâmplă atunci când fundalul panoului este exploatat.</string>
+    <string name="inline_run_an_action_when_the_panel_9e2026cf" formatted="false">Desfăşoară o acţiune atunci când panoul se încarcă. Acesta poate rula din nou dacă Essentials recreează priveliștea.</string>
+    <string name="inline_run_an_action_when_the_panel_a6dfb0b0" formatted="false">Desfăşoară o acţiune atunci când panoul dispare. Aceasta nu înseamnă că elementul salvat a fost șters.</string>
+    <string name="inline_choose_an_action_when_the_sw_86b8114e" formatted="false">Alegeți o acțiune atunci când comutatorul este eliminat deoarece durata sa de viață a expirat.</string>
+    <string name="inline_unsupported_fields_8f387403" formatted="false">Câmpuri nesusținute</string>
+    <string name="inline_check_field_1_s_7c59a4e9">Verifică „%1$s.”</string>
+    <string name="inline_check_lists_1d93df50" formatted="false">Verificați înscrierile de pe listă.</string>
+    <string name="inline_payload_too_large_for_ipc_561879e4" formatted="false">Prea multe date. Folosiți imagini mai mici sau împărțiți grupul.</string>
+    <string name="inline_too_many_input_fields_3ec04918" formatted="false">Prea multe câmpuri pentru a trimite.</string>
+    <string name="inline_payload_too_large_for_ipc_19cbeff0" formatted="false">@string/inline_payload_too_large_for_ipc_561879e4</string>
+    <string name="inline_invalid_token_adc51146" formatted="false">Token invalid.</string>
+    <string name="inline_unsupported_fields_1_s_83004d87">Câmpuri nesusținute: %1$s</string>
+    <string name="inline_unknown_type_1_s_3e255b07">Tip necunoscut: %1$s</string>
+    <string name="inline_pill_keys_cannot_start_with_73925d19" formatted="false">ID-ul unei bare compacte nu poate începe cu brief. sau attach..</string>
+    <string name="inline_switch_keys_cannot_contain_53832a4b" formatted="false">Un act de comutare nu poate conține =.</string>
+    <string name="builder_shared_colors">Culori comune</string>
+    <string name="builder_panel_gestures">Vezi gesturi</string>
+    <string name="builder_haptics_item">Vibrații elementare</string>
+    <string name="builder_haptics_brief">Vibrații ale cardurilor</string>
+    <string name="builder_haptics_attach">Vibrații ale panoului</string>
+    <string name="builder_haptics_option">Vibrarea comutatorului</string>
+    <string name="builder_haptic_pill">Atingere compactă de bare</string>
+    <string name="builder_haptic_line">Robinet de linie</string>
+    <string name="builder_haptic_card">Atingere de card</string>
+    <string name="builder_haptic_long">Apăsare lungă</string>
+    <string name="builder_haptic_background">Atingere de fundal</string>
+    <string name="builder_haptic_button">Vibrația butonului</string>
+    <string name="builder_haptic_switch">Comutați comutarea comutatoare</string>
+    <string name="builder_haptic_pill_help">Utilizați setările de vibrație ale Insulei, opriți vibrațiile sau alegeți propriul model.</string>
+    <string name="builder_haptic_line_help">Vibrație atunci când privirea liniei este exploatată.</string>
+    <string name="builder_haptic_card_help">Vibrație atunci când acest card de prezentare este atins.</string>
+    <string name="builder_haptic_long_help">Vibrație când se ține acest element.</string>
+    <string name="builder_haptic_background_help">Vibrație atunci când fundalul extins este exploatat.</string>
+    <string name="builder_haptic_button_help">Setați vibrații pentru toate butoanele. O puteți modifica separat pentru fiecare buton.</string>
+    <string name="builder_haptic_switch_help">Vibrația atunci când comutatorul se schimbă starea.</string>
+
+    <!-- island-cards-ui / builder_errors.xml -->
+    <string name="builder_invalid_document">Nu am putut citi configurația. Verifică JSON.</string>
+
+    <!-- island-cards-ui / builder_navigation.xml -->
+    <string name="builder_title">Editor</string>
+    <string name="builder_step_content">Conținut</string>
+    <string name="builder_step_options">Opțiuni</string>
+    <string name="builder_step_export">Exportă</string>
+    <string name="builder_next">Înainte</string>
+    <string name="builder_test">Test pe insulă</string>
+    <string name="builder_test_short">Testează</string>
+    <string name="builder_exit">Constructor de ieșire</string>
+
+    <!-- island-cards-ui / builder_order.xml -->
+    <string name="builder_change_order">Ordinul de schimbare</string>
+    <string name="builder_drag_order_hint">Glisați mânerele pentru a schimba ordinea, apoi salvați.</string>
+    <string name="builder_order_unnamed_item">Elementul %1$d</string>
+
+    <!-- island-cards-ui / local_translation.xml -->
+    <string name="local_translation_summary">Modificați textul aplicației în limba dvs. Modificările rămân pe acest dispozitiv.</string>
+    <string name="local_translation_edit_mode">Țineți un control sau o etichetă pentru a-l traduce</string>
+    <string name="local_translation_visible">Folosește traducerile mele</string>
+    <string name="local_translation_count">Modificările dvs.: %1$d</string>
+    <string name="local_translation_english">Original în limba engleză</string>
+    <string name="local_translation_value">Traducerea ta</string>
+    <string name="local_translation_invalid">Păstrați toate marcajele de formatare și introduceți câteva text.</string>
+    <string name="local_translation_reset">Restabilirea textului original</string>
+    <string name="local_translation_reset_all">Restaurarea tuturor textului original</string>
+    <string name="local_translation_reset_confirm">Îndepărtați modificările pentru limba actuală?</string>
+    <string name="local_translation_sequential">Traduceți una câte una</string>
+    <string name="local_translation_progress">%1$d din %2$d</string>
+    <string name="local_translation_next">Salvează și în continuare</string>
+    <string name="local_translation_previous">Anterior</string>
+    <string name="local_translation_skip">Omite</string>
+    <string name="local_translation_complete">Ai ajuns la capătul catalogului.</string>
+    <string name="local_translation_done">Gata</string>
+    <string name="local_translation_export">Exportă traducerile mele</string>
+    <string name="local_translation_exported">Traduceri salvate</string>
+    <string name="local_translation_export_error">Nu am putut salva dosarul</string>
+    <string name="local_translation_github">Contribuie la GitHub</string>
+    <string name="local_translation_github_info">Exportați fișierul XML și deschideți proiectul pe GitHub dacă aveți acces. Creați-vă furculița proprie și trageți cererea. Doar tu decizi ce să supli.</string>
+    <string name="local_translation_browser_error">Nu s-a putut deschide GitHub</string>
+    <string name="local_translation_missing_only">Doar traducerile la pachet lipsă</string>
+    <string name="local_translation_missing_entry">Lipsește traducerea în aplicație</string>
+
+    <!-- island-cards-ui / strings.xml -->
+    <string name="builder_json_dialog_title">JSON</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Luminos</string>
+    <string name="theme_dark">Întunecat</string>
+    <string name="plugin_optional_filters">Lăsați un câmp gol pentru a se potrivi cu orice valoare.</string>
+    <string name="plugin_kind">Tipul elementului</string>
+    <string name="plugin_all">Toate</string>
+    <string name="plugin_key">ID-ul elementului</string>
+    <string name="plugin_identifier">Buton sau set de act de identitate</string>
+    <string name="plugin_open_builder">Deschide editorul</string>
+    <string name="plugin_task_variables">Variabile de sarcini</string>
+    <string name="plugin_save">Salvează în Tasker</string>
+    <string name="plugin_event_type">Tipul de eveniment</string>
+    <string name="plugin_event_open_description">Essentials se cere să deschidă elementul. Vederea sa poate fi încă ascunsă.</string>
+    <string name="plugin_event_view_description">Redeschiderea vederii poate declanșa din nou evenimentul. Închiderea acestuia păstrează elementul salvat.</string>
+    <string name="plugin_event_expire_description">Elementul a fost eliminat atunci când timpul său a fost.</string>
+    <string name="plugin_event_any_description">Execută sarcina pentru fiecare eveniment de potrivire.</string>
+    <string name="plugin_query_prompt">Ce vrei să verifici?</string>
+    <string name="plugin_choose_query">Alege o interogare</string>
+    <string name="plugin_active_entry_description">Un element este activ în timp ce este salvat și neexpirat, chiar și atunci când este ascuns.</string>
+    <string name="color_custom">Culoare personalizată</string>
+    <string name="color_hue">Hue</string>
+    <string name="color_saturation">Saturația</string>
+    <string name="color_brightness">Luminozitate</string>
+    <string name="color_opacity">Opacitate</string>
+    <string name="color_fine_adjust">Reglări fine</string>
+    <string name="color_hex">HEX Culoare</string>
+    <string name="color_apply">Folosește culoarea</string>
+    <string name="color_use_variable">Utilizarea variabilă</string>
+    <string name="variable_shape_name" formatted="false">%shape</string>
+    <string name="variable_choices">Introduceți un nume variabil, cum ar fi %1$s. Înainte de această acțiune, a stabilit-o Tasker la una dintre aceste valori.\n%2$s</string>
+    <string name="variable_list_hint">Puteți introduce un nume variabil, cum ar fi %1$s. Setați-l Tasker la o matrice JSON ca aceasta.\n%2$s</string>
+    <string name="variable_text_hint" formatted="false">Introduceți un nume ca %status și setați-l să trimită text, cum ar fi Ready în Tasker.</string>
+    <string name="variable_id_hint" formatted="false">Utilizați o variabilă cum ar fi %element_id. În Tasker, setați-l la ID-ul exact al elementului.</string>
+    <string name="variable_progress_hint" formatted="false">Utilizați un număr întreg de la 0 la 100 fără un semn procentual. De exemplu, %BATT dă nivelul bateriei.</string>
+    <string name="variable_priority_hint" formatted="false">Essentials utilizează numere întregi de la 11 la 100. De exemplu, set %priority la 30.</string>
+    <string name="variable_height_hint" formatted="false">Utilizați un număr întreg fără sufixul dp. De exemplu, set %height la 120.</string>
+    <string name="variable_seconds_hint" formatted="false">Foloseşte secunde întregi. De exemplu, setați %seconds la 60 pentru un minut.</string>
+    <string name="variable_peek_hint" formatted="false">Setați o variabilă cum ar fi %duration până la 0 sau un număr întreg de la 1000 la 8000, de exemplu. 2000 pentru 2 secunde.</string>
+    <string name="variable_decimal_hint" formatted="false">Folosește milisecunde și un punct zecimal. De exemplu, set %pulse la 500,5.</string>
+    <string name="variable_emoji_hint" formatted="false">De exemplu, intraţi %symbol aici şi aţi pus-o în înăspriţie Tasker.</string>
+    <string name="variable_json_hint" formatted="false">În JSON, puneți nume variabile în cotații. De exemplu, utilizați {\\\"text\\\":\\\"%BATT\\\"} pentru a afișa nivelul bateriei.</string>
+    <string name="color_tasker_variable">Tasker variabilă</string>
+    <string name="color_tasker_variable_hint" formatted="false">Introduceți o variabilă cum ar fi %card_color. Atunci când Tasker execută sarcina, variabila are nevoie de un cod de culoare, cum ar fi #1E88E5.</string>
+    <string name="palette_custom">Obiceiul</string>
+    <string name="palette_forest">Pădurea</string>
+    <string name="palette_ocean">Oceanul</string>
+    <string name="palette_lavender">Lavandă</string>
+    <string name="palette_rose">Trandafirul</string>
+    <string name="palette_graphite">Grafitul</string>
+    <string name="palette_system">Culori de sistem</string>
+    <string name="choose_form_color_for">Alege culoarea pentru %1$s</string>
+    <string name="form_color_default">Implicit</string>
+    <string name="form_color_host">Essentials fundal</string>
+    <string name="form_color_transparent">Transparent</string>
+    <string name="builder_mode_item_description">Un element mic al camerei, cum ar fi nivelul bateriei.</string>
+    <string name="builder_mode_brief_description">O carte de ansamblu care poate deschide o pagină cu butoane.</string>
+    <string name="builder_mode_attach_description">Un panou sub playerul muzical.</string>
+    <string name="builder_mode_option_description">Un comutator Essentials care spune Tasker când starea sa se schimbă.</string>
+    <string name="builder_mode_action_description">Controlați Insula, de exemplu prin extinderea unei bare compacte sau eliminarea unui element.</string>
+    <string name="builder_choice_default">Implicit</string>
+    <string name="builder_choice_yes">Da</string>
+    <string name="builder_choice_no">Nu</string>
+    <string name="builder_choice_accent">Accentul insulei</string>
+    <string name="builder_choice_warning">Culoarea de alertă</string>
+    <string name="builder_choice_original_colors">Culoarea originală a icoanei</string>
+    <string name="builder_choice_dynamic">Dinață</string>
+    <string name="builder_choice_pinned">Călătuită</string>
+    <string name="preview_audio_fallback">Când nu există meciuri de titlu</string>
+    <string name="preview_audio_track">Pentru piesa „%1$s”</string>
+    <string name="plugin_island_action">Acţiunea Insulei</string>
+    <string name="plugin_island_query">Obțineți informații</string>
+    <string name="query_installed">Este Essentials este instalat?</string>
+    <string name="query_connected">Conexiune la Essentials</string>
+    <string name="query_version">Essentials versiune</string>
+    <string name="query_active">Este un element activ?</string>
+    <string name="query_items">Lista elementelor active</string>
+    <string name="plugin_json">Personalizat JSON</string>
+    <string name="plugin_anyevent">Eveniment pe insulă</string>
+    <string name="event_any">Orice eveniment</string>
+    <string name="event_tap">Atingere</string>
+    <string name="event_card_tap">Atingeți un card de prezentare generală</string>
+    <string name="event_long">Apăsare lungă</string>
+    <string name="event_background_tap">Vizualizare fundalul atins</string>
+    <string name="event_open">Cerere deschisă de la Essentials</string>
+    <string name="event_button">Butonul apăsat</string>
+    <string name="event_input">Textul trimis</string>
+    <string name="event_page">Pagină s-a schimbat</string>
+    <string name="event_switch">Comutator schimbat</string>
+    <string name="event_shown">Vedere a apărut</string>
+    <string name="event_hidden">Vederea a dispărut</string>
+    <string name="event_dismiss">Demis de gest</string>
+    <string name="event_timeout">Vizualizare cronometrat</string>
+    <string name="event_expire">Elementul a expirat</string>
+    <string name="plugin_installedstate">Essentials instalat</string>
+    <string name="plugin_connectedstate">Essentials conectiv</string>
+    <string name="plugin_activestate">Elementul activ</string>
+    <string name="inline_flashlight_70396801" formatted="false">Lanternă</string>
+    <string name="inline_remove_flashlight_6aa7b454" formatted="false">Îndepărtați bara compactă lanternă</string>
+    <string name="inline_battery_c7c51a33" formatted="false">Baterie</string>
+    <string name="inline_key_bateria_emoji_text_15_to_ca465857" formatted="false">{\"key\":\"bateria\",\"emoji\":\"🔋\",\"text\":\"15%\",\"tone\":\"alert\",\"line_start\":\"Baterie\",\"line_end\":\"Conectați încărcătorul\",\"peek\":\"true\",\"expire_s\":\"600\"}</string>
+    <string name="inline_key_pizza_emoji_text_12_00_l_9277fa38" formatted="false">{\"key\":\"pizza\",\"emoji\":\"🍕\",\"text\":\"12:00\",\"line_start\":\"Pizza\",\"line_end\":\"12 min stânga\",\"exp_title\":\"Pizza în cuptor\",\"exp_progress\":\"40\",\"exp_buttons\":\"Mai mult timp=more;Gata=done@collapse@remove\",\"data\":\"pizza-timer\",\"peek\":\"true\"}</string>
+    <string name="inline_key_stream_emoji_exp_emoji_e_2d7cd996" formatted="false">{\"key\":\"stream\",\"emoji\":\"🎥\",\"exp_title\":\"Flux live\",\"exp_body\":\"Fluxul tocmai a început.\",\"exp_height\":\"140\",\"priority_override\":\"15\",\"expand\":\"true\",\"dismissible\":\"true\",\"expire_s\":\"3600\",\"exp_buttons\":\"Vezi=youtube@remove;Mai târziu=later@collapse;Închide=@remove\"}</string>
+    <string name="inline_note_04cdd747" formatted="false">Notă</string>
+    <string name="inline_key_notatka_emoji_text_note_df08918e" formatted="false">{\"key\":\"notatka\",\"emoji\":\"📝\",\"text\":\"Notă\",\"exp_title\":\"Notă rapidă\",\"exp_input\":\"Tasta aici…\",\"exp_input_button\":\"Salvează\"}</string>
+    <string name="inline_brief_buttons_ecea4a88">Butoanele de selectare</string>
+    <string name="inline_kind_brief_key_dzis_title_to_3306e037" formatted="false">{\"kind\":\"brief\",\"key\":\"dzis\",\"title\":\"Astăzi\",\"subtitle\":\"3 activități\",\"emoji\":\"📋\",\"exp_buttons\":\"Reîmprospătare=refresh;Gata=done@collapse\",\"data\":\"lista-zadan\"}</string>
+    <string name="inline_brief_tap_and_collapse_4714b95d">Controlul luminii</string>
+    <string name="inline_kind_brief_key_swiatlo_title_b1060427" formatted="false">{\"kind\":\"brief\",\"key\":\"swiatlo\",\"title\":\"Lumină\",\"subtitle\":\"Atinge pentru a comuta\",\"emoji\":\"💡\",\"brief_tap\":\"callback+collapse\",\"data\":\"toggle-light\"}</string>
+    <string name="inline_attachment_62ed0464">Detalii de urmă</string>
+    <string name="inline_kind_attach_key_tekst_match_0c572898" formatted="false">{\"kind\":\"attach\",\"key\":\"tekst\",\"match_title\":\"Titlul piesei\",\"exp_title\":\"Versuri\",\"exp_height\":\"96\"}</string>
+    <string name="inline_brief_pages_1142ee3d">Planul zilnic</string>
+    <string name="inline_kind_brief_key_plan_title_da_a6600a73" formatted="false">{\"kind\":\"brief\",\"key\":\"plan\",\"title\":\"Planul zilnic\",\"emoji\":\"📋\",\"exp_pages\":[{\"exp_title\":\"Dimineața\",\"exp_body\":\"Pregătește sarcinile\"},{\"exp_title\":\"După-amiază\",\"exp_body\":\"Verifică progresul\"}],\"on_page\":\"callback\"}</string>
+    <string name="inline_batch_pill_and_brief_d2d72390">Bară compactă și card împreună</string>
+    <string name="inline_action_batch_entries_key_sta_c182c240" formatted="false">{\"action\":\"batch\",\"entries\":[{\"key\":\"status\",\"text\":\"Gata\"},{\"kind\":\"brief\",\"key\":\"plan\",\"title\":\"Planul zilnic\"}]}</string>
+    <string name="inline_kind_option_key_ciche_title_06bca2c9" formatted="false">{\"kind\":\"option\",\"key\":\"ciche\",\"title\":\"Moda silențioasă\",\"checked\":\"false\"}</string>
+    <string name="inline_step_1_s_of_2_s_3_s_fcf6c614">Pasul %1$s din %2$s · %3$s</string>
+    <string name="inline_correct_json_03f12043" formatted="false">Corect JSON</string>
+    <string name="inline_skip_these_fields_46bfbaba" formatted="false">Sari peste aceste câmpuri</string>
+    <string name="inline_what_would_you_like_to_creat_0fafd524" formatted="false">Ce ai vrea să creezi?</string>
+    <string name="inline_fields_accept_tasker_variabl_9c6e5bab" formatted="false">Introduceți un nume variabil începând cu %, cum ar fi %BATT pentru nivelul bateriei. Pentru propriile variabile, utilizați Variable Set în Tasker înainte de acțiunea plugin.</string>
+    <string name="inline_start_with_a_template_db97a523" formatted="false">Începe cu un șablon</string>
+    <string name="inline_more_ways_to_start_025aa8ea" formatted="false">Mai multe moduri de a începe</string>
+    <string name="inline_library_7fbb546c" formatted="false">Bibliotecă</string>
+    <string name="inline_import_json_8fd15d8a" formatted="false">Import JSON</string>
+    <string name="inline_clear_form_54b7be48" formatted="false">Formă clară</string>
+    <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">Mai multe acțiuni după deschiderea paginii cardului</string>
+    <string name="inline_configuration_details_6695a488" formatted="false">Detalii de configurare</string>
+    <string name="inline_active_fields_681a355f" formatted="false">Câmpuri incluse</string>
+    <string name="inline_show_json_ab3dcc66" formatted="false">Spectacol JSON</string>
+    <string name="inline_copy_json_only_a917d7f1" formatted="false">Copie JSON numai</string>
+    <string name="inline_templates_319428a4" formatted="false">Șabloane</string>
+    <string name="inline_close_573daf18" formatted="false">Închide</string>
+    <string name="inline_label_39d86997" formatted="false">Etichetă</string>
+    <string name="inline_value_c0a60e09" formatted="false">Valoare</string>
+    <string name="inline_text_3f7b586c" formatted="false">Textul</string>
+    <string name="inline_actions_7c98da5b" formatted="false">Acțiuni</string>
+    <string name="inline_remove_1eefacec" formatted="false">Elimină</string>
+    <string name="inline_add_cell_b5128f5f" formatted="false">Adaugă câmp</string>
+    <string name="inline_add_entry_34ffd82b" formatted="false">Adaugă intrare</string>
+    <string name="inline_add_page_7e5fe9d0" formatted="false">Adaugă pagină</string>
+    <string name="inline_add_button_b49ead73" formatted="false">Adaugă buton</string>
+    <string name="inline_add_row_2a03a950" formatted="false">Adaugă rând</string>
+    <string name="inline_enter_button_labels_94db1118" formatted="false">Introduceți etichetele butonului</string>
+    <string name="inline_enter_row_labels_f4c628a6" formatted="false">Introduceți etichetele de rând</string>
+    <string name="inline_loaded_b73f304a" formatted="false">Încărcat.</string>
+    <string name="inline_skipped_fields_5f56df1f" formatted="false">Câmpurile sărite</string>
+    <string name="inline_invalid_json_1_s_af89acca">Invalid JSON: %1$s</string>
+    <string name="inline_option_id_option_key_value_t_2d0d3de5" formatted="false">opțiunea · %id = ID-ul comutatorului %value = true/false</string>
+    <string name="inline_long_unavailable_if_essentia_003c8b1c" formatted="false">lung · Tasker nu primește niciun eveniment dacă Essentials se ocupă de presa lungă</string>
+    <string name="inline_tap_when_the_card_page_opens_cb44317a" formatted="false">Atingeți dacă se deschide pagina cardului</string>
+    <string name="inline_input_value_entered_text_653cec3f" formatted="false">intrare · %value = text trimis</string>
+    <string name="inline_empty_cbd61297" formatted="false">(gol)</string>
+    <string name="inline_page_value_page_number_5ecf6eb0" formatted="false">pagina · %value = numărul paginii</string>
+    <string name="inline_choose_an_action_02302009" formatted="false">Alege o acţiune.</string>
+    <string name="inline_field_too_long">Nu se utilizează mai mult de %1$d caractere.</string>
+    <string name="inline_collapse_46838b30" formatted="false">Prăbușirea</string>
+    <string name="inline_expand_a5bc43ba" formatted="false">Extindeți-vă</string>
+    <string name="inline_expanded_aeea3495" formatted="false">Extinsă</string>
+    <string name="inline_collapsed_3f545724" formatted="false">S-a prăbușit</string>
+    <string name="inline_tasker_variable_69a258e5" formatted="false">Tasker variabilă</string>
+    <string name="inline_removes_the_specified_key_fr_ecf1a0b6" formatted="false">Șterge elementul cu acest ID și tip.</string>
+    <string name="inline_clears_the_selected_type_lea_16e29374" formatted="false">Elimină elementele salvate prin acest add-on. Toate tipurile îndepărtează toate elementele sale, nu restul insulei.</string>
+    <string name="inline_republishes_saved_entries_an_bc97789e" formatted="false">Repuls intrări și opțiuni salvate.</string>
+    <string name="inline_saves_and_publishes_the_conf_739999be" formatted="false">Salvează și trimite toate elementele împreună.</string>
+    <string name="inline_opens_tasker_island_integrat_75b91046" formatted="false">Cere Essentials să deschidă Tasker Island Integration. Ambele aplicații trebuie să permită deschiderea acestuia de pe Insulă.</string>
+    <string name="inline_uses_the_island_accent_color_55bde464" formatted="false">Folosește culoarea insulei. Cu culori automate, se poate potrivi cu arta de acoperire.</string>
+    <string name="inline_uses_the_essentials_warning_bf001eab" formatted="false">Folosește culoarea de avertizare de la Essentials.</string>
+    <string name="inline_keeps_the_original_icon_colo_50030151" formatted="false">Culorile originale lasă pictograma neschimbată.</string>
+    <string name="inline_show_page_e4d3a604" formatted="false">Arată pagină</string>
+    <string name="inline_send_and_show_7e8613c6" formatted="false">Trimite și arată</string>
+    <string name="inline_send_and_collapse_b69d0e0d" formatted="false">Trimiteți și prăbușiți</string>
+    <string name="inline_actions_in_execution_order_ebbdeaae" formatted="false">Acțiuni în ordine de executare</string>
+    <string name="action_sequence_add">Adaugă acțiune</string>
+    <string name="action_sequence_empty">Adăugați acțiuni în ordinea în care ar trebui să ruleze.</string>
+    <string name="action_sequence_edit_text">Editează ca text</string>
+    <string name="action_sequence_hide_text">Ascunde editorul de text</string>
+    <string name="action_sequence_order_hint">Acțiunile se desfășoară de sus în jos. Folosește săgețile pentru a schimba ordinea.</string>
+    <string name="action_sequence_variable_note">Aplicația dvs. de automatizare stabilește această variabilă înainte ca acțiunea să ruleze. Acțiuni disponibile · %1$s</string>
+    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">Alăturați-vă acțiunilor cu +. De asemenea, puteți seta %actions până la callback în Tasker pentru a trimite un eveniment.</string>
+    <string name="inline_buttons_up_to_4_05d1d25c" formatted="false">Butoane (până la 4)</string>
+    <string name="inline_add_buttons_to_the_view_each_15ca830d" formatted="false">Tasker primește %ti_id și %ti_value pe fiecare presă, chiar și fără acțiune.</string>
+    <string name="inline_button_label_e19d60a5" formatted="false">Etichetă de butoane</string>
+    <string name="inline_identifier_id_6787905b" formatted="false">ID-ul Buttonului</string>
+    <string name="inline_value_value_optional_eb60c812" formatted="false">Valoare (opțional)</string>
+    <string name="inline_remove_button_c6cfa41e" formatted="false">Elimina butonul</string>
+    <string name="inline_label_and_value_rows_the_bui_0b06aaea" formatted="false">Etichetă şi rânduri de valoare. Editorul trece la JSON pentru etichetele sau valorile care conțin ; sau =.</string>
+    <string name="inline_remove_row_9ed817e8" formatted="false">Îndepărtează rândul</string>
+    <string name="inline_add_row_8184648e" formatted="false">Adaugă rând</string>
+    <string name="inline_timer_077434ef" formatted="false">Cronometru</string>
+    <string name="inline_stream_1a753dd5" formatted="false">Fluxul</string>
+    <string name="preset_flashlight" formatted="false">{\"key\":\"latarka\",\"emoji\":\"🔦\",\"tap\":\"callback\",\"long_press\":\"ignore\",\"data\":\"latarka\",\"expire_s\":\"3600\"}</string>
+    <string name="preset_remove_flashlight" formatted="false">{\"action\":\"remove\",\"key\":\"latarka\"}</string>
+    <string name="help_for">Ajutor pentru %1$s</string>
+    <string name="more_for">Mai multe opțiuni pentru %1$s</string>
+    <string name="default_pill">Implicit (bar compact)</string>
+    <string name="keep_current">Păstrați curentul</string>
+    <string name="command_expand">Cere Essentials pentru a deschide vederea extinsă a barei compacte. Așteaptă 30 de secunde înainte de a încerca din nou.</string>
+    <string name="all_types">Toate tipurile de elemente</string>
+    <string name="compatibility">Alte versiuni de Essentials</string>
+    <string name="filters">Filtre</string>
+    <string name="filter_conflict">Un filtru nu se potrivește cu acest eveniment. Clarifică-l sau alege un alt eveniment.</string>
+    <string name="switch_id">Acte de comutare</string>
+    <string name="query_result">Rezultatul %1$s</string>
+    <string name="query_default_key">Lasă goale pentru a folosi ID-ul „default”.</string>
+    <string name="cell_id">ID-ul de celule</string>
+    <string name="tasker_data">Tasker date</string>
+    <string name="choose_command">Ce ar trebui să se întâmple?</string>
+    <string name="edit_list_text">Editează ca text</string>
+    <string name="json_or_variable">JSON sau Tasker variabilă</string>
+    <string name="list_variable">%1$s de la o variabilă</string>
+    <string name="review_failed">Nu s-a putut termina. Verifică elementele salvate înainte de a încerca din nou.</string>
+    <string name="warn_both_hidden">Atât bara compactă, cât și linia sunt ascunse. Activați cel puțin una din opțiuni.</string>
+    <string name="warn_expand_priority">Ambele opțiuni sunt pornite. Deschiderea panoului are prioritate față de afișarea liniei.</string>
+    <string name="after_send_variable_conflict">Dacă Tasker activează ambele opțiuni, punctul de vedere extins are prioritate.</string>
+    <string name="warn_slots">Pictograma și primul text umplu ambele sloturi. Scoateți unul pentru a arăta al doilea text.</string>
+    <string name="warn_cells">Celulele personalizate înlocuiesc textul și pictograma standard compactă a barei. Îndepărtați celulele pentru a le restaura.</string>
+    <string name="warn_expanded">Conținutul extins va fi sărit. Permiteți vizualizarea extinsă pentru a o utiliza.</string>
+    <string name="warn_timer">Cronometru este oprit. Eliminați durata sau introduceți 1-286400 de secunde pentru a utiliza această acțiune.</string>
+    <string name="warn_page">Pagina este oprită. Porniți-l pentru a utiliza controalele și acțiunile paginilor.</string>
+    <string name="warn_expire">Stabilește un cronometru de îndepărtare. Fără ea, această acțiune nu va funcționa.</string>
+    <string name="warn_pages">Adăugați cel puțin două pagini pentru a utiliza acțiunea de schimbare a paginii.</string>
+    <string name="warn_input">Introduceți un prompt pentru a adăuga un câmp text la panou.</string>
+    <string name="builder_shape_wide">Larg</string>
+    <string name="builder_shape_square">Pătrat</string>
+    <string name="brief_shape_preview">Previzualizarea formei selectate</string>
+    <string name="template_group_phone">Insulă</string>
+    <string name="template_group_brief">Carduri de prezentare</string>
+    <string name="template_group_other">Altele</string>
+    <string name="template_intro">Alegeți un exemplu pentru a completa formularul. Nimic nu este trimis încă.</string>
+    <string name="template_live_battery">Baterie pentru telefon</string>
+    <string name="template_live_battery_desc">Afișează nivelul bateriei atunci când sarcina rulează.</string>
+    <string name="template_charging_desc">Afișează o bară compactă de încărcare. Profilul său Tasker îl adaugă atunci când conectați încărcătorul și îl scoate atunci când deconectați.</string>
+    <string name="template_brief_battery">Cardul de baterie pătrată</string>
+    <string name="template_brief_battery_desc">Afişează bateria telefonului în prezentare generală. Adăugați o altă carte pătrată pentru a le arăta unul lângă altul.</string>
+    <string name="template_room_climate">Temperatura camerei</string>
+    <string name="template_room_climate_desc">Arată o temperatură din propriul senzor.</string>
+    <string name="template_next_bus">Următoarea plecare</string>
+    <string name="template_next_bus_desc">Arată un număr de linie și timp de așteptare de la orarul tău.</string>
+    <string name="template_laundry">Spălătoria se face</string>
+    <string name="template_laundry_desc">Spectacolează când rufele sunt terminate. Atingeți-vă pentru a scoate cardul.</string>
+    <string name="template_flashlight_desc">Gândiți-vă la un robinet Tasker pentru a comuta torța.</string>
+    <string name="template_timer_desc">Exemplu de numărătoare inversă. Reîmprospătați-l de la un cronometru Tasker pentru a arăta un progres real.</string>
+    <string name="template_low_battery_desc">Utilizați această probă cu un profil cu baterie redusă.</string>
+    <string name="template_buttons_desc">Trimiteți evenimente de buton la sarcini cum ar fi reîmprospătarea sau curățarea unei liste.</string>
+    <string name="template_pages_desc">Afișați pagini separate de dimineață și de după-amiază.</string>
+    <string name="template_light_desc">Gândiți-vă la pagina de prezentare a paginii de ansamblu Tasker pentru a comuta o lumină.</string>
+    <string name="template_note_desc">Păstrați o notă scurtă disponibilă pe insulă.</string>
+    <string name="template_stream_desc">Afişează butoanele când începe un flux. Conectați-le la un profil Tasker.</string>
+    <string name="template_music_desc">Afișează conținut suplimentar pentru o piesă de potrivire în player.</string>
+    <string name="template_switch_desc">Gândiți-vă la un eveniment de comutare în Tasker pentru a schimba o setare.</string>
+    <string name="template_batch_desc">Trimite o bară compactă și un card de prezentare generală într-o singură acțiune Tasker.</string>
+    <string name="template_remove_desc">Îndepărtați bara compactă lanternă, nu torța Android.</string>
+    <string name="symbol_material">Ipozite materiale</string>
+    <string name="symbol_custom_value">Emoji sau Tasker variabilă</string>
+    <string name="symbol_apply">Utilizarea</string>
+    <string name="symbol_clear">Îndepărtați pictogram</string>
+    <string name="symbol_selected_icon">Ictie selectata</string>
+    <string name="symbol_custom_tab">Obiceiul</string>
+    <string name="symbol_search">Pictograme de căutare</string>
+    <string name="symbol_search_hint">De exemplu, bateria sau ceasul</string>
+    <string name="symbol_no_matches">Nicio pictogramă nu se potriveşte cu acea căutare.</string>
+    <string name="builder_content_section">Detalii</string>
+    <string name="builder_visibility_section">Ce să arate</string>
+    <string name="builder_haptic_default">Implicit</string>
+    <string name="builder_haptic_off">Dezactivat</string>
+    <string name="builder_haptic_custom">Obiceiul</string>
+    <string name="builder_haptic_intensity">Intensitate: %1$d%%</string>
+    <string name="builder_haptic_type_subtle">Subtil</string>
+    <string name="builder_haptic_type_tick">Căpușă</string>
+    <string name="builder_haptic_type_click">Click pe jos</string>
+    <string name="builder_haptic_type_double">Dublu</string>
+    <string name="builder_haptic_type_strong">Puternică</string>
+    <string name="builder_haptic_type_rumble">Rumble</string>
+    <plurals name="symbol_result_count">
+        <item quantity="one">%1$d pictogramă</item>
+        <item quantity="few">%1$d pictograme</item>
+        <item quantity="other">%1$d de pictograme</item>
+    </plurals>
+    <string name="template_profiles">Tasker profil</string>
+    <string name="profile_charging">Indicator de încărcare</string>
+    <string name="image_size_field_warning">Această imagine este prea mare și va fi sărită. Folosește o imagine mai mică pentru a o păstra.</string>
+    <string name="image_size_variable_help" formatted="false">Pentru imagini, utilizați o variabilă precum %image conținând Base64 date. Retrageți sau comprimați imaginea înainte de a o coda în Tasker.</string>
+    <string name="line_hint_disabled">Linia este oprită. Activați-l înainte de a cere să-l arate după ce a trimis.</string>
+    <string name="builder_hint_tasker_value">Tasker completează acest lucru atunci când funcționează. Avanpremiera nu utilizează valori live.</string>
+    <string name="line_hint_enable_after_send">Permiterea unei linii nu o deschide. Pentru a o arăta pentru scurt timp, porniți „Arată linie după trimitere”, apoi trimiteți elementul.</string>
+    <string name="line_hint_add_content">Nu e nimic de arătat pe linie. Adăugați text de linie, text compact de bare sau o pictogramă.</string>
+    <string name="line_hint_host_controls">Pentru ca linia să apară, porniți „Line peek” Essentials.</string>
+    <string name="builder_pill_options">Bară compactă</string>
+    <string name="builder_brief_options">Carte de ansamblu</string>
+    <string name="builder_expanded_options">Setările de vizualizare extinse</string>
+    <string name="builder_brief_panel_options">Pagina afișată la deschiderea cardului</string>
+    <string name="builder_brief_custom_content">Conţinutul cardului personalizat</string>
+    <string name="builder_pill_appearance">Apariție compactă de bară</string>
+    <string name="builder_player_lighting">Efecte de iluminare</string>
+    <string name="builder_feedback_count">Feedback-ul (%1$d)</string>
+    <string name="builder_feedback_title">Mesaje</string>
+    <string name="builder_feedback_none">Nu s-au găsit probleme.</string>
+    <string name="builder_feedback_fix">Nevoile de fixare</string>
+    <string name="builder_feedback_display">Limitele de afișare</string>
+    <string name="builder_feedback_results">Rezultate recente</string>
+    <string name="builder_feedback_tips">Bine de știut</string>
+    <string name="builder_expand_preview">Extindeți previzualizarea</string>
+    <string name="builder_collapse_preview">Previzualizare de colaps</string>
+    <string name="builder_preview_expanded">Extinsă</string>
+    <string name="builder_preview_collapsed">S-a prăbușit</string>
+    <string name="symbol_source_emoji">Emoji</string>
+    <string name="symbol_source_image">Imagine</string>
+    <string name="image_source_file">Dintr-un dosar</string>
+    <string name="image_source_web">De pe web</string>
+    <string name="image_source_variable">Dintr-o variabilă Tasker</string>
+    <string name="image_source_choose_file">Alege fișierul de imagine</string>
+    <string name="image_source_link">Legătură directă a imaginii</string>
+    <string name="image_source_web_help">Utilizați un link HTTPS la imaginea în sine. Aplicația nu salvează un fișier separat.</string>
+    <string name="image_source_link_invalid">Utilizați un link de imagine HTTPS direct.</string>
+    <string name="image_source_use_link">Folosește imaginea din link</string>
+    <string name="image_source_search_web">Caută pe internet</string>
+    <string name="image_source_no_browser">Nu poate deschide un browser.</string>
+    <string name="image_source_working">Imaginea de pregătire…</string>
+    <string name="image_source_file_failed">Nu am putut deschide această imagine. Încercați un fișier mai mic sau un alt format.</string>
+    <string name="image_source_web_failed">Imaginea selectată</string>
+    <string name="image_source_selected">Imagine pentru vederea extinsă. Alegeți un fișier, utilizați un link web sau setați o variabilă Tasker la Base64 date de imagine.</string>
+    <string name="symbol_image_value">Base64 imagine sau variabilă</string>
+    <string name="symbol_image_help" formatted="false">Lipirea unei imagini Base64 sau introduceți o variabilă precum %icon. În Tasker, setați-l la datele Base64.</string>
+    <string name="symbol_image_invalid">Nu am putut citi această imagine. Verificaţi Base64 sau introduceţi o variabilă Tasker.</string>
+    <string name="builder_back_to_all_options">Înapoi la opțiuni</string>
+    <string name="builder_back_to_category">Înapoi la secțiune</string>
+    <string name="preview_interaction_pill">Bară compactă</string>
+    <string name="preview_interaction_line">Linia de text</string>
+    <string name="page_previous">Anterior</string>
+    <string name="page_next">Înainte</string>
+    <string name="page_position">%1$d / %2$d</string>
+</resources>

@@ -1,0 +1,654 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- island-cards-core / list_errors.xml -->
+    <string name="document_duplicate">JSON වස්තුවක එකම ක්ෂේත්‍රය දෙවරක් අඩංගු වේ. එක් එක් ක්ෂේත්රය සඳහා එක් අගයක් තබා ගන්න.</string>
+    <string name="document_invalid">JSON ව්‍යුහය සහ කැදැල්ල පරීක්ෂා කරන්න.</string>
+    <string name="stored_list_unreadable">සුරැකි ලැයිස්තුව කියවිය නොහැක. එය නොවෙනස්ව තබා ඇත.</string>
+    <string name="invalid_action_target">විචල්‍ය ආදේශනයෙන් පසු ක්‍රියාව, මූලද්‍රව්‍ය වර්ගය සහ හැඳුනුම්පත පරීක්ෂා කරන්න.</string>
+    <string name="list_limit">%1$s · ඇතුළත් කිරීම් %2$d දක්වා භාවිතා කරන්න.</string>
+    <string name="list_invalid_entry">%1$s · ඇතුල්වීම පරීක්ෂා කරන්න %2$d.</string>
+    <string name="list_token">%1$s · ඇතුල්වීමෙන් ප්‍රවේශ ටෝකනය ඉවත් කරන්න %2$d.</string>
+    <string name="list_missing_label">%1$s · ඇතුළත් කිරීමට ලේබලයක් එක් කරන්න %2$d.</string>
+    <string name="list_nested_command">ඇතුල්වීමෙන් විධානය හෝ කැදලි සමූහය ඉවත් කරන්න %1$d.</string>
+    <string name="document_too_large">ගොනුව විශාල වැඩිය. වරකට අඩු මූලද්‍රව්‍ය ආයාත කරන්න.</string>
+    <string name="document_missing">පළමුව JSON ඇතුල් කරන්න හෝ අලවන්න.</string>
+
+    <!-- island-cards-core / native_presentation.xml -->
+    <string name="native_element_capsule">කැප්සියුලයක පෙන්වන්න</string>
+    <string name="native_element_presentation_help">මූලාශ්‍ර සැකසීම භාවිතා කරන්න, මෙම විකල්පය සක්‍රිය හෝ අක්‍රිය කරන්න, නැතහොත් විචල්‍යයක් ඇතුළු කරන්න (inherit, on, off, true, false, 1 or 0). ප්‍රධාන අයිලන්ඩ් සැකසුම ක්‍රියාත්මක විය යුතුය.</string>
+
+    <!-- island-cards-core / strings.xml -->
+    <string name="builder_action_callback">සිදුවීම යවන්න</string>
+    <string name="builder_action_ignore">නොසලකා හරින්න</string>
+    <string name="builder_action_default">Essentials හැසිරීම</string>
+    <string name="builder_action_remove">මූලද්රව්යය ඉවත් කරන්න</string>
+    <string name="builder_action_peek">පේළිය පෙන්වන්න</string>
+    <string name="builder_action_keep_alive">පැනලය තව දුරටත් විවෘතව තබන්න</string>
+    <string name="builder_action_clear">සියල්ල ඉවත් කරන්න</string>
+    <string name="builder_action_open_app">යෙදුම විවෘත කරන්න</string>
+    <string name="builder_action_republish">සුරැකි මූලද්‍රව්‍ය නැවත යවන්න</string>
+    <string name="builder_action_batch">මූලද්රව්ය එකට යවන්න</string>
+    <string name="invalid_button_action">බොත්තම %1$d සඳහා ක්‍රියා පරීක්ෂා කරන්න.</string>
+    <string name="inline_send_the_gesture_name_item_t_9d03939c" formatted="false">සිදුවීම, මූලද්‍රව්‍ය වර්ගය, ID සහ අමතර දත්ත Tasker යවන්න.</string>
+    <string name="inline_collapse_the_island_for_an_i_d6cfb1d8" formatted="false">අංගය ඉවත් නොකර පුළුල් කළ දර්ශනය හෝ දළ විශ්ලේෂණ පිටුව වසා දමන්න.</string>
+    <string name="inline_skip_this_action_used_alone_058a1980" formatted="false">ක්රියාවක් ක්රියාත්මක නොකරන්න. තනියම, Skip පෙරනිමි Essentials ක්‍රියාව භාවිතා නොකරයි.</string>
+    <string name="inline_use_essentials_defaults_expa_6a138d1f" formatted="false">Essentials පෙරනිමි භාවිතය. දර්ශනයක් සහිත සංයුක්ත තීරුව පුළුල් කරන්න හෝ දර්ශන කාඩ්පතක් විවෘත කරන්න.</string>
+    <string name="inline_expand_this_item_use_expand_0a2f0b45" formatted="false">මේ අංගය පුළුල් කරන්න. වෙනත් අංගයක් සඳහා භාවිතා කරන්න expand:key පොදු බාර් එකක් expand:brief පමණක් දිනපතා දළ විශ්ලේෂණය විවෘත කරයි.</string>
+    <string name="inline_close_the_current_item_or_br_828f0d7e" formatted="false">වර්තමාන දර්ශනය හෝ දළ විශ්ලේෂණ පිටුව වසා දමන්න. සුරකින ලද අංගය නැවතත් දිස්විය හැකිය.</string>
+    <string name="inline_remove_this_item_and_update_e865d2d1" formatted="false">මෙම අංගය ඉවත් කර Essentials යාවත්කාලීන කරන්න.</string>
+    <string name="inline_show_the_current_line_essent_50486bbd" formatted="false">රේඛාව කෙටියෙන් පෙන්වන්න. නැවත උත්සාහ කිරීමට පෙර තත්පර 10 ක් රැඳී සිටින්න.</string>
+    <string name="inline_delay_automatic_collapse_6f664029" formatted="false">වත්මන් පැනලය තව ටිකක් විවෘතව තබන්න.</string>
+    <string name="inline_remove_all_saved_items_cards_88e2a0cf" formatted="false">සුරකින ලද සියලුම අංග, කාඩ්පත්, ඇමුණුම් සහ විකල්ප ඉවත් කරන්න.</string>
+    <string name="inline_open_tasker_island_integrati_345243e6" formatted="false">අවසර දී ඇත්නම් Tasker Island Integration විවෘත කරන්න. එසේ නොමැතිනම්, Tasker වෙත සිදුවීමක් යවන්න.</string>
+    <string name="inline_pill_4b10a36b" formatted="false">කුඩා තීරුව</string>
+    <string name="inline_brief_card_ad60bbee" formatted="false">දළ විශ්ලේෂණ කාඩ්පත</string>
+    <string name="inline_audio_attachment_49344fe4" formatted="false">ශ්‍රව්‍ය ඇමුණුම</string>
+    <string name="inline_switch_b512e941" formatted="false">මාරු කරන්න</string>
+    <string name="inline_command_58bbd39f" formatted="false">විධානය</string>
+    <string name="inline_action_e2921b20" formatted="false">ක්‍රියාව</string>
+    <string name="inline_choose_what_to_do_with_islan_fecaac00" formatted="false">දූපත් අංගයන් සමඟ කුමක් කළ යුතුද යන්න තෝරන්න, උදාහරණයක් ලෙස සංයුක්ත තීරුව පුළුල් කිරීම හෝ කාඩ්පත ඉවත් කිරීම.</string>
+    <string name="inline_item_type_e03a0a34" formatted="false">මූලද්රව්ය වර්ගය</string>
+    <string name="inline_choose_the_type_of_item_to_c_a379e1b8" formatted="false">පාලනය කිරීමට මූලද්‍රව්‍ය වර්ගය තෝරන්න. සියල්ල ඉවත් කිරීම සඳහා, සෑම වර්ගයකම ඇතුළත් කිරීමට හිස්ව තබන්න.</string>
+    <string name="inline_identifier_94d2ff5f" formatted="false">මූලද්‍රව්‍ය ID</string>
+    <string name="inline_enter_the_identifier_of_the_e9be7e54" formatted="false">ඔබට පාලනය කිරීමට අවශ්‍ය මූලද්‍රව්‍යයේ ID ඇතුළු කරන්න.</string>
+    <string name="inline_items_to_send_8aa196fd" formatted="false">යැවීමට මූලද්රව්ය</string>
+    <string name="inline_add_1_23_items_to_save_and_p_e0c18166" formatted="false">සුරැකීමට සහ එකට යැවීමට මූලද්‍රව්‍ය 1 සිට 23 දක්වා එක් කරන්න.</string>
+    <string name="inline_line_duration_ms_ab1c9a18" formatted="false">රේඛා කාල සීමාව (ms)</string>
+    <string name="inline_1000_8000_ms_1_8_seconds_ent_2b831722" formatted="false">1000 සිට 8000 දක්වා ms (තත්පර 1 සිට 8 දක්වා) ඇතුලත් කරන්න. Essentials සැකසීම භාවිතා කිරීමට තත්පර 5ක් හිස්ව තබන්න හෝ 0 ඇතුලත් කරන්න.</string>
+    <string name="inline_access_token_8c39b13c" formatted="false">ප්රවේශ ටෝකනය</string>
+    <string name="inline_required_for_api_intents_unl_48225a87" formatted="false">Send Intent ඔබ එකක් නොමැතිව විධාන වලට ඉඩ දෙන්නේ නම් මිස ටෝකනයක් අවශ්‍ය වේ.</string>
+    <string name="inline_general_4847f71b" formatted="false">ජෙනරාල්</string>
+    <string name="inline_give_the_item_an_id_such_as_c006808f" formatted="false">මූලද්‍රව්‍යයට බැටරිය වැනි හැඳුනුම්පතක් දෙන්න. එය යාවත්කාලීන කිරීමට මෙම ID නැවත භාවිතා කරන්න.</string>
+    <string name="inline_extra_data_for_tasker_123b51b4" formatted="false">Tasker සඳහා අමතර දත්ත</string>
+    <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">Tasker මෙම පෙළ %ti_data හි සිදුවීම සමඟ ලැබේ.</string>
+    <string name="inline_updates_and_expiry_4c74f8c2" formatted="false">ස්වයංක්රීය ඉවත් කිරීම</string>
+    <string name="builder_update_item">අංගයක් යාවත්කාලීන කිරීම</string>
+    <string name="builder_pill_position_priority">තනතුර සහ පිළිවෙල</string>
+    <string name="builder_brief_page">දළ විශ්ලේෂණ කාඩ් පිටුව</string>
+    <string name="builder_view_pages">පිටු බලන්න</string>
+    <string name="builder_view_input">පෙළ ආදානය</string>
+    <string name="builder_view_events">සිදුවීම් බලන්න</string>
+    <string name="inline_remove_after_s_529b2163" formatted="false">(ය) පසු ඉවත් කරන්න</string>
+    <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">ස්වයංක්‍රීය ඉවත් කිරීම අක්‍රිය කිරීමට 0 ඇතුලත් කරන්න. හිස් ක්ෂේත්‍රයක් ටයිමරය අර්ධ යාවත්කාලීනයන් මත තබා ගන්නා අතර ප්‍රතිස්ථාපනයේදී එය හිස් කරයි.</string>
+    <string name="inline_update_supplied_fields_only_a1da7613" formatted="false">ඔබ පුරවන ක්ෂේත්‍ර පමණක් යාවත්කාලීන කරන්න</string>
+    <string name="inline_enable_to_change_only_the_su_bf9e0dce" formatted="false">ඔබ වෙනස් නොකරන ක්ෂේත්‍ර තබා ගන්න. සම්පූර්ණ මූලද්‍රව්‍යය ප්‍රතිස්ථාපනය කිරීමට මෙය අක්‍රිය කරන්න.</string>
+    <string name="inline_emoji_icon_85c7ffb2">නිරූපකය</string>
+    <string name="inline_emoji_displayed_on_the_pill_0d54ba4f" formatted="false">කොම්පැක්ට් බාර් එකට අයිකනයක් තෝරන්න. තිත් එකක් නිශ්චිතව නිශ්චය කිරීමේදී පමණක් හිස් තීරු තීරුවක් සලකුණු කරයි.</string>
+    <string name="inline_custom_icon_base64_9c5da66f" formatted="false">අභිරුචි නිරූපකය</string>
+    <string name="inline_paste_a_base64_encoded_png_t_82e09814" formatted="false">සංයුක්ත තීරු emoji වෙනුවට Base64 කේතනය කර PNG ආලේප කරන්න.</string>
+    <string name="inline_pill_text_90f6dd87" formatted="false">සංයුක්ත තීරු පෙළ</string>
+    <string name="inline_short_information_next_to_th_e7c1793d" formatted="false">කැමරාව විසින් ලියන ලද පෙළ, උදාහරණයක් ලෙස 85 % හෝ Tasker විචල් යය %BATT. අයිකනයක් කොම්පැක්ට් බාර් එකේ තියෙන ස්ථාන දෙකෙන් එකක් ගන්නව.</string>
+    <string name="inline_second_text_d894398a" formatted="false">දෙවන පෙළ</string>
+    <string name="inline_additional_pill_text_up_to_3_a2f9b007" formatted="false">අමතර සංයුක්ත තීරු පෙළ. අයිකනය සහ පළමු පෙළ දැනටමත් සෛල දෙකම පුරවන්නේ නැති විට ලබා ගත හැකිය.</string>
+    <string name="inline_default_icon_tint_ae20abe1" formatted="false">රේඛාව සහ අභිරුචි පිරිසැලසුම සඳහා පෙරනිමි නිරූපක වර්ණය</string>
+    <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">තමන්ගේම වර්ණයකින් තොරව රේඛා සහ අභිරුචි සැකසුම් අයිකන සඳහා භාවිතා කරයි. සංයුක්ත බාර් අයිකනය වෙනම සැකසුමක් තියෙනවා.</string>
+    <string name="inline_first_text_tint_3709e10c" formatted="false">පළමු පෙළ ටින්ට්</string>
+    <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">Essentials හි සමහර අනුවාද සෑම විටම තේමා පාඨ වර්ණය භාවිතා කරයි.</string>
+    <string name="inline_second_text_tint_a463a002" formatted="false">දෙවන පෙළ ටින්ට්</string>
+    <string name="inline_pill_icon_tint_30bdc967" formatted="false">සංයුක්ත තීරු අයිකන වර්ණ</string>
+    <string name="inline_set_the_pill_icon_tint_indep_ecbb8961" formatted="false">ද්‍රව්‍ය අයිකන පෙරනිමියෙන් දිවයින උච්චාරණය භාවිතා කරයි. ඉමොජි සහ අලවන ලද පින්තූර ඒවායේ මුල් වර්ණ තබා ගනී.</string>
+    <string name="inline_first_text_only_when_alone_1b92ca7b" formatted="false">පළමු පෙළ තනිව සිටින විට පමණි</string>
+    <string name="inline_show_the_first_text_only_whe_27c2d82b" formatted="false">මෙම මූලද්‍රව්‍යය දිවයිනේ තනිව ප්‍රදර්ශනය වන විට පමණක් පළමු පෙළ පෙන්වන්න.</string>
+    <string name="inline_second_text_only_when_alone_7e7a4923" formatted="false">දෙවන පෙළ තනිව සිටින විට පමණි</string>
+    <string name="inline_show_the_second_text_only_wh_c2d8656b" formatted="false">මෙම මූලද්‍රව්‍යය දිවයිනේ තනිව ප්‍රදර්ශනය වන විට පමණක් දෙවන පෙළ පෙන්වන්න.</string>
+    <string name="inline_icon_only_when_alone_e2c02312" formatted="false">තනිව සිටින විට පමණක් නිරූපකය</string>
+    <string name="inline_show_the_icon_only_when_this_20c56881" formatted="false">මෙම මූලද්‍රව්‍යය දිවයිනේ තනිව ප්‍රදර්ශනය වන විට පමණක් නිරූපකය පෙන්වන්න.</string>
+    <string name="inline_show_pill_809940d5" formatted="false">සංයුක්ත තීරුව පෙන්වන්න</string>
+    <string name="inline_turn_off_to_keep_this_item_o_5e45c902" formatted="false">කැමරාව ළඟින් කොම්ප් රැක්ට් බාර් එක හංගගන්න. ඔබට තවමත් එහි රේඛාව පෙන්වීමට හෝ එහි පැනලය විවෘත කිරීමට Essentials ඉල්ලා සිටිය හැකිය.</string>
+    <string name="inline_placement_33536f11" formatted="false">ස්ථානගත කිරීම</string>
+    <string name="inline_pinned_positioned_closer_to_e3302980" formatted="false">පයින්ඩ් කරපු කොම්පැක්ට් බාර් කැමරාව ළඟම තියාගන්න. ඩයිනමික් කොම්පැක්ට් බාර්ස් ලබා ගත හැකි ඉඩ භාවිතා කරයි.</string>
+    <string name="inline_priority_b6bcf758" formatted="false">ප්රමුඛත්වය</string>
+    <string name="inline_determines_which_items_take_85049037" formatted="false">11 සිට 100 දක්වා ඇතුළත් කරන්න (පෙරනිමිය 30). ඔබ Essentials හි ඇණවුමක් සකසන්නේ නම් මිස පහළ අංක පළමුව පැමිණේ.</string>
+    <string name="inline_override_priority_87440d88" formatted="false">ප්‍රමුඛතාවය අභිබවා යන්න</string>
+    <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">Essentials තුළ ඔබේ ඇණවුම ප්‍රතික්ෂේප කිරීමට 11 සිට 100 දක්වා ප්‍රමුඛතාවයක් ඇතුළත් කරන්න. පහළ සංඛ්යා පළමුව පැමිණේ.</string>
+    <string name="inline_allow_swipe_dismissal_777a228b" formatted="false">ස්වයිප් කිරීමෙන් වසන්න</string>
+    <string name="inline_allow_swiping_away_the_expan_b3eab170" formatted="false">පැනලය වැසීමට ස්වයිප් කරන්න. ඔබ මූලද්‍රව්‍ය ඉවත් කිරීමේ ක්‍රියාවක් ද සකසන්නේ නම් මිස මූලද්‍රව්‍යය සුරැකේ.</string>
+    <string name="inline_custom_pill_layout_417b4a21" formatted="false">අභිරුචි සංයුක්ත තීරු සැකසුම</string>
+    <string name="inline_custom_pill_cells_fb2ed2ab" formatted="false">සංයුක්ත තීරු වල අන්තර්ගතය</string>
+    <string name="inline_create_one_or_two_cells_each_1c541ee6" formatted="false">පිටුපසින් පිටු දෙකක් එකතු කරන්න. මෙය සාමාන් ය සංයුක්ත තීරු පෙළ සහ අයිකනය වෙනුවට.</string>
+    <string name="inline_line_and_actions_after_sendi_9e9c5b1f" formatted="false">රේඛා සැකසුම්</string>
+    <string name="inline_show_line_475147c5" formatted="false">රේඛාව නිවාගන්න</string>
+    <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">රේඛාව කැමරාව අසල කෙටි, පුළුල් පෙරදසුනකි. එයට ඉඩ දීමෙන් එය ස්වයංක්‍රීයව විවෘත නොවේ.</string>
+    <string name="inline_line_icon_tint_f7744260" formatted="false">රේඛා නිරූපක පැහැය</string>
+    <string name="inline_change_the_icon_tint_in_the_fa6812a9" formatted="false">පුළුල් තීරුවේ ඇති අයිකනය වෙනස් කරන්න. අභිබවා යාමකින් තොරව, පෙරනිමි අයිකන ටින්ට් භාවිතා වේ.</string>
+    <string name="inline_line_emoji_abc35213">රේඛා නිරූපකය</string>
+    <string name="inline_separate_emoji_on_the_line_l_a67b1df6" formatted="false">කොම්පැක්ට් බාර් අයිකනය භාවිතා කරන්න හිස්ව තබන්න.</string>
+    <string name="inline_base64_line_icon_186da059" formatted="false">අභිරුචි රේඛා නිරූපකය</string>
+    <string name="inline_a_custom_base64_png_replaces_18e0b20c" formatted="false">එක් පුරුද්දක් Base64 PNG රේඛා ඉමෝජි වෙනුවට. එය නොමැතිව රේඛා ඉමෝජි හෝ සංයුක්ත තීරු අයිකනය භාවිතා වේ.</string>
+    <string name="inline_line_start_34fe97da" formatted="false">වම් පසින් පෙළ</string>
+    <string name="inline_text_on_the_left_of_the_line_11b98c47" formatted="false">රේඛාවේ වම් පැත්තෙ පණිවිඩයක්. පොදු තීරු පෙළ භාවිතා කිරීම සඳහා හිස්ව තබන්න.</string>
+    <string name="inline_line_end_1df16211" formatted="false">දකුණු පසින් පෙළ</string>
+    <string name="inline_extra_information_on_the_rig_77f09187" formatted="false">රේඛාවේ දකුණු පැත්තේ අමතර තොරතුරු.</string>
+    <string name="inline_peek_after_sending_e2133952" formatted="false">යැවීමෙන් පසු රේඛාව පෙන්වන්න</string>
+    <string name="inline_request_a_brief_line_display_b5f31c09" formatted="false">යැවීමෙන් පසු රේඛාව පෙන්වීමට Essentials අසන්න. ඉල්ලීම් අතර තත්පර 10 ක් රැඳී සිටින්න. පුළුල් කිරීම ප්රමුඛත්වය ගනී.</string>
+    <string name="inline_expand_after_sending_d5e1ef95" formatted="false">යැවීමෙන් පසු පුළුල් කරන්න</string>
+    <string name="inline_request_the_expanded_view_im_502fbc82" formatted="false">යැවීමෙන් පසු පැනලය විවෘත කිරීමට Essentials අසන්න. පළමුව පුළුල් කළ දසුන ක්‍රියාත්මක කර, උත්සාහයන් අතර තත්පර 30ක් රැඳී සිටින්න.</string>
+    <string name="inline_card_title_a29b34d2" formatted="false">කාඩ්පත් මාතෘකාව</string>
+    <string name="inline_up_to_32_characters_in_the_c_e6ff7677" formatted="false">කාඩ්පත් පේළියේ දැක්වෙන මාතෘකාව.</string>
+    <string name="inline_subtitle_34dc44cc" formatted="false">උපසිරැසි</string>
+    <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">කාඩ්පතේ අමතර පෙළ. එහි පිහිටීම කාඩ්පතේ හැඩය මත රඳා පවතී.</string>
+    <string name="inline_card_shape_sdk">කාඩ් හැඩය</string>
+    <string name="inline_card_shape_help_sdk">හැම කාඩ්පතකටම අද්විතීය හැඳුනුම්පතක් දෙන්න. Essentials → දූපත → දළ විශ්ලේෂණය → කොටස් → සංස්කරණය මෙම අතිරේකයේ සියලුම කාඩ්පත් සඳහා අදාළ වේ.</string>
+    <string name="inline_draw_card_content">අභිරුචි කාඩ්පත් අන්තර්ගතය</string>
+    <string name="inline_draw_card_content_help">පිටුවක් නොමැතිව වුවද මාතෘකාවක්, විස්තරයක්, රූපයක් හෝ ප්‍රගති තීරුවක් එක් කරන්න. කාඩ්පත් හැඩතල සඳහා සහාය අවශ්ය වේ.</string>
+    <string name="inline_card_tap_action_sdk">කාඩ් පිටුව විවෘත කරනවා වෙනුවට</string>
+    <string name="inline_card_tap_action_help_sdk">Essentials අනුවාදයන් සඳහා, මෙම පිටුව විවෘත කිරීම වෙනුවට පිටුව ආකෘති පත්රයක් බවට පත් කරයි. ??පැයීමේ සිදුවීම Tasker දැනුම් දෙන අතර සමීක්ෂණය වසා දමයි.</string>
+    <string name="inline_brief_row_appearance_97c7870d" formatted="false">දළ විශ්ලේෂණ කාඩ්පත පෙනුම</string>
+    <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">📅 වැනි කාඩ්පතේ වම්පස ඉමොජි.</string>
+    <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">කාඩ්පතේ වම් පස ඇති ඉමොජි ප්‍රතිස්ථාපනය කිරීමට Base64-කේතනය කළ PNG අලවන්න.</string>
+    <string name="inline_right_side_text_f1472daa" formatted="false">දකුණු පස පෙළ</string>
+    <string name="inline_right_text_up_to_16_characte_3c36940f" formatted="false">කාඩ්පතේ දකුණු පසින් දැක්වෙන පෙළ.</string>
+    <string name="inline_right_side_emoji_icon_5a0b52f8">දකුණු නිරූපකය</string>
+    <string name="inline_right_icon_9b3054f4" formatted="false">දකුණු නිරූපකය.</string>
+    <string name="inline_custom_right_icon_base64_e9569114" formatted="false">අභිරුචි දකුණු නිරූපකය</string>
+    <string name="inline_base64_right_icon_fcae7c82" formatted="false">Base64 දකුණු නිරූපකය.</string>
+    <string name="inline_left_icon_tint_bc70d84d" formatted="false">වම් නිරූපක පැහැය</string>
+    <string name="inline_change_the_tint_of_the_card_34e30201" formatted="false">කාඩ්පතේ වම් නිරූපකයේ පැහැය වෙනස් කරන්න. පෙළ තවමත් Essentials තේමාව අනුගමනය කරයි.</string>
+    <string name="inline_right_icon_tint_2d0540cc" formatted="false">දකුණු නිරූපක පැහැය</string>
+    <string name="inline_right_icon_tint_text_uses_es_b2fd29b7" formatted="false">දකුණු නිරූපක පැහැය. පෙළ වර්ණ Essentials භාවිතා කරයි.</string>
+    <string name="inline_fallback_title_a5040ebe" formatted="false">විකල්ප මාතෘකාව</string>
+    <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">කාඩ්පත් මාතෘකාව හිස් වූ විට භාවිතා වේ.</string>
+    <string name="inline_brief_tap_and_page_e1639034" formatted="false">දළ විශ්ලේෂණ කාඩ්පත විවෘත කිරීම</string>
+    <string name="inline_enable_card_page_f5236807" formatted="false">තට්ටු කළ විට පිටුවක් විවෘත කරන්න</string>
+    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">බොත්තම්, ආදානය සහ වැඩි විස්තර සඳහා ඉඩ සහිත පිටුවක් එක් කරන්න. පිටුව අක්‍රිය කිරීමෙන් කාඩ්පත දෘශ්‍යමාන වේ.</string>
+    <string name="inline_on_card_tap_20bf2d80" formatted="false">කාඩ්පත් පිටුව විවෘත වන විට</string>
+    <string name="inline_choose_what_happens_after_th_fd3d32e2" formatted="false">පිටුව විවෘත වන විට Tasker දැනුම් දිය යුතුද යන්න තෝරන්න. බොත්තම් භාවිතා කිරීමට හෝ පෙළ ඇතුළත් කිරීමට, පිටුව විවෘතව තබා ගන්න.</string>
+    <string name="inline_use_card_header_6f6bc2ae" formatted="false">කාඩ්පත් ශීර්ෂකය භාවිතා කරන්න</string>
+    <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">පිටුවක මාතෘකාවක් හෝ විස්තරයක් නොමැති විට කාඩ්පත් මාතෘකාව හෝ උපසිරැසි භාවිතා කරන්න.</string>
+    <string name="inline_initial_page_height_6063e6cf" formatted="false">ආරම්භක පිටුවේ උස</string>
+    <string name="inline_80_640_dp_essentials_adjusts_5f63a9e2" formatted="false">80 සිට 640 දක්වා ඇතුලත් කරන්න dp. පිටුව 240 dp හි අභිරුචි අන්තර්ගතයෙන් හෝ 96 dp කින් තොරව ආරම්භ වේ. Essentials එය ප්‍රමාණය වෙනස් කළ හැක.</string>
+    <string name="inline_attachment_below_player_aa9133c0" formatted="false">ක්‍රීඩකයාට පහත ඇමුණුම</string>
+    <string name="inline_track_title_710fdcc4" formatted="false">ධාවන මාතෘකාව</string>
+    <string name="inline_enter_the_track_title_this_p_d37e1ca3" formatted="false">සම්පූර්ණ මාතෘකාව ඇතුළත් කරන්න. දෙපැත්තේ ඇති නඩුව සහ අවකාශය වැදගත් නොවේ. වෙනත් කිසිවෙකු නොගැලපෙන විට මෙම පැනලය භාවිතා කිරීමට හිස්ව තබන්න.</string>
+    <string name="inline_glow_period_ms_961be7f2" formatted="false">ස්පන්දන අතර කාලය (ms)</string>
+    <string name="inline_glow_cycle_duration_250_2000_7bb0c50e" formatted="false">250-2000 ms ඇතුලත් කරන්න. කෙටි කාල පරතරයන් දිලිසෙන ස්පන්දනය වේගවත් කරයි.</string>
+    <string name="inline_glow_beat_offset_ms_5158d448" formatted="false">ස්පන්දන ඕෆ්සෙට් (ms)</string>
+    <string name="inline_shift_the_timing_of_the_puls_4043ddc9" formatted="false">මුලින්ම ස්පන්දන පරතරය සකසන්න. ස්පන්දනය මාරු කිරීමට, Essentials නැවත ධාවනය කිරීමේ ස්ථානය අවශ්‍ය වේ.</string>
+    <string name="inline_moving_lights_4ef8d08f" formatted="false">චලනය වන විදුලි පහන්</string>
+    <string name="inline_turn_off_to_keep_the_glow_st_6a1b5c50" formatted="false">ආලෝකයේ චලනය වන ස්ථාන නිවා දමන්න. දීප්තිය තවමත් තාලයට ස්පන්දනය විය හැක.</string>
+    <string name="inline_option_16dc3084">නිහඬ මාදිලියේ ස්විචය</string>
+    <string name="inline_switch_label_9130c3fb" formatted="false">ලේබලය මාරු කරන්න</string>
+    <string name="inline_switch_label_up_to_48_charac_b2559b2e" formatted="false">ස්විචය අසලින් පෙළ පෙන්වා ඇත.</string>
+    <string name="inline_fallback_title_6b7d6ad9" formatted="false">විකල්ප නම</string>
+    <string name="inline_shown_when_the_switch_label_816bd54d" formatted="false">ස්විච් ලේබලය නැති වූ විට පෙන්වයි. ක්ෂේත්‍ර දෙකම හිස් නම්, හැඳුනුම්කාරකය භාවිතා වේ.</string>
+    <string name="inline_initial_state_bcc18ca8" formatted="false">ආරම්භක තත්වය</string>
+    <string name="inline_choose_whether_the_switch_st_6bcf316e" formatted="false">ආරම්භක තත්වය තෝරන්න. සෑම වෙනස්කමක්ම Tasker වෙත සිදුවීමක් යවයි.</string>
+    <string name="inline_item_view_b3582fa1" formatted="false">මූලද්රව්ය දර්ශනය</string>
+    <string name="inline_expanded_view_ef24362a" formatted="false">පුළුල් කළ දසුන</string>
+    <string name="inline_enable_a_larger_panel_that_c_707d4205" formatted="false">සංයුක්ත තීරු පහරකින් හෝ විධානයකින් විවෘත කළ හැකි විශාල පැනලයක් සක් රිය කරන්න. පෙළ, රූප, ප් රගතිය සහ බොත්තම් එකතු කරන්න.</string>
+    <string name="inline_expansion_timer_23431f0c" formatted="false">පුවරුව කොපමණ කාලයක් විවෘතව පවතී</string>
+    <string name="inline_expanded_duration_s_ad7ba371" formatted="false">පුළුල් කළ දර්ශන කාල ගණකය (ය)</string>
+    <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">තත්පර 1 සිට 86400 දක්වා ඇතුළු කරන්න, Essentials ටයිමරය සඳහා හිස්ව තබන්න හෝ එය අක්‍රිය කිරීමට 0 ඇතුළු කරන්න. ඔබ වෙනත් ක්‍රියාවක් සකසා නොමැති නම් කාලය අවසන් වූ විට පැනලය වැසෙයි.</string>
+    <string name="inline_on_timeout_3ffa7150" formatted="false">ටයිමරය අවසන් වූ විට</string>
+    <string name="inline_choose_what_happens_when_the_e363762b" formatted="false">කාලය අවසන් වූ විට සිදුවන්නේ කුමක්ද යන්න තෝරන්න. ඔබ ක්‍රියාවක් තෝරා නොගන්නේ නම්, පැනලය කඩා වැටේ.</string>
+    <string name="inline_view_content_13abc8d5" formatted="false">අන්තර්ගතය බලන්න</string>
+    <string name="inline_large_emoji_icon_7f0e846f">ශීර්ෂ නිරූපකය</string>
+    <string name="inline_large_emoji_at_the_top_e4bcfc94" formatted="false">පැනලයේ අන්තර්ගතයට ඉහළින් ඇති නිරූපකය.</string>
+    <string name="inline_view_title_d7efa07f" formatted="false">මාතෘකාව බලන්න</string>
+    <string name="inline_bold_heading_in_the_larger_p_4b9d2e8b" formatted="false">පැනලයේ ඉහලින් පෙළ යවන්න.</string>
+    <string name="inline_view_description_91892d02" formatted="false">විස්තරය බලන්න</string>
+    <string name="inline_main_panel_content_enter_a_l_f82f7981" formatted="false">විස්තරයක් ඇතුළත් කරන්න හෝ වත්මන් උෂ්ණත්වය වැනි Tasker විචල්‍යයක් භාවිතා කරන්න.</string>
+    <string name="inline_view_image_base64_abfd3d55" formatted="false">පැනල් රූපය</string>
+    <string name="inline_base64_image_up_to_180_dp_hi_32e1fdce" formatted="false">පුළුල් කළ දසුන සඳහා රූපය. ගොනුවක් තෝරන්න, වෙබ් සබැඳියක් භාවිතා කරන්න හෝ Tasker විචල්‍යයක් Base64 රූප දත්ත ලෙස සකසන්න.</string>
+    <string name="inline_progress_118079a6" formatted="false">ප්‍රගතිය (%)</string>
+    <string name="inline_progress_bar_value_from_0_to_7621c58a" formatted="false">ප්‍රගති තීරු අගය 0 සිට 100 දක්වා, උදා. බැටරි මට්ටම හෝ කාර්ය ප්රගතිය.</string>
+    <string name="inline_progress_label_a36c45bf" formatted="false">ප්‍රගති ලේබලය</string>
+    <string name="inline_label_above_the_bar_requires_4c476414" formatted="false">මෙම ලේබලය ප්‍රගතිය පෙන්වන පිටුවල තීරුවට ඉහළින් දිස්වේ.</string>
+    <string name="inline_information_rows_4ab5aef4" formatted="false">තොරතුරු පේළි</string>
+    <string name="inline_add_label_value_pairs_e_g_te_cb3c65b2" formatted="false">ලේබලයක් සහ අගයක් එක් කරන්න, උදාහරණයක් ලෙස උෂ්ණත්වය: 21°C.</string>
+    <string name="inline_content_pages_53b5dc3e" formatted="false">අන්තර්ගත පිටු</string>
+    <string name="inline_add_up_to_eight_pages_naviga_21b619ee" formatted="false">බොත්තම් සමඟ සංචාලනය කරන ලද පිටු අටක් දක්වා එකතු කරන්න. සෑම කෙනෙකුටම තමන්ගේම මාතෘකාව, පෙළ, රූපය, ප්‍රගතිය, ඉමොජි සහ පේළි තිබිය හැක.</string>
+    <string name="inline_on_page_change_7379ea04" formatted="false">පිටුව වෙනස් කිරීමේදී</string>
+    <string name="inline_choose_an_action_after_navig_43ecda10" formatted="false">Tasker පිටු අංකය %ti_value ලබා ගනී, 1 න් ආරම්භ වේ. “සිදුවීම යවන්න” එය TAPPED හරහා %value වෙත යවයි.</string>
+    <string name="inline_text_input_hint_a53d35df" formatted="false">පෙළ ආදාන ඉඟිය</string>
+    <string name="inline_enter_e_g_add_a_note_to_add_efe524e6" formatted="false">පෙළ ක්ෂේත්‍රයක් පෙන්වීමට සටහනක් එක් කරන්න වැනි ඉඟියක් ඇතුළත් කරන්න. Tasker ප්ලගිනයට %ti_value හි ඉදිරිපත් කරන ලද පෙළ ලැබේ.</string>
+    <string name="inline_text_input_button_label_84b9995c" formatted="false">පෙළ ආදාන බොත්තම් ලේබලය</string>
+    <string name="inline_input_button_label_defaults_9395f8b7" formatted="false">\"හරි\" භාවිතා කිරීමට හිස්ව තබන්න. බොත්තම සහ අවසන් යතුර යන දෙකම පෙළ ඉදිරිපත් කරයි.</string>
+    <string name="inline_clear_after_sending_8c515041" formatted="false">යැවීමෙන් පසු පැහැදිලි කරන්න</string>
+    <string name="inline_the_input_is_cleared_after_s_072ed98b" formatted="false">ඉදිරිපත් කිරීමෙන් පසු පෙළ හිස් කළ යුතුද යන්න තෝරන්න.</string>
+    <string name="inline_buttons_b1d42693" formatted="false">බොත්තම්</string>
+    <string name="inline_view_buttons_1f4ed7db" formatted="false">බොත්තම් බලන්න</string>
+    <string name="inline_buttons_per_row_ac89fb42" formatted="false">පේළියකට බොත්තම්</string>
+    <string name="inline_defaults_to_2_on_brief_pages_2e7d66f2" formatted="false">පේළියට උපරිම බොත්තම් ගණන තෝරන්න. පෙරනිමි වශයෙන් දෙකක් දළ විශ්ලේෂණ පිටු සහ හතරක් ද වෙනත් පැනල් මත වේ.</string>
+    <string name="inline_appearance_and_size_aecf0745" formatted="false">පෙනුම සහ ප්රමාණය</string>
+    <string name="inline_height_dp_84464c55" formatted="false">උස (dp)</string>
+    <string name="inline_initial_view_height_80_640_d_b38c6afc" formatted="false">ශබ්ද අතිරේකය සඳහා උස 80-640 dp හෝ 40-240 dp ලෙස සකසන්න. වෙනම සමීක්ෂණ පිටු උස ප් රමුඛතාවය ලබා දෙයි.</string>
+    <string name="inline_view_background_color_ede0b3f6" formatted="false">පසුබිම් වර්ණය බලන්න</string>
+    <string name="inline_enter_a_color_such_as_101820_f4aa76c7" formatted="false">වර්ණයක් තෝරන්න හෝ #101820 වැනි කේතයක් ඇතුළත් කරන්න. Essentials පසුබිම අයිලන්ඩ් වර්ණ භාවිතා කරයි.</string>
+    <string name="inline_view_text_color_13568e9e" formatted="false">පෙළ වර්ණය බලන්න</string>
+    <string name="inline_enter_a_text_color_e_g_fffff_7c2d3001" formatted="false">ස්වයංක්‍රීය වෙනස සඳහා හිස්ව තබන්න හෝ #FFFFFF වැනි වර්ණයක් තෝරන්න.</string>
+    <string name="inline_accent_color_6860f97f" formatted="false">උච්චාරණ වර්ණය</string>
+    <string name="inline_item_progress_and_button_col_deee680d" formatted="false">මූලද්‍රව්‍යය, ප්‍රගතිය සහ බොත්තම් වර්ණය, උදා. #FF5722.</string>
+    <string name="inline_gestures_fb680a14" formatted="false">දිවයින අභිනයන්</string>
+    <string name="inline_tap_1b5e4516" formatted="false">කොම්පැක්ට් බාර් එක තට්ටු කරන්න</string>
+    <string name="inline_choose_what_happens_on_tap_b_220c63d0" formatted="false">ඔයා කොම්පැක්ට් බාර් එක තට්ටු කරනකොට මොකද වෙන්නේ කියලා තෝරගන්න. මේකෙන් රේඛාව තට්ටු කිරීමේ ක් රියාව වෙනස් වෙන්නේ නැහැ.</string>
+    <string name="inline_long_press_ce20c8c4" formatted="false">ඔබාගෙන සිටින්න</string>
+    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">ඔයා අංගය අල්ලගත්තම මොකද වෙන්නේ කියලා තෝරගන්න. සංයුක්ත තීරුව මත, Essentials දී දිගු පීඩනය ක්රියාත්මක කිරීමට ප්රමුඛත්වය ලබා දෙයි.</string>
+    <string name="inline_background_tap_00675d1c" formatted="false">පසුබිම් ටැප්</string>
+    <string name="inline_action_on_tapping_the_expand_0ab620cc" formatted="false">පුළුල් කළ පැනල පසුබිම තට්ටු කළ විට සිදු වන දේ තෝරන්න.</string>
+    <string name="inline_on_open_f551468d" formatted="false">විවෘත මත</string>
+    <string name="inline_action_when_essentials_deleg_5265c3e8" formatted="false">මූලද්‍රව්‍යය විවෘත කරන ලෙස Essentials ඉල්ලා සිටින විට කුමක් සිදුවේද යන්න තෝරන්න. මෙය දිස්වන දර්ශනයෙන් වෙන්ව පවතී.</string>
+    <string name="inline_on_swipe_dismissal_6808316f" formatted="false">වසා දැමීමට ස්වයිප් කිරීමෙන් පසු</string>
+    <string name="inline_choose_what_happens_after_th_024927e0" formatted="false">ස්වයිප් කිරීම දර්ශනය වසා දමයි. ඔබ \"මූලද්‍රව්‍ය ඉවත් කරන්න\" තෝරා ගන්නේ නම් මිස මූලද්‍රව්‍යය සුරැකේ.</string>
+    <string name="inline_on_shown_f06d50ae" formatted="false">පැනලය විවෘත කරන විට</string>
+    <string name="inline_run_an_action_when_the_expan_9cde9b7d" formatted="false">පුළුල් කළ පැනලය දිස්වන විට ක්‍රියාවක් ක්‍රියාත්මක කරන්න, උදා. දත්ත නැවුම් කිරීමට Tasker දැනුම් දෙන්න.</string>
+    <string name="inline_on_hidden_f8a79b7e" formatted="false">පැනලය වැසෙන විට</string>
+    <string name="inline_run_an_action_when_the_expan_0c7310b3" formatted="false">පුළුල් කළ පැනලය අතුරුදහන් වූ විට ක්‍රියාවක් ක්‍රියාත්මක කරන්න. සුරකින ලද මූලද්‍රව්‍යය මකා දැමූ බව මින් අදහස් නොවේ.</string>
+    <string name="inline_on_expiry_60b5362b" formatted="false">ස්වයංක්රීයව ඉවත් කිරීමෙන් පසු</string>
+    <string name="inline_choose_an_action_when_the_it_e1f477a3" formatted="false">Tasker දැනුම්දීම වැනි, ටයිමරය මූලද්‍රව්‍යය ඉවත් කරන විට කළ යුතු දේ තෝරන්න.</string>
+    <string name="inline_on_text_submission_6d936e18" formatted="false">පෙළ ඉදිරිපත් කිරීම මත</string>
+    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">Tasker පාඨය %ti_value තුළ ලැබේ. “සිදුවීම යවන්න” එය TAPPED හරහා ද %value වෙත යවයි.</string>
+    <string name="inline_action_on_tapping_the_panel_811fb927" formatted="false">පැනල පසුබිම තට්ටු කළ විට සිදු වන දේ තෝරන්න.</string>
+    <string name="inline_run_an_action_when_the_panel_9e2026cf" formatted="false">පැනලය පූරණය වන විට ක්‍රියාවක් ක්‍රියාත්මක කරන්න. Essentials දර්ශනය ප්‍රතිනිර්මාණය කළහොත් එය නැවත ක්‍රියාත්මක විය හැක.</string>
+    <string name="inline_run_an_action_when_the_panel_a6dfb0b0" formatted="false">පැනලය අතුරුදහන් වූ විට ක්‍රියාවක් ක්‍රියාත්මක කරන්න. සුරකින ලද මූලද්‍රව්‍යය මකා දැමූ බව මින් අදහස් නොවේ.</string>
+    <string name="inline_choose_an_action_when_the_sw_86b8114e" formatted="false">එහි ආයු කාලය කල් ඉකුත් වූ නිසා ස්විචය ඉවත් කළ විට ක්‍රියාවක් තෝරන්න.</string>
+    <string name="inline_unsupported_fields_8f387403" formatted="false">සහාය නොදක්වන ක්ෂේත්ර</string>
+    <string name="inline_check_field_1_s_7c59a4e9">\"%1$s\" පරීක්ෂා කරන්න.</string>
+    <string name="inline_check_lists_1d93df50" formatted="false">ලැයිස්තු ඇතුළත් කිරීම් පරීක්ෂා කරන්න.</string>
+    <string name="inline_payload_too_large_for_ipc_561879e4" formatted="false">දත්ත වැඩියි. කුඩා පින්තූර භාවිතා කරන්න හෝ කණ්ඩායම බෙදන්න.</string>
+    <string name="inline_too_many_input_fields_3ec04918" formatted="false">යැවීමට බොහෝ ක්ෂේත්‍ර.</string>
+    <string name="inline_payload_too_large_for_ipc_19cbeff0" formatted="false">@string/inline_payload_too_large_for_ipc_561879e4</string>
+    <string name="inline_invalid_token_adc51146" formatted="false">වලංගු නොවන ටෝකනය.</string>
+    <string name="inline_unsupported_fields_1_s_83004d87">සහාය නොදක්වන ක්ෂේත්‍ර: %1$s</string>
+    <string name="inline_unknown_type_1_s_3e255b07">නොදන්නා වර්ගය: %1$s</string>
+    <string name="inline_pill_keys_cannot_start_with_73925d19" formatted="false">සංයුක්ත තීරුවක හැඳුනුම්පත ආරම්භ කළ නොහැක brief. හෝ attach..</string>
+    <string name="inline_switch_keys_cannot_contain_53832a4b" formatted="false">ස්විච් හැඳුනුම්පත = අඩංගු විය නොහැක.</string>
+    <string name="builder_shared_colors">හවුල් වර්ණ</string>
+    <string name="builder_panel_gestures">අභිනයන් බලන්න</string>
+    <string name="builder_haptics_item">මූලද්රව්ය කම්පන</string>
+    <string name="builder_haptics_brief">කාඩ්පත් කම්පන</string>
+    <string name="builder_haptics_attach">පැනල් කම්පන</string>
+    <string name="builder_haptics_option">කම්පනය මාරු කරන්න</string>
+    <string name="builder_haptic_pill">කොම්පැක්ට් බාර් ටැප් එක</string>
+    <string name="builder_haptic_line">රේඛා ටැප්</string>
+    <string name="builder_haptic_card">කාඩ් ටැප්</string>
+    <string name="builder_haptic_long">ඔබාගෙන සිටින්න</string>
+    <string name="builder_haptic_background">පසුබිම් ටැප්</string>
+    <string name="builder_haptic_button">බොත්තම් කම්පනය</string>
+    <string name="builder_haptic_switch">ටොගල් මාරු කරන්න</string>
+    <string name="builder_haptic_pill_help">අයිලන්ඩ් කම්පන සැකසුම් භාවිතා කරන්න, කම්පනය අක්‍රිය කරන්න හෝ ඔබේම රටාව තෝරන්න.</string>
+    <string name="builder_haptic_line_help">රේඛා පීක් එක තට්ටු කළ විට කම්පනය.</string>
+    <string name="builder_haptic_card_help">මේ දළ විශ්ලේෂණ කාඩ්පතට ගැසෙන විට විබ් රෂන්.</string>
+    <string name="builder_haptic_long_help">මෙම මූලද්රව්යය රඳවා ඇති විට කම්පනය.</string>
+    <string name="builder_haptic_background_help">පුළුල් කළ පසුබිම තට්ටු කළ විට කම්පනය.</string>
+    <string name="builder_haptic_button_help">සියලුම බොත්තම් සඳහා කම්පනය සකසන්න. ඔබට එය එක් එක් බොත්තම සඳහා වෙන වෙනම වෙනස් කළ හැකිය.</string>
+    <string name="builder_haptic_switch_help">ස්විචය තත්ත්වය වෙනස් වන විට කම්පනය.</string>
+
+    <!-- island-cards-ui / builder_errors.xml -->
+    <string name="builder_invalid_document">වින්‍යාසය කියවීමට නොහැකි විය. JSON පරීක්ෂා කරන්න.</string>
+
+    <!-- island-cards-ui / builder_navigation.xml -->
+    <string name="builder_title">සංස්කාරකය</string>
+    <string name="builder_step_content">අන්තර්ගතය</string>
+    <string name="builder_step_options">විකල්ප</string>
+    <string name="builder_step_export">නිර්යාත කරන්න</string>
+    <string name="builder_next">ඊළඟ</string>
+    <string name="builder_test">දිවයිනේ පරීක්ෂණය</string>
+    <string name="builder_test_short">පරීක්ෂා කරන්න</string>
+    <string name="builder_exit">තනන්නා පිටවීම</string>
+
+    <!-- island-cards-ui / builder_order.xml -->
+    <string name="builder_change_order">අනුපිළිවෙල වෙනස් කරන්න</string>
+    <string name="builder_drag_order_hint">අනුපිළිවෙල වෙනස් කිරීමට හසුරු අදින්න, ඉන්පසු සුරකින්න.</string>
+    <string name="builder_order_unnamed_item">මූලද්රව්යය %1$d</string>
+
+    <!-- island-cards-ui / local_translation.xml -->
+    <string name="local_translation_summary">ඔබගේ භාෂාවෙන් යෙදුම් පෙළ වෙනස් කරන්න. ඔබගේ වෙනස්කම් මෙම උපාංගයේ පවතී.</string>
+    <string name="local_translation_edit_mode">එය පරිවර්තනය කිරීමට පාලනයක් හෝ ලේබලයක් අල්ලාගෙන සිටින්න</string>
+    <string name="local_translation_visible">මගේ පරිවර්තන භාවිතා කරන්න</string>
+    <string name="local_translation_count">ඔබගේ වෙනස්කම්: %1$d</string>
+    <string name="local_translation_english">ඉංග්රීසි මුල් පිටපත</string>
+    <string name="local_translation_value">ඔබේ පරිවර්තනය</string>
+    <string name="local_translation_invalid">සියලුම හැඩතල ගැන්වීම් සලකුණු තබා යම් පෙළක් ඇතුළත් කරන්න.</string>
+    <string name="local_translation_reset">මුල් පිටුව නැවත ලබා ගන්න</string>
+    <string name="local_translation_reset_all">සියලුම මුල් පෙළ ප්‍රතිසාධනය කරන්න</string>
+    <string name="local_translation_reset_confirm">වත්මන් භාෂාව සඳහා ඔබගේ වෙනස්කම් ඉවත් කරන්නද?</string>
+    <string name="local_translation_sequential">එකින් එක පරිවර්තනය කරන්න</string>
+    <string name="local_translation_progress">%2$d හි %1$d</string>
+    <string name="local_translation_next">සුරකින්න සහ ඊළඟ</string>
+    <string name="local_translation_previous">පෙර</string>
+    <string name="local_translation_skip">මඟ හරින්න</string>
+    <string name="local_translation_complete">ඔබ නාමාවලියේ අවසානයට ළඟා විය.</string>
+    <string name="local_translation_done">හරි</string>
+    <string name="local_translation_export">මගේ පරිවර්තන අපනයනය කරන්න</string>
+    <string name="local_translation_exported">පරිවර්තන සුරකින ලදී</string>
+    <string name="local_translation_export_error">ගොනුව සුරැකීමට නොහැකි විය</string>
+    <string name="local_translation_github">GitHub සඳහා දායක වන්න</string>
+    <string name="local_translation_github_info">ඔබගේ XML ගොනුව අපනයනය කර ඔබට ප් රවේශය තිබේ නම් GitHub මත ව් යාපෘතිය විවෘත කරන්න. ඔයාගේම ෆෝක් එකක් හදලා ඉල්ලීමක් කරපන්. ඔයා විතරයි තීරණය කරන්නේ මොනව ඉදිරිපත් කරන්නද කියලා.</string>
+    <string name="local_translation_browser_error">විවෘත කරන්න බැරිවුණා GitHub</string>
+    <string name="local_translation_missing_only">අතුරුදහන් වුනු පරිවර්තන පමණක්</string>
+    <string name="local_translation_missing_entry">යෙදුමේ පරිවර්තනය අතුරුදහන්</string>
+
+    <!-- island-cards-ui / strings.xml -->
+    <string name="builder_json_dialog_title">JSON</string>
+    <string name="theme_system">පද්ධතිය</string>
+    <string name="theme_light">ලා</string>
+    <string name="theme_dark">අඳුරු</string>
+    <string name="plugin_optional_filters">ඕනෑම අගයක් ගැලපෙන පරිදි ක්ෂේත් රයක් හිස්ව තබන්න.</string>
+    <string name="plugin_kind">මූලද්රව්ය වර්ගය</string>
+    <string name="plugin_all">සියල්ල</string>
+    <string name="plugin_key">මූලද්‍රව්‍ය ID</string>
+    <string name="plugin_identifier">බොත්තම හෝ ස්විච් හැඳුනුම්පත</string>
+    <string name="plugin_open_builder">සංස්කාරකය විවෘත කරන්න</string>
+    <string name="plugin_task_variables">කාර්යයන් වෙනස් කරන්නන්</string>
+    <string name="plugin_save">ඇතුලට ගබඩා කරන්න Tasker</string>
+    <string name="plugin_event_type">සිදුවීමේ වර්ගය</string>
+    <string name="plugin_event_open_description">Essentials මූලද් රව් යය විවෘත කිරීමට ඉල්ලා සිටියේය. ඒකේ දෘෂ්ටිය තවමත් සැඟවී තිබෙන්න පුළුවන්.</string>
+    <string name="plugin_event_view_description">නැවත දර්ශනය විවෘත කිරීමෙන් සිදුවීම නැවත ආරම්භ විය හැකියි. ඒක වහලා දානකොට ඒක ආරක්ෂා වෙනවා.</string>
+    <string name="plugin_event_expire_description">ඒ මූලද් රව් යය ඉවත් කරලා තියෙන්නේ ඒකේ කාලය ඉවර වුනාම.</string>
+    <string name="plugin_event_any_description">හැම එකාටම ගැලපෙන වැඩේ කරනවා.</string>
+    <string name="plugin_query_prompt">ඔයාට මොනවද බලන්න ඕන?</string>
+    <string name="plugin_choose_query">ප් රශ්ණයක් තෝරන්න</string>
+    <string name="plugin_active_entry_description">අංගයක් සඟවා තිබියදීත්, එය සඟවා ඇති විටත්, එය කල් ඉකුත් නොවන විටත් ක් රියාත්මකයි.</string>
+    <string name="color_custom">අභිරුචි වර්ණය</string>
+    <string name="color_hue">හියු</string>
+    <string name="color_saturation">තෘප්තිය</string>
+    <string name="color_brightness">දීප්තිය</string>
+    <string name="color_opacity">විවෘතභාවය</string>
+    <string name="color_fine_adjust">සුළු වෙනස්කම්</string>
+    <string name="color_hex">HEX වර්ණය</string>
+    <string name="color_apply">වර්ණ භාවිතා කරන්න</string>
+    <string name="color_use_variable">වෙනස් කරන්න භාවිතා කරන්න</string>
+    <string name="variable_shape_name" formatted="false">%shape</string>
+    <string name="variable_choices">%1$s වැනි විචල් ය නාමයක් ඇතුලත් කරන්න. මෙම ක් රියාවලිය සිදු කිරීමට පෙර, එය Tasker මෙම අගයන්ගෙන් එකක් ලෙස සකසන්න.\n%2$s</string>
+    <string name="variable_list_hint">ඔබට %1$s වැනි විචල් ය නාමයක් ඇතුලත් කළ හැකිය. මේක මේ වගේ Tasker JSON අරාවකට දාන්න.\n%2$s</string>
+    <string name="variable_text_hint" formatted="false">%status වැනි නම ඇතුලත් කර Ready in Tasker වැනි පෙළට සකසන්න.</string>
+    <string name="variable_id_hint" formatted="false">%element_id වැනි විචල් යයක් භාවිතා කරන්න. Tasker හි, එය අංගයේ නිශ්චිත හැඳුනුම්පතට සකසන්න.</string>
+    <string name="variable_progress_hint" formatted="false">සියයට සංඛ් යාවක් නැති 0 සිට 100 දක්වා සම්පූර්ණ සංඛ් යාව භාවිතා කරන්න. උදාහරණයක් ලෙස %BATT බැටරි මට්ටම ලබා දෙයි.</string>
+    <string name="variable_priority_hint" formatted="false">Essentials 11 සිට 100 දක්වා සමස්ත සංඛ් යා භාවිතා කරයි. උදාහරණයක් ලෙස, Set %priority to 30.</string>
+    <string name="variable_height_hint" formatted="false">dp අනුරූපයෙන් තොරව සම්පූර්ණ සංඛ් යාවක් භාවිතා කරන්න. උදාහරණයක් ලෙස, set %height 120 දක්වා.</string>
+    <string name="variable_seconds_hint" formatted="false">තත්පර ගානක් පාවිච්චි කරන්න. උදාහරණයක් ලෙස, විනාඩියකට %seconds 60 දක්වා සකසන්න.</string>
+    <string name="variable_peek_hint" formatted="false">%duration වැනි විචල් යයක් 0 ට හෝ 1000 සිට 8000 දක්වා වූ සමස්ත සංඛ් යාවක්, උදාහරණයක් ලෙස 2000 තත්පර 2 ක් සඳහා සකසන්න.</string>
+    <string name="variable_decimal_hint" formatted="false">මිලි තත්පර සහ දශම අංකයක් භාවිතා කරන්න. උදාහරණයක් ලෙස, සකසන්න %pulse 500.5.</string>
+    <string name="variable_emoji_hint" formatted="false">උදාහරණයක් ලෙස, මෙහි %symbol ඇතුලත් කර එය ?? ලෙස සකසන්න Tasker.</string>
+    <string name="variable_json_hint" formatted="false">JSON හි, උපුටා දැක්වීම් වල විචල් ය නම් ඇතුළත් කරන්න. උදාහරණයක් ලෙස බැටරි මට්ටම පෙන්වීමට {\\\"text\\\":\\\"%BATT\\\"} භාවිතා කරන්න.</string>
+    <string name="color_tasker_variable">Tasker විචල් ය</string>
+    <string name="color_tasker_variable_hint" formatted="false">%card_color වැනි විචල් යයක් ඇතුලත් කරන්න. Tasker කාර්යය ක් රියාත්මක කරන විට, විචල් යයට #1E88E5 වැනි වර්ණ කේතයක් අවශ් ය වේ.</string>
+    <string name="palette_custom">චාරිත් රික</string>
+    <string name="palette_forest">වනාන්තරය</string>
+    <string name="palette_ocean">මුහුදු</string>
+    <string name="palette_lavender">ලැවෙන්ඩර්</string>
+    <string name="palette_rose">රෝස</string>
+    <string name="palette_graphite">ග් රැෆයිට්</string>
+    <string name="palette_system">පද්ධති වර්ණ</string>
+    <string name="choose_form_color_for">වර්ණය තෝරන්න %1$s</string>
+    <string name="form_color_default">පෙරනිමි</string>
+    <string name="form_color_host">Essentials පසුබිම</string>
+    <string name="form_color_transparent">විනිවිද පෙනෙන</string>
+    <string name="builder_mode_item_description">කැමරාවෙ පොඩි අංගයක්, හරියට බැටරි මට්ටම වගේ.</string>
+    <string name="builder_mode_brief_description">බොත්තම් වලින් පිටුවක් විවෘත කරන්න පුළුවන් සමීක්ෂණ කාඩ්පතක්.</string>
+    <string name="builder_mode_attach_description">සංගීත වාදකය යටින් පැනලයක්.</string>
+    <string name="builder_mode_option_description">එහි තත්වය වෙනස් වන විට Tasker පවසන Essentials ස්විචය.</string>
+    <string name="builder_mode_action_description">උදාහරණයක් විදියට, කොම්පැක්ට් බාර් එකක් පුළුල් කරලා, නැත්නම් අංගයක් ඉවත් කරලා, දූපත පාලනය කරන්න.</string>
+    <string name="builder_choice_default">පෙරනිමි</string>
+    <string name="builder_choice_yes">ඔව්</string>
+    <string name="builder_choice_no">නෑ නෑ</string>
+    <string name="builder_choice_accent">දූපත් උච්චාරණය</string>
+    <string name="builder_choice_warning">අනතුරු ඇඟවීමේ වර්ණය</string>
+    <string name="builder_choice_original_colors">මුල් අයිකන වර්ණය</string>
+    <string name="builder_choice_dynamic">ක් රියාකාරීත්වය</string>
+    <string name="builder_choice_pinned">පයින්</string>
+    <string name="preview_audio_fallback">කිසිම ධාවන පථයක් සමග ගැලපෙන විට</string>
+    <string name="preview_audio_track">රේඛාව සඳහා %1$s</string>
+    <string name="plugin_island_action">දූපත් ක් රියාමාර්ගය</string>
+    <string name="plugin_island_query">තොරතුරු ලබාගන්න</string>
+    <string name="query_installed">Essentials ස්ථාපනය වෙලාද?</string>
+    <string name="query_connected">සම්බන්ධතාවය Essentials</string>
+    <string name="query_version">Essentials පිටපත</string>
+    <string name="query_active">අංගයක් ක් රියාත්මකද?</string>
+    <string name="query_items">ක් රියාකාරී අංග ලැයිස්තුගත කරන්න</string>
+    <string name="plugin_json">රේගු JSON</string>
+    <string name="plugin_anyevent">දූපතේ සිදුවීම</string>
+    <string name="event_any">ඕනෑම සිදුවීමක්</string>
+    <string name="event_tap">තට්ටු කරන්න</string>
+    <string name="event_card_tap">දළ විශ්ලේෂණ කාඩ්පතක් මත තට්ටු කරන්න</string>
+    <string name="event_long">ඔබාගෙන සිටින්න</string>
+    <string name="event_background_tap">පසුබිම බලන්න</string>
+    <string name="event_open">විවෘත ඉල්ලීමක් Essentials</string>
+    <string name="event_button">බොත්තම පීඩනය</string>
+    <string name="event_input">ඉදිරිපත් කරන ලද පෙළ</string>
+    <string name="event_page">පිටුව වෙනස් වුනා</string>
+    <string name="event_switch">ස්විචය වෙනස්</string>
+    <string name="event_shown">දර්ශනය පෙනී ගියේය</string>
+    <string name="event_hidden">දර්ශනය අතුරුදහන්</string>
+    <string name="event_dismiss">චෝදනා වලින් ඉවත් කරන ලදි</string>
+    <string name="event_timeout">කාලසටහන</string>
+    <string name="event_expire">අංගය කල් ඉකුත් වෙලා</string>
+    <string name="plugin_installedstate">Essentials ස්ථාපනය කර ඇත</string>
+    <string name="plugin_connectedstate">Essentials සම්බන්ධිත</string>
+    <string name="plugin_activestate">ක් රියාකාරී අංගය</string>
+    <string name="inline_flashlight_70396801" formatted="false">ෆැක්ලට්</string>
+    <string name="inline_remove_flashlight_6aa7b454" formatted="false">ෆැක්ලට් කොම්පැක්ට් බාර් එක ඉවත් කරන්න</string>
+    <string name="inline_battery_c7c51a33" formatted="false">බැටරි</string>
+    <string name="inline_key_bateria_emoji_text_15_to_ca465857" formatted="false">{\"key\":\"bateria\",\"emoji\":\"🔋\",\"text\":\"15%\",\"tone\":\"alert\",\"line_start\":\"බැටරි\",\"line_end\":\"චාජර් එක සම්බන්ධ කරන්න\",\"peek\":\"true\",\"expire_s\":\"600\"}</string>
+    <string name="inline_key_pizza_emoji_text_12_00_l_9277fa38" formatted="false">{\"key\":\"pizza\",\"emoji\":\"🍕\",\"text\":\"12:00\",\"line_start\":\"පීසා\",\"line_end\":\"මිනිත්තු 12ක් ඉතිරිව\",\"exp_title\":\"පීසා උදුන ඇතුලේ\",\"exp_progress\":\"40\",\"exp_buttons\":\"වැඩි කාලයක්=more;හරි=done@collapse@remove\",\"data\":\"pizza-timer\",\"peek\":\"true\"}</string>
+    <string name="inline_key_stream_emoji_exp_emoji_e_2d7cd996" formatted="false">{\"key\":\"stream\",\"emoji\":\"🎥\",\"exp_title\":\"සජීවී විකාශනය\",\"exp_body\":\"ගංවතුර පටන් ගත්තා විතරයි.\",\"exp_height\":\"140\",\"priority_override\":\"15\",\"expand\":\"true\",\"dismissible\":\"true\",\"expire_s\":\"3600\",\"exp_buttons\":\"නරඹන්න=youtube@remove;පස්සේ=later@collapse;වසන්න=@remove\"}</string>
+    <string name="inline_note_04cdd747" formatted="false">සටහන</string>
+    <string name="inline_key_notatka_emoji_text_note_df08918e" formatted="false">{\"key\":\"notatka\",\"emoji\":\"📝\",\"text\":\"සටහන\",\"exp_title\":\"ඉක්මන් සටහනක්\",\"exp_input\":\"මෙතන ටයිප් කරන්න…\",\"exp_input_button\":\"සුරකින්න\"}</string>
+    <string name="inline_brief_buttons_ecea4a88">පරීක්ෂා ලැයිස්තුවේ බොත්තම්</string>
+    <string name="inline_kind_brief_key_dzis_title_to_3306e037" formatted="false">{\"kind\":\"brief\",\"key\":\"dzis\",\"title\":\"අද\",\"subtitle\":\"3 කාර්යයන්\",\"emoji\":\"📋\",\"exp_buttons\":\"නවීකරණය=refresh;හරි=done@collapse\",\"data\":\"lista-zadan\"}</string>
+    <string name="inline_brief_tap_and_collapse_4714b95d">ආලෝක පාලනය</string>
+    <string name="inline_kind_brief_key_swiatlo_title_b1060427" formatted="false">{\"kind\":\"brief\",\"key\":\"swiatlo\",\"title\":\"ආලෝකය\",\"subtitle\":\"ස්විචය වෙනස් කරන්න\",\"emoji\":\"💡\",\"brief_tap\":\"callback+collapse\",\"data\":\"toggle-light\"}</string>
+    <string name="inline_attachment_62ed0464">ලුහුබැඳීමේ විස්තර</string>
+    <string name="inline_kind_attach_key_tekst_match_0c572898" formatted="false">{\"kind\":\"attach\",\"key\":\"tekst\",\"match_title\":\"ධාවන මාතෘකාව\",\"exp_title\":\"සිංදුව\",\"exp_height\":\"96\"}</string>
+    <string name="inline_brief_pages_1142ee3d">දිනපතා සැලැස්ම</string>
+    <string name="inline_kind_brief_key_plan_title_da_a6600a73" formatted="false">{\"kind\":\"brief\",\"key\":\"plan\",\"title\":\"දිනපතා සැලැස්ම\",\"emoji\":\"📋\",\"exp_pages\":[{\"exp_title\":\"උදෑසන\",\"exp_body\":\"කාර්යයන් සූදානම් කරන්න\"},{\"exp_title\":\"හවසට\",\"exp_body\":\"ප් රගතිය පරීක්ෂා කරන්න\"}],\"on_page\":\"callback\"}</string>
+    <string name="inline_batch_pill_and_brief_d2d72390">කොම්පැක්ට් බාර් සහ කාඩ් එකතුව</string>
+    <string name="inline_action_batch_entries_key_sta_c182c240" formatted="false">{\"action\":\"batch\",\"entries\":[{\"key\":\"status\",\"text\":\"හරි\"},{\"kind\":\"brief\",\"key\":\"plan\",\"title\":\"දිනපතා සැලැස්ම\"}]}</string>
+    <string name="inline_kind_option_key_ciche_title_06bca2c9" formatted="false">{\"kind\":\"option\",\"key\":\"ciche\",\"title\":\"නිහඬ ක් රමය\",\"checked\":\"false\"}</string>
+    <string name="inline_step_1_s_of_2_s_3_s_fcf6c614">පියවර %1$s %2$s · %3$s</string>
+    <string name="inline_correct_json_03f12043" formatted="false">නිවැරදියි JSON</string>
+    <string name="inline_skip_these_fields_46bfbaba" formatted="false">මේ ක්ෂේත් ර මඟහරින්න</string>
+    <string name="inline_what_would_you_like_to_creat_0fafd524" formatted="false">ඔයා මොනවද හදන්න කැමති?</string>
+    <string name="inline_fields_accept_tasker_variabl_9c6e5bab" formatted="false">බැටරි මට්ටම සඳහා % වැනි %BATT සිට ආරම්භ වන විචල් ය නාමය ඇතුළත් කරන්න. ඔබේම විචල් යයන් සඳහා, ප්ලගින ක් රියාවට පෙර Variable Set හි Tasker භාවිතා කරන්න.</string>
+    <string name="inline_start_with_a_template_db97a523" formatted="false">සැකිල්ලකින් පටන් ගන්න</string>
+    <string name="inline_more_ways_to_start_025aa8ea" formatted="false">ආරම්භ කරන්න තවත් ක් රම</string>
+    <string name="inline_library_7fbb546c" formatted="false">පුස්තකාලය</string>
+    <string name="inline_import_json_8fd15d8a" formatted="false">ආනයනය JSON</string>
+    <string name="inline_clear_form_54b7be48" formatted="false">පැහැදිලි ආකෘතිය</string>
+    <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">කාඩ් පිටුව විවෘත කිරීමෙන් පසු තවත් ක් රියාමාර්ග</string>
+    <string name="inline_configuration_details_6695a488" formatted="false">සැකසුම් විස්තර</string>
+    <string name="inline_active_fields_681a355f" formatted="false">ඇතුළත් ක්ෂේත් ර</string>
+    <string name="inline_show_json_ab3dcc66" formatted="false">පෙන්වන්න JSON</string>
+    <string name="inline_copy_json_only_a917d7f1" formatted="false">පිටපතක් පමණි JSON</string>
+    <string name="inline_templates_319428a4" formatted="false">සැකිලි</string>
+    <string name="inline_close_573daf18" formatted="false">වසන්න</string>
+    <string name="inline_label_39d86997" formatted="false">ලේබලය</string>
+    <string name="inline_value_c0a60e09" formatted="false">අගය</string>
+    <string name="inline_text_3f7b586c" formatted="false">ලිපි</string>
+    <string name="inline_actions_7c98da5b" formatted="false">ක් රියාමාර්ග</string>
+    <string name="inline_remove_1eefacec" formatted="false">ඉවත් කරන්න</string>
+    <string name="inline_add_cell_b5128f5f" formatted="false">ක්ෂේත් රය එකතු කරන්න</string>
+    <string name="inline_add_entry_34ffd82b" formatted="false">ඇතුලත් කිරීම එකතු කරන්න</string>
+    <string name="inline_add_page_7e5fe9d0" formatted="false">පිටුව එකතු කරන්න</string>
+    <string name="inline_add_button_b49ead73" formatted="false">එකතු කරන්න බොත්තම</string>
+    <string name="inline_add_row_2a03a950" formatted="false">පේළිය එකතු කරන්න</string>
+    <string name="inline_enter_button_labels_94db1118" formatted="false">බොත්තම් ලේබල් ඇතුලත් කරන්න</string>
+    <string name="inline_enter_row_labels_f4c628a6" formatted="false">රේඛා ලේබල් ඇතුලත් කරන්න</string>
+    <string name="inline_loaded_b73f304a" formatted="false">- ඒක පිරීලා.</string>
+    <string name="inline_skipped_fields_5f56df1f" formatted="false">පැන ගිය ක්ෂේත් ර</string>
+    <string name="inline_invalid_json_1_s_af89acca">අක් රිය JSON: %1$s</string>
+    <string name="inline_option_id_option_key_value_t_2d0d3de5" formatted="false">විකල්පය · %id = විනිවිදක හැඳුනුම්පත, %value = true/false</string>
+    <string name="inline_long_unavailable_if_essentia_003c8b1c" formatted="false">දිගු · Tasker දිගු පුවත්පත් හැසිරවීමේදී කිසිදු සිදුවීමක් නොලැබේ Essentials</string>
+    <string name="inline_tap_when_the_card_page_opens_cb44317a" formatted="false">ක්ලික් කරන්න · කාඩ් පිටුව විවෘත වන විට</string>
+    <string name="inline_input_value_entered_text_653cec3f" formatted="false">ඇතුල්වීම · %value = ඉදිරිපත් කරන ලද පෙළ</string>
+    <string name="inline_empty_cbd61297" formatted="false">(කැප)</string>
+    <string name="inline_page_value_page_number_5ecf6eb0" formatted="false">පිටුව · %value = පිටු අංකය</string>
+    <string name="inline_choose_an_action_02302009" formatted="false">ක් රියාකාරීත්වය තෝරන්න.</string>
+    <string name="inline_field_too_long">අක්ෂර %1$d ට වඩා වැඩි නොවන ලෙස භාවිතා කරන්න.</string>
+    <string name="inline_collapse_46838b30" formatted="false">බිඳ වැටීම</string>
+    <string name="inline_expand_a5bc43ba" formatted="false">ව් යාප්ත කිරීම</string>
+    <string name="inline_expanded_aeea3495" formatted="false">ව් යාප්ත කිරීම</string>
+    <string name="inline_collapsed_3f545724" formatted="false">බිඳ වැටුණා</string>
+    <string name="inline_tasker_variable_69a258e5" formatted="false">Tasker විචල් ය</string>
+    <string name="inline_removes_the_specified_key_fr_ecf1a0b6" formatted="false">මේ හැඳුනුම්පත සහ ටයිප් එක තියෙන අංගය මකා දමයි.</string>
+    <string name="inline_clears_the_selected_type_lea_16e29374" formatted="false">මෙම අතිරේකය මගින් සුරැකූ අංග ඉවත් කරයි. හැම වර්ගයකම එහි සියලුම අංග ඉවත් කරනවා, ඉතිරි දූපත ඉවත් කරන්නේ නැහැ.</string>
+    <string name="inline_republishes_saved_entries_an_bc97789e" formatted="false">සුරැකූ සටහන් සහ විකල්ප නැවත ප් රකාශයට පත් කරයි.</string>
+    <string name="inline_saves_and_publishes_the_conf_739999be" formatted="false">ඒකෙ හැම අංගයක්ම එකට එකතු කරලා එවනවා.</string>
+    <string name="inline_opens_tasker_island_integrat_75b91046" formatted="false">විවෘත කිරීමට Essentials ඉල්ලයි Tasker Island Integration. ඒ ඇප් දෙකම දූපතෙන් ඒක විවෘත කරන්න ඉඩ දෙන්න ඕනේ.</string>
+    <string name="inline_uses_the_island_accent_color_55bde464" formatted="false">දූපත් වර්ණය පාවිච්චි කරනවා. ස්වයංක් රීය වර්ණ වලින්, ඒක ආවරණ කලාවට ගැලපෙනවා.</string>
+    <string name="inline_uses_the_essentials_warning_bf001eab" formatted="false">Essentials වෙතින් අනතුරු ඇඟවීමේ වර්ණය භාවිතා කරයි.</string>
+    <string name="inline_keeps_the_original_icon_colo_50030151" formatted="false">මුල් වර්ණ අයිකනය වෙනස් නොකරයි.</string>
+    <string name="inline_show_page_e4d3a604" formatted="false">පෙන්වන්න පිටුව</string>
+    <string name="inline_send_and_show_7e8613c6" formatted="false">එවන්න, පෙන්වන්න</string>
+    <string name="inline_send_and_collapse_b69d0e0d" formatted="false">යවන්න, බිඳ වැටෙන්න</string>
+    <string name="inline_actions_in_execution_order_ebbdeaae" formatted="false">ක් රියාකාරකම් ක් රියාත්මක කිරීමේ නියෝග</string>
+    <string name="action_sequence_add">ක් රියාකාරීත්වය එකතු කරන්න</string>
+    <string name="action_sequence_empty">ක් රියාකාරකම් ක් රියාත්මක කළ යුතු අනුපිළිවෙලකට එකතු කරන්න.</string>
+    <string name="action_sequence_edit_text">කෙටි පණිවුඩයක් ලෙස සංස්කරණය කරන්න</string>
+    <string name="action_sequence_hide_text">පෙළ සංස්කාරකය සැඟවීම</string>
+    <string name="action_sequence_order_hint">ක් රියාකාරකම් ඉහළ සිට පහළට. නියෝගය වෙනස් කරන්න ඊතල පාවිච්චි කරන්න.</string>
+    <string name="action_sequence_variable_note">ඔයාගේ ස්වයංක් රීයකරණ යෙදුම මේ විචල් යය ක් රියාත්මක වෙන්න කලින් සකස් කරනවා. ලබා ගත හැකි ක් රියාමාර්ග · %1$s</string>
+    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">+ සමග ක් රියාකාරකම් එකතු කරන්න. ඔබට සිදුවීමක් යැවීමට %actions සිට callback දක්වා Tasker වෙත සැකසිය හැකිය.</string>
+    <string name="inline_buttons_up_to_4_05d1d25c" formatted="false">බොත්තම් (4 දක්වා)</string>
+    <string name="inline_add_buttons_to_the_view_each_15ca830d" formatted="false">Tasker සෑම පුවත්පතකදීම %ti_id සහ %ti_value ක් රියාමාර්ගයක් නොමැතිව පවා ලැබේ.</string>
+    <string name="inline_button_label_e19d60a5" formatted="false">බොත්තම් ලකුණ</string>
+    <string name="inline_identifier_id_6787905b" formatted="false">බොත්තම් හැඳුනුම්පත</string>
+    <string name="inline_value_value_optional_eb60c812" formatted="false">අගය (අවශ් ය)</string>
+    <string name="inline_remove_button_c6cfa41e" formatted="false">ඉවත් කරන්න බොත්තම</string>
+    <string name="inline_label_and_value_rows_the_bui_0b06aaea" formatted="false">ලේබල් සහ අගය රේඛා. සංස්කාරකය හරවා යවන්නේ JSON ලෙස; හෝ = අඩංගු ලේබල් හෝ අගයන් සඳහා.</string>
+    <string name="inline_remove_row_9ed817e8" formatted="false">පේළිය ඉවත් කරන්න</string>
+    <string name="inline_add_row_8184648e" formatted="false">පේළිය එකතු කරන්න</string>
+    <string name="inline_timer_077434ef" formatted="false">කාලසටහන</string>
+    <string name="inline_stream_1a753dd5" formatted="false">විකාශනය</string>
+    <string name="preset_flashlight" formatted="false">{\"key\":\"latarka\",\"emoji\":\"🔦\",\"tap\":\"callback\",\"long_press\":\"ignore\",\"data\":\"latarka\",\"expire_s\":\"3600\"}</string>
+    <string name="preset_remove_flashlight" formatted="false">{\"action\":\"remove\",\"key\":\"latarka\"}</string>
+    <string name="help_for">%1$s සඳහා උපකාර</string>
+    <string name="more_for">%1$s සඳහා තවත් විකල්ප</string>
+    <string name="default_pill">පෙරනිමි (සමකාලීන තීරුව)</string>
+    <string name="keep_current">පවත්නා වේලාව</string>
+    <string name="command_expand">සංයුක්ත තීරුවේ පුළුල් දර්ශනය විවෘත කිරීමට Essentials ඉල්ලා සිටී. තත්පර 30ක් ඉන්න, ආයෙත් උත්සහ කරන්න.</string>
+    <string name="all_types">සියලුම අංග වර්ග</string>
+    <string name="compatibility">Essentials හි වෙනත් අනුවාදයන්</string>
+    <string name="filters">ෆිල්ටර්</string>
+    <string name="filter_conflict">ෆිල්ටරයක් මේ සිද්ධියට ගැලපෙන්නේ නෑ. ඒක අයින් කරන්න නැත්නම් වෙනම සිදුවීමක් තෝරගන්න.</string>
+    <string name="switch_id">සංඥා පණිවිඩය</string>
+    <string name="query_result">ප් රතිඵලය %1$s</string>
+    <string name="query_default_key">ID ?? default ?? භාවිතා කිරීමට හිස් තබා ගන්න.</string>
+    <string name="cell_id">ජෛව හැඳුනුම්පත</string>
+    <string name="tasker_data">Tasker දත්ත</string>
+    <string name="choose_command">මොකද වෙන්නේ?</string>
+    <string name="edit_list_text">කෙටි පණිවුඩයක් ලෙස සංස්කරණය කරන්න</string>
+    <string name="json_or_variable">JSON හෝ Tasker විචල් ය</string>
+    <string name="list_variable">%1$s විචල් යයකින්</string>
+    <string name="review_failed">මට ඉවර කරන්න බැරිවුණා. නැවත උත්සාහ කරන්න කලින් සුරකින ලද අංග පරීක්ෂා කරන්න.</string>
+    <string name="warn_both_hidden">කොම්පැක්ට් බාර් එකයි ලයින් එකයි සැඟවුනා. අවම වශයෙන් එකක්වත් Options වල සක් රිය කරන්න.</string>
+    <string name="warn_expand_priority">විකල්ප දෙකම තියෙනවා. පැනලය විවෘත කිරීම රේඛාව පෙන්වීමට වඩා ප් රමුඛතාවය ලබා දෙයි.</string>
+    <string name="after_send_variable_conflict">Tasker විකල්ප දෙකම සක් රිය කරන්නේ නම්, පුළුල් දර්ශනය ප් රමුඛතාවය ලබා ගනී.</string>
+    <string name="warn_slots">අයිකනය සහ පළමු පණිවිඩය දෙකම පුරවන්න. එකක් ඉවත් කරන්න දෙවෙනි පණිවිඩය පෙන්වන්න.</string>
+    <string name="warn_cells">අභිරුචි සෛල සම්මත සංයුක්ත තීරු පෙළ සහ අයිකනය වෙනුවට. කෝෂ ටික ඉවත් කරලා ඒවා නැවත හදන්න.</string>
+    <string name="warn_expanded">පුළුල් අන්තර්ගතය මඟහරිනු ලැබේ. පුළුල් දර්ශනය භාවිතා කරන්න.</string>
+    <string name="warn_timer">ටයිමර් එක අක් රියයි. මෙම ක් රියාව භාවිතා කිරීමට කාලය ඉවත් කරන්න හෝ තත්පර 1 ∙86400 ක් ඇතුලත් කරන්න.</string>
+    <string name="warn_page">පිටුව අක් රියයි. පිටු පාලනය සහ ක් රියාකාරකම් භාවිතා කිරීමට එය සක් රිය කරන්න.</string>
+    <string name="warn_expire">ඉවත් කරන ටයිමර් එකක් සකස් කරන්න. ඒක නැතිව, මේ ක් රියාකාරීත්වය ක් රියාත්මක වෙන්නේ නැහැ.</string>
+    <string name="warn_pages">පිටු වෙනස් කිරීමේ ක් රියාව භාවිතා කිරීම සඳහා අවම වශයෙන් පිටු දෙකක් එකතු කරන්න.</string>
+    <string name="warn_input">පැනලයට පෙළ ක්ෂේත් රයක් එකතු කිරීම සඳහා උපදෙස් දීම.</string>
+    <string name="builder_shape_wide">පුළුල්</string>
+    <string name="builder_shape_square">වර්ග</string>
+    <string name="brief_shape_preview">තෝරාගත් හැඩය පෙරදසුන් කිරීම</string>
+    <string name="template_group_phone">දූපත</string>
+    <string name="template_group_brief">දළ විශ්ලේෂණ කාඩ්පත්</string>
+    <string name="template_group_other">වෙනත්</string>
+    <string name="template_intro">පෝරමය පුරවන්න උදාහරණයක් තෝරන්න. තාම මුකුත් එවලා නෑ.</string>
+    <string name="template_live_battery">දුරකථන බැටරිය</string>
+    <string name="template_live_battery_desc">කාර්යය ක් රියාත්මක වන විට බැටරි මට්ටම පෙන්වන්න.</string>
+    <string name="template_charging_desc">ඒකෙන් පේනවා චාජර් එක. එහි Tasker පැතිකඩය ඔබ චාජරය සම්බන්ධ කරන විට එය එක් කරයි, ඔබ විසන්ධි කරන විට එය ඉවත් කරයි.</string>
+    <string name="template_brief_battery">චතුරස්ර බැටරි කාඩ්පත</string>
+    <string name="template_brief_battery_desc">දුරකථන බැටරිය Overview එකේ පෙන්නනවා. තව චතුරස්ර කාඩ් එකක් එකතු කරන්න ඒකාබද්ධව පෙන්වන්න.</string>
+    <string name="template_room_climate">කාමර උෂ්ණත්වය</string>
+    <string name="template_room_climate_desc">ඔයාගේම සංවේදකයකින් උෂ්ණත්වය පෙන්වන්න.</string>
+    <string name="template_next_bus">ඊලඟ පිටවීම</string>
+    <string name="template_next_bus_desc">රේඛා අංකයක් පෙන්නලා ඔයාගේ කාලසටහනෙන් එන වෙලාව බලන්න.</string>
+    <string name="template_laundry">රෙදි සෝදන්න ඉවරයි.</string>
+    <string name="template_laundry_desc">රෙදි සෝදන එක ඉවර වෙනකොට පෙන්නනවා. කාඩ් එක ඉවත් කරන්න Done කියන එක ක්ලික් කරන්න.</string>
+    <string name="template_flashlight_desc">ෆෝක් එක ස්විචය කරන්න ටැප් එකක් Tasker අල්ලගන්න.</string>
+    <string name="template_timer_desc">උදාහරණ ගණන් කිරීම. සැබෑ ප් රගතිය පෙන්වන්න Tasker ටයිමරයකින් එය නවීකරණය කරන්න.</string>
+    <string name="template_low_battery_desc">බැටරි අඩු ප් රොෆයිල් එකක් තියෙන මේ සාම්පල පාවිච්චි කරන්න.</string>
+    <string name="template_buttons_desc">බොත්තම් සිදුවීම් යවන්න ලැයිස්තුවක් අලුත් කිරීම හෝ පිරිසිදු කිරීම වැනි කාර්යයන් සඳහා.</string>
+    <string name="template_pages_desc">උදේ සහ දහවල් පිටු වෙන් වෙන්ව පෙන්වන්න.</string>
+    <string name="template_light_desc">ආලෝකය සක් රිය කිරීම සඳහා සමීක්ෂණ පිටුව ටැප් කරන්න Tasker</string>
+    <string name="template_note_desc">දූපතේ කෙටි සටහනක් තබන්න.</string>
+    <string name="template_stream_desc">ගලායාම පටන් ගන්නකොට බොත්තම් පෙන්නන්න. ඒවා Tasker පැතිකඩකට සම්බන්ධ කරන්න.</string>
+    <string name="template_music_desc">ක් රීඩකයා තුළ ගැලපෙන ධාවන පථයක් සඳහා අමතර අන්තර්ගතයක් පෙන්වන්න.</string>
+    <string name="template_switch_desc">සැකසුමක් වෙනස් කිරීම සඳහා Tasker හි ස්විචය සිදුවීම හැසිරවීම.</string>
+    <string name="template_batch_desc">එක ක් රියාවකින් Tasker සංයුක්ත තීරුවක් සහ දළ විශ්ලේෂණ කාඩ්පතක් යවන්න.</string>
+    <string name="template_remove_desc">ෆැක්ලට් එක ඉවත් කරන්න, Android ෆැක්ටරය නෙමේ.</string>
+    <string name="symbol_material">ද් රව් ය අයිකන</string>
+    <string name="symbol_custom_value">ඉමෝජි හෝ Tasker විචල් ය</string>
+    <string name="symbol_apply">භාවිතය</string>
+    <string name="symbol_clear">අයිකනය ඉවත් කරන්න</string>
+    <string name="symbol_selected_icon">තෝරාගත් අයිකනය</string>
+    <string name="symbol_custom_tab">චාරිත් රික</string>
+    <string name="symbol_search">සෙවුම් අයිකන</string>
+    <string name="symbol_search_hint">උදාහරණයක් ලෙස බැටරිය හෝ ඔරලෝසුව</string>
+    <string name="symbol_no_matches">කිසිම අයිකනයක් ඒ සෙවීමට ගැලපෙන්නේ නැහැ.</string>
+    <string name="builder_content_section">විස්තර</string>
+    <string name="builder_visibility_section">මොනව පෙන්නන්නද</string>
+    <string name="builder_haptic_default">පෙරනිමි</string>
+    <string name="builder_haptic_off">අක්‍රිය</string>
+    <string name="builder_haptic_custom">චාරිත් රික</string>
+    <string name="builder_haptic_intensity">දැඩිතාව: %1$d%%</string>
+    <string name="builder_haptic_type_subtle">සුප ් රසිද්ධ</string>
+    <string name="builder_haptic_type_tick">ටික් කරන්න</string>
+    <string name="builder_haptic_type_click">ක්ලික් කරන්න</string>
+    <string name="builder_haptic_type_double">දෙගුණයක්</string>
+    <string name="builder_haptic_type_strong">ශක්තිමත්</string>
+    <string name="builder_haptic_type_rumble">රම්බල්</string>
+    <plurals name="symbol_result_count">
+        <item quantity="one">අයිකන %1$d</item>
+        <item quantity="other">අයිකන %1$d</item>
+    </plurals>
+    <string name="template_profiles">Tasker පැතිකඩ</string>
+    <string name="profile_charging">ගාස්තු දර්ශකය</string>
+    <string name="image_size_field_warning">මේ රූපය ගොඩක් ලොකු නිසා ඒක මඟහරින්න වෙනවා. ඒක තියාගන්න පොඩි රූපයක් පාවිච්චි කරන්න.</string>
+    <string name="image_size_variable_help" formatted="false">පින්තූර සඳහා, දත්ත අඩංගු %image වැනි විචල් යයක් භාවිතා කරන්න Base64. රූපය නැවත විශාල කිරීම හෝ සම්පීඩනය කිරීමේදී එය Tasker හි කේතගත කිරීමට පෙර.</string>
+    <string name="line_hint_disabled">රේඛාව අක් රියයි. යැවීමෙන් පස්සේ පෙන්වන්න කියලා ඉල්ලන්න කලින් ඒක සක් රිය කරන්න.</string>
+    <string name="builder_hint_tasker_value">Tasker කාර්යය ක් රියාත්මක වන විට මෙය පුරවනු ලැබේ. ප් රදර්ශනය සජීවී අගයන් භාවිතා කරන්නේ නැහැ.</string>
+    <string name="line_hint_enable_after_send">රේඛාවක් තියන්න ඉඩ දුන්නොත් ඒක අරින්නේ නෑ. කෙටියෙන් පෙන්වන්න, යැවීමෙන් පසු ?? පෙන්වන්න රේඛාව සක් රිය කර, පසුව අංගය යවන්න.</string>
+    <string name="line_hint_add_content">ඔතන පේලියේ පෙන්නන්න දෙයක් නෑ. රේඛා පෙළ, සංයුක්ත තීරු පෙළ හෝ අයිකනයක් එකතු කරන්න.</string>
+    <string name="line_hint_host_controls">පේළිය පෙන්වීමට, ??Line peek ?? දී Essentials දී සක් රිය කරන්න.</string>
+    <string name="builder_pill_options">කුඩා තීරුව</string>
+    <string name="builder_brief_options">දළ විශ්ලේෂණ කාඩ්පත</string>
+    <string name="builder_expanded_options">පුළුල් දර්ශන සැකසුම්</string>
+    <string name="builder_brief_panel_options">කාඩ් එක විවෘත කරනකොට පෙන්වන පිටුව</string>
+    <string name="builder_brief_custom_content">අභිරුචි කාඩ්පත් අන්තර්ගතය</string>
+    <string name="builder_pill_appearance">සංයුක්ත තීරු පෙනුම</string>
+    <string name="builder_player_lighting">ආලෝකකරණ බලපෑම්</string>
+    <string name="builder_feedback_count">ප් රතිපෝෂණය (%1$d)</string>
+    <string name="builder_feedback_title">ප්‍රතිචාර</string>
+    <string name="builder_feedback_none">ප් රශ්න හොයාගන්න බැරිවුණා.</string>
+    <string name="builder_feedback_fix">අලුත්වැඩියා කිරීමේ අවශ් යතා</string>
+    <string name="builder_feedback_display">ප් රදර්ශන සීමාවන්</string>
+    <string name="builder_feedback_results">මෑත ප් රතිඵල</string>
+    <string name="builder_feedback_tips">ඒක දැනගත්ත එක හොඳයි.</string>
+    <string name="builder_expand_preview">පෙරදසුන පුළුල් කරන්න</string>
+    <string name="builder_collapse_preview">බිඳ වැටීමේ පෙරදසුන</string>
+    <string name="builder_preview_expanded">ව් යාප්ත කිරීම</string>
+    <string name="builder_preview_collapsed">බිඳ වැටුණා</string>
+    <string name="symbol_source_emoji">ඉමෝජි</string>
+    <string name="symbol_source_image">රූපය</string>
+    <string name="image_source_file">ලිපිගොනු වලින්</string>
+    <string name="image_source_web">වෙබ් එකෙන්</string>
+    <string name="image_source_variable">Tasker විචල් යයකින්</string>
+    <string name="image_source_choose_file">රූප ගොනුව තෝරන්න</string>
+    <string name="image_source_link">සෘජු රූප සබැඳිය</string>
+    <string name="image_source_web_help">පින්තූරයට HTTPS සබැඳියක් භාවිතා කරන්න. මෙම යෙදුම වෙනම ගොනුවක් ගබඩා නොකරයි.</string>
+    <string name="image_source_link_invalid">කෙලින්ම HTTPS රූප සම්බන්ධතාවයක් භාවිතා කරන්න.</string>
+    <string name="image_source_use_link">රූපයේ සිට සබැඳිය භාවිතා කරන්න</string>
+    <string name="image_source_search_web">වෙබ් එකේ සෙව්වොත්</string>
+    <string name="image_source_no_browser">බ් රව්සරයක් අරින්න බැරිවුණා.</string>
+    <string name="image_source_working">රූපය හදනවා…</string>
+    <string name="image_source_file_failed">මට මේ රූපය අරින්න බැරිවුණා. පොඩි ෆයිල් එකක් හරි වෙන ෆෝමැට් එකක් හරි try කරන්න.</string>
+    <string name="image_source_web_failed">තෝරාගත් රූපය</string>
+    <string name="image_source_selected">පුළුල් කළ දසුන සඳහා රූපය. ගොනුවක් තෝරන්න, වෙබ් සබැඳියක් භාවිතා කරන්න හෝ Tasker විචල්‍යයක් Base64 රූප දත්ත ලෙස සකසන්න.</string>
+    <string name="symbol_image_value">Base64 රූපය හෝ විචල් යය</string>
+    <string name="symbol_image_help" formatted="false">රූපයක් Base64 ඇලවීම හෝ %icon වැනි විචල් යයක් ඇතුලත් කිරීම. Tasker හි එය Base64 දත්ත වලට සකසන්න.</string>
+    <string name="symbol_image_invalid">මට මේ පින්තූරය කියවන්න බැරිවුණා. Base64 පරීක්ෂා කරන්න නැත්නම් Tasker විචල් යයක් ඇතුලත් කරන්න.</string>
+    <string name="builder_back_to_all_options">විකල්ප වලට ආපහු</string>
+    <string name="builder_back_to_category">ආපහු කොටසට.</string>
+    <string name="preview_interaction_pill">කුඩා තීරුව</string>
+    <string name="preview_interaction_line">පෙළ රේඛාව</string>
+    <string name="page_previous">පෙර</string>
+    <string name="page_next">ඊළඟ</string>
+    <string name="page_position">%1$d / %2$d</string>
+</resources>

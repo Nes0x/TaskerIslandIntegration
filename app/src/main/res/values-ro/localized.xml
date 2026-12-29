@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - Afișează</string>
+    <string name="profile_remove">%1$s - Elimină</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">Element de salvare</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">Actualizări ale aplicațiilor</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">Afișează conținut din Tasker, MacroDroid sau Automate pe insulă.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Copie pentru Send Intent</string>
+    <string name="update_notification_title">Versiunea %1$s disponibilă</string>
+    <string name="update_notification_text">Vedeți ce s-a schimbat și obțineți actualizarea pe GitHub.</string>
+    <string name="essentials_original">Original Essentials</string>
+    <string name="essentials_unknown_publisher">Nerecunoscut Essentials semnătură. Verificați de unde a venit aplicația înainte de a acorda acces.</string>
+    <string name="essentials_not_found">Instalați Essentials pentru a afișa elemente pe insulă.</string>
+    <string name="essentials_extended_supported">Essentials comenzile afișează timp și glisează gesturile.</string>
+    <string name="essentials_extended_unsupported">Essentials nu mai acceptă această opțiune. Alege alta.</string>
+    <string name="host_connected">Conectat la Essentials.</string>
+    <string name="host_disconnected">Conexiunea la Essentials s-a întrerupt.</string>
+    <string name="host_access_revoked">Accesul revocat: %1$s</string>
+    <string name="updates_heading">Versiunea instalată %1$s</string>
+    <string name="updates_description">Verificați GitHub pentru o nouă versiune stabilă aproximativ o dată pe zi.</string>
+    <string name="updates_notification_switch">Verifică zilnic și anunță-mă</string>
+    <string name="updates_allow_notifications">Permiteți notificări</string>
+    <string name="updates_enable_again">Întoarceți verificările înapoi pentru a obține alerte de actualizare.</string>
+    <string name="updates_check_failed">Nu am putut verifica pentru actualizări. Încearcă din nou mai târziu.</string>
+    <string name="updates_current">Eşti la curent.</string>
+    <string name="updates_checking">Verificarea…</string>
+    <string name="updates_check">Caută actualizări</string>
+    <string name="updates_settings_unavailable">Nu a putut deschide setările de notificare.</string>
+    <string name="updates_no_browser">Nu a putut deschide pagina de lansare.</string>
+    <string name="updates_download">Vizualizarea versiunii %1$s pe GitHub</string>
+    <string name="plugin_event_support">Evenimentul de pe insulă selectat începe sarcina. Evenimentele disponibile depind de Essentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials nu mai trimite acest eveniment.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">Insulă</string>
+    <string name="main_essentials_connected">Conectat la Essentials</string>
+    <string name="main_connect_essentials">Conectare la Essentials</string>
+    <string name="main_saved_items_empty">Trimite un element de la editor sau Tasker pentru a-l vedea aici.</string>
+    <string name="main_remove">Elimină</string>
+    <string name="main_remove_all_items">Îndepărtați toate elementele</string>
+    <string name="main_appearance">Aspect</string>
+    <string name="main_appearance_summary">Tema și culorile</string>
+    <string name="main_host">Conexiune la Essentials</string>
+    <string name="main_host_summary">Starea de conectare și permisiunile</string>
+    <string name="main_api">Acces și integrare</string>
+    <string name="main_api_summary">Cine poate deschide aplicația și trimite comenzi</string>
+    <string name="main_diagnostics">Diagnosticarea</string>
+    <string name="main_diagnostics_summary">Trimite un test sau o revizuire a evenimentelor recente</string>
+    <string name="main_updates">Actualizări</string>
+    <string name="main_updates_summary">Versiunea și notificările</string>
+    <string name="main_about">Despre această aplicație</string>
+    <string name="main_about_summary">Licențe și sursă</string>
+    <string name="main_back_to_settings">Înapoi la setări</string>
+    <string name="palette_custom_contrast">Aplicația ajustează culoarea aleasă pentru a păstra textul lizibil.</string>
+    <string name="appearance_palette">Schema de culori</string>
+    <string name="main_app_theme">Tema aplicației</string>
+    <string name="main_api_token">API token</string>
+    <string name="main_api_token_description">Plugin-ul adaugă tokenul pentru tine. În Send Intent, lipiți-o singur. Dacă schimbi tokenul, salvează-ți din nou acțiunile.</string>
+    <string name="main_generate_token">Generează un nou token</string>
+    <string name="main_allow_unauthenticated">Permite comenzi fără token</string>
+    <string name="main_unauthenticated_warning">Orice aplicație va putea trimite comenzi și citirea datelor evenimentului. Alte aplicații pot trimite evenimente false TAPPED chiar și cu această opțiune oprită.</string>
+    <string name="main_allow_open_app">Lasă insula să deschidă această aplicație</string>
+    <string name="main_open_app_note">Când acest lucru este oprit, gestul trimite un eveniment Tasker fără a deschide aplicația.</string>
+    <string name="main_manual_json_test">Test cu JSON</string>
+    <string name="main_paste_configuration">Pastă JSON</string>
+    <string name="main_configuration_error">Eroare de configurare: %1$s</string>
+    <string name="main_event_log">Evenimente recente</string>
+    <string name="main_no_events">Nu există încă evenimente.</string>
+    <string name="main_gpl_notice">Fără garanție. Puteţi redistribui şi modifica acest program în cadrul GPLv3.</string>
+    <string name="main_no_active_connection">Nu este conectat la Essentials.</string>
+    <string name="main_connected_schema">Conectat la Essentials · SDK %1$s</string>
+    <string name="main_host_supports_attachments">Atașamente audio disponibile.</string>
+    <string name="main_host_no_attachments">Atașamentele audio nu sunt disponibile în această versiune de Essentials.</string>
+    <string name="main_revoke_access">Revocare a accesului</string>
+    <string name="main_revoke_title">Te deconectezi de la Essentials?</string>
+    <string name="main_revoke_body">Aceasta elimină elementele add-on-ului de pe insulă. Pentru a le aduce înapoi, activați adăugarea Essentials și permite accesul din nou.</string>
+    <string name="warn_track_title_limit">Essentials verifică primele 120 de caractere ale titlului.</string>
+    <string name="warn_cell_text_limit">Fiecare câmp compact de bară se potriveşte cu până la 32 de caractere.</string>
+    <string name="warn_switch_title_limit">Numele comutatorului pot afișa până la 48 de caractere.</string>
+    <string name="preview_approximate">Avanpremiera aproximativă</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d element salvat</item>
+        <item quantity="few">%1$d elemente salvate</item>
+        <item quantity="other">%1$d de elemente salvate</item>
+    </plurals>
+    <string name="invalid_tasker_token">Redeschideți această acțiune în aplicația dvs. de automatizare și salvați-o din nou.</string>
+    <string name="invalid_configuration">Verificați setările de acțiune și salvați din nou.</string>
+    <string name="send_invalid_json">Comandamentul a fost respinsă. Verifică formatul JSON.</string>
+    <string name="send_rejected">Comanda respinsă: %1$s</string>
+    <string name="query_fork">Interogarea retrasă</string>
+    <string name="plugin_forkstate">Categorie: Statul pensionat</string>
+    <string name="variable_kind_description">Tipul elementului insular: item, brief, attach or option</string>
+    <string name="variable_key_description">ID-ul elementului</string>
+    <string name="variable_gesture_description">Acţiunea sau gestul care a declanşat evenimentul</string>
+    <string name="variable_id_description">Buton sau set de act de identitate</string>
+    <string name="variable_value_description">Valoarea butoanelor, textul trimis, numărul paginii sau starea de comutare</string>
+    <string name="variable_data_description">Date suplimentare din element</string>
+    <string name="variable_installed_description">Dacă Essentials este instalat</string>
+    <string name="variable_connected_description">Dacă aplicația este conectată la Essentials</string>
+    <string name="variable_version_description">Versiunea de la Essentials</string>
+    <string name="variable_fork_description">Această interogare pensionară revine întotdeauna false.</string>
+    <string name="variable_active_description">Dacă elementul este salvat și nu a expirat</string>
+    <string name="variable_items_description">ID-urile elementelor salvate care nu au expirat</string>
+    <string name="inline_provider_card_preview_sdk">Previzualizare personalizată a cardului</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Vezi gesturi și evenimente</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">Când este eliminat comutatorul</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Copie pentru Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">- Copiată. Lipiți-l în câmpul Extra în Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON copii.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Exportul și testul omit cronometrarea pensionată și glisează apelurile. Alte setări rămân în proiect.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">Avanpremieră (apropiată)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">Schimbi tipul?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">Schimbările necontetate vor fi pierdute.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">Schimbare</string>
+    <string name="inline_cancel_369629f8" formatted="false">Anulează</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">Nevalid JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">Să cureţi formularul?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Vei pierde valorile pe care le-ai introdus.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">Clar</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Opțiuni retrase</string>
+    <string name="inline_view_preview_29c42fe5">Când s-a extins</string>
+    <string name="inline_warnings_1_s_ccf2942d">Avertismente (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker furnizează aceste valori</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Această acțiune închide pagina imediat ce se deschide.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">Nici un efect</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">Ordinea de acțiune de revizuire</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Adaugă 1 la 23 elemente valabile.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Lăsați ID-ul gol pentru a fi folosit „default.”</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Fără un act de identitate, noul element îl înlocuiește pe cel cu ID-ul „default”.</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Intră în progres de la 0 la 100.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Introduceți o durată cuprinsă între 0 și 86400 de secunde.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Activați viziunea extinsă pentru a stabili un cronometru.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">Stabiliți înălțimea între %1$s și %2$s dp.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">Setați înălțimea paginii între 80 și 640 dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">Utilizați una sau două celule cu ID-uri diferite. În caz contrar, bara compactă utilizează aspectul său standard.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">Pagina se închide înainte de a putea folosi butoanele. Alegeți Afișarea paginii pentru a o menține deschisă.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">Activați vizualizarea extinsă pentru a deschide panoul.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">Numai setările pe care le-ați introdus se vor schimba.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: culoare nevalidă „%2$s”.</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Adăugați 1 la 8 pagini cu conținut.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Reducerea dimensiunii imaginii. Limita mesajului este de aproximativ 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Gulfa închide priveliștea, dar menține elementul salvat.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Deschiderea aplicației este oprită în Setări. Gestul va notifica în schimb Tasker.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">Depune prea mare</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">Datele copiate nu includ tokenul. Alegeți Importul pentru a aplica modificări lipite.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">Lipsește</string>
+    <string name="inline_copy_9aafa61c" formatted="false">Copie</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">Deschideți fișierul</string>
+    <string name="inline_save_file_14bfef85" formatted="false">Salvează fișierul</string>
+    <string name="inline_import_580ed47d" formatted="false">Import</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Proiectele sunt salvate pe acest dispozitiv fără token. Salvarea unui proiect nu trimite nimic pe Insulă.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">Numele proiectului</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">Economisește ca nou</string>
+    <string name="inline_update_42940a34" formatted="false">Actualizare</string>
+    <string name="inline_search_a52581e4" formatted="false">Caută</string>
+    <string name="inline_all_b05db1a9" formatted="false">Toate</string>
+    <string name="inline_rename_3b70a9be" formatted="false">Renume</string>
+    <string name="inline_duplicate_ae837577" formatted="false">Duplicat</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">Confirmați ștergerea</string>
+    <string name="inline_delete_df25eeee" formatted="false">Șterge</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">Elementele de pe Insula Salvate</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">Acțiune personalizată:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">Ignoră</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">Ascundeți opțiunile de acțiune</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Toate acțiunile și ordinea</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Furnizați 1 până la 23 de elemente în intrări.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">Un grup salvează doar elemente. Trimite comenzi, cum ar fi deschiderea unui panou, separat.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">Acțiune necunoscută: %1$s</string>
+    <string name="manage_token">Arată sau schimbă tokenul</string>
+    <string name="token_value">Token</string>
+    <string name="save_token">Salvați tokenul</string>
+    <string name="change_token">Schimbă tokenul?</string>
+    <string name="token_warning">Acțiunile și profilurile salvate Tasker vor înceta să funcționeze până când le salvați din nou. Actualizați jetonul în Send Intent.</string>
+    <string name="licenses">Licențe</string>
+    <string name="signature_detail">Amprentă de certificat de semnare\n%1$s</string>
+    <string name="portable_explanation">Aceste opțiuni retrase nu sunt disponibile în configurații noi Essentials.</string>
+    <string name="no_matches">Fără elemente de potrivire</string>
+    <string name="unsupported_target">Alegeți un alt tip. Această comandă nu poate fi utilizată cu %1$s.</string>
+    <string name="variable_delivery_description">Codul de stare de comandă</string>
+    <string name="variable_feedback_description">Rezultat de comandă și schimbările de salt</string>
+    <string name="delivery_sent">Trimis la Essentials. Verifică Insula pentru rezultat.</string>
+    <string name="delivery_offline">Nu a fost trimis. Conectați-vă la Essentials în primul rând.</string>
+    <string name="delivery_pending">Aştept să trimit.</string>
+    <string name="delivery_cancelled">Nu a fost trimis. Conexiunea sau elementul s-a schimbat. Încearcă din nou.</string>
+    <string name="delivery_failed">Nu am putut confirma livrarea. Verifică conexiunea la Essentials.</string>
+    <string name="delivery_blocked">Permiteți aplicației să se deschidă în setările de integrare.</string>
+    <string name="delivery_wrong_type">Această comandă funcționează numai cu bare compacte.</string>
+    <string name="delivery_brief_inactive">Deschideți această carte de ansamblu și încercați din nou.</string>
+    <string name="delivery_missing">Bara compactă nu a fost găsită. Verificaţi ID-ul sau salvaţi mai întâi bara compactă.</string>
+    <string name="delivery_no_line">Pentru a afișa linia, activați „Anunțați linia” în opțiuni.</string>
+    <string name="delivery_no_view">Activați vizualizarea extinsă și adăugați conținut la bara compactă.</string>
+    <string name="delivery_saved">Salvat în aplicație.</string>
+    <string name="delivery_no_match">Nici un element de potrivire pentru a elimina.</string>
+    <string name="delivery_removed">Scos din aplicaţie · %1$d.</string>
+    <string name="delivery_resync">Lista se va actualiza când vă reconectați.</string>
+    <string name="delivery_follow_up">Următoarea cerere</string>
+    <string name="delivery_no_audio">Panou audio a sărit. Verificați dacă Essentials acceptă atașamente audio.</string>
+    <string name="delivery_no_extensions">Au fost sărite acțiunile de cronometru sau de swipe în retragere. Alte setări au fost păstrate.</string>
+    <string name="connection_approval">În Essentials, deschide Insulă → Aplicațiile insulei, activează Tasker Island Integration și permite accesul.</string>
+    <string name="connection_verify">Nu am putut verifica accesul. Verificați unde Essentials a venit. Dacă aveți încredere în ea, permiteți accesul din nou sub aplicațiile de pe insulă.</string>
+    <string name="connection_disconnected">Acces acordat. Pentru a vă reconecta, verificați dacă Insula și acest supliment este pornit în Essentials.</string>
+    <string name="essentials_github">Essentials privind GitHub</string>
+    <string name="settings_brief">Prezentare generală setări</string>
+    <string name="settings_attach">Setările de atașament</string>
+    <string name="settings_island">Instalații de instalare</string>
+    <string name="settings_failed">Nu pot deschide setările. Deschideți Essentials și selectați Insula.</string>
+    <string name="help_brief">În Essentials, open Island → Prezentare generală → Secțiuni și verificați dacă este activată suplimentul.</string>
+    <string name="help_option">Deschideți aplicațiile de adăugare în insulă pentru a găsi comutatorul.</string>
+    <string name="help_attach">Extindeți playerul și permiteți atașamente audio în setările insulei.</string>
+    <string name="help_track">Redați piesa selectată și extindeți playerul.</string>
+    <string name="help_pill">În aplicațiile de pe insulă, asigurați-vă că acest add-on este vizibil.</string>
+    <string name="help_missing">Nu se poate vedea elementul?</string>
+    <string name="help_hidden">Porniți „Arată bara compactă” în editor și trimiteți-o din nou.</string>
+    <string name="help_page">Activați pagina cardului în Opțiuni pentru a utiliza butoanele.</string>
+    <string name="help_unsupported">Atașamentele audio nu sunt disponibile. Verifică o actualizare Essentials.</string>
+    <string name="help_view">Dacă panoul este gol, verificați dacă Essentials permite vizualizări personalizate pentru acest supliment.</string>
+    <string name="impact_batch">Salvează grupul. Elementele cu același tip și ID vor fi actualizate.</string>
+    <string name="impact_new">Vei adăuga un element.</string>
+    <string name="impact_merge">Numai câmpurile pe care le completați se vor schimba.</string>
+    <string name="impact_replace">Veți înlocui elementul salvat cu acest ID.</string>
+    <string name="impact_lost">Pentru a face loc, aplicația va elimina</string>
+    <string name="impact_expand">După trimitere, aplicația va solicita extinderea.</string>
+    <string name="impact_peek">După trimitere, aplicația va solicita linia.</string>
+    <string name="impact_expiry">Elementul va dispărea după %1$ss.</string>
+    <string name="impact_remove">Elemente de eliminare din aplicație și Essentials %1$d. Vor fi păstrate proiecte și Tasker profiluri.</string>
+    <string name="impact_resend">Trimite lista curentă la Essentials.</string>
+    <string name="impact_open">Cereți Essentials pentru a deschide Tasker Island Integration.</string>
+    <string name="impact_line">Cere să arate linia. Așteptați 10 secunde între cereri.</string>
+    <string name="impact_view">Cere să extindă punctul de vedere. Așteptați 30 de secunde între cereri.</string>
+    <string name="review_check">Verifică configurația</string>
+    <string name="review_invalid">Nu a fost trimis. Verificați valorile tipului, ID-ului și câmpului.</string>
+    <string name="review_details">Detalii</string>
+    <string name="review_offline_remove">Elementele vor fi eliminate din aplicație. Essentials primește lista actualizată atunci când se reconectează.</string>
+    <string name="review_offline">Elementele salvate vor ajunge Essentials atunci când se reconectează. Comandă o singură dată, cum ar fi Extinderea, nu vor mai rula.</string>
+    <string name="help_no_effect">Nu s-a întâmplat nimic?</string>
+    <string name="help_open">Verifică permisiunea de a deschide aplicații de pe insulă în Essentials.</string>
+    <string name="help_expand">Așteptați 30 de secunde și verificați accesul la vizualizarea personalizată Essentials.</string>
+    <string name="help_peek">Permiteți acestei adaosuri să arate o linie și să pornească „Line peek” Essentials. Închideți orice panou deschis al insulei și așteptați 10 secunde înainte de a relua.</string>
+    <string name="review_save">Salvează în aplicație</string>
+    <string name="review_send">Trimite comanda</string>
+    <string name="warn_panel_only">Bara compactă și linia sunt oprite. Utilizați o comandă pentru a deschide vizualizarea extinsă dacă este disponibilă.</string>
+    <string name="warn_hidden">Porniți „Show compact bar” pentru a vedea-o de către cameră.</string>
+    <string name="after_send_choose_one">După ce trimiteți, puteți afișa linia sau puteți deschide priveliștea extinsă, nu ambele.</string>
+    <string name="warn_swipe">Evenimentul nu mai este disponibil.</string>
+    <string name="warn_long_press">O acțiune de presă îndelungată stabilită în Essentials are prioritate.</string>
+    <string name="warn_tone">Essentials setează culoarea textului barei compacte.</string>
+    <string name="warn_brief_card_tap_replaces_page">Pe versiunile acceptate de Essentials, cardul își rulează acțiunea de atingere în loc să deschidă pagina.</string>
+    <string name="warn_brief_card_tap_unsupported">Această versiune de Essentials nu acceptă acțiuni personalizate de robinet pe cardurile de prezentare generală.</string>
+    <string name="warn_emoji">Îndepărtați imaginea pentru a arăta emoji-ul.</string>
+    <string name="review_test">Verificaţi înainte de a adăuga</string>
+    <string name="review_json">Nu am putut citi configurația. Verifică formatul JSON.</string>
+    <string name="warn_priority">Eliminați depășirea priorității pentru a utiliza prioritatea obișnuită.</string>
+    <string name="builder_shape_empty_preview">Titlul cărții</string>
+    <string name="brief_shape_unsupported">Versiunea dvs. de Essentials afișează numai carduri largi și utilizează propriul aspect.</string>
+    <string name="review_audio_unavailable">Pentru a încerca acest atașament, conectați-vă la o versiune de Essentials care acceptă atașamente audio.</string>
+    <string name="export_preview_tasker_values">Tasker completează variabile atunci când sarcina funcționează. Setați-vă propriile variabile înainte de acțiunea de completare.</string>
+    <string name="brief_shape_pair_hint">Pentru a amesteca carduri pătrate și largi, dați fiecărei cărți un ID diferit și alegeți forma acestuia aici. O formă setată pentru acest add-on în Essentials suprascrie alegerile individuale.</string>
+    <string name="review_sample_value">Exemplu De Exemplu</string>
+    <string name="review_sample_warning">Această previzualizare utilizează date de probă. Pentru a vedea valorile reale, derulați sarcina în Tasker.</string>
+    <string name="review_send_literal">Trimite oricum trimite</string>
+    <string name="review_save_literal">Salvați oricum</string>
+    <string name="review_send_literal_warning">Testul utilizează denumirile variabile ca fiind scrise, nu valorile eșantionului.</string>
+    <string name="review_literal_unavailable">Tasker trebuie să completeze alte câmpuri decât textul înainte ca acest test să poată rula. Rulați sarcina în Tasker.</string>
+    <string name="review_command_not_run">Tasker completează variabile atunci când sarcina funcționează. Această comandă nu va rula în previzualizare.</string>
+    <string name="review_sent_short">Trimiterea la Essentials</string>
+    <string name="review_saved_offline">Salvat în aplicație. Nu a fost trimis.</string>
+    <string name="review_audio_skipped">Essentials nu a putut utiliza acest atașament</string>
+    <string name="review_extensions_short">Opțiunile retrase sunt omise la exportul Essentials.</string>
+    <string name="review_follow_up_short">Avanpremiera sau deschiderea: %1$s</string>
+    <string name="profile_offer_title">Salvați și un profil Tasker?</string>
+    <string name="profile_offer_description">Șablonul este gata. Profilul include o sarcină și spune Tasker când să-l ruleze.</string>
+    <string name="profile_offer_save">Salvați fișierul de profil</string>
+    <string name="profile_offer_skip">Nu acum</string>
+    <string name="profile_intro">Alegeți un profil, salvați fișierul, apoi importați-l în Tasker.</string>
+    <string name="profile_battery">Nivelul bateriei live</string>
+    <string name="profile_battery_desc">Actualizează bara compactă atunci când nivelul bateriei se schimbă.</string>
+    <string name="profile_charging_desc">Apare când te conectezi. Dispare când deconectezi.</string>
+    <string name="profile_help">Cum să import un profil?</string>
+    <string name="profile_import_step">Țineți fila Profiluri Tasker și alegeți Importul. Nu importați din bara de proiect.</string>
+    <string name="profile_setup_step">Dacă ați economisit fără semn, deschideți fiecare acțiune insulară în Tasker. Alegeți export → Economisiți în Tasker, apoi activați profilul.</string>
+    <string name="profile_open_tasker">Deschis Tasker</string>
+    <string name="profile_private_warning">Fișierul privat conține tokenul de acces. Nu-l împărţiţi. Șterge-l după ce importă profilul.</string>
+    <string name="profile_save_private">Doar pentru mine</string>
+    <string name="profile_save_shareable">Salvați fără token</string>
+    <string name="profile_private_saved">Fişier privat salvat. În Tasker, țineți profiluri și alegeți Import. Ștergeți fișierul după import.</string>
+    <string name="profile_private_local_only">Alegeți un folder de pe acest dispozitiv pentru un fișier cu tokenul.</string>
+    <string name="profile_saved">Fişier salvat. În Tasker, țineți profiluri și alegeți Import.</string>
+    <string name="profile_save_failed">Nu a putut salva fișierul de profil.</string>
+    <string name="image_size_title">Imagine prea mare</string>
+    <string name="image_size_confirm">Această imagine este prea mare pentru Tasker. Salvați restul fără ea sau întoarceți-vă și folosiți o imagine mai mică.</string>
+    <string name="image_size_save_without">Salvați fără imagine</string>
+    <string name="image_size_omitted">Imaginea a sărit pentru că era prea mare.</string>
+    <string name="tasker_size_title">Configurație prea mare</string>
+    <string name="tasker_size_reduce">Există prea multe date pentru a trimite la Tasker. Folosiți imagini mai mici sau mai puține și încercați din nou.</string>
+    <string name="line_preview_label">Previzualizare de linie</string>
+    <string name="pill_text_colors_from_essentials">Essentials controlează culoarea textului compact.</string>
+    <string name="pill_icon_chip_hint">Pentru pictogramele care utilizează accentul insulei, modul de cip pune accentul pe fundal și desenează pictograma neagră. Opriți „Arată ca un cip” pentru ca acest add-on să folosească accentul de pe pictograma.</string>
+    <string name="tone_follows_essentials">Aceasta urmează culoarea actuală a Insulei. Se poate schimba cu muzica.</string>
+    <string name="export_save_does_not_run">Economisirea aici configurează acțiunea. Rulați sarcina Tasker pentru a trimite elementul.</string>
+    <string name="export_copy_does_not_send">Copierea nu trimite nimic. Pentru a încerca acum, alegeți Test.</string>
+    <string name="builder_line_tap_note">Atingerea liniei deschide vizualizarea extinsă dacă este activată. Nu rulează acțiunea de robinet a barei compacte.</string>
+    <string name="builder_document_failed">Nu pot utiliza acest lucru JSON sau fișierul. Deschis import JSON pentru a încerca din nou.</string>
+    <string name="builder_document_saved">JSON dosar salvat.</string>
+    <string name="builder_library_failed">Nu am putut actualiza biblioteca. Deschide-l pentru a încerca din nou.</string>
+    <string name="builder_feedback_topic_line">Linia de text</string>
+    <string name="builder_feedback_topic_colors">Culori de icon</string>
+    <string name="builder_feedback_topic_gestures">Gesturi</string>
+    <string name="builder_feedback_topic_id">ID-ul elementului</string>
+    <string name="builder_feedback_topic_tasker">Tasker variabile</string>
+    <string name="builder_feedback_topic_export">Exportă</string>
+    <string name="builder_feedback_topic_brief">Carte de ansamblu</string>
+    <string name="builder_feedback_topic_image">Imagini</string>
+    <string name="builder_inline_full_preview_hint">Extindeți previzualizarea pentru a vedea vizualizarea completă.</string>
+    <string name="builder_appearance_preview_note">Încearcă controalele aici. Avanpremiera nu trimite nimic Tasker sau Essentials.</string>
+    <string name="builder_feedback_open">Vezi feedback</string>
+    <string name="main_navigation_tip">Gesturi noi · Swipe lăsat oriunde pe ecran pentru a deschide editorul și a trece prin pași. Trageţi cu mâna la dreapta pentru a vă întoarce.</string>
+    <string name="appearance_reduce_motion">Reduceți moțiunea</string>
+    <string name="appearance_reduce_motion_description">Afișează pagini și panouri fără tranziții. Feedback-ul rămâne vizibil.</string>
+    <string name="preview_interaction_note">Atingeți sau țineți bara sau linia compactă pentru a vedea acțiunea sa. Nimic nu este trimis.</string>
+    <string name="preview_interaction_tap">Încearcă un robinet</string>
+    <string name="preview_interaction_hold">Încearcă o presă lungă</string>
+    <string name="preview_interaction_tapped">Atingere</string>
+    <string name="preview_interaction_held">Apăsați și țineți apăsat</string>
+    <string name="preview_interaction_host_default">Essentials decide</string>
+    <string name="preview_interaction_variable">Tasker stabilește acțiunea atunci când rulează</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Capsulă</string>
+    <string name="preview_interaction_short_note">Atinge sau ține. Nimic nu este trimis.</string>
+    <string name="preview_controls_note">Încearcă controalele aici. Nimic nu este trimis.</string>
+    <string name="preview_option_on">Porniți mai departe</string>
+    <string name="preview_option_off">Opriți-vă</string>
+    <string name="preview_brief_tapped">Atingeți un card de prezentare generală</string>
+    <string name="preview_panel_tapped">Panou bătut</string>
+    <string name="preview_attachment_hide">Ascundeți panoul audio</string>
+    <string name="preview_attachment_show">Afișează panoul audio</string>
+    <string name="preview_attachment_hidden">Panou audio ascuns în previzualizare</string>
+    <string name="preview_attachment_shown">Panou audio prezentat în previzualizare</string>
+    <string name="preview_line_opens_view">Deschide priveliștea extinsă</string>
+    <string name="preview_line_no_view">Nicio vedere extinsă pentru a deschide</string>
+    <string name="preview_brief_opened">Pagina de prezentare a fost deschisă</string>
+    <string name="unknown_tasker_variable">Fără necunoscut Tasker variabil: %1$s</string>
+    <string name="invalid_tasker_query">Alegeți ce să verificați Tasker.</string>
+    <string name="app_language">Limba aplicației</string>
+    <string name="language_no_results">Nu există limbi de potrivire</string>
+    <string name="whats_new_language_body">Caută după nume sau cod de limbă. Editorul și Tasker editorii folosesc selecția dvs.</string>
+    <string name="whats_new_translation_body">Țineți un rând pentru a traduce sau pentru a revizui etichetele lipsă din Setări. Puteți exporta modificările dvs. ca XML. Pasul de export se concentrează acum pe configurația dvs.</string>
+    <string name="whats_new_hosts">Aplicații de automatizare</string>
+    <string name="whats_new_hosts_body">Utilizați același plug-in Tasker, MacroDroid sau Automate. Alegeți o acțiune, un eveniment sau o condiție insulară.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">Versiunea %1$s</string>
+    <string name="whats_new_preview">Bară compactă și linie dintr-o privire</string>
+    <string name="whats_new_preview_body">Avanpremiera fixată arată bara compactă mai largă și linia împreună atunci când ambele se potrivesc. Atingeți sau glisați în jos pentru a extinde. Porniți Capsule pentru a vedea aspectul colorat.</string>
+    <string name="whats_new_test">Previzualizare sau test pe insulă</string>
+    <string name="whats_new_test_body">Încercați carduri de prezentare generală, comutatoare, butoane și pagini în previzualizare fără a trimite nimic. Alegeți Test pentru un test real în Essentials.</string>
+    <string name="whats_new_feedback">Feedback într-un singur loc</string>
+    <string name="whats_new_feedback_body">Feedback-ul arată avertismente, motive pentru care un element poate fi ascuns și cel mai recent rezultat al testului.</string>
+    <string name="whats_new_navigation">Opțiuni mai clare și navigație</string>
+    <string name="whats_new_navigation_body">Swipe pentru a schimba pașii sau ecranele. Pentru a reduce animațiile, deschideți Setări → Aspect → Reduceți mișcarea.</string>
+    <string name="whats_new_images">Mai multe moduri de a adăuga imagini</string>
+    <string name="whats_new_images_body">Alegeți o imagine din fișiere, un link de imagine sau o variabilă Tasker. Imaginile legate nu sunt salvate la descărcări.</string>
+    <string name="whats_new_fixes">Un constructor mai stabil</string>
+    <string name="whats_new_fixes_body">Derularea nu mai închide avanpremiera din greșeală. Un test nu mai arată bara compactă implicită de două ori.</string>
+    <string name="whats_new_done">Gata</string>
+    <string name="whats_new_original">Original Essentials</string>
+    <string name="whats_new_original_body">Suplimentul utilizează caracteristicile susținute de originalul Essentials.</string>
+    <string name="whats_new_options">Opțiuni mai clare acceptate</string>
+    <string name="whats_new_options_body">Noile configurații omit cronometrate, acțiuni de glisare și variante de aplicații. Sunt încă disponibile bare compacte, carduri de prezentare generală, ataşamente şi comutatoare.</string>
+    <string name="whats_new_profiles">Profilurile existente</string>
+    <string name="whats_new_profiles_body">Profilurile existente sunt încă deschise. Trimiterea și exportul păstrează setările acceptate și săriți opțiunile de pensionare.</string>
+    <string name="whats_new_compact">Fără goluri în bara compactă</string>
+    <string name="whats_new_compact_body">Textul ocupă locul unei icoane lipsă. O bară compactă goală nu mai adaugă un punct pe Insulă.</string>
+    <string name="whats_new_fields">Forme mai clare</string>
+    <string name="whats_new_fields_body">Mesajele indică câmpurile pentru a fi fixate. Numele de acțiune se potrivesc în editor și Tasker.</string>
+    <string name="whats_new_expiry">Carduri salvate și Tasker variabile</string>
+    <string name="whats_new_expiry_body">Expirarea este verificată din nou după o repornire. Noile acțiuni se opresc dacă o variabilă țintă este goală. Puteți să ștergeți textul de afișare cu o valoare goală.</string>
+</resources>

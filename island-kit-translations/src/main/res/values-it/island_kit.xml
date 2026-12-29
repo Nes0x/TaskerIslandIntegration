@@ -1,0 +1,650 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- island-cards-core / list_errors.xml -->
+    <string name="document_duplicate">Un oggetto JSON contiene lo stesso campo due volte. Mantieni un valore per ogni campo.</string>
+    <string name="document_invalid">Controllare la struttura e la nidificazione JSON.</string>
+    <string name="stored_list_unreadable">Impossibile leggere l\'elenco salvato. È rimasto invariato.</string>
+    <string name="invalid_action_target">Controlla l\'azione, il tipo di elemento e l\'ID dopo la sostituzione della variabile.</string>
+    <string name="list_limit">%1$s · Utilizzare fino a %2$d voci.</string>
+    <string name="list_invalid_entry">%1$s · Controllare la voce %2$d.</string>
+    <string name="list_token">%1$s · Rimuovere il token di accesso dalla voce %2$d.</string>
+    <string name="list_missing_label">%1$s · Aggiungere un\'etichetta alla voce %2$d.</string>
+    <string name="list_nested_command">Rimuovere il comando o il gruppo nidificato dalla voce %1$d.</string>
+    <string name="document_too_large">Il file è troppo grande. Importa meno elementi alla volta.</string>
+    <string name="document_missing">Inserisci o incolla prima JSON.</string>
+
+    <!-- island-cards-core / native_presentation.xml -->
+    <string name="native_element_capsule">Mostra in una capsula</string>
+    <string name="native_element_presentation_help">Utilizza l\'impostazione della sorgente, attiva o disattiva questa opzione o inserisci una variabile (inherit, on, off, true, false, 1 or 0). L\'impostazione dell\'isola principale deve essere attiva.</string>
+
+    <!-- island-cards-core / strings.xml -->
+    <string name="builder_action_callback">Invia evento</string>
+    <string name="builder_action_ignore">Ignora</string>
+    <string name="builder_action_default">Essentials comportamento</string>
+    <string name="builder_action_remove">Rimuovi elemento</string>
+    <string name="builder_action_peek">Mostra riga</string>
+    <string name="builder_action_keep_alive">Mantenere il pannello aperto più a lungo</string>
+    <string name="builder_action_clear">Rimuovi tutto</string>
+    <string name="builder_action_open_app">Apri l\'app</string>
+    <string name="builder_action_republish">Invia nuovamente gli elementi salvati</string>
+    <string name="builder_action_batch">Invia elementi insieme</string>
+    <string name="invalid_button_action">Controllare le azioni per il pulsante %1$d.</string>
+    <string name="inline_send_the_gesture_name_item_t_9d03939c" formatted="false">Invia Tasker l\'evento, il tipo di elemento, l\'ID e i dati aggiuntivi.</string>
+    <string name="inline_collapse_the_island_for_an_i_d6cfb1d8" formatted="false">Chiudi la pagina di visualizzazione o panoramica ampliata senza rimuovere l\'elemento.</string>
+    <string name="inline_skip_this_action_used_alone_058a1980" formatted="false">Non eseguire un\'azione. Di per sé, Salta non utilizza l\'azione predefinita Essentials.</string>
+    <string name="inline_use_essentials_defaults_expa_6a138d1f" formatted="false">Utilizzare Essentials default. Espandi una barra compatta con vista o apri una scheda panoramica.</string>
+    <string name="inline_expand_this_item_use_expand_0a2f0b45" formatted="false">Espandi questo elemento. Utilizzare expand:key per un elemento diverso. Da una barra compatta, expand:brief da solo apre la panoramica quotidiana.</string>
+    <string name="inline_close_the_current_item_or_br_828f0d7e" formatted="false">Chiudi la pagina di visualizzazione o panoramica corrente. L\'elemento salvato può apparire di nuovo.</string>
+    <string name="inline_remove_this_item_and_update_e865d2d1" formatted="false">Rimuovere questo elemento e aggiornare Essentials.</string>
+    <string name="inline_show_the_current_line_essent_50486bbd" formatted="false">Mostra brevemente la riga. Attendi 10 secondi prima di riprovare.</string>
+    <string name="inline_delay_automatic_collapse_6f664029" formatted="false">Mantieni aperto il pannello corrente ancora un po\'.</string>
+    <string name="inline_remove_all_saved_items_cards_88e2a0cf" formatted="false">Rimuovi tutti gli elementi, le carte, gli allegati e le opzioni salvati.</string>
+    <string name="inline_open_tasker_island_integrati_345243e6" formatted="false">Aprire Tasker Island Integration se consentito. Altrimenti, invia un evento a Tasker.</string>
+    <string name="inline_pill_4b10a36b" formatted="false">Barra compatta</string>
+    <string name="inline_brief_card_ad60bbee" formatted="false">Scheda panoramica</string>
+    <string name="inline_audio_attachment_49344fe4" formatted="false">Allegato audio</string>
+    <string name="inline_switch_b512e941" formatted="false">Cambia</string>
+    <string name="inline_command_58bbd39f" formatted="false">Comando</string>
+    <string name="inline_action_e2921b20" formatted="false">Azione</string>
+    <string name="inline_choose_what_to_do_with_islan_fecaac00" formatted="false">Scegli cosa fare con gli elementi dell\'isola, come espandere una barra compatta o rimuovere una carta.</string>
+    <string name="inline_item_type_e03a0a34" formatted="false">Tipo di elemento</string>
+    <string name="inline_choose_the_type_of_item_to_c_a379e1b8" formatted="false">Scegli il tipo di elemento da controllare. Per Rimuovi tutto, lasciare vuoto per includere ogni tipo.</string>
+    <string name="inline_identifier_94d2ff5f" formatted="false">Identificativo dell\'elemento</string>
+    <string name="inline_enter_the_identifier_of_the_e9be7e54" formatted="false">Inserisci l\'ID dell\'elemento che vuoi controllare.</string>
+    <string name="inline_items_to_send_8aa196fd" formatted="false">Elementi da inviare</string>
+    <string name="inline_add_1_23_items_to_save_and_p_e0c18166" formatted="false">Aggiungi da 1 a 23 elementi da salvare e inviare insieme.</string>
+    <string name="inline_line_duration_ms_ab1c9a18" formatted="false">Durata della linea (ms)</string>
+    <string name="inline_1000_8000_ms_1_8_seconds_ent_2b831722" formatted="false">Immettere da 1000 a 8000 ms (da 1 a 8 secondi). Lasciare vuoto per 5 secondi o inserire 0 per utilizzare l\'impostazione Essentials.</string>
+    <string name="inline_access_token_8c39b13c" formatted="false">Token di accesso</string>
+    <string name="inline_required_for_api_intents_unl_48225a87" formatted="false">Send Intent ha bisogno di un token a meno che tu non consenta comandi senza uno.</string>
+    <string name="inline_general_4847f71b" formatted="false">Generale</string>
+    <string name="inline_give_the_item_an_id_such_as_c006808f" formatted="false">Assegna all\'elemento un ID come la batteria. Riutilizza questo ID per aggiornarlo.</string>
+    <string name="inline_extra_data_for_tasker_123b51b4" formatted="false">Dati aggiuntivi per Tasker</string>
+    <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">Tasker riceve questo testo in %ti_data con l\'evento.</string>
+    <string name="inline_updates_and_expiry_4c74f8c2" formatted="false">Rimozione automatica</string>
+    <string name="builder_update_item">Aggiornamento di un elemento</string>
+    <string name="builder_pill_position_priority">Posizione e ordine</string>
+    <string name="builder_brief_page">Panoramica pagina della carta</string>
+    <string name="builder_view_pages">Visualizza pagine</string>
+    <string name="builder_view_input">Inserimento di testo</string>
+    <string name="builder_view_events">Visualizza eventi</string>
+    <string name="inline_remove_after_s_529b2163" formatted="false">Rimuovi dopo/i</string>
+    <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">Inserisci 0 per disattivare la rimozione automatica. Un campo vuoto mantiene il timer sugli aggiornamenti parziali e lo cancella in caso di sostituzione.</string>
+    <string name="inline_update_supplied_fields_only_a1da7613" formatted="false">Aggiorna solo i campi che compili</string>
+    <string name="inline_enable_to_change_only_the_su_bf9e0dce" formatted="false">Mantieni i campi che non modifichi. Disattivarlo per sostituire l\'intero elemento.</string>
+    <string name="inline_emoji_icon_85c7ffb2">Icona</string>
+    <string name="inline_emoji_displayed_on_the_pill_0d54ba4f" formatted="false">Scegli un\'icona per la barra compatta. Un punto segna una barra compatta vuota solo nell\'anteprima.</string>
+    <string name="inline_custom_icon_base64_9c5da66f" formatted="false">Icona personalizzata</string>
+    <string name="inline_paste_a_base64_encoded_png_t_82e09814" formatted="false">Incollare un Base64-encoded PNG per sostituire l\'emoji a barre compatte.</string>
+    <string name="inline_pill_text_90f6dd87" formatted="false">Testo a barre compatto</string>
+    <string name="inline_short_information_next_to_th_e7c1793d" formatted="false">Testo dalla fotocamera, come 85% o la variabile Tasker %BATT. Un\'icona prende uno dei due punti nella barra compatta.</string>
+    <string name="inline_second_text_d894398a" formatted="false">Secondo testo</string>
+    <string name="inline_additional_pill_text_up_to_3_a2f9b007" formatted="false">Testo a barre compatto aggiuntivo. Disponibile quando l\'icona e il primo testo non riempiono già entrambe le celle.</string>
+    <string name="inline_default_icon_tint_ae20abe1" formatted="false">Colore predefinito dell\'icona per la linea e layout personalizzato</string>
+    <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">Utilizzato per icone di layout di linea e personalizzate senza il proprio colore. L\'icona a barra compatta ha un\'impostazione separata.</string>
+    <string name="inline_first_text_tint_3709e10c" formatted="false">Prima tinta del testo</string>
+    <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">Alcune versioni di Essentials utilizzano sempre il colore del testo del tema.</string>
+    <string name="inline_second_text_tint_a463a002" formatted="false">Seconda tinta del testo</string>
+    <string name="inline_pill_icon_tint_30bdc967" formatted="false">Tinta compatta dell\'icona della barra</string>
+    <string name="inline_set_the_pill_icon_tint_indep_ecbb8961" formatted="false">Le icone dei materiali utilizzano l\'accento dell\'isola per impostazione predefinita. Le emoji e le immagini incollate mantengono i loro colori originali.</string>
+    <string name="inline_first_text_only_when_alone_1b92ca7b" formatted="false">Primo messaggio solo da soli</string>
+    <string name="inline_show_the_first_text_only_whe_27c2d82b" formatted="false">Mostra il primo testo solo quando questo elemento viene visualizzato da solo sull\'isola.</string>
+    <string name="inline_second_text_only_when_alone_7e7a4923" formatted="false">Secondo testo solo da soli</string>
+    <string name="inline_show_the_second_text_only_wh_c2d8656b" formatted="false">Mostra il secondo testo solo quando questo elemento viene visualizzato da solo sull\'isola.</string>
+    <string name="inline_icon_only_when_alone_e2c02312" formatted="false">Icona solo da solo</string>
+    <string name="inline_show_the_icon_only_when_this_20c56881" formatted="false">Mostra l\'icona solo quando questo elemento viene visualizzato da solo sull\'isola.</string>
+    <string name="inline_show_pill_809940d5" formatted="false">Mostra bar compatta</string>
+    <string name="inline_turn_off_to_keep_this_item_o_5e45c902" formatted="false">Nascondi la barra compatta dalla fotocamera. Puoi ancora chiedere Essentials di mostrare la sua linea o aprire il suo pannello.</string>
+    <string name="inline_placement_33536f11" formatted="false">Posizionamento</string>
+    <string name="inline_pinned_positioned_closer_to_e3302980" formatted="false">Le barre compatte appuntate rimangono vicino alla fotocamera. Le barre compatte dinamiche utilizzano lo spazio disponibile.</string>
+    <string name="inline_priority_b6bcf758" formatted="false">Priorità</string>
+    <string name="inline_determines_which_items_take_85049037" formatted="false">Immettere un numero compreso tra 11 e 100 (predefinito 30). I numeri più bassi vengono per primi a meno che non si imposti un ordine in Essentials.</string>
+    <string name="inline_override_priority_87440d88" formatted="false">Ignora la priorità</string>
+    <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">Inserisci una priorità da 11 a 100 per sovrascrivere il tuo ordine in Essentials. I numeri più bassi vengono prima.</string>
+    <string name="inline_allow_swipe_dismissal_777a228b" formatted="false">Chiudi scorrendo</string>
+    <string name="inline_allow_swiping_away_the_expan_b3eab170" formatted="false">Scorri per chiudere il pannello. L\'elemento rimane salvato a meno che non si imposti anche un\'azione Rimuovi elemento.</string>
+    <string name="inline_custom_pill_layout_417b4a21" formatted="false">Layout compatto personalizzato della barra</string>
+    <string name="inline_custom_pill_cells_fb2ed2ab" formatted="false">Contenuto compatto della barra</string>
+    <string name="inline_create_one_or_two_cells_each_1c541ee6" formatted="false">Aggiungi uno o due campi con testo, un\'icona o entrambi. Questo sostituisce il normale testo e l\'icona della barra compatta.</string>
+    <string name="inline_line_and_actions_after_sendi_9e9c5b1f" formatted="false">Impostazioni della linea</string>
+    <string name="inline_show_line_475147c5" formatted="false">Consenti la linea</string>
+    <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">La linea è un\'anteprima breve e più ampia accanto alla fotocamera. Consentirlo non lo apre automaticamente.</string>
+    <string name="inline_line_icon_tint_f7744260" formatted="false">Tinta dell\'icona della linea</string>
+    <string name="inline_change_the_icon_tint_in_the_fa6812a9" formatted="false">Cambia la tinta dell\'icona nella barra più ampia. Senza una sostituzione, viene utilizzata la tinta predefinita dell\'icona.</string>
+    <string name="inline_line_emoji_abc35213">Icona della linea</string>
+    <string name="inline_separate_emoji_on_the_line_l_a67b1df6" formatted="false">Lasciare in bianco per utilizzare l\'icona della barra compatta.</string>
+    <string name="inline_base64_line_icon_186da059" formatted="false">Icona della linea personalizzata</string>
+    <string name="inline_a_custom_base64_png_replaces_18e0b20c" formatted="false">Una consuetudine Base64 PNG sostituisce l’emoji di linea. Senza di esso, viene utilizzata l\'emoji della linea o l\'icona compatta della barra.</string>
+    <string name="inline_line_start_34fe97da" formatted="false">Testo a sinistra</string>
+    <string name="inline_text_on_the_left_of_the_line_11b98c47" formatted="false">Testo sulla sinistra della linea. Lasciare in bianco per utilizzare il testo della barra compatta.</string>
+    <string name="inline_line_end_1df16211" formatted="false">Testo a destra</string>
+    <string name="inline_extra_information_on_the_rig_77f09187" formatted="false">Ulteriori informazioni a destra della riga.</string>
+    <string name="inline_peek_after_sending_e2133952" formatted="false">Mostra la riga dopo l\'invio</string>
+    <string name="inline_request_a_brief_line_display_b5f31c09" formatted="false">Chiedi a Essentials di mostrare la riga dopo l\'invio. Attendi 10 secondi tra una richiesta e l\'altra. L\'espansione ha la priorità.</string>
+    <string name="inline_expand_after_sending_d5e1ef95" formatted="false">Espandi dopo l\'invio</string>
+    <string name="inline_request_the_expanded_view_im_502fbc82" formatted="false">Chiedere a Essentials di aprire il pannello dopo l\'invio. Attiva prima la visualizzazione espansa e attendi 30 secondi tra un tentativo e l\'altro.</string>
+    <string name="inline_card_title_a29b34d2" formatted="false">Titolo della carta</string>
+    <string name="inline_up_to_32_characters_in_the_c_e6ff7677" formatted="false">Titolo mostrato nella riga della carta.</string>
+    <string name="inline_subtitle_34dc44cc" formatted="false">Sottotitolo</string>
+    <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Testo extra sulla carta. La sua posizione dipende dalla forma della carta.</string>
+    <string name="inline_card_shape_sdk">Forma della carta</string>
+    <string name="inline_card_shape_help_sdk">Dai a ogni carta un documento d\'identità unico. La forma impostata in Essentials → Island → Panoramica → Sezioni → Modifica si applica a tutte le schede di questo componente aggiuntivo.</string>
+    <string name="inline_draw_card_content">Contenuto della carta personalizzato</string>
+    <string name="inline_draw_card_content_help">Aggiungi un titolo, una descrizione, un\'immagine o una barra di avanzamento anche senza una pagina. Richiede il supporto per le forme delle carte.</string>
+    <string name="inline_card_tap_action_sdk">Invece di aprire la pagina della carta</string>
+    <string name="inline_card_tap_action_help_sdk">Su versioni di Essentials che supportano le forme della scheda, questo sostituisce l\'apertura della pagina. “Invia evento” avvisa Tasker e chiude Panoramica.</string>
+    <string name="inline_brief_row_appearance_97c7870d" formatted="false">Panoramica l\'aspetto della carta</string>
+    <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">Emoji a sinistra della carta, come 📅.</string>
+    <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">Incolla un PNG codificato con Base64 per sostituire l\'emoji sulla sinistra della carta.</string>
+    <string name="inline_right_side_text_f1472daa" formatted="false">Testo sul lato destro</string>
+    <string name="inline_right_text_up_to_16_characte_3c36940f" formatted="false">Testo mostrato a destra della carta.</string>
+    <string name="inline_right_side_emoji_icon_5a0b52f8">Icona destra</string>
+    <string name="inline_right_icon_9b3054f4" formatted="false">Icona destra.</string>
+    <string name="inline_custom_right_icon_base64_e9569114" formatted="false">Icona destra personalizzata</string>
+    <string name="inline_base64_right_icon_fcae7c82" formatted="false">Base64 icona destra.</string>
+    <string name="inline_left_icon_tint_bc70d84d" formatted="false">Tinta dell\'icona sinistra</string>
+    <string name="inline_change_the_tint_of_the_card_34e30201" formatted="false">Cambia la tinta dell\'icona sinistra della carta. Il testo segue ancora il tema Essentials.</string>
+    <string name="inline_right_icon_tint_2d0540cc" formatted="false">Tinta dell\'icona destra</string>
+    <string name="inline_right_icon_tint_text_uses_es_b2fd29b7" formatted="false">Tinta dell\'icona destra. Il testo utilizza Essentials colori.</string>
+    <string name="inline_fallback_title_a5040ebe" formatted="false">Titolo alternativo</string>
+    <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">Utilizzato quando il titolo della carta è vuoto.</string>
+    <string name="inline_brief_tap_and_page_e1639034" formatted="false">Aprire la scheda panoramica</string>
+    <string name="inline_enable_card_page_f5236807" formatted="false">Apri una pagina quando viene toccato</string>
+    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">Aggiungi una pagina con spazio per pulsanti, input e altri dettagli. Disattivando la pagina la scheda rimane visibile.</string>
+    <string name="inline_on_card_tap_20bf2d80" formatted="false">Quando si apre la pagina della carta</string>
+    <string name="inline_choose_what_happens_after_th_fd3d32e2" formatted="false">Scegli se avvisare Tasker quando si apre la pagina. Per utilizzare i pulsanti o inserire testo, mantieni la pagina aperta.</string>
+    <string name="inline_use_card_header_6f6bc2ae" formatted="false">Utilizza l\'intestazione della carta</string>
+    <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">Utilizza il titolo o il sottotitolo della scheda quando una pagina non ha titolo o descrizione.</string>
+    <string name="inline_initial_page_height_6063e6cf" formatted="false">Altezza della pagina iniziale</string>
+    <string name="inline_80_640_dp_essentials_adjusts_5f63a9e2" formatted="false">Immettere da 80 a 640 dp. La pagina inizia da 240 dp con contenuto personalizzato o 96 dp senza di esso. Essentials può ridimensionarlo.</string>
+    <string name="inline_attachment_below_player_aa9133c0" formatted="false">Allegato sotto il lettore</string>
+    <string name="inline_track_title_710fdcc4" formatted="false">Titolo della traccia</string>
+    <string name="inline_enter_the_track_title_this_p_d37e1ca3" formatted="false">Inserisci il titolo completo. Le maiuscole e gli spazi alle due estremità non hanno importanza. Lascia vuoto per utilizzare questo pannello quando nessun altro corrisponde.</string>
+    <string name="inline_glow_period_ms_961be7f2" formatted="false">Tempo tra gli impulsi (ms)</string>
+    <string name="inline_glow_cycle_duration_250_2000_7bb0c50e" formatted="false">Immettere 250-2000 ms. Intervalli più brevi fanno sì che la luce lampeggi più velocemente.</string>
+    <string name="inline_glow_beat_offset_ms_5158d448" formatted="false">Offset impulso (ms)</string>
+    <string name="inline_shift_the_timing_of_the_puls_4043ddc9" formatted="false">Impostare innanzitutto l\'intervallo degli impulsi. Per spostare l\'impulso, Essentials necessita della posizione di riproduzione.</string>
+    <string name="inline_moving_lights_4ef8d08f" formatted="false">Luci in movimento</string>
+    <string name="inline_turn_off_to_keep_the_glow_st_6a1b5c50" formatted="false">Spegnere i punti di luce in movimento. Il bagliore può ancora pulsare al ritmo.</string>
+    <string name="inline_option_16dc3084">Interruttore modalità silenziosa</string>
+    <string name="inline_switch_label_9130c3fb" formatted="false">Cambia etichetta</string>
+    <string name="inline_switch_label_up_to_48_charac_b2559b2e" formatted="false">Testo mostrato accanto all\'interruttore.</string>
+    <string name="inline_fallback_title_6b7d6ad9" formatted="false">Nome alternativo</string>
+    <string name="inline_shown_when_the_switch_label_816bd54d" formatted="false">Visualizzato quando manca l\'etichetta dell\'interruttore. Se entrambi i campi sono vuoti, viene utilizzato l\'identificatore.</string>
+    <string name="inline_initial_state_bcc18ca8" formatted="false">Stato iniziale</string>
+    <string name="inline_choose_whether_the_switch_st_6bcf316e" formatted="false">Scegli lo stato iniziale. Ogni modifica invia un evento a Tasker.</string>
+    <string name="inline_item_view_b3582fa1" formatted="false">Vista elemento</string>
+    <string name="inline_expanded_view_ef24362a" formatted="false">Visualizzazione estesa</string>
+    <string name="inline_enable_a_larger_panel_that_c_707d4205" formatted="false">Abilitare un pannello più grande che può aprirsi su un rubinetto o un comando a barre compatto. Aggiungere testo, immagini, progressi e pulsanti.</string>
+    <string name="inline_expansion_timer_23431f0c" formatted="false">Per quanto tempo il pannello rimane aperto</string>
+    <string name="inline_expanded_duration_s_ad7ba371" formatted="false">Durata/i visualizzazione estesa</string>
+    <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">Immettere da 1 a 86400 secondi, lasciare vuoto per il timer Essentials o immettere 0 per disattivarlo. Il pannello si chiude allo scadere del tempo, a meno che non si imposti un\'altra azione.</string>
+    <string name="inline_on_timeout_3ffa7150" formatted="false">Quando il timer finisce</string>
+    <string name="inline_choose_what_happens_when_the_e363762b" formatted="false">Scegli cosa succede allo scadere del tempo. Se non scegli un\'azione, il pannello si comprime.</string>
+    <string name="inline_view_content_13abc8d5" formatted="false">Visualizza contenuto</string>
+    <string name="inline_large_emoji_icon_7f0e846f">Icona dell\'intestazione</string>
+    <string name="inline_large_emoji_at_the_top_e4bcfc94" formatted="false">Icona sopra il contenuto del pannello.</string>
+    <string name="inline_view_title_d7efa07f" formatted="false">Visualizza titolo</string>
+    <string name="inline_bold_heading_in_the_larger_p_4b9d2e8b" formatted="false">Testo nella parte superiore del pannello.</string>
+    <string name="inline_view_description_91892d02" formatted="false">Visualizza la descrizione</string>
+    <string name="inline_main_panel_content_enter_a_l_f82f7981" formatted="false">Inserisci una descrizione o utilizza una variabile Tasker, come la temperatura attuale.</string>
+    <string name="inline_view_image_base64_abfd3d55" formatted="false">Immagine del pannello</string>
+    <string name="inline_base64_image_up_to_180_dp_hi_32e1fdce" formatted="false">Immagine per la visualizzazione espansa. Scegli un file, utilizza un collegamento Web o imposta una variabile Tasker su Base64 dati immagine.</string>
+    <string name="inline_progress_118079a6" formatted="false">Progresso (%)</string>
+    <string name="inline_progress_bar_value_from_0_to_7621c58a" formatted="false">Valore della barra di avanzamento da 0 a 100, ad es. livello della batteria o avanzamento dell\'attività.</string>
+    <string name="inline_progress_label_a36c45bf" formatted="false">Etichetta di progresso</string>
+    <string name="inline_label_above_the_bar_requires_4c476414" formatted="false">Questa etichetta viene visualizzata sopra la barra nelle pagine che mostrano l\'avanzamento.</string>
+    <string name="inline_information_rows_4ab5aef4" formatted="false">Righe di informazioni</string>
+    <string name="inline_add_label_value_pairs_e_g_te_cb3c65b2" formatted="false">Aggiungi un\'etichetta e un valore, ad esempio Temperatura: 21°C.</string>
+    <string name="inline_content_pages_53b5dc3e" formatted="false">Pagine di contenuto</string>
+    <string name="inline_add_up_to_eight_pages_naviga_21b619ee" formatted="false">Aggiungi fino a otto pagine navigabili con i pulsanti. Ognuno può avere il proprio titolo, testo, immagine, avanzamento, emoji e righe.</string>
+    <string name="inline_on_page_change_7379ea04" formatted="false">Al cambio pagina</string>
+    <string name="inline_choose_an_action_after_navig_43ecda10" formatted="false">Tasker ottiene il numero di pagina in %ti_value, a partire da 1. Anche “Invia evento” lo invia a %value tramite TAPPED.</string>
+    <string name="inline_text_input_hint_a53d35df" formatted="false">Suggerimento per l\'immissione di testo</string>
+    <string name="inline_enter_e_g_add_a_note_to_add_efe524e6" formatted="false">Inserisci un suggerimento, ad esempio Aggiungi una nota, per visualizzare un campo di testo. Il plugin Tasker riceve il testo inviato in %ti_value.</string>
+    <string name="inline_text_input_button_label_84b9995c" formatted="false">Etichetta del pulsante di immissione del testo</string>
+    <string name="inline_input_button_label_defaults_9395f8b7" formatted="false">Lasciare vuoto per utilizzare \"OK\". Sia il pulsante che il tasto Fine inviano il testo.</string>
+    <string name="inline_clear_after_sending_8c515041" formatted="false">Cancella dopo l\'invio</string>
+    <string name="inline_the_input_is_cleared_after_s_072ed98b" formatted="false">Scegli se cancellare il testo dopo l\'invio.</string>
+    <string name="inline_buttons_b1d42693" formatted="false">Pulsanti</string>
+    <string name="inline_view_buttons_1f4ed7db" formatted="false">Pulsanti Visualizza</string>
+    <string name="inline_buttons_per_row_ac89fb42" formatted="false">Pulsanti per riga</string>
+    <string name="inline_defaults_to_2_on_brief_pages_2e7d66f2" formatted="false">Scegli il numero massimo di pulsanti per riga. L\'impostazione predefinita è due su pagine di panoramica e quattro su altri pannelli.</string>
+    <string name="inline_appearance_and_size_aecf0745" formatted="false">Aspetto e dimensioni</string>
+    <string name="inline_height_dp_84464c55" formatted="false">Altezza (dp)</string>
+    <string name="inline_initial_view_height_80_640_d_b38c6afc" formatted="false">Impostare l\'altezza a 80-640 dp, o 40-240 dp per un componente aggiuntivo audio. Una panoramica separata dell\'altezza della pagina ha la priorità.</string>
+    <string name="inline_view_background_color_ede0b3f6" formatted="false">Visualizza il colore dello sfondo</string>
+    <string name="inline_enter_a_color_such_as_101820_f4aa76c7" formatted="false">Scegli un colore o inserisci un codice come #101820. Essentials lo sfondo utilizza i colori dell\'isola.</string>
+    <string name="inline_view_text_color_13568e9e" formatted="false">Visualizza il colore del testo</string>
+    <string name="inline_enter_a_text_color_e_g_fffff_7c2d3001" formatted="false">Lascia vuoto per il contrasto automatico o scegli un colore, ad esempio #FFFFFF.</string>
+    <string name="inline_accent_color_6860f97f" formatted="false">Colore accento</string>
+    <string name="inline_item_progress_and_button_col_deee680d" formatted="false">Elemento, avanzamento e colore del pulsante, ad es. #FF5722.</string>
+    <string name="inline_gestures_fb680a14" formatted="false">Gesti dell\'isola</string>
+    <string name="inline_tap_1b5e4516" formatted="false">Tocca la barra compatta</string>
+    <string name="inline_choose_what_happens_on_tap_b_220c63d0" formatted="false">Scegli cosa succede quando tocchi la barra compatta. Questo non cambia quello che fa il tapping della linea.</string>
+    <string name="inline_long_press_ce20c8c4" formatted="false">Pressione prolungata</string>
+    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">Scegli cosa succede quando tieni l\'elemento. Sulla barra compatta, un\'azione a stampa lunga impostata in Essentials ha la priorità.</string>
+    <string name="inline_background_tap_00675d1c" formatted="false">Tocco sullo sfondo</string>
+    <string name="inline_action_on_tapping_the_expand_0ab620cc" formatted="false">Scegli cosa succede quando viene toccato lo sfondo del pannello espanso.</string>
+    <string name="inline_on_open_f551468d" formatted="false">All\'aperto</string>
+    <string name="inline_action_when_essentials_deleg_5265c3e8" formatted="false">Scegli cosa succede quando Essentials richiede l\'apertura dell\'elemento. Questo è separato dalla vista che appare.</string>
+    <string name="inline_on_swipe_dismissal_6808316f" formatted="false">Dopo aver fatto scorrere per chiudere</string>
+    <string name="inline_choose_what_happens_after_th_024927e0" formatted="false">Lo scorrimento chiude la vista. L\'elemento rimane salvato a meno che non si scelga anche \"Rimuovi elemento\".</string>
+    <string name="inline_on_shown_f06d50ae" formatted="false">Quando il pannello si apre</string>
+    <string name="inline_run_an_action_when_the_expan_9cde9b7d" formatted="false">Esegui un\'azione quando viene visualizzato il pannello espanso, ad es. notifica Tasker per aggiornare i dati.</string>
+    <string name="inline_on_hidden_f8a79b7e" formatted="false">Quando il pannello si chiude</string>
+    <string name="inline_run_an_action_when_the_expan_0c7310b3" formatted="false">Esegui un\'azione quando il pannello espanso scompare. Ciò non significa che l\'elemento salvato sia stato eliminato.</string>
+    <string name="inline_on_expiry_60b5362b" formatted="false">Dopo la rimozione automatica</string>
+    <string name="inline_choose_an_action_when_the_it_e1f477a3" formatted="false">Scegli cosa fare quando il timer rimuove l\'elemento, ad esempio avvisare Tasker.</string>
+    <string name="inline_on_text_submission_6d936e18" formatted="false">All\'invio del testo</string>
+    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">Tasker ottiene il testo in %ti_value. Anche “Invia evento” lo invia in %value tramite TAPPED.</string>
+    <string name="inline_action_on_tapping_the_panel_811fb927" formatted="false">Scegli cosa succede quando viene toccato lo sfondo del pannello.</string>
+    <string name="inline_run_an_action_when_the_panel_9e2026cf" formatted="false">Esegue un\'azione al caricamento del pannello. Potrebbe essere eseguito di nuovo se Essentials ricrea la vista.</string>
+    <string name="inline_run_an_action_when_the_panel_a6dfb0b0" formatted="false">Esegui un\'azione quando il pannello scompare. Ciò non significa che l\'elemento salvato sia stato eliminato.</string>
+    <string name="inline_choose_an_action_when_the_sw_86b8114e" formatted="false">Scegli un\'azione quando lo switch viene rimosso perché la sua durata è scaduta.</string>
+    <string name="inline_unsupported_fields_8f387403" formatted="false">Campi non supportati</string>
+    <string name="inline_check_field_1_s_7c59a4e9">Controllare \"%1$s\".</string>
+    <string name="inline_check_lists_1d93df50" formatted="false">Controllare le voci dell\'elenco.</string>
+    <string name="inline_payload_too_large_for_ipc_561879e4" formatted="false">Troppi dati. Utilizza immagini più piccole o dividi il gruppo.</string>
+    <string name="inline_too_many_input_fields_3ec04918" formatted="false">Troppi campi da inviare.</string>
+    <string name="inline_payload_too_large_for_ipc_19cbeff0" formatted="false">@string/inline_payload_too_large_for_ipc_561879e4</string>
+    <string name="inline_invalid_token_adc51146" formatted="false">Token non valido.</string>
+    <string name="inline_unsupported_fields_1_s_83004d87">Campi non supportati: %1$s</string>
+    <string name="inline_unknown_type_1_s_3e255b07">Tipo sconosciuto: %1$s</string>
+    <string name="inline_pill_keys_cannot_start_with_73925d19" formatted="false">L\'ID di una barra compatta non può iniziare con brief. o attach..</string>
+    <string name="inline_switch_keys_cannot_contain_53832a4b" formatted="false">Un ID interruttore non può contenere =.</string>
+    <string name="builder_shared_colors">Colori condivisi</string>
+    <string name="builder_panel_gestures">Visualizza i gesti</string>
+    <string name="builder_haptics_item">Vibrazioni degli elementi</string>
+    <string name="builder_haptics_brief">Vibrazioni della carta</string>
+    <string name="builder_haptics_attach">Vibrazioni del pannello</string>
+    <string name="builder_haptics_option">Cambia vibrazione</string>
+    <string name="builder_haptic_pill">Rubinetto compatto della barra</string>
+    <string name="builder_haptic_line">Tocco di linea</string>
+    <string name="builder_haptic_card">Tocco della carta</string>
+    <string name="builder_haptic_background">Tocco sullo sfondo</string>
+    <string name="builder_haptic_button">Vibrazione dei pulsanti</string>
+    <string name="builder_haptic_switch">Cambia interruttore</string>
+    <string name="builder_haptic_pill_help">Utilizza le impostazioni di vibrazione dell\'isola, disattiva la vibrazione o scegli il tuo modello.</string>
+    <string name="builder_haptic_line_help">Vibrazione quando viene toccata la sbirciatina della linea.</string>
+    <string name="builder_haptic_card_help">Vibrazione quando questa scheda panoramica viene toccata.</string>
+    <string name="builder_haptic_long_help">Vibrazione quando si tiene questo elemento.</string>
+    <string name="builder_haptic_background_help">Vibrazione quando si tocca lo sfondo espanso.</string>
+    <string name="builder_haptic_button_help">Imposta la vibrazione per tutti i pulsanti. Puoi modificarlo separatamente per ciascun pulsante.</string>
+    <string name="builder_haptic_switch_help">Vibrazione quando l\'interruttore cambia stato.</string>
+
+    <!-- island-cards-ui / builder_errors.xml -->
+    <string name="builder_invalid_document">Impossibile leggere la configurazione. Controllare il JSON.</string>
+
+    <!-- island-cards-ui / builder_navigation.xml -->
+    <string name="builder_title">Editor</string>
+    <string name="builder_step_content">Contenuto</string>
+    <string name="builder_step_options">Opzioni</string>
+    <string name="builder_step_export">Esporta</string>
+    <string name="builder_next">Avanti</string>
+    <string name="builder_test">Prova sull\'isola</string>
+    <string name="builder_test_short">Prova</string>
+    <string name="builder_exit">Esci dal costruttore</string>
+
+    <!-- island-cards-ui / builder_order.xml -->
+    <string name="builder_change_order">Cambia ordine</string>
+    <string name="builder_drag_order_hint">Trascina le maniglie per modificare l\'ordine, quindi salva.</string>
+    <string name="builder_order_unnamed_item">Elemento %1$d</string>
+
+    <!-- island-cards-ui / local_translation.xml -->
+    <string name="local_translation_summary">Cambia il testo dell\'app nella tua lingua. Le modifiche rimangono su questo dispositivo.</string>
+    <string name="local_translation_edit_mode">Tieni un controllo o un\'etichetta per tradurlo</string>
+    <string name="local_translation_visible">Usa le mie traduzioni</string>
+    <string name="local_translation_count">Le tue modifiche: %1$d</string>
+    <string name="local_translation_english">Originale inglese</string>
+    <string name="local_translation_value">La tua traduzione</string>
+    <string name="local_translation_invalid">Mantieni tutti gli indicatori di formattazione e inserisci del testo.</string>
+    <string name="local_translation_reset">Ripristino testo originale</string>
+    <string name="local_translation_reset_all">Ripristina tutto il testo originale</string>
+    <string name="local_translation_reset_confirm">Rimuovere le modifiche per la lingua corrente?</string>
+    <string name="local_translation_sequential">Traduci uno per uno</string>
+    <string name="local_translation_progress">%1$d di %2$d</string>
+    <string name="local_translation_next">Salva e avanti</string>
+    <string name="local_translation_previous">Precedente</string>
+    <string name="local_translation_skip">Salta</string>
+    <string name="local_translation_complete">Sei arrivato alla fine del catalogo.</string>
+    <string name="local_translation_done">Fatto</string>
+    <string name="local_translation_export">Esporta le mie traduzioni</string>
+    <string name="local_translation_exported">Traduzioni salvate</string>
+    <string name="local_translation_export_error">Impossibile salvare il file</string>
+    <string name="local_translation_github">Contribuisci su GitHub</string>
+    <string name="local_translation_github_info">Esporta il tuo file XML e apri il progetto su GitHub se hai accesso. Crea la tua richiesta fork e pull. Solo tu decidi cosa inviare.</string>
+    <string name="local_translation_browser_error">Impossibile aprire GitHub</string>
+    <string name="local_translation_missing_only">Mancano solo le traduzioni raggruppate</string>
+    <string name="local_translation_missing_entry">Traduzione mancante nell\'app</string>
+
+    <!-- island-cards-ui / strings.xml -->
+    <string name="builder_json_dialog_title">JSON</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="theme_dark">Scuro</string>
+    <string name="plugin_optional_filters">Lascia un campo vuoto per far corrispondere qualsiasi valore.</string>
+    <string name="plugin_kind">Tipo di elemento</string>
+    <string name="plugin_all">Tutto</string>
+    <string name="plugin_key">Identificativo dell\'elemento</string>
+    <string name="plugin_identifier">Pulsante o interruttore ID</string>
+    <string name="plugin_open_builder">Apri l’editor</string>
+    <string name="plugin_task_variables">Variabili del compito</string>
+    <string name="plugin_save">Salva in Tasker</string>
+    <string name="plugin_event_type">Tipo di evento</string>
+    <string name="plugin_event_open_description">Essentials ha chiesto di aprire l\'elemento. La sua vista potrebbe essere ancora nascosta.</string>
+    <string name="plugin_event_view_description">La riapertura della vista può attivare nuovamente l\'evento. Chiudendolo si mantiene l\'elemento salvato.</string>
+    <string name="plugin_event_expire_description">L\'elemento è stato rimosso allo scadere del tempo.</string>
+    <string name="plugin_event_any_description">Esegue l\'attività per ogni evento corrispondente.</string>
+    <string name="plugin_query_prompt">Cosa vuoi controllare?</string>
+    <string name="plugin_choose_query">Scegli una query</string>
+    <string name="plugin_active_entry_description">Un elemento è attivo mentre viene salvato e non scade, anche se nascosto.</string>
+    <string name="color_custom">Colore personalizzato</string>
+    <string name="color_hue">Tonalità</string>
+    <string name="color_saturation">Saturazione</string>
+    <string name="color_opacity">Opacità</string>
+    <string name="color_fine_adjust">Regolazioni fini</string>
+    <string name="color_hex">Colore ESAGONALE</string>
+    <string name="color_apply">Usa il colore</string>
+    <string name="color_use_variable">Usa variabile</string>
+    <string name="variable_shape_name" formatted="false">%shape</string>
+    <string name="variable_choices">Immettere un nome di variabile come %1$s. Prima di questa azione, impostarlo in Tasker su uno di questi valori.\n%2$s</string>
+    <string name="variable_list_hint">È possibile immettere un nome di variabile come %1$s. Impostalo in Tasker su un array JSON come questo.\n%2$s</string>
+    <string name="variable_text_hint" formatted="false">Immettere un nome come %status e impostarlo su un testo come Pronto in Tasker.</string>
+    <string name="variable_id_hint" formatted="false">Utilizzare una variabile come %element_id. In Tasker, impostalo sull\'ID esatto dell\'elemento.</string>
+    <string name="variable_progress_hint" formatted="false">Utilizza un numero intero compreso tra 0 e 100 senza il segno di percentuale. Ad esempio, %BATT indica il livello della batteria.</string>
+    <string name="variable_priority_hint" formatted="false">Essentials utilizza numeri interi da 11 a 100. Ad esempio, impostare %priority su 30.</string>
+    <string name="variable_height_hint" formatted="false">Utilizzare un numero intero senza il suffisso dp. Ad esempio, impostare %height su 120.</string>
+    <string name="variable_seconds_hint" formatted="false">Usa secondi interi. Ad esempio, impostare %seconds su 60 per un minuto.</string>
+    <string name="variable_peek_hint" formatted="false">Impostare una variabile come %duration su 0 o un numero intero da 1000 a 8000, ad es. 2000 per 2 secondi.</string>
+    <string name="variable_decimal_hint" formatted="false">Utilizza millisecondi e un punto decimale. Ad esempio, impostare %pulse su 500,5.</string>
+    <string name="variable_emoji_hint" formatted="false">Ad esempio, inserisci %symbol qui e impostalo su 🔋 in Tasker.</string>
+    <string name="variable_json_hint" formatted="false">In JSON, mettere i nomi delle variabili tra virgolette. Ad esempio, utilizzare {\\\"text\\\":\\\"%BATT\\\"} per mostrare il livello della batteria.</string>
+    <string name="color_tasker_variable">Tasker variabile</string>
+    <string name="color_tasker_variable_hint" formatted="false">Immettere una variabile come %card_color. Quando Tasker esegue l\'attività, la variabile necessita di un codice colore come #1E88E5.</string>
+    <string name="palette_custom">Personalizzato</string>
+    <string name="palette_forest">Foresta</string>
+    <string name="palette_ocean">Oceano</string>
+    <string name="palette_lavender">Lavanda</string>
+    <string name="palette_rose">Rosa</string>
+    <string name="palette_graphite">Grafite</string>
+    <string name="palette_system">Colori del sistema</string>
+    <string name="choose_form_color_for">Scegli il colore per %1$s</string>
+    <string name="form_color_default">Predefinito</string>
+    <string name="form_color_host">Essentials sfondo</string>
+    <string name="form_color_transparent">Trasparente</string>
+    <string name="builder_mode_item_description">Un piccolo elemento vicino alla fotocamera, come il livello della batteria.</string>
+    <string name="builder_mode_brief_description">Una scheda panoramica che può aprire una pagina con i pulsanti.</string>
+    <string name="builder_mode_attach_description">Un pannello sotto il lettore musicale.</string>
+    <string name="builder_mode_option_description">Un interruttore in Essentials che indica a Tasker quando il suo stato cambia.</string>
+    <string name="builder_mode_action_description">Controllare l\'isola, ad esempio espandendo una barra compatta o rimuovendo un elemento.</string>
+    <string name="builder_choice_default">Predefinito</string>
+    <string name="builder_choice_yes">Sì</string>
+    <string name="builder_choice_no">No</string>
+    <string name="builder_choice_accent">Accento dell\'isola</string>
+    <string name="builder_choice_warning">Colore avviso</string>
+    <string name="builder_choice_original_colors">Colore dell\'icona originale</string>
+    <string name="builder_choice_dynamic">Dinamico</string>
+    <string name="builder_choice_pinned">Appuntato</string>
+    <string name="preview_audio_fallback">Quando nessun titolo della traccia corrisponde</string>
+    <string name="preview_audio_track">Per la traccia “%1$s”</string>
+    <string name="plugin_island_action">Azione sull\'isola</string>
+    <string name="plugin_island_query">Ottieni informazioni</string>
+    <string name="query_installed">Essentials è installato?</string>
+    <string name="query_connected">Collegamento a Essentials</string>
+    <string name="query_version">Essentials versione</string>
+    <string name="query_active">Un elemento è attivo?</string>
+    <string name="query_items">Elenca gli elementi attivi</string>
+    <string name="plugin_json">Personalizzato JSON</string>
+    <string name="plugin_anyevent">Evento dell’isola</string>
+    <string name="event_any">Qualsiasi evento</string>
+    <string name="event_tap">Tocco</string>
+    <string name="event_card_tap">Tocca una scheda panoramica</string>
+    <string name="event_background_tap">Visualizza lo sfondo toccato</string>
+    <string name="event_open">Apri richiesta da Essentials</string>
+    <string name="event_button">Pulsante premuto</string>
+    <string name="event_input">Testo inviato</string>
+    <string name="event_page">La pagina è cambiata</string>
+    <string name="event_switch">L\'interruttore è cambiato</string>
+    <string name="event_shown">È apparsa la vista</string>
+    <string name="event_hidden">La vista è scomparsa</string>
+    <string name="event_dismiss">Licenziato con un gesto</string>
+    <string name="event_timeout">Visualizzazione scaduta</string>
+    <string name="event_expire">Elemento scaduto</string>
+    <string name="plugin_installedstate">Essentials installato</string>
+    <string name="plugin_connectedstate">Essentials collegato</string>
+    <string name="plugin_activestate">Elemento attivo</string>
+    <string name="inline_flashlight_70396801" formatted="false">Torcia elettrica</string>
+    <string name="inline_remove_flashlight_6aa7b454" formatted="false">Rimuovere la barra compatta della torcia</string>
+    <string name="inline_battery_c7c51a33" formatted="false">Batteria</string>
+    <string name="inline_key_bateria_emoji_text_15_to_ca465857" formatted="false">{\"key\":\"bateria\",\"emoji\":\"🔋\",\"text\":\"15%\",\"tone\":\"alert\",\"line_start\":\"Batteria\",\"line_end\":\"Collega il caricabatterie\",\"peek\":\"true\",\"expire_s\":\"600\"}</string>
+    <string name="inline_key_pizza_emoji_text_12_00_l_9277fa38" formatted="false">{\"key\":\"pizza\",\"emoji\":\"🍕\",\"text\":\"12:00\",\"line_start\":\"Pizza\",\"line_end\":\"12 minuti a sinistra\",\"exp_title\":\"Pizza in forno\",\"exp_progress\":\"40\",\"exp_buttons\":\"Più tempo=more;Fatto=done@collapse@remove\",\"data\":\"pizza-timer\",\"peek\":\"true\"}</string>
+    <string name="inline_key_stream_emoji_exp_emoji_e_2d7cd996" formatted="false">{\"key\":\"stream\",\"emoji\":\"🎥\",\"exp_title\":\"Live streaming\",\"exp_body\":\"Il ruscello è appena iniziato.\",\"exp_height\":\"140\",\"priority_override\":\"15\",\"expand\":\"true\",\"dismissible\":\"true\",\"expire_s\":\"3600\",\"exp_buttons\":\"Guarda=youtube@remove;Più tardi=later@collapse;Chiudi=@remove\"}</string>
+    <string name="inline_note_04cdd747" formatted="false">Nota</string>
+    <string name="inline_key_notatka_emoji_text_note_df08918e" formatted="false">{\"key\":\"notatka\",\"emoji\":\"📝\",\"text\":\"Nota\",\"exp_title\":\"Nota rapida\",\"exp_input\":\"Digita qui…\",\"exp_input_button\":\"Salva\"}</string>
+    <string name="inline_brief_buttons_ecea4a88">Pulsanti della lista di controllo</string>
+    <string name="inline_kind_brief_key_dzis_title_to_3306e037" formatted="false">{\"kind\":\"brief\",\"key\":\"dzis\",\"title\":\"Oggi\",\"subtitle\":\"3 compiti\",\"emoji\":\"📋\",\"exp_buttons\":\"Rinfrescato=refresh;Fatto=done@collapse\",\"data\":\"lista-zadan\"}</string>
+    <string name="inline_brief_tap_and_collapse_4714b95d">Controllo della luce</string>
+    <string name="inline_kind_brief_key_swiatlo_title_b1060427" formatted="false">{\"kind\":\"brief\",\"key\":\"swiatlo\",\"title\":\"Luce\",\"subtitle\":\"Toccare per attivare\",\"emoji\":\"💡\",\"brief_tap\":\"callback+collapse\",\"data\":\"toggle-light\"}</string>
+    <string name="inline_attachment_62ed0464">Tieni traccia dei dettagli</string>
+    <string name="inline_kind_attach_key_tekst_match_0c572898" formatted="false">{\"kind\":\"attach\",\"key\":\"tekst\",\"match_title\":\"Titolo della traccia\",\"exp_title\":\"Testo\",\"exp_height\":\"96\"}</string>
+    <string name="inline_brief_pages_1142ee3d">Piano giornaliero</string>
+    <string name="inline_kind_brief_key_plan_title_da_a6600a73" formatted="false">{\"kind\":\"brief\",\"key\":\"plan\",\"title\":\"Piano giornaliero\",\"emoji\":\"📋\",\"exp_pages\":[{\"exp_title\":\"Mattina\",\"exp_body\":\"Preparare i compiti\"},{\"exp_title\":\"Pomeriggio\",\"exp_body\":\"Verificare i progressi\"}],\"on_page\":\"callback\"}</string>
+    <string name="inline_batch_pill_and_brief_d2d72390">Barra compatta e carta insieme</string>
+    <string name="inline_action_batch_entries_key_sta_c182c240" formatted="false">{\"action\":\"batch\",\"entries\":[{\"key\":\"status\",\"text\":\"Fatto\"},{\"kind\":\"brief\",\"key\":\"plan\",\"title\":\"Piano giornaliero\"}]}</string>
+    <string name="inline_kind_option_key_ciche_title_06bca2c9" formatted="false">{\"kind\":\"option\",\"key\":\"ciche\",\"title\":\"Modalità silenziosa\",\"checked\":\"false\"}</string>
+    <string name="inline_step_1_s_of_2_s_3_s_fcf6c614">Passaggio %1$s di %2$s · %3$s</string>
+    <string name="inline_correct_json_03f12043" formatted="false">Corretto JSON</string>
+    <string name="inline_skip_these_fields_46bfbaba" formatted="false">Salta questi campi</string>
+    <string name="inline_what_would_you_like_to_creat_0fafd524" formatted="false">Cosa ti piacerebbe creare?</string>
+    <string name="inline_fields_accept_tasker_variabl_9c6e5bab" formatted="false">Immettere un nome di variabile che inizia con %, ad esempio %BATT per il livello della batteria. Per le tue variabili, usa Variable Set in Tasker prima dell\'azione del plugin.</string>
+    <string name="inline_start_with_a_template_db97a523" formatted="false">Inizia con un modello</string>
+    <string name="inline_more_ways_to_start_025aa8ea" formatted="false">Altri modi per iniziare</string>
+    <string name="inline_library_7fbb546c" formatted="false">Biblioteca</string>
+    <string name="inline_import_json_8fd15d8a" formatted="false">Importa JSON</string>
+    <string name="inline_clear_form_54b7be48" formatted="false">Forma chiara</string>
+    <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">Ulteriori azioni dopo l\'apertura della pagina della scheda</string>
+    <string name="inline_configuration_details_6695a488" formatted="false">Dettagli di configurazione</string>
+    <string name="inline_active_fields_681a355f" formatted="false">Campi inclusi</string>
+    <string name="inline_show_json_ab3dcc66" formatted="false">Mostra JSON</string>
+    <string name="inline_copy_json_only_a917d7f1" formatted="false">Copia solo JSON.</string>
+    <string name="inline_templates_319428a4" formatted="false">Modelli</string>
+    <string name="inline_close_573daf18" formatted="false">Chiudi</string>
+    <string name="inline_label_39d86997" formatted="false">Etichetta</string>
+    <string name="inline_value_c0a60e09" formatted="false">Valore</string>
+    <string name="inline_text_3f7b586c" formatted="false">Testo</string>
+    <string name="inline_actions_7c98da5b" formatted="false">Azioni</string>
+    <string name="inline_remove_1eefacec" formatted="false">Rimuovi</string>
+    <string name="inline_add_cell_b5128f5f" formatted="false">Aggiungi campo</string>
+    <string name="inline_add_entry_34ffd82b" formatted="false">Aggiungi voce</string>
+    <string name="inline_add_page_7e5fe9d0" formatted="false">Aggiungi pagina</string>
+    <string name="inline_add_button_b49ead73" formatted="false">Aggiungi pulsante</string>
+    <string name="inline_add_row_2a03a950" formatted="false">Aggiungi riga</string>
+    <string name="inline_enter_button_labels_94db1118" formatted="false">Inserisci le etichette dei pulsanti</string>
+    <string name="inline_enter_row_labels_f4c628a6" formatted="false">Inserisci le etichette delle righe</string>
+    <string name="inline_loaded_b73f304a" formatted="false">Caricato.</string>
+    <string name="inline_skipped_fields_5f56df1f" formatted="false">Campi saltati</string>
+    <string name="inline_invalid_json_1_s_af89acca">Non valido JSON: %1$s</string>
+    <string name="inline_option_id_option_key_value_t_2d0d3de5" formatted="false">opzione · %id = ID interruttore, %value = true/false</string>
+    <string name="inline_long_unavailable_if_essentia_003c8b1c" formatted="false">lungo · Tasker non riceve alcun evento se Essentials gestisce la pressione prolungata</string>
+    <string name="inline_tap_when_the_card_page_opens_cb44317a" formatted="false">toccare · quando si apre la pagina della scheda</string>
+    <string name="inline_input_value_entered_text_653cec3f" formatted="false">input · %value = testo inviato</string>
+    <string name="inline_empty_cbd61297" formatted="false">(vuoto)</string>
+    <string name="inline_page_value_page_number_5ecf6eb0" formatted="false">pagina · %value = numero di pagina</string>
+    <string name="inline_choose_an_action_02302009" formatted="false">Scegli un\'azione.</string>
+    <string name="inline_field_too_long">Non utilizzare più di %1$d caratteri.</string>
+    <string name="inline_collapse_46838b30" formatted="false">Crollo</string>
+    <string name="inline_expand_a5bc43ba" formatted="false">Espandi</string>
+    <string name="inline_expanded_aeea3495" formatted="false">Espanso</string>
+    <string name="inline_collapsed_3f545724" formatted="false">Crollato</string>
+    <string name="inline_tasker_variable_69a258e5" formatted="false">Tasker variabile</string>
+    <string name="inline_removes_the_specified_key_fr_ecf1a0b6" formatted="false">Elimina l\'elemento con questo ID e tipo.</string>
+    <string name="inline_clears_the_selected_type_lea_16e29374" formatted="false">Rimuove gli elementi salvati da questo componente aggiuntivo. Tutti i tipi rimuovono tutti i suoi elementi, non il resto dell\'isola.</string>
+    <string name="inline_republishes_saved_entries_an_bc97789e" formatted="false">Ripubblica le voci e le opzioni salvate.</string>
+    <string name="inline_saves_and_publishes_the_conf_739999be" formatted="false">Salva e invia tutti gli elementi insieme.</string>
+    <string name="inline_opens_tasker_island_integrat_75b91046" formatted="false">Chiede a Essentials di aprire Tasker Island Integration. Entrambe le app devono consentire l\'apertura dall\'isola.</string>
+    <string name="inline_uses_the_island_accent_color_55bde464" formatted="false">Utilizza il colore dell\'isola. Con i colori automatici, può corrispondere alla copertina.</string>
+    <string name="inline_uses_the_essentials_warning_bf001eab" formatted="false">Utilizza il colore di avviso da Essentials.</string>
+    <string name="inline_keeps_the_original_icon_colo_50030151" formatted="false">I colori originali lasciano l\'icona invariata.</string>
+    <string name="inline_show_page_e4d3a604" formatted="false">Mostra pagina</string>
+    <string name="inline_send_and_show_7e8613c6" formatted="false">Invia e mostra</string>
+    <string name="inline_send_and_collapse_b69d0e0d" formatted="false">Invia e comprimi</string>
+    <string name="inline_actions_in_execution_order_ebbdeaae" formatted="false">Azioni in ordine di esecuzione</string>
+    <string name="action_sequence_empty">Aggiungi le azioni nell\'ordine in cui dovrebbero essere eseguite.</string>
+    <string name="action_sequence_edit_text">Modifica come testo</string>
+    <string name="action_sequence_hide_text">Nascondi editor di testo</string>
+    <string name="action_sequence_order_hint">Le azioni si svolgono dall\'alto verso il basso. Usa le frecce per cambiare l\'ordine.</string>
+    <string name="action_sequence_variable_note">L\'app di automazione imposta questa variabile prima dell\'esecuzione dell\'azione. Azioni disponibili · %1$s</string>
+    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">Unisci le azioni con +. È anche possibile impostare da %actions a callback in Tasker per inviare un evento.</string>
+    <string name="inline_buttons_up_to_4_05d1d25c" formatted="false">Pulsanti (fino a 4)</string>
+    <string name="inline_add_buttons_to_the_view_each_15ca830d" formatted="false">Tasker riceve %ti_id e %ti_value ad ogni pressione, anche senza un\'azione.</string>
+    <string name="inline_button_label_e19d60a5" formatted="false">Etichetta del pulsante</string>
+    <string name="inline_identifier_id_6787905b" formatted="false">ID del pulsante</string>
+    <string name="inline_value_value_optional_eb60c812" formatted="false">Valore (facoltativo)</string>
+    <string name="inline_remove_button_c6cfa41e" formatted="false">Pulsante Rimuovi</string>
+    <string name="inline_label_and_value_rows_the_bui_0b06aaea" formatted="false">Etichetta e righe di valore. L\'editor passa a JSON per etichette o valori contenenti ; o =.</string>
+    <string name="inline_remove_row_9ed817e8" formatted="false">Rimuovi riga</string>
+    <string name="inline_add_row_8184648e" formatted="false">Aggiungi riga</string>
+    <string name="inline_timer_077434ef" formatted="false">Temporizzatore</string>
+    <string name="inline_stream_1a753dd5" formatted="false">Flusso</string>
+    <string name="preset_flashlight" formatted="false">{\"key\":\"latarka\",\"emoji\":\"🔦\",\"tap\":\"callback\",\"long_press\":\"ignore\",\"data\":\"latarka\",\"expire_s\":\"3600\"}</string>
+    <string name="preset_remove_flashlight" formatted="false">{\"action\":\"remove\",\"key\":\"latarka\"}</string>
+    <string name="help_for">Aiuto per %1$s</string>
+    <string name="more_for">Altre opzioni per %1$s</string>
+    <string name="default_pill">Default (barra compatta)</string>
+    <string name="keep_current">Tieniti aggiornato</string>
+    <string name="command_expand">Chiede Essentials di aprire la vista ampliata della barra compatta. Aspetta 30 secondi prima di riprovarci.</string>
+    <string name="all_types">Tutti i tipi di elementi</string>
+    <string name="compatibility">Altre versioni di Essentials</string>
+    <string name="filters">Filtri</string>
+    <string name="filter_conflict">Un filtro non corrisponde a questo evento. Cancellalo o scegli un altro evento.</string>
+    <string name="switch_id">Cambia ID</string>
+    <string name="query_result">Risultato in %1$s</string>
+    <string name="query_default_key">Lasciare vuoto per utilizzare l\'ID \"default\".</string>
+    <string name="cell_id">Identificativo della cella</string>
+    <string name="tasker_data">Tasker dati</string>
+    <string name="choose_command">Cosa dovrebbe succedere?</string>
+    <string name="edit_list_text">Modifica come testo</string>
+    <string name="json_or_variable">JSON o Tasker variabile</string>
+    <string name="list_variable">%1$s da una variabile</string>
+    <string name="review_failed">Impossibile finire. Controlla gli elementi salvati prima di riprovare.</string>
+    <string name="warn_both_hidden">Sia la barra compatta che la linea sono nascoste. Abilitarne almeno uno in Opzioni.</string>
+    <string name="warn_expand_priority">Entrambe le opzioni sono attive. L\'apertura del pannello ha priorità rispetto alla visualizzazione della linea.</string>
+    <string name="after_send_variable_conflict">Se Tasker attiva entrambe le opzioni, la visualizzazione espansa ha la priorità.</string>
+    <string name="warn_slots">L\'icona e il primo testo riempiono entrambi gli slot. Rimuovine uno per mostrare il secondo testo.</string>
+    <string name="warn_cells">Le celle personalizzate sostituiscono il testo e l\'icona della barra compatta standard. Rimuovere le cellule per ripristinarle.</string>
+    <string name="warn_expanded">Il contenuto espanso verrà ignorato. Abilita la visualizzazione espansa per utilizzarla.</string>
+    <string name="warn_timer">Il timer è spento. Cancella la durata o inserisci un valore compreso tra 1 e 86400 secondi per utilizzare questa azione.</string>
+    <string name="warn_page">La pagina è disattivata. Attivalo per utilizzare i controlli e le azioni della pagina.</string>
+    <string name="warn_expire">Imposta un timer per la rimozione. Senza di esso, questa azione non verrà eseguita.</string>
+    <string name="warn_pages">Aggiungi almeno due pagine per utilizzare l\'azione di cambio pagina.</string>
+    <string name="warn_input">Immettere una richiesta per aggiungere un campo di testo al pannello.</string>
+    <string name="builder_shape_wide">Largo</string>
+    <string name="builder_shape_square">Quadrato</string>
+    <string name="brief_shape_preview">Anteprima della forma selezionata</string>
+    <string name="template_group_phone">Isola</string>
+    <string name="template_group_brief">Schede di panoramica</string>
+    <string name="template_group_other">Altro</string>
+    <string name="template_intro">Scegli un esempio per compilare il modulo. Non è stato ancora inviato nulla.</string>
+    <string name="template_live_battery">Batteria del telefono</string>
+    <string name="template_live_battery_desc">Mostra il livello della batteria durante l\'esecuzione dell\'attività.</string>
+    <string name="template_charging_desc">Mostra una barra compatta di ricarica. Il suo profilo Tasker lo aggiunge quando si collega il caricabatterie e lo rimuove quando si scollega.</string>
+    <string name="template_brief_battery">Scheda batteria quadrata</string>
+    <string name="template_brief_battery_desc">Mostra la batteria del telefono in Panoramica. Aggiungere un\'altra carta quadrata per mostrarle fianco a fianco.</string>
+    <string name="template_room_climate">Temperatura ambiente</string>
+    <string name="template_room_climate_desc">Mostra una temperatura dal tuo sensore.</string>
+    <string name="template_next_bus">Prossima partenza</string>
+    <string name="template_next_bus_desc">Mostra un numero di linea e il tempo di attesa dal tuo orario.</string>
+    <string name="template_laundry">Il bucato è fatto</string>
+    <string name="template_laundry_desc">Mostra quando il bucato è finito. Tocca Fine per rimuovere la carta.</string>
+    <string name="template_flashlight_desc">Gestire un tocco in Tasker per attivare/disattivare la torcia.</string>
+    <string name="template_timer_desc">Esempio di conto alla rovescia. Aggiornalo da un timer Tasker per mostrare i progressi reali.</string>
+    <string name="template_low_battery_desc">Utilizza questo esempio con un profilo di batteria scarica.</string>
+    <string name="template_buttons_desc">Invia eventi dei pulsanti ad attività come l\'aggiornamento o la cancellazione di un elenco.</string>
+    <string name="template_pages_desc">Mostra pagine separate del mattino e del pomeriggio.</string>
+    <string name="template_light_desc">Gestire la pagina panoramica toccare Tasker per attivare una luce.</string>
+    <string name="template_note_desc">Tieni una breve nota disponibile sull\'isola.</string>
+    <string name="template_stream_desc">Mostra i pulsanti all\'avvio di uno streaming. Collegali a un profilo Tasker.</string>
+    <string name="template_music_desc">Mostra contenuto extra per una traccia corrispondente nel lettore.</string>
+    <string name="template_switch_desc">Gestire un evento di commutazione in Tasker per modificare un\'impostazione.</string>
+    <string name="template_batch_desc">Inviare una barra compatta e una scheda panoramica in un\'azione Tasker.</string>
+    <string name="template_remove_desc">Rimuovere la barra compatta della torcia elettrica, non la torcia Android.</string>
+    <string name="symbol_material">Icone materiali</string>
+    <string name="symbol_custom_value">Emoji o Tasker variabile</string>
+    <string name="symbol_apply">Utilizzare</string>
+    <string name="symbol_clear">Rimuovi icona</string>
+    <string name="symbol_selected_icon">Icona selezionata</string>
+    <string name="symbol_custom_tab">Personalizzato</string>
+    <string name="symbol_search">Icone di ricerca</string>
+    <string name="symbol_search_hint">Ad esempio, batteria o orologio</string>
+    <string name="symbol_no_matches">Nessuna icona corrisponde a quella ricerca.</string>
+    <string name="builder_content_section">Dettagli</string>
+    <string name="builder_haptic_default">Predefinito</string>
+    <string name="builder_haptic_off">Disattivato</string>
+    <string name="builder_haptic_custom">Personalizzato</string>
+    <string name="builder_haptic_intensity">Intensità: %1$d%%</string>
+    <string name="builder_haptic_type_subtle">Sottile</string>
+    <string name="builder_haptic_type_tick">Spunta</string>
+    <string name="builder_haptic_type_click">Fare clic</string>
+    <string name="builder_haptic_type_double">Doppio</string>
+    <string name="builder_haptic_type_strong">Forte</string>
+    <string name="builder_haptic_type_rumble">Rimbombo</string>
+    <plurals name="symbol_result_count">
+        <item quantity="one">%1$d icona</item>
+        <item quantity="many">%1$d icone</item>
+        <item quantity="other">%1$d icone</item>
+    </plurals>
+    <string name="template_profiles">Tasker profili</string>
+    <string name="profile_charging">Indicatore di carica</string>
+    <string name="image_size_field_warning">Questa immagine è troppo grande e verrà saltata. Utilizza un\'immagine più piccola per conservarla.</string>
+    <string name="image_size_variable_help" formatted="false">Per le immagini, utilizzare una variabile come %image contenente Base64 dati. Ridimensionare o comprimere l\'immagine prima di codificarla in Tasker.</string>
+    <string name="line_hint_disabled">La linea è interrotta. Abilitalo prima di chiedere di mostrarlo dopo l\'invio.</string>
+    <string name="builder_hint_tasker_value">Tasker lo compila quando viene eseguita l\'attività. L\'anteprima non utilizza valori in tempo reale.</string>
+    <string name="line_hint_enable_after_send">Consentire una riga non la apre. Per mostrarlo brevemente, attiva \"Mostra riga dopo l\'invio\", quindi invia l\'elemento.</string>
+    <string name="line_hint_add_content">Non c\'è nulla da mostrare sulla linea. Aggiungi testo di riga, testo compatto della barra o un\'icona.</string>
+    <string name="line_hint_host_controls">Per visualizzare la linea, attivare \"Line peek\" in Essentials.</string>
+    <string name="builder_pill_options">Barra compatta</string>
+    <string name="builder_brief_options">Scheda panoramica</string>
+    <string name="builder_expanded_options">Impostazioni di visualizzazione espansa</string>
+    <string name="builder_brief_panel_options">Pagina visualizzata all\'apertura della carta</string>
+    <string name="builder_brief_custom_content">Contenuto della carta personalizzato</string>
+    <string name="builder_pill_appearance">Aspetto compatto della barra</string>
+    <string name="builder_player_lighting">Effetti di luce</string>
+    <string name="builder_feedback_count">Feedback (%1$d)</string>
+    <string name="builder_feedback_title">Avvisi</string>
+    <string name="builder_feedback_none">Nessun problema trovato.</string>
+    <string name="builder_feedback_fix">Ha bisogno di essere riparato</string>
+    <string name="builder_feedback_display">Limiti di visualizzazione</string>
+    <string name="builder_feedback_results">Risultati recenti</string>
+    <string name="builder_feedback_tips">Buono a sapersi</string>
+    <string name="builder_expand_preview">Espandi l\'anteprima</string>
+    <string name="builder_collapse_preview">Comprimi anteprima</string>
+    <string name="builder_preview_expanded">Espanso</string>
+    <string name="builder_preview_collapsed">Crollato</string>
+    <string name="symbol_source_emoji">Emoji</string>
+    <string name="symbol_source_image">Immagine</string>
+    <string name="image_source_file">Da un fascicolo</string>
+    <string name="image_source_web">Dal web</string>
+    <string name="image_source_variable">Da una variabile Tasker.</string>
+    <string name="image_source_choose_file">Scegli il file immagine</string>
+    <string name="image_source_link">Collegamento diretto all\'immagine</string>
+    <string name="image_source_web_help">Utilizza un collegamento HTTPS all\'immagine stessa. L\'app non salva un file separato.</string>
+    <string name="image_source_link_invalid">Utilizza un collegamento immagine HTTPS diretto.</string>
+    <string name="image_source_use_link">Usa l\'immagine dal collegamento</string>
+    <string name="image_source_search_web">Cerca sul web</string>
+    <string name="image_source_no_browser">Impossibile aprire un browser.</string>
+    <string name="image_source_working">Preparazione dell\'immagine…</string>
+    <string name="image_source_file_failed">Impossibile aprire questa immagine. Prova un file più piccolo o un altro formato.</string>
+    <string name="image_source_web_failed">Immagine selezionata</string>
+    <string name="image_source_selected">Immagine per la visualizzazione espansa. Scegli un file, utilizza un collegamento Web o imposta una variabile Tasker su Base64 dati immagine.</string>
+    <string name="symbol_image_value">Base64 immagine o variabile</string>
+    <string name="symbol_image_help" formatted="false">Incolla un\'immagine Base64 o inserisci una variabile come %icon. In Tasker, impostarlo sui dati Base64.</string>
+    <string name="symbol_image_invalid">Impossibile leggere questa immagine. Controllare Base64 o inserire una variabile Tasker.</string>
+    <string name="builder_back_to_all_options">Torna alle opzioni</string>
+    <string name="builder_back_to_category">Torna alla sezione</string>
+    <string name="preview_interaction_pill">Barra compatta</string>
+    <string name="preview_interaction_line">Riga di testo</string>
+    <string name="page_previous">Precedente</string>
+    <string name="page_next">Avanti</string>
+    <string name="page_position">%1$d / %2$d</string>
+</resources>

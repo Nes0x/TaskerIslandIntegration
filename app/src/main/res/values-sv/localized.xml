@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - Visa</string>
+    <string name="profile_remove">%1$s - Ta bort</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">Spara element</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">Appuppdateringar</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">Visa innehåll från Tasker, MacroDroid eller Automate på ön.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Kopiera för Send Intent</string>
+    <string name="update_notification_title">Version %1$s tillgänglig</string>
+    <string name="update_notification_text">Se vad som har ändrats och få uppdateringen på GitHub.</string>
+    <string name="essentials_original">Original Essentials</string>
+    <string name="essentials_unknown_publisher">Oigenkännlig Essentials underskrift. Kontrollera var appen kom ifrån innan du beviljar åtkomst.</string>
+    <string name="essentials_not_found">Installera Essentials för att visa element på ön.</string>
+    <string name="essentials_extended_supported">Essentials styr visningstiden och svepgester.</string>
+    <string name="essentials_extended_unsupported">Essentials har inte längre stöd för det här alternativet. Välj ett annat.</string>
+    <string name="host_connected">Ansluten till Essentials.</string>
+    <string name="host_disconnected">Anslutningen till Essentials bröts.</string>
+    <string name="host_access_revoked">Åtkomst som återkallats: %1$s</string>
+    <string name="updates_heading">Installerad version %1$s</string>
+    <string name="updates_description">Kontrollera GitHub för en ny stabil version ungefär en gång om dagen.</string>
+    <string name="updates_notification_switch">Kontrollera dagligen och meddela mig</string>
+    <string name="updates_allow_notifications">Tillåta meddelanden</string>
+    <string name="updates_enable_again">Slå tillbaka checkar på för att få uppdateringsvarningar.</string>
+    <string name="updates_check_failed">Kunde inte söka efter uppdateringar. Försök igen senare.</string>
+    <string name="updates_current">Du är uppdaterad.</string>
+    <string name="updates_checking">Att kolla…</string>
+    <string name="updates_check">Sök efter uppdateringar</string>
+    <string name="updates_settings_unavailable">Kunde inte öppna meddelandeinställningar.</string>
+    <string name="updates_no_browser">Kunde inte öppna utgivningssidan.</string>
+    <string name="updates_download">Visa version %1$s om GitHub</string>
+    <string name="plugin_event_support">Det valda Island-evenemanget startar din uppgift. Tillgängliga evenemang beror på Essentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials skickar inte längre detta evenemang.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">Ö</string>
+    <string name="main_essentials_connected">Ansluten till Essentials</string>
+    <string name="main_connect_essentials">Anslut till Essentials</string>
+    <string name="main_saved_items_empty">Skicka ett element från redaktören eller Tasker för att se det här.</string>
+    <string name="main_remove">Ta bort</string>
+    <string name="main_remove_all_items">Ta bort alla element</string>
+    <string name="main_appearance">Utseende</string>
+    <string name="main_appearance_summary">Tema och färger</string>
+    <string name="main_host">Anslutning till Essentials</string>
+    <string name="main_host_summary">Anslutningsstatus och behörigheter</string>
+    <string name="main_api">Tillgång och integration</string>
+    <string name="main_api_summary">Vem kan öppna appen och skicka kommandon</string>
+    <string name="main_diagnostics">Diagnostik</string>
+    <string name="main_diagnostics_summary">Skicka ett test eller granska de senaste händelserna</string>
+    <string name="main_updates">Uppdateringar</string>
+    <string name="main_updates_summary">Version och meddelanden</string>
+    <string name="main_about">Om denna app</string>
+    <string name="main_about_summary">Licenser och källa</string>
+    <string name="main_back_to_settings">Tillbaka till inställningar</string>
+    <string name="palette_custom_contrast">Appen justerar den valda färgen för att hålla textläsbar.</string>
+    <string name="appearance_palette">Färgschema</string>
+    <string name="main_app_theme">App tema</string>
+    <string name="main_api_token">API token</string>
+    <string name="main_api_token_description">Insticksprogrammet lägger till token för dig. Send Intent, klistra in den själv. Om du ändrar token, spara dina handlingar igen.</string>
+    <string name="main_generate_token">Skapa en ny token</string>
+    <string name="main_allow_unauthenticated">Tillåt kommandon utan en token</string>
+    <string name="main_unauthenticated_warning">Alla appar kommer att kunna skicka kommandon och läsa händelsedata. Andra appar kan skicka falska TAPPED händelser även med det här alternativet.</string>
+    <string name="main_allow_open_app">Låt ön öppna denna app</string>
+    <string name="main_open_app_note">När detta är avstänger skickar gesten en händelse till Tasker utan att öppna appen.</string>
+    <string name="main_manual_json_test">Test med JSON</string>
+    <string name="main_paste_configuration">Klistra in JSON</string>
+    <string name="main_configuration_error">Konfigurationsfel: %1$s</string>
+    <string name="main_event_log">Senaste händelserna</string>
+    <string name="main_no_events">Inga händelser ännu.</string>
+    <string name="main_gpl_notice">Ingen garanti. Du kan omfördela och ändra detta program under GPLv3.</string>
+    <string name="main_no_active_connection">Inte ansluten till Essentials.</string>
+    <string name="main_connected_schema">Kopplat till Essentials SDK %1$s</string>
+    <string name="main_host_supports_attachments">Ljudtillbehör finns tillgängliga.</string>
+    <string name="main_host_no_attachments">Ljudbilagor är inte tillgängliga i denna version av Essentials.</string>
+    <string name="main_revoke_access">Återkalla åtkomst</string>
+    <string name="main_revoke_title">Koppla från Essentials?</string>
+    <string name="main_revoke_body">Detta tar bort tilläggets element från ön. För att få dem tillbaka, aktivera tillägget i Essentials och tillåta åtkomst igen.</string>
+    <string name="warn_track_title_limit">Essentials kontrollerar de första 120 tecknen i titeln.</string>
+    <string name="warn_cell_text_limit">Varje kompakt barfält passar upp till 32 tecken.</string>
+    <string name="warn_switch_title_limit">Switch-namn kan visa upp till 48 tecken.</string>
+    <string name="preview_approximate">Ungefärlig förhandsvisning</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d sparat element</item>
+        <item quantity="other">%1$d sparade element</item>
+    </plurals>
+    <string name="invalid_tasker_token">Öppna denna åtgärd igen i din automationsapp och spara den igen.</string>
+    <string name="invalid_configuration">Kontrollera åtgärdsinställningarna och spara igen.</string>
+    <string name="send_invalid_json">Kommandot avvisade. Kontrollera formatet JSON.</string>
+    <string name="send_rejected">Kommando avvisas: %1$s</string>
+    <string name="query_fork">Pensionerad fråga</string>
+    <string name="plugin_forkstate">Pensionerad stat</string>
+    <string name="variable_kind_description">Öelement typ: item, brief, attach or option</string>
+    <string name="variable_key_description">Element-ID</string>
+    <string name="variable_gesture_description">Åtgärd eller gest som utlöste händelsen</string>
+    <string name="variable_id_description">Knapp eller byta ID</string>
+    <string name="variable_value_description">Knappvärde, inskickad text, sidnummer eller switch state</string>
+    <string name="variable_data_description">Extra data från elementet</string>
+    <string name="variable_installed_description">Huruvida Essentials är installerat</string>
+    <string name="variable_connected_description">Huruvida appen är ansluten till Essentials</string>
+    <string name="variable_version_description">Version av Essentials</string>
+    <string name="variable_fork_description">Denna pensionerade fråga returneras alltid false.</string>
+    <string name="variable_active_description">Huruvida elementet sparas och inte har gått ut</string>
+    <string name="variable_items_description">ID av sparade element som inte har löpt ut</string>
+    <string name="inline_provider_card_preview_sdk">Anpassad kort förhandsvisning</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Visa gester och evenemang</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">När omkopplaren tas bort</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Kopiera för Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Kopierat. Klistra in den i Extrafältet i Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON kopierat.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Exportera och testa utelämna pensionerad timer och svepa tillbaka samtal. Andra inställningar finns kvar i utkastet.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">Förhandsvisning (ungefärlighet)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">Byta typ?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">Osparade förändringar kommer att gå förlorade.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">Förändring</string>
+    <string name="inline_cancel_369629f8" formatted="false">Avbryt</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">Ogiltigt JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">Rensa formen?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Du kommer att förlora de värden du har angett.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">Klart</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Pensionerade alternativ</string>
+    <string name="inline_view_preview_29c42fe5">När det utökas</string>
+    <string name="inline_warnings_1_s_ccf2942d">Varningar (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker levererar dessa värden</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Denna åtgärd stänger sidan så fort den öppnas.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">Ingen effekt</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">Begäran om åtgärdsorder</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Lägg till 1 till 23 giltiga element.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Lämna ID-ämnet för att använda \"default\".</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Utan ett ID ersätter det nya elementet det med ID \"default\".</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Gå vidare från 0 till 100.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Ange en varaktighet från 0 till 86400 sekunder.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Aktivera den utökade vyn för att ställa in en timer.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">Ange höjden mellan %1$s och %2$s dp.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">Ställ in sidhöjden mellan 80 och 640 dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">Använd en eller två celler med olika ID. Annars använder den kompakta stången sin standardlayout.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">Sidan stängs innan du kan använda knapparna. Välj Visa sida för att hålla den öppen.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">Aktivera den utökade vyn för att öppna panelen.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">Endast de inställningar du angav kommer att ändras.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: ogiltig färg ”%2$s”.</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Lägg till 1 till 8 sidor med innehåll.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Minska bildstorleken. Budskapsgränsen är ca 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Svepning stänger vyn men håller elementet räddat.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Öppna appen är avstängd i Inställningar. Gesten kommer att meddela Tasker istället.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">Filen för stor</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">Kopierade data inkluderar inte din token. Välj Importera för att tillämpa ändrade ändringar.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">Pasta</string>
+    <string name="inline_copy_9aafa61c" formatted="false">Kopiera</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">Öppna filen</string>
+    <string name="inline_save_file_14bfef85" formatted="false">Spara fil</string>
+    <string name="inline_import_580ed47d" formatted="false">Importera</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Projekt sparas på den här enheten utan token. Att spara ett projekt skickar ingenting till ön.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">Namn på projekt</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">Spara som ny</string>
+    <string name="inline_update_42940a34" formatted="false">Uppdatering</string>
+    <string name="inline_search_a52581e4" formatted="false">Sök</string>
+    <string name="inline_all_b05db1a9" formatted="false">Allt</string>
+    <string name="inline_rename_3b70a9be" formatted="false">Bytte namn på</string>
+    <string name="inline_duplicate_ae837577" formatted="false">Duplicate (olika betydelser)</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">Bekräfta radering</string>
+    <string name="inline_delete_df25eeee" formatted="false">Ta bort</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">Sparade ö element</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">Anpassad åtgärd:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">Ignorera</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">Dölj åtgärdsalternativ</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Alla handlingar och ordning</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Ge 1 till 23 element i poster.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">En grupp sparar bara element. Skicka kommandon, till exempel att öppna en panel, separat.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">Okänd handling: %1$s</string>
+    <string name="manage_token">Visa eller ändra token</string>
+    <string name="token_value">Token (olika betydelser)</string>
+    <string name="save_token">Spara token</string>
+    <string name="change_token">Ändra token?</string>
+    <string name="token_warning">Sparade Tasker åtgärder och profiler kommer att sluta fungera tills du sparar dem igen. Uppdatera token i Send Intent också.</string>
+    <string name="licenses">Licenser</string>
+    <string name="signature_detail">Registrering av certifikat fingeravtryck\n%1$s</string>
+    <string name="portable_explanation">Dessa pensionerade alternativ är inte tillgängliga i nya Essentials konfigurationer.</string>
+    <string name="no_matches">Inga matchande element</string>
+    <string name="unsupported_target">Välj en annan typ. Detta kommando kan inte användas med %1$s.</string>
+    <string name="variable_delivery_description">Kod för kommandostatus</string>
+    <string name="variable_feedback_description">Kommandoresultat och hoppa över förändringar</string>
+    <string name="delivery_sent">Skickas till Essentials. Kolla ön för resultatet.</string>
+    <string name="delivery_offline">Jag har inte skickat. Anslut till Essentials först.</string>
+    <string name="delivery_pending">Väntar på att skicka.</string>
+    <string name="delivery_cancelled">Jag har inte skickat. Anslutningen eller elementet har ändrats. Försök igen.</string>
+    <string name="delivery_failed">Kunde inte bekräfta leveransen. Kontrollera anslutningen till Essentials.</string>
+    <string name="delivery_blocked">Låt appen öppnas i integrationsinställningar.</string>
+    <string name="delivery_wrong_type">Detta kommando fungerar bara med kompakta staplar.</string>
+    <string name="delivery_brief_inactive">Öppna detta översiktskort och försök igen.</string>
+    <string name="delivery_missing">Kompakt bar hittades inte. Kontrollera ID eller spara den kompakta stången först.</string>
+    <string name="delivery_no_line">För att visa linjen aktiverar du \"Tillåt linje\" i alternativ.</string>
+    <string name="delivery_no_view">Aktivera den utökade vyn och lägg till innehåll i den kompakta ribban.</string>
+    <string name="delivery_saved">Sparas i appen.</string>
+    <string name="delivery_no_match">Inget matchande element att ta bort.</string>
+    <string name="delivery_removed">Borttagen från appen · %1$d.</string>
+    <string name="delivery_resync">Listan uppdateras när du återansluter.</string>
+    <string name="delivery_follow_up">Nästa begäran</string>
+    <string name="delivery_no_audio">Ljudpanelen har hoppat över. Kontrollera om Essentials stöder ljudtillbehör.</string>
+    <string name="delivery_no_extensions">Pensionerad timer eller svepåtgärder hoppades över. Andra inställningar har hållits.</string>
+    <string name="connection_approval">I Essentials, öppna Island → Island apps, slå på Tasker Island Integration och tillåta åtkomst.</string>
+    <string name="connection_verify">Kunde inte verifiera åtkomst. Kontrollera var Essentials kommer ifrån. Om du litar på det, tillåta åtkomst igen under Island-appar.</string>
+    <string name="connection_disconnected">Tillgång beviljas. För att återansluta, kontrollera att ön och detta tillägg är på i Essentials.</string>
+    <string name="essentials_github">Essentials om GitHub</string>
+    <string name="settings_brief">Översikt inställningar</string>
+    <string name="settings_attach">Inställningar för fästning</string>
+    <string name="settings_island">Inställningar för ö</string>
+    <string name="settings_failed">Kunde inte öppna inställningar. Öppet Essentials och välj Island.</string>
+    <string name="help_brief">I Essentials, öppna Island → Översikt → Avsnitt och kontrollera att tillägget är aktiverat.</string>
+    <string name="help_option">Öppna tillägget i Island-appar för att hitta omkopplaren.</string>
+    <string name="help_attach">Utöka spelaren och låt ljuda tillbehör i öinställningarna.</string>
+    <string name="help_track">Spela det valda spåret och expandera spelaren.</string>
+    <string name="help_pill">I Island-appar, se till att detta tillägg är synligt.</string>
+    <string name="help_missing">Kan du inte se elementet?</string>
+    <string name="help_hidden">Slå på \"Visa kompaktstång\" i redigeraren och skicka den igen.</string>
+    <string name="help_page">Aktivera kortsidan i Alternativ för att använda knappar.</string>
+    <string name="help_unsupported">Ljudtillbehör är inte tillgängliga. Sök efter en Essentials uppdatering.</string>
+    <string name="help_view">Om panelen är tom kontrollerar du om Essentials tillåter anpassade vyer för detta tillägg.</string>
+    <string name="impact_batch">Räddar gruppen. Element med samma typ och ID kommer att uppdateras.</string>
+    <string name="impact_new">Du kommer att lägga till ett element.</string>
+    <string name="impact_merge">Endast de fält du fyller i kommer att ändras.</string>
+    <string name="impact_replace">Du ersätter det sparade elementet med detta ID.</string>
+    <string name="impact_lost">För att göra plats kommer appen att ta bort</string>
+    <string name="impact_expand">Efter att ha skickat, kommer appen att begära expansion.</string>
+    <string name="impact_peek">Efter att ha skickat, kommer appen att begära linjen.</string>
+    <string name="impact_expiry">Elementet kommer att försvinna efter %1$s s.</string>
+    <string name="impact_remove">Element att ta bort från appen och Essentials: %1$d. Projekt och Tasker profiler kommer att behållas.</string>
+    <string name="impact_resend">Skickar den aktuella listan till Essentials.</string>
+    <string name="impact_open">Be Essentials att öppna Tasker Island Integration.</string>
+    <string name="impact_line">Ber att visa linjen. Vänta 10 sekunder mellan förfrågningarna.</string>
+    <string name="impact_view">Ber att utöka utsikten. Vänta 30 sekunder mellan förfrågningarna.</string>
+    <string name="review_check">Kontrollera konfigurationen</string>
+    <string name="review_invalid">Jag har inte skickat. Kontrollera typ-, ID- och fältvärdena.</string>
+    <string name="review_details">Detaljer</string>
+    <string name="review_offline_remove">Element kommer att tas bort från appen. Essentials får den uppdaterade listan när den återansluts.</string>
+    <string name="review_offline">Sparade element kommer att nå Essentials när det återansluts. Engångskommandon som Expand kommer inte att köras igen.</string>
+    <string name="help_no_effect">Har inget hänt?</string>
+    <string name="help_open">Kontrollera behörigheten att öppna appar från Island i Essentials.</string>
+    <string name="help_expand">Vänta 30 sekunder och kontrollera anpassad åtkomst i Essentials.</string>
+    <string name="help_peek">Låt detta tillägg visa en linje och slå på \"Linje peek\" i Essentials. Stäng alla öppna Island panel och vänta 10 sekunder innan du försöker på nytt.</string>
+    <string name="review_save">Spara i app</string>
+    <string name="review_send">Skicka kommando</string>
+    <string name="warn_panel_only">Den kompakta baren och linjen är avstängda. Använd ett kommando för att öppna den utökade vyn om den är tillgänglig.</string>
+    <string name="warn_hidden">Slå på \"Visa kompakt bar\" för att se den vid kameran.</string>
+    <string name="after_send_choose_one">Efter att ha skickat kan du visa linjen eller öppna den utökade vyn, inte båda.</string>
+    <string name="warn_swipe">Evenemanget är inte längre tillgängligt.</string>
+    <string name="warn_long_press">En lång pressåtgärd som fastställs i Essentials prioriteras.</string>
+    <string name="warn_tone">Essentials ställer in den kompakta stångens textfärg.</string>
+    <string name="warn_brief_card_tap_replaces_page">På versioner som stöds av Essentials kör kortet sin tryckåtgärd istället för att öppna sidan.</string>
+    <string name="warn_brief_card_tap_unsupported">Den här versionen av Essentials stöder inte anpassade kranåtgärder på översiktskort.</string>
+    <string name="warn_emoji">Ta bort bilden för att visa emoji.</string>
+    <string name="review_test">Kontrollera innan du lägger till</string>
+    <string name="review_json">Kunde inte läsa konfigurationen. Kontrollera formatet JSON.</string>
+    <string name="warn_priority">Rensa prioriteringen att använda den ordinarie prioriteringen.</string>
+    <string name="builder_shape_empty_preview">Kort titel</string>
+    <string name="brief_shape_unsupported">Din version av Essentials visar endast breda kort och använder sin egen layout.</string>
+    <string name="review_audio_unavailable">För att prova denna bilagor, anslut till en version av Essentials som stöder ljudtillbehör.</string>
+    <string name="export_preview_tasker_values">Tasker fyller i variabler när uppgiften körs. Ställ in dina egna variabler före tillägget.</string>
+    <string name="brief_shape_pair_hint">För att blanda fyrkantiga och breda kort, ge varje kort ett annat ID och välj dess form här. En formuppsättning för detta tillägg i Essentials åsidosätter individuella val.</string>
+    <string name="review_sample_value">Ett exempel</string>
+    <string name="review_sample_warning">Denna förhandsgranskning använder exempeldata. För att se de verkliga värdena, kör uppgiften i Tasker.</string>
+    <string name="review_send_literal">Skicka i alla fall</string>
+    <string name="review_save_literal">Spara i alla fall</string>
+    <string name="review_send_literal_warning">Testet använder de variabla namnen som skriftliga, inte av provvärden.</string>
+    <string name="review_literal_unavailable">Tasker måste fylla i andra fält än text innan detta test kan köras. Kör uppgiften i Tasker.</string>
+    <string name="review_command_not_run">Tasker fyller i variabler när uppgiften körs. Detta kommando kommer inte att köras i förhandsvisningen.</string>
+    <string name="review_sent_short">Skickas till Essentials</string>
+    <string name="review_saved_offline">Sparas i appen. Jag har inte skickat.</string>
+    <string name="review_audio_skipped">Essentials kunde inte använda denna biladel</string>
+    <string name="review_extensions_short">Pensionerade alternativ utelämnas vid export för Essentials.</string>
+    <string name="review_follow_up_short">Förhandsgranskning eller öppning: %1$s</string>
+    <string name="profile_offer_title">Spara en Tasker profil också?</string>
+    <string name="profile_offer_description">Mallen är klar. Profilen innehåller en uppgift och berättar Tasker när du ska köra den.</string>
+    <string name="profile_offer_save">Spara profilfil</string>
+    <string name="profile_offer_skip">Inte nu</string>
+    <string name="profile_intro">Välj en profil, spara filen och importera den Tasker.</string>
+    <string name="profile_battery">Levande batteri nivå</string>
+    <string name="profile_battery_desc">Uppdaterar den kompakta stången när batterinivån ändras.</string>
+    <string name="profile_charging_desc">Visas när du kopplar in. Försvinner när du kopplar ur.</string>
+    <string name="profile_help">Hur importerar jag en profil?</string>
+    <string name="profile_import_step">Håll fliken Profiler i Tasker och välj Import. Importera inte från projektfältet.</string>
+    <string name="profile_setup_step">Om du sparat utan en token, öppna varje Island Action i Tasker. Välj Export → Spara i Tasker, aktivera sedan profilen.</string>
+    <string name="profile_open_tasker">Öppet Tasker</string>
+    <string name="profile_private_warning">Den privata filen innehåller din åtkomsttoken. Dela det inte. Ta bort den efter att ha importerat profilen.</string>
+    <string name="profile_save_private">Endast för mig</string>
+    <string name="profile_save_shareable">Spara utan token</string>
+    <string name="profile_private_saved">Privat fil sparad. Håll i Tasker, håll Profiler och välj Import. Ta bort filen efter import.</string>
+    <string name="profile_private_local_only">Välj en mapp på den här enheten för en fil med din token.</string>
+    <string name="profile_saved">Filen sparad. Håll i Tasker, håll Profiler och välj Import.</string>
+    <string name="profile_save_failed">Kunde inte spara profilfilen.</string>
+    <string name="image_size_title">Bild för stor</string>
+    <string name="image_size_confirm">Denna bild är för stor för Tasker. Spara resten utan det, eller gå tillbaka och använd en mindre bild.</string>
+    <string name="image_size_save_without">Spara utan bild</string>
+    <string name="image_size_omitted">Bilden hoppade över eftersom den var för stor.</string>
+    <string name="tasker_size_title">Konfiguration för stor</string>
+    <string name="tasker_size_reduce">Det finns för mycket data att skicka till Tasker. Använd mindre eller färre bilder och försök igen.</string>
+    <string name="line_preview_label">Förhandsvisning av linje</string>
+    <string name="pill_text_colors_from_essentials">Essentials styr den kompakta stapel textfärgen.</string>
+    <string name="pill_icon_chip_hint">För ikoner med öns accent sätter chip-läget accenten på bakgrunden och drar ikonen svart. Stäng av \"Visa som ett chip\" för detta tillägg att använda accenten på ikonen.</string>
+    <string name="tone_follows_essentials">Detta följer den nuvarande färgen på ön. Det kan förändras med musiken.</string>
+    <string name="export_save_does_not_run">Att spara här konfigurerar åtgärden. Kör uppgiften i Tasker för att skicka elementet.</string>
+    <string name="export_copy_does_not_send">Kopiering skickar inget. För att prova det nu, välj Test.</string>
+    <string name="builder_line_tap_note">Att trycka på linjen öppnas den utökade vyn om den är aktiverad. Den kör inte den kompakta barens tryck.</string>
+    <string name="builder_document_failed">Kunde inte använda detta JSON eller filen. Öppen import JSON för att försöka igen.</string>
+    <string name="builder_document_saved">JSON fil sparad.</string>
+    <string name="builder_library_failed">Kunde inte uppdatera biblioteket. Öppna den för att försöka igen.</string>
+    <string name="builder_feedback_topic_line">Linje av text</string>
+    <string name="builder_feedback_topic_colors">Ikon färger</string>
+    <string name="builder_feedback_topic_gestures">Gester</string>
+    <string name="builder_feedback_topic_id">Element-ID</string>
+    <string name="builder_feedback_topic_tasker">Tasker variabler</string>
+    <string name="builder_feedback_topic_export">Exportera</string>
+    <string name="builder_feedback_topic_brief">Översikt kort</string>
+    <string name="builder_feedback_topic_image">Bilder från “</string>
+    <string name="builder_inline_full_preview_hint">Utöka förhandsgranskningen för att se hela bilden.</string>
+    <string name="builder_appearance_preview_note">Prova kontrollerna här. Förhandsvisningen skickar ingenting till Tasker eller Essentials.</string>
+    <string name="builder_feedback_open">Se feedback</string>
+    <string name="main_navigation_tip">Nya gester · Svep vänster var som helst på skärmen för att öppna redigeraren och gå igenom steg. Svep höger för att gå tillbaka.</string>
+    <string name="appearance_reduce_motion">Minska rörelsen</string>
+    <string name="appearance_reduce_motion_description">Visa sidor och paneler utan övergångar. Feedbacken är synlig.</string>
+    <string name="preview_interaction_note">Tryck eller håll ned den kompakta stången eller linjen för att se dess åtgärd. Inget är skickat.</string>
+    <string name="preview_interaction_tap">Prova en kran</string>
+    <string name="preview_interaction_hold">Prova en lång press</string>
+    <string name="preview_interaction_tapped">Tryck</string>
+    <string name="preview_interaction_held">Tryck och håll</string>
+    <string name="preview_interaction_host_default">Essentials beslutar</string>
+    <string name="preview_interaction_variable">Tasker ställer in åtgärden när den körs</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Kapsel</string>
+    <string name="preview_interaction_short_note">Tryck eller håll. Inget är skickat.</string>
+    <string name="preview_controls_note">Prova kontrollerna här. Inget är skickat.</string>
+    <string name="preview_option_on">Slå på</string>
+    <string name="preview_option_off">Stäng av</string>
+    <string name="preview_brief_tapped">Tryck på ett översiktskort</string>
+    <string name="preview_panel_tapped">Panelen knackade</string>
+    <string name="preview_attachment_hide">Dölj ljudpanelen</string>
+    <string name="preview_attachment_show">Visa ljudpanelen</string>
+    <string name="preview_attachment_hidden">Ljudpanelen gömd i förhandsgranskning</string>
+    <string name="preview_attachment_shown">Ljudpanelen visas i förhandsgranskning</string>
+    <string name="preview_line_opens_view">Öppnar den utökade vyn</string>
+    <string name="preview_line_no_view">Ingen utökad utsikt att öppna</string>
+    <string name="preview_brief_opened">Översikt sidan som öppnats</string>
+    <string name="unknown_tasker_variable">Okänd Tasker variabel: %1$s</string>
+    <string name="invalid_tasker_query">Välj vad du ska checka in Tasker.</string>
+    <string name="app_language">Appspråk</string>
+    <string name="language_no_results">Inga matchande språk</string>
+    <string name="whats_new_language_body">Sök efter namn eller språkkod. Redaktören och Tasker-redaktörerna använder ditt val.</string>
+    <string name="whats_new_translation_body">Håll en rad för att översätta den eller granska saknade etiketter i Inställningar. Du kan exportera dina ändringar som XML. Exportsteget fokuserar nu på din konfiguration.</string>
+    <string name="whats_new_hosts">Appar för automatisering</string>
+    <string name="whats_new_hosts_body">Använd samma plugin i Tasker, MacroDroid eller Automate. Välj en resa till Island, händelse eller villkor.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">Version %1$s</string>
+    <string name="whats_new_preview">Kompakt stapel och linje i korthet</string>
+    <string name="whats_new_preview_body">Den fästa förhandsgranskningen visar den bredare kompakta stången och linjen tillsammans när båda passar. Tryck eller svep ner för att expandera. Slå på Capsule för att se den färgade looken.</string>
+    <string name="whats_new_test">Förhandsgranska eller testa på ön</string>
+    <string name="whats_new_test_body">Prova översiktskort, strömbrytare, knappar och sidor i förhandsvisningen utan att skicka något. Välj Test för ett riktigt test i Essentials.</string>
+    <string name="whats_new_feedback">Feedback på ett ställe</string>
+    <string name="whats_new_feedback_body">Feedback visar varningar, skäl till att ett element kan döljas och det senaste testresultatet.</string>
+    <string name="whats_new_navigation">Tydligare alternativ och navigering</string>
+    <string name="whats_new_navigation_body">Svep för att ändra steg eller skärmar. Om du vill minska animering öppnar du Inställningarna → Utseende → Minska rörelse.</string>
+    <string name="whats_new_images">Fler sätt att lägga till bilder</string>
+    <string name="whats_new_images_body">Välj en bild från dina filer, en bildlänk eller en Tasker-variabel. Länkade bilder sparas inte i nedladdningar.</string>
+    <string name="whats_new_fixes">En stadigare byggare</string>
+    <string name="whats_new_fixes_body">Scrolling stänger inte längre förhandsvisningen av misstag. Ett test visar inte längre standardkortstången två gånger.</string>
+    <string name="whats_new_done">Klar</string>
+    <string name="whats_new_original">Original Essentials</string>
+    <string name="whats_new_original_body">Tillägget använder de funktioner som stöds av originalet Essentials.</string>
+    <string name="whats_new_options">Tydligare stödda alternativ</string>
+    <string name="whats_new_options_body">Nya konfigurationer utelämnar pensionerade timers, svepåtgärder och appvarianter. Kompakta stänger, översiktskort, bilagor och växlar finns fortfarande tillgängliga.</string>
+    <string name="whats_new_profiles">Befintliga profiler</string>
+    <string name="whats_new_profiles_body">Befintliga profiler är fortfarande öppna. Skicka och exportera håller inställningar som stöds och hoppar över pensionerade alternativ.</string>
+    <string name="whats_new_compact">Inga luckor i den kompakta baren</string>
+    <string name="whats_new_compact_body">Texten tar plats för en saknad ikon. En tom kompakt bar lägger inte längre till en prick på ön.</string>
+    <string name="whats_new_fields">Tydligare former</string>
+    <string name="whats_new_fields_body">Meddelanden pekar på fälten för att fixa. Actionnamn matchar i redigeraren och Tasker.</string>
+    <string name="whats_new_expiry">Sparade kort och Tasker variabler</string>
+    <string name="whats_new_expiry_body">Utgången kontrolleras igen efter en omstart. Nya åtgärder upphör om en målvariabel är tom. Du kan fortfarande rensa displaytext med ett tomt värde.</string>
+</resources>

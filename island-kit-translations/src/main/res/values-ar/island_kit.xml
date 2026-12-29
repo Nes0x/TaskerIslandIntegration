@@ -1,0 +1,646 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- island-cards-core / list_errors.xml -->
+    <string name="document_duplicate">يحتوي الكائن JSON على نفس الحقل مرتين. احتفظ بقيمة واحدة لكل حقل.</string>
+    <string name="document_invalid">تحقق من البنية JSON والتداخل.</string>
+    <string name="stored_list_unreadable">لا يمكن قراءة القائمة المحفوظة. لقد تركت دون تغيير.</string>
+    <string name="invalid_action_target">تحقق من الإجراء ونوع العنصر والمعرف بعد استبدال المتغير.</string>
+    <string name="list_limit">%1$s · استخدم ما يصل إلى %2$d إدخالًا.</string>
+    <string name="list_invalid_entry">%1$s · قيد التحقق %2$d.</string>
+    <string name="list_token">%1$s · قم بإزالة رمز الوصول من الإدخال %2$d.</string>
+    <string name="list_missing_label">%1$s · إضافة تسمية للمدخل %2$d.</string>
+    <string name="list_nested_command">قم بإزالة الأمر أو المجموعة المتداخلة من الإدخال %1$d.</string>
+    <string name="document_too_large">الملف كبير جدًا. استيراد عناصر أقل في وقت واحد.</string>
+    <string name="document_missing">أدخل أو الصق JSON أولاً.</string>
+
+    <!-- island-cards-core / native_presentation.xml -->
+    <string name="native_element_capsule">تظهر في كبسولة</string>
+    <string name="native_element_presentation_help">استخدم إعداد المصدر، أو قم بتشغيل هذا الخيار أو إيقاف تشغيله، أو أدخل متغيرًا (inherit, on, off, true, false, 1 or 0). يجب أن يكون إعداد الجزيرة الرئيسي قيد التشغيل.</string>
+
+    <!-- island-cards-core / strings.xml -->
+    <string name="builder_action_callback">إرسال الحدث</string>
+    <string name="builder_action_ignore">تجاهل</string>
+    <string name="builder_action_default">Essentials السلوك</string>
+    <string name="builder_action_dismiss">استبعاد</string>
+    <string name="builder_action_remove">إزالة العنصر</string>
+    <string name="builder_action_peek">عرض الخط</string>
+    <string name="builder_action_keep_alive">أبقِ اللوحة مفتوحة لفترة أطول</string>
+    <string name="builder_action_clear">إزالة الكل</string>
+    <string name="builder_action_republish">إعادة إرسال العناصر المحفوظة</string>
+    <string name="builder_action_batch">أرسل العناصر معًا</string>
+    <string name="invalid_button_action">تحقق من إجراءات الزر %1$d.</string>
+    <string name="inline_send_the_gesture_name_item_t_9d03939c" formatted="false">أرسل Tasker الحدث ونوع العنصر والمعرف والبيانات الإضافية.</string>
+    <string name="inline_collapse_the_island_for_an_i_d6cfb1d8" formatted="false">أغلق صفحة العرض أو النظرة العامة الموسعة دون إزالة العنصر.</string>
+    <string name="inline_skip_this_action_used_alone_058a1980" formatted="false">لا تقم بتشغيل الإجراء. لا يستخدم Skip، بمفرده، الإجراء الافتراضي Essentials.</string>
+    <string name="inline_use_essentials_defaults_expa_6a138d1f" formatted="false">استخدام Essentials الافتراضي. قم بتوسيع شريط مدمج مع عرض أو فتح بطاقة نظرة عامة.</string>
+    <string name="inline_expand_this_item_use_expand_0a2f0b45" formatted="false">توسيع هذا العنصر. استخدم expand:key لعنصر مختلف. من شريط مدمج ، expand:brief وحده يفتح النظرة العامة اليومية.</string>
+    <string name="inline_close_the_current_item_or_br_828f0d7e" formatted="false">أغلق صفحة العرض أو النظرة العامة الحالية. يمكن أن يظهر العنصر المحفوظ مرة أخرى.</string>
+    <string name="inline_remove_this_item_and_update_e865d2d1" formatted="false">قم بإزالة هذا العنصر وتحديثه Essentials.</string>
+    <string name="inline_show_the_current_line_essent_50486bbd" formatted="false">أظهر السطر لفترة وجيزة. انتظر 10 ثوانٍ قبل المحاولة مرة أخرى.</string>
+    <string name="inline_delay_automatic_collapse_6f664029" formatted="false">أبقِ اللوحة الحالية مفتوحة لفترة أطول قليلاً.</string>
+    <string name="inline_remove_all_saved_items_cards_88e2a0cf" formatted="false">قم بإزالة جميع العناصر والبطاقات والمرفقات والخيارات المحفوظة.</string>
+    <string name="inline_open_tasker_island_integrati_345243e6" formatted="false">افتح Tasker Island Integration إذا سمح بذلك. بخلاف ذلك، أرسل حدثًا إلى Tasker.</string>
+    <string name="inline_pill_4b10a36b" formatted="false">الشريط المصغّر</string>
+    <string name="inline_brief_card_ad60bbee" formatted="false">بطاقة الملخص</string>
+    <string name="inline_audio_attachment_49344fe4" formatted="false">مرفق الصوت</string>
+    <string name="inline_switch_b512e941" formatted="false">مفتاح تبديل</string>
+    <string name="inline_command_58bbd39f" formatted="false">القيادة</string>
+    <string name="inline_action_e2921b20" formatted="false">العمل</string>
+    <string name="inline_choose_what_to_do_with_islan_fecaac00" formatted="false">اختر ما يجب فعله بعناصر الجزيرة ، مثل توسيع شريط مدمج أو إزالة بطاقة.</string>
+    <string name="inline_item_type_e03a0a34" formatted="false">نوع العنصر</string>
+    <string name="inline_choose_the_type_of_item_to_c_a379e1b8" formatted="false">اختر نوع العنصر الذي تريد التحكم فيه. لإزالة الكل، اتركه فارغًا ليشمل كل نوع.</string>
+    <string name="inline_identifier_94d2ff5f" formatted="false">معرف العنصر</string>
+    <string name="inline_enter_the_identifier_of_the_e9be7e54" formatted="false">أدخل معرف العنصر الذي تريد التحكم فيه.</string>
+    <string name="inline_items_to_send_8aa196fd" formatted="false">عناصر لإرسالها</string>
+    <string name="inline_add_1_23_items_to_save_and_p_e0c18166" formatted="false">أضف من 1 إلى 23 عنصرًا لحفظها وإرسالها معًا.</string>
+    <string name="inline_line_duration_ms_ab1c9a18" formatted="false">مدة السطر (ms)</string>
+    <string name="inline_1000_8000_ms_1_8_seconds_ent_2b831722" formatted="false">أدخل من 1000 إلى 8000 ms (من 1 إلى 8 ثوانٍ). اتركه فارغًا لمدة 5 ثوانٍ أو أدخل 0 لاستخدام الإعداد Essentials.</string>
+    <string name="inline_access_token_8c39b13c" formatted="false">رمز الوصول</string>
+    <string name="inline_required_for_api_intents_unl_48225a87" formatted="false">Send Intent يحتاج إلى رمز مميز ما لم تسمح بالأوامر بدون رمز مميز.</string>
+    <string name="inline_general_4847f71b" formatted="false">عام</string>
+    <string name="inline_give_the_item_an_id_such_as_c006808f" formatted="false">قم بإعطاء العنصر معرفًا مثل البطارية. أعد استخدام هذا المعرف لتحديثه.</string>
+    <string name="inline_extra_data_for_tasker_123b51b4" formatted="false">بيانات إضافية لـ Tasker</string>
+    <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">Tasker يستقبل هذا النص في %ti_data مع الحدث.</string>
+    <string name="inline_updates_and_expiry_4c74f8c2" formatted="false">الإزالة التلقائية</string>
+    <string name="builder_update_item">تحديث عنصر</string>
+    <string name="builder_pill_position_priority">الموقف والنظام</string>
+    <string name="builder_brief_page">نظرة عامة صفحة البطاقة</string>
+    <string name="builder_view_pages">عرض الصفحات</string>
+    <string name="builder_view_input">إدخال النص</string>
+    <string name="builder_view_events">عرض الأحداث</string>
+    <string name="inline_remove_after_s_529b2163" formatted="false">إزالة بعد (ق)</string>
+    <string name="inline_remove_the_saved_item_after_d016516d" formatted="false">أدخل 0 لإيقاف الإزالة التلقائية. حقل فارغ يحافظ على المؤقت عند التحديثات الجزئية ويمسحه عند الاستبدال.</string>
+    <string name="inline_update_supplied_fields_only_a1da7613" formatted="false">قم بتحديث الحقول التي تملأها فقط</string>
+    <string name="inline_enable_to_change_only_the_su_bf9e0dce" formatted="false">احتفظ بالحقول التي لا تغيرها. قم بإيقاف تشغيل هذا لاستبدال العنصر بأكمله.</string>
+    <string name="inline_emoji_displayed_on_the_pill_0d54ba4f" formatted="false">اختر رمزًا للشريط المضغوط. نقطة تمثل شريط مدمج فارغ فقط في المعاينة.</string>
+    <string name="inline_custom_icon_base64_9c5da66f" formatted="false">رمز مخصص</string>
+    <string name="inline_paste_a_base64_encoded_png_t_82e09814" formatted="false">لصق Base64 المشفرة PNG لتحل محل الرمز التعبيري الشريطي المضغوط.</string>
+    <string name="inline_pill_text_90f6dd87" formatted="false">نص شريط مدمج</string>
+    <string name="inline_short_information_next_to_th_e7c1793d" formatted="false">النص بواسطة الكاميرا، مثل 85% أو متغير Tasker %BATT. أيقونة تأخذ واحدة من اثنين من البقع في شريط مدمج.</string>
+    <string name="inline_second_text_d894398a" formatted="false">النص الثاني</string>
+    <string name="inline_additional_pill_text_up_to_3_a2f9b007" formatted="false">نص شريط مدمج إضافي. متاح عندما لا يملأ الرمز والنص الأول بالفعل كلتا الخليتين.</string>
+    <string name="inline_default_icon_tint_ae20abe1" formatted="false">لون الرمز الافتراضي للخط والتخطيط المخصص</string>
+    <string name="inline_set_the_default_icon_tint_ov_0569cecf" formatted="false">تستخدم لأيقونات الخط والتخطيط المخصصة دون اللون الخاص بها. يحتوي رمز الشريط المضغوط على إعداد منفصل.</string>
+    <string name="inline_first_text_tint_3709e10c" formatted="false">لون النص الأول</string>
+    <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">تستخدم بعض إصدارات Essentials دائمًا لون نص السمة.</string>
+    <string name="inline_second_text_tint_a463a002" formatted="false">لون النص الثاني</string>
+    <string name="inline_pill_icon_tint_30bdc967" formatted="false">لون رمز شريط مدمج</string>
+    <string name="inline_set_the_pill_icon_tint_indep_ecbb8961" formatted="false">تستخدم أيقونات المواد لهجة الجزيرة بشكل افتراضي. تحتفظ الرموز التعبيرية والصور الملصقة بألوانها الأصلية.</string>
+    <string name="inline_first_text_only_when_alone_1b92ca7b" formatted="false">النص الأول فقط عندما تكون بمفردك</string>
+    <string name="inline_show_the_first_text_only_whe_27c2d82b" formatted="false">إظهار النص الأول فقط عندما يتم عرض هذا العنصر بمفرده على الجزيرة.</string>
+    <string name="inline_second_text_only_when_alone_7e7a4923" formatted="false">النص الثاني فقط عندما تكون بمفردك</string>
+    <string name="inline_show_the_second_text_only_wh_c2d8656b" formatted="false">إظهار النص الثاني فقط عندما يتم عرض هذا العنصر بمفرده على الجزيرة.</string>
+    <string name="inline_icon_only_when_alone_e2c02312" formatted="false">أيقونة فقط عندما تكون بمفردك</string>
+    <string name="inline_show_the_icon_only_when_this_20c56881" formatted="false">إظهار الرمز فقط عندما يتم عرض هذا العنصر بمفرده على الجزيرة.</string>
+    <string name="inline_show_pill_809940d5" formatted="false">إظهار شريط مدمج</string>
+    <string name="inline_turn_off_to_keep_this_item_o_5e45c902" formatted="false">إخفاء شريط مدمج بواسطة الكاميرا. لا يزال بإمكانك أن تطلب Essentials إظهار خطها أو فتح لوحتها.</string>
+    <string name="inline_placement_33536f11" formatted="false">التنسيب</string>
+    <string name="inline_pinned_positioned_closer_to_e3302980" formatted="false">تبقى القضبان المدمجة المثبتة بالقرب من الكاميرا. تستخدم القضبان المدمجة الديناميكية المساحة المتاحة.</string>
+    <string name="inline_priority_b6bcf758" formatted="false">الأولوية</string>
+    <string name="inline_determines_which_items_take_85049037" formatted="false">أدخل 11 إلى 100 (الافتراضي 30). تأتي الأرقام الأقل أولاً ما لم تقم بتعيين طلب في Essentials.</string>
+    <string name="inline_override_priority_87440d88" formatted="false">تجاوز الأولوية</string>
+    <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">أدخل الأولوية من 11 إلى 100 لتجاوز طلبك في Essentials. الأرقام الأقل تأتي أولاً.</string>
+    <string name="inline_allow_swipe_dismissal_777a228b" formatted="false">إغلاق عن طريق الضرب</string>
+    <string name="inline_allow_swiping_away_the_expan_b3eab170" formatted="false">اسحب لإغلاق اللوحة. ويظل العنصر محفوظًا ما لم تقم أيضًا بتعيين إجراء إزالة العنصر.</string>
+    <string name="inline_custom_pill_layout_417b4a21" formatted="false">تخطيط شريط مدمج مخصص</string>
+    <string name="inline_custom_pill_cells_fb2ed2ab" formatted="false">محتويات شريط مدمج</string>
+    <string name="inline_create_one_or_two_cells_each_1c541ee6" formatted="false">إضافة حقل واحد أو اثنين مع النص، رمز، أو كليهما. هذا يحل محل النص الشريطي المدمج العادي والأيقونة.</string>
+    <string name="inline_line_and_actions_after_sendi_9e9c5b1f" formatted="false">إعدادات الخط</string>
+    <string name="inline_show_line_475147c5" formatted="false">السماح بالخط</string>
+    <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">الخط عبارة عن معاينة مختصرة وأوسع بجوار الكاميرا. السماح بذلك لا يفتحه تلقائيًا.</string>
+    <string name="inline_line_icon_tint_f7744260" formatted="false">لون أيقونة الخط</string>
+    <string name="inline_change_the_icon_tint_in_the_fa6812a9" formatted="false">قم بتغيير لون الأيقونة في الشريط الأوسع. بدون تجاوز، يتم استخدام صبغة الأيقونة الافتراضية.</string>
+    <string name="inline_line_emoji_abc35213">رمز الخط</string>
+    <string name="inline_separate_emoji_on_the_line_l_a67b1df6" formatted="false">اترك فارغًا لاستخدام رمز الشريط المضغوط.</string>
+    <string name="inline_base64_line_icon_186da059" formatted="false">رمز الخط المخصص</string>
+    <string name="inline_a_custom_base64_png_replaces_18e0b20c" formatted="false">A Custom Base64 PNG يحل محل الرمز التعبيري للخط. بدون ذلك ، يتم استخدام رمز الرمز التعبيري للخط أو شريط مدمج.</string>
+    <string name="inline_line_start_34fe97da" formatted="false">النص على اليسار</string>
+    <string name="inline_text_on_the_left_of_the_line_11b98c47" formatted="false">النص على يسار السطر. اتركي الفراغ لاستخدام نص الشريط المضغوط.</string>
+    <string name="inline_line_end_1df16211" formatted="false">النص على اليمين</string>
+    <string name="inline_extra_information_on_the_rig_77f09187" formatted="false">معلومات إضافية على يمين السطر.</string>
+    <string name="inline_peek_after_sending_e2133952" formatted="false">إظهار الخط بعد الإرسال</string>
+    <string name="inline_request_a_brief_line_display_b5f31c09" formatted="false">اطلب Essentials إظهار الخط بعد الإرسال. انتظر 10 ثواني بين الطلبات. التوسع يأخذ الأولوية.</string>
+    <string name="inline_expand_after_sending_d5e1ef95" formatted="false">قم بالتوسيع بعد الإرسال</string>
+    <string name="inline_request_the_expanded_view_im_502fbc82" formatted="false">اطلب Essentials فتح اللوحة بعد الإرسال. قم بتشغيل العرض الموسع أولاً، وانتظر 30 ثانية بين المحاولات.</string>
+    <string name="inline_card_title_a29b34d2" formatted="false">عنوان البطاقة</string>
+    <string name="inline_up_to_32_characters_in_the_c_e6ff7677" formatted="false">العنوان يظهر في صف البطاقة.</string>
+    <string name="inline_subtitle_34dc44cc" formatted="false">الترجمة</string>
+    <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">نص إضافي على البطاقة. موقعها يعتمد على شكل البطاقة.</string>
+    <string name="inline_card_shape_sdk">شكل البطاقة</string>
+    <string name="inline_card_shape_help_sdk">امنح كل بطاقة معرفًا فريدًا. الشكل المحدد في Essentials → الجزيرة → نظرة عامة → الأقسام → تحرير ينطبق على جميع البطاقات من هذه الإضافة.</string>
+    <string name="inline_draw_card_content">محتوى البطاقة المخصصة</string>
+    <string name="inline_draw_card_content_help">أضف عنوانًا أو وصفًا أو صورة أو شريط تقدم حتى بدون صفحة. يتطلب دعمًا لأشكال البطاقات.</string>
+    <string name="inline_card_tap_action_sdk">بدلاً من فتح صفحة البطاقة</string>
+    <string name="inline_card_tap_action_help_sdk">على إصدارات Essentials التي تدعم أشكال البطاقات ، يحل هذا محل فتح الصفحة. \"إرسال الحدث\" يخطر Tasker ويغلق نظرة عامة.</string>
+    <string name="inline_brief_row_appearance_97c7870d" formatted="false">نظرة عامة ظهور البطاقة</string>
+    <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">الرموز التعبيرية الموجودة على يسار البطاقة، مثل 📅.</string>
+    <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">قم بلصق الرمز Base64 المرمز بـ PNG لاستبدال الرمز التعبيري الموجود على يسار البطاقة.</string>
+    <string name="inline_right_side_text_f1472daa" formatted="false">نص الجانب الأيمن</string>
+    <string name="inline_right_text_up_to_16_characte_3c36940f" formatted="false">النص الموضح على يمين البطاقة.</string>
+    <string name="inline_right_side_emoji_icon_5a0b52f8">أيقونة الحق</string>
+    <string name="inline_right_icon_9b3054f4" formatted="false">أيقونة الحق.</string>
+    <string name="inline_custom_right_icon_base64_e9569114" formatted="false">أيقونة اليمين المخصصة</string>
+    <string name="inline_base64_right_icon_fcae7c82" formatted="false">Base64 الأيقونة اليمنى.</string>
+    <string name="inline_left_icon_tint_bc70d84d" formatted="false">لون الأيقونة اليسرى</string>
+    <string name="inline_change_the_tint_of_the_card_34e30201" formatted="false">قم بتغيير لون الأيقونة اليسرى للبطاقة. لا يزال النص يتبع الموضوع Essentials.</string>
+    <string name="inline_right_icon_tint_2d0540cc" formatted="false">لون الأيقونة اليمنى</string>
+    <string name="inline_right_icon_tint_text_uses_es_b2fd29b7" formatted="false">لون الأيقونة اليمنى. يستخدم النص Essentials الألوان.</string>
+    <string name="inline_fallback_title_a5040ebe" formatted="false">عنوان بديل</string>
+    <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">تُستخدم عندما يكون عنوان البطاقة فارغًا.</string>
+    <string name="inline_brief_tap_and_page_e1639034" formatted="false">فتح بطاقة نظرة عامة</string>
+    <string name="inline_enable_card_page_f5236807" formatted="false">افتح الصفحة عند النقر عليها</string>
+    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">أضف صفحة بها مساحة للأزرار والإدخال والمزيد من التفاصيل. يؤدي إيقاف تشغيل الصفحة إلى إبقاء البطاقة مرئية.</string>
+    <string name="inline_on_card_tap_20bf2d80" formatted="false">عندما تفتح صفحة البطاقة</string>
+    <string name="inline_choose_what_happens_after_th_fd3d32e2" formatted="false">اختر ما إذا كنت تريد إعلام Tasker عند فتح الصفحة. لاستخدام الأزرار أو إدخال نص، اترك الصفحة مفتوحة.</string>
+    <string name="inline_use_card_header_6f6bc2ae" formatted="false">استخدم رأس البطاقة</string>
+    <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">استخدم عنوان البطاقة أو العنوان الفرعي عندما لا تحتوي الصفحة على عنوان أو وصف.</string>
+    <string name="inline_initial_page_height_6063e6cf" formatted="false">ارتفاع صفحة البداية</string>
+    <string name="inline_80_640_dp_essentials_adjusts_5f63a9e2" formatted="false">أدخل 80 إلى 640 dp. تبدأ الصفحة بـ 240 dp بمحتوى مخصص أو 96 dp بدونه. Essentials يجوز تغيير حجمه.</string>
+    <string name="inline_attachment_below_player_aa9133c0" formatted="false">المرفق اسفل المشغل</string>
+    <string name="inline_track_title_710fdcc4" formatted="false">عنوان المسار</string>
+    <string name="inline_enter_the_track_title_this_p_d37e1ca3" formatted="false">أدخل العنوان الكامل. الحالة والمسافات في كلا الطرفين لا يهم. اتركه فارغًا لاستخدام هذه اللوحة في حالة عدم تطابق أي لوحة أخرى.</string>
+    <string name="inline_glow_period_ms_961be7f2" formatted="false">الوقت بين النبضات (ms)</string>
+    <string name="inline_glow_cycle_duration_250_2000_7bb0c50e" formatted="false">أدخل 250-2000 ms. الفواصل الزمنية الأقصر تجعل نبض التوهج أسرع.</string>
+    <string name="inline_glow_beat_offset_ms_5158d448" formatted="false">إزاحة النبض (ms)</string>
+    <string name="inline_shift_the_timing_of_the_puls_4043ddc9" formatted="false">اضبط الفاصل الزمني للنبض أولاً. لتحويل النبض، Essentials يحتاج إلى موضع التشغيل.</string>
+    <string name="inline_moving_lights_4ef8d08f" formatted="false">أضواء متحركة</string>
+    <string name="inline_turn_off_to_keep_the_glow_st_6a1b5c50" formatted="false">قم بإيقاف تشغيل بقع الضوء المتحركة. لا يزال بإمكان التوهج أن ينبض بالإيقاع.</string>
+    <string name="inline_option_16dc3084">تبديل الوضع الهادئ</string>
+    <string name="inline_switch_label_9130c3fb" formatted="false">تسمية التبديل</string>
+    <string name="inline_switch_label_up_to_48_charac_b2559b2e" formatted="false">يظهر النص بجانب المفتاح.</string>
+    <string name="inline_fallback_title_6b7d6ad9" formatted="false">اسم بديل</string>
+    <string name="inline_shown_when_the_switch_label_816bd54d" formatted="false">تظهر عندما تكون تسمية التبديل مفقودة. إذا كان كلا الحقلين فارغين، فسيتم استخدام المعرف.</string>
+    <string name="inline_initial_state_bcc18ca8" formatted="false">الحالة الأولية</string>
+    <string name="inline_choose_whether_the_switch_st_6bcf316e" formatted="false">اختر الحالة الأولية. يرسل كل تغيير حدثًا إلى Tasker.</string>
+    <string name="inline_item_view_b3582fa1" formatted="false">عرض العنصر</string>
+    <string name="inline_expanded_view_ef24362a" formatted="false">عرض موسع</string>
+    <string name="inline_enable_a_larger_panel_that_c_707d4205" formatted="false">قم بتمكين لوحة أكبر يمكن فتحها على نقرة شريطية مدمجة أو أمر. إضافة النص والصور والتقدم والأزرار.</string>
+    <string name="inline_expansion_timer_23431f0c" formatted="false">كم من الوقت تبقى اللوحة مفتوحة</string>
+    <string name="inline_expanded_duration_s_ad7ba371" formatted="false">مؤقت (مؤقتات) العرض الموسع</string>
+    <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">أدخل من 1 إلى 86400 ثانية، واتركه فارغًا للمؤقت Essentials أو أدخل 0 لإيقاف تشغيله. يتم إغلاق اللوحة عند انتهاء الوقت ما لم تقم بتعيين إجراء آخر.</string>
+    <string name="inline_on_timeout_3ffa7150" formatted="false">عندما ينتهي الموقت</string>
+    <string name="inline_choose_what_happens_when_the_e363762b" formatted="false">اختر ما سيحدث عند نفاد الوقت. إذا لم تقم باختيار إجراء ما، فسيتم طي اللوحة.</string>
+    <string name="inline_view_content_13abc8d5" formatted="false">عرض المحتوى</string>
+    <string name="inline_large_emoji_icon_7f0e846f">رمز الرأس</string>
+    <string name="inline_large_emoji_at_the_top_e4bcfc94" formatted="false">أيقونة أعلى محتوى اللوحة.</string>
+    <string name="inline_view_title_d7efa07f" formatted="false">عرض العنوان</string>
+    <string name="inline_bold_heading_in_the_larger_p_4b9d2e8b" formatted="false">النص في الجزء العلوي من اللوحة.</string>
+    <string name="inline_view_description_91892d02" formatted="false">عرض الوصف</string>
+    <string name="inline_main_panel_content_enter_a_l_f82f7981" formatted="false">أدخل وصفًا أو استخدم متغيرًا Tasker، مثل درجة الحرارة الحالية.</string>
+    <string name="inline_view_image_base64_abfd3d55" formatted="false">صورة اللوحة</string>
+    <string name="inline_base64_image_up_to_180_dp_hi_32e1fdce" formatted="false">صورة للعرض الموسع. اختر ملفًا، أو استخدم رابط ويب، أو قم بتعيين متغير Tasker على بيانات الصورة Base64.</string>
+    <string name="inline_progress_118079a6" formatted="false">التقدم (%)</string>
+    <string name="inline_progress_bar_value_from_0_to_7621c58a" formatted="false">قيمة شريط التقدم من 0 إلى 100، على سبيل المثال. مستوى البطارية أو تقدم المهمة.</string>
+    <string name="inline_progress_label_a36c45bf" formatted="false">تسمية التقدم</string>
+    <string name="inline_label_above_the_bar_requires_4c476414" formatted="false">تظهر هذه التسمية أعلى الشريط في الصفحات التي تعرض التقدم.</string>
+    <string name="inline_information_rows_4ab5aef4" formatted="false">صفوف المعلومات</string>
+    <string name="inline_add_label_value_pairs_e_g_te_cb3c65b2" formatted="false">أضف تسمية وقيمة، على سبيل المثال درجة الحرارة: 21 درجة مئوية.</string>
+    <string name="inline_content_pages_53b5dc3e" formatted="false">صفحات المحتوى</string>
+    <string name="inline_add_up_to_eight_pages_naviga_21b619ee" formatted="false">أضف ما يصل إلى ثماني صفحات يتم التنقل فيها باستخدام الأزرار. يمكن أن يكون لكل منها عنوان ونص وصورة وتقدم ورموز تعبيرية وصفوف خاصة بها.</string>
+    <string name="inline_on_page_change_7379ea04" formatted="false">في تغيير الصفحة</string>
+    <string name="inline_choose_an_action_after_navig_43ecda10" formatted="false">Tasker يحصل على رقم الصفحة في %ti_value، بدءًا من 1. ويرسله \"إرسال الحدث\" أيضًا في %value عبر TAPPED.</string>
+    <string name="inline_text_input_hint_a53d35df" formatted="false">تلميح إدخال النص</string>
+    <string name="inline_enter_e_g_add_a_note_to_add_efe524e6" formatted="false">أدخل تلميحًا، مثل إضافة ملاحظة، لإظهار حقل النص. يتلقى البرنامج المساعد Tasker النص المقدم في %ti_value.</string>
+    <string name="inline_text_input_button_label_84b9995c" formatted="false">تسمية زر إدخال النص</string>
+    <string name="inline_input_button_label_defaults_9395f8b7" formatted="false">اتركه فارغًا لاستخدام \"موافق\". يقوم كل من الزر ومفتاح Done بإرسال النص.</string>
+    <string name="inline_clear_after_sending_8c515041" formatted="false">واضح بعد الإرسال</string>
+    <string name="inline_the_input_is_cleared_after_s_072ed98b" formatted="false">اختر ما إذا كنت تريد مسح النص بعد الإرسال.</string>
+    <string name="inline_buttons_b1d42693" formatted="false">الأزرار</string>
+    <string name="inline_view_buttons_1f4ed7db" formatted="false">عرض الأزرار</string>
+    <string name="inline_buttons_per_row_ac89fb42" formatted="false">أزرار لكل صف</string>
+    <string name="inline_defaults_to_2_on_brief_pages_2e7d66f2" formatted="false">اختر الحد الأقصى لعدد الأزرار لكل صف. الافتراضي هو اثنين على صفحات نظرة عامة وأربعة على لوحات أخرى.</string>
+    <string name="inline_appearance_and_size_aecf0745" formatted="false">المظهر والحجم</string>
+    <string name="inline_height_dp_84464c55" formatted="false">الارتفاع (dp)</string>
+    <string name="inline_initial_view_height_80_640_d_b38c6afc" formatted="false">اضبط الارتفاع على 80-640 dp ، أو 40-240 dp لإضافة صوتية. يأخذ ارتفاع صفحة نظرة عامة منفصلة الأولوية.</string>
+    <string name="inline_view_background_color_ede0b3f6" formatted="false">عرض لون الخلفية</string>
+    <string name="inline_enter_a_color_such_as_101820_f4aa76c7" formatted="false">اختر لونًا أو أدخل رمزًا مثل #101820. Essentials الخلفية تستخدم ألوان الجزيرة.</string>
+    <string name="inline_view_text_color_13568e9e" formatted="false">عرض لون النص</string>
+    <string name="inline_enter_a_text_color_e_g_fffff_7c2d3001" formatted="false">اتركه فارغًا للتباين التلقائي أو اختر لونًا، مثل #FFFFFF.</string>
+    <string name="inline_accent_color_6860f97f" formatted="false">لون مميز</string>
+    <string name="inline_item_progress_and_button_col_deee680d" formatted="false">العنصر والتقدم ولون الزر، على سبيل المثال. #FF5722.</string>
+    <string name="inline_gestures_fb680a14" formatted="false">لفتات الجزيرة</string>
+    <string name="inline_tap_1b5e4516" formatted="false">اضغط على الشريط المضغوط</string>
+    <string name="inline_choose_what_happens_on_tap_b_220c63d0" formatted="false">اختر ما يحدث عند النقر على الشريط المضغوط. هذا لا يغير ما يفعله النقر على الخط.</string>
+    <string name="inline_long_press_ce20c8c4" formatted="false">ضغط مطوّل</string>
+    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">اختر ما يحدث عندما تحمل العنصر. على شريط مدمج ، تأخذ حركة الصحافة الطويلة المنصوص عليها في Essentials الأولوية.</string>
+    <string name="inline_background_tap_00675d1c" formatted="false">اضغط على الخلفية</string>
+    <string name="inline_action_on_tapping_the_expand_0ab620cc" formatted="false">اختر ما يحدث عند النقر على خلفية اللوحة الموسعة.</string>
+    <string name="inline_on_open_f551468d" formatted="false">على فتح</string>
+    <string name="inline_action_when_essentials_deleg_5265c3e8" formatted="false">اختر ما يحدث عندما يطلب Essentials فتح العنصر. وهذا منفصل عن العرض الذي يظهر.</string>
+    <string name="inline_on_swipe_dismissal_6808316f" formatted="false">بعد الضرب للإغلاق</string>
+    <string name="inline_choose_what_happens_after_th_024927e0" formatted="false">الضرب يغلق العرض. يظل العنصر محفوظًا ما لم تختر أيضًا \"إزالة العنصر\".</string>
+    <string name="inline_on_shown_f06d50ae" formatted="false">عندما تفتح اللوحة</string>
+    <string name="inline_run_an_action_when_the_expan_9cde9b7d" formatted="false">قم بتنفيذ إجراء عند ظهور اللوحة الموسعة، على سبيل المثال. إعلام Tasker لتحديث البيانات.</string>
+    <string name="inline_on_hidden_f8a79b7e" formatted="false">عندما تغلق اللوحة</string>
+    <string name="inline_run_an_action_when_the_expan_0c7310b3" formatted="false">قم بتنفيذ إجراء عندما تختفي اللوحة الموسعة. هذا لا يعني أنه تم حذف العنصر المحفوظ.</string>
+    <string name="inline_on_expiry_60b5362b" formatted="false">بعد الإزالة التلقائية</string>
+    <string name="inline_choose_an_action_when_the_it_e1f477a3" formatted="false">اختر ما يجب فعله عندما يقوم المؤقت بإزالة العنصر، مثل الإعلام Tasker.</string>
+    <string name="inline_on_text_submission_6d936e18" formatted="false">على تقديم النص</string>
+    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">Tasker يحصل على النص في %ti_value. \"إرسال الحدث\" يرسله أيضًا في %value عبر TAPPED.</string>
+    <string name="inline_action_on_tapping_the_panel_811fb927" formatted="false">اختر ما يحدث عند النقر على خلفية اللوحة.</string>
+    <string name="inline_run_an_action_when_the_panel_9e2026cf" formatted="false">قم بتنفيذ إجراء عند تحميل اللوحة. قد يتم تشغيله مرة أخرى إذا قام Essentials بإعادة إنشاء العرض.</string>
+    <string name="inline_run_an_action_when_the_panel_a6dfb0b0" formatted="false">قم بتنفيذ إجراء عندما تختفي اللوحة. هذا لا يعني أنه تم حذف العنصر المحفوظ.</string>
+    <string name="inline_choose_an_action_when_the_sw_86b8114e" formatted="false">اختر إجراءً عند إزالة المفتاح بسبب انتهاء مدة صلاحيته.</string>
+    <string name="inline_unsupported_fields_8f387403" formatted="false">الحقول غير المدعومة</string>
+    <string name="inline_check_field_1_s_7c59a4e9">تحقق من \"%1$s\".</string>
+    <string name="inline_check_lists_1d93df50" formatted="false">التحقق من إدخالات القائمة.</string>
+    <string name="inline_payload_too_large_for_ipc_561879e4" formatted="false">الكثير من البيانات. استخدم صورًا أصغر حجمًا أو قم بتقسيم المجموعة.</string>
+    <string name="inline_too_many_input_fields_3ec04918" formatted="false">هناك عدد كبير جدًا من الحقول لإرسالها.</string>
+    <string name="inline_payload_too_large_for_ipc_19cbeff0" formatted="false">@string/inline_payload_too_large_for_ipc_561879e4</string>
+    <string name="inline_invalid_token_adc51146" formatted="false">رمز مميز غير صالح.</string>
+    <string name="inline_unsupported_fields_1_s_83004d87">الحقول غير المدعومة: %1$s</string>
+    <string name="inline_unknown_type_1_s_3e255b07">نوع غير معروف: %1$s</string>
+    <string name="inline_pill_keys_cannot_start_with_73925d19" formatted="false">لا يمكن أن تبدأ معرف شريط مدمج مع brief. أو attach..</string>
+    <string name="inline_switch_keys_cannot_contain_53832a4b" formatted="false">لا يمكن أن يحتوي معرف التبديل على =.</string>
+    <string name="builder_shared_colors">الألوان المشتركة</string>
+    <string name="builder_panel_gestures">عرض الإيماءات</string>
+    <string name="builder_haptics_item">اهتزازات العناصر</string>
+    <string name="builder_haptics_brief">اهتزازات البطاقة</string>
+    <string name="builder_haptics_attach">اهتزازات اللوحة</string>
+    <string name="builder_haptics_option">تبديل الاهتزاز</string>
+    <string name="builder_haptic_pill">انقر بأجر مدمج</string>
+    <string name="builder_haptic_line">اضغط على الخط</string>
+    <string name="builder_haptic_card">اضغط على البطاقة</string>
+    <string name="builder_haptic_background">اضغط على الخلفية</string>
+    <string name="builder_haptic_button">اهتزاز الزر</string>
+    <string name="builder_haptic_switch">تبديل التبديل</string>
+    <string name="builder_haptic_pill_help">استخدم إعدادات اهتزاز الجزيرة، أو قم بإيقاف تشغيل الاهتزاز أو اختر النمط الخاص بك.</string>
+    <string name="builder_haptic_line_help">الاهتزاز عند النقر على نظرة خاطفة على الخط.</string>
+    <string name="builder_haptic_card_help">الاهتزاز عندما يتم النقر على بطاقة النظرة العامة هذه.</string>
+    <string name="builder_haptic_long_help">الاهتزاز عند الاحتفاظ بهذا العنصر.</string>
+    <string name="builder_haptic_background_help">الاهتزاز عند النقر على الخلفية الموسعة.</string>
+    <string name="builder_haptic_button_help">ضبط الاهتزاز لجميع الأزرار. ويمكنك تغييره لكل زر على حدة.</string>
+    <string name="builder_haptic_switch_help">الاهتزاز عندما يغير المفتاح الحالة.</string>
+
+    <!-- island-cards-ui / builder_errors.xml -->
+    <string name="builder_invalid_document">لا يمكن قراءة التكوين. تحقق من JSON.</string>
+
+    <!-- island-cards-ui / builder_navigation.xml -->
+    <string name="builder_title">المحرر</string>
+    <string name="builder_step_content">المحتوى</string>
+    <string name="builder_step_options">الخيارات</string>
+    <string name="builder_step_export">تصدير</string>
+    <string name="builder_next">التالي</string>
+    <string name="builder_test">اختبار في الجزيرة</string>
+    <string name="builder_test_short">اختبار</string>
+    <string name="builder_exit">الخروج من البناء</string>
+
+    <!-- island-cards-ui / builder_order.xml -->
+    <string name="builder_change_order">تغيير الترتيب</string>
+    <string name="builder_drag_order_hint">اسحب المقابض لتغيير الترتيب، ثم قم بالحفظ.</string>
+    <string name="builder_order_unnamed_item">العنصر %1$d</string>
+
+    <!-- island-cards-ui / local_translation.xml -->
+    <string name="local_translation_summary">قم بتغيير نص التطبيق بلغتك. تبقى تغييراتك على هذا الجهاز.</string>
+    <string name="local_translation_edit_mode">اضغط مع الاستمرار على عنصر تحكم أو تسمية لترجمتها</string>
+    <string name="local_translation_visible">استخدم ترجماتي</string>
+    <string name="local_translation_count">تغييراتك: %1$d</string>
+    <string name="local_translation_english">الإنجليزية الأصلية</string>
+    <string name="local_translation_value">الترجمة الخاصة بك</string>
+    <string name="local_translation_invalid">احتفظ بجميع علامات التنسيق وأدخل بعض النص.</string>
+    <string name="local_translation_reset">استعادة النص الأصلي</string>
+    <string name="local_translation_reset_all">استعادة كل النص الأصلي</string>
+    <string name="local_translation_reset_confirm">هل تريد إزالة التغييرات التي أجريتها على اللغة الحالية؟</string>
+    <string name="local_translation_sequential">ترجمة واحدا تلو الآخر</string>
+    <string name="local_translation_progress">%1$d من %2$d</string>
+    <string name="local_translation_next">حفظ والتالي</string>
+    <string name="local_translation_previous">السابق</string>
+    <string name="local_translation_skip">تخطّي</string>
+    <string name="local_translation_complete">لقد وصلت إلى نهاية الكتالوج.</string>
+    <string name="local_translation_done">تم</string>
+    <string name="local_translation_export">تصدير ترجماتي</string>
+    <string name="local_translation_exported">تم حفظ الترجمات</string>
+    <string name="local_translation_export_error">لا يمكن حفظ الملف</string>
+    <string name="local_translation_github">ساهم في GitHub</string>
+    <string name="local_translation_github_info">قم بتصدير ملف XML الخاص بك وافتح المشروع على GitHub إذا كان لديك حق الوصول. قم بإنشاء طلب الشوكة والسحب الخاص بك. أنت فقط من يقرر ما يجب تقديمه.</string>
+    <string name="local_translation_browser_error">لا يمكن فتحه GitHub</string>
+    <string name="local_translation_missing_only">فقط الترجمات المجمعة المفقودة</string>
+    <string name="local_translation_missing_entry">الترجمة مفقودة في التطبيق</string>
+
+    <!-- island-cards-ui / strings.xml -->
+    <string name="builder_json_dialog_title">JSON</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="plugin_optional_filters">اترك حقلاً فارغاً لمطابقة أي قيمة.</string>
+    <string name="plugin_kind">نوع العنصر</string>
+    <string name="plugin_all">الكل</string>
+    <string name="plugin_key">معرف العنصر</string>
+    <string name="plugin_identifier">معرف الزر أو التبديل</string>
+    <string name="plugin_open_builder">فتح المحرر</string>
+    <string name="plugin_task_variables">متغيرات المهمة</string>
+    <string name="plugin_save">حفظ في Tasker</string>
+    <string name="plugin_event_type">نوع الحدث</string>
+    <string name="plugin_event_open_description">Essentials طلب فتح العنصر. ربما لا تزال وجهة نظرها مخفية.</string>
+    <string name="plugin_event_view_description">يمكن أن تؤدي إعادة فتح العرض إلى تشغيل الحدث مرة أخرى. إغلاقه يبقي العنصر محفوظًا.</string>
+    <string name="plugin_event_expire_description">تمت إزالة العنصر عند انتهاء وقته.</string>
+    <string name="plugin_event_any_description">يقوم بتشغيل المهمة لكل حدث مطابق.</string>
+    <string name="plugin_query_prompt">ماذا تريد أن تحقق؟</string>
+    <string name="plugin_choose_query">اختر استعلامًا</string>
+    <string name="plugin_active_entry_description">يكون العنصر نشطًا أثناء حفظه وغير منتهي الصلاحية، حتى عندما يكون مخفيًا.</string>
+    <string name="color_custom">لون مخصص</string>
+    <string name="color_hue">هوى</string>
+    <string name="color_saturation">التشبع</string>
+    <string name="color_fine_adjust">تعديلات دقيقة</string>
+    <string name="color_hex">لون عرافة</string>
+    <string name="color_apply">استخدم اللون</string>
+    <string name="color_use_variable">استخدم المتغير</string>
+    <string name="variable_shape_name" formatted="false">%shape</string>
+    <string name="variable_choices">أدخل اسم متغير مثل %1$s. قبل هذا الإجراء، قم بتعيينه في Tasker إلى إحدى هذه القيم.\n%2$s</string>
+    <string name="variable_list_hint">يمكنك إدخال اسم متغير مثل %1$s. قم بتعيينه في Tasker إلى مصفوفة JSON مثل هذه.\n%2$s</string>
+    <string name="variable_text_hint" formatted="false">أدخل اسمًا مثل %status وقم بتعيينه على نص مثل جاهز في Tasker.</string>
+    <string name="variable_id_hint" formatted="false">استخدم متغيرًا مثل %element_id. في Tasker، قم بتعيينه على المعرف الدقيق للعنصر.</string>
+    <string name="variable_progress_hint" formatted="false">استخدم عددًا صحيحًا من 0 إلى 100 بدون علامة النسبة المئوية. على سبيل المثال، %BATT يعطي مستوى البطارية.</string>
+    <string name="variable_priority_hint" formatted="false">Essentials يستخدم الأعداد الصحيحة من 11 إلى 100. على سبيل المثال، اضبط %priority على 30.</string>
+    <string name="variable_height_hint" formatted="false">استخدم رقمًا صحيحًا بدون اللاحقة dp. على سبيل المثال، اضبط %height على 120.</string>
+    <string name="variable_seconds_hint" formatted="false">استخدم ثواني كاملة. على سبيل المثال، اضبط %seconds على 60 لمدة دقيقة واحدة.</string>
+    <string name="variable_peek_hint" formatted="false">قم بتعيين متغير مثل %duration إلى 0 أو رقم صحيح من 1000 إلى 8000، على سبيل المثال. 2000 لمدة 2 ثانية.</string>
+    <string name="variable_decimal_hint" formatted="false">استخدم ميلي ثانية وفاصلة عشرية. على سبيل المثال، اضبط %pulse على 500.5.</string>
+    <string name="variable_emoji_hint" formatted="false">على سبيل المثال، أدخل %symbol هنا واضبطه على 🔋 في Tasker.</string>
+    <string name="variable_json_hint" formatted="false">في JSON، ضع أسماء المتغيرات بين علامتي الاقتباس. على سبيل المثال، استخدم {\\\"text\\\":\\\"%BATT\\\"} لإظهار مستوى البطارية.</string>
+    <string name="color_tasker_variable">Tasker متغير</string>
+    <string name="color_tasker_variable_hint" formatted="false">أدخل متغيرًا مثل %card_color. عندما يقوم Tasker بتشغيل المهمة، يحتاج المتغير إلى رمز لون مثل #1E88E5.</string>
+    <string name="palette_forest">غابة</string>
+    <string name="palette_ocean">المحيط</string>
+    <string name="palette_lavender">لافندر</string>
+    <string name="palette_rose">روز</string>
+    <string name="palette_graphite">الجرافيت</string>
+    <string name="palette_system">ألوان النظام</string>
+    <string name="choose_form_color_for">اختر اللون لـ %1$s</string>
+    <string name="form_color_default">الافتراضي</string>
+    <string name="form_color_host">Essentials الخلفية</string>
+    <string name="form_color_transparent">شفاف</string>
+    <string name="builder_mode_item_description">عنصر صغير بجانب الكاميرا، مثل مستوى البطارية.</string>
+    <string name="builder_mode_brief_description">بطاقة نظرة عامة يمكنها فتح صفحة تحتوي على أزرار.</string>
+    <string name="builder_mode_attach_description">لوحة أسفل مشغل الموسيقى.</string>
+    <string name="builder_mode_option_description">مفتاح في Essentials يخبر Tasker متى تتغير حالته.</string>
+    <string name="builder_mode_action_description">السيطرة على الجزيرة، على سبيل المثال عن طريق توسيع شريط مدمج أو إزالة عنصر.</string>
+    <string name="builder_choice_default">الافتراضي</string>
+    <string name="builder_choice_yes">نعم</string>
+    <string name="builder_choice_no">لا</string>
+    <string name="builder_choice_accent">لهجة الجزيرة</string>
+    <string name="builder_choice_warning">لون التنبيه</string>
+    <string name="builder_choice_original_colors">لون الأيقونة الأصلي</string>
+    <string name="builder_choice_dynamic">ديناميكي</string>
+    <string name="builder_choice_pinned">مثبت</string>
+    <string name="preview_audio_fallback">عندما لا يتطابق عنوان المسار</string>
+    <string name="preview_audio_track">للمسار \"%1$s\"</string>
+    <string name="plugin_island_action">عمل الجزيرة</string>
+    <string name="plugin_island_query">احصل على المعلومات</string>
+    <string name="query_installed">هل تم تثبيت Essentials؟</string>
+    <string name="query_connected">الاتصال بـ Essentials</string>
+    <string name="query_version">Essentials النسخة</string>
+    <string name="query_active">هل العنصر نشط؟</string>
+    <string name="query_items">قائمة العناصر النشطة</string>
+    <string name="plugin_json">مخصص JSON</string>
+    <string name="plugin_anyevent">حدث الجزيرة</string>
+    <string name="event_any">أي حدث</string>
+    <string name="event_tap">نقرة</string>
+    <string name="event_card_tap">اضغط على بطاقة نظرة عامة</string>
+    <string name="event_background_tap">عرض الخلفية استغلالها</string>
+    <string name="event_open">طلب مفتوح من Essentials</string>
+    <string name="event_button">تم الضغط على الزر</string>
+    <string name="event_input">تم إرسال النص</string>
+    <string name="event_page">تم تغيير الصفحة</string>
+    <string name="event_switch">تم تغيير التبديل</string>
+    <string name="event_shown">ظهر المنظر</string>
+    <string name="event_hidden">اختفى المنظر</string>
+    <string name="event_dismiss">تم رفضه عن طريق لفتة</string>
+    <string name="event_timeout">عرض انتهت مهلة</string>
+    <string name="event_expire">انتهت صلاحية العنصر</string>
+    <string name="plugin_installedstate">Essentials مثبت</string>
+    <string name="plugin_connectedstate">Essentials متصل</string>
+    <string name="plugin_activestate">العنصر نشط</string>
+    <string name="inline_flashlight_70396801" formatted="false">مصباح يدوي</string>
+    <string name="inline_remove_flashlight_6aa7b454" formatted="false">إزالة شريط مصباح يدوي مدمج</string>
+    <string name="inline_battery_c7c51a33" formatted="false">البطارية</string>
+    <string name="inline_key_bateria_emoji_text_15_to_ca465857" formatted="false">{\"key\":\"bateria\",\"emoji\":\"🔋\",\"text\":\"15%\",\"tone\":\"alert\",\"line_start\":\"البطارية\",\"line_end\":\"توصيل شاحن\",\"peek\":\"true\",\"expire_s\":\"600\"}</string>
+    <string name="inline_key_pizza_emoji_text_12_00_l_9277fa38" formatted="false">{\"key\":\"pizza\",\"emoji\":\"🍕\",\"text\":\"12:00\",\"line_start\":\"بيتزا\",\"line_end\":\"12 دقيقة يسار\",\"exp_title\":\"البيتزا في الفرن\",\"exp_progress\":\"40\",\"exp_buttons\":\"مزيد من الوقت=more;تم=done@collapse@remove\",\"data\":\"pizza-timer\",\"peek\":\"true\"}</string>
+    <string name="inline_key_stream_emoji_exp_emoji_e_2d7cd996" formatted="false">{\"key\":\"stream\",\"emoji\":\"🎥\",\"exp_title\":\"البث المباشر\",\"exp_body\":\"لقد بدأ التيار للتو\",\"exp_height\":\"140\",\"priority_override\":\"15\",\"expand\":\"true\",\"dismissible\":\"true\",\"expire_s\":\"3600\",\"exp_buttons\":\"مشاهدة=youtube@remove;لاحقاً=later@collapse;إغلاق=@remove\"}</string>
+    <string name="inline_note_04cdd747" formatted="false">ملاحظة</string>
+    <string name="inline_key_notatka_emoji_text_note_df08918e" formatted="false">{\"key\":\"notatka\",\"emoji\":\"📝\",\"text\":\"ملاحظة\",\"exp_title\":\"ملاحظة سريعة\",\"exp_input\":\"اكتب هنا…\",\"exp_input_button\":\"حفظ\"}</string>
+    <string name="inline_brief_buttons_ecea4a88">أزرار قائمة المراجعة</string>
+    <string name="inline_kind_brief_key_dzis_title_to_3306e037" formatted="false">{\"kind\":\"brief\",\"key\":\"dzis\",\"title\":\"اليوم\",\"subtitle\":\"3 المهام\",\"emoji\":\"📋\",\"exp_buttons\":\"تحديث=refresh;تم=done@collapse\",\"data\":\"lista-zadan\"}</string>
+    <string name="inline_brief_tap_and_collapse_4714b95d">التحكم في الضوء</string>
+    <string name="inline_kind_brief_key_swiatlo_title_b1060427" formatted="false">{\"kind\":\"brief\",\"key\":\"swiatlo\",\"title\":\"ضوء\",\"subtitle\":\"اضغط على toggle\",\"emoji\":\"💡\",\"brief_tap\":\"callback+collapse\",\"data\":\"toggle-light\"}</string>
+    <string name="inline_attachment_62ed0464">تفاصيل المسار</string>
+    <string name="inline_kind_attach_key_tekst_match_0c572898" formatted="false">{\"kind\":\"attach\",\"key\":\"tekst\",\"match_title\":\"عنوان المسار\",\"exp_title\":\"تصنيف: كلمات\",\"exp_height\":\"96\"}</string>
+    <string name="inline_brief_pages_1142ee3d">الخطة اليومية</string>
+    <string name="inline_kind_brief_key_plan_title_da_a6600a73" formatted="false">{\"kind\":\"brief\",\"key\":\"plan\",\"title\":\"الخطة اليومية\",\"emoji\":\"📋\",\"exp_pages\":[{\"exp_title\":\"صباح اليوم\",\"exp_body\":\"إعداد المهام\"},{\"exp_title\":\"بعد الظهر\",\"exp_body\":\"تحقق من التقدم\"}],\"on_page\":\"callback\"}</string>
+    <string name="inline_batch_pill_and_brief_d2d72390">شريط مدمج وبطاقة معا</string>
+    <string name="inline_action_batch_entries_key_sta_c182c240" formatted="false">{\"action\":\"batch\",\"entries\":[{\"key\":\"status\",\"text\":\"تم\"},{\"kind\":\"brief\",\"key\":\"plan\",\"title\":\"الخطة اليومية\"}]}</string>
+    <string name="inline_kind_option_key_ciche_title_06bca2c9" formatted="false">{\"kind\":\"option\",\"key\":\"ciche\",\"title\":\"الوضع الصامت\",\"checked\":\"false\"}</string>
+    <string name="inline_step_1_s_of_2_s_3_s_fcf6c614">الخطوة %1$s من %2$s · %3$s</string>
+    <string name="inline_correct_json_03f12043" formatted="false">صحيح JSON</string>
+    <string name="inline_skip_these_fields_46bfbaba" formatted="false">تخطي هذه الحقول</string>
+    <string name="inline_what_would_you_like_to_creat_0fafd524" formatted="false">ما الذي ترغب في إنشائه؟</string>
+    <string name="inline_fields_accept_tasker_variabl_9c6e5bab" formatted="false">أدخل اسم متغير يبدأ بـ %، مثل %BATT لمستوى البطارية. بالنسبة للمتغيرات الخاصة بك، استخدم Variable Set في Tasker قبل إجراء البرنامج المساعد.</string>
+    <string name="inline_start_with_a_template_db97a523" formatted="false">ابدأ بالقالب</string>
+    <string name="inline_more_ways_to_start_025aa8ea" formatted="false">المزيد من الطرق للبدء</string>
+    <string name="inline_library_7fbb546c" formatted="false">مكتبة</string>
+    <string name="inline_import_json_8fd15d8a" formatted="false">استيراد JSON</string>
+    <string name="inline_clear_form_54b7be48" formatted="false">شكل واضح</string>
+    <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">المزيد من الإجراءات بعد فتح صفحة البطاقة</string>
+    <string name="inline_configuration_details_6695a488" formatted="false">تفاصيل التكوين</string>
+    <string name="inline_active_fields_681a355f" formatted="false">الحقول متضمنة</string>
+    <string name="inline_show_json_ab3dcc66" formatted="false">عرض JSON</string>
+    <string name="inline_copy_json_only_a917d7f1" formatted="false">نسخ JSON فقط</string>
+    <string name="inline_templates_319428a4" formatted="false">قوالب</string>
+    <string name="inline_close_573daf18" formatted="false">إغلاق</string>
+    <string name="inline_label_39d86997" formatted="false">التسمية</string>
+    <string name="inline_value_c0a60e09" formatted="false">القيمة</string>
+    <string name="inline_text_3f7b586c" formatted="false">نص</string>
+    <string name="inline_actions_7c98da5b" formatted="false">الإجراءات</string>
+    <string name="inline_remove_1eefacec" formatted="false">إزالة</string>
+    <string name="inline_add_cell_b5128f5f" formatted="false">إضافة حقل</string>
+    <string name="inline_add_entry_34ffd82b" formatted="false">إضافة إدخال</string>
+    <string name="inline_add_page_7e5fe9d0" formatted="false">إضافة صفحة</string>
+    <string name="inline_add_button_b49ead73" formatted="false">إضافة زر</string>
+    <string name="inline_add_row_2a03a950" formatted="false">أضف صفًا</string>
+    <string name="inline_enter_button_labels_94db1118" formatted="false">أدخل تسميات الزر</string>
+    <string name="inline_enter_row_labels_f4c628a6" formatted="false">أدخل تسميات الصفوف</string>
+    <string name="inline_loaded_b73f304a" formatted="false">محملة.</string>
+    <string name="inline_skipped_fields_5f56df1f" formatted="false">تم تخطي الحقول</string>
+    <string name="inline_invalid_json_1_s_af89acca">غير صالح JSON: %1$s</string>
+    <string name="inline_option_id_option_key_value_t_2d0d3de5" formatted="false">الخيار · %id = معرف التبديل، %value = true/false</string>
+    <string name="inline_long_unavailable_if_essentia_003c8b1c" formatted="false">طويل · لا يتلقى Tasker أي حدث إذا قام Essentials بالضغط لفترة طويلة</string>
+    <string name="inline_tap_when_the_card_page_opens_cb44317a" formatted="false">اضغط على · عند فتح صفحة البطاقة</string>
+    <string name="inline_input_value_entered_text_653cec3f" formatted="false">الإدخال · %value = النص المقدم</string>
+    <string name="inline_empty_cbd61297" formatted="false">(فارغ)</string>
+    <string name="inline_page_value_page_number_5ecf6eb0" formatted="false">الصفحة · %value = رقم الصفحة</string>
+    <string name="inline_choose_an_action_02302009" formatted="false">اختر إجراءً.</string>
+    <string name="inline_field_too_long">لا تستخدم أكثر من %1$d حرفًا.</string>
+    <string name="inline_collapse_46838b30" formatted="false">طي</string>
+    <string name="inline_expand_a5bc43ba" formatted="false">توسيع</string>
+    <string name="inline_expanded_aeea3495" formatted="false">موسعة</string>
+    <string name="inline_collapsed_3f545724" formatted="false">انهار</string>
+    <string name="inline_tasker_variable_69a258e5" formatted="false">Tasker متغير</string>
+    <string name="inline_removes_the_specified_key_fr_ecf1a0b6" formatted="false">يحذف العنصر بهذا المعرف والنوع.</string>
+    <string name="inline_clears_the_selected_type_lea_16e29374" formatted="false">يزيل العناصر المحفوظة بواسطة هذه الوظيفة الإضافية. جميع الأنواع تزيل جميع عناصرها، وليس بقية الجزيرة.</string>
+    <string name="inline_republishes_saved_entries_an_bc97789e" formatted="false">إعادة نشر الإدخالات والخيارات المحفوظة.</string>
+    <string name="inline_saves_and_publishes_the_conf_739999be" formatted="false">يحفظ ويرسل كافة العناصر معا.</string>
+    <string name="inline_opens_tasker_island_integrat_75b91046" formatted="false">يطلب Essentials أن يفتح Tasker Island Integration. يجب أن يسمح كلا التطبيقين بفتحه من الجزيرة.</string>
+    <string name="inline_uses_the_island_accent_color_55bde464" formatted="false">يستخدم لون الجزيرة. مع الألوان التلقائية، يمكن أن تتطابق مع صورة الغلاف.</string>
+    <string name="inline_uses_the_essentials_warning_bf001eab" formatted="false">يستخدم لون التحذير من Essentials.</string>
+    <string name="inline_keeps_the_original_icon_colo_50030151" formatted="false">الألوان الأصلية تترك الأيقونة دون تغيير.</string>
+    <string name="inline_show_page_e4d3a604" formatted="false">عرض الصفحة</string>
+    <string name="inline_send_and_show_7e8613c6" formatted="false">أرسل وأظهر</string>
+    <string name="inline_send_and_collapse_b69d0e0d" formatted="false">إرسال وانهيار</string>
+    <string name="inline_actions_in_execution_order_ebbdeaae" formatted="false">الإجراءات في أمر التنفيذ</string>
+    <string name="action_sequence_empty">قم بإضافة الإجراءات بالترتيب الذي ينبغي تشغيلها به.</string>
+    <string name="action_sequence_edit_text">تحرير كنص</string>
+    <string name="action_sequence_hide_text">إخفاء محرر النصوص</string>
+    <string name="action_sequence_order_hint">يتم تشغيل الإجراءات من الأعلى إلى الأسفل. استخدم الأسهم لتغيير الترتيب.</string>
+    <string name="action_sequence_variable_note">يقوم تطبيق الأتمتة الخاص بك بتعيين هذا المتغير قبل تشغيل الإجراء. الإجراءات المتاحة · %1$s</string>
+    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">انضم إلى الإجراءات باستخدام +. يمكنك أيضًا ضبط %actions على callback في Tasker لإرسال حدث.</string>
+    <string name="inline_buttons_up_to_4_05d1d25c" formatted="false">الأزرار (حتى 4)</string>
+    <string name="inline_add_buttons_to_the_view_each_15ca830d" formatted="false">Tasker يتلقى %ti_id و%ti_value في كل صحافة، حتى بدون إجراء.</string>
+    <string name="inline_button_label_e19d60a5" formatted="false">تسمية الزر</string>
+    <string name="inline_identifier_id_6787905b" formatted="false">معرف الزر</string>
+    <string name="inline_value_value_optional_eb60c812" formatted="false">القيمة (اختيارية)</string>
+    <string name="inline_remove_button_c6cfa41e" formatted="false">زر الإزالة</string>
+    <string name="inline_label_and_value_rows_the_bui_0b06aaea" formatted="false">التسمية وقيمة الصفوف. ينتقل المحرر إلى JSON للتسميات أو القيم التي تحتوي على ؛ أو =.</string>
+    <string name="inline_remove_row_9ed817e8" formatted="false">إزالة الصف</string>
+    <string name="inline_add_row_8184648e" formatted="false">أضف صفًا</string>
+    <string name="inline_timer_077434ef" formatted="false">الموقت</string>
+    <string name="inline_stream_1a753dd5" formatted="false">تيار</string>
+    <string name="preset_flashlight" formatted="false">{\"key\":\"latarka\",\"emoji\":\"🔦\",\"tap\":\"callback\",\"long_press\":\"ignore\",\"data\":\"latarka\",\"expire_s\":\"3600\"}</string>
+    <string name="preset_remove_flashlight" formatted="false">{\"action\":\"remove\",\"key\":\"latarka\"}</string>
+    <string name="help_for">تعليمات لـ %1$s</string>
+    <string name="more_for">المزيد من الخيارات لـ %1$s</string>
+    <string name="default_pill">الافتراضي (بار مدمج)</string>
+    <string name="keep_current">حافظ على التيار</string>
+    <string name="command_expand">يطلب Essentials فتح العرض الموسع للشريط المضغوط. انتظر 30 ثانية قبل المحاولة مرة أخرى.</string>
+    <string name="all_types">جميع أنواع العناصر</string>
+    <string name="compatibility">إصدارات أخرى من Essentials</string>
+    <string name="filters">المرشحات</string>
+    <string name="filter_conflict">لا يتطابق عامل التصفية مع هذا الحدث. امسحها أو اختر حدثًا آخر.</string>
+    <string name="switch_id">معرف التبديل</string>
+    <string name="query_result">النتيجة في %1$s</string>
+    <string name="query_default_key">اتركه فارغًا لاستخدام المعرف \"default\".</string>
+    <string name="cell_id">معرف الخلية</string>
+    <string name="tasker_data">Tasker البيانات</string>
+    <string name="choose_command">ماذا يجب أن يحدث؟</string>
+    <string name="edit_list_text">تحرير كنص</string>
+    <string name="json_or_variable">JSON أو Tasker متغير</string>
+    <string name="list_variable">%1$s من متغير</string>
+    <string name="review_failed">لا يمكن الانتهاء. تحقق من العناصر المحفوظة قبل المحاولة مرة أخرى.</string>
+    <string name="warn_both_hidden">يتم إخفاء كل من شريط مدمج وخط. تمكين واحد على الأقل في الخيارات.</string>
+    <string name="warn_expand_priority">كلا الخيارين قيد التشغيل. فتح اللوحة له الأولوية على إظهار الخط.</string>
+    <string name="after_send_variable_conflict">إذا قام Tasker بتشغيل كلا الخيارين، فإن العرض الموسع يأخذ الأولوية.</string>
+    <string name="warn_slots">يملأ الرمز والنص الأول كلا الفتحتين. قم بإزالة واحد لإظهار النص الثاني.</string>
+    <string name="warn_cells">تحل الخلايا المخصصة محل النص والرمز الشريطي المدمج القياسي. إزالة الخلايا لاستعادتها.</string>
+    <string name="warn_expanded">سيتم تخطي المحتوى الموسع. تمكين العرض الموسع لاستخدامه.</string>
+    <string name="warn_timer">الموقت متوقف. امسح المدة أو أدخل 1-86400 ثانية لاستخدام هذا الإجراء.</string>
+    <string name="warn_page">الصفحة معطلة. قم بتشغيله لاستخدام عناصر التحكم والإجراءات في الصفحة.</string>
+    <string name="warn_expire">اضبط مؤقت الإزالة. وبدون ذلك، لن يتم تنفيذ هذا الإجراء.</string>
+    <string name="warn_pages">أضف صفحتين على الأقل لاستخدام إجراء تغيير الصفحة.</string>
+    <string name="warn_input">أدخل مطالبة لإضافة حقل نصي إلى اللوحة.</string>
+    <string name="builder_shape_wide">واسعة</string>
+    <string name="builder_shape_square">مربع</string>
+    <string name="brief_shape_preview">معاينة الشكل المحدد</string>
+    <string name="template_group_brief">بطاقات نظرة عامة</string>
+    <string name="template_group_other">أخرى</string>
+    <string name="template_intro">اختر مثالا لملء النموذج. لم يتم إرسال أي شيء حتى الآن.</string>
+    <string name="template_live_battery">بطارية الهاتف</string>
+    <string name="template_live_battery_desc">إظهار مستوى البطارية عند تشغيل المهمة.</string>
+    <string name="template_charging_desc">أظهر شريط شحن مدمج. يضيفه Tasker الملف الشخصي عندما تقوم بتوصيل الشاحن ويزيله عند فصله.</string>
+    <string name="template_brief_battery">بطاقة بطارية مربعة</string>
+    <string name="template_brief_battery_desc">يعرض بطارية الهاتف في نظرة عامة. إضافة بطاقة مربعة أخرى لإظهارها جنبا إلى جنب.</string>
+    <string name="template_room_climate">درجة حرارة الغرفة</string>
+    <string name="template_room_climate_desc">إظهار درجة الحرارة من جهاز الاستشعار الخاص بك.</string>
+    <string name="template_next_bus">المغادرة القادمة</string>
+    <string name="template_next_bus_desc">إظهار رقم السطر ووقت الانتظار من الجدول الزمني الخاص بك.</string>
+    <string name="template_laundry">تم الغسيل</string>
+    <string name="template_laundry_desc">يظهر عندما يتم الغسيل. اضغط على تم لإزالة البطاقة.</string>
+    <string name="template_flashlight_desc">قم بالنقر على Tasker لتبديل الشعلة.</string>
+    <string name="template_timer_desc">مثال العد التنازلي. قم بتحديثه من مؤقت Tasker لإظهار التقدم الحقيقي.</string>
+    <string name="template_low_battery_desc">استخدم هذه العينة مع ملف تعريف البطارية المنخفضة.</string>
+    <string name="template_buttons_desc">إرسال أحداث الزر إلى مهام مثل تحديث القائمة أو مسحها.</string>
+    <string name="template_pages_desc">عرض صفحات منفصلة في الصباح وبعد الظهر.</string>
+    <string name="template_light_desc">تعامل مع الصفحة نظرة عامة اضغط على Tasker لتبديل الضوء.</string>
+    <string name="template_note_desc">احتفظ بملاحظة قصيرة متاحة على الجزيرة.</string>
+    <string name="template_stream_desc">إظهار الأزرار عند بدء البث. قم بتوصيلهم بملف تعريف Tasker.</string>
+    <string name="template_music_desc">عرض محتوى إضافي للمسار المطابق في المشغل.</string>
+    <string name="template_switch_desc">تعامل مع حدث التبديل في Tasker لتغيير الإعداد.</string>
+    <string name="template_batch_desc">أرسل شريطًا مدمجًا وبطاقة نظرة عامة في إجراء واحد Tasker.</string>
+    <string name="template_remove_desc">قم بإزالة شريط المصباح المضغوط ، وليس الشعلة Android.</string>
+    <string name="symbol_material">أيقونات مادية</string>
+    <string name="symbol_custom_value">رمز تعبيري أو Tasker متغير</string>
+    <string name="symbol_apply">استخدم</string>
+    <string name="symbol_clear">إزالة الرمز</string>
+    <string name="symbol_selected_icon">أيقونة مختارة</string>
+    <string name="symbol_search">أيقونات البحث</string>
+    <string name="symbol_search_hint">على سبيل المثال، البطارية أو الساعة</string>
+    <string name="symbol_no_matches">لا توجد رموز تطابق هذا البحث.</string>
+    <string name="builder_content_section">التفاصيل</string>
+    <string name="builder_haptic_default">الافتراضي</string>
+    <string name="builder_haptic_off">متوقف</string>
+    <string name="builder_haptic_custom">مخصص</string>
+    <string name="builder_haptic_intensity">الشدة: %1$d%%</string>
+    <string name="builder_haptic_type_subtle">خفية</string>
+    <string name="builder_haptic_type_tick">ضع علامة</string>
+    <string name="builder_haptic_type_click">انقر</string>
+    <string name="builder_haptic_type_double">مزدوج</string>
+    <string name="builder_haptic_type_strong">قوي</string>
+    <string name="builder_haptic_type_rumble">الدمدمة</string>
+    <plurals name="symbol_result_count">
+        <item quantity="zero">%1$d أيقونة</item>
+        <item quantity="one">%1$d أيقونة</item>
+        <item quantity="two">%1$d أيقونة</item>
+        <item quantity="few">%1$d أيقونات</item>
+        <item quantity="many">%1$d أيقونة</item>
+        <item quantity="other">%1$d أيقونة</item>
+    </plurals>
+    <string name="template_profiles">Tasker الملفات الشخصية</string>
+    <string name="profile_charging">مؤشر الشحن</string>
+    <string name="image_size_field_warning">هذه الصورة كبيرة جدًا وسيتم تخطيها. استخدم صورة أصغر للاحتفاظ بها.</string>
+    <string name="image_size_variable_help" formatted="false">بالنسبة للصور، استخدم متغيرًا مثل %image يحتوي على Base64 بيانات. قم بتغيير حجم الصورة أو ضغطها قبل تشفيرها في Tasker.</string>
+    <string name="line_hint_disabled">الخط معطل. قم بتمكينه قبل أن تطلب إظهاره بعد الإرسال.</string>
+    <string name="builder_hint_tasker_value">Tasker يملأ هذا عند تشغيل المهمة. لا تستخدم المعاينة القيم المباشرة.</string>
+    <string name="line_hint_enable_after_send">السماح بالخط لا يفتحه. ولإظهاره لفترة وجيزة، قم بتشغيل \"إظهار السطر بعد الإرسال\"، ثم أرسل العنصر.</string>
+    <string name="line_hint_add_content">لا يوجد شيء لإظهاره على الخط. إضافة نص سطر أو نص شريط مدمج أو أيقونة.</string>
+    <string name="line_hint_host_controls">لكي يظهر الخط، قم بتشغيل \"نظرة خاطفة على الخط\" في Essentials.</string>
+    <string name="builder_pill_options">الشريط المصغّر</string>
+    <string name="builder_brief_options">بطاقة الملخص</string>
+    <string name="builder_expanded_options">إعدادات العرض الموسعة</string>
+    <string name="builder_brief_panel_options">تظهر الصفحة عند فتح البطاقة</string>
+    <string name="builder_brief_custom_content">محتوى البطاقة المخصصة</string>
+    <string name="builder_pill_appearance">مظهر شريط مدمج</string>
+    <string name="builder_player_lighting">تأثيرات الإضاءة</string>
+    <string name="builder_feedback_count">ردود الفعل (%1$d)</string>
+    <string name="builder_feedback_title">الرسائل</string>
+    <string name="builder_feedback_none">لم يتم العثور على أي مشاكل.</string>
+    <string name="builder_feedback_fix">يحتاج إلى إصلاح</string>
+    <string name="builder_feedback_display">حدود العرض</string>
+    <string name="builder_feedback_results">النتائج الأخيرة</string>
+    <string name="builder_feedback_tips">من الجيد أن نعرف</string>
+    <string name="builder_expand_preview">قم بتوسيع المعاينة</string>
+    <string name="builder_collapse_preview">طي المعاينة</string>
+    <string name="builder_preview_expanded">موسعة</string>
+    <string name="builder_preview_collapsed">انهار</string>
+    <string name="symbol_source_emoji">الرموز التعبيرية</string>
+    <string name="image_source_file">من ملف</string>
+    <string name="image_source_web">من الويب</string>
+    <string name="image_source_variable">من المتغير Tasker</string>
+    <string name="image_source_choose_file">اختر ملف الصورة</string>
+    <string name="image_source_link">رابط الصورة المباشر</string>
+    <string name="image_source_web_help">استخدم رابط HTTPS للصورة نفسها. التطبيق لا يحفظ ملف منفصل.</string>
+    <string name="image_source_link_invalid">استخدم رابط صورة HTTPS المباشر.</string>
+    <string name="image_source_use_link">استخدم الصورة من الرابط</string>
+    <string name="image_source_search_web">ابحث في الويب</string>
+    <string name="image_source_no_browser">لا يمكن فتح المتصفح.</string>
+    <string name="image_source_working">جارٍ تحضير الصورة…</string>
+    <string name="image_source_file_failed">لا يمكن فتح هذه الصورة. جرب ملفًا أصغر حجمًا أو تنسيقًا آخر.</string>
+    <string name="image_source_web_failed">تم تحديد الصورة</string>
+    <string name="image_source_selected">صورة للعرض الموسع. اختر ملفًا، أو استخدم رابط ويب، أو قم بتعيين متغير Tasker على بيانات الصورة Base64.</string>
+    <string name="symbol_image_value">Base64 صورة أو متغير</string>
+    <string name="symbol_image_help" formatted="false">الصق صورة Base64 أو أدخل متغيرًا مثل %icon. في Tasker، اضبطه على البيانات Base64.</string>
+    <string name="symbol_image_invalid">لا يمكن قراءة هذه الصورة. تحقق من Base64 أو أدخل المتغير Tasker.</string>
+    <string name="builder_back_to_all_options">العودة إلى الخيارات</string>
+    <string name="builder_back_to_category">العودة إلى القسم</string>
+    <string name="preview_interaction_pill">الشريط المصغّر</string>
+    <string name="preview_interaction_line">السطر</string>
+    <string name="page_previous">السابق</string>
+    <string name="page_position">%1$d / %2$d</string>
+</resources>

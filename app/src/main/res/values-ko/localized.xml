@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - 표시</string>
+    <string name="profile_remove">%1$s - 삭제</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">요소 저장</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">앱 업데이트</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">섬에서 Tasker, MacroDroid 또는 Automate의 내용을 표시합니다.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">복사 for Send Intent</string>
+    <string name="update_notification_title">버전 %1$s 사용 가능</string>
+    <string name="update_notification_text">변경 사항을 확인하고 GitHub에 대한 업데이트를 받으십시오.</string>
+    <string name="essentials_original">원본 Essentials</string>
+    <string name="essentials_unknown_publisher">인식되지 않는 Essentials 서명. 액세스 권한을 부여하기 전에 앱이 어디에서 왔는지 확인하십시오.</string>
+    <string name="essentials_not_found">섬에 요소를 표시하기 위해 Essentials를 설치합니다.</string>
+    <string name="essentials_extended_supported">Essentials 디스플레이 시간과 스와이프 제스처를 제어합니다.</string>
+    <string name="essentials_extended_unsupported">Essentials에서 더 이상 이 옵션을 지원하지 않습니다. 다른 옵션을 선택하세요.</string>
+    <string name="host_connected">Essentials에 연결됨.</string>
+    <string name="host_disconnected">Essentials와의 연결이 끊어졌습니다.</string>
+    <string name="host_access_revoked">액세스가 취소됨: %1$s</string>
+    <string name="updates_heading">설치 버전 %1$s</string>
+    <string name="updates_description">GitHub 하루에 한 번 새로운 안정 버전을 확인하십시오.</string>
+    <string name="updates_notification_switch">매일 확인하고 알려주세요</string>
+    <string name="updates_allow_notifications">알림 허용</string>
+    <string name="updates_enable_again">업데이트를 받으려면 다시 검사를 켜십시오.</string>
+    <string name="updates_check_failed">업데이트를 확인할 수 없습니다. 나중에 다시 시도해 보세요.</string>
+    <string name="updates_current">당신은 최신 상태입니다.</string>
+    <string name="updates_checking">확인…</string>
+    <string name="updates_check">업데이트 확인</string>
+    <string name="updates_settings_unavailable">알림 설정을 열 수 없습니다.</string>
+    <string name="updates_no_browser">릴리스 페이지를 열 수 없습니다.</string>
+    <string name="updates_download">버전 보기 %1$s on GitHub</string>
+    <string name="plugin_event_support">선택한 아일랜드 이벤트가 작업을 시작합니다. 사용 가능한 이벤트는 Essentials에 따라 다릅니다.</string>
+    <string name="plugin_event_dismiss_description">Essentials 더 이상 이 이벤트를 보내지 않습니다.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">아일랜드</string>
+    <string name="main_essentials_connected">Essentials에 연결됨</string>
+    <string name="main_connect_essentials">Essentials에 연결</string>
+    <string name="main_saved_items_empty">편집기에서 요소를 보내거나 Tasker 여기에서 볼 수 있습니다.</string>
+    <string name="main_remove">삭제</string>
+    <string name="main_remove_all_items">모든 요소 제거</string>
+    <string name="main_appearance">화면 스타일</string>
+    <string name="main_appearance_summary">테마 및 색상</string>
+    <string name="main_host">Essentials 연결</string>
+    <string name="main_host_summary">연결 상태 및 권한</string>
+    <string name="main_api">액세스 및 통합</string>
+    <string name="main_api_summary">앱을 열고 명령을 보낼 수 있는 사람</string>
+    <string name="main_diagnostics">진단</string>
+    <string name="main_diagnostics_summary">테스트 보내기 또는 최근 이벤트 검토</string>
+    <string name="main_updates_summary">버전 및 알림</string>
+    <string name="main_about">이 앱에 대해</string>
+    <string name="main_about_summary">라이센스 및 출처</string>
+    <string name="main_back_to_settings">설정으로 돌아가기</string>
+    <string name="palette_custom_contrast">앱은 텍스트를 읽을 수 있도록 선택한 색상을 조정합니다.</string>
+    <string name="appearance_palette">색계열</string>
+    <string name="main_app_theme">앱 테마</string>
+    <string name="main_api_token">API 토큰</string>
+    <string name="main_api_token_description">플러그인은 당신을 위해 토큰을 추가합니다. Send Intent에서 직접 붙여 넣으십시오. 토큰을 변경하면 행동을 다시 저장하십시오.</string>
+    <string name="main_generate_token">새 토큰 생성</string>
+    <string name="main_allow_unauthenticated">토큰 없이 명령 허용</string>
+    <string name="main_unauthenticated_warning">모든 앱은 명령을 보내고 이벤트 데이터를 읽을 수 있습니다. 다른 앱은 이 옵션을 해제하더라도 가짜 TAPPED 이벤트를 보낼 수 있습니다.</string>
+    <string name="main_allow_open_app">섬이이 응용 프로그램을 열게</string>
+    <string name="main_open_app_note">이것이 꺼져있을 때, 제스처는 앱을 열지 않고 Tasker로 이벤트를 보냅니다.</string>
+    <string name="main_manual_json_test">JSON로 테스트</string>
+    <string name="main_paste_configuration">붙여넣기 JSON</string>
+    <string name="main_configuration_error">구성 오류: %1$s</string>
+    <string name="main_event_log">최근 이벤트</string>
+    <string name="main_no_events">아직 이벤트는 없습니다.</string>
+    <string name="main_gpl_notice">보증 없음. GPLv3에 따라 이 프로그램을 재배포하고 수정할 수 있습니다.</string>
+    <string name="main_no_active_connection">연결되지 않음 Essentials.</string>
+    <string name="main_connected_schema">Essentials · SDK %1$s 연결</string>
+    <string name="main_host_supports_attachments">사용 가능한 오디오 첨부 파일.</string>
+    <string name="main_host_no_attachments">이 버전에서는 오디오 첨부 파일을 사용할 수 없습니다. Essentials.</string>
+    <string name="main_revoke_access">액세스 취소</string>
+    <string name="main_revoke_title">Essentials 연결을 해제할까요?</string>
+    <string name="main_revoke_body">이것은 섬에서 애드온의 요소를 제거합니다. 다시 가져오려면 Essentials에서 애드온을 활성화하고 다시 액세스를 허용합니다.</string>
+    <string name="warn_track_title_limit">Essentials 제목의 첫 번째 120자를 확인합니다.</string>
+    <string name="warn_cell_text_limit">각 컴팩트 바 필드는 최대 32자까지 적합합니다.</string>
+    <string name="warn_switch_title_limit">스위치 이름은 최대 48자까지 표시할 수 있습니다.</string>
+    <string name="preview_approximate">대략적인 미리보기</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="other">저장된 요소 %1$d개</item>
+    </plurals>
+    <string name="invalid_tasker_token">자동화 앱에서 이 작업을 다시 열고 다시 저장합니다.</string>
+    <string name="invalid_configuration">작업 설정을 확인하고 다시 저장합니다.</string>
+    <string name="send_invalid_json">사령부는 거절했다. JSON 형식을 확인합니다.</string>
+    <string name="send_rejected">명령 거부: %1$s</string>
+    <string name="query_fork">은퇴한 질의</string>
+    <string name="plugin_forkstate">은퇴한 국가</string>
+    <string name="variable_kind_description">아일랜드 요소 유형: item, brief, attach or option</string>
+    <string name="variable_key_description">요소 ID</string>
+    <string name="variable_gesture_description">이벤트를 촉발시킨 행동 또는 제스처</string>
+    <string name="variable_id_description">버튼 또는 스위치 ID</string>
+    <string name="variable_value_description">버튼 값, 제출 된 텍스트, 페이지 번호 또는 스위치 상태</string>
+    <string name="variable_data_description">요소의 추가 데이터</string>
+    <string name="variable_installed_description">Essentials 설치 여부</string>
+    <string name="variable_connected_description">앱이 연결되어 있는지 여부 Essentials</string>
+    <string name="variable_version_description">의 버전 Essentials</string>
+    <string name="variable_fork_description">이 은퇴한 질의는 항상 false를 반환합니다.</string>
+    <string name="variable_active_description">요소가 저장되고 만료되지 않은지 여부</string>
+    <string name="variable_items_description">만료되지 않은 저장된 요소의 ID</string>
+    <string name="inline_provider_card_preview_sdk">사용자 지정 카드 미리보기</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">제스처 및 이벤트 보기</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">스위치가 제거되면</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">복사 for Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">복사합니다. Send Intent의 Extra 필드에 붙여 넣으십시오.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON 복사합니다.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">은퇴 타이머를 내보내고 테스트하고 콜백을 쓸어넘깁니다. 다른 설정은 초안에 남아 있습니다.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">미리보기 (약)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">유형을 변경할까요?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">구원받지 못한 변화는 사라질 것이다.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">변경</string>
+    <string name="inline_cancel_369629f8" formatted="false">취소</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">무효 JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">양식을 지우는가?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">당신은 당신이 입력 한 가치를 잃게됩니다.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">클리어</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">은퇴 옵션</string>
+    <string name="inline_view_preview_29c42fe5">확장될 때</string>
+    <string name="inline_warnings_1_s_ccf2942d">경고 %1$s</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker 이러한 값을 제공합니다.</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">이 작업은 열리 자마자 페이지를 닫습니다.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">효과 없음</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">검토 작업 순서</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">유효한 요소 23개에 1개를 추가합니다.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">ID를 \"default\"를 사용하도록 비워 두십시오.</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">ID가 없으면 새 요소가 ID \"default\"로 바꿉니다.</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">0에서 100으로 진행합니다.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">0에서 86400 초까지 지속 시간을 입력하십시오.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">확장된 뷰를 활성화하여 타이머를 설정합니다.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">%1$s와 %2$s 사이의 높이를 설정한다 dp.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">페이지 높이를 80과 640 dp 사이에서 설정합니다.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">ID가 다른 하나 또는 두 개의 셀을 사용하십시오. 그렇지 않으면 컴팩트 바는 표준 레이아웃을 사용합니다.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">버튼을 사용하기 전에 페이지가 닫습니다. 페이지를 열어두기 위해 페이지를 선택합니다.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">확장 된 뷰를 활성화하여 패널을 엽니 다.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">입력한 설정만 변경됩니다.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: 잘못된 색상 “%2$s”.</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">콘텐츠와 함께 1 ~ 8 페이지를 추가하십시오.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · 이미지 크기를 줄입니다. 메시지 한도는 약 1 MB입니다.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">스 와이프는 보기를 닫지만 요소를 저장합니다.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">앱을 여는 것은 설정에서 해제됩니다. 제스처는 대신 Tasker를 알려줍니다.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">파일 너무 큰</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">복사된 데이터에는 토큰이 포함되지 않습니다. 붙여진 변경 내용을 적용하려면 가져오기를 선택합니다.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">붙여넣기</string>
+    <string name="inline_copy_9aafa61c" formatted="false">복사</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">파일 열기</string>
+    <string name="inline_save_file_14bfef85" formatted="false">파일 저장</string>
+    <string name="inline_import_580ed47d" formatted="false">가져오기</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">프로젝트는 토큰 없이 이 장치에 저장됩니다. 프로젝트를 저장하면 섬에 아무것도 보내지 않습니다.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">프로젝트 이름</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">새로운 것으로 저장</string>
+    <string name="inline_update_42940a34" formatted="false">업데이트</string>
+    <string name="inline_search_a52581e4" formatted="false">검색</string>
+    <string name="inline_all_b05db1a9" formatted="false">모두</string>
+    <string name="inline_rename_3b70a9be" formatted="false">이름 바꾸기</string>
+    <string name="inline_duplicate_ae837577" formatted="false">복제</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">삭제 확인</string>
+    <string name="inline_delete_df25eeee" formatted="false">삭제</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">저장된 아일랜드 요소</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">사용자 정의 작업:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">무시</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">액션 옵션 숨기기</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">모든 행동과 질서</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">항목에 1 ~ 23 개의 요소를 제공하십시오.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">그룹은 요소만 저장합니다. 패널을 여는 것과 같은 명령을 별도로 보냅니다.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">알 수 없는 동작: %1$s</string>
+    <string name="manage_token">토큰 표시 또는 변경</string>
+    <string name="token_value">토큰</string>
+    <string name="save_token">토큰 저장</string>
+    <string name="change_token">토큰 변경?</string>
+    <string name="token_warning">저장 Tasker 작업 및 프로필은 다시 저장할 때까지 작동하지 않습니다. Send Intent에서 토큰도 업데이트합니다.</string>
+    <string name="licenses">라이센스</string>
+    <string name="signature_detail">서명 인증서 지문\n%1$s</string>
+    <string name="portable_explanation">이러한 은퇴 옵션은 새로운 Essentials 구성에서 사용할 수 없습니다.</string>
+    <string name="no_matches">일치하는 요소 없음</string>
+    <string name="unsupported_target">다른 타입을 선택한다. 이 명령은 %1$s와 함께 사용할 수 없습니다.</string>
+    <string name="variable_delivery_description">명령 상태 코드</string>
+    <string name="variable_feedback_description">명령 결과 및 건너뛴 변경 사항</string>
+    <string name="delivery_sent">Essentials로 보내다. 결과를 위해 섬을 확인하십시오.</string>
+    <string name="delivery_offline">보내지 않았다. 먼저 Essentials에 연결한다.</string>
+    <string name="delivery_pending">보내기를 기다리고 있습니다.</string>
+    <string name="delivery_cancelled">보내지 않았다. 연결 또는 요소가 변경되었습니다. 다시 시도하십시오.</string>
+    <string name="delivery_failed">배달을 확인할 수 없었다. Essentials로 연결을 확인합니다.</string>
+    <string name="delivery_blocked">통합 설정에서 앱을 열도록 허용합니다.</string>
+    <string name="delivery_wrong_type">이 명령은 컴팩트 바에서만 작동합니다.</string>
+    <string name="delivery_brief_inactive">이 개요 카드를 열고 다시 시도하십시오.</string>
+    <string name="delivery_missing">컴팩트 바는 찾을 수 없습니다. ID를 확인하거나 컴팩트 바를 먼저 저장하십시오.</string>
+    <string name="delivery_no_line">줄을 표시하려면 옵션에서 “줄 허용”을 활성화합니다.</string>
+    <string name="delivery_no_view">확장 된보기를 활성화하고 컴팩트 바에 콘텐츠를 추가하십시오.</string>
+    <string name="delivery_saved">앱에서 저장되었습니다.</string>
+    <string name="delivery_no_match">제거할 일치하는 요소가 없습니다.</string>
+    <string name="delivery_removed">앱에서 제거 · %1$d.</string>
+    <string name="delivery_resync">다시 연결하면 목록이 업데이트됩니다.</string>
+    <string name="delivery_follow_up">다음 요청</string>
+    <string name="delivery_no_audio">오디오 패널이 건너뜁니다. Essentials이 오디오 첨부 파일을 지원하는지 확인합니다.</string>
+    <string name="delivery_no_extensions">은퇴 한 타이머 또는 스 와이프 액션이 건너 뛰었습니다. 다른 설정이 유지되었습니다.</string>
+    <string name="connection_approval">Essentials에서 Island → Island 앱을 열고 Tasker Island Integration를 켜고 액세스를 허용합니다.</string>
+    <string name="connection_verify">액세스를 확인할 수 없습니다. Essentials 어디서 왔는지 확인해 보세요. 신뢰할 수 있다면 Island 앱에서 다시 액세스 할 수 있습니다.</string>
+    <string name="connection_disconnected">액세스 권한 부여. 다시 연결하려면 섬과 이 애드온이 Essentials에 있는지 확인합니다.</string>
+    <string name="essentials_github">Essentials 에 GitHub</string>
+    <string name="settings_brief">설정 개요</string>
+    <string name="settings_attach">첨부 파일 설정</string>
+    <string name="settings_island">아일랜드 설정</string>
+    <string name="settings_failed">설정을 열 수 없습니다. Essentials을 열고 섬을 선택합니다.</string>
+    <string name="help_brief">Essentials에서 아일랜드 열기 → 개요 → 추가 기능이 활성화되어 있는지 확인합니다.</string>
+    <string name="help_option">아일랜드 앱에서 애드온을 열어 스위치를 찾습니다.</string>
+    <string name="help_attach">플레이어를 확장하고 아일랜드 설정에서 오디오 첨부 파일을 허용합니다.</string>
+    <string name="help_track">선택한 트랙을 재생하고 플레이어를 확장합니다.</string>
+    <string name="help_pill">Island 앱에서는 이 애드온이 표시되어 있는지 확인합니다.</string>
+    <string name="help_missing">요소가 보이지 않는가?</string>
+    <string name="help_hidden">편집기에서 \"Show compact bar\"를 켜고 다시 보내십시오.</string>
+    <string name="help_page">Options에서 카드 페이지를 활성화하여 버튼을 사용합니다.</string>
+    <string name="help_unsupported">오디오 첨부 파일을 사용할 수 없습니다. Essentials 업데이트를 확인합니다.</string>
+    <string name="help_view">패널이 비어 있으면 Essentials 이 애드온에 대한 사용자 지정 보기를 허용하는지 확인합니다.</string>
+    <string name="impact_batch">그룹을 구한다. 동일한 유형과 ID를 가진 요소가 업데이트됩니다.</string>
+    <string name="impact_new">요소를 추가하게 됩니다.</string>
+    <string name="impact_merge">당신이 채우는 필드만 바뀔 것입니다.</string>
+    <string name="impact_replace">저장된 요소를 이 ID로 바꿉니다.</string>
+    <string name="impact_lost">공간을 만들기 위해 앱이 제거됩니다.</string>
+    <string name="impact_expand">전송 후 앱이 확장을 요청합니다.</string>
+    <string name="impact_peek">전송 후, 응용 프로그램은 라인을 요청합니다.</string>
+    <string name="impact_expiry">요소는 %1$s s 후에 사라집니다.</string>
+    <string name="impact_remove">앱에서 제거할 요소 및 Essentials: %1$d. 프로젝트와 Tasker 프로파일이 유지됩니다.</string>
+    <string name="impact_resend">현재 목록을 Essentials로 보냅니다.</string>
+    <string name="impact_open">Essentials 열어달라고 요청하라 Tasker Island Integration.</string>
+    <string name="impact_line">선을 보여달라고 부탁한다. 요청 사이에 10초를 기다립니다.</string>
+    <string name="impact_view">시야를 넓혀달라고 부탁한다. 요청 사이에 30 초를 기다립니다.</string>
+    <string name="review_check">구성 확인</string>
+    <string name="review_invalid">보내지 않았다. 유형, ID 및 필드 값을 확인합니다.</string>
+    <string name="review_details">세부 사항</string>
+    <string name="review_offline_remove">요소는 앱에서 제거됩니다. Essentials 다시 연결할 때 업데이트된 목록을 가져옵니다.</string>
+    <string name="review_offline">저장된 요소는 다시 연결할 때 Essentials에 도달합니다. Expand와 같은 일회성 명령은 다시 실행되지 않습니다.</string>
+    <string name="help_no_effect">아무 일도 일어나지 않았나요?</string>
+    <string name="help_open">Essentials에서 Island에서 앱을 열 수 있는 권한을 확인하십시오.</string>
+    <string name="help_expand">30초를 기다리고 Essentials에서 사용자 지정 보기 액세스를 확인합니다.</string>
+    <string name="help_peek">이 애드온이 선을 표시하고 Essentials에서 \"Line peek\"를 켜도록 허용합니다. 열린 아일랜드 패널을 닫고 다시 시도하기 전에 10 초를 기다리십시오.</string>
+    <string name="review_save">앱에 저장</string>
+    <string name="review_send">명령 보내기</string>
+    <string name="warn_panel_only">컴팩트 바와 라인이 꺼져 있습니다. 명령을 사용하여 사용 가능한 경우 확장 된보기를 엽니 다.</string>
+    <string name="warn_hidden">\"Show compact bar\"를 켜고 카메라로 볼 수 있습니다.</string>
+    <string name="after_send_choose_one">전송 후, 당신은 라인을 표시하거나 확장 된보기를 열 수 있습니다, 둘 다 아니다.</string>
+    <string name="warn_swipe">이 이벤트는 더 이상 사용할 수 없습니다.</string>
+    <string name="warn_long_press">Essentials에 설정된 긴 언론 행동이 우선 순위가됩니다.</string>
+    <string name="warn_tone">Essentials 컴팩트 바 텍스트 색상을 설정합니다.</string>
+    <string name="warn_brief_card_tap_replaces_page">Essentials의 지원되는 버전에서 카드는 페이지를 여는 대신 탭 작업을 실행합니다.</string>
+    <string name="warn_brief_card_tap_unsupported">이 버전의 Essentials은 개요 카드에 대한 사용자 정의 탭 작업을 지원하지 않습니다.</string>
+    <string name="warn_emoji">이모티콘을 표시하기 위해 이미지를 제거합니다.</string>
+    <string name="review_test">추가하기 전에 확인</string>
+    <string name="review_json">구성을 읽을 수 없습니다. JSON 형식을 확인합니다.</string>
+    <string name="warn_priority">일반 우선 순위를 사용하도록 우선 순위 재정의를 지웁니다.</string>
+    <string name="builder_shape_empty_preview">카드 제목</string>
+    <string name="brief_shape_unsupported">Essentials 버전은 넓은 카드만 표시하고 자체 레이아웃을 사용합니다.</string>
+    <string name="review_audio_unavailable">이 첨부 파일을 시도하려면 오디오 첨부 파일을 지원하는 Essentials 버전에 연결하십시오.</string>
+    <string name="export_preview_tasker_values">Tasker 작업이 실행될 때 변수를 입력합니다. 애드온 동작 전에 자신의 변수를 설정합니다.</string>
+    <string name="brief_shape_pair_hint">사각형과 넓은 카드를 혼합하려면 각 카드에 다른 ID를 부여하고 여기에서 모양을 선택하십시오. Essentials에서 이 애드온에 대한 모양 집합은 개별 선택을 재정의합니다.</string>
+    <string name="review_sample_value">예제</string>
+    <string name="review_sample_warning">이 미리보기는 샘플 데이터를 사용합니다. 실제 값을 보려면 Tasker에서 작업을 실행합니다.</string>
+    <string name="review_send_literal">어쨌든 보내기</string>
+    <string name="review_save_literal">어쨌든 저장</string>
+    <string name="review_send_literal_warning">테스트는 샘플 값이 아닌 변수 이름을 서면으로 사용합니다.</string>
+    <string name="review_literal_unavailable">Tasker 이 테스트가 실행되기 전에 텍스트 이외의 필드를 입력해야 합니다. Tasker에서 작업을 실행합니다.</string>
+    <string name="review_command_not_run">Tasker 작업이 실행될 때 변수를 입력합니다. 이 명령은 미리보기에서 실행되지 않습니다.</string>
+    <string name="review_sent_short">Essentials로 보내기</string>
+    <string name="review_saved_offline">앱에서 저장되었습니다. 보내지 않았다.</string>
+    <string name="review_audio_skipped">Essentials 이 부착을 사용할 수 없습니다.</string>
+    <string name="review_extensions_short">Essentials를 위해 내보낼 때 은퇴 한 옵션은 생략됩니다.</string>
+    <string name="review_follow_up_short">미리보기 또는 열기: %1$s</string>
+    <string name="profile_offer_title">Tasker 프로필도 저장하시겠습니까?</string>
+    <string name="profile_offer_description">템플릿이 준비되었습니다. 프로파일에는 작업이 포함되어 있으며 Tasker 실행시기를 알려줍니다.</string>
+    <string name="profile_offer_save">프로필 파일 저장</string>
+    <string name="profile_offer_skip">지금은 아니다</string>
+    <string name="profile_intro">프로필을 선택하고 파일을 저장 한 다음 Tasker로 가져옵니다.</string>
+    <string name="profile_battery">라이브 배터리 레벨</string>
+    <string name="profile_battery_desc">배터리 잔량이 변경되면 컴팩트 바를 업데이트합니다.</string>
+    <string name="profile_charging_desc">당신이 플러그를 꽂을 때 나타납니다. 플러그를 뽑으면 사라집니다.</string>
+    <string name="profile_help">프로필을 어떻게 가져오나요?</string>
+    <string name="profile_import_step">Tasker에서 프로필 탭을 잡고 가져오기를 선택합니다. 프로젝트 바에서 가져오지 마세요.</string>
+    <string name="profile_setup_step">토큰 없이 저장한 경우 각 Island Action을 열면 Tasker입니다. 내보내기 → 저장을 선택 Tasker, 다음 프로필을 활성화.</string>
+    <string name="profile_open_tasker">열기 Tasker</string>
+    <string name="profile_private_warning">개인 파일에는 액세스 토큰이 포함되어 있습니다. 공유하지 마십시오. 프로필을 가져온 후 삭제합니다.</string>
+    <string name="profile_save_private">오직 나를 위해</string>
+    <string name="profile_save_shareable">토큰 없이 저장</string>
+    <string name="profile_private_saved">개인 파일을 저장합니다. Tasker에서 프로파일을 잡고 가져오기를 선택합니다. 가져온 후 파일을 삭제합니다.</string>
+    <string name="profile_private_local_only">토큰이 있는 파일의 이 장치에서 폴더를 선택하십시오.</string>
+    <string name="profile_saved">파일을 저장했습니다. Tasker에서 프로파일을 잡고 가져오기를 선택합니다.</string>
+    <string name="profile_save_failed">프로필 파일을 저장할 수 없습니다.</string>
+    <string name="image_size_title">이미지 너무 큰</string>
+    <string name="image_size_confirm">이 이미지는 Tasker에 비해 너무 큽니다. 그것없이 나머지를 저장하거나 돌아가서 더 작은 이미지를 사용하십시오.</string>
+    <string name="image_size_save_without">이미지 없이 저장</string>
+    <string name="image_size_omitted">너무 크기 때문에 이미지가 건너 뛰었습니다.</string>
+    <string name="tasker_size_title">구성이 너무 큽니다.</string>
+    <string name="tasker_size_reduce">Tasker로 보낼 데이터가 너무 많습니다. 더 작거나 적은 이미지를 사용하고 다시 시도하십시오.</string>
+    <string name="line_preview_label">라인 미리보기</string>
+    <string name="pill_text_colors_from_essentials">Essentials 컴팩트 바 텍스트 색상을 제어합니다.</string>
+    <string name="pill_icon_chip_hint">아일랜드 악센트를 사용하는 아이콘의 경우 칩 모드는 배경에 악센트를 넣고 아이콘을 검정색으로 표시합니다. 아이콘의 악센트를 사용하기 위해이 애드온에 대해 \"칩으로 표시\"를 끕니다.</string>
+    <string name="tone_follows_essentials">이것은 섬의 현재 색상을 따릅니다. 음악과 함께 바뀔 수 있습니다.</string>
+    <string name="export_save_does_not_run">여기에 저장하면 작업이 구성됩니다. Tasker에서 작업을 실행하여 요소를 보냅니다.</string>
+    <string name="export_copy_does_not_send">복사는 아무것도 보내지 않습니다. 지금 시도하려면 테스트를 선택하십시오.</string>
+    <string name="builder_line_tap_note">줄을 두드리면 활성화된 경우 확장된 뷰가 열립니다. 컴팩트 바의 탭 액션을 실행하지 않습니다.</string>
+    <string name="builder_document_failed">이 JSON 또는 파일을 사용할 수 없습니다. 다시 시도하려면 가져오기 JSON를 엽니다.</string>
+    <string name="builder_document_saved">JSON 파일 저장.</string>
+    <string name="builder_library_failed">라이브러리를 업데이트할 수 없습니다. 다시 시도하기 위해 열어라.</string>
+    <string name="builder_feedback_topic_line">텍스트의 선</string>
+    <string name="builder_feedback_topic_colors">아이콘 색상</string>
+    <string name="builder_feedback_topic_gestures">몸짓</string>
+    <string name="builder_feedback_topic_id">요소 ID</string>
+    <string name="builder_feedback_topic_tasker">Tasker 변수</string>
+    <string name="builder_feedback_topic_export">내보내기</string>
+    <string name="builder_feedback_topic_brief">개요 카드</string>
+    <string name="builder_feedback_topic_image">이미지</string>
+    <string name="builder_inline_full_preview_hint">미리보기를 확장하여 전체 보기를 볼 수 있습니다.</string>
+    <string name="builder_appearance_preview_note">여기서 컨트롤을 시도해 보세요. 미리보기는 Tasker 또는 Essentials에 아무것도 보내지 않습니다.</string>
+    <string name="builder_feedback_open">피드백 보기</string>
+    <string name="main_navigation_tip">새로운 제스처 · 화면의 아무 곳이나 스 와이프하여 편집기를 열고 단계를 이동합니다. 다시 가기 위해 오른쪽으로 쓸어넘기세요.</string>
+    <string name="appearance_reduce_motion">모션 감소</string>
+    <string name="appearance_reduce_motion_description">전환없이 페이지와 패널을 표시합니다. 피드백이 눈에 띄게 유지됩니다.</string>
+    <string name="preview_interaction_note">컴팩트한 막대 또는 선을 탭하거나 눌러 액션을 확인합니다. 아무것도 보내지 않았다.</string>
+    <string name="preview_interaction_tap">탭 시도</string>
+    <string name="preview_interaction_hold">긴 언론을 사용해 보세요</string>
+    <string name="preview_interaction_tapped">탭</string>
+    <string name="preview_interaction_held">누르고 붙들기</string>
+    <string name="preview_interaction_host_default">Essentials 결정</string>
+    <string name="preview_interaction_variable">Tasker 실행 시 동작 설정</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">캡슐</string>
+    <string name="preview_interaction_short_note">탭하거나 길게 누릅니다. 아무것도 보내지 않았다.</string>
+    <string name="preview_controls_note">여기서 컨트롤을 시도해 보세요. 아무것도 보내지 않았다.</string>
+    <string name="preview_option_on">스위치 온</string>
+    <string name="preview_option_off">스위치 끄기</string>
+    <string name="preview_brief_tapped">개요 카드를 탭</string>
+    <string name="preview_panel_tapped">패널 탭</string>
+    <string name="preview_attachment_hide">오디오 패널 숨기기</string>
+    <string name="preview_attachment_show">오디오 패널 표시</string>
+    <string name="preview_attachment_hidden">미리보기에 숨겨진 오디오 패널</string>
+    <string name="preview_attachment_shown">미리보기에 표시된 오디오 패널</string>
+    <string name="preview_line_opens_view">확장 된보기를 엽니 다</string>
+    <string name="preview_line_no_view">확장 된보기가 열리지 않음</string>
+    <string name="preview_brief_opened">개요 페이지 열기</string>
+    <string name="unknown_tasker_variable">알 수 없는 Tasker 변수: %1$s</string>
+    <string name="invalid_tasker_query">무엇을 체크인할지 선택 Tasker.</string>
+    <string name="app_language">앱 언어</string>
+    <string name="language_no_results">일치하는 언어 없음</string>
+    <string name="whats_new_language_body">이름 또는 언어 코드로 검색합니다. 편집자와 Tasker 편집자는 당신의 선택을 사용합니다.</string>
+    <string name="whats_new_translation_body">행을 길게 눌러 번역하거나 설정에서 누락된 레이블을 검토합니다. 변경 내용을 XML로 내보낼 수 있습니다. 내보내기 단계는 이제 구성에 중점을 둡니다.</string>
+    <string name="whats_new_hosts">자동화 앱</string>
+    <string name="whats_new_hosts_body">같은 플러그인을 사용 Tasker, MacroDroid 또는 Automate. 아일랜드 액션, 이벤트 또는 조건을 선택합니다.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">버전 %1$s</string>
+    <string name="whats_new_preview">한눈에 보는 컴팩트 바 및 라인</string>
+    <string name="whats_new_preview_body">고정 된 미리보기는 더 넓은 컴팩트 바와 둘 다 맞을 때 함께 라인을 보여줍니다. 탭하거나 아래로 스와이프하여 확장합니다. 캡슐을 켜서 컬러 모양을 확인하십시오.</string>
+    <string name="whats_new_test">섬에서 미리보기 또는 테스트</string>
+    <string name="whats_new_test_body">아무것도 보내지 않고 미리보기에서 개요 카드, 스위치, 버튼 및 페이지를 사용해보십시오. Essentials에서 실제 테스트를 위해 테스트를 선택하십시오.</string>
+    <string name="whats_new_feedback">한 곳에서의 피드백</string>
+    <string name="whats_new_feedback_body">피드백은 경고, 요소가 숨겨져있을 수있는 이유 및 최신 테스트 결과를 보여줍니다.</string>
+    <string name="whats_new_navigation">더 명확한 옵션 및 탐색</string>
+    <string name="whats_new_navigation_body">단계 또는 화면을 변경하도록 스 와이프합니다. 애니메이션을 줄이려면 설정 → 외관 → 동작 감소를 엽니다.</string>
+    <string name="whats_new_images">이미지를 추가하는 더 많은 방법</string>
+    <string name="whats_new_images_body">파일, 이미지 링크 또는 Tasker 변수에서 이미지를 선택하십시오. 연결된 이미지는 다운로드에 저장되지 않습니다.</string>
+    <string name="whats_new_fixes">더 꾸준한 건축업자</string>
+    <string name="whats_new_fixes_body">스크롤링은 더 이상 실수로 미리보기를 닫지 않습니다. 테스트는 더 이상 기본 컴팩트 막대를 두 번 표시하지 않습니다.</string>
+    <string name="whats_new_original">원본 Essentials</string>
+    <string name="whats_new_original_body">애드온은 원본 Essentials에서 지원하는 기능을 사용합니다.</string>
+    <string name="whats_new_options">더 명확한 지원되는 옵션</string>
+    <string name="whats_new_options_body">새로운 구성은 은퇴 한 타이머, 스 와이프 작업 및 앱 변형을 생략합니다. 컴팩트 바, 개요 카드, 첨부 파일 및 스위치를 계속 사용할 수 있습니다.</string>
+    <string name="whats_new_profiles">기존 프로파일</string>
+    <string name="whats_new_profiles_body">기존 프로필은 여전히 열려 있습니다. 전송 및 내보내기는 지원되는 설정을 유지하고 은퇴 옵션을 건너 뜁니다.</string>
+    <string name="whats_new_compact">컴팩트 바에 틈 없음</string>
+    <string name="whats_new_compact_body">텍스트는 누락 된 아이콘의 위치를 차지합니다. 빈 컴팩트 바는 더 이상 섬에 점을 추가하지 않습니다.</string>
+    <string name="whats_new_fields">더 명확한 양식</string>
+    <string name="whats_new_fields_body">메시지는 수정해야 할 필드를 가리킵니다. 액션 이름은 편집기와 Tasker에서 일치합니다.</string>
+    <string name="whats_new_expiry">저장된 카드 및 Tasker 변수</string>
+    <string name="whats_new_expiry_body">재시작 후 만료가 다시 확인됩니다. 대상 변수가 비어 있으면 새 작업이 중지됩니다. 당신은 여전히 빈 값으로 표시 텍스트를 지울 수 있습니다.</string>
+</resources>

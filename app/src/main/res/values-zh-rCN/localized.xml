@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - 显示</string>
+    <string name="profile_remove">%1$s - 移除</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">保存元素</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">应用程序更新</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">显示岛上 Tasker、MacroDroid 或 Automate 的内容。</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">复制Send Intent</string>
+    <string name="update_notification_title">版本 %1$s 可用</string>
+    <string name="update_notification_text">查看发生了什么变化并获取 GitHub 的更新。</string>
+    <string name="essentials_original">原创 Essentials</string>
+    <string name="essentials_unknown_publisher">无法识别的 Essentials 签名。在授予访问权限之前检查应用程序的来源。</string>
+    <string name="essentials_not_found">安装 Essentials 以显示岛上的元素。</string>
+    <string name="essentials_extended_supported">Essentials 控制显示时间和滑动手势。</string>
+    <string name="essentials_extended_unsupported">Essentials 已不再支持此选项。请选择其他选项。</string>
+    <string name="host_connected">已连接到 Essentials。</string>
+    <string name="host_disconnected">与 Essentials 的连接已断开。</string>
+    <string name="host_access_revoked">访问权限被撤销：%1$s</string>
+    <string name="updates_heading">安装版本 %1$s</string>
+    <string name="updates_description">大约每天一次检查 GitHub 是否有新的稳定版本。</string>
+    <string name="updates_notification_switch">每天检查并通知我</string>
+    <string name="updates_allow_notifications">允许通知</string>
+    <string name="updates_enable_again">重新打开检查以获取更新警报。</string>
+    <string name="updates_check_failed">无法检查更新。稍后再试。</string>
+    <string name="updates_current">你是最新的。</string>
+    <string name="updates_checking">正在检查…</string>
+    <string name="updates_settings_unavailable">无法打开通知设置。</string>
+    <string name="updates_no_browser">无法打开发布页面。</string>
+    <string name="updates_download">查看 GitHub 上的版本 %1$s</string>
+    <string name="plugin_event_support">选定的岛事件将启动您的任务。可用事件取决于 Essentials。</string>
+    <string name="plugin_event_dismiss_description">Essentials 不再发送此事件。</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">岛</string>
+    <string name="main_essentials_connected">已连接到 Essentials</string>
+    <string name="main_connect_essentials">连接到 Essentials</string>
+    <string name="main_saved_items_empty">发送一个编辑器元素或Tasker以查看此处。</string>
+    <string name="main_remove_all_items">删除所有元素</string>
+    <string name="main_appearance">外观</string>
+    <string name="main_appearance_summary">主题和颜色</string>
+    <string name="main_host">与 Essentials 的连接</string>
+    <string name="main_host_summary">连接状态和权限</string>
+    <string name="main_api">访问和集成</string>
+    <string name="main_api_summary">谁可以打开应用程序并发送命令</string>
+    <string name="main_diagnostics_summary">发送测试或查看最近的事件</string>
+    <string name="main_updates_summary">版本和通知</string>
+    <string name="main_about">关于</string>
+    <string name="main_about_summary">许可证和来源</string>
+    <string name="main_back_to_settings">返回设置</string>
+    <string name="palette_custom_contrast">该应用程序会调整所选颜色以保持文本可读。</string>
+    <string name="appearance_palette">配色方案</string>
+    <string name="main_app_theme">应用主题</string>
+    <string name="main_api_token">API 代币</string>
+    <string name="main_api_token_description">该插件会为您添加令牌。在Send Intent中，自己粘贴。如果您更改令牌，请再次保存您的操作。</string>
+    <string name="main_generate_token">生成新令牌</string>
+    <string name="main_allow_unauthenticated">允许没有令牌的命令</string>
+    <string name="main_unauthenticated_warning">任何应用程序都能够发送命令并读取事件数据。即使关闭此选项，其他应用程序也可以发送虚假的 TAPPED 事件。</string>
+    <string name="main_allow_open_app">让小岛打开这个应用程序</string>
+    <string name="main_open_app_note">关闭此功能后，手势将向 Tasker 发送事件，而无需打开应用程序。</string>
+    <string name="main_manual_json_test">使用 JSON 进行测试</string>
+    <string name="main_paste_configuration">粘贴JSON</string>
+    <string name="main_configuration_error">配置错误：%1$s</string>
+    <string name="main_event_log">近期活动</string>
+    <string name="main_no_events">还没有活动。</string>
+    <string name="main_gpl_notice">没有保修。您可以在GPLv3下重新分发和修改该程序。</string>
+    <string name="main_no_active_connection">未连接到 Essentials。</string>
+    <string name="main_connected_schema">连接到 Essentials · SDK %1$s</string>
+    <string name="main_host_supports_attachments">提供音频附件。</string>
+    <string name="main_host_no_attachments">音频附件在此版本的 Essentials 中不可用。</string>
+    <string name="main_revoke_access">撤销访问权限</string>
+    <string name="main_revoke_title">要断开与 Essentials 的连接吗？</string>
+    <string name="main_revoke_body">这将从岛上删除该附加组件的元素。要恢复它们，请启用 Essentials 中的附加组件并再次允许访问。</string>
+    <string name="warn_track_title_limit">Essentials 检查标题的前 120 个字符。</string>
+    <string name="warn_cell_text_limit">每个紧凑的栏字段最多可容纳32个字符。</string>
+    <string name="warn_switch_title_limit">交换机名称最多可显示 48 个字符。</string>
+    <string name="preview_approximate">大致预览</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="other">已保存 %1$d 个元素</item>
+    </plurals>
+    <string name="invalid_tasker_token">在自动化应用程序中重新打开此操作并再次保存。</string>
+    <string name="invalid_configuration">检查动作设置并再次保存。</string>
+    <string name="send_invalid_json">命令被拒绝。检查 JSON 格式。</string>
+    <string name="send_rejected">命令被拒绝：%1$s</string>
+    <string name="query_fork">退役查询</string>
+    <string name="plugin_forkstate">退休状态</string>
+    <string name="variable_kind_description">岛元素类型：item, brief, attach or option</string>
+    <string name="variable_key_description">元素编号</string>
+    <string name="variable_gesture_description">触发事件的动作或手势</string>
+    <string name="variable_id_description">按钮或开关 ID</string>
+    <string name="variable_value_description">按钮值、提交文本、页码或开关状态</string>
+    <string name="variable_data_description">来自元素的额外数据</string>
+    <string name="variable_installed_description">是否安装Essentials</string>
+    <string name="variable_connected_description">应用程序是否连接到Essentials</string>
+    <string name="variable_version_description">Essentials 的版本</string>
+    <string name="variable_fork_description">此已退役的查询始终返回 false。</string>
+    <string name="variable_active_description">元素是否已保存且未过期</string>
+    <string name="variable_items_description">已保存的未过期元素的ID</string>
+    <string name="inline_provider_card_preview_sdk">自定义卡片预览</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">查看手势和事件</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">当开关被移除时</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">复制Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">已复制。将其粘贴到 Send Intent 中的 Extra 字段中。</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON复制。</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">导出和测试忽略已退休的计时器和滑动回调。其他设置仍保留在草稿中。</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">预览（大约）</string>
+    <string name="inline_change_type_76b6f152" formatted="false">更改类型？</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">未保存的更改将会丢失。</string>
+    <string name="inline_change_de2d4f3d" formatted="false">改变</string>
+    <string name="inline_cancel_369629f8" formatted="false">取消</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">无效JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">清除表格？</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">您将丢失您输入的值。</string>
+    <string name="inline_clear_7c4091b8" formatted="false">清除</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">退役选项</string>
+    <string name="inline_view_preview_29c42fe5">展开时</string>
+    <string name="inline_warnings_1_s_ccf2942d">警告 (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker 提供这些值</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">此操作会在页面打开后立即将其关闭。</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">没有效果</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">审查行动顺序</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">添加 1 到 23 个有效元素。</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">将 ID 留空以使用“default”。</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">如果没有 ID，新元素将替换 ID 为“default”的元素。</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">输入从 0 到 100 的进度。</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">输入 0 到 86400 秒之间的持续时间。</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">启用扩展视图以设置计时器。</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">将高度设置在 %1$s 和 %2$s dp 之间。</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">将页面高度设置在 80 到 640 之间 dp。</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">使用一个或两个具有不同ID的单元格。 否则,紧凑型条采用其标准布局。</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">在您可以使用按钮之前，页面将关闭。选择“显示页面”以使其保持打开状态。</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">启用扩展视图以打开面板。</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">只有您输入的设置才会更改。</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s：无效颜色“%2$s”。</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">添加 1 到 8 页内容。</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · 缩小图像尺寸。消息限制约为 1 MB。</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">滑动会关闭视图，但会保存元素。</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">“设置”中已关闭打开应用程序。该手势将改为通知 Tasker。</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">文件太大</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">复制的数据不包括您的令牌。选择导入以应用粘贴的更改。</string>
+    <string name="inline_paste_2e1acf23" formatted="false">粘贴</string>
+    <string name="inline_copy_9aafa61c" formatted="false">复制</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">打开文件</string>
+    <string name="inline_save_file_14bfef85" formatted="false">保存文件</string>
+    <string name="inline_import_580ed47d" formatted="false">导入</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">项目保存在此设备上，无需令牌。保存项目不会给岛上带来任何影响。</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">项目名称</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">另存为新的</string>
+    <string name="inline_update_42940a34" formatted="false">更新</string>
+    <string name="inline_search_a52581e4" formatted="false">搜索</string>
+    <string name="inline_all_b05db1a9" formatted="false">全部</string>
+    <string name="inline_rename_3b70a9be" formatted="false">重命名</string>
+    <string name="inline_duplicate_ae837577" formatted="false">重复</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">确认删除</string>
+    <string name="inline_delete_df25eeee" formatted="false">删除</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">保存的岛元素</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">自定义操作：</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">忽略</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">隐藏操作选项</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">所有动作和顺序</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">在条目中提供 1 到 23 个元素。</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">组仅保存元素。单独发送命令，例如打开面板。</string>
+    <string name="inline_unknown_action_1_s_d764d85a">未知行动：%1$s</string>
+    <string name="manage_token">显示或更改令牌</string>
+    <string name="token_value">代币</string>
+    <string name="save_token">保存令牌</string>
+    <string name="change_token">更改令牌？</string>
+    <string name="token_warning">保存的 Tasker 操作和配置文件将停止工作，直到您再次保存它们。也更新Send Intent中的令牌。</string>
+    <string name="licenses">许可证</string>
+    <string name="signature_detail">签名证书指纹\n%1$s</string>
+    <string name="portable_explanation">这些已停用的选项在新的 Essentials 配置中不可用。</string>
+    <string name="no_matches">没有匹配的元素</string>
+    <string name="unsupported_target">选择其他类型。该命令不能与 %1$s 一起使用。</string>
+    <string name="variable_delivery_description">命令状态码</string>
+    <string name="variable_feedback_description">命令结果和跳过的更改</string>
+    <string name="delivery_sent">发送至Essentials。检查岛上的结果。</string>
+    <string name="delivery_offline">未发送。首先连接到Essentials。</string>
+    <string name="delivery_pending">等待发送。</string>
+    <string name="delivery_cancelled">未发送。连接或元素已更改。再试一次。</string>
+    <string name="delivery_failed">无法确认交货。检查与 Essentials 的连接。</string>
+    <string name="delivery_blocked">允许应用程序在集成设置中打开。</string>
+    <string name="delivery_wrong_type">此命令仅与紧凑型条条配合使用。</string>
+    <string name="delivery_brief_inactive">打开此概览卡,然后重试。</string>
+    <string name="delivery_missing">不能找到紧凑型吧台。 先检查身份证或保存小巧的栏。</string>
+    <string name="delivery_no_line">要显示该行,请在选项中启用“允许线”。</string>
+    <string name="delivery_no_view">启用扩展视图,并为紧凑型栏添加内容。</string>
+    <string name="delivery_saved">保存在应用程序中。</string>
+    <string name="delivery_no_match">没有要删除的匹配元素。</string>
+    <string name="delivery_removed">已从应用程序中删除·%1$d。</string>
+    <string name="delivery_resync">当您重新连接时，该列表将会更新。</string>
+    <string name="delivery_follow_up">下一个请求</string>
+    <string name="delivery_no_audio">音频面板已跳过。检查Essentials是否支持音频附件。</string>
+    <string name="delivery_no_extensions">已停用的计时器或滑动操作被跳过。保留其他设置。</string>
+    <string name="connection_approval">在Essentials中，打开Island → Island应用程序，打开Tasker Island Integration并允许访问。</string>
+    <string name="connection_verify">无法验证访问。检查Essentials来自哪里。如果您信任它，请在 Island 应用程序下再次允许访问。</string>
+    <string name="connection_disconnected">已授予访问权限。要重新连接，请检查 Essentials 中的 Island 和此附加组件是否已打开。</string>
+    <string name="essentials_github">Essentials 关于 GitHub</string>
+    <string name="settings_brief">概览设置</string>
+    <string name="settings_attach">附件设置</string>
+    <string name="settings_island">岛设置</string>
+    <string name="settings_failed">无法打开设置。打开Essentials并选择岛。</string>
+    <string name="help_brief">在Essentials中,打开岛→概述 → 部分,并检查是否启用了附加组件。</string>
+    <string name="help_option">在 Island 应用程序中打开插件以找到开关。</string>
+    <string name="help_attach">展开播放器并在岛设置中允许音频附件。</string>
+    <string name="help_track">播放所选曲目并展开播放器。</string>
+    <string name="help_pill">在 Island 应用程序中，确保此附加组件可见。</string>
+    <string name="help_missing">看不到该元素？</string>
+    <string name="help_hidden">在编辑器中打开“显示紧凑型条”并再次发送。</string>
+    <string name="help_page">在选项中启用卡片页面以使用按钮。</string>
+    <string name="help_unsupported">音频附件不可用。检查 Essentials 更新。</string>
+    <string name="help_view">如果面板为空，请检查 Essentials 是否允许此附加组件自定义视图。</string>
+    <string name="impact_batch">拯救团体。具有相同类型和ID的元素将被更新。</string>
+    <string name="impact_new">您将添加一个元素。</string>
+    <string name="impact_merge">只有您填写的字段才会改变。</string>
+    <string name="impact_replace">您将用此 ID 替换已保存的元素。</string>
+    <string name="impact_lost">为了腾出空间，应用程序将删除</string>
+    <string name="impact_expand">发送后，应用程序将请求扩展。</string>
+    <string name="impact_peek">发送后，应用程序将请求线路。</string>
+    <string name="impact_expiry">该元素将在 %1$s 秒后消失。</string>
+    <string name="impact_remove">要从应用程序中删除的元素和 Essentials: %1$d。项目和 Tasker 配置文件将被保留。</string>
+    <string name="impact_resend">将当前列表发送到 Essentials。</string>
+    <string name="impact_open">要求 Essentials 打开 Tasker Island Integration。</string>
+    <string name="impact_line">要求显示线路。在两次请求之间等待 10 秒。</string>
+    <string name="impact_view">要求扩大视野。在两次请求之间等待 30 秒。</string>
+    <string name="review_check">检查配置</string>
+    <string name="review_invalid">未发送。检查类型、ID 和字段值。</string>
+    <string name="review_details">详情</string>
+    <string name="review_offline_remove">元素将从应用程序中删除。 Essentials 重新连接时获取更新的列表。</string>
+    <string name="review_offline">重新连接时，保存的元素将达到 Essentials。 Expand 等一次性命令将不会再次运行。</string>
+    <string name="help_no_effect">什么都没发生？</string>
+    <string name="help_open">检查 Essentials 中从 Island 打开应用程序的权限。</string>
+    <string name="help_expand">等待 30 秒并检查 Essentials 中的自定义视图访问。</string>
+    <string name="help_peek">允许此附加组件显示一条线并打开 Essentials 中的“Line peek”。关闭所有打开的 Island 面板并等待 10 秒钟，然后重试。</string>
+    <string name="review_save">保存在应用程序中</string>
+    <string name="review_send">发送命令</string>
+    <string name="warn_panel_only">紧凑的条形和线条已关闭。 如果可用,请使用命令打开扩展视图。</string>
+    <string name="warn_hidden">打开“显示紧凑型条”以通过相机查看。</string>
+    <string name="after_send_choose_one">发送后，您可以显示线路或打开展开视图，但不能同时显示两者。</string>
+    <string name="warn_swipe">此活动不再可用。</string>
+    <string name="warn_long_press">Essentials 中设置的长按操作优先。</string>
+    <string name="warn_tone">Essentials 设置紧凑的条形文字颜色。</string>
+    <string name="warn_brief_card_tap_replaces_page">在受支持的 Essentials 版本上，该卡运行其点击操作而不是打开页面。</string>
+    <string name="warn_brief_card_tap_unsupported">此版本Essentials不支持在概览卡上自定义点击操作。</string>
+    <string name="warn_emoji">删除图像以显示表情符号。</string>
+    <string name="review_test">添加前检查</string>
+    <string name="review_json">无法读取配置。检查 JSON 格式。</string>
+    <string name="warn_priority">清除优先级覆盖以使用常规优先级。</string>
+    <string name="builder_shape_empty_preview">卡标题</string>
+    <string name="brief_shape_unsupported">您的 Essentials 版本仅显示宽卡片并使用自己的布局。</string>
+    <string name="review_audio_unavailable">要尝试此附件，请连接到支持音频附件的 Essentials 版本。</string>
+    <string name="export_preview_tasker_values">Tasker 任务运行时填充变量。在附加操作之前设置您自己的变量。</string>
+    <string name="brief_shape_pair_hint">要混合方形卡片和宽卡片，请为每张卡片指定不同的 ID，并在此处选择其形状。 Essentials 中为此附加组件设置的形状会覆盖各个选择。</string>
+    <string name="review_sample_value">示例</string>
+    <string name="review_sample_warning">此预览使用示例数据。要查看实际值，请运行 Tasker 中的任务。</string>
+    <string name="review_send_literal">无论如何发送</string>
+    <string name="review_save_literal">无论如何都要保存</string>
+    <string name="review_send_literal_warning">该测试使用书面变量名称，而不是样本值。</string>
+    <string name="review_literal_unavailable">Tasker 需要先填写文本以外的字段，然后才能运行此测试。运行Tasker中的任务。</string>
+    <string name="review_command_not_run">Tasker 任务运行时填充变量。该命令不会在预览中运行。</string>
+    <string name="review_sent_short">发送至 Essentials</string>
+    <string name="review_saved_offline">保存在应用程序中。未发送。</string>
+    <string name="review_audio_skipped">Essentials 无法使用此附件</string>
+    <string name="review_extensions_short">导出 Essentials 时将忽略已停用的选项。</string>
+    <string name="review_follow_up_short">预览或打开：%1$s</string>
+    <string name="profile_offer_title">还要保存 Tasker 个人资料吗？</string>
+    <string name="profile_offer_description">模板已准备就绪。该配置文件包含一个任务并告诉 Tasker 何时运行它。</string>
+    <string name="profile_offer_save">保存配置文件</string>
+    <string name="profile_offer_skip">现在不行</string>
+    <string name="profile_intro">选择一个配置文件，保存文件，然后将其导入到 Tasker 中。</string>
+    <string name="profile_battery">实时电池电量</string>
+    <string name="profile_battery_desc">电池电量变化时,更新紧凑型条。</string>
+    <string name="profile_charging_desc">插入时出现。拔掉插头时消失。</string>
+    <string name="profile_help">如何导入配置文件？</string>
+    <string name="profile_import_step">按住 Tasker 中的“配置文件”选项卡并选择“导入”。不要从项目栏导入。</string>
+    <string name="profile_setup_step">如果您在没有令牌的情况下保存，请打开 Tasker 中的每个岛操作。选择导出 → 保存在 Tasker 中，然后启用配置文件。</string>
+    <string name="profile_open_tasker">打开 Tasker</string>
+    <string name="profile_private_warning">私有文件包含您的访问令牌。不要分享它。导入配置文件后将其删除。</string>
+    <string name="profile_save_private">只为我</string>
+    <string name="profile_save_shareable">无需令牌即可保存</string>
+    <string name="profile_private_saved">私人文件已保存。在 Tasker 中，按住配置文件并选择导入。导入后删除文件。</string>
+    <string name="profile_private_local_only">使用您的令牌选择此设备上的一个文件夹来存放文件。</string>
+    <string name="profile_saved">文件已保存。在 Tasker 中，按住配置文件并选择导入。</string>
+    <string name="profile_save_failed">无法保存配置文件。</string>
+    <string name="image_size_title">图片太大</string>
+    <string name="image_size_confirm">该图像对于 Tasker 来说太大。保存其余部分而不使用它，或者返回并使用较小的图像。</string>
+    <string name="image_size_save_without">保存无图像</string>
+    <string name="image_size_omitted">由于图像太大而被跳过。</string>
+    <string name="tasker_size_title">配置太大</string>
+    <string name="tasker_size_reduce">发送至 Tasker 的数据过多。使用更小或更少的图像，然后重试。</string>
+    <string name="line_preview_label">线路预览</string>
+    <string name="pill_text_colors_from_essentials">Essentials 控制紧凑的条形文字颜色。</string>
+    <string name="pill_icon_chip_hint">对于使用岛重音的图标，芯片模式会将重音放在背景上并将图标绘制为黑色。关闭此附加组件的“显示为芯片”以使用图标上的重音符号。</string>
+    <string name="tone_follows_essentials">这遵循了岛当前的颜色。它可以随着音乐而改变。</string>
+    <string name="export_save_does_not_run">在此处保存可配置操作。运行 Tasker 中的任务来发送元素。</string>
+    <string name="export_copy_does_not_send">复制不会发送任何内容。要立即尝试，请选择“测试”。</string>
+    <string name="builder_line_tap_note">如果启用了扩展视图,点击该行即可打开。 它不运行紧凑型条形的轻拍动作。</string>
+    <string name="builder_document_failed">无法使用该 JSON 或文件。打开导入 JSON 重试。</string>
+    <string name="builder_document_saved">JSON 文件已保存。</string>
+    <string name="builder_library_failed">无法更新库。打开它再试一次。</string>
+    <string name="builder_feedback_topic_line">文本行</string>
+    <string name="builder_feedback_topic_colors">图标颜色</string>
+    <string name="builder_feedback_topic_gestures">手势</string>
+    <string name="builder_feedback_topic_id">元素编号</string>
+    <string name="builder_feedback_topic_tasker">Tasker 变量</string>
+    <string name="builder_feedback_topic_export">导出</string>
+    <string name="builder_feedback_topic_brief">概览卡片</string>
+    <string name="builder_feedback_topic_image">图片</string>
+    <string name="builder_inline_full_preview_hint">展开预览以查看完整视图。</string>
+    <string name="builder_appearance_preview_note">尝试这里的控件。预览不会向 Tasker 或 Essentials 发送任何内容。</string>
+    <string name="builder_feedback_open">查看反馈</string>
+    <string name="main_navigation_tip">新手势 · 滑动在屏幕上的任意位置,打开编辑器并穿过台阶。 右转即可返回。</string>
+    <string name="appearance_reduce_motion">减少运动</string>
+    <string name="appearance_reduce_motion_description">显示没有过渡的页面和面板。反馈保持可见。</string>
+    <string name="preview_interaction_note">点击或按住紧凑的条形或线以查看其操作。 没有发送任何信息。</string>
+    <string name="preview_interaction_tap">尝试点击一下</string>
+    <string name="preview_interaction_hold">尝试长按</string>
+    <string name="preview_interaction_tapped">点按</string>
+    <string name="preview_interaction_held">按住</string>
+    <string name="preview_interaction_host_default">Essentials 决定</string>
+    <string name="preview_interaction_variable">Tasker设置运行时的动作</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">胶囊</string>
+    <string name="preview_interaction_short_note">点击或按住。没有发送任何内容。</string>
+    <string name="preview_controls_note">尝试这里的控件。没有发送任何内容。</string>
+    <string name="preview_option_on">开启</string>
+    <string name="preview_option_off">关闭</string>
+    <string name="preview_brief_tapped">点击概览卡片</string>
+    <string name="preview_panel_tapped">面板攻丝</string>
+    <string name="preview_attachment_hide">隐藏音频面板</string>
+    <string name="preview_attachment_show">显示音频面板</string>
+    <string name="preview_attachment_hidden">音频面板在预览中隐藏</string>
+    <string name="preview_attachment_shown">预览中显示的音频面板</string>
+    <string name="preview_line_opens_view">打开展开视图</string>
+    <string name="preview_line_no_view">无法打开扩展视图</string>
+    <string name="preview_brief_opened">概览页面已打开</string>
+    <string name="unknown_tasker_variable">未知 Tasker 变量：%1$s</string>
+    <string name="invalid_tasker_query">在 Tasker 中选择要检查的内容。</string>
+    <string name="app_language">应用语言</string>
+    <string name="language_no_results">没有匹配的语言</string>
+    <string name="whats_new_language_body">按名称或语言代码搜索。 编辑和Tasker编辑使用您的选择。</string>
+    <string name="whats_new_translation_body">按住一行进行翻译或查看“设置”中缺少的标签。您可以将更改导出为 XML。导出步骤现在重点关注您的配置。</string>
+    <string name="whats_new_hosts">自动化应用程序</string>
+    <string name="whats_new_hosts_body">使用 Tasker、MacroDroid 或 Automate 中相同的插件。选择岛行动、事件或条件。</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">版本%1$s</string>
+    <string name="whats_new_preview">紧凑的条形线条,一目了然</string>
+    <string name="whats_new_preview_body">固定预览显示,当两者同时合适时,更宽的紧凑型条形和线条会齐齐。 轻点或向下滑动以展开。 打开胶囊以查看彩色外观。</string>
+    <string name="whats_new_test">岛上预览或测试</string>
+    <string name="whats_new_test_body">在预览中尝试查看卡片、开关、按钮和页面,无需发送任何内容。 选择测试以进行真实测试,在Essentials中。</string>
+    <string name="whats_new_feedback">反馈在一处</string>
+    <string name="whats_new_feedback_body">反馈显示警告、元素可能被隐藏的原因以及最新的测试结果。</string>
+    <string name="whats_new_navigation">更清晰的选项和导航</string>
+    <string name="whats_new_navigation_body">滑动即可更改步骤或屏幕。要减少动画，请打开设置 → 外观 → 减少动作。</string>
+    <string name="whats_new_images">添加图像的更多方法</string>
+    <string name="whats_new_images_body">从您的文件、图像链接或 Tasker 变量中选择图像。链接的图像不会保存到“下载”中。</string>
+    <string name="whats_new_fixes">更稳健的编辑器</string>
+    <string name="whats_new_fixes_body">滚动不再错误地关闭预览。 测试不再显示默认的紧凑型条两次。</string>
+    <string name="whats_new_original">原创 Essentials</string>
+    <string name="whats_new_original_body">该附加组件使用原始 Essentials 支持的功能。</string>
+    <string name="whats_new_options">更清晰的支持选项</string>
+    <string name="whats_new_options_body">新配置省略了已退订的时间器、滑动操作和应用变体。 仍有紧凑型条形、概览卡、附件和开关。</string>
+    <string name="whats_new_profiles">现有配置文件</string>
+    <string name="whats_new_profiles_body">现有的配置文件仍然打开。发送和导出保留支持的设置并跳过停用的选项。</string>
+    <string name="whats_new_compact">紧凑型杆内没有缝隙</string>
+    <string name="whats_new_compact_body">文本取代了一个缺失的图标。 空置的紧凑栏不再为岛增添一个点。</string>
+    <string name="whats_new_fields">表格更清晰</string>
+    <string name="whats_new_fields_body">消息指向需要修复的字段。 操作名称在编辑器和Tasker中匹配。</string>
+    <string name="whats_new_expiry">已保存的卡片和 Tasker 变量</string>
+    <string name="whats_new_expiry_body">重启后再次检查过期时间。如果目标变量为空，新操作将停止。您仍然可以使用空值清除显示文本。</string>
+</resources>

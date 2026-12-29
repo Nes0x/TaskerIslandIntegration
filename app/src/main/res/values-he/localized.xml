@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - הצגה</string>
+    <string name="profile_remove">%1$s - הסרה</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">שמירת אלמנט</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">עדכוני אפליקציות</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">הצג תוכן מTasker, MacroDroid או Automate על האי.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">העתק עבור Send Intent</string>
+    <string name="update_notification_title">גרסה %1$s זמינה</string>
+    <string name="update_notification_text">ראה מה השתנה וקבל את העדכון על GitHub.</string>
+    <string name="essentials_original">מקורי Essentials</string>
+    <string name="essentials_unknown_publisher">חתימה לא מוכרת Essentials. בדוק מהיכן הגיעה האפליקציה לפני מתן גישה.</string>
+    <string name="essentials_not_found">התקן Essentials כדי להציג אלמנטים באי.</string>
+    <string name="essentials_extended_supported">Essentials שולט בזמן תצוגה ומחוות החלקה.</string>
+    <string name="essentials_extended_unsupported">אפשרות זו כבר אינה נתמכת ב־Essentials. יש לבחור אפשרות אחרת.</string>
+    <string name="host_connected">מחובר ל־Essentials.</string>
+    <string name="host_disconnected">החיבור ל־Essentials נותק.</string>
+    <string name="host_access_revoked">גישה בוטלה: %1$s</string>
+    <string name="updates_heading">גרסה מותקנת %1$s</string>
+    <string name="updates_description">\'בדוק GitHub לקבלת גרסה יציבה חדשה בערך פעם ביום.</string>
+    <string name="updates_notification_switch">בדוק מדי יום והודע לי</string>
+    <string name="updates_allow_notifications">אפשרו הודעות</string>
+    <string name="updates_enable_again">הפעל את הבדיקות כדי לקבל התראות עדכון.</string>
+    <string name="updates_check_failed">לא ניתן לבדוק אם יש עדכונים. נסה שוב מאוחר יותר.</string>
+    <string name="updates_current">אתה מעודכן.</string>
+    <string name="updates_checking">בודק…</string>
+    <string name="updates_check">בדיקת עדכונים</string>
+    <string name="updates_settings_unavailable">לא ניתן לפתוח את הגדרות ההודעות.</string>
+    <string name="updates_no_browser">לא ניתן לפתוח את דף השחרור.</string>
+    <string name="updates_download">הצג גרסה %1$s על GitHub</string>
+    <string name="plugin_event_support">אירוע האי הנבחר מתחיל את המשימה שלך. אירועים זמינים תלויים בEssentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials לא שולח יותר את האירוע.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">אי</string>
+    <string name="main_tab_settings">הגדרות</string>
+    <string name="main_essentials_connected">מחובר ל־Essentials</string>
+    <string name="main_connect_essentials">התחברות ל־Essentials</string>
+    <string name="main_saved_items_empty">שלח אלמנט מהעורך או Tasker כדי לראות אותו כאן.</string>
+    <string name="main_remove">הסרה</string>
+    <string name="main_remove_all_items">הסר את כל האלמנטים</string>
+    <string name="main_appearance">מראה</string>
+    <string name="main_appearance_summary">נושא וצבעים</string>
+    <string name="main_host">חיבור ל־Essentials</string>
+    <string name="main_host_summary">סטטוס והרשאות חיבור</string>
+    <string name="main_api">גישה ואינטגרציה</string>
+    <string name="main_api_summary">מי יכול לפתוח את האפליקציה ולשלוח פקודות</string>
+    <string name="main_diagnostics">אבחון</string>
+    <string name="main_diagnostics_summary">שלח בדיקה או סקירה של האירועים האחרונים</string>
+    <string name="main_updates">עדכונים</string>
+    <string name="main_updates_summary">גרסאות והודעות</string>
+    <string name="main_about">אודות האפליקציה הזו</string>
+    <string name="main_about_summary">רישיונות ומקור</string>
+    <string name="main_back_to_settings">חזרה להגדרות</string>
+    <string name="palette_custom_contrast">האפליקציה מתאימה את הצבע הנבחר כדי לשמור על טקסט קריא.</string>
+    <string name="appearance_palette">ערכת צבעים</string>
+    <string name="main_app_theme">נושא האפליקציה</string>
+    <string name="main_api_token">API אסימון</string>
+    <string name="main_api_token_description">התוסף מוסיף את האסימון עבורך. ב-Send Intent, הדבק אותו בעצמך. אם תשנה את האסימון, שמור את הפעולות שלך שוב.</string>
+    <string name="main_generate_token">יצירת אסימון חדש</string>
+    <string name="main_allow_unauthenticated">אפשר פקודות ללא אסימון</string>
+    <string name="main_unauthenticated_warning">כל אפליקציה תוכל לשלוח פקודות ולקרוא נתוני אירועים. אפליקציות אחרות יכולות לשלוח אירועים מזויפים TAPPED אפילו עם אפשרות זו כבויה.</string>
+    <string name="main_allow_open_app">תנו לאי לפתוח את האפליקציה הזו</string>
+    <string name="main_open_app_note">כאשר זה כבוי, המחווה שולחת אירוע ל- Tasker מבלי לפתוח את האפליקציה.</string>
+    <string name="main_manual_json_test">בדיקה עם JSON</string>
+    <string name="main_paste_configuration">רסק JSON</string>
+    <string name="main_configuration_error">שגיאת תצורה: %1$s</string>
+    <string name="main_event_log">אירועים אחרונים</string>
+    <string name="main_no_events">עדיין אין אירועים.</string>
+    <string name="main_gpl_notice">אין אחריות. אתה רשאי להפיץ מחדש ולשנות תוכנית זו תחת GPLv3.</string>
+    <string name="main_no_active_connection">לא קשור לEssentials.</string>
+    <string name="main_connected_schema">מחובר ל- Essentials · SDK %1$s</string>
+    <string name="main_host_supports_attachments">קבצים מצורפים אודיו זמינים.</string>
+    <string name="main_host_no_attachments">קבצים מצורפים אודיו אינם זמינים בגירסה זו של Essentials.</string>
+    <string name="main_revoke_access">ביטול גישה</string>
+    <string name="main_revoke_title">לנתק את החיבור ל־Essentials?</string>
+    <string name="main_revoke_body">זה מסיר את האלמנטים של התוספת מהאי. כדי להחזיר אותם, אפשר את התוספת ב- Essentials ולאפשר שוב גישה.</string>
+    <string name="warn_track_title_limit">Essentials בודק את 120 הדמויות הראשונות של הכותרת.</string>
+    <string name="warn_cell_text_limit">כל שדה בר קומפקטי מתאים עד 32 תווים.</string>
+    <string name="warn_switch_title_limit">שמות מתגים יכולים להופיע עד 48 תווים.</string>
+    <string name="preview_approximate">תצוגה מקדימה משוערת</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d פריט שמור</item>
+        <item quantity="two">%1$d פריטים שמורים</item>
+        <item quantity="other">%1$d פריטים שמורים</item>
+    </plurals>
+    <string name="invalid_tasker_token">פתח מחדש פעולה זו באפליקציית האוטומציה שלך ושמור אותה שוב.</string>
+    <string name="invalid_configuration">בדוק את הגדרות הפעולה ושמור שוב.</string>
+    <string name="send_invalid_json">הפיקוד נדחה. בדוק את הפורמט JSON.</string>
+    <string name="send_rejected">הפקודה נדחתה: %1$s</string>
+    <string name="query_fork">שאילתה בפנסיה</string>
+    <string name="plugin_forkstate">מדינה בגמלאות</string>
+    <string name="variable_kind_description">סוג אי היסוד: item, brief, attach or option</string>
+    <string name="variable_key_description">אלמנט ID</string>
+    <string name="variable_gesture_description">פעולה או מחווה שעוררה את האירוע</string>
+    <string name="variable_id_description">כפתור או מתג מזהה</string>
+    <string name="variable_value_description">ערך כפתור, טקסט שנשלח, מספר עמוד או שינוי מצב</string>
+    <string name="variable_data_description">נתונים נוספים מהרכיב</string>
+    <string name="variable_installed_description">אם Essentials מותקן</string>
+    <string name="variable_connected_description">האם האפליקציה מחוברת ל-Essentials</string>
+    <string name="variable_version_description">גרסה של Essentials</string>
+    <string name="variable_fork_description">שאילתה בדימוס זו תמיד חוזרת false.</string>
+    <string name="variable_active_description">האם האלמנט נשמר ולא פג תוקף</string>
+    <string name="variable_items_description">מזהים של אלמנטים שנשמרו שלא פגו</string>
+    <string name="inline_provider_card_preview_sdk">תצוגה מקדימה של כרטיס מותאם אישית</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">צפה במחוות ואירועים</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">כאשר המתג מוסר</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">העתק עבור Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">העתקתי. הדבק אותו בשדה הנוסף ב-Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON הועתק.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">יצוא ובדיקה השמיטו טיימר בדימוס והחליקו החזרות. הגדרות אחרות נשארות בטיוטה.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">תצוגה מקדימה (משוער)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">לשנות את הסוג?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">שינויים שלא נוצלו יאבדו.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">שינוי</string>
+    <string name="inline_cancel_369629f8" formatted="false">ביטול</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">לא נכון JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">לנקות את הטופס?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">אתה תאבד את הערכים שהזנת.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">ברור</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">אפשרויות בגמלאות</string>
+    <string name="inline_view_preview_29c42fe5">כאשר מורחבים</string>
+    <string name="inline_warnings_1_s_ccf2942d">אזהרות (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker אספקת ערכים אלה</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">פעולה זו סוגרת את הדף ברגע שהוא נפתח.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">אין השפעה</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">סקירת סדר פעולה</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">הוסף 1 עד 23 אלמנטים חוקיים.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">השאירו את הזיהוי ריק לשימוש \"default\".</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">ללא תעודת זהות, האלמנט החדש מחליף את זה עם מזהה \"default\".</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">הזן התקדמות מ 0 ל 100.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">הזן משך זמן בין 0 ל-86400 שניות.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">אפשרו את התצוגה המורחבת להגדרת טיימר.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">הגדר את הגובה בין %1$s ל%2$sdp.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">הגדר את גובה העמוד בין 80 ל-640 dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">השתמש בתא אחד או שניים עם תעודות זהות שונות. אחרת הסרגל הקומפקטי משתמש בפריסה הסטנדרטית שלו.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">הדף נסגר לפני שתוכל להשתמש בכפתורים. בחר הצג את הדף כדי להשאיר אותו פתוח.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">אפשרו את התצוגה המורחבת לפתיחת הפאנל.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">רק ההגדרות שהזנת ישתנו.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: צבע לא חוקי \"%2$s\".</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">הוסף 1 עד 8 עמודים עם תוכן.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · להפחית את גודל התמונה. מגבלת ההודעה היא בערך 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">החלקה סוגרת את הנוף, אך שומרת על היסוד נשמר.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">פתיחת האפליקציה כבויה בהגדרות. המחווה תודיע Tasker במקום זאת.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">קובץ גדול מדי</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">נתונים שהועתקו אינם כוללים את האסימון שלך. בחר יבוא כדי להחיל שינויים מודבקים.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">הדבק</string>
+    <string name="inline_copy_9aafa61c" formatted="false">העתקה</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">פתיחת קובץ</string>
+    <string name="inline_save_file_14bfef85" formatted="false">שמור קובץ</string>
+    <string name="inline_import_580ed47d" formatted="false">יבוא</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">הפרויקטים נשמרים במכשיר זה ללא האסימון. הצלת פרויקט לא שולחת דבר לאי.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">שם הפרוייקט</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">שמור כמו חדש</string>
+    <string name="inline_update_42940a34" formatted="false">עדכון</string>
+    <string name="inline_search_a52581e4" formatted="false">חיפוש</string>
+    <string name="inline_all_b05db1a9" formatted="false">הכל</string>
+    <string name="inline_rename_3b70a9be" formatted="false">שינוי שם</string>
+    <string name="inline_duplicate_ae837577" formatted="false">כפול</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">לאשר את המחיקה</string>
+    <string name="inline_delete_df25eeee" formatted="false">מחיקה</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">אלמנטים של האי השמור</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">פעולה מותאמת אישית:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">התעלם</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">הסתר אפשרויות פעולה</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">כל הפעולות והסדר</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">לספק 1 עד 23 אלמנטים בערכים.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">קבוצה מצילה אלמנטים בלבד. שלח פקודות, כגון פתיחת לוח, בנפרד.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">פעולה לא ידועה: %1$s</string>
+    <string name="manage_token">הצגה או שינוי סמל</string>
+    <string name="token_value">טוקן</string>
+    <string name="save_token">שמירת אסימון</string>
+    <string name="change_token">לשנות את האסימון?</string>
+    <string name="token_warning">Tasker פעולות ופרופילים יפסיקו לעבוד עד שתחסוך אותן שוב. עדכן את האסימון גם בSend Intent.</string>
+    <string name="licenses">רישיונות</string>
+    <string name="signature_detail">חתימת טביעת אצבע של תעודת חתימה\n%1$s</string>
+    <string name="portable_explanation">אפשרויות אלה בפנסיה אינן זמינות בתצורות חדשות של Essentials.</string>
+    <string name="no_matches">אין אלמנטים תואמים</string>
+    <string name="unsupported_target">בחר סוג אחר. לא ניתן להשתמש בפקודה זו עם %1$s.</string>
+    <string name="variable_delivery_description">קוד מצב פקודה</string>
+    <string name="variable_feedback_description">תוצאת הפקודה והדלג על שינויים</string>
+    <string name="delivery_sent">נשלח לEssentials. בדוק את האי לקבלת התוצאה.</string>
+    <string name="delivery_offline">לא נשלח. התחבר ל- Essentials תחילה.</string>
+    <string name="delivery_pending">מחכה לשלוח.</string>
+    <string name="delivery_cancelled">לא נשלח. החיבור או האלמנט השתנו. נסה שוב.</string>
+    <string name="delivery_failed">לא ניתן לאשר את המשלוח. בדוק את החיבור לEssentials.</string>
+    <string name="delivery_blocked">אפשרו לאפליקציה לפתוח בהגדרות אינטגרציה.</string>
+    <string name="delivery_wrong_type">פקודה זו פועלת רק עם סורגים קומפקטיים.</string>
+    <string name="delivery_brief_inactive">פתח את כרטיס הסקירה הזו ונסה שוב.</string>
+    <string name="delivery_missing">בר קומפקטי לא נמצא. בדוק את מזהה זהה או שמור את הסרגל הקומפקטי ראשון.</string>
+    <string name="delivery_no_line">כדי להציג את השורה, הפעל את \"אפשר קו\" באפשרויות.</string>
+    <string name="delivery_no_view">הפעל את התצוגה המורחבת והוסף תוכן לסרגל הקומפקטי.</string>
+    <string name="delivery_saved">נשמר באפליקציה.</string>
+    <string name="delivery_no_match">אין אלמנט תואם להסיר.</string>
+    <string name="delivery_removed">הוסר מהאפליקציה · %1$d.</string>
+    <string name="delivery_resync">הרשימה תתעדכן כאשר תתחבר מחדש.</string>
+    <string name="delivery_follow_up">הבקשה הבאה</string>
+    <string name="delivery_no_audio">לוח אודיו דילג. בדוק אם Essentials תומך בקבצים מצורפים לשמע.</string>
+    <string name="delivery_no_extensions">טיימר בדימוס או פעולות החלקה נדלגו. הגדרות אחרות נשמרו.</string>
+    <string name="connection_approval">בשנת Essentials, אפליקציות האי הפתוח → האי, הפעלו את Tasker Island Integration ומאפשרים גישה.</string>
+    <string name="connection_verify">לא ניתן לאמת את הגישה. בדקו מהיכן Essentials הגיעו. אם אתה סומך על זה, אפשר גישה שוב תחת אפליקציות האי.</string>
+    <string name="connection_disconnected">הגישה ניתנה. כדי להתחבר מחדש, בדוק כי האי ותוספת זו נמצאים ב Essentials.</string>
+    <string name="essentials_github">Essentials על GitHub</string>
+    <string name="settings_brief">הגדרות סקירה כללית</string>
+    <string name="settings_attach">הגדרות חיבור</string>
+    <string name="settings_island">הגדרות האי</string>
+    <string name="settings_failed">לא ניתן לפתוח הגדרות. פתח Essentials ואת האי הנבחר.</string>
+    <string name="help_brief">בשנת Essentials, Open Island → סקירה כללית → סעיפים ובדוק שהתוספת מופעלת.</string>
+    <string name="help_option">פתח את התוספת באפליקציות איילנד כדי למצוא את המתג.</string>
+    <string name="help_attach">הרחב את הנגן ואפשר קבצים מצורפים לשמע בהגדרות האי.</string>
+    <string name="help_track">שחק את המסלול שנבחר והרחב את השחקן.</string>
+    <string name="help_pill">באפליקציות האי, ודא שהתוספת זו גלויה.</string>
+    <string name="help_missing">לא רואים את היסוד?</string>
+    <string name="help_hidden">הפעל את \"הצג בר קומפקטי\" בעורך ושלח אותו שוב.</string>
+    <string name="help_page">הפעל את דף הכרטיס באפשרויות לשימוש בלחצנים.</string>
+    <string name="help_unsupported">קבצים מצורפים אודיו אינם זמינים. בדוק אם יש עדכון Essentials.</string>
+    <string name="help_view">אם הלוח ריק, בדוק אם Essentials מאפשר תצוגות מותאמות אישית עבור תוסף זה.</string>
+    <string name="impact_batch">מציל את הקבוצה. אלמנטים עם אותו סוג ו- ID יעודכנו.</string>
+    <string name="impact_new">אתה תוסיף אלמנט.</string>
+    <string name="impact_merge">רק השדות שתמלאו ישתנו.</string>
+    <string name="impact_replace">תוכל להחליף את האלמנט שנשמר עם תעודת זהה זו.</string>
+    <string name="impact_lost">כדי לפנות מקום, האפליקציה תסיר</string>
+    <string name="impact_expand">לאחר שליחת, האפליקציה תבקש הרחבה.</string>
+    <string name="impact_peek">לאחר שליחת, האפליקציה תבקש את הקו.</string>
+    <string name="impact_expiry">היסוד ייעלם לאחר %1$s s.</string>
+    <string name="impact_remove">אלמנטים להסרת האפליקציה וEssentials: %1$d. פרויקטים ו Tasker פרופילים יישמרו.</string>
+    <string name="impact_resend">שולח את הרשימה הנוכחית ל-Essentials.</string>
+    <string name="impact_open">בקשו Essentials לפתוח את Tasker Island Integration.</string>
+    <string name="impact_line">מבקש להראות את השורה. המתן 10 שניות בין בקשות.</string>
+    <string name="impact_view">מבקש להרחיב את הנוף. המתן 30 שניות בין בקשות.</string>
+    <string name="review_check">בדוק את התצורה</string>
+    <string name="review_invalid">לא נשלח. בדוק את סוג, זיהוי וערכי השדה.</string>
+    <string name="review_details">פרטים</string>
+    <string name="review_offline_remove">אלמנטים יוסרו מהאפליקציה. Essentials מקבל את הרשימה המעודכנת כאשר היא מתחברת מחדש.</string>
+    <string name="review_offline">אלמנטים שנשמרו יגיעו Essentials כאשר הוא יתחבר מחדש. פקודות חד פעמיות כמו Expand לא יפעלו שוב.</string>
+    <string name="help_no_effect">לא קרה כלום?</string>
+    <string name="help_open">בדוק את ההרשאה לפתיחת אפליקציות מאי ב- Essentials.</string>
+    <string name="help_expand">המתן 30 שניות ובדוק את הגישה לתצוגה מותאמת אישית ב- Essentials.</string>
+    <string name="help_peek">אפשרו לתוספת זו להציג שורה ולהפעיל את \"הצצה שורה\" ב- Essentials. סגור כל פאנל של האי הפתוח והמתן 10 שניות לפני השליחה מחדש.</string>
+    <string name="review_save">שמור באפליקציה</string>
+    <string name="review_send">שלח פקודה</string>
+    <string name="warn_panel_only">הבר והקו הקומפקטיים כבויים. השתמש בפקודה כדי לפתוח את התצוגה המורחבת אם זמינה.</string>
+    <string name="warn_hidden">הפעל את \"הצג בר קומפקטי\" כדי לראות אותו ליד המצלמה.</string>
+    <string name="after_send_choose_one">לאחר השליחה, תוכל להציג את הקו או לפתוח את התצוגה המורחבת, לא את שניהם.</string>
+    <string name="warn_swipe">האירוע הזה כבר לא זמין.</string>
+    <string name="warn_long_press">פעולה ארוכה של עיתונות שנקבעה ב- Essentials מקבלת עדיפות.</string>
+    <string name="warn_tone">Essentials מגדיר את צבע הטקסט של הסרגל הקומפקטי.</string>
+    <string name="warn_brief_card_tap_replaces_page">בגרסאות נתמכות של Essentials, הכרטיס מפעיל את פעולת ההאזנה שלו במקום לפתוח את הדף.</string>
+    <string name="warn_brief_card_tap_unsupported">גרסה זו של Essentials אינה תומכת בפעולות הקשה מותאמות אישית על כרטיסי סקירה.</string>
+    <string name="warn_emoji">הסר את התמונה כדי להציג את האימוג\'י.</string>
+    <string name="review_test">בדוק לפני הוספת</string>
+    <string name="review_json">לא יכולתי לקרוא את התצורה. בדוק את הפורמט JSON.</string>
+    <string name="warn_priority">נקה את העקפת העדיפות כדי להשתמש בעדיפות הרגילה.</string>
+    <string name="builder_shape_empty_preview">כותרת כרטיס</string>
+    <string name="brief_shape_unsupported">הגרסה שלך של Essentials מציגה רק כרטיסים רחבים ומשתמשת בפריסה משלה.</string>
+    <string name="review_audio_unavailable">כדי לנסות קובץ מצורף זה, התחבר לגרסה של Essentials התומכת בקבצים מצורפים לשמע.</string>
+    <string name="export_preview_tasker_values">Tasker ממלא משתנים כאשר הפעילות פועלת. הגדר משתנים משלך לפני פעולת ההרחבה.</string>
+    <string name="brief_shape_pair_hint">כדי לערבב קלפים מרובעים ורחבים, תן לכל כרטיס תעודת זהות שונה ולבחור את צורתו כאן. ערכת צורה לתוספת זו ב- Essentials עוקפת בחירות בודדות.</string>
+    <string name="review_sample_value">דוגמה</string>
+    <string name="review_sample_warning">תצוגה מקדימה זו משתמשת בנתוני מדגם. כדי לראות את הערכים האמיתיים, הפעל את המשימה ב- Tasker.</string>
+    <string name="review_send_literal">שלח בכל מקרה</string>
+    <string name="review_save_literal">חסוך בכל מקרה</string>
+    <string name="review_send_literal_warning">הבדיקה משתמשת בשמות המשתנים ככתובים, ולא בערכי המדגם.</string>
+    <string name="review_literal_unavailable">Tasker צריך למלא שדות אחרים מאשר טקסט לפני בדיקה זו יכולה לפעול. הפעל את המשימה ב Tasker.</string>
+    <string name="review_command_not_run">Tasker ממלא משתנים כאשר הפעילות פועלת. פקודה זו לא תרוץ בתצוגה המקדימה.</string>
+    <string name="review_sent_short">נשלח לEssentials</string>
+    <string name="review_saved_offline">נשמר באפליקציה. לא נשלח.</string>
+    <string name="review_audio_skipped">Essentials לא ניתן להשתמש בחיבור זה</string>
+    <string name="review_extensions_short">אפשרויות בדימוס מושמטות בעת יצוא עבור Essentials.</string>
+    <string name="review_follow_up_short">תצוגה מקדימה או פתיחה: %1$s</string>
+    <string name="profile_offer_title">שמור גם פרופיל Tasker?</string>
+    <string name="profile_offer_description">התבנית מוכנה. הפרופיל כולל משימה ואומר Tasker מתי להפעיל אותה.</string>
+    <string name="profile_offer_save">שמור קובץ פרופיל</string>
+    <string name="profile_offer_skip">לא עכשיו.</string>
+    <string name="profile_intro">בחר פרופיל, שמור את הקובץ ולאחר מכן ייבא אותו בTasker.</string>
+    <string name="profile_battery">רמת סוללה חיה</string>
+    <string name="profile_battery_desc">מעדכן את הסרגל הקומפקטי כאשר רמת הסוללה משתנה.</string>
+    <string name="profile_charging_desc">מופיע כאשר אתה מתחבר. נעלם כאשר אתה מנתק.</string>
+    <string name="profile_help">כיצד ניתן לייבא פרופיל?</string>
+    <string name="profile_import_step">החזק את הכרטיסייה פרופילים ב- Tasker ובחר יבוא. אל תיבאו מסרגל הפרויקט.</string>
+    <string name="profile_setup_step">אם הצלת ללא אסימון, פתח כל פעולת אי בTasker. בחר יצוא → שמור ב Tasker, ולאחר מכן הפעל את הפרופיל.</string>
+    <string name="profile_open_tasker">פתוח Tasker</string>
+    <string name="profile_private_warning">הקובץ הפרטי מכיל את אסימון הגישה שלך. אל תחלוק את זה. מחק אותו לאחר ייבוא הפרופיל.</string>
+    <string name="profile_save_private">רק בשבילי.</string>
+    <string name="profile_save_shareable">חסוך ללא אסימון</string>
+    <string name="profile_private_saved">קובץ פרטי נשמר. בשנת Tasker החזק פרופילים ובחר יבוא. מחק את הקובץ לאחר היבוא.</string>
+    <string name="profile_private_local_only">בחר תיקיה במכשיר זה עבור קובץ עם האסימון שלך.</string>
+    <string name="profile_saved">הקובץ נשמר. בשנת Tasker החזק פרופילים ובחר יבוא.</string>
+    <string name="profile_save_failed">לא ניתן לשמור את קובץ הפרופיל.</string>
+    <string name="image_size_title">תמונה גדולה מדי</string>
+    <string name="image_size_confirm">תמונה זו גדולה מדי עבור Tasker. שמור את השאר בלעדיו, או לחזור ולהשתמש בתמונה קטנה יותר.</string>
+    <string name="image_size_save_without">שמור ללא תמונה</string>
+    <string name="image_size_omitted">התמונה דילגה כי היא הייתה גדולה מדי.</string>
+    <string name="tasker_size_title">תצורה גדולה מדי.</string>
+    <string name="tasker_size_reduce">יש יותר מדי נתונים לשלוח לTasker. השתמש בתמונות קטנות יותר או פחות ולנסות שוב.</string>
+    <string name="line_preview_label">תצוגה מקדימה של קו</string>
+    <string name="pill_text_colors_from_essentials">Essentials שולט בצבע הטקסט של הסרגל הקומפקטי.</string>
+    <string name="pill_icon_chip_hint">עבור סמלים באמצעות מבטא האי, מצב שבב מניח את המבטא על הרקע ומושך את הסמל שחור. כבה את \"הצג כשבב\" עבור תוסף זה כדי להשתמש במבטא בסמל.</string>
+    <string name="tone_follows_essentials">זה עוקב אחר הצבע הנוכחי של האי. זה יכול להשתנות עם המוזיקה.</string>
+    <string name="export_save_does_not_run">החיסכון כאן מגדיר את הפעולה. הפעל את המשימה ב- Tasker כדי לשלוח את האלמנט.</string>
+    <string name="export_copy_does_not_send">העתקה לא שולחת שום דבר. כדי לנסות את זה עכשיו, לבחור מבחן.</string>
+    <string name="builder_line_tap_note">הקשה על הקו פותחת את התצוגה המורחבת אם היא מופעלת. הוא אינו מפעיל את פעולת הבר הקומפקטי.</string>
+    <string name="builder_document_failed">לא ניתן להשתמש בכך JSON או בקובץ. לפתוח יבוא JSON כדי לנסות שוב.</string>
+    <string name="builder_document_saved">JSON הקובץ נשמר.</string>
+    <string name="builder_library_failed">אי אפשר לעדכן את הספרייה. תפתחי את זה כדי לנסות שוב.</string>
+    <string name="builder_feedback_topic_line">שורת הטקסט</string>
+    <string name="builder_feedback_topic_colors">צבעי אייקון</string>
+    <string name="builder_feedback_topic_gestures">מחוות</string>
+    <string name="builder_feedback_topic_id">אלמנט ID</string>
+    <string name="builder_feedback_topic_tasker">Tasker משתנים</string>
+    <string name="builder_feedback_topic_export">ייצוא</string>
+    <string name="builder_feedback_topic_brief">כרטיס סקירה</string>
+    <string name="builder_feedback_topic_image">תמונות</string>
+    <string name="builder_inline_full_preview_hint">הרחב את התצוגה המקדימה כדי לראות את התצוגה המלאה.</string>
+    <string name="builder_appearance_preview_note">נסה את הפקדים כאן. התצוגה המקדימה אינה שולחת דבר ל-Tasker או Essentials.</string>
+    <string name="builder_feedback_open">ראה משוב</string>
+    <string name="main_navigation_tip">מחוות חדשות · Swipe השאיר בכל מקום על המסך כדי לפתוח את העורך ולעבור דרך צעדים. החלק ימינה כדי לחזור.</string>
+    <string name="appearance_reduce_motion">צמצום התנועה</string>
+    <string name="appearance_reduce_motion_description">הצג דפים ופאנלים ללא מעברים. משוב נשאר גלוי.</string>
+    <string name="preview_interaction_note">הקש או החזק את הסרגל הקומפקטי או את השורה כדי לראות את פעולתו. שום דבר לא נשלח.</string>
+    <string name="preview_interaction_tap">נסה ברז</string>
+    <string name="preview_interaction_hold">נסה עיתונות ארוכה</string>
+    <string name="preview_interaction_tapped">הקשה</string>
+    <string name="preview_interaction_held">לחץ והחזקה</string>
+    <string name="preview_interaction_host_default">Essentials מחליט</string>
+    <string name="preview_interaction_variable">Tasker קובע את הפעולה כאשר היא פועלת</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">קפסולה</string>
+    <string name="preview_interaction_short_note">הקש או החזק. שום דבר לא נשלח.</string>
+    <string name="preview_controls_note">נסה את הפקדים כאן. שום דבר לא נשלח.</string>
+    <string name="preview_option_on">הפעל הלאה</string>
+    <string name="preview_option_off">כבה</string>
+    <string name="preview_brief_tapped">הקש על כרטיס סקירה</string>
+    <string name="preview_panel_tapped">פאנל טפח</string>
+    <string name="preview_attachment_hide">הסתר לוח אודיו</string>
+    <string name="preview_attachment_show">הצג לוח אודיו</string>
+    <string name="preview_attachment_hidden">לוח שמע מוסתר בתצוגה מקדימה</string>
+    <string name="preview_attachment_shown">לוח שמע מוצג בתצוגה מקדימה</string>
+    <string name="preview_line_opens_view">פותחת את התצוגה המורחבת</string>
+    <string name="preview_line_no_view">אין תצוגה מורחבת לפתיחת</string>
+    <string name="preview_brief_opened">דף סקירה כללית נפתח</string>
+    <string name="unknown_tasker_variable">לא ידוע Tasker משתנה: %1$s</string>
+    <string name="invalid_tasker_query">בחר מה יש לבדוק Tasker.</string>
+    <string name="app_language">שפת האפליקציה</string>
+    <string name="language_no_results">אין שפות תואמות</string>
+    <string name="whats_new_language_body">חיפוש לפי שם או קוד שפה. העורך ו- Tasker עורכים משתמשים בבחירה שלך.</string>
+    <string name="whats_new_translation_body">החזק שורה כדי לתרגם אותו או לסקור תוויות חסרות בהגדרות. אתה יכול לייצא את השינויים שלך כ- XML. שלב היצוא מתמקד כעת בתצורה שלך.</string>
+    <string name="whats_new_hosts">אפליקציות אוטומציה</string>
+    <string name="whats_new_hosts_body">השתמש באותו תוסף בTasker, MacroDroid או Automate. בחר פעולה, אירוע או מצב של האי.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">גרסה %1$s</string>
+    <string name="whats_new_preview">בר וקו קומפקטי במבט חטוף</string>
+    <string name="whats_new_preview_body">התצוגה המקדימה המוצמדת מציגה את הרף הקומפקטי הרחב יותר ואת הקו יחד כאשר שניהם מתאימים. הקש או החלק במהירות מופרזת כדי להרחיב. הפעל את Capsule כדי לראות את המראה הצבעוני.</string>
+    <string name="whats_new_test">תצוגה מקדימה או מבחן על האי</string>
+    <string name="whats_new_test_body">נסה לסקור כרטיסים, מתגים, לחצנים ודפים בתצוגה המקדימה מבלי לשלוח דבר. בחר מבחן לבדיקה אמיתית בEssentials.</string>
+    <string name="whats_new_feedback">משוב במקום אחד</string>
+    <string name="whats_new_feedback_body">משוב מראה אזהרות, סיבות לכך שמרכיב עשוי להיות מוסתר ואת תוצאת הבדיקה האחרונה.</string>
+    <string name="whats_new_navigation">אפשרויות שונות יותר וניווט</string>
+    <string name="whats_new_navigation_body">החלק כדי לשנות שלבים או מסכים. כדי להפחית אנימציות, פתח את הגדרות ← המראה ← צמצם את התנועה.</string>
+    <string name="whats_new_images">דרכים נוספות להוסיף תמונות</string>
+    <string name="whats_new_images_body">בחר תמונה מהקבצים שלך, מקישור תמונה או משתנה Tasker. תמונות מקושרות אינן נשמרות בהורדות.</string>
+    <string name="whats_new_fixes">בנאי יציב יותר</string>
+    <string name="whats_new_fixes_body">גלילה כבר לא סוגרת את התצוגה המקדימה בטעות. בדיקה אינה מציגה עוד את הסרגל הקומפקטי המוגדר כברירת מחדל פעמיים.</string>
+    <string name="whats_new_original">מקורי Essentials</string>
+    <string name="whats_new_original_body">התוספת משתמשת בתכונות הנתמכות על ידי המקור Essentials.</string>
+    <string name="whats_new_options">אפשרויות נתמכות ברורות יותר</string>
+    <string name="whats_new_options_body">תצורות חדשות משמיטות טיימרים בדימוס, פעולות החלקה וגרסאות אפליקציה. ברים קומפקטיים, כרטיסי סקירה, קבצים מצורפים ומתגים עדיין זמינים.</string>
+    <string name="whats_new_profiles">פרופילים קיימים</string>
+    <string name="whats_new_profiles_body">הפרופילים הקיימים עדיין פתוחים. שליחה ויצוא שומרים על הגדרות נתמכות ולדלג על אפשרויות בדימוס.</string>
+    <string name="whats_new_compact">אין פערים בבר הקומפקטי</string>
+    <string name="whats_new_compact_body">הטקסט תופס את מקומו של סמל חסר. בר קומפקטי ריק כבר לא מוסיף קוט לאי.</string>
+    <string name="whats_new_fields">צורות ברורות יותר</string>
+    <string name="whats_new_fields_body">ההודעות מצביעות על השדות כדי לתקן. שמות פעולות תואמים בעורך וTasker.</string>
+    <string name="whats_new_expiry">כרטיסים שנחסכו ו- Tasker משתנים</string>
+    <string name="whats_new_expiry_body">התפוגה נבדקת שוב לאחר הפעלה מחדש. פעולות חדשות מפסיקות אם משתנה היעד ריק. אתה עדיין יכול לנקות טקסט תצוגה עם ערך ריק.</string>
+</resources>

@@ -9,7 +9,7 @@ Show data from **Tasker, MacroDroid or Automate** on the Essentials Island. Disp
 
 In MacroDroid, add a **Tasker/Locale Plugin** action or trigger. In Automate, use **Plug-in action** or **Plug-in event**. Select Tasker Island Integration, configure the element and save it back to the calling app. Available variables and event support depend on the host. Profile XML and the secure raw TAPPED callback remain specific to Tasker. [Plugin guide](DOCS.md#automation-hosts) · [Release notes](RELEASE_NOTES.md)
 
-In **Settings > App language**, search by language name or code. The app and plugin editors share the selection. Missing translations use English.
+Choose from 41 languages in **Settings > App language**. Search by name or language code. Your choice also applies to the plugin editors.
 
 In **Settings > Translations**, enable editing and hold a row, button or label in the app or plugin editor. Compare it with the English original, edit missing strings in sequence and export your local changes to XML.
 
