@@ -352,8 +352,8 @@
     <string name="invalid_tasker_query">Изаберите шта да проверите Tasker.</string>
     <string name="app_language">Језик апликације</string>
     <string name="language_no_results">Нема подударања језика</string>
-    <string name="whats_new_language_body">Претражите по имену или језичком коду. Уредник и Tasker уредници користе ваш избор.</string>
-    <string name="whats_new_translation_body">Држите ред да бисте га превели или прегледали недостајуће ознаке у подешавањима. Можете да извезете своје промене као XML. Корак извоза сада се фокусира на вашу конфигурацију.</string>
+    <string name="whats_new_language_body">Више менија, подешавања и савета су сада доступни на вашем језику.</string>
+    <string name="whats_new_translation_body">Држите ред да бисте га превели или прегледали недостајуће ознаке у подешавањима. Можете да извезете своје промене као JSON. Корак извоза сада се фокусира на вашу конфигурацију.</string>
     <string name="whats_new_hosts">Апликације за аутоматизацију</string>
     <string name="whats_new_hosts_body">Користите исти додатак у Tasker, MacroDroid или Automate. Изаберите акцију на острву, догађај или стање.</string>
 

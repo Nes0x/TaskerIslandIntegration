@@ -353,8 +353,8 @@
     <string name="invalid_tasker_query">Виберіть, що перевірити Tasker.</string>
     <string name="app_language">Мова застосунку</string>
     <string name="language_no_results">Немає відповідних мов</string>
-    <string name="whats_new_language_body">Пошук за назвою або мовним кодом. Редактор і редактори Tasker використовують ваш вибір.</string>
-    <string name="whats_new_translation_body">Тримайте рядок, щоб перевести його або перегляньте відсутні мітки в Налаштування. Ви можете експортувати свої зміни як XML. Крок експорту тепер зосереджений на вашій конфігурації.</string>
+    <string name="whats_new_language_body">Більше меню, налаштувань і підказок тепер доступні українською.</string>
+    <string name="whats_new_translation_body">Тримайте рядок, щоб перевести його або перегляньте відсутні мітки в Налаштування. Ви можете експортувати свої зміни як JSON. Крок експорту тепер зосереджений на вашій конфігурації.</string>
     <string name="whats_new_hosts">Програми автоматизації</string>
     <string name="whats_new_hosts_body">Використовуйте той самий плагін у Tasker, MacroDroid або Automate. Виберіть дію острова, подію або стан.</string>
 

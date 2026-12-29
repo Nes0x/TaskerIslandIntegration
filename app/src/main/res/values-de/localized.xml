@@ -347,8 +347,8 @@
     <string name="invalid_tasker_query">Wählen Sie aus, was eingecheckt werden soll Tasker.</string>
     <string name="app_language">App-Sprache</string>
     <string name="language_no_results">Keine passenden Sprachen</string>
-    <string name="whats_new_language_body">Suche nach Namen oder Sprachcode. Der Editor und Tasker Editoren verwenden Ihre Auswahl.</string>
-    <string name="whats_new_translation_body">Halten Sie eine Zeile gedrückt, um sie zu übersetzen, oder überprüfen Sie fehlende Beschriftungen in den Einstellungen. Sie können Ihre Änderungen als XML exportieren. Der Exportschritt konzentriert sich nun auf Ihre Konfiguration.</string>
+    <string name="whats_new_language_body">Weitere Menüs, Einstellungen und Tipps sind jetzt in deiner Sprache verfügbar.</string>
+    <string name="whats_new_translation_body">Halten Sie eine Zeile gedrückt, um sie zu übersetzen, oder überprüfen Sie fehlende Beschriftungen in den Einstellungen. Sie können Ihre Änderungen als JSON exportieren. Der Exportschritt konzentriert sich nun auf Ihre Konfiguration.</string>
     <string name="whats_new_hosts">Automatisierungs-Apps</string>
     <string name="whats_new_hosts_body">Verwenden Sie dasselbe Plug-in in Tasker, MacroDroid oder Automate. Wählen Sie eine Inselaktion, ein Ereignis oder eine Bedingung.</string>
 

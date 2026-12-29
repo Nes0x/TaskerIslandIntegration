@@ -351,8 +351,8 @@
     <string name="invalid_tasker_query">Επιλέξτε τι πρέπει να ελέγξετε Tasker.</string>
     <string name="app_language">Γλώσσα εφαρμογής</string>
     <string name="language_no_results">Χωρίς ταιριαστές γλώσσες</string>
-    <string name="whats_new_language_body">Αναζήτηση με κωδικό ονόματος ή γλώσσας. Ο συντάκτης και οι συντάκτες Tasker χρησιμοποιούν την επιλογή σας.</string>
-    <string name="whats_new_translation_body">Κρατήστε μια σειρά για να το μεταφράσετε ή να αναθεωρήσετε τις ετικέτες που λείπουν στις Ρυθμίσεις. Μπορείτε να εξαγάγετε τις αλλαγές σας ως XML. Το βήμα εξαγωγής επικεντρώνεται τώρα στη διαμόρφωσή σας.</string>
+    <string name="whats_new_language_body">Περισσότερα μενού, ρυθμίσεις και συμβουλές είναι τώρα διαθέσιμα στη γλώσσα σας.</string>
+    <string name="whats_new_translation_body">Κρατήστε μια σειρά για να το μεταφράσετε ή να αναθεωρήσετε τις ετικέτες που λείπουν στις Ρυθμίσεις. Μπορείτε να εξαγάγετε τις αλλαγές σας ως JSON. Το βήμα εξαγωγής επικεντρώνεται τώρα στη διαμόρφωσή σας.</string>
     <string name="whats_new_hosts">Εφαρμογές αυτοματισμού</string>
     <string name="whats_new_hosts_body">Χρησιμοποιήστε το ίδιο plug-in στο Tasker MacroDroid ή Automate. Επιλέξτε μια δράση, ένα συμβάν ή μια κατάσταση στο νησί.</string>
 

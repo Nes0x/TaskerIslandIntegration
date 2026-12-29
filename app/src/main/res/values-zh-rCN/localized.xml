@@ -346,8 +346,8 @@
     <string name="invalid_tasker_query">在 Tasker 中选择要检查的内容。</string>
     <string name="app_language">应用语言</string>
     <string name="language_no_results">没有匹配的语言</string>
-    <string name="whats_new_language_body">按名称或语言代码搜索。 编辑和Tasker编辑使用您的选择。</string>
-    <string name="whats_new_translation_body">按住一行进行翻译或查看“设置”中缺少的标签。您可以将更改导出为 XML。导出步骤现在重点关注您的配置。</string>
+    <string name="whats_new_language_body">更多菜单、设置和提示已支持中文。</string>
+    <string name="whats_new_translation_body">按住一行进行翻译或查看“设置”中缺少的标签。您可以将更改导出为 JSON。导出步骤现在重点关注您的配置。</string>
     <string name="whats_new_hosts">自动化应用程序</string>
     <string name="whats_new_hosts_body">使用 Tasker、MacroDroid 或 Automate 中相同的插件。选择岛行动、事件或条件。</string>
 

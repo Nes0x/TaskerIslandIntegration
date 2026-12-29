@@ -350,8 +350,8 @@
     <string name="invalid_tasker_query">Velg hva du skal sjekke inn Tasker.</string>
     <string name="app_language">Appspråk</string>
     <string name="language_no_results">Ingen matchende språk</string>
-    <string name="whats_new_language_body">Søk etter navn eller språkkode. Redaktøren og Tasker-redaktørene bruker ditt valg.</string>
-    <string name="whats_new_translation_body">Hold en rad for å oversette den eller se på manglende etiketter i Innstillinger. Du kan eksportere endringene dine som XML. Eksporttrinnet fokuserer nå på konfigurasjonen din.</string>
+    <string name="whats_new_language_body">Flere menyer, innstillinger og tips er nå tilgjengelig på ditt språk.</string>
+    <string name="whats_new_translation_body">Hold en rad for å oversette den eller se på manglende etiketter i Innstillinger. Du kan eksportere endringene dine som JSON. Eksporttrinnet fokuserer nå på konfigurasjonen din.</string>
     <string name="whats_new_hosts">Automatisering apps</string>
     <string name="whats_new_hosts_body">Bruk samme plugin-modul i Tasker, MacroDroid eller Automate. Velg en øy handling, hendelse eller tilstand.</string>
 

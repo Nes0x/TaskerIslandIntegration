@@ -28,7 +28,6 @@ import androidx.compose.ui.unit.dp
 import pl.nes0x.taskerislandintegration.R
 import pl.nes0x.taskerislandintegration.design.BuilderIcon
 import pl.nes0x.taskerislandintegration.design.DesignIcon
-import pl.nes0x.taskerislandintegration.design.PluginGlyph
 
 @Composable
 internal fun WhatsNewOnUpdate() {
@@ -77,15 +76,8 @@ internal fun WhatsNewDialog(versionName: String, onDismiss: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.labelLarge,
                 )
-                WhatsNewHighlight(PluginGlyph.ACTION.wire, R.string.whats_new_hosts, R.string.whats_new_hosts_body)
                 WhatsNewHighlight("appearance", R.string.app_language, R.string.whats_new_language_body)
-                WhatsNewHighlight("settings", pl.nes0x.islandkit.cards.ui.R.string.local_translation_title, R.string.whats_new_translation_body)
-                WhatsNewHighlight("peek", R.string.whats_new_compact, R.string.whats_new_compact_body)
-                WhatsNewHighlight("tap", R.string.whats_new_fields, R.string.whats_new_fields_body)
-                WhatsNewHighlight("settings", R.string.whats_new_original, R.string.whats_new_original_body)
-                WhatsNewHighlight(PluginGlyph.ACTION.wire, R.string.whats_new_options, R.string.whats_new_options_body)
-                WhatsNewHighlight(PluginGlyph.SAVE.wire, R.string.whats_new_profiles, R.string.whats_new_profiles_body)
-                WhatsNewHighlight(PluginGlyph.TIME.wire, R.string.whats_new_expiry, R.string.whats_new_expiry_body)
+                WhatsNewHighlight("settings", pl.nes0x.islandkit.cards.ui.R.string.local_translation_github, pl.nes0x.islandkit.cards.ui.R.string.local_translation_github_info)
             }
         },
         confirmButton = {

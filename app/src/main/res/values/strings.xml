@@ -343,8 +343,8 @@
     <string name="invalid_tasker_query">Choose what to check in Tasker.</string>
     <string name="app_language">App language</string>
     <string name="language_no_results">No matching languages</string>
-    <string name="whats_new_language_body">Search by name or language code. The builder and Tasker editors use your selection.</string>
-    <string name="whats_new_translation_body">Hold a row to translate it or review missing labels in Settings. You can export your changes as XML. The export step now focuses on your configuration.</string>
+    <string name="whats_new_language_body">More menus, settings and tips are now available in your language.</string>
+    <string name="whats_new_translation_body">Hold a row to translate it or review missing labels in Settings. You can export your changes as JSON. The export step now focuses on your configuration.</string>
     <string name="plugin_save_macrodroid">Save in MacroDroid</string>
     <string name="plugin_save_automate">Save in Automate</string>
     <string name="whats_new_hosts">Automation apps</string>

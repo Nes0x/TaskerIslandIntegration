@@ -347,8 +347,8 @@
     <string name="invalid_tasker_query">Pilih apa yang harus diperiksa Tasker.</string>
     <string name="app_language">Bahasa aplikasi</string>
     <string name="language_no_results">Tidak ada bahasa yang cocok</string>
-    <string name="whats_new_language_body">Cari berdasarkan nama atau kode bahasa. Editor dan Tasker editor menggunakan pilihan Anda.</string>
-    <string name="whats_new_translation_body">Tahan baris untuk menerjemahkannya atau meninjau label yang hilang di Pengaturan. Anda dapat mengekspor perubahan Anda sebagai XML. Langkah ekspor sekarang berfokus pada konfigurasi Anda.</string>
+    <string name="whats_new_language_body">Lebih banyak menu, pengaturan, dan tips sekarang tersedia dalam bahasa Anda.</string>
+    <string name="whats_new_translation_body">Tahan baris untuk menerjemahkannya atau meninjau label yang hilang di Pengaturan. Anda dapat mengekspor perubahan Anda sebagai JSON. Langkah ekspor sekarang berfokus pada konfigurasi Anda.</string>
     <string name="whats_new_hosts">Aplikasi otomatisasi</string>
     <string name="whats_new_hosts_body">Gunakan plug-in yang sama di Tasker, MacroDroid atau Automate. Pilih tindakan, peristiwa atau kondisi pulau.</string>
 

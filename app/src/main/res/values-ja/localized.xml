@@ -345,8 +345,8 @@
     <string name="invalid_tasker_query">Taskerでチェックする内容を選択してください。</string>
     <string name="app_language">アプリの言語</string>
     <string name="language_no_results">一致する言語がありません</string>
-    <string name="whats_new_language_body">名前または言語コードで検索します。 エディタとTaskerエディタが選択内容を使用します。</string>
-    <string name="whats_new_translation_body">行を長押しして翻訳するか、設定で不足しているラベルを確認します。変更を XML としてエクスポートできます。エクスポート手順では、構成に焦点を当てます。</string>
+    <string name="whats_new_language_body">より多くのメニューや設定、ヒントが日本語で表示されます。</string>
+    <string name="whats_new_translation_body">行を長押しして翻訳するか、設定で不足しているラベルを確認します。変更を JSON としてエクスポートできます。エクスポート手順では、構成に焦点を当てます。</string>
     <string name="whats_new_hosts">自動化アプリ</string>
     <string name="whats_new_hosts_body">Tasker、MacroDroid、またはAutomateで同じプラグインを使用します。アイランドのアクション、イベント、または条件を選択します。</string>
 

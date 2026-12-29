@@ -352,8 +352,8 @@
     <string name="invalid_tasker_query">Vyberte, co se ubytovat Tasker.</string>
     <string name="app_language">Jazyk aplikace</string>
     <string name="language_no_results">Žádné odpovídající jazyky</string>
-    <string name="whats_new_language_body">Vyhledávání podle názvu nebo kódu jazyka. Editor a Tasker editory používají váš výběr.</string>
-    <string name="whats_new_translation_body">Podržte řádek a přeložte jej nebo zkontrolujte chybějící štítky v Nastavení. Změny můžete exportovat jako XML. Krok exportu se nyní zaměřuje na vaši konfiguraci.</string>
+    <string name="whats_new_language_body">Další nabídky, nastavení a tipy jsou nyní k dispozici ve vašem jazyce.</string>
+    <string name="whats_new_translation_body">Podržte řádek a přeložte jej nebo zkontrolujte chybějící štítky v Nastavení. Změny můžete exportovat jako JSON. Krok exportu se nyní zaměřuje na vaši konfiguraci.</string>
     <string name="whats_new_hosts">Automatizační aplikace</string>
     <string name="whats_new_hosts_body">Použijte stejný plug-in Tasker, MacroDroid nebo Automate. Vyberte si akci, událost nebo stav Islandu.</string>
 

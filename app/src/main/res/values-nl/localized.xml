@@ -348,8 +348,8 @@
     <string name="invalid_tasker_query">Kies wat u wilt inchecken Tasker.</string>
     <string name="app_language">App-taal</string>
     <string name="language_no_results">Geen overeenkomende talen</string>
-    <string name="whats_new_language_body">Zoek op naam of taalcode. De editor en Tasker editors gebruiken uw selectie.</string>
-    <string name="whats_new_translation_body">Houd een rij ingedrukt om deze te vertalen of bekijk ontbrekende labels in Instellingen. U kunt uw wijzigingen exporteren als XML. De exportstap richt zich nu op uw configuratie.</string>
+    <string name="whats_new_language_body">Meer menu\'s, instellingen en tips zijn nu beschikbaar in uw taal.</string>
+    <string name="whats_new_translation_body">Houd een rij ingedrukt om deze te vertalen of bekijk ontbrekende labels in Instellingen. U kunt uw wijzigingen exporteren als JSON. De exportstap richt zich nu op uw configuratie.</string>
     <string name="whats_new_hosts">Automatiseringsapps</string>
     <string name="whats_new_hosts_body">Gebruik dezelfde plug-in in Tasker, MacroDroid of Automate. Kies een eiland actie, evenement of conditie.</string>
 

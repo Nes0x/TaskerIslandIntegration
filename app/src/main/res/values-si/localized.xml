@@ -352,8 +352,8 @@
     <string name="invalid_tasker_query">පරීක්ෂා කළ යුතු දේ තෝරන්න Tasker.</string>
     <string name="app_language">යෙදුමේ භාෂාව</string>
     <string name="language_no_results">ගැළපෙන භාෂා නැත</string>
-    <string name="whats_new_language_body">නම හෝ භාෂා කේතය අනුව සෙවීම. සංස්කාරකයා සහ Tasker සංස්කාරකය ඔබගේ තේරීම භාවිතා කරයි.</string>
-    <string name="whats_new_translation_body">එය පරිවර්තනය කිරීමට පේළියක් අල්ලාගෙන සිටින්න හෝ සැකසීම් තුළ නැතිවූ ලේබල සමාලෝචනය කරන්න. ඔබට ඔබගේ වෙනස්කම් XML ලෙස නිර්යාත කළ හැක. අපනයන පියවර දැන් ඔබේ වින්‍යාසය කෙරෙහි අවධානය යොමු කරයි.</string>
+    <string name="whats_new_language_body">තවත් මෙනු, සැකසුම් සහ උපදෙස් දැන් ඔබගේ භාෂාවෙන් ලබා ගත හැකිය.</string>
+    <string name="whats_new_translation_body">එය පරිවර්තනය කිරීමට පේළියක් අල්ලාගෙන සිටින්න හෝ සැකසීම් තුළ නැතිවූ ලේබල සමාලෝචනය කරන්න. ඔබට ඔබගේ වෙනස්කම් JSON ලෙස නිර්යාත කළ හැක. අපනයන පියවර දැන් ඔබේ වින්‍යාසය කෙරෙහි අවධානය යොමු කරයි.</string>
     <string name="whats_new_hosts">ස්වයංක්‍රීය යෙදුම්</string>
     <string name="whats_new_hosts_body">එකම පේනුගත කිරීම Tasker, MacroDroid හෝ Automate භාවිතා කරන්න. අයිලන්ඩ් ක්‍රියාවක්, සිදුවීමක් හෝ කොන්දේසියක් තෝරන්න.</string>
 

@@ -352,8 +352,8 @@
     <string name="invalid_tasker_query">Trieu què cal comprovar Tasker.</string>
     <string name="app_language">Idioma de l’aplicació</string>
     <string name="language_no_results">Sense llenguatges coincidents</string>
-    <string name="whats_new_language_body">Cerca per nom o codi d\'idioma. L\'editor i Tasker editors utilitzen la vostra selecció.</string>
-    <string name="whats_new_translation_body">Mantingueu una fila per traduir-la o revisar les etiquetes que falten a Configuració. Podeu exportar els vostres canvis com XML. El pas d\'exportació ara se centra en la vostra configuració.</string>
+    <string name="whats_new_language_body">Ja hi ha més menús, configuracions i consells disponibles en el vostre idioma.</string>
+    <string name="whats_new_translation_body">Mantingueu una fila per traduir-la o revisar les etiquetes que falten a Configuració. Podeu exportar els vostres canvis com JSON. El pas d\'exportació ara se centra en la vostra configuració.</string>
     <string name="whats_new_hosts">Aplicacions d\'automatització</string>
     <string name="whats_new_hosts_body">Utilitzeu el mateix plug-in a Tasker, MacroDroid o Automate. Trieu una acció, esdeveniment o condició de l\'illa.</string>
 
