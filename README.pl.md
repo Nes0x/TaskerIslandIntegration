@@ -11,7 +11,7 @@ W MacroDroid dodaj akcję lub wyzwalacz **Tasker/Locale Plugin**. W Automate uż
 
 W **Ustawieniach > Język aplikacji** możesz wybrać jeden z 41 języków. Wyszukaj go po nazwie lub kodzie. Wybrany język obowiązuje też w edytorach wtyczki.
 
-Włącz edycję w **Ustawieniach > Tłumaczenia**. Przytrzymaj wiersz, przycisk lub etykietę w aplikacji albo edytorze wtyczki, aby porównać tekst z angielskim oryginałem. Brakujące tłumaczenia możesz uzupełniać kolejno i wyeksportować swoje zmiany do XML.
+Włącz edycję w **Ustawieniach > Tłumaczenia**. Przytrzymaj wiersz, przycisk lub etykietę w aplikacji albo edytorze wtyczki, aby porównać tekst z angielskim oryginałem. Brakujące tłumaczenia możesz uzupełniać kolejno i wyeksportować swoje zmiany do JSON. Zgłoś ten plik w [jednym PR w Island Kit](https://github.com/Nes0x/nesland-island-kit/tree/main/translations/contributions).
 
 ## Migracja do Nesland
 
