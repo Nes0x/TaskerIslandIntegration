@@ -13,9 +13,10 @@ android {
     namespace = "pl.nes0x.taskerislandintegration"
     compileSdk = 37
     compileSdkMinor = 1
+
     androidResources {
-        // Keep every region of a supported language; the locale picker controls
-        // the canonical choices and can distinguish Portuguese/Chinese variants.
+        // A language-only filter drops regional resources. Keep both the base
+        // language for library fallbacks and each selectable Android qualifier.
         val kit = providers.gradleProperty("islandKitDir")
             .orElse(providers.environmentVariable("ISLAND_KIT_DIR"))
             .orElse("../nesland-island-kit")
@@ -23,7 +24,10 @@ android {
             .resolve("island-cards-core/src/main/res/xml/island_kit_locales_config.xml")
         localeFilters += Regex("android:name=\"([^\"]+)\"")
             .findAll(localeConfig.readText())
-            .map { it.groupValues[1].substringBefore('-') }
+            .flatMap { match ->
+                val tag = match.groupValues[1]
+                listOf(tag.substringBefore('-'), tag.replace("-", "-r"))
+            }
             .toSet()
     }
 

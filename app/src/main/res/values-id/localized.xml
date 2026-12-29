@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - Tampilkan</string>
+    <string name="profile_remove">%1$s - Hapus</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">Simpan elemen</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">Pembaruan aplikasi</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">Tampilkan konten dari Tasker, MacroDroid atau Automate di Pulau.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Salinan untuk Send Intent</string>
+    <string name="update_notification_title">Versi %1$s tersedia</string>
+    <string name="update_notification_text">Lihat apa yang berubah dan dapatkan pembaruan pada GitHub.</string>
+    <string name="essentials_original">Asli Essentials</string>
+    <string name="essentials_unknown_publisher">Tidak diakui Essentials tanda tangan. Periksa dari mana aplikasi itu berasal sebelum memberikan akses.</string>
+    <string name="essentials_not_found">Instal Essentials untuk menunjukkan elemen di Pulau.</string>
+    <string name="essentials_extended_supported">Essentials mengontrol waktu tampilan dan gerakan gesek.</string>
+    <string name="essentials_extended_unsupported">Essentials tidak lagi mendukung opsi ini. Pilih opsi lain.</string>
+    <string name="host_connected">Terhubung ke Essentials.</string>
+    <string name="host_disconnected">Koneksi ke Essentials terputus.</string>
+    <string name="host_access_revoked">Akses dicabut: %1$s</string>
+    <string name="updates_heading">Versi yang dipasang %1$s</string>
+    <string name="updates_description">Periksa GitHub untuk versi stabil baru sekitar sekali sehari.</string>
+    <string name="updates_notification_switch">Periksa setiap hari dan memberitahu saya</string>
+    <string name="updates_allow_notifications">Memungkinkan pemberitahuan</string>
+    <string name="updates_enable_again">Putar cek kembali untuk mendapatkan peringatan pembaruan.</string>
+    <string name="updates_check_failed">Tidak bisa memeriksa update. Coba lagi nanti.</string>
+    <string name="updates_current">Anda up to date.</string>
+    <string name="updates_checking">Untuk memeriksa…</string>
+    <string name="updates_check">Periksa pembaruan</string>
+    <string name="updates_settings_unavailable">Tidak bisa membuka pengaturan notifikasi.</string>
+    <string name="updates_no_browser">Tidak bisa membuka halaman rilis.</string>
+    <string name="updates_download">Lihat versi %1$s pada GitHub</string>
+    <string name="plugin_event_support">Acara Pulau yang dipilih memulai tugas Anda. Acara yang tersedia tergantung pada Essentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials tidak lagi mengirimkan acara ini.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">Pulau</string>
+    <string name="main_tab_settings">Setelan</string>
+    <string name="main_essentials_connected">Terhubung ke Essentials</string>
+    <string name="main_connect_essentials">Hubungkan ke Essentials</string>
+    <string name="main_saved_items_empty">Kirim elemen dari editor atau Tasker untuk melihatnya di sini.</string>
+    <string name="main_remove_all_items">Hapus semua elemen</string>
+    <string name="main_appearance">Tampilan</string>
+    <string name="main_appearance_summary">Tema dan warna</string>
+    <string name="main_host">Koneksi ke Essentials</string>
+    <string name="main_host_summary">Koneksi status dan izin</string>
+    <string name="main_api">Akses dan integrasi</string>
+    <string name="main_api_summary">Siapa yang dapat membuka aplikasi dan mengirim perintah</string>
+    <string name="main_diagnostics_summary">Mengirim tes atau ulasan peristiwa terbaru</string>
+    <string name="main_updates_summary">Versi dan notifikasi</string>
+    <string name="main_about">Tentang aplikasi ini</string>
+    <string name="main_about_summary">Lisensi dan sumber</string>
+    <string name="main_back_to_settings">Kembali ke pengaturan</string>
+    <string name="palette_custom_contrast">Aplikasi menyesuaikan warna yang dipilih agar teks tetap dapat dibaca.</string>
+    <string name="appearance_palette">Skema warna</string>
+    <string name="main_app_theme">Tema aplikasi</string>
+    <string name="main_api_token">API token</string>
+    <string name="main_api_token_description">Plugin menambahkan token untuk Anda. Dalam Send Intent, paste sendiri. Jika Anda mengubah token, simpan tindakan Anda lagi.</string>
+    <string name="main_generate_token">Hasilkan token baru</string>
+    <string name="main_allow_unauthenticated">Mengizinkan perintah tanpa token</string>
+    <string name="main_unauthenticated_warning">Setiap aplikasi akan dapat mengirim perintah dan membaca data acara. Aplikasi lain dapat mengirim acara palsu TAPPED bahkan dengan opsi ini.</string>
+    <string name="main_allow_open_app">Biarkan Pulau membuka aplikasi ini</string>
+    <string name="main_open_app_note">Ketika ini tidak aktif, gerakan mengirimkan acara ke Tasker tanpa membuka aplikasi.</string>
+    <string name="main_manual_json_test">Uji dengan JSON</string>
+    <string name="main_paste_configuration">Pasta JSON</string>
+    <string name="main_configuration_error">Kesalahan konfigurasi: %1$s</string>
+    <string name="main_event_log">Peristiwa baru-baru ini</string>
+    <string name="main_no_events">Belum ada peristiwa.</string>
+    <string name="main_gpl_notice">Tidak ada garansi. Anda dapat mendistribusikan dan memodifikasi program ini di bawah GPLv3.</string>
+    <string name="main_no_active_connection">Tidak terhubung dengan Essentials.</string>
+    <string name="main_connected_schema">Terhubung ke Essentials · SDK %1$s</string>
+    <string name="main_host_supports_attachments">Keterikatan audio yang tersedia.</string>
+    <string name="main_host_no_attachments">Lampiran audio tidak tersedia dalam versi ini Essentials.</string>
+    <string name="main_revoke_access">Refoke akses</string>
+    <string name="main_revoke_title">Putuskan koneksi ke Essentials?</string>
+    <string name="main_revoke_body">Ini menghilangkan elemen add-on dari pulau. Untuk membawa mereka kembali, aktifkan add-on Essentials dan memungkinkan akses lagi.</string>
+    <string name="warn_track_title_limit">Essentials memeriksa 120 karakter pertama dari judul.</string>
+    <string name="warn_cell_text_limit">Setiap bidang bar kompak cocok hingga 32 karakter.</string>
+    <string name="warn_switch_title_limit">Nama switch dapat menampilkan hingga 48 karakter.</string>
+    <string name="preview_approximate">Pratinjau perkiraan</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="other">%1$d elemen yang disimpan</item>
+    </plurals>
+    <string name="invalid_tasker_token">Buka kembali tindakan ini di aplikasi otomatisasi Anda dan simpan lagi.</string>
+    <string name="invalid_configuration">Periksa pengaturan tindakan dan simpan lagi.</string>
+    <string name="send_invalid_json">Komando menolak. Periksa format JSON.</string>
+    <string name="send_rejected">Komando ditolak: %1$s</string>
+    <string name="query_fork">Pensiunan query</string>
+    <string name="plugin_forkstate">Pensiunan negara</string>
+    <string name="variable_kind_description">Jenis elemen pulau: item, brief, attach or option</string>
+    <string name="variable_key_description">ID elemen</string>
+    <string name="variable_gesture_description">Tindakan atau gerakan yang memicu peristiwa</string>
+    <string name="variable_id_description">Tombol atau beralih ID</string>
+    <string name="variable_value_description">Nilai tombol, teks yang dikirimkan, nomor halaman atau status switch</string>
+    <string name="variable_data_description">Data tambahan dari elemen</string>
+    <string name="variable_installed_description">Apakah Essentials diinstal</string>
+    <string name="variable_connected_description">Apakah aplikasi tersebut terhubung ke Essentials</string>
+    <string name="variable_version_description">Versi Essentials</string>
+    <string name="variable_fork_description">Kueri pensiunan ini selalu kembali false.</string>
+    <string name="variable_active_description">Apakah elemen disimpan dan belum kedaluwarsa</string>
+    <string name="variable_items_description">ID dari elemen yang disimpan yang belum kedaluwarsa</string>
+    <string name="inline_provider_card_preview_sdk">Pratinjau kartu kustom</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Lihat gerakan dan peristiwa</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">Ketika saklar dihapus</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Salinan untuk Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Disalin. Pasta ke bidang Ekstra di Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON disalin.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Ekspor dan uji coba pensiunan timer dan gesek callback. Pengaturan lainnya tetap ada dalam draft.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">Pratinjau (perkiraan)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">Ubah jenis?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">Perubahan yang tidak diselamatkan akan hilang.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">Perubahan</string>
+    <string name="inline_cancel_369629f8" formatted="false">Batal</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">Tidak berlaku JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">Jelas bentuknya?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Anda akan kehilangan nilai-nilai yang Anda masuki.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">Jelas</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Pilihan pensiun</string>
+    <string name="inline_view_preview_29c42fe5">Ketika diperluas</string>
+    <string name="inline_warnings_1_s_ccf2942d">Peringatan (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker memasok nilai-nilai ini</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Tindakan ini menutup halaman segera setelah dibuka.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">Tidak ada efek</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">Tinjauan perintah tindakan</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Tambahkan 1 hingga 23 elemen yang valid.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Biarkan ID kosong untuk menggunakan “default”.</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Tanpa ID, elemen baru menggantikan yang dengan ID “default”.</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Masukkan kemajuan dari 0 sampai 100.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Masukkan durasi dari 0 hingga 86400 detik.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Aktifkan pandangan yang diperluas untuk mengatur timer.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">Atur ketinggian antara %1$s dan %2$s dp.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">Atur tinggi halaman antara 80 dan 640 dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">Gunakan satu atau dua sel dengan ID yang berbeda. Jika tidak, bilah kompak menggunakan tata letak standarnya.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">Halaman ditutup sebelum Anda dapat menggunakan tombol. Pilih halaman Tampilkan agar tetap terbuka.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">Aktifkan tampilan yang diperluas untuk membuka panel.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">Hanya pengaturan yang Anda masukkan yang akan berubah.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: warna tidak valid \"%2$s\".</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Tambahkan 1 hingga 8 halaman dengan konten.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Mengurangi ukuran gambar. Batas pesan adalah sekitar 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Menggesek menutup pandangan tetapi menjaga elemen disimpan.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Membuka aplikasi tidak aktif di Settings. Gerakan itu akan memberi tahu Tasker sebagai gantinya.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">File terlalu besar</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">Data yang disalin tidak menyertakan token Anda. Pilih Impor untuk menerapkan perubahan yang ditembus.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">Paste</string>
+    <string name="inline_copy_9aafa61c" formatted="false">Salinan</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">Buka berkas</string>
+    <string name="inline_save_file_14bfef85" formatted="false">Simpan file</string>
+    <string name="inline_import_580ed47d" formatted="false">Impor</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Proyek disimpan di perangkat ini tanpa token. Menyelamatkan sebuah proyek tidak mengirim apa pun ke Pulau.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">Nama proyek</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">Hemat seperti yang baru</string>
+    <string name="inline_update_42940a34" formatted="false">Pembaruan</string>
+    <string name="inline_search_a52581e4" formatted="false">Cari</string>
+    <string name="inline_all_b05db1a9" formatted="false">Semua</string>
+    <string name="inline_rename_3b70a9be" formatted="false">Penggantian nama</string>
+    <string name="inline_duplicate_ae837577" formatted="false">Duplikat</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">Konfirmasi penghapusan</string>
+    <string name="inline_delete_df25eeee" formatted="false">Hapus</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">Elemen Pulau yang Disimpan</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">Tindakan khusus:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">Abaikan</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">Sembunyikan opsi aksi</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Semua tindakan dan ketertiban</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Menyediakan 1 sampai 23 elemen dalam entri.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">Sebuah kelompok hanya menyimpan elemen. Kirim perintah, seperti membuka panel, secara terpisah.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">Tindakan yang tidak diketahui: %1$s</string>
+    <string name="manage_token">Tampilkan atau mengubah token</string>
+    <string name="token_value">Token</string>
+    <string name="save_token">Simpan token</string>
+    <string name="change_token">Mengubah token?</string>
+    <string name="token_warning">Disimpan Tasker tindakan dan profil akan berhenti bekerja sampai Anda menyimpannya lagi. Perbarui token di Send Intent juga.</string>
+    <string name="licenses">Lisensi</string>
+    <string name="signature_detail">Penandatanganan sertifikat sidik jari\n%1$s</string>
+    <string name="portable_explanation">Opsi pensiunan ini tidak tersedia dalam konfigurasi baru Essentials.</string>
+    <string name="no_matches">Tidak ada elemen yang cocok</string>
+    <string name="unsupported_target">Pilih jenis yang lain. Perintah ini tidak dapat digunakan dengan %1$s.</string>
+    <string name="variable_delivery_description">Kode status perintah</string>
+    <string name="variable_feedback_description">Hasil perintah dan melewatkan perubahan</string>
+    <string name="delivery_sent">Dikirim ke Essentials. Periksa pulau untuk hasilnya.</string>
+    <string name="delivery_offline">Tidak dikirim. Terhubung ke Essentials pertama.</string>
+    <string name="delivery_pending">Menunggu untuk mengirim.</string>
+    <string name="delivery_cancelled">Tidak dikirim. Koneksi atau elemen berubah. Coba lagi.</string>
+    <string name="delivery_failed">Tidak bisa mengkonfirmasi pengiriman. Periksa koneksi ke Essentials.</string>
+    <string name="delivery_blocked">Biarkan aplikasi dibuka dalam pengaturan integrasi.</string>
+    <string name="delivery_wrong_type">Perintah ini hanya bekerja dengan bar kompak.</string>
+    <string name="delivery_brief_inactive">Buka kartu ikhtisar ini dan coba lagi.</string>
+    <string name="delivery_missing">Compact bar tidak ditemukan. Periksa ID atau simpan compact bar terlebih dahulu.</string>
+    <string name="delivery_no_line">Untuk menunjukkan garis, aktifkan \"Izinkan baris\" dalam Options.</string>
+    <string name="delivery_no_view">Aktifkan tampilan yang diperluas dan tambahkan konten ke bilah kompak.</string>
+    <string name="delivery_saved">Disimpan di aplikasi.</string>
+    <string name="delivery_no_match">Tidak ada elemen yang cocok untuk dihapus.</string>
+    <string name="delivery_removed">Dihapus dari aplikasi · %1$d.</string>
+    <string name="delivery_resync">Daftar ini akan diperbarui saat Anda terhubung kembali.</string>
+    <string name="delivery_follow_up">Permintaan berikutnya</string>
+    <string name="delivery_no_audio">Panel audio dilewati. Periksa apakah Essentials mendukung lampiran audio.</string>
+    <string name="delivery_no_extensions">Pensiunan timer atau tindakan gesek dilewati. Pengaturan lainnya disimpan.</string>
+    <string name="connection_approval">Dalam Essentials, open Island → aplikasi Island, menyalakan Tasker Island Integration dan memungkinkan akses.</string>
+    <string name="connection_verify">Tidak bisa memverifikasi akses. Periksa dari mana Essentials berasal. Jika Anda mempercayainya, izinkan akses lagi di bawah aplikasi Island.</string>
+    <string name="connection_disconnected">Akses diberikan. Untuk menyambung kembali, periksa apakah Pulau dan add-on ini ada di Essentials.</string>
+    <string name="essentials_github">Essentials pada GitHub</string>
+    <string name="settings_brief">Pengaturan ibarit</string>
+    <string name="settings_attach">Pengaturan lampiran</string>
+    <string name="settings_island">Pengaturan pulau</string>
+    <string name="settings_failed">Tidak bisa membuka pengaturan. Buka Essentials dan pilih Pulau.</string>
+    <string name="help_brief">Di Essentials, Open Island → Ikhtisar → Bagian dan periksa apakah add-on diaktifkan.</string>
+    <string name="help_option">Buka add-on di aplikasi Island untuk menemukan saklar.</string>
+    <string name="help_attach">Perluas pemutar dan memungkinkan lampiran audio di pengaturan Pulau.</string>
+    <string name="help_track">Mainkan trek yang dipilih dan kembangkan pemain.</string>
+    <string name="help_pill">Di aplikasi Island, pastikan add-on ini terlihat.</string>
+    <string name="help_missing">Tidak bisa melihat elemennya?</string>
+    <string name="help_hidden">Nyalakan “Show compact bar” di editor dan kirimkan lagi.</string>
+    <string name="help_page">Aktifkan halaman kartu di Options untuk menggunakan tombol.</string>
+    <string name="help_unsupported">Keterikatan audio tidak tersedia. Periksa untuk Essentials update.</string>
+    <string name="help_view">Jika panel kosong, periksa apakah Essentials memungkinkan tampilan khusus untuk add-on ini.</string>
+    <string name="impact_batch">Menyelamatkan kelompok tersebut. Elemen dengan jenis dan ID yang sama akan diperbarui.</string>
+    <string name="impact_new">Anda akan menambahkan elemen.</string>
+    <string name="impact_merge">Hanya bidang yang Anda isi akan berubah.</string>
+    <string name="impact_replace">Anda akan mengganti elemen yang disimpan dengan ID ini.</string>
+    <string name="impact_lost">Untuk membuat ruang, aplikasi akan menghapus</string>
+    <string name="impact_expand">Setelah mengirim, aplikasi akan meminta ekspansi.</string>
+    <string name="impact_peek">Setelah mengirim, aplikasi akan meminta baris.</string>
+    <string name="impact_expiry">Elemen akan hilang setelah %1$s s.</string>
+    <string name="impact_remove">Elemen untuk menghapus dari aplikasi dan Essentials: %1$d. Proyek dan Tasker profil akan disimpan.</string>
+    <string name="impact_resend">Mengirimkan daftar saat ini ke Essentials.</string>
+    <string name="impact_open">Mintalah Essentials untuk membuka Tasker Island Integration.</string>
+    <string name="impact_line">Meminta untuk menunjukkan garis. Tunggu 10 detik di antara permintaan.</string>
+    <string name="impact_view">Meminta untuk memperluas pandangan. Tunggu 30 detik di antara permintaan.</string>
+    <string name="review_check">Periksa konfigurasi</string>
+    <string name="review_invalid">Tidak dikirim. Periksa jenis, ID dan nilai lapangan.</string>
+    <string name="review_details">Detail</string>
+    <string name="review_offline_remove">Elemen akan dihapus dari aplikasi. Essentials mendapatkan daftar yang diperbarui saat terhubung kembali.</string>
+    <string name="review_offline">Elemen yang disimpan akan mencapai Essentials saat berhubungan kembali. Satu kali perintah seperti Expand tidak akan berjalan lagi.</string>
+    <string name="help_no_effect">Tidak ada yang terjadi?</string>
+    <string name="help_open">Periksa izin untuk membuka aplikasi dari Pulau di Essentials.</string>
+    <string name="help_expand">Tunggu 30 detik dan periksa akses tampilan khusus di Essentials.</string>
+    <string name="help_peek">Izinkan add-on ini untuk menunjukkan garis dan nyalakan \"Line peek\" di Essentials. Tutup panel Pulau terbuka dan tunggu 10 detik sebelum mencoba kembali.</string>
+    <string name="review_save">Simpan di aplikasi</string>
+    <string name="review_send">Mengirim perintah</string>
+    <string name="warn_panel_only">Bar dan garis kompak mati. Gunakan perintah untuk membuka tampilan yang diperluas jika tersedia.</string>
+    <string name="warn_hidden">Nyalakan “Show compact bar” untuk melihatnya di depan kamera.</string>
+    <string name="after_send_choose_one">Setelah mengirim, Anda dapat menunjukkan garis atau membuka tampilan yang diperluas, tidak keduanya.</string>
+    <string name="warn_swipe">Acara ini tidak lagi tersedia.</string>
+    <string name="warn_long_press">Sebuah tindakan pers yang panjang ditetapkan dalam Essentials mengambil prioritas.</string>
+    <string name="warn_tone">Essentials menetapkan warna teks bar kompak.</string>
+    <string name="warn_brief_card_tap_replaces_page">Pada versi yang didukung Essentials, kartu menjalankan tindakan kerannya alih-alih membuka halaman.</string>
+    <string name="warn_brief_card_tap_unsupported">Versi Essentials ini tidak mendukung tindakan tap kustom pada kartu ikhtisar.</string>
+    <string name="warn_emoji">Hapus gambar untuk menunjukkan emoji.</string>
+    <string name="review_test">Periksa sebelum menambahkan</string>
+    <string name="review_json">Tidak bisa membaca konfigurasi. Periksa format JSON.</string>
+    <string name="warn_priority">Bersihkan prioritas yang ditawar untuk menggunakan prioritas reguler.</string>
+    <string name="builder_shape_empty_preview">Judul kartu</string>
+    <string name="brief_shape_unsupported">Versi Anda Essentials hanya menampilkan kartu lebar dan menggunakan tata letaknya sendiri.</string>
+    <string name="review_audio_unavailable">Untuk mencoba lampiran ini, terhubung ke versi Essentials yang mendukung lampiran audio.</string>
+    <string name="export_preview_tasker_values">Tasker mengisi variabel ketika tugas berjalan. Atur variabel Anda sendiri sebelum tindakan add-on.</string>
+    <string name="brief_shape_pair_hint">Untuk mencampur kartu persegi dan lebar, berikan setiap kartu ID yang berbeda dan pilih bentuknya di sini. Bentuk yang ditetapkan untuk add-on ini di Essentials menimpa pilihan individu.</string>
+    <string name="review_sample_value">Contoh</string>
+    <string name="review_sample_warning">Pratinjau ini menggunakan data sampel. Untuk melihat nilai-nilai nyata, jalankan tugas di Tasker.</string>
+    <string name="review_send_literal">Kirim pula</string>
+    <string name="review_save_literal">Simpan pula</string>
+    <string name="review_send_literal_warning">Tes ini menggunakan nama variabel seperti yang tertulis, bukan nilai sampel.</string>
+    <string name="review_literal_unavailable">Tasker perlu mengisi bidang selain teks sebelum tes ini dapat berjalan. Jalankan tugas di Tasker.</string>
+    <string name="review_command_not_run">Tasker mengisi variabel ketika tugas berjalan. Perintah ini tidak akan berjalan di preview.</string>
+    <string name="review_sent_short">Dikirim ke Essentials</string>
+    <string name="review_saved_offline">Disimpan di aplikasi. Tidak dikirim.</string>
+    <string name="review_audio_skipped">Essentials tidak bisa menggunakan lampiran ini</string>
+    <string name="review_extensions_short">Opsi pensiun dihilangkan saat mengekspor untuk Essentials.</string>
+    <string name="review_follow_up_short">Pratinjau atau pembukaan: %1$s</string>
+    <string name="profile_offer_title">Simpan profil Tasker juga?</string>
+    <string name="profile_offer_description">Template sudah siap. Profil termasuk tugas dan memberitahu Tasker kapan harus menjalankannya.</string>
+    <string name="profile_offer_save">Simpan file profil</string>
+    <string name="profile_offer_skip">Tidak sekarang</string>
+    <string name="profile_intro">Pilih profil, simpan file, lalu impornya di Tasker.</string>
+    <string name="profile_battery">Tingkat baterai hidup</string>
+    <string name="profile_battery_desc">Memperbarui compact bar saat level baterai berubah.</string>
+    <string name="profile_charging_desc">Muncul saat Anda plug in. Hilang ketika Anda mencabut.</string>
+    <string name="profile_help">Bagaimana cara mengimpor profil?</string>
+    <string name="profile_import_step">Mengadakan tab Profil di Tasker dan pilih Impor. Jangan mengimpor dari bar proyek.</string>
+    <string name="profile_setup_step">Jika Anda disimpan tanpa token, buka setiap Aksi Pulau di Tasker. Pilih Ekspor → Simpan di Tasker, kemudian mengaktifkan profil.</string>
+    <string name="profile_open_tasker">Buka Tasker</string>
+    <string name="profile_private_warning">File pribadi berisi token akses Anda. Jangan berbagi. Hapus itu setelah mengimpor profil.</string>
+    <string name="profile_save_private">Hanya untuk saya</string>
+    <string name="profile_save_shareable">Simpan tanpa token</string>
+    <string name="profile_private_saved">File pribadi disimpan. Dalam Tasker, memegang Profil dan memilih Impor. Hapus file setelah mengimpor.</string>
+    <string name="profile_private_local_only">Pilih folder di perangkat ini untuk file dengan token Anda.</string>
+    <string name="profile_saved">File yang disimpan. Dalam Tasker, memegang Profil dan memilih Impor.</string>
+    <string name="profile_save_failed">Tidak bisa menyimpan file profil.</string>
+    <string name="image_size_title">Gambar terlalu besar</string>
+    <string name="image_size_confirm">Gambar ini terlalu besar untuk Tasker. Simpan sisanya tanpa itu, atau kembali dan gunakan gambar yang lebih kecil.</string>
+    <string name="image_size_save_without">Simpan tanpa gambar</string>
+    <string name="image_size_omitted">Gambar dilewati karena terlalu besar.</string>
+    <string name="tasker_size_title">Konfigurasi yang terlalu besar</string>
+    <string name="tasker_size_reduce">Ada terlalu banyak data yang harus dikirim ke Tasker. Gunakan gambar yang lebih kecil atau lebih sedikit dan coba lagi.</string>
+    <string name="line_preview_label">Pratinjau baris</string>
+    <string name="pill_text_colors_from_essentials">Essentials mengontrol warna teks bar kompak.</string>
+    <string name="pill_icon_chip_hint">Untuk ikon yang menggunakan aksen Pulau, mode chip menempatkan aksen pada latar belakang dan menarik ikon hitam. Matikan “Show as a chip” untuk add-on ini untuk menggunakan aksen pada ikon.</string>
+    <string name="tone_follows_essentials">Ini mengikuti warna Pulau saat ini. Hal ini dapat berubah dengan musik.</string>
+    <string name="export_save_does_not_run">Menabung di sini mengkonfigurasi tindakan. Jalankan tugas di Tasker untuk mengirim elemen.</string>
+    <string name="export_copy_does_not_send">Menyalin tidak mengirim apa pun. Untuk mencobanya sekarang, pilih Test.</string>
+    <string name="builder_line_tap_note">Mengetuk garis membuka tampilan yang diperluas jika diaktifkan. Ini tidak menjalankan tindakan tap bar kompak.</string>
+    <string name="builder_document_failed">Tidak bisa menggunakan itu JSON atau file. Open Import JSON untuk mencoba lagi.</string>
+    <string name="builder_document_saved">JSON berkas disimpan.</string>
+    <string name="builder_library_failed">Tidak bisa update perpustakaan. Buka untuk mencoba lagi.</string>
+    <string name="builder_feedback_topic_line">Garis teks</string>
+    <string name="builder_feedback_topic_colors">Warna ikon</string>
+    <string name="builder_feedback_topic_id">ID elemen</string>
+    <string name="builder_feedback_topic_tasker">Tasker variabel</string>
+    <string name="builder_feedback_topic_export">Ekspor</string>
+    <string name="builder_feedback_topic_brief">Kartu Ikhtisar</string>
+    <string name="builder_feedback_topic_image">Gambar</string>
+    <string name="builder_inline_full_preview_hint">Perluas pratinjau untuk melihat tampilan lengkap.</string>
+    <string name="builder_appearance_preview_note">Cobalah kontrol di sini. Pratinjau tidak mengirimkan apa pun ke Tasker atau Essentials.</string>
+    <string name="builder_feedback_open">Lihat umpan balik</string>
+    <string name="main_navigation_tip">Gerakan baru · Gesek pergi di mana saja di layar untuk membuka editor dan bergerak melalui langkah-langkah. Geser kanan untuk kembali.</string>
+    <string name="appearance_reduce_motion">Mengurangi gerak</string>
+    <string name="appearance_reduce_motion_description">Tampilkan halaman dan panel tanpa transisi. Umpan balik tetap terlihat.</string>
+    <string name="preview_interaction_note">Ketuk atau pegang bar atau garis kompak untuk melihat aksinya. Tidak ada yang dikirim.</string>
+    <string name="preview_interaction_tap">Cobalah ketukan</string>
+    <string name="preview_interaction_hold">Cobalah pers yang panjang</string>
+    <string name="preview_interaction_tapped">Ketuk</string>
+    <string name="preview_interaction_held">Tekan dan tahan</string>
+    <string name="preview_interaction_host_default">Essentials yang memutuskan</string>
+    <string name="preview_interaction_variable">Tasker menetapkan tindakan ketika berjalan</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Kapsul</string>
+    <string name="preview_interaction_short_note">Ketuk atau tahan. Tidak ada yang dikirim.</string>
+    <string name="preview_controls_note">Cobalah kontrol di sini. Tidak ada yang dikirim.</string>
+    <string name="preview_option_on">Beralih pada</string>
+    <string name="preview_option_off">Matikan</string>
+    <string name="preview_brief_tapped">Ketuk pada kartu ikhtisar</string>
+    <string name="preview_panel_tapped">Panel disadap</string>
+    <string name="preview_attachment_hide">Sembunyikan panel audio</string>
+    <string name="preview_attachment_show">Tampilkan panel audio</string>
+    <string name="preview_attachment_hidden">Panel audio tersembunyi di pratinjau</string>
+    <string name="preview_attachment_shown">Panel audio ditampilkan dalam pratinjau</string>
+    <string name="preview_line_opens_view">Membuka pandangan yang diperluas</string>
+    <string name="preview_line_no_view">Tidak ada pandangan yang diperluas untuk membuka</string>
+    <string name="preview_brief_opened">Halaman Ikhtisar dibuka</string>
+    <string name="unknown_tasker_variable">Tidak diketahui Tasker variabel: %1$s</string>
+    <string name="invalid_tasker_query">Pilih apa yang harus diperiksa Tasker.</string>
+    <string name="app_language">Bahasa aplikasi</string>
+    <string name="language_no_results">Tidak ada bahasa yang cocok</string>
+    <string name="whats_new_language_body">Cari berdasarkan nama atau kode bahasa. Editor dan Tasker editor menggunakan pilihan Anda.</string>
+    <string name="whats_new_translation_body">Tahan baris untuk menerjemahkannya atau meninjau label yang hilang di Pengaturan. Anda dapat mengekspor perubahan Anda sebagai XML. Langkah ekspor sekarang berfokus pada konfigurasi Anda.</string>
+    <string name="whats_new_hosts">Aplikasi otomatisasi</string>
+    <string name="whats_new_hosts_body">Gunakan plug-in yang sama di Tasker, MacroDroid atau Automate. Pilih tindakan, peristiwa atau kondisi pulau.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">Versi %1$s</string>
+    <string name="whats_new_preview">Compact bar dan garis sekilas</string>
+    <string name="whats_new_preview_body">Pratinjau yang disematkan menunjukkan bar kompak yang lebih luas dan garis bersama-sama ketika keduanya cocok. Ketuk atau gesek ke bawah untuk memperluas. Aktifkan Kapsul untuk melihat tampilan berwarna.</string>
+    <string name="whats_new_test">Pratinjau atau tes di Pulau</string>
+    <string name="whats_new_test_body">Cobalah kartu ikhtisar, sakelar, tombol, dan halaman di pratinjau tanpa mengirim apa pun. Pilih Tes untuk tes nyata di Essentials.</string>
+    <string name="whats_new_feedback">Umpan balik di satu tempat</string>
+    <string name="whats_new_feedback_body">Umpan balik menunjukkan peringatan, alasan elemen mungkin tersembunyi dan hasil tes terbaru.</string>
+    <string name="whats_new_navigation">Pilihan dan navigasi yang lebih jelas</string>
+    <string name="whats_new_navigation_body">Geser untuk mengubah langkah atau layar. Untuk mengurangi animasi, membuka Settings → Penampilan → Mengurangi gerak.</string>
+    <string name="whats_new_images">Lebih banyak cara untuk menambahkan gambar</string>
+    <string name="whats_new_images_body">Pilih gambar dari file Anda, link gambar, atau variabel Tasker. Gambar yang terhubung tidak disimpan untuk Download.</string>
+    <string name="whats_new_fixes">Pembangun yang lebih mantap</string>
+    <string name="whats_new_fixes_body">Menggulir tidak lagi menutup pratinjau karena kesalahan. Tes tidak lagi menunjukkan standar kompak bar dua kali.</string>
+    <string name="whats_new_original">Asli Essentials</string>
+    <string name="whats_new_original_body">Add-on menggunakan fitur yang didukung oleh yang asli Essentials.</string>
+    <string name="whats_new_options">Opsi yang didukung lebih jelas</string>
+    <string name="whats_new_options_body">Konfigurasi baru menghilangkan pensiunan timer, tindakan gesek dan varian aplikasi. Compact bar, kartu ikhtisar, lampiran dan switch masih tersedia.</string>
+    <string name="whats_new_profiles">Profil yang ada</string>
+    <string name="whats_new_profiles_body">Profil yang ada masih terbuka. Mengirim dan mengekspor tetap mendukung pengaturan dan melewatkan opsi pensiunan.</string>
+    <string name="whats_new_compact">Tidak ada celah di bar kompak</string>
+    <string name="whats_new_compact_body">Teks mengambil tempat ikon yang hilang. Bar kompak kosong tidak lagi menambahkan titik ke Pulau.</string>
+    <string name="whats_new_fields">Bentuk yang lebih jelas</string>
+    <string name="whats_new_fields_body">Pesan menunjukkan ke ladang untuk memperbaiki. Nama aksi cocok dalam editor dan Tasker.</string>
+    <string name="whats_new_expiry">Kartu yang disimkapi dan Tasker variabel</string>
+    <string name="whats_new_expiry_body">Kedaluwarsa diperiksa lagi setelah restart. Tindakan baru berhenti jika variabel target kosong. Anda masih bisa menghapus teks tampilan dengan nilai kosong.</string>
+</resources>

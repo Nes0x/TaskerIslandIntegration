@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - Көрсету</string>
+    <string name="profile_remove">%1$s - Алып тастау</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">Сақтау элементі</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">Қолданба жаңартулары</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">Аралдағы Tasker, MacroDroid немесе Automate мазмұнын көрсету.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Send Intent үшін көшірме</string>
+    <string name="update_notification_title">Қолжетімді нұсқа %1$s</string>
+    <string name="update_notification_text">Өзгерістерді қараңыз және жаңартуды алыңыз GitHub.</string>
+    <string name="essentials_original">Бастапқы Essentials</string>
+    <string name="essentials_unknown_publisher">Белгісіз Essentials қолтаңба. Қолданбаның қайдан келгенін тексеруге рұқсат беруден бұрын.</string>
+    <string name="essentials_not_found">Құрылғы Essentials аралдағы элементтерді көрсету үшін орнатылсын.</string>
+    <string name="essentials_extended_supported">Essentials басқарушы құрылғылар уақыт көрсетілу және жүгіру ымдарын көрсетеді.</string>
+    <string name="essentials_extended_unsupported">Essentials енді бұл опцияны қолдамайды. Басқасын таңдаңыз.</string>
+    <string name="host_connected">Essentials қолданбасына қосылды.</string>
+    <string name="host_disconnected">Essentials қолданбасымен байланыс үзілді.</string>
+    <string name="host_access_revoked">Қолданба күшін жойды: %1$s</string>
+    <string name="updates_heading">Құрылтылған нұсқа %1$s</string>
+    <string name="updates_description">Жаңа тұрақты нұсқаны күніне бір рет тексеріңіз GitHub.</string>
+    <string name="updates_notification_switch">Күн сайын тексеріп , хабарлаңыз</string>
+    <string name="updates_allow_notifications">Хабарламаларға рұқсат беру</string>
+    <string name="updates_enable_again">Жаңадан хабарлау үшін тексерулерді қайта қосу.</string>
+    <string name="updates_check_failed">Жаңартылғандары тексерілмеді. Кейінірек тағы да тырысыңыз.</string>
+    <string name="updates_current">Сіздер жаңадан білесіздер.</string>
+    <string name="updates_checking">Тексеру…</string>
+    <string name="updates_check">Жаңартуларды тексеру</string>
+    <string name="updates_settings_unavailable">Хабарлама параметрлерін ашу мүмкін емес.</string>
+    <string name="updates_no_browser">Ашықтандыру парағын ашу мүмкін емес.</string>
+    <string name="updates_download">Көрініс нұсқасы %1$s GitHub</string>
+    <string name="plugin_event_support">Сайланған арал оқиғасы сіздің тапсырмаңызды бастайды. Қолжетімді оқиғалар Essentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials бұл оқиғаны жібермейді.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_settings">Параметрлер</string>
+    <string name="main_essentials_connected">Essentials қолданбасына қосылды</string>
+    <string name="main_connect_essentials">Essentials қолданбасына қосылу</string>
+    <string name="main_saved_items_empty">Редактордан элемент жіберіңіз немесе Tasker оны мұнда көруге болады.</string>
+    <string name="main_remove">Алып тастау</string>
+    <string name="main_remove_all_items">Барлық элементтерді алып тастау</string>
+    <string name="main_appearance">Сыртқы көрініс</string>
+    <string name="main_appearance_summary">Тақырыбы мен түстері</string>
+    <string name="main_host">Essentials қолданбасымен байланыс</string>
+    <string name="main_host_summary">Қосылу жағдайы мен рұқсаттары</string>
+    <string name="main_api">Қолдану және интеграция</string>
+    <string name="main_api_summary">Қолданбаны кім аша алады және командалар жібере алады</string>
+    <string name="main_diagnostics_summary">Соңғы оқиғаларды тексеру немесе тексеруді жіберіңіз</string>
+    <string name="main_updates_summary">Нұсқасы және хабарламалар</string>
+    <string name="main_about">Бұл қосымша туралы</string>
+    <string name="main_about_summary">Лицензиялар және көз</string>
+    <string name="main_back_to_settings">Параметрлерге қайта оралу</string>
+    <string name="palette_custom_contrast">Қолданба мәтінді оқуға болатын етіп сақтау үшін таңдалған түсті түзетеді.</string>
+    <string name="appearance_palette">Түстер шемі</string>
+    <string name="main_app_theme">Қолданба тақырыбы</string>
+    <string name="main_api_token">API белгісі</string>
+    <string name="main_api_token_description">Плагин сізге белгісін қосады. Send Intent-ге өзіңіз отын қойыңыз. Егер белгі өзгерсе, әрекетін қайта сақтаңыз.</string>
+    <string name="main_generate_token">Жаңа белгі тудыру</string>
+    <string name="main_allow_unauthenticated">Белгісіз командаларды рұқсат ету</string>
+    <string name="main_unauthenticated_warning">Кез келген қолданба командаларды жібере алады және оқиға деректерін оқи алады. Басқа қолданбалар бұл опцияны өшіргенде де жалған TAPPED оқиғаларды жібере алады.</string>
+    <string name="main_allow_open_app">Бұл қосымшаны арал ашып алсын</string>
+    <string name="main_open_app_note">Бұл өшірілген кезде, иіс-қимыл қосымшаны ашусыз Tasker оқиғаны жібереді.</string>
+    <string name="main_manual_json_test">JSON</string>
+    <string name="main_paste_configuration">Қабық JSON</string>
+    <string name="main_configuration_error">Конфигурация қатесі: %1$s</string>
+    <string name="main_event_log">Соңғы оқиғалар</string>
+    <string name="main_no_events">Ешқандай оқиға жоқ.</string>
+    <string name="main_gpl_notice">Кепілдік жоқ. Сіз осы бағдарламаны GPLv3 бойынша қайта тарату және өзгертуі мүмкін.</string>
+    <string name="main_no_active_connection">Essentials қосылмаған</string>
+    <string name="main_connected_schema">Қосылған Essentials · SDK %1$s</string>
+    <string name="main_host_supports_attachments">Аудиобелгілер қолжетімді.</string>
+    <string name="main_host_no_attachments">Аудио қосымшалар Essentials.</string>
+    <string name="main_revoke_access">Қолданбаны тоқтату</string>
+    <string name="main_revoke_title">Essentials қолданбасымен байланысты үзесіз бе?</string>
+    <string name="main_revoke_body">Бұл аралдан қосымша элементтерін алып тастайды. Оларды қайтару үшін қосымшаны қосуға Essentials және қайтадан қол жеткізуге рұқсат етіңіз.</string>
+    <string name="warn_track_title_limit">Essentials атаудың алғашқы 120 таңбасын тексереді.</string>
+    <string name="warn_cell_text_limit">Әрбір компактты бар өрісі 32 таңбаға дейін сәйкес келеді.</string>
+    <string name="warn_switch_title_limit">Атау алмасу 48 таңбаға дейін болады.</string>
+    <string name="preview_approximate">Жақындағы көрініс</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d сақталған элемент</item>
+        <item quantity="other">%1$d сақталған элемент</item>
+    </plurals>
+    <string name="invalid_tasker_token">Бұл әрекетті автоматтандыру қолданбаңызда қайта ашу және оны қайта сақтау.</string>
+    <string name="invalid_configuration">Іс-қимыл параметрлерін тексеріп, қайта сақтаңыз.</string>
+    <string name="send_invalid_json">Команда қабылданбады. JSON форматын тексеріңіз.</string>
+    <string name="send_rejected">Бұйрық қабылданбады: %1$s</string>
+    <string name="query_fork">Қазаға шыққан сұрау</string>
+    <string name="plugin_forkstate">Пенсиядағы мемлекет</string>
+    <string name="variable_kind_description">Арал элементі түрі: item, brief, attach or option</string>
+    <string name="variable_key_description">Элемент идентификаторы</string>
+    <string name="variable_gesture_description">Іс-шараның басталуы үшін жасалған әрекет немесе иіс-қимыл</string>
+    <string name="variable_id_description">Батырма немесе ауысу идентификаторы</string>
+    <string name="variable_value_description">Батырманың мәні, тапсырылған мәтін, бет нөмірі немесе ауысу күйі</string>
+    <string name="variable_data_description">Элементтен қосымша деректер</string>
+    <string name="variable_installed_description">Essentials орнатылғаны</string>
+    <string name="variable_connected_description">Қолданба қосылған-қасылмаған Essentials</string>
+    <string name="variable_version_description">Essentials нұсқасы</string>
+    <string name="variable_fork_description">Бұл сұраныс әрқашан қайтарылады false.</string>
+    <string name="variable_active_description">Елементтің сақталғанын және мерзімі өткенін</string>
+    <string name="variable_items_description">Сақталған элементтердің мерзімі аяқталмаған идентификаторлары</string>
+    <string name="inline_provider_card_preview_sdk">Қалыпты картаны алдын ала қарау</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Жесттер мен оқиғаларды қарау</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">Қосқыштың алынып тасталғанында</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Tasker үшін көшірме</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Көшіртілген. Оны қосымша өріске Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON көшірілді.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Экспорт және тест терісін шығару, зейнеткерлік таймерді және кері шақыруларды жүгірту. Басқа параметрлер жобада сақталады.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">Алдын ала қарау (жақын)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">Түрін өзгерту керек пе?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">Құтқарылмайтын өзгерістер жоғалады.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">Өзгерістер</string>
+    <string name="inline_cancel_369629f8" formatted="false">Бас тарту</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">Құжатсыз JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">Форманы тазалаңыз ба?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Сіз келтірген мәндерді жоғалтасыз.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">Таза</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Оқушылық</string>
+    <string name="inline_view_preview_29c42fe5">Кеңейтілген кезде</string>
+    <string name="inline_warnings_1_s_ccf2942d">Ескертулер (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker осы мәндерді береді</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Бұл әрекет бет ашылғаннан кейін ғана жабылады.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">Ендеше әсері жоқ</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">Іс-қимыл тәртібін қайта қарау</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">1 - 23 жарамды элементті қосу.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">ID-ді ?? default ?? пайдалану үшін бос қалдырыңыз.</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">ID-сіз, жаңа элемент ID-мен алмастырылады ?? default</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">0-ден 100-ге дейінгі прогресті келтіріңіз.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">0-ден 86400 секундқа дейінгі ұзақтығын келтіріңіз.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Уақытты орнату үшін кеңейтілген көріністі рұқсат етіңіз.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">Биіктікті %1$s мен %2$s dp аралығында орнату.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">Бет биіктігін 80 - 640 аралығында орнату dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">Бір-екі жасушаны әртүрлі ID-мен пайдаланыңыз. Әйтпесе, компактты тақта өзінің стандартты орналасуын пайдаланады.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">Батырмаларды пайдалануға мүмкіндік бергенге дейін беттер жабылады. Ашық сақтау үшін Show бетін таңдаңыз.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">Панелді ашу үшін кеңейтілген көріністі рұқсат етіңіз.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">Тек келтірген параметрлеріңіз ғана өзгертеді.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: жарамсыз түсті ?? %2$s</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Мазмұны бар 1 - 8 бетті қосу.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Сурет өлшемін азайту. Хаттың шегі шамамен 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Свипинг көріністі жабуды, бірақ элементті сақтауды қамтамасыз етеді.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Қолданбаны ашу \"Секция\" күйінде өшірілді. Бұл белгі Tasker туралы хабар береді.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">Өте үлкен файл</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">Көшірілген деректерде сіздің токеніңіз жоқ. Жасылған өзгерістерді қолдану үшін импортты таңдаңыз.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">Қалма</string>
+    <string name="inline_copy_9aafa61c" formatted="false">Көшірме</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">Ашық файл</string>
+    <string name="inline_save_file_14bfef85" formatted="false">Файлды сақтау</string>
+    <string name="inline_import_580ed47d" formatted="false">Импорт</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Жобалар осы құрылғыда белгісіз сақталады. Жобаны құтқарып, аралға ештеңе жібермейді.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">Жоба атауы</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">Жаңа деп сақтау</string>
+    <string name="inline_update_42940a34" formatted="false">Жаңарту</string>
+    <string name="inline_search_a52581e4" formatted="false">Іздеу</string>
+    <string name="inline_all_b05db1a9" formatted="false">Барлығы</string>
+    <string name="inline_rename_3b70a9be" formatted="false">Атауын өзгерту</string>
+    <string name="inline_duplicate_ae837577" formatted="false">Өшірілген</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">Өшіруді растаңыз</string>
+    <string name="inline_delete_df25eeee" formatted="false">Жою</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">Құтқарылған арал элементтері</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">Әдеттегі әрекет:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">Еш нәрсені де елемеу</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">Іс-қимыл параметрлерін жасыру</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Барлық іс-әрекеттер мен тәртіп</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Ескертпелерде 1 - 23 элемент келтірілсін.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">Топ элементтерді ғана сақтайды. Панелді ашу сияқты командаларды бөлек жіберіңіз.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">Белгісіз әрекет: %1$s</string>
+    <string name="manage_token">Көрсеткіш немесе алмастыру белгісі</string>
+    <string name="token_value">Белгі</string>
+    <string name="save_token">Токенді сақтау</string>
+    <string name="change_token">Токенді өзгертесіз бе?</string>
+    <string name="token_warning">Сақталған Tasker әрекеттер мен профильдер оларды қайта сақтағанша жұмыс істеуден қалады. Токенді Send Intent-де де жаңарту.</string>
+    <string name="licenses">Лицензиялар</string>
+    <string name="signature_detail">Қолтаңбалау куәлігінің саусақтары\n%1$s</string>
+    <string name="portable_explanation">Бұл зейнеткерлік мүмкіндіктер жаңа Essentials конфигурацияларда жоқ.</string>
+    <string name="no_matches">Келесі элементтер жоқ</string>
+    <string name="unsupported_target">Басқа түрді таңдаңыз. Бұл команданы %1$s.мен қолдануға болмайды.</string>
+    <string name="variable_delivery_description">Кодтың күйі</string>
+    <string name="variable_feedback_description">Командалық нәтиже және өзгерістер өткізіп алынды</string>
+    <string name="delivery_sent">Essentials адресіне жіберілді. Нәтижесін аралдан тексеріңіз.</string>
+    <string name="delivery_offline">Жіберілмеген. Алдымен Essentials-ге қосылыңыз.</string>
+    <string name="delivery_pending">Жіберуді күтіп тұр.</string>
+    <string name="delivery_cancelled">Жіберілмеген. Қосылым немесе элемент өзгерді. Тағы да сынап көріңіз.</string>
+    <string name="delivery_failed">Жеткізуді растай алмадым. Essentials. деген қосылымды тексеріңіз.</string>
+    <string name="delivery_blocked">Қолданбаны интеграция параметрлерінде ашуға рұқсат етіңіз.</string>
+    <string name="delivery_wrong_type">Бұл команда тек компактты шұңқырлармен жұмыс істейді.</string>
+    <string name="delivery_brief_inactive">Осы картаны ашып, тағы да сынап көріңіз.</string>
+    <string name="delivery_missing">Жігіт сым табылмады. Алдымен жеке куәлікті тексеріңіз немесе компакт-барды сақтаңыз.</string>
+    <string name="delivery_no_line">Сызықты көрсету үшін параметрлердегі ??Allow line ?? дегенді қосу.</string>
+    <string name="delivery_no_view">Кеңейтілген көріністі қосу және компакт-баға мазмұн қосу.</string>
+    <string name="delivery_saved">Қолданбада сақталған.</string>
+    <string name="delivery_no_match">Өшірілетін сәйкесті элемент жоқ.</string>
+    <string name="delivery_removed">Қолданбадан алынып тасталды · %1$d.</string>
+    <string name="delivery_resync">Тізім қайта қосылған кезде жаңартылады.</string>
+    <string name="delivery_follow_up">Келесі сұрау</string>
+    <string name="delivery_no_audio">Аудио панель шығып кетті. Essentials аудио қосымшаларды қолдай ма-ау екенін тексеріңіз.</string>
+    <string name="delivery_no_extensions">Сәйкес уақыт белгісі немесе ұшып өту әрекеттері өткізілді. Басқа баптаулар сақталды.</string>
+    <string name="connection_approval">Essentials-де арал → арал қолданбаларын ашу, қосыңыз Tasker Island Integration және қол жеткізуді рұқсат етіңіз.</string>
+    <string name="connection_verify">Кіруді тексеру мүмкін емес. Қайдан шыққандығын тексеріңіз Essentials. Егер сенсеңіз, арал қолданбалары арқылы кіруге рұқсат етіңіз.</string>
+    <string name="connection_disconnected">Қолданба берілді. Қайта қосылу үшін арал мен осы қосымшаның қосылғанын тексеріңіз Essentials.</string>
+    <string name="essentials_github">Essentials GitHub</string>
+    <string name="settings_brief">Жалпыға арналған параметрлер</string>
+    <string name="settings_attach">Қосылу параметрлері</string>
+    <string name="settings_island">Аралдар</string>
+    <string name="settings_failed">Параметрлерді ашу мүмкін емес. Ашыңыз Essentials және арал таңдаңыз.</string>
+    <string name="help_brief">Essentials-де арал → жалпыға көрініс → бөлімдер ашылып, қосымшаның қосылғанын тексеріңіз.</string>
+    <string name="help_option">Айналадағы қосымшаны ашу арқылы коммутаторды таба аласыз.</string>
+    <string name="help_attach">Ойынды кеңейтіңіз және арал параметрлерінде аудио қосылымдарды рұқсат етіңіз.</string>
+    <string name="help_track">Таңдалған тректі ойнатып, ойыншыны кеңейтіңіз.</string>
+    <string name="help_pill">Орал қолданбаларында қосымшаның көрінетіндігін тексеріңіз.</string>
+    <string name="help_missing">Елементті көре алмайсыз ба?</string>
+    <string name="help_hidden">Редакторда ′′Сүргізу панелі ′′ көрсетіңіз және қайта жіберіңіз.</string>
+    <string name="help_page">Батырмаларды пайдалану үшін параметрлер парағында картаның бетін рұқсат етіңіз.</string>
+    <string name="help_unsupported">Аудио жазуы жоқ. Жаңалық Essentials тексеріңіз.</string>
+    <string name="help_view">Егер панель бос болса, осы қосымшаға арналған әдетті қарауды Essentials рұқсат еткенін тексеріңіз.</string>
+    <string name="impact_batch">Топты құтқарады. Бір түрі мен идентификаторы бар элементтер жаңартылады.</string>
+    <string name="impact_new">Сіз элементті қосыңыз.</string>
+    <string name="impact_merge">Тек сіз толтырған өрістер ғана өзгеріп отырады.</string>
+    <string name="impact_replace">Сақталған элементті осы ID-мен алмастырасыз.</string>
+    <string name="impact_lost">Бұл қосымшаны алып тастау үшін</string>
+    <string name="impact_expand">Жібергеннен кейін қосымша кеңейтуді сұрайды.</string>
+    <string name="impact_peek">Жібергеннен кейін, қосымша желіді сұрайды.</string>
+    <string name="impact_expiry">Элемент %1$s с. өткен соң жоғалады.</string>
+    <string name="impact_remove">Қолданбадан алып тасталатын элементтер және Essentials: %1$d. Жобалар мен Tasker профильдер сақталады.</string>
+    <string name="impact_resend">Қазіргі тізімді Essentials.</string>
+    <string name="impact_open">Essentials ашып Tasker Island Integration сұраңыз.</string>
+    <string name="impact_line">Сызықты көрсетуді сұрайды. Сұраныстар арасында 10 секунд күтіңіз.</string>
+    <string name="impact_view">Көріністі кеңейтуді сұрайды. Сұраныстар арасында 30 секунд күтіңіз.</string>
+    <string name="review_check">Конфигурацияны тексеріңіз</string>
+    <string name="review_invalid">Жіберілмеген. Типті, ID-ті және өрістің мәндерін тексеріңіз.</string>
+    <string name="review_details">Тақырыбы</string>
+    <string name="review_offline_remove">Елементтер қосымшадан алынып тасталады. Essentials тізім қайта қосылған кезде жаңартылады.</string>
+    <string name="review_offline">Құрылғылар қосылған кезде Essentials жетеді. \"Expand\" сияқты біржолғы командалар қайтадан орындалмайды.</string>
+    <string name="help_no_effect">Еш нәрсе болмады ма?</string>
+    <string name="help_open">Island-ден қосымшаларды ашуға рұқсат етілсін Essentials.</string>
+    <string name="help_expand">30 секунд күтіңіз және жеке көрініс қатынасын тексеріңіз Essentials.</string>
+    <string name="help_peek">Бұл қосымшаға сызықты көрсетуге рұқсат етіңіз және ??Line peek ?? Essentials. Ашық арал панелін жабыңыз және қайтадан 10 секунд күтіңіз.</string>
+    <string name="review_save">Қолданбаға сақтау</string>
+    <string name="review_send">Команданы жіберіңіз</string>
+    <string name="warn_panel_only">Жігіт терісі мен желісі бұғатталған. Егер қол жетімді болса, кеңейтілген көріністі ашу үшін команданы қолданыңыз.</string>
+    <string name="warn_hidden">Камерадан көріну үшін ′′Сhow compact bar′′ күйін қосу.</string>
+    <string name="after_send_choose_one">Жібергеннен кейін сіз сызықты көрсете аласыз немесе кеңейтілген көріністі аша аласыз, екеуі де емес.</string>
+    <string name="warn_swipe">Бұл іс-шара енді қолжетімді емес.</string>
+    <string name="warn_long_press">Essentials-де белгіленген ұзақ баспасөз іс-әрекеті басымдық береді.</string>
+    <string name="warn_tone">Essentials компактты бар мәтін түсі белгілейді.</string>
+    <string name="warn_brief_card_tap_replaces_page">Essentials қолдаулы нұсқаларында карта бет ашылмай, басып алу әрекетімен жүреді.</string>
+    <string name="warn_brief_card_tap_unsupported">Essentials бұл нұсқасы жалпы қарау карталарында жеке түрлендіру әрекеттерін қолдамайды.</string>
+    <string name="warn_emoji">Эмоджи көрсету үшін суретті алып тастаңыз.</string>
+    <string name="review_test">Қосудан бұрын тексеріңіз</string>
+    <string name="review_json">Конфигурацияны оқи алмадым. JSON форматын тексеріңіз.</string>
+    <string name="warn_priority">Түпнұсқалық басымдықты пайдалану үшін басымдықты өшіруді өшіріңіз.</string>
+    <string name="builder_shape_empty_preview">Карта атауы</string>
+    <string name="brief_shape_unsupported">Сіздің Essentials нұсқаңыз тек кең карталарды көрсетеді және өзінің жеке орналасуын пайдаланады.</string>
+    <string name="review_audio_unavailable">Бұл қосымшаны сынап көріңіз, аудио қосымшаларды қолданатын Essentials нұсқасына қосылыңыз.</string>
+    <string name="export_preview_tasker_values">Tasker тапсырма орындалған кезде өзгерістерді толтырады. Қосымша әрекетке дейін өз ауытқушыларыңызды орнатыңыз.</string>
+    <string name="brief_shape_pair_hint">Қос және кең карталарды араластыру үшін әр картаға әртүрлі ID беріп, оның пішінін таңдаңыз. Бұл қосымшаға арналған нысан Essentials жеке таңдауларды болдырмайды.</string>
+    <string name="review_sample_value">Мысалы</string>
+    <string name="review_sample_warning">Бұл алдын ала қарау үлгі деректерін пайдаланады. Шын мәндерді көру үшін тапсырманы Tasker.</string>
+    <string name="review_send_literal">Қайда жіберсеңіз де</string>
+    <string name="review_save_literal">Қалай болса да сақтаңыз</string>
+    <string name="review_send_literal_warning">Сынақ үлгіні мәндерін емес, жазылған түрде өзгерістер атауларын пайдаланады.</string>
+    <string name="review_literal_unavailable">Tasker осы тест орындалмай тұрып, мәтіннен басқа өрістерді толтыру керек. Тапсырманы Tasker-де орындаңыз.</string>
+    <string name="review_command_not_run">Tasker тапсырма орындалған кезде өзгерістерді толтырады. Бұл команда алдын ала қарауда орындалмайды.</string>
+    <string name="review_sent_short">Essentials адресіне жіберілді</string>
+    <string name="review_saved_offline">Қолданбада сақталған. Жіберілмеген.</string>
+    <string name="review_audio_skipped">Essentials осы қосымшаны пайдалануға болмайды</string>
+    <string name="review_extensions_short">Essentials үшін экспортталған кезде зейнеткерлік опциялар қойылады.</string>
+    <string name="review_follow_up_short">Алдын ала қарау немесе ашу: %1$s</string>
+    <string name="profile_offer_title">Tasker профилін де сақтау?</string>
+    <string name="profile_offer_description">Шаблон дайын. Профиль тапсырманы қамтиды және оны орындауға арналған уақыт туралы айтады Tasker.</string>
+    <string name="profile_offer_save">Профиль файлын сақтау</string>
+    <string name="profile_offer_skip">Қазір емес</string>
+    <string name="profile_intro">Профильді таңдаңыз, файлды сақтаңыз, содан кейін импорттау Tasker.</string>
+    <string name="profile_battery">Ақтау деңгейі</string>
+    <string name="profile_battery_desc">Батарея деңгейі өзгерген кезде компакт-бараны жаңартады.</string>
+    <string name="profile_charging_desc">Қосылғанда пайда болады. Қосуды ажыратып тастаған кезде жоғалады.</string>
+    <string name="profile_help">Профильді қалай импорттаймын?</string>
+    <string name="profile_import_step">Профильдерді қойындысын Tasker басып, импортты таңдаңыз. Жобалар жолағынан импорттау.</string>
+    <string name="profile_setup_step">Егер сіз белгісіз сақтасаңыз, әрбір арал әрекетін Tasker. Экспорт → Сақтау Tasker дегенді таңдаңыз, содан кейін профильді қосу.</string>
+    <string name="profile_open_tasker">Ашық Tasker</string>
+    <string name="profile_private_warning">Жеке файлда сіздің қолжетімділік белгісіңіз бар. Онымен бөліспе. Профильді импорттаудан кейін оны өшіріңіз.</string>
+    <string name="profile_save_private">Тек мен үшін</string>
+    <string name="profile_save_shareable">Токенсіз сақтау</string>
+    <string name="profile_private_saved">Жеке файл сақталған. Tasker-де Профильдерді ұстап, Импортты таңдаңыз. Файлды импорттаудан кейін өшіріңіз.</string>
+    <string name="profile_private_local_only">Токеніңіз бар файл үшін осы құрылғыдағы қапшықты таңдаңыз.</string>
+    <string name="profile_saved">Файл сақталған. Tasker-де Профильдерді ұстап, Импортты таңдаңыз.</string>
+    <string name="profile_save_failed">Профильді сақтау мүмкін емес.</string>
+    <string name="image_size_title">Өте үлкен сурет</string>
+    <string name="image_size_confirm">Бұл сурет Tasker. үшін тым үлкен. Қалғандарын онысыз сақтаңыз немесе кіші бейнеге қайта ораңыз.</string>
+    <string name="image_size_save_without">Суретті сақтау</string>
+    <string name="image_size_omitted">Сурет тым үлкен болғандықтан қашықты.</string>
+    <string name="tasker_size_title">Конфигурация тым үлкен</string>
+    <string name="tasker_size_reduce">Tasker дегенге жіберу үшін тым көп деректер бар. Кіші немесе аз суреттерді пайдаланып, қайталап көріңіз.</string>
+    <string name="line_preview_label">Сызық алдын ала қарау</string>
+    <string name="pill_text_colors_from_essentials">Essentials компактты бар мәтін түсіне қол жеткізеді.</string>
+    <string name="pill_icon_chip_hint">Орал акценті қолданылған таңбалар үшін чип режимі акцентті фонуға қояды және таңба қара түсті тартады. ✓ ✓ ↓ ✓ ⇒ ✓ √ ✓  ✓ ✅ ✓ ♂ ✓ ⭐ ✓ ♀ ✓ ✍ ✓  ✓ 🔥 ✓ ➡ ✓ ◦ ✓ 👉 ✓ 👇</string>
+    <string name="tone_follows_essentials">Бұл аралдың қазіргі түсіне сәйкес келеді. Мұзыкамен өзгеруі мүмкін.</string>
+    <string name="export_save_does_not_run">Бұл жерде сақтау әрекетін баптайды. Элементті жіберу үшін тапсырманы Tasker орындаңыз.</string>
+    <string name="export_copy_does_not_send">Көшіру ештеңе жібермейді. Қазір сынап көріңіз, тестіні таңдаңыз.</string>
+    <string name="builder_line_tap_note">Сызықты басып, егер ол рұқсат етілсе, кеңейтілген көрініс ашылады. Ол компакт-бардың құлақтауыш әрекетіне әсер етпейді.</string>
+    <string name="builder_document_failed">JSON файл немесе файл қолданылмайды. Импортты қайтадан сынау үшін ашу JSON</string>
+    <string name="builder_document_saved">JSON сақталған файл.</string>
+    <string name="builder_library_failed">Кітапхананы жаңарта алмадым. Одан қайталап көріңіз.</string>
+    <string name="builder_feedback_topic_line">Текст жолы</string>
+    <string name="builder_feedback_topic_colors">Айконда түстер</string>
+    <string name="builder_feedback_topic_id">Элемент идентификаторы</string>
+    <string name="builder_feedback_topic_tasker">Tasker өзгерістер</string>
+    <string name="builder_feedback_topic_export">Экспорттау</string>
+    <string name="builder_feedback_topic_brief">Жалпыға арналған карта</string>
+    <string name="builder_feedback_topic_image">Суреттер</string>
+    <string name="builder_inline_full_preview_hint">Толық көріністі көру үшін алдын ала қарауды кеңейтіңіз.</string>
+    <string name="builder_appearance_preview_note">Мұнда басқарушыларды сынап көріңіз. Алдын ала қарау Tasker немесе Essentials адресіне ештеңе жібермейді.</string>
+    <string name="builder_feedback_open">Қайталамаларды қараңыз</string>
+    <string name="main_navigation_tip">Жаңа ымдар · Редакторды ашу және қадамдарды өту үшін экранның кез келген жеріне шығып жүгіріңіз. Оңға бұрып, кері қайту.</string>
+    <string name="appearance_reduce_motion">Қозғалыс санын азайту</string>
+    <string name="appearance_reduce_motion_description">Өткiрiстерсiз беттер мен панельдер көрсетiледi. Қайталамалар көрінеді.</string>
+    <string name="preview_interaction_note">Оның әрекеті үшін компактты жолақты немесе жолақты басып немесе ұстаңыз. Еш нәрсе жіберілмеген.</string>
+    <string name="preview_interaction_tap">Кескін , сынап көр .</string>
+    <string name="preview_interaction_hold">Ұзын баспамен сынап көріңіз</string>
+    <string name="preview_interaction_tapped">Түрту</string>
+    <string name="preview_interaction_held">Басу және ұстау</string>
+    <string name="preview_interaction_host_default">Essentials шешім қабылдайды</string>
+    <string name="preview_interaction_variable">Tasker әрекетін орындағанда белгілейді</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Капсула</string>
+    <string name="preview_interaction_short_note">Тақ жетіп, ұстап тұр. Еш нәрсе жіберілмеген.</string>
+    <string name="preview_controls_note">Мұнда басқарушыларды сынап көріңіз. Еш нәрсе жіберілмеген.</string>
+    <string name="preview_option_on">Қозғалт</string>
+    <string name="preview_option_off">Алып тастаңыз</string>
+    <string name="preview_brief_tapped">Жалпыға арналған картаға басыңыз</string>
+    <string name="preview_panel_tapped">Панельді тығып</string>
+    <string name="preview_attachment_hide">Аудио панелін жасыру</string>
+    <string name="preview_attachment_show">Аудио панельді көрсету</string>
+    <string name="preview_attachment_hidden">Алдын ала қарау кезінде жасырылған аудио панель</string>
+    <string name="preview_attachment_shown">Алдын ала қараудағы аудио панель</string>
+    <string name="preview_line_opens_view">Кеңейтілген көріністі ашады</string>
+    <string name="preview_line_no_view">Ашылатын кеңейтілген көрініс жоқ</string>
+    <string name="preview_brief_opened">Жалпыға арналған бет ашылды</string>
+    <string name="unknown_tasker_variable">Белгісіз Tasker ауытқушы: %1$s</string>
+    <string name="invalid_tasker_query">Қайсысын тексеруді таңдаңыз Tasker.</string>
+    <string name="app_language">Қолданба тілі</string>
+    <string name="language_no_results">Тілдердің сәйкес келмеуі</string>
+    <string name="whats_new_language_body">Аты-жөнімен немесе тілдік кодпен іздеу. Редактор және Tasker редакторлар сіздің таңдауыңызды пайдаланады.</string>
+    <string name="whats_new_translation_body">Анықтамаларды аудару үшін қатар ұстаңыз немесе \"Секциялар\" дегенді қойыңыз. Өзгерістеріңізді XML. ретінде экспорттай аласыз. Экспортқа шығару қадамдары енді сіздің конфигурацияңызға бағытталған.</string>
+    <string name="whats_new_hosts">Автоматтандыру қолданбалары</string>
+    <string name="whats_new_hosts_body">Tasker MacroDroid немесе Automate-де бірдей қойындыны пайдаланыңыз. Аралдың іс-әрекеті, оқиғасы немесе жағдайы.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">Нұсқасы %1$s</string>
+    <string name="whats_new_preview">Бір көзбен қарағанда жеңіл жіп пен сызық</string>
+    <string name="whats_new_preview_body">Тіркелген алдын ала қарау кең компактты бар мен сызықты екеуі де сәйкес келетін кезде бірге көрсетеді. Көбейту үшін төменгі жаққа басыңыз немесе сүртіңіз. Түсті көріну үшін Капсуланы қосу.</string>
+    <string name="whats_new_test">Аралда алдын ала қарау немесе сынау</string>
+    <string name="whats_new_test_body">Бастапқы көріністегі карталарды, коммутаторларды, батырмаларды және беттерді жібермей сынап көріңіз. Шынайы тест үшін тестті таңдаңыз Essentials.</string>
+    <string name="whats_new_feedback">Бір жерде кері байланыс</string>
+    <string name="whats_new_feedback_body">Қайталама ескертулерді, элементтің жасырылуының себептерін және соңғы сынақ нәтижесін көрсетеді.</string>
+    <string name="whats_new_navigation">Тазарақ нұсқалар және навигация</string>
+    <string name="whats_new_navigation_body">Басып, қадамдарды немесе экрандарды ауыстырып көріңіз. Анимацияларды азайту үшін \"Сетіндер → Көрініс → Қозғалыс азайту\" дегенді ашу.</string>
+    <string name="whats_new_images">Суреттерді қосудың қосымша жолдары</string>
+    <string name="whats_new_images_body">Файлдардан суретті, сурет сілтемесін немесе Tasker ауытқушыны таңдаңыз. Қосылған суреттер Downloads-ке сақталмайды.</string>
+    <string name="whats_new_fixes">Тік құрылысшы</string>
+    <string name="whats_new_fixes_body">Бұрынырақ жүгіру қателікпен алдын ала қарауды жабуды тоқтатады. Сынақ әдеттегі компактты жолақты екі рет көрсетпейді.</string>
+    <string name="whats_new_original">Бастапқы Essentials</string>
+    <string name="whats_new_original_body">Қосымша түпнұсқаның қолданатын ерекшеліктерін пайдаланады Essentials.</string>
+    <string name="whats_new_options">Таңдалған нұсқалар</string>
+    <string name="whats_new_options_body">Жаңа конфигурациялар зейнеткерлік уақыт белгілерін, swipe әрекеттерін және қосымша нұсқаларын қалдырады. Компактты тақталар, жалпыға көрініс карталары, қосымшалар және коммутаторлар әлі де қол жетімді.</string>
+    <string name="whats_new_profiles">Қолданыстағы профильдер</string>
+    <string name="whats_new_profiles_body">Қолданыстағы профильдер әлі ашық. Жіберу және экспорттау қолданатын параметрлерді сақтап, зейнеткерлік опцияларды жібермеу.</string>
+    <string name="whats_new_compact">Жігіт сымбасында кемшілік жоқ</string>
+    <string name="whats_new_compact_body">Текст жоғалған таңбаның орнын алады. Бос жеңіл тақта аралға бір нүкте қосылмайды.</string>
+    <string name="whats_new_fields">Тазарақ нысандар</string>
+    <string name="whats_new_fields_body">Хаттар жөндеуге арналған алаңдарға сілтейді. Әрекет атаулары редакторда және Tasker.</string>
+    <string name="whats_new_expiry">Сақталған карталар және Tasker ауысымдар</string>
+    <string name="whats_new_expiry_body">Қайта басталғаннан кейін мерзімі қайта тексеріледі. Егер мақсатты ауытқушы бос болса, жаңа әрекеттер тоқтатылады. Сіз әлі де бос мәнді дисплей мәтінін өшіре аласыз.</string>
+</resources>

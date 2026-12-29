@@ -9,7 +9,7 @@ Pokaż na wyspie Essentials dane z **Taskera, MacroDroid lub Automate**. Wyświe
 
 W MacroDroid dodaj akcję lub wyzwalacz **Tasker/Locale Plugin**. W Automate użyj bloku **Plug-in action** albo **Plug-in event**. Wybierz Tasker Island Integration, skonfiguruj element i zapisz go w aplikacji, z której otwarto wtyczkę. Dostępność zmiennych i zdarzeń zależy od aplikacji. Pliki profili XML i bezpośrednie powiadomienia TAPPED w trybie bezpiecznym są przeznaczone dla Taskera. [Instrukcja](DOCS.md#automation-hosts) · [Informacje o wydaniu](RELEASE_NOTES.md)
 
-Wybierz **Ustawienia > Język aplikacji** i wyszukaj nazwę lub kod języka. Zmiana obejmuje też edytory wtyczki. Brakujące tłumaczenia wyświetlają się po angielsku.
+W **Ustawieniach > Język aplikacji** możesz wybrać jeden z 41 języków. Wyszukaj go po nazwie lub kodzie. Wybrany język obowiązuje też w edytorach wtyczki.
 
 Włącz edycję w **Ustawieniach > Tłumaczenia**. Przytrzymaj wiersz, przycisk lub etykietę w aplikacji albo edytorze wtyczki, aby porównać tekst z angielskim oryginałem. Brakujące tłumaczenia możesz uzupełniać kolejno i wyeksportować swoje zmiany do XML.
 

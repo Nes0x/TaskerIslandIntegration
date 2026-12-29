@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - පෙන්වන්න</string>
+    <string name="profile_remove">%1$s - ඉවත් කරන්න</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">මූලද්රව්යය සුරකින්න</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">යෙදුම් යාවත්කාලීන</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">දිවයිනේ Tasker, MacroDroid හෝ Automate වෙතින් අන්තර්ගතය පෙන්වන්න.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Send Intent සඳහා පිටපත</string>
+    <string name="update_notification_title">අනුවාදය %1$s තිබේ</string>
+    <string name="update_notification_text">වෙනස් වූ දේ බලන්න සහ GitHub හි යාවත්කාලීන ලබා ගන්න.</string>
+    <string name="essentials_original">මුල් Essentials</string>
+    <string name="essentials_unknown_publisher">හඳුනා නොගත් Essentials අත්සන. ප්‍රවේශය ලබා දීමට පෙර යෙදුම පැමිණියේ කොහෙන්දැයි පරීක්ෂා කරන්න.</string>
+    <string name="essentials_not_found">දිවයිනේ මූලද්‍රව්‍ය පෙන්වීමට Essentials ස්ථාපනය කරන්න.</string>
+    <string name="essentials_extended_supported">Essentials දර්ශන කාලය සහ ස්වයිප් අභිනයන් පාලනය කරයි.</string>
+    <string name="essentials_extended_unsupported">Essentials තවදුරටත් මෙම විකල්පයට සහාය නොදක්වයි. වෙනත් එකක් තෝරන්න.</string>
+    <string name="host_connected">Essentials වෙත සම්බන්ධ වී ඇත.</string>
+    <string name="host_disconnected">Essentials සමඟ සම්බන්ධතාව බිඳ වැටුණි.</string>
+    <string name="host_access_revoked">ප්‍රවේශය අවලංගු කරන ලදී: %1$s</string>
+    <string name="updates_heading">ස්ථාපිත අනුවාදය %1$s</string>
+    <string name="updates_description">දිනකට වරක් පමණ නව ස්ථාවර අනුවාදයක් සඳහා GitHub පරීක්ෂා කරන්න.</string>
+    <string name="updates_notification_switch">දිනපතා පරීක්ෂා කර මට දන්වන්න</string>
+    <string name="updates_allow_notifications">දැනුම්දීම් වලට ඉඩ දෙන්න</string>
+    <string name="updates_enable_again">යාවත්කාලීන ඇඟවීම් ලබා ගැනීමට චෙක්පත් නැවත ක්‍රියාත්මක කරන්න.</string>
+    <string name="updates_check_failed">යාවත්කාලීන සඳහා පරීක්ෂා කළ නොහැකි විය. පසුව නැවත උත්සාහ කරන්න.</string>
+    <string name="updates_current">ඔබ යාවත්කාලීනයි.</string>
+    <string name="updates_checking">පරීක්ෂා කරමින්…</string>
+    <string name="updates_check">යාවත්කාලීන සොයන්න</string>
+    <string name="updates_settings_unavailable">දැනුම්දීම් සැකසීම් විවෘත කිරීමට නොහැකි විය.</string>
+    <string name="updates_no_browser">මුදා හැරීමේ පිටුව විවෘත කිරීමට නොහැකි විය.</string>
+    <string name="updates_download">GitHub හි %1$s අනුවාදය බලන්න</string>
+    <string name="plugin_event_support">තෝරාගත් දිවයින සිදුවීම ඔබේ කාර්යය ආරම්භ කරයි. පවතින සිදුවීම් Essentials මත රඳා පවතී.</string>
+    <string name="plugin_event_dismiss_description">Essentials තවදුරටත් මෙම සිදුවීම යවන්නේ නැත.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">දූපත</string>
+    <string name="main_tab_settings">සැකසීම්</string>
+    <string name="main_essentials_connected">Essentials වෙත සම්බන්ධ වී ඇත</string>
+    <string name="main_connect_essentials">Essentials වෙත සම්බන්ධ වන්න</string>
+    <string name="main_saved_items_empty">සංස්කාරකයාගෙන් හෝ Tasker විසින් මෙහි දැක්වෙන අංගයක් යවන්න.</string>
+    <string name="main_remove">ඉවත් කරන්න</string>
+    <string name="main_remove_all_items">සියලුම මූලද්රව්ය ඉවත් කරන්න</string>
+    <string name="main_appearance">පෙනුම</string>
+    <string name="main_appearance_summary">තේමාව සහ වර්ණ</string>
+    <string name="main_host">Essentials සම්බන්ධතාව</string>
+    <string name="main_host_summary">සම්බන්ධතා තත්ත්වය සහ අවසර</string>
+    <string name="main_api">ප්රවේශය සහ ඒකාබද්ධ කිරීම</string>
+    <string name="main_api_summary">යෙදුම විවෘත කර විධාන යැවිය හැක්කේ කාටද?</string>
+    <string name="main_diagnostics">රෝග විනිශ්චය</string>
+    <string name="main_diagnostics_summary">පරීක්ෂණයක් යවන්න හෝ මෑත සිදුවීම් සමාලෝචනය කරන්න</string>
+    <string name="main_updates">යාවත්කාලීන</string>
+    <string name="main_updates_summary">අනුවාදය සහ දැනුම්දීම්</string>
+    <string name="main_about">මේ ඇප් එක ගැන</string>
+    <string name="main_about_summary">බලපත්ර සහ මූලාශ්රය</string>
+    <string name="main_back_to_settings">සැකසීම් වෙත ආපසු</string>
+    <string name="palette_custom_contrast">යෙදුම අකුරු කියවිය හැකි ලෙස තබා ගැනීමට තෝරාගත් වර්ණය සීරුමාරු කරයි.</string>
+    <string name="appearance_palette">වර්ණ පටිපාටිය</string>
+    <string name="main_app_theme">යෙදුම් තේමාව</string>
+    <string name="main_api_token">API සංකේතය</string>
+    <string name="main_api_token_description">ප්ලගිනය ඔබ වෙනුවෙන් ටෝකනය එක් කරයි. Send Intent හි, එය ඔබම අලවන්න. ඔබ ටෝකනය වෙනස් කරන්නේ නම්, ඔබගේ ක්රියා නැවත සුරකින්න.</string>
+    <string name="main_generate_token">නව ටෝකනයක් උත්පාදනය කරන්න</string>
+    <string name="main_allow_unauthenticated">ටෝකනයක් නොමැතිව විධාන වලට ඉඩ දෙන්න</string>
+    <string name="main_unauthenticated_warning">ඕනෑම යෙදුමකට විධාන යැවීමට සහ සිදුවීම් දත්ත කියවීමට හැකි වේ. මෙම විකල්පය ක්‍රියාවිරහිත වුවද වෙනත් යෙදුම්වලට ව්‍යාජ TAPPED සිදුවීම් යැවිය හැක.</string>
+    <string name="main_allow_open_app">දිවයිනට මෙම යෙදුම විවෘත කිරීමට ඉඩ දෙන්න</string>
+    <string name="main_open_app_note">මෙය ක්‍රියාවිරහිත වූ විට, අභිනය යෙදුම විවෘත නොකර Tasker වෙත සිදුවීමක් යවයි.</string>
+    <string name="main_manual_json_test">JSON සමඟ පරීක්ෂා කරන්න</string>
+    <string name="main_paste_configuration">අලවන්න JSON</string>
+    <string name="main_configuration_error">වින්‍යාස දෝෂය: %1$s</string>
+    <string name="main_event_log">මෑත සිදුවීම්</string>
+    <string name="main_no_events">තවමත් සිදුවීම් නොමැත.</string>
+    <string name="main_gpl_notice">වගකීමක් නැත. ඔබට GPLv3 යටතේ මෙම වැඩසටහන නැවත බෙදා හැරීමට සහ වෙනස් කිරීමට හැකිය.</string>
+    <string name="main_no_active_connection">Essentials වෙත සම්බන්ධ නොවේ.</string>
+    <string name="main_connected_schema">Essentials · SDK %1$s වෙත සම්බන්ධ</string>
+    <string name="main_host_supports_attachments">ශ්‍රව්‍ය ඇමුණුම් තිබේ.</string>
+    <string name="main_host_no_attachments">Essentials හි මෙම අනුවාදයේ ශ්‍රව්‍ය ඇමුණුම් නොමැත.</string>
+    <string name="main_revoke_access">ප්රවේශය අවලංගු කරන්න</string>
+    <string name="main_revoke_title">Essentials වෙතින් විසන්ධි කරන්නද?</string>
+    <string name="main_revoke_body">මෙය දිවයිනෙන් ඇඩෝන මූලද්‍රව්‍ය ඉවත් කරයි. ඒවා ආපසු ගෙන ඒම සඳහා, Essentials හි ඇඩෝනය සක්‍රීය කර නැවත ප්‍රවේශයට ඉඩ දෙන්න.</string>
+    <string name="warn_track_title_limit">Essentials මාතෘකාවේ පළමු අක්ෂර 120 පරීක්ෂා කරයි.</string>
+    <string name="warn_cell_text_limit">සෑම තීරු තීරු ක්ෂේත් රයක්ම අක්ෂර 32 ක් දක්වා ගැලපේ.</string>
+    <string name="warn_switch_title_limit">ස්විච් නම්වලට අක්ෂර 48ක් දක්වා පෙන්විය හැක.</string>
+    <string name="preview_approximate">ආසන්න පෙරදසුන</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d සුරැකි මූලද්‍රව්‍ය</item>
+        <item quantity="other">%1$d සුරකින ලද මූලද්රව්ය</item>
+    </plurals>
+    <string name="invalid_tasker_token">ඔබගේ ස්වයංක්‍රීය යෙදුම තුළ මෙම ක්‍රියාව නැවත විවෘත කර එය නැවත සුරකින්න.</string>
+    <string name="invalid_configuration">ක්‍රියා සැකසුම් පරීක්ෂා කර නැවත සුරකින්න.</string>
+    <string name="send_invalid_json">විධානය ප්‍රතික්ෂේප විය. JSON ආකෘතිය පරීක්ෂා කරන්න.</string>
+    <string name="send_rejected">විධානය ප්‍රතික්ෂේප විය: %1$s</string>
+    <string name="query_fork">විශ්‍රාමික විමසුම</string>
+    <string name="plugin_forkstate">විශ්රාමික රාජ්යය</string>
+    <string name="variable_kind_description">දූපත් මූලද්‍රව්‍ය වර්ගය: item, brief, attach or option</string>
+    <string name="variable_key_description">මූලද්‍රව්‍ය ID</string>
+    <string name="variable_gesture_description">සිදුවීම අවුලුවන ක්‍රියාව හෝ අභිනය</string>
+    <string name="variable_id_description">බොත්තම හෝ ස්විච් හැඳුනුම්පත</string>
+    <string name="variable_value_description">බොත්තම් අගය, ඉදිරිපත් කළ පෙළ, පිටු අංකය හෝ ස්විච් තත්ත්වය</string>
+    <string name="variable_data_description">මූලද්රව්යයෙන් අමතර දත්ත</string>
+    <string name="variable_installed_description">Essentials ස්ථාපනය කර තිබේද යන්න</string>
+    <string name="variable_connected_description">යෙදුම Essentials වෙත සම්බන්ධ වී තිබේද යන්න</string>
+    <string name="variable_version_description">Essentials හි අනුවාදය</string>
+    <string name="variable_fork_description">මෙම විශ්‍රාමික විමසුම සැමවිටම false ආපසු එයි.</string>
+    <string name="variable_active_description">මූලද්‍රව්‍යය සුරකින ලද සහ කල් ඉකුත් වී නොමැතිද යන්න</string>
+    <string name="variable_items_description">කල් ඉකුත් වී නැති සුරකින ලද මූලද්‍රව්‍යවල ID</string>
+    <string name="inline_provider_card_preview_sdk">අභිරුචි කාඩ්පත් පෙරදසුන</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">අභිනයන් සහ සිදුවීම් බලන්න</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">ස්විචය ඉවත් කරන විට</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Tasker සඳහා පිටපත</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">පිටපත් කර ඇත. එය Send Intent හි ඇති අමතර ක්ෂේත්‍රයට අලවන්න.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON පිටපත් කරන ලදී.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">අපනයනය සහ පරීක්ෂණය විශ්‍රාමික ටයිමරය ඉවත් කර ආපසු ඇමතුම් ස්වයිප් කරන්න. අනෙකුත් සැකසුම් කෙටුම්පතෙහි පවතී.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">පෙරදසුන (ආසන්න)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">වර්ගය වෙනස් කරන්නද?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">නොසුරකින ලද වෙනස්කම් අහිමි වනු ඇත.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">වෙනස් කරන්න</string>
+    <string name="inline_cancel_369629f8" formatted="false">අවලංගු කරන්න</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">වලංගු නැත JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">පෝරමය හිස් කරන්නද?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">ඔබ ඇතුළත් කළ අගයන් ඔබට අහිමි වනු ඇත.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">පැහැදිලියි</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">විශ්රාමික විකල්ප</string>
+    <string name="inline_view_preview_29c42fe5">පුළුල් කළ විට</string>
+    <string name="inline_warnings_1_s_ccf2942d">අනතුරු ඇඟවීම් (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker මෙම අගයන් සපයයි</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">මෙම ක්‍රියාව පිටුව විවෘත වූ වහාම එය වසා දමයි.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">බලපෑමක් නැත</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">ක්‍රියා අනුපිළිවෙල සමාලෝචනය කරන්න</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">වලංගු මූලද්‍රව්‍ය 1 සිට 23 දක්වා එක් කරන්න.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">\"default\" භාවිතා කිරීමට හැඳුනුම්පත හිස්ව තබන්න.</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">හැඳුනුම්පතක් නොමැතිව, නව මූලද්‍රව්‍යය \"default\" හැඳුනුම්පත සමඟ ප්‍රතිස්ථාපනය කරයි.</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">0 සිට 100 දක්වා ප්‍රගතිය ඇතුළත් කරන්න.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">තත්පර 0 සිට 86400 දක්වා කාල සීමාවක් ඇතුළත් කරන්න.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">ටයිමරයක් සැකසීමට පුළුල් කළ දසුන සබල කරන්න.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">%1$s සහ %2$s dp අතර උස සකසන්න.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">පිටු උස 80 සහ 640 අතර සකසන්න dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">එක හෝ දෙකක් භාවිතා කරන්න විවිධ හැඳුනුම්පත් සහිත. එහෙම නැත්නම්, කොම්පැක්ට් බාර් එක සාමාන් ය සැකසුම භාවිතා කරනවා.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">ඔබට බොත්තම් භාවිතා කිරීමට පෙර පිටුව වැසෙයි. එය විවෘතව තබා ගැනීමට පිටුව පෙන්වන්න තෝරන්න.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">පැනලය විවෘත කිරීමට පුළුල් කළ දසුන සක්‍රීය කරන්න.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">ඔබ ඇතුළත් කළ සැකසුම් පමණක් වෙනස් වේ.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: වලංගු නොවන වර්ණය \"%2$s\".</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">අන්තර්ගතය සමඟ පිටු 1 සිට 8 දක්වා එකතු කරන්න.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · රූපයේ ප්‍රමාණය අඩු කරන්න. පණිවිඩ සීමාව 1 MB පමණ වේ.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">ස්වයිප් කිරීම දර්ශනය වැසෙන නමුත් මූලද්‍රව්‍යය සුරකියි.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">යෙදුම විවෘත කිරීම සැකසීම් තුළ අක්‍රියයි. අභිනය වෙනුවට Tasker දැනුම් දෙනු ඇත.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">ගොනුව ඉතා විශාලයි</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">පිටපත් කළ දත්තවල ඔබේ ටෝකනය ඇතුළත් නොවේ. ඇලවූ වෙනස්කම් යෙදීමට ආයාත කරන්න තෝරන්න.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">අලවන්න</string>
+    <string name="inline_copy_9aafa61c" formatted="false">පිටපත් කරන්න</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">ගොනුව විවෘත කරන්න</string>
+    <string name="inline_save_file_14bfef85" formatted="false">ගොනුව සුරකින්න</string>
+    <string name="inline_import_580ed47d" formatted="false">ආනයනය කරන්න</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">ටෝකනය නොමැතිව මෙම උපාංගයේ ව්‍යාපෘති සුරකියි. ව්‍යාපෘතියක් සුරැකීමෙන් දිවයිනට කිසිවක් නොයවයි.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">ව්යාපෘතියේ නම</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">නව ලෙස සුරකින්න</string>
+    <string name="inline_update_42940a34" formatted="false">යාවත්කාලීන කරන්න</string>
+    <string name="inline_search_a52581e4" formatted="false">සොයන්න</string>
+    <string name="inline_all_b05db1a9" formatted="false">සියල්ල</string>
+    <string name="inline_rename_3b70a9be" formatted="false">නැවත නම් කරන්න</string>
+    <string name="inline_duplicate_ae837577" formatted="false">අනුපිටපත් කරන්න</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">මකාදැමීම තහවුරු කරන්න</string>
+    <string name="inline_delete_df25eeee" formatted="false">මකන්න</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">සුරකින ලද දූපත් මූලද්‍රව්‍ය</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">අභිරුචි ක්‍රියාව:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">නොසලකා හරින්න</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">ක්‍රියා විකල්ප සඟවන්න</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">සියලුම ක්රියා සහ පිළිවෙල</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">ඇතුළත් කිරීම් තුළ මූලද්‍රව්‍ය 1 සිට 23 දක්වා සපයන්න.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">කණ්ඩායමක් ඉතිරි කරන්නේ මූලද්‍රව්‍ය පමණි. පැනලයක් විවෘත කිරීම වැනි විධාන වෙන වෙනම යවන්න.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">නොදන්නා ක්‍රියාව: %1$s</string>
+    <string name="manage_token">ටෝකනය පෙන්වන්න හෝ වෙනස් කරන්න</string>
+    <string name="token_value">ටෝකනය</string>
+    <string name="save_token">ටෝකනය සුරකින්න</string>
+    <string name="change_token">ටෝකනය වෙනස් කරන්නද?</string>
+    <string name="token_warning">සුරකින ලද Tasker ක්‍රියා සහ පැතිකඩ ඔබ නැවත සුරකින තෙක් ක්‍රියා කිරීම නවත්වනු ඇත. ටෝකනය Send Intent තුළද යාවත්කාලීන කරන්න.</string>
+    <string name="licenses">බලපත්ර</string>
+    <string name="signature_detail">සහතිකයේ ඇඟිලි සලකුණු අත්සන් කිරීම\n%1$s</string>
+    <string name="portable_explanation">මෙම විශ්‍රාමික විකල්ප නව Essentials වින්‍යාසයන්හි නොමැත.</string>
+    <string name="no_matches">ගැළපෙන මූලද්‍රව්‍ය නැත</string>
+    <string name="unsupported_target">වෙනත් වර්ගයක් තෝරන්න. මෙම විධානය %1$s සමඟ භාවිතා කළ නොහැක.</string>
+    <string name="variable_delivery_description">විධාන තත්ව කේතය</string>
+    <string name="variable_feedback_description">විධාන ප්‍රතිඵලය සහ මඟ හැරුණු වෙනස්කම්</string>
+    <string name="delivery_sent">Essentials වෙත යවන ලදී. ප්‍රතිඵලය සඳහා දිවයින පරීක්ෂා කරන්න.</string>
+    <string name="delivery_offline">යවා නැත. මුලින්ම Essentials වෙත සම්බන්ධ කරන්න.</string>
+    <string name="delivery_pending">යැවීමට බලා සිටී.</string>
+    <string name="delivery_cancelled">යවා නැත. සම්බන්ධතාවය හෝ මූලද්රව්යය වෙනස් විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="delivery_failed">බෙදා හැරීම තහවුරු කළ නොහැකි විය. Essentials වෙත සම්බන්ධතාවය පරීක්ෂා කරන්න.</string>
+    <string name="delivery_blocked">යෙදුම ඒකාබද්ධ කිරීමේ සැකසීම් තුළ විවෘත කිරීමට ඉඩ දෙන්න.</string>
+    <string name="delivery_wrong_type">මේ විධානය ක් රියාත්මක වෙන්නේ සංයුක්ත බාර් වල විතරයි.</string>
+    <string name="delivery_brief_inactive">මේ විස්තර කාඩ් එක ඇරලා ආයෙත් උත්සහ කරන්න.</string>
+    <string name="delivery_missing">කොම්පැක්ට් බාර් හොයාගන්න බැරිවුණා. මුලින්ම හැඳුනුම්පත පරීක්ෂා කරන්න, නැත්නම් කොම්පැක්ට් බාර් එක save කරන්න.</string>
+    <string name="delivery_no_line">රේඛාව අක්‍රියයි. විකල්ප යටතේ “රේඛාවට ඉඩ දෙන්න” සක්‍රිය කරන්න.</string>
+    <string name="delivery_no_view">පුළුල් දර්ශනය සක් රිය කර සංයුක්ත තීරුවට අන්තර්ගතය එක් කරන්න.</string>
+    <string name="delivery_saved">යෙදුම තුළ සුරකින ලදි.</string>
+    <string name="delivery_no_match">ඉවත් කිරීමට ගැලපෙන අංගයක් නැත.</string>
+    <string name="delivery_removed">යෙදුමෙන් ඉවත් කරන ලදී · %1$d.</string>
+    <string name="delivery_resync">ඔබ නැවත සම්බන්ධ වූ විට ලැයිස්තුව යාවත්කාලීන වනු ඇත.</string>
+    <string name="delivery_follow_up">ඊළඟ ඉල්ලීම</string>
+    <string name="delivery_no_audio">ශ්‍රව්‍ය පැනලය මඟ හැරිණි. Essentials ශ්‍රව්‍ය ඇමුණුම් සඳහා සහය දක්වන්නේ දැයි පරීක්ෂා කරන්න.</string>
+    <string name="delivery_no_extensions">විශ්‍රාමික ටයිමරය හෝ ස්වයිප් ක්‍රියා මඟ හරින ලදී. වෙනත් සැකසුම් තබා ඇත.</string>
+    <string name="connection_approval">Essentials හි, Island → Island යෙදුම් විවෘත කර, Tasker Island Integration ක්‍රියාත්මක කර ප්‍රවේශයට ඉඩ දෙන්න.</string>
+    <string name="connection_verify">ප්‍රවේශය සත්‍යාපනය කළ නොහැකි විය. Essentials පැමිණියේ කොහෙන්දැයි පරීක්ෂා කරන්න. ඔබ එය විශ්වාස කරන්නේ නම්, Island යෙදුම් යටතේ නැවත ප්‍රවේශයට ඉඩ දෙන්න.</string>
+    <string name="connection_disconnected">ප්රවේශය ලබා දී ඇත. නැවත සම්බන්ධ වීමට, අයිලන්ඩ් සහ මෙම ඇඩෝනය Essentials තුළ ක්‍රියාත්මක දැයි පරීක්ෂා කරන්න.</string>
+    <string name="essentials_github">Essentials GitHub මත</string>
+    <string name="settings_brief">දළ විශ්ලේෂණ සැකසුම්</string>
+    <string name="settings_attach">ඇමුණුම් සැකසුම්</string>
+    <string name="settings_island">දූපත් සැකසුම්</string>
+    <string name="settings_failed">සැකසුම් විවෘත කිරීමට නොහැකි විය. Essentials විවෘත කර Island තෝරන්න.</string>
+    <string name="help_brief">Essentials හි දී Island → Overview → කොටස් විවෘත කර අතිරේකය සක් රීය කර තිබේදැයි පරීක්ෂා කරන්න.</string>
+    <string name="help_option">ස්විචය සොයා ගැනීමට අයිලන්ඩ් යෙදුම්වල ඇඩෝනය විවෘත කරන්න.</string>
+    <string name="help_attach">වාදකය පුළුල් කර දිවයින සැකසීම් තුළ ශ්‍රව්‍ය ඇමුණුම්වලට ඉඩ දෙන්න.</string>
+    <string name="help_track">තෝරාගත් ධාවන පථය වාදනය කර ක්‍රීඩකයා පුළුල් කරන්න.</string>
+    <string name="help_pill">Island යෙදුම් තුළ, මෙම ඈඳුම දෘශ්‍යමාන බව සහතික කර ගන්න.</string>
+    <string name="help_missing">මූලද්රව්යය නොපෙනේද?</string>
+    <string name="help_hidden">සංස්කාරකයේ සංයුක්ත තීරුව පෙන්වන්න එඩිටර් එක නැවත යවන්න.</string>
+    <string name="help_page">බොත්තම් භාවිත කිරීමට විකල්ප තුළ කාඩ්පත් පිටුව සබල කරන්න.</string>
+    <string name="help_unsupported">ශ්‍රව්‍ය ඇමුණුම් නොමැත. Essentials යාවත්කාලීනයක් සඳහා පරීක්ෂා කරන්න.</string>
+    <string name="help_view">පැනලය හිස් නම්, Essentials මෙම ඇඩෝනය සඳහා අභිරුචි බැලීම්වලට ඉඩ දෙන්නේ දැයි පරීක්ෂා කරන්න.</string>
+    <string name="impact_batch">සමූහය සුරකියි. එකම වර්ගයේ සහ ID සහිත මූලද්‍රව්‍ය යාවත්කාලීන කරනු ලැබේ.</string>
+    <string name="impact_new">ඔබ අංගයක් එකතු කරනු ඇත.</string>
+    <string name="impact_merge">ඔබ පුරවන ක්ෂේත්‍ර පමණක් වෙනස් වේ.</string>
+    <string name="impact_replace">ඔබ සුරකින ලද මූලාංගය මෙම ID සමඟ ප්‍රතිස්ථාපනය කරනු ඇත.</string>
+    <string name="impact_lost">ඉඩ ලබා දීමට, යෙදුම ඉවත් කරනු ඇත</string>
+    <string name="impact_expand">යැවීමෙන් පසු, යෙදුම පුළුල් කිරීම ඉල්ලා සිටී.</string>
+    <string name="impact_peek">යැවීමෙන් පසු, යෙදුම රේඛාව ඉල්ලා සිටී.</string>
+    <string name="impact_expiry">මූලද්‍රව්‍යය %1$s s පසු අතුරුදහන් වනු ඇත.</string>
+    <string name="impact_remove">යෙදුමෙන් ඉවත් කිරීමට මූලද්‍රව්‍ය සහ Essentials: %1$d. ව්‍යාපෘති සහ Tasker පැතිකඩ තබා ගනු ඇත.</string>
+    <string name="impact_resend">වත්මන් ලැයිස්තුව Essentials වෙත යවයි.</string>
+    <string name="impact_open">Tasker Island Integration විවෘත කිරීමට Essentials අසන්න.</string>
+    <string name="impact_line">රේඛාව පෙන්වීමට අසයි. ඉල්ලීම් අතර තත්පර 10 ක් රැඳී සිටින්න.</string>
+    <string name="impact_view">දර්ශනය පුළුල් කිරීමට අසයි. ඉල්ලීම් අතර තත්පර 30 ක් රැඳී සිටින්න.</string>
+    <string name="review_check">වින්යාසය පරීක්ෂා කරන්න</string>
+    <string name="review_invalid">යවා නැත. වර්ගය, ID සහ ක්ෂේත්‍ර අගයන් පරීක්ෂා කරන්න.</string>
+    <string name="review_details">විස්තර</string>
+    <string name="review_offline_remove">යෙදුමෙන් මූලද්‍රව්‍ය ඉවත් කරනු ලැබේ. Essentials එය නැවත සම්බන්ධ වූ විට යාවත්කාලීන ලැයිස්තුව ලබා ගනී.</string>
+    <string name="review_offline">සුරැකි මූලද්‍රව්‍ය නැවත සම්බන්ධ වූ විට Essentials වෙත ළඟා වනු ඇත. Expand වැනි එක් වරක් විධාන නැවත ක්‍රියාත්මක නොවේ.</string>
+    <string name="help_no_effect">මුකුත් වුනේ නැද්ද?</string>
+    <string name="help_open">Essentials හි දිවයිනෙන් යෙදුම් විවෘත කිරීමට අවසරය පරීක්ෂා කරන්න.</string>
+    <string name="help_expand">තත්පර 30 ක් රැඳී සිට අභිරුචි දර්ශන ප්‍රවේශය Essentials තුළ පරීක්ෂා කරන්න.</string>
+    <string name="help_peek">මෙම ඇඩෝනයට පේළියක් පෙන්වීමට සහ Essentials තුළ “රේඛා බැලීම” ක්‍රියාත්මක කිරීමට ඉඩ දෙන්න. නැවත උත්සාහ කිරීමට පෙර ඕනෑම විවෘත අයිලන්ඩ් පැනලයක් වසා තත්පර 10ක් රැඳී සිටින්න.</string>
+    <string name="review_save">යෙදුම තුළ සුරකින්න</string>
+    <string name="review_send">විධානය යවන්න</string>
+    <string name="warn_panel_only">කොම්පැක්ට් බාර් එකයි ලයින් එකයි අක් රියයි. විස්තාරණය කළ දර්ශනය විවෘත කිරීමට විධානය භාවිතා කරන්න.</string>
+    <string name="warn_hidden">කැමරාව ළඟින් බලන්න ?? පෙන්වන්න</string>
+    <string name="after_send_choose_one">යැවීමෙන් පසු, ඔබට රේඛාව පෙන්වීමට හෝ පුළුල් කළ දසුන විවෘත කළ හැකිය, දෙකම නොවේ.</string>
+    <string name="warn_swipe">මෙම සිදුවීම තවදුරටත් නොමැත.</string>
+    <string name="warn_long_press">Essentials හි පිහිටුවා ඇති දිගු මාධ්‍ය ක්‍රියාවක් ප්‍රමුඛත්වය ගනී.</string>
+    <string name="warn_tone">Essentials සංයුක්ත තීරු පෙළ වර්ණය සකසයි.</string>
+    <string name="warn_brief_card_tap_replaces_page">Essentials හි සහය දක්වන අනුවාදවල, කාඩ්පත පිටුව විවෘත කිරීම වෙනුවට එහි තට්ටු කිරීමේ ක්‍රියාව ධාවනය කරයි.</string>
+    <string name="warn_brief_card_tap_unsupported">මෙම Essentials අනුවාදය දළ විශ්ලේෂණ කාඩ්පත් මත අභිරුචි පහරක් ක් රියාත්මක කිරීමට සහය නොදක්වයි.</string>
+    <string name="warn_emoji">ඉමොජි පෙන්වීමට රූපය ඉවත් කරන්න.</string>
+    <string name="review_test">එකතු කිරීමට පෙර පරීක්ෂා කරන්න</string>
+    <string name="review_json">වින්‍යාසය කියවීමට නොහැකි විය. JSON ආකෘතිය පරීක්ෂා කරන්න.</string>
+    <string name="warn_priority">නිත්‍ය ප්‍රමුඛතාවය භාවිත කිරීමට ප්‍රමුඛතා අභිබවා ඉවත් කරන්න.</string>
+    <string name="builder_shape_empty_preview">කාඩ්පත් මාතෘකාව</string>
+    <string name="brief_shape_unsupported">ඔබගේ Essentials අනුවාදය පුළුල් කාඩ්පත් පමණක් පෙන්වන අතර එහිම පිරිසැලසුම භාවිතා කරයි.</string>
+    <string name="review_audio_unavailable">මෙම ඇමුණුම උත්සාහ කිරීමට, ශ්‍රව්‍ය ඇමුණුම් සඳහා සහය දක්වන Essentials අනුවාදයකට සම්බන්ධ වන්න.</string>
+    <string name="export_preview_tasker_values">Tasker කාර්යය ක්‍රියාත්මක වන විට විචල්‍ය පුරවයි. ඇඩෝන ක්‍රියාවට පෙර ඔබේම විචල්‍ය සකසන්න.</string>
+    <string name="brief_shape_pair_hint">හතරැස් සහ පළල කාඩ්පත් මිශ්‍ර කිරීමට, එක් එක් කාඩ්පතට වෙනස් හැඳුනුම්පතක් ලබා දී එහි හැඩය මෙහි තෝරන්න. Essentials හි මෙම ඇඩෝනය සඳහා සැකසූ හැඩයක් තනි තේරීම් අභිබවා යයි.</string>
+    <string name="review_sample_value">උදාහරණය</string>
+    <string name="review_sample_warning">මෙම පෙරදසුන නියැදි දත්ත භාවිතා කරයි. සැබෑ අගයන් බැලීමට, කාර්යය Tasker තුළ ධාවනය කරන්න.</string>
+    <string name="review_send_literal">කොහොම හරි යවන්න</string>
+    <string name="review_save_literal">කෙසේ හෝ ඉතිරි කරන්න</string>
+    <string name="review_send_literal_warning">පරීක්ෂණය නියැදි අගයන් නොව ලිඛිතව විචල්‍ය නම් භාවිතා කරයි.</string>
+    <string name="review_literal_unavailable">Tasker මෙම පරීක්ෂණය ක්‍රියාත්මක වීමට පෙර පෙළ හැර වෙනත් ක්ෂේත්‍ර පිරවීමට අවශ්‍ය වේ. කාර්යය Tasker තුළ ධාවනය කරන්න.</string>
+    <string name="review_command_not_run">Tasker කාර්යය ක්‍රියාත්මක වන විට විචල්‍ය පුරවයි. මෙම විධානය පෙරදසුනෙහි ක්‍රියාත්මක නොවේ.</string>
+    <string name="review_sent_short">Essentials වෙත යවන ලදී</string>
+    <string name="review_saved_offline">යෙදුම තුළ සුරකින ලදි. යවා නැත.</string>
+    <string name="review_audio_skipped">Essentials මෙම ඇමුණුම භාවිතා කළ නොහැක</string>
+    <string name="review_extensions_short">Essentials සඳහා අපනයනය කරන විට විශ්‍රාම ගිය විකල්පයන් මඟ හැරේ.</string>
+    <string name="review_follow_up_short">පෙරදසුන හෝ විවෘත කිරීම: %1$s</string>
+    <string name="profile_offer_title">Tasker පැතිකඩක් ද සුරකින්නද?</string>
+    <string name="profile_offer_description">අච්චුව සූදානම්. පැතිකඩෙහි කාර්යයක් ඇතුළත් වන අතර එය ක්‍රියාත්මක කළ යුත්තේ කවදාදැයි Tasker කියයි.</string>
+    <string name="profile_offer_save">පැතිකඩ ගොනුව සුරකින්න</string>
+    <string name="profile_offer_skip">දැන් නැහැ</string>
+    <string name="profile_intro">පැතිකඩක් තෝරන්න, ගොනුව සුරකින්න, පසුව එය Tasker වෙත ආයාත කරන්න.</string>
+    <string name="profile_battery">සජීවී බැටරි මට්ටම</string>
+    <string name="profile_battery_desc">බැටරි මට්ටම වෙනස් වෙනකොට කොම්පැක්ට් බාර් එක යාවත්කාලීන කරනවා.</string>
+    <string name="profile_charging_desc">ඔබ පේනුගත කරන විට දිස්වේ. ඔබ පේනු ගලවන විට අතුරුදහන් වේ.</string>
+    <string name="profile_help">මම පැතිකඩක් ආයාත කරන්නේ කෙසේද?</string>
+    <string name="profile_import_step">Tasker හි පැතිකඩ ටැබය අල්ලාගෙන ආයාත තෝරන්න. ව්‍යාපෘති තීරුවෙන් ආනයනය නොකරන්න.</string>
+    <string name="profile_setup_step">ඔබ ටෝකනයක් නොමැතිව සුරකින ලද්දේ නම්, එක් එක් දූපත් ක්‍රියාව Tasker තුළ විවෘත කරන්න. අපනයන → Tasker තුළ සුරකින්න තෝරන්න, ඉන්පසු පැතිකඩ සක්‍රීය කරන්න.</string>
+    <string name="profile_open_tasker">විවෘත Tasker</string>
+    <string name="profile_private_warning">පුද්ගලික ගොනුවේ ඔබගේ ප්‍රවේශ ටෝකනය අඩංගු වේ. එය බෙදා නොගන්න. පැතිකඩ ආයාත කිරීමෙන් පසු එය මකන්න.</string>
+    <string name="profile_save_private">මට විතරයි</string>
+    <string name="profile_save_shareable">ටෝකනයකින් තොරව සුරකින්න</string>
+    <string name="profile_private_saved">පුද්ගලික ගොනුව සුරකින ලදී. Tasker හි, පැතිකඩ අල්ලාගෙන ආනයනය තෝරන්න. ආයාත කිරීමෙන් පසු ගොනුව මකන්න.</string>
+    <string name="profile_private_local_only">ඔබගේ ටෝකනය සහිත ගොනුවක් සඳහා මෙම උපාංගයේ ෆෝල්ඩරයක් තෝරන්න.</string>
+    <string name="profile_saved">ගොනුව සුරකින ලදී. Tasker හි, පැතිකඩ අල්ලාගෙන ආනයනය තෝරන්න.</string>
+    <string name="profile_save_failed">පැතිකඩ ගොනුව සුරැකීමට නොහැකි විය.</string>
+    <string name="image_size_title">රූපය විශාල වැඩිය</string>
+    <string name="image_size_confirm">මෙම රූපය Tasker සඳහා විශාල වැඩිය. එය නොමැතිව ඉතිරිය සුරකින්න, නැතහොත් ආපසු ගොස් කුඩා රූපයක් භාවිතා කරන්න.</string>
+    <string name="image_size_save_without">රූපය නොමැතිව සුරකින්න</string>
+    <string name="image_size_omitted">රූපය විශාල වැඩි නිසා මඟ හැරිණි.</string>
+    <string name="tasker_size_title">වින්‍යාසය විශාල වැඩිය</string>
+    <string name="tasker_size_reduce">Tasker වෙත යැවීමට දත්ත වැඩිය. කුඩා හෝ අඩු පින්තූර භාවිතා කර නැවත උත්සාහ කරන්න.</string>
+    <string name="line_preview_label">රේඛා පෙරදසුන</string>
+    <string name="pill_text_colors_from_essentials">Essentials සංයුක්ත තීරු පෙළ වර්ණය පාලනය කරයි.</string>
+    <string name="pill_icon_chip_hint">අයිලන්ඩ් උච්චාරණය භාවිතා කරන අයිකන සඳහා, චිප් ප්‍රකාරය පසුබිම මත උච්චාරණය තබා අයිකනය කළු පැහැයක් ගනී. අයිකනය මත උච්චාරණය භාවිතා කිරීමට මෙම ඈඳුම සඳහා \"චිපයක් ලෙස පෙන්වන්න\" අක්‍රිය කරන්න.</string>
+    <string name="tone_follows_essentials">මෙය දිවයිනේ වත්මන් වර්ණය අනුගමනය කරයි. එය සංගීතය සමඟ වෙනස් විය හැකිය.</string>
+    <string name="export_save_does_not_run">මෙහි සුරැකීම ක්‍රියාව වින්‍යාස කරයි. මූලද්‍රව්‍යය යැවීමට කාර්යය Tasker තුළ ක්‍රියාත්මක කරන්න.</string>
+    <string name="export_copy_does_not_send">පිටපත් කිරීමෙන් කිසිවක් යවන්නේ නැත. දැන් එය උත්සාහ කිරීමට, ටෙස්ට් තෝරන්න.</string>
+    <string name="builder_line_tap_note">රේඛාව තට්ටු කිරීමෙන් පුළුල් දර්ශනය විවෘත වේ. ඒකෙ ක් රියාත්මක වෙන්නේ නෑ.</string>
+    <string name="builder_document_failed">එය JSON හෝ ගොනුව භාවිතා කළ නොහැක. නැවත උත්සාහ කිරීමට ආයාත JSON විවෘත කරන්න.</string>
+    <string name="builder_document_saved">JSON ගොනුව සුරකින ලදී.</string>
+    <string name="builder_library_failed">පුස්තකාලය යාවත්කාලීන කිරීමට නොහැකි විය. නැවත උත්සාහ කිරීමට එය විවෘත කරන්න.</string>
+    <string name="builder_feedback_topic_line">පෙළ රේඛාව</string>
+    <string name="builder_feedback_topic_colors">අයිකන වර්ණ</string>
+    <string name="builder_feedback_topic_gestures">අභිනයන්</string>
+    <string name="builder_feedback_topic_id">මූලද්‍රව්‍ය ID</string>
+    <string name="builder_feedback_topic_tasker">Tasker විචල්‍යයන්</string>
+    <string name="builder_feedback_topic_export">නිර්යාත කරන්න</string>
+    <string name="builder_feedback_topic_brief">දළ විශ්ලේෂණ කාඩ්පත</string>
+    <string name="builder_feedback_topic_image">රූප</string>
+    <string name="builder_inline_full_preview_hint">සම්පූර්ණ දසුන බැලීමට පෙරදසුන දිග හරින්න.</string>
+    <string name="builder_appearance_preview_note">මෙහි පාලන උත්සාහ කරන්න. පෙරදසුන Tasker හෝ Essentials වෙත කිසිවක් යවන්නේ නැත.</string>
+    <string name="builder_feedback_open">ප්‍රතිපෝෂණ බලන්න</string>
+    <string name="main_navigation_tip">නව චෝදනා · සංස්කාරකය විවෘත කර පියවර හරහා ගමන් කිරීමට තිරයේ ඕනෑම තැනක ස්වයිප් කරන්න. දකුණට ස්වයිප් කරලා ආපහු යන්න.</string>
+    <string name="appearance_reduce_motion">චලනය අඩු කරන්න</string>
+    <string name="appearance_reduce_motion_description">සංක්‍රාන්ති නොමැතිව පිටු සහ පැනල පෙන්වන්න. ප්‍රතිපෝෂණ දෘශ්‍යමානව පවතී.</string>
+    <string name="preview_interaction_note">තට්ටු කරන්න හෝ තට්ටු කර තට්ටු කරගන්න. මුකුත් එවලා නෑ.</string>
+    <string name="preview_interaction_tap">ටැප් එකක් උත්සාහ කරන්න</string>
+    <string name="preview_interaction_hold">දිගු පීඩනයක් උත්සාහ කරන්න</string>
+    <string name="preview_interaction_tapped">තට්ටු කරන්න</string>
+    <string name="preview_interaction_held">පීඩනය කර තබා ගන්න</string>
+    <string name="preview_interaction_host_default">Essentials තීරණය කරයි</string>
+    <string name="preview_interaction_variable">Tasker එය ක්‍රියාත්මක වන විට ක්‍රියාව සකසයි</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">කැප්සියුල</string>
+    <string name="preview_interaction_short_note">තට්ටු කරන්න හෝ අල්ලාගෙන සිටින්න. කිසිවක් යවන්නේ නැත.</string>
+    <string name="preview_controls_note">මෙහි පාලන උත්සාහ කරන්න. කිසිවක් යවන්නේ නැත.</string>
+    <string name="preview_option_on">මාරු කරන්න</string>
+    <string name="preview_option_off">නිවා දමන්න</string>
+    <string name="preview_brief_tapped">දළ විශ්ලේෂණ කාඩ්පතක් මත තට්ටු කරන්න</string>
+    <string name="preview_panel_tapped">පැනලය තට්ටු කළා</string>
+    <string name="preview_attachment_hide">ශ්රව්ය පැනලය සඟවන්න</string>
+    <string name="preview_attachment_show">ශ්‍රව්‍ය පැනලය පෙන්වන්න</string>
+    <string name="preview_attachment_hidden">ශ්‍රව්‍ය පැනලය පෙරදසුනෙහි සඟවා ඇත</string>
+    <string name="preview_attachment_shown">ශ්‍රව්‍ය පැනලය පෙරදසුනෙහි පෙන්වා ඇත</string>
+    <string name="preview_line_opens_view">පුළුල් කළ දර්ශනය විවෘත කරයි</string>
+    <string name="preview_line_no_view">විවෘත කිරීමට පුළුල් දසුනක් නැත</string>
+    <string name="preview_brief_opened">දළ විශ්ලේෂණ පිටුව විවෘතයි</string>
+    <string name="unknown_tasker_variable">නොදන්නා Tasker විචල්‍යය: %1$s</string>
+    <string name="invalid_tasker_query">පරීක්ෂා කළ යුතු දේ තෝරන්න Tasker.</string>
+    <string name="app_language">යෙදුමේ භාෂාව</string>
+    <string name="language_no_results">ගැළපෙන භාෂා නැත</string>
+    <string name="whats_new_language_body">නම හෝ භාෂා කේතය අනුව සෙවීම. සංස්කාරකයා සහ Tasker සංස්කාරකය ඔබගේ තේරීම භාවිතා කරයි.</string>
+    <string name="whats_new_translation_body">එය පරිවර්තනය කිරීමට පේළියක් අල්ලාගෙන සිටින්න හෝ සැකසීම් තුළ නැතිවූ ලේබල සමාලෝචනය කරන්න. ඔබට ඔබගේ වෙනස්කම් XML ලෙස නිර්යාත කළ හැක. අපනයන පියවර දැන් ඔබේ වින්‍යාසය කෙරෙහි අවධානය යොමු කරයි.</string>
+    <string name="whats_new_hosts">ස්වයංක්‍රීය යෙදුම්</string>
+    <string name="whats_new_hosts_body">එකම පේනුගත කිරීම Tasker, MacroDroid හෝ Automate භාවිතා කරන්න. අයිලන්ඩ් ක්‍රියාවක්, සිදුවීමක් හෝ කොන්දේසියක් තෝරන්න.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">අනුවාදය %1$s</string>
+    <string name="whats_new_preview">එකපාරක් පේලි සහ බාර් එක</string>
+    <string name="whats_new_preview_body">පයිනින් කරපු පෙරදසුනෙන් පේනවා පුළුල් සංයුක්ත තීරුව සහ රේඛාව එකට ගැලපෙන විට. විස්තාරණය වෙන්න තට්ටු කරන්න හෝ පහළට ස්වයිප් කරන්න. කැප්සියුල බලනකොට පාට පෙනුම බලන්න.</string>
+    <string name="whats_new_test">දිවයිනේ පෙරදසුන් හෝ පරීක්ෂා කරන්න</string>
+    <string name="whats_new_test_body">මුර දැක්වීමේ කාඩ්පත්, ස්විච, බොත්තම් සහ පිටු කිසිවක් යැවීමකින් තොරව උත්සාහ කරන්න. සැබෑ පරීක්ෂණය සඳහා ටෙස්ට් තෝරන්න Essentials.</string>
+    <string name="whats_new_feedback">ප්‍රතිපෝෂණ එක තැනක</string>
+    <string name="whats_new_feedback_body">ප්‍රතිපෝෂණ අනතුරු ඇඟවීම්, මූලද්‍රව්‍යයක් සැඟවීමට හේතු සහ නවතම පරීක්ෂණ ප්‍රතිඵල පෙන්වයි.</string>
+    <string name="whats_new_navigation">වඩාත් පැහැදිලි විකල්ප සහ සංචලනය</string>
+    <string name="whats_new_navigation_body">පියවර හෝ තිර වෙනස් කිරීමට ස්වයිප් කරන්න. සජීවිකරණ අඩු කිරීමට, සැකසීම් → පෙනුම → චලනය අඩු කරන්න.</string>
+    <string name="whats_new_images">පින්තූර එකතු කිරීමට තවත් ක්රම</string>
+    <string name="whats_new_images_body">ඔබගේ ගොනු වලින් රූපයක්, රූප සබැඳියක් හෝ Tasker විචල්‍යයක් තෝරන්න. සබැඳි පින්තූර බාගැනීම් වෙත සුරැකෙන්නේ නැත.</string>
+    <string name="whats_new_fixes">ස්ථාවර ගොඩනගන්නෙක්</string>
+    <string name="whats_new_fixes_body">Scrolling එකෙන් දැන් පෙරදසුන වැරදීමකින් වහන්නේ නෑ. පරීක්ෂණයකදී පෙරනිමි සංයුක්ත තීරුව දෙවරක් පෙන්නුම් කරන්නේ නැහැ.</string>
+    <string name="whats_new_done">හරි</string>
+    <string name="whats_new_original">මුල් Essentials</string>
+    <string name="whats_new_original_body">ඇඩෝනය මුල් Essentials මගින් සහය දක්වන විශේෂාංග භාවිතා කරයි.</string>
+    <string name="whats_new_options">වඩාත් පැහැදිලි සහය දක්වන විකල්ප</string>
+    <string name="whats_new_options_body">නව වින් යාසයන් මග හැරී ඇත විශ් රාමික ටයිමර්, ස්වයිප් ක් රියා සහ යෙදුම් ප් රභේද. කොම්පැක්ට් බාර්, දළ විශ්ලේෂණ කාඩ්පත්, අමතර කිරීම් සහ ස්විච තවමත් ලබා ගත හැකිය.</string>
+    <string name="whats_new_profiles">පවතින පැතිකඩ</string>
+    <string name="whats_new_profiles_body">පවතින පැතිකඩ තවමත් විවෘතයි. යැවීම සහ අපනයනය සහය දක්වන සැකසුම් තබා විශ්‍රාම ගිය විකල්ප මඟ හරින්න.</string>
+    <string name="whats_new_compact">කොම්පැක්ට් බාර් එකේ කිසිම හිඩැක් නෑ</string>
+    <string name="whats_new_compact_body">පණිවිඩය අතුරුදහන් වූ අයිකනය වෙනුවට. හිස් සංයුක්ත තීරුවක් තවදුරටත් දූපතට තිත් එකතු කරන්නේ නැහැ.</string>
+    <string name="whats_new_fields">වඩා පැහැදිලි ආකෘති</string>
+    <string name="whats_new_fields_body">පණිවිඩ පෙන්නුම් කරන්නේ හදන්න තියෙන ක්ෂේත් රය. සංස්කාරකයේ සහ Tasker හි ක් රියා නාම ගැලපේ.</string>
+    <string name="whats_new_expiry">සුරැකි කාඩ්පත් සහ Tasker විචල්‍ය</string>
+    <string name="whats_new_expiry_body">නැවත ආරම්භ කිරීමෙන් පසු කල් ඉකුත්වීම නැවත පරීක්ෂා කරනු ලැබේ. ඉලක්ක විචල්‍යයක් හිස් නම් නව ක්‍රියා නතර වේ. ඔබට තවමත් හිස් අගයක් සහිත සංදර්ශක පෙළ හිස් කළ හැක.</string>
+</resources>

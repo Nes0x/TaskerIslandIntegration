@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - காட்டு</string>
+    <string name="profile_remove">%1$s - அகற்று</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">உறுப்பைச் சேமிக்கவும்</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">பயன்பாட்டு புதுப்பிப்புகள்</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">தீவில் Tasker, MacroDroid அல்லது Automate இலிருந்து உள்ளடக்கத்தைக் காட்டு.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">நகல் Send Intent</string>
+    <string name="update_notification_title">பதிப்பு %1$s கிடைக்கிறது</string>
+    <string name="update_notification_text">என்ன மாற்றப்பட்டது என்பதைப் பார்த்து, புதுப்பிப்பைப் பெறுங்கள் GitHub.</string>
+    <string name="essentials_original">அசல் Essentials</string>
+    <string name="essentials_unknown_publisher">அங்கீகரிக்கப்படாத Essentials கையொப்பம். அணுகலை வழங்குவதற்கு முன் பயன்பாடு எங்கிருந்து வந்தது என்பதைச் சரிபார்க்கவும்.</string>
+    <string name="essentials_not_found">தீவில் உள்ள கூறுகளைக் காட்ட Essentials ஐ நிறுவவும்.</string>
+    <string name="essentials_extended_supported">Essentials கட்டுப்பாட்டுகள் காட்சி நேரம் மற்றும் ஸ்வைப் சைகைகள்.</string>
+    <string name="essentials_extended_unsupported">Essentials இனி இந்த விருப்பத்தை ஆதரிக்காது. வேறொன்றைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="host_connected">Essentials உடன் இணைக்கப்பட்டுள்ளது.</string>
+    <string name="host_disconnected">Essentials உடனான இணைப்பு துண்டிக்கப்பட்டது.</string>
+    <string name="host_access_revoked">அணுகல் ரத்து செய்யப்பட்டது: %1$s</string>
+    <string name="updates_heading">நிறுவப்பட்ட பதிப்பு %1$s</string>
+    <string name="updates_description">சரிபார்க்கவும் GitHub ஒரு நாளைக்கு ஒரு முறை புதிய நிலையான பதிப்பிற்கு.</string>
+    <string name="updates_notification_switch">தினமும் சென்று பார்த்து தெரிந்து கொள்ளுங்கள்</string>
+    <string name="updates_allow_notifications">அறிவிப்புகளை அனுமதிக்கவும்</string>
+    <string name="updates_enable_again">புதுப்பிப்பு விழிப்பூட்டல்களைப் பெற காசோலைகளை மீண்டும் இயக்கவும்.</string>
+    <string name="updates_check_failed">புதுப்பிப்புகளை சரிபார்க்க முடியவில்லை. மீண்டும் முயற்சிக்கவும் பின்னர்.</string>
+    <string name="updates_current">நீங்கள் புதுப்பித்த நிலையில் இருக்கிறீர்கள்.</string>
+    <string name="updates_checking">சோதனை…</string>
+    <string name="updates_check">புதுப்பிப்புகளைச் சரிபார்</string>
+    <string name="updates_settings_unavailable">அறிவிப்பு அமைப்புகளை திறக்க முடியவில்லை.</string>
+    <string name="updates_no_browser">வெளியீட்டுப் பக்கத்தைத் திறக்க முடியவில்லை.</string>
+    <string name="updates_download">GitHub இல் பதிப்பு %1$s ஐக் காண்க</string>
+    <string name="plugin_event_support">தேர்ந்தெடுக்கப்பட்ட தீவு நிகழ்வு உங்கள் பணியைத் தொடங்குகிறது. கிடைக்கக்கூடிய நிகழ்வுகள் Essentials ஐப் பொறுத்தது.</string>
+    <string name="plugin_event_dismiss_description">Essentials இனி இந்த நிகழ்வை அனுப்புவதில்லை.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">தீவு</string>
+    <string name="main_tab_settings">அமைப்புகள்</string>
+    <string name="main_essentials_connected">Essentials உடன் இணைக்கப்பட்டுள்ளது</string>
+    <string name="main_connect_essentials">Essentials உடன் இணைக்கவும்</string>
+    <string name="main_saved_items_empty">இங்கே பார்க்க எடிட்டரிடமிருந்து ஒரு உறுப்பை அனுப்பவும் அல்லது Tasker.</string>
+    <string name="main_remove">அகற்று</string>
+    <string name="main_remove_all_items">அனைத்து உறுப்புகளையும் அகற்று</string>
+    <string name="main_appearance">தோற்றம்</string>
+    <string name="main_appearance_summary">தீம் மற்றும் நிறங்கள்</string>
+    <string name="main_host">Essentials இணைப்பு</string>
+    <string name="main_host_summary">இணைப்பு நிலை மற்றும் அனுமதிகள்</string>
+    <string name="main_api">அணுகல் மற்றும் ஒருங்கிணைப்பு</string>
+    <string name="main_api_summary">பயன்பாட்டைத் திறந்து கட்டளைகளை யார் அனுப்ப முடியும்</string>
+    <string name="main_diagnostics">நோயறிதல்</string>
+    <string name="main_diagnostics_summary">ஒரு சோதனை அனுப்பவும் அல்லது சமீபத்திய நிகழ்வுகளை மதிப்பாய்வு செய்யவும்</string>
+    <string name="main_updates">புதுப்பிப்புகள்</string>
+    <string name="main_updates_summary">பதிப்பு மற்றும் அறிவிப்புகள்</string>
+    <string name="main_about">இந்த செயலி பற்றி</string>
+    <string name="main_about_summary">உரிமங்கள் மற்றும் ஆதாரம்</string>
+    <string name="main_back_to_settings">அமைப்புகளுக்குத் திரும்பு</string>
+    <string name="palette_custom_contrast">உரையைப் படிக்கக்கூடியதாக வைத்திருக்க தேர்ந்தெடுக்கப்பட்ட நிறத்தை பயன்பாடு சரிசெய்கிறது.</string>
+    <string name="appearance_palette">வண்ணத் திட்டம்</string>
+    <string name="main_app_theme">பயன்பாட்டு தீம்</string>
+    <string name="main_api_token">API டோக்கன்</string>
+    <string name="main_api_token_description">சொருகி உங்களுக்காக டோக்கனை சேர்க்கிறது. Send Intent இல், அதை நீங்களே ஒட்டவும். நீங்கள் டோக்கனை மாற்றினால், உங்கள் செயல்களை மீண்டும் சேமிக்கவும்.</string>
+    <string name="main_generate_token">புதிய டோக்கனை உருவாக்கவும்</string>
+    <string name="main_allow_unauthenticated">டோக்கன் இல்லாமல் கட்டளைகளை அனுமதிக்கவும்</string>
+    <string name="main_unauthenticated_warning">எந்தவொரு பயன்பாடும் கட்டளைகளை அனுப்பவும் நிகழ்வு தரவைப் படிக்கவும் முடியும். பிற பயன்பாடுகள் இந்த விருப்பத்துடன் கூட போலி TAPPED நிகழ்வுகளை அனுப்பலாம்.</string>
+    <string name="main_allow_open_app">தீவு இந்த பயன்பாட்டைத் திறக்கட்டும்</string>
+    <string name="main_open_app_note">இது முடக்கப்படும்போது, சைகை பயன்பாட்டைத் திறக்காமல் Tasker க்கு ஒரு நிகழ்வை அனுப்புகிறது.</string>
+    <string name="main_manual_json_test">சோதனை JSON</string>
+    <string name="main_paste_configuration">ஒட்டவும் JSON</string>
+    <string name="main_configuration_error">கட்டமைப்பு பிழை: %1$s</string>
+    <string name="main_event_log">சமீபத்திய நிகழ்வுகள்</string>
+    <string name="main_no_events">இன்னும் நிகழ்வுகள் இல்லை.</string>
+    <string name="main_gpl_notice">உத்தரவாதமும் இல்லை. இந்த நிரலை நீங்கள் GPLv3 இன் கீழ் மறுபகிர்வு செய்து மாற்றலாம்.</string>
+    <string name="main_no_active_connection">இணைக்கப்படவில்லை Essentials.</string>
+    <string name="main_connected_schema">Essentials · SDK %1$s உடன் இணைக்கப்பட்டுள்ளது</string>
+    <string name="main_host_supports_attachments">ஆடியோ இணைப்புகள் கிடைக்கின்றன.</string>
+    <string name="main_host_no_attachments">Essentials இன் இந்த பதிப்பில் ஆடியோ இணைப்புகள் கிடைக்கவில்லை.</string>
+    <string name="main_revoke_access">அணுகலை ரத்துசெய்</string>
+    <string name="main_revoke_title">Essentials உடனான இணைப்பைத் துண்டிக்கவா?</string>
+    <string name="main_revoke_body">இது தீவில் இருந்து துணை நிரல் கூறுகளை நீக்குகிறது. அவற்றை மீண்டும் கொண்டு வர, Essentials இல் துணை நிரலை இயக்கவும், மீண்டும் அணுகலை அனுமதிக்கவும்.</string>
+    <string name="warn_track_title_limit">Essentials தலைப்பின் முதல் 120 எழுத்துக்களை சரிபார்க்கிறது.</string>
+    <string name="warn_cell_text_limit">ஒவ்வொரு சிறிய பார் புலமும் 32 எழுத்துக்கள் வரை பொருந்துகிறது.</string>
+    <string name="warn_switch_title_limit">ஸ்விட்ச் பெயர்கள் 48 எழுத்துக்கள் வரை காட்டலாம்.</string>
+    <string name="preview_approximate">தோராயமான முன்னோட்டம்</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d சேமிக்கப்பட்ட உறுப்பு</item>
+        <item quantity="other">%1$d சேமிக்கப்பட்ட கூறுகள்</item>
+    </plurals>
+    <string name="invalid_tasker_token">உங்கள் ஆட்டோமேஷன் பயன்பாட்டில் இந்த செயலை மீண்டும் திறந்து அதை மீண்டும் சேமிக்கவும்.</string>
+    <string name="invalid_configuration">செயல் அமைப்புகளை சரிபார்த்து மீண்டும் சேமிக்கவும்.</string>
+    <string name="send_invalid_json">கட்டளை நிராகரிக்கப்பட்டது. JSON வடிவமைப்பை சரிபார்க்கவும்.</string>
+    <string name="send_rejected">கட்டளை நிராகரிக்கப்பட்டது: %1$s</string>
+    <string name="query_fork">ஓய்வு பெற்ற வினவல்</string>
+    <string name="plugin_forkstate">ஓய்வு பெற்ற மாநிலம்</string>
+    <string name="variable_kind_description">தீவு உறுப்பு வகை: item, brief, attach or option</string>
+    <string name="variable_key_description">உறுப்பு ஐடி</string>
+    <string name="variable_gesture_description">நிகழ்வைத் தூண்டிய செயல் அல்லது சைகை</string>
+    <string name="variable_id_description">பொத்தான் அல்லது சுவிட்ச் ஐடி</string>
+    <string name="variable_value_description">பொத்தான் மதிப்பு, சமர்ப்பிக்கப்பட்ட உரை, பக்க எண் அல்லது சுவிட்ச் நிலை</string>
+    <string name="variable_data_description">உறுப்பு இருந்து கூடுதல் தரவு</string>
+    <string name="variable_installed_description">Essentials நிறுவப்பட்டதா</string>
+    <string name="variable_connected_description">பயன்பாடு இணைக்கப்பட்டுள்ளதா Essentials</string>
+    <string name="variable_version_description">பதிப்பு Essentials</string>
+    <string name="variable_fork_description">இந்த ஓய்வு பெற்ற வினவல் எப்போதும் திரும்புகிறது false.</string>
+    <string name="variable_active_description">உறுப்பு சேமிக்கப்பட்டதா மற்றும் காலாவதியாகவில்லையா</string>
+    <string name="variable_items_description">காலாவதியாகாத சேமிக்கப்பட்ட கூறுகளின் அடையாளங்கள்</string>
+    <string name="inline_provider_card_preview_sdk">தனிப்பயன் அட்டை முன்னோட்டம்</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">சைகைகள் மற்றும் நிகழ்வுகளைக் காண்க</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">சுவிட்ச் அகற்றப்படும் போது</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">நகல் Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">நகலெடுக்கப்பட்டது. Send Intent இல் உள்ள கூடுதல் புலத்தில் அதை ஒட்டவும்.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON நகலெடுத்தார்.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">ஏற்றுமதி மற்றும் சோதனை ஓய்வுபெற்ற டைமரைத் தவிர்த்து, அழைப்புகளை ஸ்வைப் செய்யவும். மற்ற அமைப்புகள் வரைவில் உள்ளன.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">முன்னோட்டம் (தோராயமான)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">வகையை மாற்றவா?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">சேமிக்கப்படாத மாற்றங்கள் இழக்கப்படும்.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">மாற்றம்</string>
+    <string name="inline_cancel_369629f8" formatted="false">ரத்துசெய்</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">செல்லாத JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">படிவத்தை அழிக்கவா?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">நீங்கள் உள்ளிட்ட மதிப்புகளை இழப்பீர்கள்.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">தெளிவு</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">ஓய்வு பெற்ற விருப்பங்கள்</string>
+    <string name="inline_view_preview_29c42fe5">விரிவாக்கும் போது</string>
+    <string name="inline_warnings_1_s_ccf2942d">எச்சரிக்கைகள் (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker இந்த மதிப்புகளை வழங்குகிறது</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">இந்த நடவடிக்கை திறந்தவுடன் பக்கத்தை மூடுகிறது.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">எந்த விளைவும் இல்லை</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">நடவடிக்கை வரிசையை மதிப்பாய்வு செய்யவும்</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">1 முதல் 23 சரியான கூறுகளைச் சேர்க்கவும்.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">“default” ஐப் பயன்படுத்த ஐடியை காலியாக விடவும்.</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">ஒரு ஐடி இல்லாமல், புதிய உறுப்பு ஐடி “default” உடன் ஒன்றை மாற்றுகிறது.</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">0 முதல் 100 வரை முன்னேறுங்கள்.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">0 முதல் 86400 வினாடிகள் வரை ஒரு கால அளவை உள்ளிடவும்.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">ஒரு டைமரை அமைக்க விரிவாக்கப்பட்ட பார்வையை இயக்கவும்.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">உயரம் %1$s மற்றும் %2$s dp க்கு இடையில் அமைக்கவும்.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">பக்க உயரத்தை 80 முதல் 640 வரை அமைக்கவும் dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">வெவ்வேறு ஐடிகளுடன் ஒன்று அல்லது இரண்டு செல்களைப் பயன்படுத்தவும். இல்லையெனில் கச்சிதமான பட்டி அதன் நிலையான தளவமைப்பைப் பயன்படுத்துகிறது.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">நீங்கள் பொத்தான்களைப் பயன்படுத்துவதற்கு முன்பு பக்கம் மூடுகிறது. திறந்த நிலையில் இருக்க காட்சி பக்கத்தைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">பேனலைத் திறக்க விரிவாக்கப்பட்ட பார்வையை இயக்கவும்.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">நீங்கள் உள்ளிட்ட அமைப்புகள் மட்டுமே மாறும்.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: செல்லாத நிறம் “%2$s”.</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">உள்ளடக்கத்துடன் 1 முதல் 8 பக்கங்களைச் சேர்க்கவும்.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · பட அளவைக் குறைக்கவும். செய்தி வரம்பு சுமார் 1 MB ஆகும்.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">ஸ்வைப்பிங் பார்வையை மூடுகிறது, ஆனால் உறுப்பை சேமிக்கிறது.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">பயன்பாட்டைத் திறப்பது அமைப்புகளில் முடக்கப்பட்டுள்ளது. சைகை அதற்கு பதிலாக Tasker அறிவிக்கும்.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">கோப்பு மிகப் பெரியது</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">நகல் தரவு உங்கள் டோக்கனை சேர்க்கவில்லை. ஒட்டப்பட்ட மாற்றங்களைப் பயன்படுத்த இறக்குமதியைத் தேர்வுசெய்க.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">ஒட்டவும்</string>
+    <string name="inline_copy_9aafa61c" formatted="false">நகல்</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">கோப்பைத் திறக்கவும்</string>
+    <string name="inline_save_file_14bfef85" formatted="false">கோப்பை சேமிக்கவும்</string>
+    <string name="inline_import_580ed47d" formatted="false">இறக்குமதி</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">டோக்கன் இல்லாமல் இந்த சாதனத்தில் திட்டங்கள் சேமிக்கப்படுகின்றன. ஒரு திட்டத்தை சேமிப்பது தீவுக்கு எதுவும் அனுப்பாது.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">திட்டப் பெயர்</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">புதியதாக சேமிக்கவும்</string>
+    <string name="inline_update_42940a34" formatted="false">அப்டேட்</string>
+    <string name="inline_search_a52581e4" formatted="false">தேடு</string>
+    <string name="inline_all_b05db1a9" formatted="false">அனைத்து</string>
+    <string name="inline_rename_3b70a9be" formatted="false">மறுபெயரிடு</string>
+    <string name="inline_duplicate_ae837577" formatted="false">நகல்</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">நீக்குவதை உறுதிப்படுத்தவும்</string>
+    <string name="inline_delete_df25eeee" formatted="false">நீக்கு</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">சேமிக்கப்பட்ட தீவு கூறுகள்</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">தனிப்பயன் நடவடிக்கை:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">புறக்கணிக்கவும்</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">செயல் விருப்பங்களை மறை</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">அனைத்து நடவடிக்கைகள் மற்றும் ஒழுங்கு</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">உள்ளீடுகளில் 1 முதல் 23 கூறுகளை வழங்கவும்.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">ஒரு குழு கூறுகளை மட்டுமே சேமிக்கிறது. ஒரு பேனலைத் திறப்பது போன்ற கட்டளைகளை தனித்தனியாக அனுப்பவும்.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">தெரியாத நடவடிக்கை: %1$s</string>
+    <string name="manage_token">டோக்கனைக் காட்டு அல்லது மாற்றவும்</string>
+    <string name="token_value">டோக்கன்</string>
+    <string name="save_token">டோக்கனை சேமிக்கவும்</string>
+    <string name="change_token">டோக்கனை மாற்றவா?</string>
+    <string name="token_warning">சேமிக்கப்பட்ட Tasker செயல்கள் மற்றும் சுயவிவரங்கள் நீங்கள் அவற்றை மீண்டும் சேமிக்கும் வரை வேலை செய்வதை நிறுத்திவிடும். Send Intent இல் டோக்கனையும் புதுப்பிக்கவும்.</string>
+    <string name="licenses">உரிமங்கள்</string>
+    <string name="signature_detail">கையொப்பமிடும் சான்றிதழ் கைரேகை\n%1$s</string>
+    <string name="portable_explanation">இந்த ஓய்வு பெற்ற விருப்பங்கள் புதிய Essentials உள்ளமைவுகளில் கிடைக்கவில்லை.</string>
+    <string name="no_matches">பொருந்தாத கூறுகள் இல்லை</string>
+    <string name="unsupported_target">வேறு வகையைத் தேர்ந்தெடுக்கவும். இந்த கட்டளையை %1$s உடன் பயன்படுத்த முடியாது.</string>
+    <string name="variable_delivery_description">கட்டளை நிலைக் குறியீடு</string>
+    <string name="variable_feedback_description">கட்டளை முடிவு மற்றும் தவிர்க்கப்பட்ட மாற்றங்கள்</string>
+    <string name="delivery_sent">Essentials க்கு அனுப்பப்பட்டது. முடிவுக்கு தீவை சரிபார்க்கவும்.</string>
+    <string name="delivery_offline">அனுப்பவில்லை. முதலில் Essentials உடன் இணைக்கவும்.</string>
+    <string name="delivery_pending">அனுப்ப காத்திருக்கும்.</string>
+    <string name="delivery_cancelled">அனுப்பவில்லை. இணைப்பு அல்லது உறுப்பு மாறியது. மீண்டும் முயற்சி செய்யுங்கள்.</string>
+    <string name="delivery_failed">விநியோகத்தை உறுதிப்படுத்த முடியவில்லை. இணைப்பை சரிபார்க்கவும் Essentials.</string>
+    <string name="delivery_blocked">ஒருங்கிணைப்பு அமைப்புகளில் பயன்பாட்டைத் திறக்க அனுமதிக்கவும்.</string>
+    <string name="delivery_wrong_type">இந்த கட்டளை சிறிய பார்களுடன் மட்டுமே செயல்படுகிறது.</string>
+    <string name="delivery_brief_inactive">இந்த கண்ணோட்டம் அட்டையைத் திறந்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="delivery_missing">கச்சிதமான பட்டி கிடைக்கவில்லை. ஐடியை சரிபார்க்கவும் அல்லது முதலில் கச்சிதமான பட்டியை சேமிக்கவும்.</string>
+    <string name="delivery_no_line">வரியைக் காட்ட, விருப்பங்களில் “வரியை அனுமதிக்கவும்” ஐ இயக்கவும்.</string>
+    <string name="delivery_no_view">விரிவாக்கப்பட்ட பார்வையை இயக்கவும் மற்றும் சிறிய பட்டியில் உள்ளடக்கத்தைச் சேர்க்கவும்.</string>
+    <string name="delivery_saved">பயன்பாட்டில் சேமிக்கப்பட்டது.</string>
+    <string name="delivery_no_match">அகற்ற பொருந்தக்கூடிய உறுப்பு இல்லை.</string>
+    <string name="delivery_removed">பயன்பாட்டிலிருந்து நீக்கப்பட்டது · %1$d.</string>
+    <string name="delivery_resync">நீங்கள் மீண்டும் இணைக்கும்போது பட்டியல் புதுப்பிக்கப்படும்.</string>
+    <string name="delivery_follow_up">அடுத்த கோரிக்கை</string>
+    <string name="delivery_no_audio">ஆடியோ பேனல் தவிர்க்கப்பட்டது. Essentials ஆடியோ இணைப்புகளை ஆதரிக்கிறதா என்பதைச் சரிபார்க்கவும்.</string>
+    <string name="delivery_no_extensions">ஓய்வு பெற்ற டைமர் அல்லது ஸ்வைப் நடவடிக்கைகள் தவிர்க்கப்பட்டன. மற்ற அமைப்புகள் வைக்கப்பட்டன.</string>
+    <string name="connection_approval">Essentials இல், திறந்த தீவு → தீவு பயன்பாடுகள், இயக்கவும் Tasker Island Integration மற்றும் அணுகலை அனுமதிக்கவும்.</string>
+    <string name="connection_verify">அணுகலைச் சரிபார்க்க முடியவில்லை. Essentials எங்கிருந்து வந்தது என்பதைச் சரிபார்க்கவும். நீங்கள் அதை நம்பினால், தீவு பயன்பாடுகளின் கீழ் மீண்டும் அணுகலை அனுமதிக்கவும்.</string>
+    <string name="connection_disconnected">அணுகல் வழங்கப்பட்டது. மீண்டும் இணைக்க, தீவு மற்றும் இந்த துணை நிரல் Essentials இல் உள்ளதா என்பதை சரிபார்க்கவும்.</string>
+    <string name="essentials_github">Essentials அன்று GitHub</string>
+    <string name="settings_brief">கண்ணோட்டம் அமைப்புகள்</string>
+    <string name="settings_attach">இணைப்பு அமைப்புகள்</string>
+    <string name="settings_island">தீவு அமைப்புகள்</string>
+    <string name="settings_failed">அமைப்புகளை திறக்க முடியவில்லை. Essentials திறந்து தீவைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="help_brief">Essentials இல், திறந்த தீவு → கண்ணோட்டம் → பிரிவுகள் மற்றும் துணை நிரல் இயக்கப்பட்டதா என்பதை சரிபார்க்கவும்.</string>
+    <string name="help_option">சுவிட்சைக் கண்டுபிடிக்க தீவு பயன்பாடுகளில் துணை நிரலைத் திறக்கவும்.</string>
+    <string name="help_attach">பிளேயரை விரிவுபடுத்தி, தீவு அமைப்புகளில் ஆடியோ இணைப்புகளை அனுமதிக்கவும்.</string>
+    <string name="help_track">தேர்ந்தெடுக்கப்பட்ட டிராக்கை இயக்கவும் மற்றும் பிளேயரை விரிவுபடுத்தவும்.</string>
+    <string name="help_pill">தீவு பயன்பாடுகளில், இந்த துணை நிரல் தெரியும் என்பதை உறுதிப்படுத்திக் கொள்ளுங்கள்.</string>
+    <string name="help_missing">உறுப்பு பார்க்க முடியவில்லையா?</string>
+    <string name="help_hidden">எடிட்டரில் “கச்சிதமான பட்டியைக் காட்டு” என்பதை இயக்கி மீண்டும் அனுப்பவும்.</string>
+    <string name="help_page">பொத்தான்களைப் பயன்படுத்த விருப்பங்களில் அட்டைப் பக்கத்தை இயக்கவும்.</string>
+    <string name="help_unsupported">ஆடியோ இணைப்புகள் கிடைக்கவில்லை. Essentials புதுப்பிப்பைச் சரிபார்க்கவும்.</string>
+    <string name="help_view">குழு காலியாக இருந்தால், இந்த துணை நிரலுக்கான தனிப்பயன் காட்சிகளை Essentials அனுமதிக்கிறதா என்பதைச் சரிபார்க்கவும்.</string>
+    <string name="impact_batch">குழுவைக் காப்பாற்றுகிறது. ஒரே வகை மற்றும் ஐடி கொண்ட கூறுகள் புதுப்பிக்கப்படும்.</string>
+    <string name="impact_new">நீங்கள் ஒரு உறுப்பைச் சேர்ப்பீர்கள்.</string>
+    <string name="impact_merge">நீங்கள் நிரப்பும் புலங்கள் மட்டுமே மாறும்.</string>
+    <string name="impact_replace">இந்த ஐடியுடன் சேமிக்கப்பட்ட உறுப்பை மாற்றுவீர்கள்.</string>
+    <string name="impact_lost">அறை செய்ய, பயன்பாடு நீக்கப்படும்</string>
+    <string name="impact_expand">அனுப்பிய பிறகு, பயன்பாடு விரிவாக்கத்தைக் கோரும்.</string>
+    <string name="impact_peek">அனுப்பிய பிறகு, பயன்பாடு வரியைக் கோரும்.</string>
+    <string name="impact_expiry">%1$s கள் பிறகு உறுப்பு மறைந்துவிடும்.</string>
+    <string name="impact_remove">பயன்பாட்டிலிருந்து அகற்ற வேண்டிய கூறுகள் மற்றும் Essentials: %1$d. திட்டங்கள் மற்றும் Tasker சுயவிவரங்கள் வைக்கப்படும்.</string>
+    <string name="impact_resend">தற்போதைய பட்டியலை Essentials க்கு அனுப்புகிறது.</string>
+    <string name="impact_open">Essentials திறக்கச் சொல்லுங்கள் Tasker Island Integration.</string>
+    <string name="impact_line">வரியைக் காட்டுமாறு கேட்கிறார். கோரிக்கைகளுக்கு இடையில் 10 வினாடிகள் காத்திருங்கள்.</string>
+    <string name="impact_view">பார்வையை விரிவுபடுத்துமாறு கேட்டுக் கொள்கிறார். கோரிக்கைகளுக்கு இடையில் 30 வினாடிகள் காத்திருங்கள்.</string>
+    <string name="review_check">உள்ளமைவை சரிபார்க்கவும்</string>
+    <string name="review_invalid">அனுப்பவில்லை. வகை, ஐடி மற்றும் புல மதிப்புகளை சரிபார்க்கவும்.</string>
+    <string name="review_details">விவரங்கள்</string>
+    <string name="review_offline_remove">பயன்பாடு இருந்து கூறுகள் நீக்கப்படும். Essentials புதுப்பிக்கப்பட்ட பட்டியலை மீண்டும் இணைக்கும்போது பெறுகிறது.</string>
+    <string name="review_offline">சேமிக்கப்பட்ட கூறுகள் மீண்டும் இணைக்கும்போது Essentials அடையும். விரிவாக்கம் போன்ற ஒரு முறை கட்டளைகள் மீண்டும் இயங்காது.</string>
+    <string name="help_no_effect">எதுவும் நடக்கவில்லையா?</string>
+    <string name="help_open">தீவில் இருந்து பயன்பாடுகளைத் திறக்க அனுமதி சரிபார்க்கவும் Essentials.</string>
+    <string name="help_expand">30 வினாடிகள் காத்திருந்து தனிப்பயன் பார்வை அணுகலை சரிபார்க்கவும் Essentials.</string>
+    <string name="help_peek">ஒரு வரியைக் காட்ட இந்த துணை நிரலை அனுமதிக்கவும், Essentials இல் “லைன் பீக்” ஐ இயக்கவும். எந்த திறந்த தீவு குழுவையும் மூடிவிட்டு, மீண்டும் முயற்சிக்கும் முன் 10 வினாடிகள் காத்திருக்கவும்.</string>
+    <string name="review_save">பயன்பாட்டில் சேமிக்கவும்</string>
+    <string name="review_send">கட்டளையை அனுப்பு</string>
+    <string name="warn_panel_only">கச்சிதமான பட்டி மற்றும் வரி முடக்கப்பட்டுள்ளது. கிடைத்தால் விரிவாக்கப்பட்ட பார்வையைத் திறக்க ஒரு கட்டளையைப் பயன்படுத்தவும்.</string>
+    <string name="warn_hidden">கேமரா மூலம் அதைப் பார்க்க “கச்சிதமான பட்டியைக் காட்டு” என்பதை இயக்கவும்.</string>
+    <string name="after_send_choose_one">அனுப்பிய பிறகு, நீங்கள் வரியைக் காட்டலாம் அல்லது விரிவாக்கப்பட்ட பார்வையைத் திறக்கலாம், இரண்டையும் அல்ல.</string>
+    <string name="warn_swipe">இந்த நிகழ்வு இனி கிடைக்காது.</string>
+    <string name="warn_long_press">Essentials இல் அமைக்கப்பட்ட ஒரு நீண்ட பத்திரிகை நடவடிக்கைக்கு முன்னுரிமை அளிக்கிறது.</string>
+    <string name="warn_tone">Essentials கச்சிதமான பட்டி உரை நிறத்தை அமைக்கிறது.</string>
+    <string name="warn_brief_card_tap_replaces_page">Essentials இன் ஆதரிக்கப்படும் பதிப்புகளில், அட்டை பக்கத்தைத் திறப்பதற்குப் பதிலாக அதன் குழாய் செயலை இயக்குகிறது.</string>
+    <string name="warn_brief_card_tap_unsupported">Essentials இன் இந்த பதிப்பு மேலோட்ட அட்டைகளில் தனிப்பயன் குழாய் செயல்களை ஆதரிக்காது.</string>
+    <string name="warn_emoji">ஈமோஜியைக் காட்ட படத்தை அகற்றவும்.</string>
+    <string name="review_test">சேர்ப்பதற்கு முன் சரிபார்க்கவும்</string>
+    <string name="review_json">உள்ளமைவைப் படிக்க முடியவில்லை. JSON வடிவமைப்பை சரிபார்க்கவும்.</string>
+    <string name="warn_priority">வழக்கமான முன்னுரிமையைப் பயன்படுத்த முன்னுரிமை மேலோட்டத்தை அழிக்கவும்.</string>
+    <string name="builder_shape_empty_preview">அட்டை தலைப்பு</string>
+    <string name="brief_shape_unsupported">Essentials இன் உங்கள் பதிப்பு பரந்த அட்டைகளை மட்டுமே காட்டுகிறது மற்றும் அதன் சொந்த தளவமைப்பைப் பயன்படுத்துகிறது.</string>
+    <string name="review_audio_unavailable">இந்த இணைப்பை முயற்சிக்க, ஆடியோ இணைப்புகளை ஆதரிக்கும் Essentials இன் பதிப்போடு இணைக்கவும்.</string>
+    <string name="export_preview_tasker_values">Tasker பணி இயங்கும் போது மாறிகளை நிரப்புகிறது. துணை நிரல் நடவடிக்கைக்கு முன் உங்கள் சொந்த மாறிகளை அமைக்கவும்.</string>
+    <string name="brief_shape_pair_hint">சதுர மற்றும் பரந்த அட்டைகளை கலக்க, ஒவ்வொரு அட்டைக்கும் வெவ்வேறு ஐடியைக் கொடுத்து அதன் வடிவத்தை இங்கே தேர்வு செய்யவும். Essentials இல் இந்த துணை நிரலுக்கான ஒரு வடிவம் தனிப்பட்ட தேர்வுகளை மீறுகிறது.</string>
+    <string name="review_sample_value">எடுத்துக்காட்டு</string>
+    <string name="review_sample_warning">இந்த முன்னோட்டம் மாதிரி தரவைப் பயன்படுத்துகிறது. உண்மையான மதிப்புகளைக் காண, பணியை இயக்கவும் Tasker.</string>
+    <string name="review_send_literal">எப்படியும் அனுப்புங்கள்</string>
+    <string name="review_save_literal">எப்படியும் சேமிக்கவும்</string>
+    <string name="review_send_literal_warning">சோதனை மாறி பெயர்களை எழுதப்பட்டபடி பயன்படுத்துகிறது, மாதிரி மதிப்புகள் அல்ல.</string>
+    <string name="review_literal_unavailable">Tasker இந்த சோதனை இயங்குவதற்கு முன்பு உரையைத் தவிர வேறு புலங்களை நிரப்ப வேண்டும். பணியை இயக்கவும் Tasker.</string>
+    <string name="review_command_not_run">Tasker பணி இயங்கும் போது மாறிகளை நிரப்புகிறது. இந்த கட்டளை முன்னோட்டத்தில் இயங்காது.</string>
+    <string name="review_sent_short">அனுப்பப்பட்டது Essentials</string>
+    <string name="review_saved_offline">பயன்பாட்டில் சேமிக்கப்பட்டது. அனுப்பவில்லை.</string>
+    <string name="review_audio_skipped">Essentials இந்த இணைப்பைப் பயன்படுத்த முடியவில்லை</string>
+    <string name="review_extensions_short">Essentials க்கு ஏற்றுமதி செய்யும் போது ஓய்வு பெற்ற விருப்பங்கள் தவிர்க்கப்படுகின்றன.</string>
+    <string name="review_follow_up_short">முன்னோட்டம் அல்லது திறப்பு: %1$s</string>
+    <string name="profile_offer_title">ஒரு Tasker சுயவிவரத்தையும் சேமிக்கவா?</string>
+    <string name="profile_offer_description">டெம்ப்ளேட் தயாராக உள்ளது. சுயவிவரம் ஒரு பணியை உள்ளடக்கியது மற்றும் அதை எப்போது இயக்க வேண்டும் என்று Tasker கூறுகிறது.</string>
+    <string name="profile_offer_save">சுயவிவரக் கோப்பைச் சேமிக்கவும்</string>
+    <string name="profile_offer_skip">இப்போது இல்லை</string>
+    <string name="profile_intro">ஒரு சுயவிவரத்தைத் தேர்வுசெய்து, கோப்பைச் சேமிக்கவும், பின்னர் அதை இறக்குமதி செய்யவும் Tasker.</string>
+    <string name="profile_battery">நேரடி பேட்டரி நிலை</string>
+    <string name="profile_battery_desc">பேட்டரி நிலை மாறும்போது கச்சிதமான பட்டியை புதுப்பிக்கிறது.</string>
+    <string name="profile_charging_desc">நீங்கள் செருகும்போது தோன்றும். நீங்கள் அவிழ்க்கும் போது மறைந்துவிடும்.</string>
+    <string name="profile_help">சுயவிவரத்தை எவ்வாறு இறக்குமதி செய்வது?</string>
+    <string name="profile_import_step">Tasker இல் சுயவிவரங்கள் தாவலைப் பிடித்து இறக்குமதியைத் தேர்வுசெய்க. திட்டப் பட்டியில் இருந்து இறக்குமதி செய்ய வேண்டாம்.</string>
+    <string name="profile_setup_step">நீங்கள் ஒரு டோக்கன் இல்லாமல் சேமித்திருந்தால், ஒவ்வொரு தீவு செயலையும் திறக்கவும் Tasker. ஏற்றுமதி → Tasker இல் சேமிக்கவும், பின்னர் சுயவிவரத்தை இயக்கவும்.</string>
+    <string name="profile_open_tasker">திறக்கவும் Tasker</string>
+    <string name="profile_private_warning">தனிப்பட்ட கோப்பில் உங்கள் அணுகல் டோக்கன் உள்ளது. அதை பகிர்ந்து கொள்ள வேண்டாம். சுயவிவரத்தை இறக்குமதி செய்த பிறகு அதை அழிக்கவும்.</string>
+    <string name="profile_save_private">எனக்கு மட்டும்</string>
+    <string name="profile_save_shareable">டோக்கன் இல்லாமல் சேமிக்கவும்</string>
+    <string name="profile_private_saved">தனியார் கோப்பு சேமிக்கப்பட்டது. Tasker இல், சுயவிவரங்களை வைத்திருங்கள் மற்றும் இறக்குமதியைத் தேர்வுசெய்க. இறக்குமதி செய்த பிறகு கோப்பை நீக்கவும்.</string>
+    <string name="profile_private_local_only">உங்கள் டோக்கனுடன் ஒரு கோப்பிற்கு இந்த சாதனத்தில் ஒரு கோப்புறையைத் தேர்வுசெய்க.</string>
+    <string name="profile_saved">கோப்பு சேமிக்கப்பட்டது. Tasker இல், சுயவிவரங்களை வைத்திருங்கள் மற்றும் இறக்குமதியைத் தேர்வுசெய்க.</string>
+    <string name="profile_save_failed">சுயவிவரக் கோப்பைச் சேமிக்க முடியவில்லை.</string>
+    <string name="image_size_title">படம் மிகப் பெரியது</string>
+    <string name="image_size_confirm">இந்த படம் Tasker க்கு மிகப் பெரியது. அது இல்லாமல் மீதமுள்ளவற்றைச் சேமிக்கவும், அல்லது திரும்பிச் சென்று ஒரு சிறிய படத்தைப் பயன்படுத்தவும்.</string>
+    <string name="image_size_save_without">படம் இல்லாமல் சேமிக்கவும்</string>
+    <string name="image_size_omitted">அது மிகப் பெரியதாக இருந்ததால் படம் தவிர்க்கப்பட்டது.</string>
+    <string name="tasker_size_title">கட்டமைப்பு மிகப் பெரியது</string>
+    <string name="tasker_size_reduce">அனுப்ப அதிக தரவு உள்ளது Tasker. சிறிய அல்லது குறைவான படங்களைப் பயன்படுத்தி மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="line_preview_label">வரி முன்னோட்டம்</string>
+    <string name="pill_text_colors_from_essentials">Essentials கச்சிதமான பட்டி உரை நிறத்தை கட்டுப்படுத்துகிறது.</string>
+    <string name="pill_icon_chip_hint">தீவு உச்சரிப்பைப் பயன்படுத்தி ஐகான்களுக்கு, சிப் பயன்முறை உச்சரிப்பை பின்னணியில் வைக்கிறது மற்றும் ஐகானை கருப்பு நிறத்தில் ஈர்க்கிறது. ஐகானில் உச்சரிப்பைப் பயன்படுத்த இந்த துணை நிரலுக்கு “ஒரு சிப்பாகக் காட்டு” என்பதை அணைக்கவும்.</string>
+    <string name="tone_follows_essentials">இது தீவின் தற்போதைய நிறத்தைப் பின்பற்றுகிறது. இசை மூலம் மாறலாம்.</string>
+    <string name="export_save_does_not_run">இங்கே சேமிப்பது செயலை உள்ளமைக்கிறது. உறுப்பை அனுப்ப Tasker இல் பணியை இயக்கவும்.</string>
+    <string name="export_copy_does_not_send">காப்பி அடிப்பது எதையும் அனுப்புவதில்லை. இப்போது முயற்சி செய்ய, சோதனையைத் தேர்வுசெய்க.</string>
+    <string name="builder_line_tap_note">வரியைத் தட்டுவது இயக்கப்பட்டிருந்தால் விரிவாக்கப்பட்ட பார்வையைத் திறக்கிறது. இது கச்சிதமான பட்டியின் குழாய் செயலை இயக்காது.</string>
+    <string name="builder_document_failed">அந்த JSON அல்லது கோப்பைப் பயன்படுத்த முடியவில்லை. மீண்டும் முயற்சிக்க இறக்குமதி JSON ஐத் திறக்கவும்.</string>
+    <string name="builder_document_saved">JSON கோப்பு சேமிக்கப்பட்டது.</string>
+    <string name="builder_library_failed">நூலகத்தை புதுப்பிக்க முடியவில்லை. மீண்டும் முயற்சிக்க அதைத் திறக்கவும்.</string>
+    <string name="builder_feedback_topic_line">உரையின் வரி</string>
+    <string name="builder_feedback_topic_colors">ஐகான் நிறங்கள்</string>
+    <string name="builder_feedback_topic_gestures">சைகைகள்</string>
+    <string name="builder_feedback_topic_id">உறுப்பு ஐடி</string>
+    <string name="builder_feedback_topic_tasker">Tasker மாறிகள்</string>
+    <string name="builder_feedback_topic_export">ஏற்றுமதி</string>
+    <string name="builder_feedback_topic_brief">கண்ணோட்டம் அட்டை</string>
+    <string name="builder_feedback_topic_image">படங்கள்</string>
+    <string name="builder_inline_full_preview_hint">முழு பார்வையைக் காண முன்னோட்டத்தை விரிவுபடுத்துங்கள்.</string>
+    <string name="builder_appearance_preview_note">கட்டுப்பாடுகளை இங்கே முயற்சிக்கவும். முன்னோட்டம் Tasker அல்லது Essentials க்கு எதையும் அனுப்பவில்லை.</string>
+    <string name="builder_feedback_open">பின்னூட்டத்தைப் பார்க்கவும்</string>
+    <string name="main_navigation_tip">புதிய சைகைகள் · எடிட்டரைத் திறக்கவும், படிகள் வழியாக நகர்த்தவும் திரையில் எங்கும் இடதுபுறமாக ஸ்வைப் செய்யவும். திரும்பிச் செல்ல வலதுபுறமாக ஸ்வைப் செய்யவும்.</string>
+    <string name="appearance_reduce_motion">இயக்கத்தைக் குறைக்கவும்</string>
+    <string name="appearance_reduce_motion_description">மாற்றங்கள் இல்லாமல் பக்கங்கள் மற்றும் பேனல்களைக் காட்டு. பின்னூட்டம் தெரியும்.</string>
+    <string name="preview_interaction_note">அதன் செயலைக் காண சிறிய பட்டி அல்லது வரியைத் தட்டவும் அல்லது பிடிக்கவும். எதுவும் அனுப்பப்படவில்லை.</string>
+    <string name="preview_interaction_tap">ஒரு குழாய் முயற்சிக்கவும்</string>
+    <string name="preview_interaction_hold">ஒரு நீண்ட பத்திரிகை முயற்சி</string>
+    <string name="preview_interaction_tapped">தட்டவும்</string>
+    <string name="preview_interaction_held">அழுத்திப் பிடித்துக் கொள்ளுங்கள்</string>
+    <string name="preview_interaction_host_default">Essentials தீர்மானிக்கிறது</string>
+    <string name="preview_interaction_variable">Tasker அது இயங்கும் போது செயலை அமைக்கிறது</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">காப்ஸ்யூல்</string>
+    <string name="preview_interaction_short_note">தட்டவும் அல்லது பிடிக்கவும். எதுவும் அனுப்பப்படவில்லை.</string>
+    <string name="preview_controls_note">கட்டுப்பாடுகளை இங்கே முயற்சிக்கவும். எதுவும் அனுப்பப்படவில்லை.</string>
+    <string name="preview_option_on">சுவிட்ச் ஆன்</string>
+    <string name="preview_option_off">சுவிட்ச் ஆஃப்</string>
+    <string name="preview_brief_tapped">மேலோட்ட அட்டையில் தட்டவும்</string>
+    <string name="preview_panel_tapped">பேனல் தட்டப்பட்டது</string>
+    <string name="preview_attachment_hide">ஆடியோ பேனலை மறை</string>
+    <string name="preview_attachment_show">ஆடியோ பேனலைக் காட்டு</string>
+    <string name="preview_attachment_hidden">முன்னோட்டத்தில் மறைக்கப்பட்ட ஆடியோ பேனல்</string>
+    <string name="preview_attachment_shown">முன்னோட்டத்தில் காட்டப்பட்டுள்ள ஆடியோ பேனல்</string>
+    <string name="preview_line_opens_view">விரிவாக்கப்பட்ட பார்வையைத் திறக்கிறது</string>
+    <string name="preview_line_no_view">திறக்க விரிவாக்கப்பட்ட பார்வை இல்லை</string>
+    <string name="preview_brief_opened">கண்ணோட்டம் பக்கம் திறக்கப்பட்டது</string>
+    <string name="unknown_tasker_variable">தெரியாத Tasker மாறி: %1$s</string>
+    <string name="invalid_tasker_query">Tasker இல் என்ன சரிபார்க்க வேண்டும் என்பதைத் தேர்வுசெய்க.</string>
+    <string name="app_language">ஆப்ஸ் மொழி</string>
+    <string name="language_no_results">பொருந்தாத மொழிகள் இல்லை</string>
+    <string name="whats_new_language_body">பெயர் அல்லது மொழிக் குறியீடு மூலம் தேடவும். எடிட்டர் மற்றும் Tasker எடிட்டர்கள் உங்கள் தேர்வைப் பயன்படுத்துகின்றனர்.</string>
+    <string name="whats_new_translation_body">அதை மொழிபெயர்க்க ஒரு வரிசையை வைத்திருங்கள் அல்லது அமைப்புகளில் காணாமல் போன லேபிள்களை மதிப்பாய்வு செய்யவும். உங்கள் மாற்றங்களை XML என ஏற்றுமதி செய்யலாம். ஏற்றுமதி படி இப்போது உங்கள் உள்ளமைவில் கவனம் செலுத்துகிறது.</string>
+    <string name="whats_new_hosts">ஆட்டோமேஷன் பயன்பாடுகள்</string>
+    <string name="whats_new_hosts_body">Tasker, MacroDroid அல்லது Automate இல் அதே செருகுநிரலைப் பயன்படுத்தவும். ஒரு தீவு நடவடிக்கை, நிகழ்வு அல்லது நிபந்தனையைத் தேர்வுசெய்க.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">பதிப்பு %1$s</string>
+    <string name="whats_new_preview">ஒரு பார்வையில் கச்சிதமான பட்டி மற்றும் வரி</string>
+    <string name="whats_new_preview_body">பின் செய்யப்பட்ட முன்னோட்டம் இரண்டும் பொருந்தும் போது பரந்த கச்சிதமான பட்டியையும் கோட்டையும் ஒன்றாகக் காட்டுகிறது. விரிவாக்க கீழே தட்டவும் அல்லது ஸ்வைப் செய்யவும். வண்ண தோற்றத்தைக் காண காப்ஸ்யூலை இயக்கவும்.</string>
+    <string name="whats_new_test">தீவில் முன்னோட்டம் அல்லது சோதனை</string>
+    <string name="whats_new_test_body">எதையும் அனுப்பாமல் முன்னோட்டத்தில் மேலோட்ட அட்டைகள், சுவிட்சுகள், பொத்தான்கள் மற்றும் பக்கங்களை முயற்சிக்கவும். Essentials இல் உண்மையான சோதனைக்கான சோதனையைத் தேர்வுசெய்க.</string>
+    <string name="whats_new_feedback">ஒரே இடத்தில் பின்னூட்டம்</string>
+    <string name="whats_new_feedback_body">பின்னூட்டம் எச்சரிக்கைகள், காரணங்கள் ஒரு உறுப்பு மறைக்கப்படலாம் மற்றும் சமீபத்திய சோதனை முடிவு ஆகியவற்றைக் காட்டுகிறது.</string>
+    <string name="whats_new_navigation">தெளிவான விருப்பங்கள் மற்றும் வழிசெலுத்தல்</string>
+    <string name="whats_new_navigation_body">படிகள் அல்லது திரைகளை மாற்ற ஸ்வைப் செய்யவும். அனிமேஷன்களைக் குறைக்க, திறந்த அமைப்புகள் → தோற்றம் → இயக்கத்தைக் குறைக்கவும்.</string>
+    <string name="whats_new_images">படங்களைச் சேர்க்க மேலும் பல வழிகள்</string>
+    <string name="whats_new_images_body">உங்கள் கோப்புகளிலிருந்து ஒரு படத்தைத் தேர்வுசெய்க, ஒரு பட இணைப்பு அல்லது Tasker மாறி. இணைக்கப்பட்ட படங்கள் பதிவிறக்கங்களுக்கு சேமிக்கப்படவில்லை.</string>
+    <string name="whats_new_fixes">ஒரு நிலையான பில்டர்</string>
+    <string name="whats_new_fixes_body">ஸ்க்ரோலிங் இனி தவறுதலாக முன்னோட்டத்தை மூடாது. ஒரு சோதனை இனி இயல்புநிலை சிறிய பட்டியை இரண்டு முறை காட்டாது.</string>
+    <string name="whats_new_original">அசல் Essentials</string>
+    <string name="whats_new_original_body">துணை நிரல் அசல் Essentials ஆல் ஆதரிக்கப்படும் அம்சங்களைப் பயன்படுத்துகிறது.</string>
+    <string name="whats_new_options">தெளிவான ஆதரவு விருப்பங்கள்</string>
+    <string name="whats_new_options_body">புதிய உள்ளமைவுகள் ஓய்வு பெற்ற டைமர்கள், ஸ்வைப் செயல்கள் மற்றும் பயன்பாட்டு மாறுபாடுகளைத் தவிர்க்கின்றன. கச்சிதமான பார்கள், கண்ணோட்டம் அட்டைகள், இணைப்புகள் மற்றும் சுவிட்சுகள் இன்னும் கிடைக்கின்றன.</string>
+    <string name="whats_new_profiles">இருக்கும் சுயவிவரங்கள்</string>
+    <string name="whats_new_profiles_body">தற்போதுள்ள சுயவிவரங்கள் இன்னும் திறக்கப்படுகின்றன. அனுப்புதல் மற்றும் ஏற்றுமதி செய்வது ஆதரிக்கப்படும் அமைப்புகளை வைத்திருங்கள் மற்றும் ஓய்வு பெற்ற விருப்பங்களைத் தவிர்க்கவும்.</string>
+    <string name="whats_new_compact">கச்சிதமான பட்டியில் இடைவெளிகள் இல்லை</string>
+    <string name="whats_new_compact_body">உரை காணாமல் போன ஐகானின் இடத்தைப் பெறுகிறது. ஒரு வெற்று கச்சிதமான பட்டி இனி தீவுக்கு ஒரு புள்ளியை சேர்க்காது.</string>
+    <string name="whats_new_fields">தெளிவான வடிவங்கள்</string>
+    <string name="whats_new_fields_body">செய்திகள் சரிசெய்ய புலங்களை சுட்டிக்காட்டுகின்றன. செயல் பெயர்கள் எடிட்டரில் பொருந்துகின்றன மற்றும் Tasker.</string>
+    <string name="whats_new_expiry">சேமிக்கப்பட்ட அட்டைகள் மற்றும் Tasker மாறிகள்</string>
+    <string name="whats_new_expiry_body">மறுதொடக்கம் செய்யப்பட்ட பிறகு காலாவதி மீண்டும் சரிபார்க்கப்படுகிறது. இலக்கு மாறி காலியாக இருந்தால் புதிய செயல்கள் நிறுத்தப்படும். வெற்று மதிப்புடன் காட்சி உரையை நீங்கள் இன்னும் அழிக்க முடியும்.</string>
+</resources>

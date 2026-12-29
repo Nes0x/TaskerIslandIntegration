@@ -16,17 +16,17 @@
     <string name="host_disconnected">Disconnected from Essentials.</string>
     <string name="host_access_revoked">Access revoked: %1$s</string>
     <string name="updates_heading">Installed version %1$s</string>
-    <string name="updates_description">Turn on automatic checks below to look for new stable releases on GitHub about once a day.</string>
+    <string name="updates_description">Check GitHub for a new stable version about once a day.</string>
     <string name="updates_notification_switch">Check daily and notify me</string>
     <string name="updates_allow_notifications">Allow notifications</string>
-    <string name="updates_enable_again">Turn checks back on to get update notifications.</string>
+    <string name="updates_enable_again">Turn checks back on to get update alerts.</string>
     <string name="updates_check_failed">Could not check for updates. Try again later.</string>
     <string name="updates_current">You are up to date.</string>
     <string name="updates_checking">Checking…</string>
     <string name="updates_check">Check for updates</string>
     <string name="updates_settings_unavailable">Could not open notification settings.</string>
     <string name="updates_no_browser">Could not open the release page.</string>
-    <string name="updates_download">Open release %1$s on GitHub</string>
+    <string name="updates_download">View version %1$s on GitHub</string>
     <string name="plugin_event_support">The selected Island event starts your task. Available events depend on Essentials.</string>
     <string name="plugin_event_dismiss_description">Essentials no longer sends this event.</string>
     <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
@@ -34,17 +34,17 @@
     <string name="main_tab_settings">Settings</string>
     <string name="main_essentials_connected">Connected to Essentials</string>
     <string name="main_connect_essentials">Connect to Essentials</string>
-    <string name="main_saved_items_empty">Elements appear here when you send them from the builder or Tasker.</string>
+    <string name="main_saved_items_empty">Send an element from the builder or Tasker to see it here.</string>
     <string name="main_remove">Remove</string>
     <string name="main_remove_all_items">Remove all elements</string>
     <string name="main_appearance">Appearance</string>
-    <string name="main_appearance_summary">App theme and colors</string>
+    <string name="main_appearance_summary">Theme and colors</string>
     <string name="main_host">Essentials connection</string>
     <string name="main_host_summary">Connection status and permissions</string>
     <string name="main_api">Access and integration</string>
-    <string name="main_api_summary">App opening and command permissions</string>
+    <string name="main_api_summary">Who can open the app and send commands</string>
     <string name="main_diagnostics">Diagnostics</string>
-    <string name="main_diagnostics_summary">Send a test or check recent events</string>
+    <string name="main_diagnostics_summary">Send a test or review recent events</string>
     <string name="main_updates">Updates</string>
     <string name="main_updates_summary">Version and notifications</string>
     <string name="main_about">About</string>
@@ -54,7 +54,7 @@
     <string name="appearance_palette">Color scheme</string>
     <string name="main_app_theme">App theme</string>
     <string name="main_api_token">API token</string>
-    <string name="main_api_token_description">The plugin adds the token automatically. Paste it manually in Send Intent. After changing it, save your actions again.</string>
+    <string name="main_api_token_description">The plugin adds the token for you. In Send Intent, paste it yourself. If you change the token, save your actions again.</string>
     <string name="main_generate_token">Generate a new token</string>
     <string name="main_allow_unauthenticated">Allow commands without a token</string>
     <string name="main_unauthenticated_warning">Any app will be able to send commands and read event data. Other apps can send fake TAPPED events even with this option off.</string>
@@ -72,9 +72,9 @@
     <string name="main_host_no_attachments">Audio attachments are unavailable in this version of Essentials.</string>
     <string name="main_revoke_access">Revoke access</string>
     <string name="main_revoke_title">Disconnect Essentials?</string>
-    <string name="main_revoke_body">This removes the add-on’s elements from the Island. To restore them, enable the add-on in Essentials and approve access again.</string>
+    <string name="main_revoke_body">This removes the add-on’s elements from the Island. To bring them back, enable the add-on in Essentials and allow access again.</string>
     <string name="warn_track_title_limit">Essentials checks the first 120 characters of the title.</string>
-    <string name="warn_cell_text_limit">Each pill field shows up to 32 characters.</string>
+    <string name="warn_cell_text_limit">Each pill field fits up to 32 characters.</string>
     <string name="warn_switch_title_limit">Switch names can show up to 48 characters.</string>
     <string name="preview_approximate">Approximate preview</string>
     <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
@@ -115,7 +115,7 @@
     <string name="inline_cancel_369629f8" formatted="false">Cancel</string>
     <string name="inline_invalid_json_959b6058" formatted="false">Invalid JSON</string>
     <string name="inline_clear_the_form_a14da88f" formatted="false">Clear the form?</string>
-    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">This will discard the values entered in the builder.</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">You’ll lose the values you entered.</string>
     <string name="inline_clear_7c4091b8" formatted="false">Clear</string>
     <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Retired options</string>
     <string name="inline_view_preview_29c42fe5">When expanded</string>
@@ -148,7 +148,7 @@
     <string name="inline_open_file_18ec11d2" formatted="false">Open file</string>
     <string name="inline_save_file_14bfef85" formatted="false">Save file</string>
     <string name="inline_import_580ed47d" formatted="false">Import</string>
-    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Projects stay on this device without the token. Saving does not send anything to the Island.</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Projects are saved on this device without the token. Saving a project sends nothing to the Island.</string>
     <string name="inline_project_name_4dfc9d1b" formatted="false">Project name</string>
     <string name="inline_save_as_new_b866dc44" formatted="false">Save as new</string>
     <string name="inline_update_42940a34" formatted="false">Update</string>
@@ -180,7 +180,7 @@
     <string name="variable_delivery_description">Command status code</string>
     <string name="variable_feedback_description">Command result and skipped changes</string>
     <string name="delivery_sent">Sent to Essentials. Check the Island for the result.</string>
-    <string name="delivery_offline">Not sent. Essentials is disconnected.</string>
+    <string name="delivery_offline">Not sent. Connect to Essentials first.</string>
     <string name="delivery_pending">Waiting to send.</string>
     <string name="delivery_cancelled">Not sent. The connection or element changed. Try again.</string>
     <string name="delivery_failed">Could not confirm delivery. Check the connection to Essentials.</string>
@@ -193,7 +193,7 @@
     <string name="delivery_saved">Saved in the app.</string>
     <string name="delivery_no_match">No matching element to remove.</string>
     <string name="delivery_removed">Removed from the app · %1$d.</string>
-    <string name="delivery_resync">The list will update on reconnection.</string>
+    <string name="delivery_resync">The list will update when you reconnect.</string>
     <string name="delivery_follow_up">Next request</string>
     <string name="delivery_no_audio">Audio panel skipped. Check whether Essentials supports audio attachments.</string>
     <string name="delivery_no_extensions">Retired timer or swipe actions were skipped. Other settings were kept.</string>

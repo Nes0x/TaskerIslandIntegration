@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - Εμφάνιση</string>
+    <string name="profile_remove">%1$s - Αφαίρεση</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">Αποθήκευση στοιχείου</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">Ενημερώσεις εφαρμογών</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">Εμφάνιση περιεχομένου από Tasker MacroDroid ή Automate στο νησί.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Αντίγραφο για Send Intent</string>
+    <string name="update_notification_title">Έκδοση %1$s διαθέσιμη</string>
+    <string name="update_notification_text">Δείτε τι άλλαξε και να λάβετε την ενημέρωση σχετικά με το GitHub.</string>
+    <string name="essentials_original">Πρωτότυπο Essentials</string>
+    <string name="essentials_unknown_publisher">Μη αναγνωρισμένη Essentials υπογραφή. Ελέγξτε από πού προήλθε η εφαρμογή πριν από τη χορήγηση πρόσβασης.</string>
+    <string name="essentials_not_found">Εγκαταστήστε Essentials για να εμφανίσετε στοιχεία στο νησί.</string>
+    <string name="essentials_extended_supported">Essentials ελέγχει το χρόνο εμφάνισης και τις χειρονομίες σάρωσης.</string>
+    <string name="essentials_extended_unsupported">Το Essentials δεν υποστηρίζει πλέον αυτή την επιλογή. Διαλέξτε κάποια άλλη.</string>
+    <string name="host_connected">Έγινε σύνδεση με το Essentials.</string>
+    <string name="host_disconnected">Η σύνδεση με το Essentials διακόπηκε.</string>
+    <string name="host_access_revoked">Ανακαλείται η πρόσβαση: %1$s</string>
+    <string name="updates_heading">Εγκαταλελειμμένη έκδοση %1$s</string>
+    <string name="updates_description">Ελέγξτε GitHub για μια νέα σταθερή έκδοση περίπου μία φορά την ημέρα.</string>
+    <string name="updates_notification_switch">Ελέγξτε καθημερινά και ειδοποιήστε με</string>
+    <string name="updates_allow_notifications">Να επιτρέπονται οι ειδοποιήσεις</string>
+    <string name="updates_enable_again">Ενεργοποιήστε τους ελέγχους πίσω για να λάβετε ειδοποιήσεις ενημέρωσης.</string>
+    <string name="updates_check_failed">Δεν μπορεί να ελέγξει για ενημερώσεις. Προσπάθησε ξανά αργότερα.</string>
+    <string name="updates_current">Είσαι ενημερωμένος.</string>
+    <string name="updates_checking">Ο έλεγχος…</string>
+    <string name="updates_check">Έλεγχος για ενημερώσεις</string>
+    <string name="updates_settings_unavailable">Δεν θα μπορούσε να ανοίξει τις ρυθμίσεις ειδοποιήσεων.</string>
+    <string name="updates_no_browser">Δεν μπορεί να ανοίξει τη σελίδα της κυκλοφορίας.</string>
+    <string name="updates_download">Προβολή έκδοσης %1$s on GitHub</string>
+    <string name="plugin_event_support">Η επιλεγμένη εκδήλωση του νησιού ξεκινά το έργο σας. Οι διαθέσιμες εκδηλώσεις εξαρτώνται από το Essentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials δεν στέλνει πλέον αυτό το γεγονός.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">Νησίδα</string>
+    <string name="main_essentials_connected">Έγινε σύνδεση με το Essentials</string>
+    <string name="main_connect_essentials">Σύνδεση με το Essentials</string>
+    <string name="main_saved_items_empty">Στείλτε ένα στοιχείο από τον συντάκτη ή Tasker για να το δείτε εδώ.</string>
+    <string name="main_remove">Αφαίρεση</string>
+    <string name="main_remove_all_items">Αφαιρέστε όλα τα στοιχεία</string>
+    <string name="main_appearance">Εμφάνιση</string>
+    <string name="main_appearance_summary">Θέμα και χρώματα</string>
+    <string name="main_host">Σύνδεση με το Essentials</string>
+    <string name="main_host_summary">Κατάσταση σύνδεσης και δικαιώματα</string>
+    <string name="main_api">Πρόσβαση και ενσωμάτωση</string>
+    <string name="main_api_summary">Ποιος μπορεί να ανοίξει την εφαρμογή και να στείλει εντολές</string>
+    <string name="main_diagnostics">Διαγνωστικά</string>
+    <string name="main_diagnostics_summary">Στείλτε ένα τεστ ή αναθεωρήστε τα πρόσφατα γεγονότα</string>
+    <string name="main_updates">Ενημερώσεις</string>
+    <string name="main_updates_summary">Έκδοση και ειδοποιήσεις</string>
+    <string name="main_about">Σχετικά με αυτή την εφαρμογή</string>
+    <string name="main_about_summary">Άδειες και πηγές</string>
+    <string name="main_back_to_settings">Επιστροφή στις ρυθμίσεις</string>
+    <string name="palette_custom_contrast">Η εφαρμογή προσαρμόζει το επιλεγμένο χρώμα για να διατηρεί το κείμενο αναγνώσιμο.</string>
+    <string name="appearance_palette">Σχέσιμο χρώματος</string>
+    <string name="main_app_theme">Θεματικό Εφαρμογής</string>
+    <string name="main_api_token">API διακριτικό</string>
+    <string name="main_api_token_description">Το plugin προσθέτει το διακριτικό για εσάς. Στο Send Intent, επικολλήστε το μόνοι σας. Αν αλλάξετε το διακριτικό, σώστε τις ενέργειές σας και πάλι.</string>
+    <string name="main_generate_token">Δημιουργήστε ένα νέο διακριτικό</string>
+    <string name="main_allow_unauthenticated">Επιτρέπουν εντολές χωρίς διακριτικό</string>
+    <string name="main_unauthenticated_warning">Οποιαδήποτε εφαρμογή θα μπορεί να στέλνει εντολές και να διαβάζει δεδομένα συμβάντων. Άλλες εφαρμογές μπορούν να στείλουν ψεύτικα TAPPED γεγονότα ακόμη και με αυτήν την επιλογή.</string>
+    <string name="main_allow_open_app">Αφήστε το νησί να ανοίξει αυτή την εφαρμογή</string>
+    <string name="main_open_app_note">Όταν αυτό είναι κλειστό, η χειρονομία στέλνει μια εκδήλωση στο Tasker χωρίς να ανοίξει η εφαρμογή.</string>
+    <string name="main_manual_json_test">Δοκιμή με JSON</string>
+    <string name="main_paste_configuration">Επικόλλεια JSON</string>
+    <string name="main_configuration_error">Σφάλμα διαμόρφωσης: %1$s</string>
+    <string name="main_event_log">Τα πρόσφατα γεγονότα</string>
+    <string name="main_no_events">Δεν υπάρχουν ακόμα γεγονότα.</string>
+    <string name="main_gpl_notice">Χωρίς εξουσιοδότηση. Μπορείτε να αναδιανείμετε και να τροποποιήσετε αυτό το πρόγραμμα στο πλαίσιο GPLv3.</string>
+    <string name="main_no_active_connection">Δεν συνδέεται με Essentials.</string>
+    <string name="main_connected_schema">Συνδέεται με Essentials SDK %1$s</string>
+    <string name="main_host_supports_attachments">Διαθέσιμα συνημμένα ήχου.</string>
+    <string name="main_host_no_attachments">Τα ηχητικά συνησχεδιαστικά δεν είναι διαθέσιμα σε αυτή την έκδοση Essentials.</string>
+    <string name="main_revoke_access">Ανακαλέστε την πρόσβαση</string>
+    <string name="main_revoke_title">Αποσύνδεση από το Essentials;</string>
+    <string name="main_revoke_body">Αυτό αφαιρεί τα στοιχεία του πρόσθετου από το νησί. Για να τα επαναφέρετε, να ενεργοποιήσετε το πρόσθετο στο Essentials και να επιτρέψετε ξανά την πρόσβαση.</string>
+    <string name="warn_track_title_limit">Essentials ελέγχει τους πρώτους 120 χαρακτήρες του τίτλου.</string>
+    <string name="warn_cell_text_limit">Κάθε συμπαγές πεδίο μπαρ ταιριάζει με 32 χαρακτήρες.</string>
+    <string name="warn_switch_title_limit">Τα ονόματα των διακοπτών μπορούν να εμφανιστούν έως και 48 χαρακτήρες.</string>
+    <string name="preview_approximate">Κατά προσέγγιση προεπισκόπηση</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d αποθηκευμένο στοιχείο</item>
+        <item quantity="other">%1$d αποθηκευμένα στοιχεία</item>
+    </plurals>
+    <string name="invalid_tasker_token">Ανοίξτε ξανά αυτή τη δράση στην εφαρμογή αυτοματοποίησης σας και αποθηκεύστε την ξανά.</string>
+    <string name="invalid_configuration">Ελέγξτε τις ρυθμίσεις δράσης και αποταμιεύστε ξανά.</string>
+    <string name="send_invalid_json">Η διοίκηση απέρριψε. Ελέγξτε τη μορφή JSON.</string>
+    <string name="send_rejected">Η Διοίκηση απέρριψε: %1$s</string>
+    <string name="query_fork">Συνταξιούχο ερώτημα</string>
+    <string name="plugin_forkstate">Συνταξιούχο κράτος</string>
+    <string name="variable_kind_description">Τύπος του νησιωτικού στοιχείου: item, brief, attach or option</string>
+    <string name="variable_key_description">Ταυτότητα του στοιχείου</string>
+    <string name="variable_gesture_description">Δράση ή χειρονομία που πυροδότησε το γεγονός</string>
+    <string name="variable_id_description">Κουμπί ή ενεργοποιήστε ταυτότητα</string>
+    <string name="variable_value_description">Τιμή κουμπιού, υποβλήθηκε σε κείμενο, αριθμός σελίδας ή κατάσταση αλλαγής</string>
+    <string name="variable_data_description">Επιπλέον δεδομένα από το στοιχείο</string>
+    <string name="variable_installed_description">Αν είναι εγκατεστημένο το Essentials</string>
+    <string name="variable_connected_description">Αν η εφαρμογή είναι συνδεδεμένη με Essentials</string>
+    <string name="variable_version_description">Εκδοχή του Essentials</string>
+    <string name="variable_fork_description">Αυτό το συνταξιούχο ερώτημα επιστρέφει πάντα false.</string>
+    <string name="variable_active_description">Αν το στοιχείο είναι αποθηκευμένο και δεν έχει λήξει</string>
+    <string name="variable_items_description">Ταυτότητες αποθηκευμένων στοιχείων που δεν έχουν λήξει</string>
+    <string name="inline_provider_card_preview_sdk">Προσαρμοσμένη προεπισκόπηση κάρτας</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Δείτε χειρονομίες και γεγονότα</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">Όταν αφαιρεθεί ο διακόπτης</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Αντίγραφο για Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Αντιγραφή. Επικολλήστε το στο πεδίο Extra στο Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON αντιγράφεται.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Εξαγωγή και δοκιμή παραλείπουν συνταξιούχους χρονοδιακόπτες και σαρωτικές κλήσεις. Άλλες ρυθμίσεις παραμένουν στο προσχέδιο.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">Προεπισκόπηση (κατά προσέγγιση)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">Αλλαγή τύπου;</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">Οι ανασώβισεσες αλλαγές θα χαθούν.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">Αλλαγή</string>
+    <string name="inline_cancel_369629f8" formatted="false">Ακύρωση</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">Άκυρο JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">Να καθαρίσει τη μορφή;</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Θα χάσετε τις αξίες που εισαγάγατε.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">Καθαρό</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Συνταξιοδοτημένες επιλογές</string>
+    <string name="inline_view_preview_29c42fe5">Όταν επεκτείνεται</string>
+    <string name="inline_warnings_1_s_ccf2942d">Προειδοποιήσεις (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker παρέχει αυτές τις αξίες</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Αυτή η ενέργεια κλείνει τη σελίδα μόλις ανοίξει.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">Κανένα αποτέλεσμα</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">Αναθεώρηση της εντολής δράσης</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Προσθέστε 1 έως 23 έγκυρα στοιχεία.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Αφήστε το ID κενό για να χρησιμοποιήσετε το «default».</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Χωρίς ταυτότητα, το νέο στοιχείο αντικαθιστά αυτό με την ταυτότητα «default».</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Εισάγετε την πρόοδο από 0 έως 100.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Εισάγετε μια διάρκεια από 0 έως 86400 δευτερόλεπτα.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Ενεργοποιήστε τη διευρυμένη θέα να ρυθμίσετε ένα χρονολόγιο.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">Καθορισμός του ύψους μεταξύ %1$s και %2$s dp.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">Ρυθμίστε το ύψος της σελίδας μεταξύ 80 και 640 dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">Χρησιμοποιήστε ένα ή δύο κύτταρα με διαφορετικές ταυτότητες. Διαφορετικά, η συμπαγής μπάρα χρησιμοποιεί την τυπική του διάταξη.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">Η σελίδα κλείνει πριν μπορέσετε να χρησιμοποιήσετε τα κουμπιά. Επιλέξτε Εμφάνιση σελίδας για να το κρατήσετε ανοιχτό.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">Επιτρέψτε τη διευρυμένη προβολή να ανοίξει το πάνελ.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">Μόνο οι ρυθμίσεις που εισαγάγατε θα αλλάξουν.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: άκυρο χρώμα «%2$s».</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Προσθέστε 1 έως 8 σελίδες με περιεχόμενο.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s Μείωση του μεγέθους της εικόνας. Το όριο των μηνυμάτων είναι περίπου 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Το Swiping κλείνει τη θέα, αλλά διατηρεί το στοιχείο αποθηκευμένο.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Το άνοιγμα της εφαρμογής είναι απενεργοποιημένο στις Ρυθμίσεις. Η χειρονομία θα ειδοποιήσει Tasker αντ\' αυτού.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">Αρχείο πολύ μεγάλο</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">Τα αντιγραφόμενα δεδομένα δεν περιλαμβάνουν το διακριτικό σας. Επιλέξτε Εισαγωγή για να εφαρμόσετε επικολλημένες αλλαγές.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">Παστέλ</string>
+    <string name="inline_copy_9aafa61c" formatted="false">Αντίγραφο</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">Ανοιχτό αρχείο</string>
+    <string name="inline_save_file_14bfef85" formatted="false">Αποθήκευση αρχείου</string>
+    <string name="inline_import_580ed47d" formatted="false">Εισαγωγή</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Τα έργα αποθηκεύονται σε αυτή τη συσκευή χωρίς το διακριτικό. Η διάσωση ενός έργου δεν στέλνει τίποτα στο νησί.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">Όνομα έργου</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">Αποθήκευση ως νέα</string>
+    <string name="inline_update_42940a34" formatted="false">Ενημέρωση</string>
+    <string name="inline_search_a52581e4" formatted="false">Αναζήτηση</string>
+    <string name="inline_all_b05db1a9" formatted="false">Όλα αυτά</string>
+    <string name="inline_rename_3b70a9be" formatted="false">Μετονομασία</string>
+    <string name="inline_duplicate_ae837577" formatted="false">Διπλότυπο</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">Επιβεβαιώστε τη διαγραφή</string>
+    <string name="inline_delete_df25eeee" formatted="false">Διαγραφή</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">Σώζονταν στοιχεία του νησιού</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">Προσαρμοσμένη δράση:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">Αγνοήστε</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">Απόκρυψη επιλογών δράσης</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Όλες οι ενέργειες και η τάξη</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Να παρέχει 1 έως 23 στοιχεία στις συμμετοχές.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">Μια ομάδα σώζει μόνο στοιχεία. Στείλτε εντολές, όπως το άνοιγμα ενός πάνελ, ξεχωριστά.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">Αγνώστων πράξεων: %1$s</string>
+    <string name="manage_token">Εμφάνιση ή αλλαγή συμβολοσειράς</string>
+    <string name="token_value">Διακριτικό</string>
+    <string name="save_token">Αποθήκευση συμβολοκήματός</string>
+    <string name="change_token">Να αλλάξουμε το διακριτικό;</string>
+    <string name="token_warning">Οι ενέργειες και τα προφίλ του σωβασμένα Tasker θα σταματήσουν να λειτουργούν μέχρι να τα σώσετε ξανά. Ενημερώστε το διακριτικό και το Send Intent.</string>
+    <string name="licenses">Άδειες</string>
+    <string name="signature_detail">Αποτυπώνοντας το δακτυλικό αποτύπωμα πιστοποιητικού\n%1$s</string>
+    <string name="portable_explanation">Αυτές οι επιλογές συνταξιοδότησης δεν είναι διαθέσιμες σε νέες Essentials διαμορφώσεις.</string>
+    <string name="no_matches">Χωρίς ταιριαστά στοιχεία</string>
+    <string name="unsupported_target">Επιλέξτε έναν άλλο τύπο. Αυτή η εντολή δεν μπορεί να χρησιμοποιηθεί με %1$s.</string>
+    <string name="variable_delivery_description">Κώδικας κατάστασης εντολών</string>
+    <string name="variable_feedback_description">Αποτέλεσμα διοίκησης και παράλειψη αλλαγών</string>
+    <string name="delivery_sent">Στάλθηκε στο Essentials. Ελέγξτε το νησί για το αποτέλεσμα.</string>
+    <string name="delivery_offline">Δεν στάλθηκε. Συνδεθείτε με το Essentials πρώτα.</string>
+    <string name="delivery_pending">Περιμένοντας να στείλει.</string>
+    <string name="delivery_cancelled">Δεν στάλθηκε. Η σύνδεση ή το στοιχείο άλλαξε. Δοκίμασε ξανά.</string>
+    <string name="delivery_failed">Δεν μπορεί να επιβεβαιώσει την παράδοση. Ελέγξτε τη σύνδεση με Essentials.</string>
+    <string name="delivery_blocked">Επιτρέψτε στην εφαρμογή να ανοίξει στις ρυθμίσεις ενσωμάτωσης.</string>
+    <string name="delivery_wrong_type">Αυτή η εντολή λειτουργεί μόνο με συμπαγείς ράβδους.</string>
+    <string name="delivery_brief_inactive">Ανοίξτε αυτή την κάρτα επισκόπησης και δοκιμάστε ξανά.</string>
+    <string name="delivery_missing">Συμπαγής μπαρ που δεν βρέθηκε. Ελέγξτε το αναγνωριστικό ή αποθηκεύστε πρώτα τη συμπαγή μπάρα.</string>
+    <string name="delivery_no_line">Για να δείξετε τη γραμμή, επιτρέψτε στο \"Επιτρέψτε τη γραμμή\" στις Επιλογές.</string>
+    <string name="delivery_no_view">Ενεργοποίηση της διευρυμένης προβολής και προσθέστε περιεχόμενο στη συμπαγή μπάρα.</string>
+    <string name="delivery_saved">Σώθηκε στην εφαρμογή.</string>
+    <string name="delivery_no_match">Κανένα στοιχείο αντιστοίχισης για να αφαιρεθεί.</string>
+    <string name="delivery_removed">Αφαιρέθηκε από την εφαρμογή · %1$d.</string>
+    <string name="delivery_resync">Η λίστα θα ενημερώνεται όταν επανασυνδεθείτε.</string>
+    <string name="delivery_follow_up">Επόμενο αίτημα</string>
+    <string name="delivery_no_audio">Παραλείπεται ηχητικό πάνελ. Ελέγξτε αν Essentials υποστηρίζει τα συνημμένα ήχου.</string>
+    <string name="delivery_no_extensions">Οι αποσυρμένες ενέργειες χρονοδιακόπτη ή σάρωσης παραλείφθηκαν. Άλλες ρυθμίσεις κρατήθηκαν.</string>
+    <string name="connection_approval">Στο Essentials, ανοιχτές εφαρμογές Island → Island, ενεργοποιήστε Tasker Island Integration και επιτρέπετε την πρόσβαση.</string>
+    <string name="connection_verify">Δεν μπορούσε να επαληθεύσει την πρόσβαση. Ελέγξτε από πού προήλθε Essentials. Εάν το εμπιστεύεστε, επιτρέψτε ξανά πρόσβαση κάτω από τις εφαρμογές του νησιού.</string>
+    <string name="connection_disconnected">Πρόσβαση που παραχωρήθηκε. Για να επανασυνδεθείτε, ελέγξτε ότι το νησί και αυτό το πρόσθετο είναι σε εξέλιξη Essentials.</string>
+    <string name="essentials_github">Essentials on GitHub</string>
+    <string name="settings_brief">Συστάσεις Επισκόπησης</string>
+    <string name="settings_attach">Ρυθμίσεις δεσίματος</string>
+    <string name="settings_island">Νησιωτικά περιβάλλοντα</string>
+    <string name="settings_failed">Δεν μπορεί να ανοίξει τις ρυθμίσεις. Ανοιχτό Essentials και επιλέξτε Νησί.</string>
+    <string name="help_brief">Στο Essentials, ανοιχτό νησί → Επισκόπηση → Ενότητα και έλεγχος ότι το πρόσθετο είναι ενεργοποιημένο.</string>
+    <string name="help_option">Ανοίξτε το πρόσθετο στις εφαρμογές του νησιού για να βρείτε το διακόπτη.</string>
+    <string name="help_attach">Επεκτείνετε το πρόγραμμα αναπαραγωγής και αφήστε τα συνημμένα ήχου στις ρυθμίσεις του νησιού.</string>
+    <string name="help_track">Παίξτε το επιλεγμένο κομμάτι και επεκτείνετε τον παίκτη.</string>
+    <string name="help_pill">Στις εφαρμογές του νησιού, βεβαιωθείτε ότι αυτό το πρόσθετο είναι ορατό.</string>
+    <string name="help_missing">Δεν μπορείτε να δείτε το στοιχείο;</string>
+    <string name="help_hidden">Γυρίστε στο \"Εμφάνιση συμπαγούς φραγμού\" στον επεξεργαστή και στείλτε το ξανά.</string>
+    <string name="help_page">Ενεργοποιήστε τη σελίδα της κάρτας στις Επιλογές για να χρησιμοποιήσετε τα κουμπιά.</string>
+    <string name="help_unsupported">Τα ηχητικά εξαρτήματα δεν είναι διαθέσιμα. Ελέγξτε για μια ενημέρωση Essentials.</string>
+    <string name="help_view">Εάν ο πίνακας είναι κενός, ελέγξτε αν Essentials επιτρέπει προσαρμοσμένες προβολές για αυτό το πρόσθετο.</string>
+    <string name="impact_batch">Σώζει την ομάδα. Τα στοιχεία με τον ίδιο τύπο και ταυτότητα θα ενημερωθούν.</string>
+    <string name="impact_new">Θα προσθέσεις ένα στοιχείο.</string>
+    <string name="impact_merge">Μόνο τα πεδία που συμπληρώνετε θα αλλάξουν.</string>
+    <string name="impact_replace">Θα αντικαταστήσετε το αποθηκευμένο στοιχείο με αυτό το αναγνωριστικό.</string>
+    <string name="impact_lost">Για να κάνετε χώρο, η εφαρμογή θα αφαιρέσει</string>
+    <string name="impact_expand">Μετά την αποστολή, η εφαρμογή θα ζητήσει επέκταση.</string>
+    <string name="impact_peek">Μετά την αποστολή, η εφαρμογή θα ζητήσει τη γραμμή.</string>
+    <string name="impact_expiry">Το στοιχείο θα εξαφανιστεί μετά %1$s s.</string>
+    <string name="impact_remove">Στοιχεία για την αφαίρεση από την εφαρμογή και Essentials: %1$d. Τα έργα και Tasker θα διατηρούνται τα προφίλ.</string>
+    <string name="impact_resend">Στέλνει την τρέχουσα λίστα στην Essentials.</string>
+    <string name="impact_open">Ζητήστε Essentials να ανοίξετε Tasker Island Integration.</string>
+    <string name="impact_line">Ζητά να δείξει τη γραμμή. Περιμένετε 10 δευτερόλεπτα μεταξύ των αιτημάτων.</string>
+    <string name="impact_view">Ζητά να επεκταθεί η θέα. Περιμένετε 30 δευτερόλεπτα μεταξύ των αιτημάτων.</string>
+    <string name="review_check">Ελέγξτε τη διαμόρφωση</string>
+    <string name="review_invalid">Δεν στάλθηκε. Ελέγξτε τον τύπο, την ταυτότητα και τις τιμές πεδίου.</string>
+    <string name="review_details">Λεπτομέρειες Λεπτομέρειες</string>
+    <string name="review_offline_remove">Στοιχεία θα αφαιρεθούν από την εφαρμογή. Essentials λαμβάνει την ενημερωμένη λίστα όταν επανασυνδέεται.</string>
+    <string name="review_offline">Τα αποθηκευμένα στοιχεία θα φτάσουν Essentials όταν επανασυνδεθεί. Οι εφάπαξ εντολές όπως το Expand δεν θα τρέξουν ξανά.</string>
+    <string name="help_no_effect">Δεν έγινε τίποτα;</string>
+    <string name="help_open">Ελέγξτε την άδεια για να ανοίξετε εφαρμογές από το Νησί στο Essentials.</string>
+    <string name="help_expand">Περιμένετε 30 δευτερόλεπτα και ελέγξτε την προσαρμοσμένη προβολή πρόσβασης στο Essentials.</string>
+    <string name="help_peek">Επιτρέψτε αυτό το πρόσθετο να δείξει μια γραμμή και να ενεργοποιήσετε το “Μιπά στη γραμμή” στο Essentials. Κλείστε οποιοδήποτε ανοιχτό πάνελ του νησιού και περιμένετε 10 δευτερόλεπτα πριν κάνετε ξανά.</string>
+    <string name="review_save">Αποθήκευση στην εφαρμογή</string>
+    <string name="review_send">Αποστολή εντολής</string>
+    <string name="warn_panel_only">Η συμπαγής φραγμό και η γραμμή είναι σφυγμοί. Χρησιμοποιήστε μια εντολή για να ανοίξετε τη διευρυμένη προβολή, εάν είναι διαθέσιμη.</string>
+    <string name="warn_hidden">Ενεργοποίηση \"Εμφάνιση συμπαγούς φραγμών\" για να το δείτε από την κάμερα.</string>
+    <string name="after_send_choose_one">Μετά την αποστολή, μπορείτε να δείξετε τη γραμμή ή να ανοίξετε τη διευρυμένη προβολή, όχι και τα δύο.</string>
+    <string name="warn_swipe">Η εκδήλωση αυτή δεν είναι πλέον διαθέσιμη.</string>
+    <string name="warn_long_press">Μια μακρά δράση τύπου που έχει τεθεί στο Essentials έχει προτεραιότητα.</string>
+    <string name="warn_tone">Essentials θέτει το συμπαγές χρώμα κειμένου μπαρ.</string>
+    <string name="warn_brief_card_tap_replaces_page">Σε υποστηριζόμενες εκδόσεις του Essentials, η κάρτα εκτελεί τη δράση της πάπιας αντί να ανοίγει τη σελίδα.</string>
+    <string name="warn_brief_card_tap_unsupported">Αυτή η έκδοση του Essentials δεν υποστηρίζει προσαρμοσμένες ενέργειες πάτημα σε κάρτες επισκόπησης.</string>
+    <string name="warn_emoji">Αφαιρέστε την εικόνα για να δείτε το emoji.</string>
+    <string name="review_test">Ελέγξτε πριν προσθέσετε</string>
+    <string name="review_json">Δεν μπορούσε να διαβάσει τη διαμόρφωση. Ελέγξτε τη μορφή JSON.</string>
+    <string name="warn_priority">Να καθαρίσει την παράκαμψη προτεραιότητας για να χρησιμοποιηθεί η τακτική προτεραιότητα.</string>
+    <string name="builder_shape_empty_preview">Τίτλος καρτών</string>
+    <string name="brief_shape_unsupported">Η έκδοσή σας για το Essentials εμφανίζει μόνο φαρδιές κάρτες και χρησιμοποιεί τη δική της διάταξη.</string>
+    <string name="review_audio_unavailable">Για να δοκιμάσετε αυτό το συνημμένο, συνδεθείτε με μια έκδοση του Essentials που υποστηρίζει τα συνημμένα ήχου.</string>
+    <string name="export_preview_tasker_values">Tasker γεμίζει μεταβλητές όταν εκτελείται η εργασία. Ορίστε τις δικές σας μεταβλητές πριν από την πρόσθετη δράση.</string>
+    <string name="brief_shape_pair_hint">Για να αναμίξετε τετράγωνες και φαρδιές κάρτες, δώστε σε κάθε κάρτα διαφορετική ταυτότητα και επιλέξτε το σχήμα του εδώ. Ένα σετ σχήμα για αυτό το πρόσθετο στο Essentials παρακάμπτει τις ατομικές επιλογές.</string>
+    <string name="review_sample_value">Παράδειγμα</string>
+    <string name="review_sample_warning">Αυτή η προεπισκόπηση χρησιμοποιεί δεδομένα δείγματος. Για να δείτε τις πραγματικές αξίες, εκτελέστε το έργο στο Tasker.</string>
+    <string name="review_send_literal">Στείλτε τέλος πάντων</string>
+    <string name="review_save_literal">Σώστε ούτως ή άλλως</string>
+    <string name="review_send_literal_warning">Η δοκιμή χρησιμοποιεί τα μεταβλητά ονόματα ως γραπτά, όχι τις τιμές του δείγματος.</string>
+    <string name="review_literal_unavailable">Tasker χρειάζεται να συμπληρώσει πεδία εκτός από το κείμενο πριν από την εκτέλεση αυτής της δοκιμής. Εκτελέστε το έργο στο Tasker.</string>
+    <string name="review_command_not_run">Tasker γεμίζει μεταβλητές όταν εκτελείται η εργασία. Αυτή η εντολή δεν θα τρέξει στην προεπισκόπηση.</string>
+    <string name="review_sent_short">Στάλθηκε στο Essentials</string>
+    <string name="review_saved_offline">Σώθηκε στην εφαρμογή. Δεν στάλθηκε.</string>
+    <string name="review_audio_skipped">Essentials δεν θα μπορούσε να χρησιμοποιήσει αυτό το συνημμένο</string>
+    <string name="review_extensions_short">Οι συνταξιούχοι επιλογές παραλείπονται κατά την εξαγωγή για Essentials.</string>
+    <string name="review_follow_up_short">Προεπισκόπηση ή άνοιγμα: %1$s</string>
+    <string name="profile_offer_title">Αποθηκεύστε και ένα Tasker προφίλ;</string>
+    <string name="profile_offer_description">Το πρότυπο είναι έτοιμο. Το προφίλ περιλαμβάνει μια εργασία και λέει Tasker πότε πρέπει να το τρέξει.</string>
+    <string name="profile_offer_save">Αποθηκεύστε το αρχείο προφίλ</string>
+    <string name="profile_offer_skip">Όχι τώρα</string>
+    <string name="profile_intro">Επιλέξτε ένα προφίλ, αποθηκεύστε το αρχείο και, στη συνέχεια, εισάγετε το στο Tasker.</string>
+    <string name="profile_battery">Στάδιο ζωντανής μπαταρίας</string>
+    <string name="profile_battery_desc">Ενημερώνει τη συμπαγή μπάρα όταν αλλάζει το επίπεδο της μπαταρίας.</string>
+    <string name="profile_charging_desc">Εμφανίζεται όταν συνδέεστε. Εξαφανίζεται όταν αποσυνδέεσαι.</string>
+    <string name="profile_help">Πώς μπορώ να εισάγω ένα προφίλ;</string>
+    <string name="profile_import_step">Κρατήστε την καρτέλα Προφίλ στο Tasker και επιλέξτε Εισαγωγή. Μην εισάγετε από το μπαρ του έργου.</string>
+    <string name="profile_setup_step">Εάν αποθηκεύσατε χωρίς διακριτικό, ανοίξτε κάθε νησιωτική δράση στο Tasker. Επιλέξτε Εξαγωγή → Εξοικονομήστε στο Tasker, στη συνέχεια, ενεργοποιήστε το προφίλ.</string>
+    <string name="profile_open_tasker">Ανοιχτό Tasker</string>
+    <string name="profile_private_warning">Το ιδιωτικό αρχείο περιέχει το διακριτικό πρόσβασης. Μην το μοιράζεστε. Διαγράψτε το μετά την εισαγωγή του προφίλ.</string>
+    <string name="profile_save_private">Μόνο για μένα</string>
+    <string name="profile_save_shareable">Αποθήκευση χωρίς διακριτικό</string>
+    <string name="profile_private_saved">Ιδιωτικό αρχείο αποθηκευμένο. Στο Tasker, κρατήστε τα προφίλ και επιλέξτε Εισαγωγή. Διαγράψτε το αρχείο μετά την εισαγωγή.</string>
+    <string name="profile_private_local_only">Επιλέξτε ένα φάκελο σε αυτήν τη συσκευή για ένα αρχείο με το διακριτικό σας.</string>
+    <string name="profile_saved">Το αρχείο αποθηκεύτηκε. Στο Tasker, κρατήστε τα προφίλ και επιλέξτε Εισαγωγή.</string>
+    <string name="profile_save_failed">Δεν μπορούσα να αποθηκεύσω το αρχείο προφίλ.</string>
+    <string name="image_size_title">Εικόνα πολύ μεγάλη</string>
+    <string name="image_size_confirm">Αυτή η εικόνα είναι πολύ μεγάλη για Tasker. Αποθηκεύστε τα υπόλοιπα χωρίς αυτό, ή πηγαίνετε πίσω και χρησιμοποιήστε μια μικρότερη εικόνα.</string>
+    <string name="image_size_save_without">Αποθήκευση χωρίς εικόνα</string>
+    <string name="image_size_omitted">Η εικόνα παρέλειψε επειδή ήταν πολύ μεγάλη.</string>
+    <string name="tasker_size_title">Διαμόρφωση πολύ μεγάλη</string>
+    <string name="tasker_size_reduce">Υπάρχουν πάρα πολλά δεδομένα για να σταλεί στην Tasker. Χρησιμοποιήστε μικρότερες ή λιγότερες εικόνες και δοκιμάστε ξανά.</string>
+    <string name="line_preview_label">Προεπισκόπηση γραμμής</string>
+    <string name="pill_text_colors_from_essentials">Essentials ελέγχει το συμπαγές χρώμα κειμένου μπαρ.</string>
+    <string name="pill_icon_chip_hint">Για εικονίδια που χρησιμοποιούν την έμφαση του νησιού, η λειτουργία τσιπ βάζει την έμφαση στο φόντο και τραβάει το εικονίδιο μαύρο. Απενεργοποιήστε το “Εμφάνιση ως τσιπ” για αυτό το πρόσθετο για να χρησιμοποιήσετε την έμφαση στο εικονίδιο.</string>
+    <string name="tone_follows_essentials">Αυτό ακολουθεί το σημερινό χρώμα του νησιού. Μπορεί να αλλάξει με τη μουσική.</string>
+    <string name="export_save_does_not_run">Η αποταμίευση εδώ διαμορφώνει τη δράση. Εκτελέστε το καθήκον στο Tasker για να στείλετε το στοιχείο.</string>
+    <string name="export_copy_does_not_send">Η αντιγραφή δεν στέλνει τίποτα. Για να το δοκιμάσετε τώρα, επιλέξτε Δοκιμή.</string>
+    <string name="builder_line_tap_note">Η εφαρμογή της γραμμής ανοίγει τη διευρυμένη προβολή εάν είναι ενεργοποιημένη. Δεν εκτελεί τη δράση του συμπαγούς μπαρ.</string>
+    <string name="builder_document_failed">Δεν μπορούσε να χρησιμοποιήσει αυτό JSON ή να καταθέσετε. Άνοιγμα εισαγωγής JSON για να προσπαθήσετε ξανά.</string>
+    <string name="builder_document_saved">JSON αρχείο αποθηκευμένο.</string>
+    <string name="builder_library_failed">Δεν μπορεί να ενημερώσει τη βιβλιοθήκη. Ανοίξτε το για να προσπαθήσετε ξανά.</string>
+    <string name="builder_feedback_topic_line">Η γραμμή του κειμένου</string>
+    <string name="builder_feedback_topic_colors">Χρώματα εικονοκόρου</string>
+    <string name="builder_feedback_topic_gestures">Χειρονομίες</string>
+    <string name="builder_feedback_topic_id">Ταυτότητα του στοιχείου</string>
+    <string name="builder_feedback_topic_tasker">Tasker μεταβλητές</string>
+    <string name="builder_feedback_topic_export">Εξαγωγή</string>
+    <string name="builder_feedback_topic_brief">Κάρτα επισκόπησης</string>
+    <string name="builder_feedback_topic_image">Εικόνες</string>
+    <string name="builder_inline_full_preview_hint">Επεκτείνετε την προεπισκόπηση για να δείτε την πλήρη θέα.</string>
+    <string name="builder_appearance_preview_note">Δοκίμασε τα χειριστήρια εδώ. Η προεπισκόπηση δεν στέλνει τίποτα στο Tasker ή Essentials.</string>
+    <string name="builder_feedback_open">Δείτε τα σχόλια</string>
+    <string name="main_navigation_tip">Νέες χειρονομίες · Το Swipe άφησε οπουδήποτε στην οθόνη για να ανοίξει τον συντάκτη και να κινηθεί μέσα από τα βήματα. Σύρετε το δικαίωμα να γυρίσουμε πίσω.</string>
+    <string name="appearance_reduce_motion">Μειώστε την κίνηση</string>
+    <string name="appearance_reduce_motion_description">Εμφάνιση σελίδων και πάνελ χωρίς μεταβάσεις. Η ανατροφοδότηση παραμένει ορατή.</string>
+    <string name="preview_interaction_note">Πατήστε ή κρατήστε τη συμπαγή γραμμή ή γραμμή για να δείτε τη δράση του. Τίποτα δεν στέλνεται.</string>
+    <string name="preview_interaction_tap">Δοκιμάστε μια βρύση</string>
+    <string name="preview_interaction_hold">Δοκιμάστε έναν μακρύ Τύπο</string>
+    <string name="preview_interaction_tapped">Πάτημα</string>
+    <string name="preview_interaction_held">Πατήστε και κρατήστε</string>
+    <string name="preview_interaction_host_default">Essentials αποφασίζει</string>
+    <string name="preview_interaction_variable">Tasker θέτει τη δράση όταν τρέχει</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Κάψουλα</string>
+    <string name="preview_interaction_short_note">Πατήστε ή κρατήστε. Τίποτα δεν στέλνεται.</string>
+    <string name="preview_controls_note">Δοκίμασε τα χειριστήρια εδώ. Τίποτα δεν στέλνεται.</string>
+    <string name="preview_option_on">Εναλλαγή</string>
+    <string name="preview_option_off">Κλείστε</string>
+    <string name="preview_brief_tapped">Πατήστε σε μια κάρτα επισκόπησης</string>
+    <string name="preview_panel_tapped">Πάνελ που πατήθηκε</string>
+    <string name="preview_attachment_hide">Απόκρυψη ηχητικού πάνελ</string>
+    <string name="preview_attachment_show">Εμφάνιση πίνακα ήχου</string>
+    <string name="preview_attachment_hidden">Ηχητικό πάνελ κρυμμένο στην προεπισκόπηση</string>
+    <string name="preview_attachment_shown">Ηχητική επιτροπή που εμφανίζεται στην προεπισκόπηση</string>
+    <string name="preview_line_opens_view">Ανοίγει τη διευρυμένη θέα</string>
+    <string name="preview_line_no_view">Δεν υπάρχει διευρυμένη θέα για να ανοίξει</string>
+    <string name="preview_brief_opened">Η σελίδα επισκόπησης που άνοιξε</string>
+    <string name="unknown_tasker_variable">Άγνωστη Tasker μεταβλητή: %1$s</string>
+    <string name="invalid_tasker_query">Επιλέξτε τι πρέπει να ελέγξετε Tasker.</string>
+    <string name="app_language">Γλώσσα εφαρμογής</string>
+    <string name="language_no_results">Χωρίς ταιριαστές γλώσσες</string>
+    <string name="whats_new_language_body">Αναζήτηση με κωδικό ονόματος ή γλώσσας. Ο συντάκτης και οι συντάκτες Tasker χρησιμοποιούν την επιλογή σας.</string>
+    <string name="whats_new_translation_body">Κρατήστε μια σειρά για να το μεταφράσετε ή να αναθεωρήσετε τις ετικέτες που λείπουν στις Ρυθμίσεις. Μπορείτε να εξαγάγετε τις αλλαγές σας ως XML. Το βήμα εξαγωγής επικεντρώνεται τώρα στη διαμόρφωσή σας.</string>
+    <string name="whats_new_hosts">Εφαρμογές αυτοματισμού</string>
+    <string name="whats_new_hosts_body">Χρησιμοποιήστε το ίδιο plug-in στο Tasker MacroDroid ή Automate. Επιλέξτε μια δράση, ένα συμβάν ή μια κατάσταση στο νησί.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">Έκδοση %1$s</string>
+    <string name="whats_new_preview">Συμπαγής φραγμό και γραμμή με μια ματιά</string>
+    <string name="whats_new_preview_body">Η καρφωμένη προεπισκόπηση δείχνει την ευρύτερη συμπαγή μπάρες και τη γραμμή μαζί όταν ταιριάζουν και τα δύο. Πατήστε ή σαρώστε προς τα κάτω για να επεκταθεί. Εναλλαγή στην Κάψουλα για να δείτε την έγχρωμη εμφάνιση.</string>
+    <string name="whats_new_test">Προεπισκόπηση ή δοκιμή στο Νησί</string>
+    <string name="whats_new_test_body">Δοκιμάστε κάρτες επισκόπησης, διακόπτες, κουμπιά και σελίδες στην προεπισκόπηση χωρίς να στείλετε τίποτα. Επιλέξτε Δοκιμή για μια πραγματική δοκιμή στο Essentials.</string>
+    <string name="whats_new_feedback">Ανατροφοδότηση σε ένα μέρος</string>
+    <string name="whats_new_feedback_body">Η ανατροφοδότησή δείχνει προειδοποιήσεις, λόγους που ένα στοιχείο μπορεί να είναι κρυμμένο και το τελευταίο αποτέλεσμα δοκιμής.</string>
+    <string name="whats_new_navigation">Σαφέστερες επιλογές και πλοήγηση</string>
+    <string name="whats_new_navigation_body">Κάντε σάρωση για να αλλάξετε βήματα ή οθόνες. Για να μειώσετε τα κινούμενα σχέδια, ανοικτοί Ρυθμίσεις → Εμφάνιση → Μειώστε την κίνηση.</string>
+    <string name="whats_new_images">Περισσότεροι τρόποι για να προσθέσετε εικόνες</string>
+    <string name="whats_new_images_body">Επιλέξτε μια εικόνα από τα αρχεία σας, έναν σύνδεσμο εικόνας ή μια μεταβλητή Tasker. Οι συνδεδεμένες εικόνες δεν αποθηκεύονται στις Λήψεις.</string>
+    <string name="whats_new_fixes">Ένας σταθερότερος οικοδόμος</string>
+    <string name="whats_new_fixes_body">Το κύλισμα δεν κλείνει πλέον την προεπισκόπηση κατά λάθος. Μια δοκιμή δεν δείχνει πλέον την προεπιλεγμένη συμπαγή μπάρα δύο φορές.</string>
+    <string name="whats_new_done">Τέλος</string>
+    <string name="whats_new_original">Πρωτότυπο Essentials</string>
+    <string name="whats_new_original_body">Το πρόσθετο χρησιμοποιεί τα χαρακτηριστικά που υποστηρίζονται από το πρωτότυπο Essentials.</string>
+    <string name="whats_new_options">Σαφέστερες υποστηριζόμενες επιλογές</string>
+    <string name="whats_new_options_body">Οι νέες διαμορφώσεις παραλείπουν συνταξιούχους χρονοδιακόπτες, ενέργειες σάρωσης και παραλλαγές εφαρμογών. Οι συμπαγείς ράβδοι, οι κάρτες επισκόπησης, τα συνημμένα και οι διακόπτες είναι ακόμα διαθέσιμες.</string>
+    <string name="whats_new_profiles">Υφιστάμενα προφίλ</string>
+    <string name="whats_new_profiles_body">Τα υπαρχόμενα προφίλ εξακολουθούν να είναι ανοιχτά. Η αποστολή και εξαγωγή διατηρεί τις υποστηριζόμενες ρυθμίσεις και η παρέλειψε τις αποσυρμένες επιλογές.</string>
+    <string name="whats_new_compact">Δεν υπάρχουν κενά στο συμπαγές μπαρ</string>
+    <string name="whats_new_compact_body">Το κείμενο παίρνει τη θέση ενός εικονιδίου που λείπει. Μια άδεια συμπαγής μπάρα δεν προσθέτει πλέον μια κουκκίδες στο Νησί.</string>
+    <string name="whats_new_fields">Ξεκάθαρες μορφές</string>
+    <string name="whats_new_fields_body">Τα μηνύματα δείχνουν τα πεδία για να διορθώσετε. Τα ονόματα δράσης ταιριάζουν στον συντάκτη και Tasker.</string>
+    <string name="whats_new_expiry">Αποθηκευμένες κάρτες και Tasker μεταβλητές</string>
+    <string name="whats_new_expiry_body">Η Λήξη ελέγχεται και πάλι μετά από μια επανεκκίνηση. Οι νέες ενέργειες σταματούν εάν μια μεταβλητή στόχου είναι κενή. Μπορείτε ακόμα να καθαρίσετε το κείμενο εμφάνισης με μια κενή αξία.</string>
+</resources>

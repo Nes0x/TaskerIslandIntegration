@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - Megjelenítés</string>
+    <string name="profile_remove">%1$s - Eltávolítás</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">Elem mentése</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">Alkalmazásfrissítések</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">A sziget Tasker, MacroDroid vagy Automate tartalmát mutatja.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Másolás Send Intent</string>
+    <string name="update_notification_title">Verzió %1$s elérhető</string>
+    <string name="update_notification_text">Nézze meg, mi változott, és kapja meg a frissítést GitHub.</string>
+    <string name="essentials_original">Eredeti Essentials</string>
+    <string name="essentials_unknown_publisher">Felismeretlen Essentials aláírás. Ellenőrizze, hogy az alkalmazás honnan származik, mielőtt hozzáférést biztosít.</string>
+    <string name="essentials_not_found">Telepítse a Essentials elemet a szigeten.</string>
+    <string name="essentials_extended_supported">A Essentials vezérli a megjelenítési időt és az ujjmozdulatokat.</string>
+    <string name="essentials_extended_unsupported">Az Essentials már nem támogatja ezt a lehetőséget. Válassz másikat.</string>
+    <string name="host_connected">Csatlakoztatva az Essentials alkalmazáshoz.</string>
+    <string name="host_disconnected">Megszakadt a kapcsolat az Essentials alkalmazással.</string>
+    <string name="host_access_revoked">Hozzáférés visszavonva: %1$s</string>
+    <string name="updates_heading">Telepített verzió %1$s</string>
+    <string name="updates_description">Ellenőrizze a GitHub új stabil verziót körülbelül naponta egyszer.</string>
+    <string name="updates_notification_switch">Ellenőrizze naponta, és értesítsen</string>
+    <string name="updates_allow_notifications">Értesítések engedélyezése</string>
+    <string name="updates_enable_again">Kapcsolja be újra a ellenőrzéseket a frissítési figyelmeztetések megjelenítéséhez.</string>
+    <string name="updates_check_failed">Nem sikerült ellenőrizni a frissítéseket. Próbálja meg később.</string>
+    <string name="updates_current">Ön naprakész.</string>
+    <string name="updates_checking">Ellenőrzöm…</string>
+    <string name="updates_check">Frissítések keresése</string>
+    <string name="updates_settings_unavailable">Nem sikerült megnyitni az értesítési beállításokat.</string>
+    <string name="updates_no_browser">Nem sikerült megnyitni a kiadási oldalt.</string>
+    <string name="updates_download">Változat %1$s megtekintése a GitHub</string>
+    <string name="plugin_event_support">A kiválasztott sziget esemény elindítja a feladatot. A rendelkezésre álló események a Essentials-től függenek.</string>
+    <string name="plugin_event_dismiss_description">Essentials már nem küldi el ezt az eseményt.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_settings">Beállítások</string>
+    <string name="main_essentials_connected">Csatlakoztatva az Essentials alkalmazáshoz</string>
+    <string name="main_connect_essentials">Csatlakozás az Essentials alkalmazáshoz</string>
+    <string name="main_saved_items_empty">Küldjön egy elemet a szerkesztőtől, vagy Tasker, hogy itt láthassa.</string>
+    <string name="main_remove">Eltávolítás</string>
+    <string name="main_remove_all_items">Távolítson el minden elemet</string>
+    <string name="main_appearance">Megjelenés</string>
+    <string name="main_appearance_summary">Téma és színek</string>
+    <string name="main_host">Kapcsolat az Essentials alkalmazással</string>
+    <string name="main_host_summary">Kapcsolat állapota és engedélyei</string>
+    <string name="main_api">Hozzáférés és integráció</string>
+    <string name="main_api_summary">Ki tudja megnyitni az alkalmazást és parancsokat küldeni</string>
+    <string name="main_diagnostics">Diagnosztika</string>
+    <string name="main_diagnostics_summary">Küldjön tesztet vagy tekintse át a közelmúlt eseményeit</string>
+    <string name="main_updates">Frissítések</string>
+    <string name="main_updates_summary">Verzió és értesítések</string>
+    <string name="main_about">Erről az alkalmazásról</string>
+    <string name="main_about_summary">Licencek és forrás</string>
+    <string name="main_back_to_settings">Vissza a beállításokhoz</string>
+    <string name="palette_custom_contrast">Az alkalmazás úgy állítja be a kiválasztott színt, hogy a szöveg olvasható maradjon.</string>
+    <string name="appearance_palette">Színséma</string>
+    <string name="main_app_theme">Alkalmazás téma</string>
+    <string name="main_api_token">API token</string>
+    <string name="main_api_token_description">A bővítmény hozzáadja a tokent az Ön számára. A Send Intent-ben illessze be maga. Ha módosítja a jogkivonatot, mentse újra a műveleteket.</string>
+    <string name="main_generate_token">Új token generálása</string>
+    <string name="main_allow_unauthenticated">Parancsok engedélyezése jogkivonat nélkül</string>
+    <string name="main_unauthenticated_warning">Bármelyik alkalmazás képes lesz parancsokat küldeni és olvasni az eseményadatokat. Más alkalmazások hamis TAPPED eseményeket is küldhetnek, még ezzel az opcióval is.</string>
+    <string name="main_allow_open_app">Hagyja, hogy a sziget nyissa meg ezt az alkalmazást</string>
+    <string name="main_open_app_note">Ha ez ki van kapcsolva, a gesztus az alkalmazás megnyitása nélkül küld egy eseményt Tasker-nek.</string>
+    <string name="main_manual_json_test">Teszt JSON</string>
+    <string name="main_paste_configuration">Beillesztés JSON</string>
+    <string name="main_configuration_error">Konfigurációs hiba: %1$s</string>
+    <string name="main_event_log">Legutóbbi események</string>
+    <string name="main_no_events">Még nincs esemény.</string>
+    <string name="main_gpl_notice">Nincs garancia. A programot újraoszthatja és módosíthatja a GPLv3 alatt.</string>
+    <string name="main_no_active_connection">Nem kapcsolódik Essentials.</string>
+    <string name="main_connected_schema">Csatlakoztatva Essentials · SDK %1$s</string>
+    <string name="main_host_supports_attachments">Audio mellékletek állnak rendelkezésre.</string>
+    <string name="main_host_no_attachments">Az audiomellékletek nem érhetők el az Essentials verziójában.</string>
+    <string name="main_revoke_access">Visszavonni a hozzáférést</string>
+    <string name="main_revoke_title">Megszakítod a kapcsolatot az Essentials alkalmazással?</string>
+    <string name="main_revoke_body">Ez eltávolítja a kiegészítő elemeit a szigetről. Ha vissza szeretné hozni őket, engedélyezze a bővítményt a Essentials-ben, és engedélyezze újra a hozzáférést.</string>
+    <string name="warn_track_title_limit">Essentials ellenőrzi a cím első 120 karakterét.</string>
+    <string name="warn_cell_text_limit">Minden kompakt sávmező akár 32 karaktert is elfér.</string>
+    <string name="warn_switch_title_limit">A váltónevek akár 48 karaktert is megjeleníthetnek.</string>
+    <string name="preview_approximate">Hozzávetőleges előnézet</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d mentett elem</item>
+        <item quantity="other">%1$d mentett elem</item>
+    </plurals>
+    <string name="invalid_tasker_token">Nyissa meg újra ezt a műveletet az automatizálási alkalmazásban, és mentse újra.</string>
+    <string name="invalid_configuration">Ellenőrizze a művelet beállításait, és mentse újra.</string>
+    <string name="send_invalid_json">Parancs elutasítva. Ellenőrizze az JSON formátumot.</string>
+    <string name="send_rejected">Parancs elutasítva: %1$s</string>
+    <string name="query_fork">Nyugdíjas lekérdezés</string>
+    <string name="plugin_forkstate">Nyugdíjas állam</string>
+    <string name="variable_kind_description">Sziget elem típusa: item, brief, attach or option</string>
+    <string name="variable_key_description">Elemazonosító</string>
+    <string name="variable_gesture_description">Akció vagy gesztus, amely kiváltotta az eseményt</string>
+    <string name="variable_id_description">Gomb vagy kapcsoló azonosító</string>
+    <string name="variable_value_description">Gombérték, beküldött szöveg, oldalszám vagy váltás állapota</string>
+    <string name="variable_data_description">Extra adatok az elemből</string>
+    <string name="variable_installed_description">Függetlenül attól, hogy Essentials telepítve van-e</string>
+    <string name="variable_connected_description">Az alkalmazás csatlakoztatva van-e Essentials</string>
+    <string name="variable_version_description">A Essentials verziója</string>
+    <string name="variable_fork_description">Ez a visszavont lekérdezés mindig visszaadja a false értéket.</string>
+    <string name="variable_active_description">Függetlenül attól, hogy az elem mentésre kerül-e, és nem járt-e le</string>
+    <string name="variable_items_description">A nem lejárt mentett elemek azonosítói</string>
+    <string name="inline_provider_card_preview_sdk">Egyéni kártya előnézet</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Gesztusok és események megtekintése</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">Amikor a kapcsolót eltávolítják</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Másolás Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Lemásolva. Illessze be az Extra mezőbe Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON másolt.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Exportálja és tesztelje a visszavont időzítőt, és húzza le a visszahívásokat. A többi beállítás a tervezetben marad.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">Előnézet (hozzávetőleges)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">Módosítja a típust?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">A nem mentett változások elvesznek.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">Változás</string>
+    <string name="inline_cancel_369629f8" formatted="false">Mégse</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">Érvénytelen JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">Tisztítsa meg a formát?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Elveszíti a megadott értékeket.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">Tiszta</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Nyugdíjas opciók</string>
+    <string name="inline_view_preview_29c42fe5">Amikor bővül</string>
+    <string name="inline_warnings_1_s_ccf2942d">Figyelmeztetések (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker biztosítja ezeket az értékeket</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Ez a művelet azonnal bezárja az oldalt, amint megnyílik.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">Nincs hatás</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">Felülvizsgálati intézkedési sorrend</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Adjon hozzá 1-23 érvényes elemet.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Hagyja üresen az azonosítót a „default” használatára.</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Azonosító nélkül az új elem az „default” azonosítóval helyettesíti az egyiket.</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Adja meg a folyamatot 0-tól 100-ig.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Adjon meg egy időtartamot 0 és 86400 másodperc között.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Engedélyezze a kibővített nézetet az időzítő beállításához.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">Állítsa be a magasságot %1$s és %2$s dp között.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">Állítsa be az oldal magasságát 80 és 640 között dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">Használjon egy vagy két különböző azonosítójú cellát. Ellenkező esetben a kompakt sáv a standard elrendezést használja.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">Az oldal bezárul, mielőtt használhatja a gombokat. Válassza az Oldal megjelenítése lehetőséget a nyitva tartásához.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">Engedélyezze a kibővített nézetet a panel megnyitásához.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">Csak a megadott beállítások változnak.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: érvénytelen színű „%2$s”.</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Adjon hozzá 1-8 oldalt tartalommal.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Csökkentse a kép méretét. Az üzenet korlátja körülbelül 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">A pöccsintés bezárja a nézetet, de az elemet elmentve tartja.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Az alkalmazás megnyitása ki van kapcsolva a Beállításokban. A gesztus ehelyett értesíti Tasker.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">Fájl túl nagy</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">A másolt adatok nem tartalmazzák a tokent. A beillesztett módosítások alkalmazásához válassza az Importálás lehetőséget.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">Paszta</string>
+    <string name="inline_copy_9aafa61c" formatted="false">Másolás</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">Fájl megnyitása</string>
+    <string name="inline_save_file_14bfef85" formatted="false">Fájl mentése</string>
+    <string name="inline_import_580ed47d" formatted="false">Importálás</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">A projektek a token nélkül kerülnek mentésre ezen az eszközön. Egy projekt megmentése nem küld semmit a szigetre.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">Projekt neve</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">Takarítson meg, mint az új</string>
+    <string name="inline_update_42940a34" formatted="false">Frissítés</string>
+    <string name="inline_search_a52581e4" formatted="false">Keresés</string>
+    <string name="inline_all_b05db1a9" formatted="false">Minden</string>
+    <string name="inline_rename_3b70a9be" formatted="false">Átnevezés</string>
+    <string name="inline_duplicate_ae837577" formatted="false">Duplikált</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">A törlés megerősítése</string>
+    <string name="inline_delete_df25eeee" formatted="false">Törlés</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">Mentett sziget elemek</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">Egyéni művelet:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">Figyelmen Kívül Hagyva</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">Műveleti lehetőségek elrejtése</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Minden cselekedet és rend</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Adjon meg 1-23 elemet a bejegyzésekben.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">Egy csoport csak elemeket ment. Küldjön parancsokat, például panel megnyitását külön.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">Ismeretlen cselekvés: %1$s</string>
+    <string name="manage_token">Jogkivonat megjelenítése vagy módosítása</string>
+    <string name="token_value">Token</string>
+    <string name="save_token">Token mentése</string>
+    <string name="change_token">Megváltoztatni a tokent?</string>
+    <string name="token_warning">A mentett Tasker műveletek és profilok leállnak, amíg újra nem menti őket. Frissítse a tokent a Send Intent-ben is.</string>
+    <string name="licenses">Engedélyek</string>
+    <string name="signature_detail">A tanúsítvány ujjlenyomatának aláírása\n%1$s</string>
+    <string name="portable_explanation">Ezek a visszavont opciók nem érhetők el új Essentials konfigurációban.</string>
+    <string name="no_matches">Nincsenek megfelelő elemek</string>
+    <string name="unsupported_target">Válasszon másik típust. Ez a parancs nem használható %1$s.</string>
+    <string name="variable_delivery_description">Parancsállapot kód</string>
+    <string name="variable_feedback_description">Parancs eredménye és kihagyott módosítások</string>
+    <string name="delivery_sent">Elküldése a Essentials oldalra. Nézd meg a szigetet az eredményért.</string>
+    <string name="delivery_offline">Nem küldték. Először csatlakozzon az Essentials-hez.</string>
+    <string name="delivery_pending">Várom, hogy elküldjük.</string>
+    <string name="delivery_cancelled">Nem küldték. A kapcsolat vagy az elem megváltozott. Próbáld újra!</string>
+    <string name="delivery_failed">Nem sikerült megerősíteni a szállítást. Ellenőrizze a kapcsolatot Essentials.</string>
+    <string name="delivery_blocked">Engedélyezheti az alkalmazás megnyitását az integrációs beállításokban.</string>
+    <string name="delivery_wrong_type">Ez a parancs csak kompakt sávokkal működik.</string>
+    <string name="delivery_brief_inactive">Nyissa meg ezt az áttekintő kártyát, és próbálja újra.</string>
+    <string name="delivery_missing">Kompakt bár nem található. Ellenőrizze az azonosítót, vagy először mentse el a kompakt sávot.</string>
+    <string name="delivery_no_line">A vonal megjelenítéséhez engedélyezze az „Engedélyezés vonal” lehetőséget az Opciókban.</string>
+    <string name="delivery_no_view">Engedélyezze a kibővített nézetet, és adjon hozzá tartalmat a kompakt sávhoz.</string>
+    <string name="delivery_saved">Elmentve az alkalmazásban.</string>
+    <string name="delivery_no_match">Nincs megfelelő elem az eltávolítandó.</string>
+    <string name="delivery_removed">Eltávolítva az alkalmazásból · %1$d.</string>
+    <string name="delivery_resync">A lista frissül, amikor újra csatlakozik.</string>
+    <string name="delivery_follow_up">Következő kérés</string>
+    <string name="delivery_no_audio">Audio panel kiugrott. Ellenőrizze, hogy az Essentials támogatja-e a hangmellékleteket.</string>
+    <string name="delivery_no_extensions">A visszavont időzítő vagy lehúzási műveleteket kihagyták. A többi beállítást megtartották.</string>
+    <string name="connection_approval">A Essentials-ben nyissa meg a Sziget → Sziget alkalmazásokat, kapcsolja be a Tasker Island Integration és engedélyezze a hozzáférést.</string>
+    <string name="connection_verify">Nem sikerült ellenőrizni a hozzáférést. Ellenőrizze, honnan származik Essentials. Ha megbízik benne, engedélyezze újra a hozzáférést a Sziget alkalmazások alatt.</string>
+    <string name="connection_disconnected">Hozzáférés biztosított. Az újracsatlakozáshoz ellenőrizze, hogy a sziget és ez a kiegészítő be van-e kapcsolva Essentials.</string>
+    <string name="essentials_github">Essentials a GitHub</string>
+    <string name="settings_brief">Áttekintés beállításai</string>
+    <string name="settings_attach">Mellékletbeállítások</string>
+    <string name="settings_island">Sziget beállítások</string>
+    <string name="settings_failed">Nem sikerült megnyitni a beállításokat. Nyissa meg a Essentials és válassza a Sziget lehetőséget.</string>
+    <string name="help_brief">A Essentials-ben nyissa meg a sziget → Áttekintés → Szakaszokat, és ellenőrizze, hogy a bővítmény engedélyezve van-e.</string>
+    <string name="help_option">Nyissa meg a bővítményt az Island-alkalmazásokban a kapcsoló megkereséséhez.</string>
+    <string name="help_attach">Bontsa ki a lejátszót, és engedélyezze a hangmellékleteket a sziget beállításaiban.</string>
+    <string name="help_track">Játssza le a kiválasztott számot, és bontsa ki a lejátszót.</string>
+    <string name="help_pill">A Sziget-alkalmazásokban győződjön meg arról, hogy ez a bővítmény látható.</string>
+    <string name="help_missing">Nem látja az elemet?</string>
+    <string name="help_hidden">Kapcsolja be a „Kompakt sáv megjelenítése” funkciót a szerkesztőben, és küldje el újra.</string>
+    <string name="help_page">Engedélyezze a kártyaoldalt az Opciókban a gombok használatához.</string>
+    <string name="help_unsupported">A hangmellékletek nem érhetők el. Ellenőrizze a Essentials frissítést.</string>
+    <string name="help_view">Ha a panel üres, ellenőrizze, hogy az Essentials engedélyezi-e az egyéni nézeteket ehhez a bővítményhez.</string>
+    <string name="impact_batch">Megmenti a csoportot. Az azonos típusú és azonosítójú elemek frissülnek.</string>
+    <string name="impact_new">Hozzáadsz egy elemet.</string>
+    <string name="impact_merge">Csak a kitöltött mezők változnak meg.</string>
+    <string name="impact_replace">A mentett elemet ezzel az azonosítóval helyettesíti.</string>
+    <string name="impact_lost">A hely kialakításához az alkalmazás eltávolítja</string>
+    <string name="impact_expand">A küldés után az alkalmazás bővítést kér.</string>
+    <string name="impact_peek">A küldés után az alkalmazás kérni fogja a sort.</string>
+    <string name="impact_expiry">Az elem eltűnik %1$s s után.</string>
+    <string name="impact_remove">Az alkalmazásból eltávolítandó elemek és Essentials: %1$d. A projektek és a Tasker profilok megmaradnak.</string>
+    <string name="impact_resend">Elküldi az aktuális listát Essentials-nek.</string>
+    <string name="impact_open">Kérje meg Essentials a megnyitást Tasker Island Integration.</string>
+    <string name="impact_line">Meg akarja mutatni a vonalat. Várjon 10 másodpercet a kérések között.</string>
+    <string name="impact_view">Kéri a nézet kiterjesztését. Várjon 30 másodpercet a kérések között.</string>
+    <string name="review_check">Ellenőrizze a konfigurációt</string>
+    <string name="review_invalid">Nem küldték. Ellenőrizze a típus-, azonosító- és mezőértékeket.</string>
+    <string name="review_details">Részletek</string>
+    <string name="review_offline_remove">Az elemek eltávolításra kerülnek az alkalmazásból. Essentials megkapja a frissített listát, amikor újra csatlakozik.</string>
+    <string name="review_offline">A mentett elemek elérik Essentials, amikor újra csatlakozik. Az egyszeri parancsok, mint például az Expand, nem futnak újra.</string>
+    <string name="help_no_effect">Semmi sem történt?</string>
+    <string name="help_open">Ellenőrizze az alkalmazásokat a Szigetről a Essentials menüpontban.</string>
+    <string name="help_expand">Várjon 30 másodpercet, és ellenőrizze az egyéni nézethez való hozzáférést Essentials.</string>
+    <string name="help_peek">Engedélyezze ennek a bővítménynek, hogy megjelenjen egy vonal, és bekapcsolja a „Line peek” funkciót a Essentials-ben. Zárjon be minden nyitott sziget panelt, és várjon 10 másodpercet az újrapróbálkozás előtt.</string>
+    <string name="review_save">Mentés az alkalmazásban</string>
+    <string name="review_send">Parancs küldése</string>
+    <string name="warn_panel_only">A kompakt rúd és a vonal ki van kapcsolva. Használjon parancsot a kibővített nézet megnyitásához, ha elérhető.</string>
+    <string name="warn_hidden">Kapcsolja be a „Kompakt sáv megjelenítése” funkciót, hogy a fényképezőgépen belül lássa.</string>
+    <string name="after_send_choose_one">A küldés után megjelenítheti a vonalat, vagy megnyithatja a kibővített nézetet, nem mindkettőt.</string>
+    <string name="warn_swipe">Ez az esemény már nem elérhető.</string>
+    <string name="warn_long_press">A Essentials pontban meghatározott hosszú sajtóakció elsőbbséget élvez.</string>
+    <string name="warn_tone">Essentials beállítja a kompakt sáv szövegének színét.</string>
+    <string name="warn_brief_card_tap_replaces_page">Az Essentials támogatott verzióiban a kártya az oldal megnyitása helyett a koppintási műveletet futtatja.</string>
+    <string name="warn_brief_card_tap_unsupported">Az Essentials ezen verziója nem támogatja az egyéni koppintási műveleteket az áttekintő kártyákon.</string>
+    <string name="warn_emoji">Távolítsa el a képet az emoji megjelenítéséhez.</string>
+    <string name="review_test">Ellenőrizze a hozzáadás előtt</string>
+    <string name="review_json">Nem sikerült elolvasni a konfigurációt. Ellenőrizze az JSON formátumot.</string>
+    <string name="warn_priority">Törölje a prioritás felülbírálását a szokásos prioritás használatához.</string>
+    <string name="builder_shape_empty_preview">Kártya címe</string>
+    <string name="brief_shape_unsupported">Az Essentials verziója csak széles lapokat jelenít meg, és saját elrendezést használ.</string>
+    <string name="review_audio_unavailable">A melléklet kipróbálásához csatlakozzon az Essentials olyan verziójához, amely támogatja az audio mellékleteket.</string>
+    <string name="export_preview_tasker_values">Tasker kitölti a változókat, amikor a feladat fut. Állítsa be saját változóit a kiegészítő művelet előtt.</string>
+    <string name="brief_shape_pair_hint">A négyzet és a széles kártyák keveréséhez minden kártyának más-más azonosítót kell adni, és itt kiválaszthatja az alakját. A bővítményhez Essentials beállított alakzat felülírja az egyéni választásokat.</string>
+    <string name="review_sample_value">Példa</string>
+    <string name="review_sample_warning">Ez az előnézet mintaadatokat használ. A valós értékek megtekintéséhez futtassa a feladatot Tasker-ben.</string>
+    <string name="review_send_literal">Küldj úgyis</string>
+    <string name="review_save_literal">Akkor is spórolj</string>
+    <string name="review_send_literal_warning">A teszt a változóneveket írás szerint használja, nem pedig a mintaértékeket.</string>
+    <string name="review_literal_unavailable">Tasker ki kell töltenie a szövegtől eltérő mezőket, mielőtt ez a teszt futhat. Futtassa a feladatot Tasker.</string>
+    <string name="review_command_not_run">Tasker kitölti a változókat, amikor a feladat fut. Ez a parancs nem fog futni az előnézetben.</string>
+    <string name="review_sent_short">Elküldés erre: Essentials</string>
+    <string name="review_saved_offline">Elmentve az alkalmazásban. Nem küldték.</string>
+    <string name="review_audio_skipped">Essentials nem tudta használni ezt a mellékletet</string>
+    <string name="review_extensions_short">A Essentials kivitelkor a visszavont opciók elhagyásra kerülnek.</string>
+    <string name="review_follow_up_short">Előnézet vagy nyitás: %1$s</string>
+    <string name="profile_offer_title">Ments el egy Tasker profilt is?</string>
+    <string name="profile_offer_description">A sablon készen áll. A profil tartalmaz egy feladatot, és megmondja Tasker, hogy mikor kell futtatni.</string>
+    <string name="profile_offer_save">Profilfájl mentése</string>
+    <string name="profile_offer_skip">Ne most</string>
+    <string name="profile_intro">Válasszon ki egy profilt, mentse a fájlt, majd importálja az Tasker fájlba.</string>
+    <string name="profile_battery">Élő akkumulátor töltöttségi szint</string>
+    <string name="profile_battery_desc">Frissíti a kompakt sávot, amikor az akkumulátor töltöttségi szintje megváltozik.</string>
+    <string name="profile_charging_desc">Megjelenik, amikor csatlakoztatja. Eltűnik, amikor kihúzod a konnektort.</string>
+    <string name="profile_help">Hogyan importálhatok profilt?</string>
+    <string name="profile_import_step">Tartsa lenyomva a Profilok lapot a Tasker helyen, és válassza az Importálás lehetőséget. Ne importáljon a projektsávból.</string>
+    <string name="profile_setup_step">Ha token nélkül mentett, nyissa meg az egyes Island Actioneket Tasker. Válassza az Exportálás → Mentés a Tasker pontban lehetőséget, majd a profil engedélyezését.</string>
+    <string name="profile_open_tasker">Nyitott Tasker</string>
+    <string name="profile_private_warning">A privát fájl tartalmazza a hozzáférési jogkivonatot. Ne ossza meg. Törölje a profil importálása után.</string>
+    <string name="profile_save_private">Csak nekem</string>
+    <string name="profile_save_shareable">Mentés token nélkül</string>
+    <string name="profile_private_saved">Privát fájl mentve. A Tasker mezőben tartsa lenyomva a Profilok elemet, és válassza az Importálás lehetőséget. Törölje a fájlt az importálás után.</string>
+    <string name="profile_private_local_only">Válasszon egy mappát ezen az eszközön egy fájlhoz a tokennel.</string>
+    <string name="profile_saved">Fájl mentve. A Tasker mezőben tartsa lenyomva a Profilok elemet, és válassza az Importálás lehetőséget.</string>
+    <string name="profile_save_failed">Nem sikerült menteni a profilfájlt.</string>
+    <string name="image_size_title">A kép túl nagy</string>
+    <string name="image_size_confirm">Ez a kép túl nagy Tasker-hez. Mentsd el a többit nélküle, vagy menj vissza, és használj kisebb képet.</string>
+    <string name="image_size_save_without">Mentés kép nélkül</string>
+    <string name="image_size_omitted">A kép kimaradt, mert túl nagy volt.</string>
+    <string name="tasker_size_title">Konfiguráció túl nagy</string>
+    <string name="tasker_size_reduce">Túl sok adat van, hogy elküldje Tasker. Használjon kisebb vagy kevesebb képet, és próbálja újra.</string>
+    <string name="line_preview_label">Sor előnézet</string>
+    <string name="pill_text_colors_from_essentials">Essentials szabályozza a kompakt sáv szövegének színét.</string>
+    <string name="pill_icon_chip_hint">A sziget akcentusát használó ikonok esetében a chip mód a háttérbe helyezi az akcentust, és fekete színűre rajzolja az ikont. Kapcsolja ki a „Show as a chip” funkciót, hogy ez a kiegészítő az ikon ékezetét használja.</string>
+    <string name="tone_follows_essentials">Ez a sziget jelenlegi színét követi. A zenével együtt változhat.</string>
+    <string name="export_save_does_not_run">A mentés itt konfigurálja a műveletet. Futtassa a feladatot a Tasker-ben az elem elküldéséhez.</string>
+    <string name="export_copy_does_not_send">A másolás nem küld semmit. Ha most szeretné kipróbálni, válassza a Teszt lehetőséget.</string>
+    <string name="builder_line_tap_note">A vonal megérintésével megnyitja a kibővített nézetet, ha engedélyezve van. Nem futtatja a kompakt sáv csapolási műveletét.</string>
+    <string name="builder_document_failed">Nem sikerült használni ezt az JSON vagy fájlt. Nyissa meg az Importálás JSON alkalmazást, hogy újra megpróbálja.</string>
+    <string name="builder_document_saved">JSON fájl mentve.</string>
+    <string name="builder_library_failed">Nem sikerült frissíteni a könyvtárat. Nyissa ki, hogy újra megpróbálja.</string>
+    <string name="builder_feedback_topic_line">Szövegsor</string>
+    <string name="builder_feedback_topic_colors">Ikon színek</string>
+    <string name="builder_feedback_topic_gestures">Gesztusok</string>
+    <string name="builder_feedback_topic_id">Elemazonosító</string>
+    <string name="builder_feedback_topic_tasker">Tasker változók</string>
+    <string name="builder_feedback_topic_export">Exportálás</string>
+    <string name="builder_feedback_topic_brief">Áttekintő kártya</string>
+    <string name="builder_feedback_topic_image">Képek</string>
+    <string name="builder_inline_full_preview_hint">Bontsa ki az előnézetet a teljes nézet megtekintéséhez.</string>
+    <string name="builder_appearance_preview_note">Próbáld ki a vezérlőket itt. Az előnézet nem küld semmit Tasker vagy Essentials.</string>
+    <string name="builder_feedback_open">Visszajelzés megtekintése</string>
+    <string name="main_navigation_tip">Új gesztusok · Húzza a képernyő bármely pontját a szerkesztő megnyitásához és a lépések között. Pöccints jobbra, hogy visszamenj!</string>
+    <string name="appearance_reduce_motion">Mozgáscsökkentés</string>
+    <string name="appearance_reduce_motion_description">Oldalak és panelek megjelenítése átmenetek nélkül. A visszajelzések láthatóak maradnak.</string>
+    <string name="preview_interaction_note">A művelet megtekintéséhez koppintson vagy tartsa lenyomva a kompakt sávot vagy a vonalat. Semmit sem küldenek.</string>
+    <string name="preview_interaction_tap">Próbálj ki egy csapot</string>
+    <string name="preview_interaction_hold">Próbáljon ki egy hosszú sajtót</string>
+    <string name="preview_interaction_tapped">Koppintás</string>
+    <string name="preview_interaction_held">Nyomja meg és tartsa lenyomva</string>
+    <string name="preview_interaction_host_default">Essentials dönt</string>
+    <string name="preview_interaction_variable">Tasker beállítja a műveletet, amikor fut</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Kapszula</string>
+    <string name="preview_interaction_short_note">Koppintson vagy tartsa lenyomva. Semmit sem küldenek.</string>
+    <string name="preview_controls_note">Próbáld ki a vezérlőket itt. Semmit sem küldenek.</string>
+    <string name="preview_option_on">Kapcsoljon be</string>
+    <string name="preview_option_off">Kapcsolja ki</string>
+    <string name="preview_brief_tapped">Érintse meg az áttekintő kártyát</string>
+    <string name="preview_panel_tapped">Panel koppintva</string>
+    <string name="preview_attachment_hide">Audio panel elrejtése</string>
+    <string name="preview_attachment_show">Hangpanel megjelenítése</string>
+    <string name="preview_attachment_hidden">Audió panel elrejtve az előnézetben</string>
+    <string name="preview_attachment_shown">Audió panel az előnézetben</string>
+    <string name="preview_line_opens_view">Megnyitja a kibővített nézetet</string>
+    <string name="preview_line_no_view">Nincs kibővített nézet a megnyitáshoz</string>
+    <string name="preview_brief_opened">Megnyitott áttekintő oldal</string>
+    <string name="unknown_tasker_variable">Ismeretlen Tasker változó: %1$s</string>
+    <string name="invalid_tasker_query">Válassza ki, hogy mit kell ellenőrizni Tasker.</string>
+    <string name="app_language">Alkalmazás nyelve</string>
+    <string name="language_no_results">Nincs megfelelő nyelv</string>
+    <string name="whats_new_language_body">Keresés név vagy nyelvkód alapján. A szerkesztő és az Tasker szerkesztők az Ön kiválasztását használják.</string>
+    <string name="whats_new_translation_body">Tartson lenyomva egy sort a lefordításához, vagy tekintse át a hiányzó címkéket a Beállításokban. A módosításokat exportálhatja XML néven. Az exportálási lépés most a konfigurációra összpontosít.</string>
+    <string name="whats_new_hosts">Automatizálási alkalmazások</string>
+    <string name="whats_new_hosts_body">Ugyanazt a beépülő modult használja a Tasker, MacroDroid vagy Automate fájlban. Válasszon egy szigeti műveletet, eseményt vagy feltételt.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">Verzió %1$s</string>
+    <string name="whats_new_preview">Kompakt rúd és vonal áttekintése</string>
+    <string name="whats_new_preview_body">A rögzített előnézet a szélesebb kompakt sávot és a termékcsaládot mutatja együtt, amikor mindkettő illeszkedik. Koppintson vagy húzzon lefelé a kibontáshoz. Kapcsolja be a Kapszulát a színes megjelenés megtekintéséhez.</string>
+    <string name="whats_new_test">Előnézet vagy teszt a szigeten</string>
+    <string name="whats_new_test_body">Próbálja ki az előnézetben szereplő áttekintő kártyákat, kapcsolókat, gombokat és oldalakat anélkül, hogy bármit is küldene. Válassza a Test-et egy valódi teszthez Essentials-ben.</string>
+    <string name="whats_new_feedback">Visszajelzés egy helyen</string>
+    <string name="whats_new_feedback_body">A visszajelzés figyelmeztetéseket, egy elem elrejtésének és a legújabb teszteredménynek a megjelölését mutatja.</string>
+    <string name="whats_new_navigation">Egyértelműbb lehetőségek és navigáció</string>
+    <string name="whats_new_navigation_body">Swipe a lépések vagy képernyők módosításához. Az animációk csökkentéséhez nyissa meg a Beállítások → Megjelenés → Mozgáscsökkentés lehetőséget.</string>
+    <string name="whats_new_images">További módszerek a képek hozzáadására</string>
+    <string name="whats_new_images_body">Válasszon ki egy képet a fájlok közül, egy képhivatkozást vagy egy Tasker változót. A hivatkozott képek nem kerülnek a Letöltésekbe.</string>
+    <string name="whats_new_fixes">Egy stabilabb építő</string>
+    <string name="whats_new_fixes_body">A görgetés többé nem zárja be véletlenül az előnézetet. A teszt már nem mutatja kétszer az alapértelmezett kompakt sávot.</string>
+    <string name="whats_new_original">Eredeti Essentials</string>
+    <string name="whats_new_original_body">A kiegészítő az eredeti Essentials által támogatott funkciókat használja.</string>
+    <string name="whats_new_options">Egyértelműbb támogatott lehetőségek</string>
+    <string name="whats_new_options_body">Az új konfigurációk kihagyják a visszavont időzítőket, a csúsztatási műveleteket és az alkalmazásváltozatokat. A kompakt rudak, áttekintő kártyák, tartozékok és kapcsolók továbbra is rendelkezésre állnak.</string>
+    <string name="whats_new_profiles">Meglévő profilok</string>
+    <string name="whats_new_profiles_body">A meglévő profilok még nyitva vannak. A küldés és exportálás megtartja a támogatott beállításokat, és kihagyja a visszavont beállításokat.</string>
+    <string name="whats_new_compact">Nincs hézag a kompakt bárban</string>
+    <string name="whats_new_compact_body">A szöveg egy hiányzó ikon helyét veszi át. Egy üres kompakt bár már nem ad hozzá pontot a szigethez.</string>
+    <string name="whats_new_fields">Tisztább formák</string>
+    <string name="whats_new_fields_body">Az üzenetek a javítandó mezőkre mutatnak. A műveletnevek egyeznek a szerkesztőben és Tasker.</string>
+    <string name="whats_new_expiry">Mentett kártyák és Tasker változók</string>
+    <string name="whats_new_expiry_body">A lejárat újraellenőrzésre kerül az újraindítás után. Új műveletek leállnak, ha egy célváltozó üres. Törölheti a megjelenített szöveget üres értékkel.</string>
+</resources>

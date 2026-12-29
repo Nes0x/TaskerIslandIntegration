@@ -4,7 +4,6 @@
   <string name="builder_feedback_topic_gestures">Gestur</string>
   <string name="main_diagnostics">Diagnosis</string>
   <string name="main_remove">Hapus</string>
-  <string name="main_tab_settings">Pengaturan</string>
   <string name="main_updates">Pembaruan</string>
   <string name="whats_new_done">Selesai</string>
 </resources>

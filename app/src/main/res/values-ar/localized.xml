@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - إظهار</string>
+    <string name="profile_remove">%1$s - إزالة</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">حفظ العنصر</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">تحديثات التطبيق</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">عرض المحتوى من Tasker أو MacroDroid أو Automate على الجزيرة.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">نسخة لـ Send Intent</string>
+    <string name="update_notification_title">الإصدار %1$s متاح</string>
+    <string name="update_notification_text">انظر ما تغير واحصل على التحديث على GitHub.</string>
+    <string name="essentials_original">أصلي Essentials</string>
+    <string name="essentials_unknown_publisher">توقيع غير معروف Essentials. تحقق من مصدر التطبيق قبل منح الوصول.</string>
+    <string name="essentials_not_found">قم بتثبيت Essentials لإظهار العناصر الموجودة على الجزيرة.</string>
+    <string name="essentials_extended_supported">Essentials يتحكم في وقت العرض وإيماءات التمرير.</string>
+    <string name="essentials_extended_unsupported">لم يعد Essentials يدعم هذا الخيار. اختر خيارًا آخر.</string>
+    <string name="host_connected">متصل بـ Essentials.</string>
+    <string name="host_disconnected">انقطع الاتصال بـ Essentials.</string>
+    <string name="host_access_revoked">تم إلغاء الوصول: %1$s</string>
+    <string name="updates_heading">النسخة المثبتة %1$s</string>
+    <string name="updates_description">تحقق من GitHub للحصول على إصدار مستقر جديد مرة واحدة يوميًا تقريبًا.</string>
+    <string name="updates_notification_switch">تحقق يوميا وأبلغني</string>
+    <string name="updates_allow_notifications">السماح بالإخطارات</string>
+    <string name="updates_enable_again">أعد تشغيل عمليات التحقق للحصول على تنبيهات التحديث.</string>
+    <string name="updates_check_failed">لا يمكن التحقق من وجود تحديثات. حاول مرة أخرى لاحقًا.</string>
+    <string name="updates_current">أنت على اطلاع.</string>
+    <string name="updates_checking">جارٍ التحقق…</string>
+    <string name="updates_check">البحث عن تحديثات</string>
+    <string name="updates_settings_unavailable">لا يمكن فتح إعدادات الإخطار.</string>
+    <string name="updates_no_browser">لا يمكن فتح صفحة الإصدار.</string>
+    <string name="updates_download">عرض الإصدار %1$s على GitHub</string>
+    <string name="plugin_event_support">يبدأ حدث الجزيرة المحدد مهمتك. الأحداث المتاحة تعتمد على Essentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials لم يعد يرسل هذا الحدث.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_settings">الإعدادات</string>
+    <string name="main_essentials_connected">متصل بـ Essentials</string>
+    <string name="main_connect_essentials">الاتصال بـ Essentials</string>
+    <string name="main_saved_items_empty">أرسل عنصرًا من المحرر أو Tasker لرؤيته هنا.</string>
+    <string name="main_remove_all_items">إزالة كل العناصر</string>
+    <string name="main_appearance_summary">الموضوع والألوان</string>
+    <string name="main_host">الاتصال بـ Essentials</string>
+    <string name="main_host_summary">حالة الاتصال والأذونات</string>
+    <string name="main_api">الوصول والتكامل</string>
+    <string name="main_api_summary">من يمكنه فتح التطبيق وإرسال الأوامر</string>
+    <string name="main_diagnostics_summary">إرسال اختبار أو مراجعة الأحداث الأخيرة</string>
+    <string name="main_updates_summary">الإصدار والإخطارات</string>
+    <string name="main_about">حول التطبيق</string>
+    <string name="main_about_summary">التراخيص والمصدر</string>
+    <string name="main_back_to_settings">العودة إلى الإعدادات</string>
+    <string name="palette_custom_contrast">يقوم التطبيق بضبط اللون المختار لإبقاء النص قابلاً للقراءة.</string>
+    <string name="appearance_palette">نظام الألوان</string>
+    <string name="main_app_theme">مظهر التطبيق</string>
+    <string name="main_api_token">API رمز</string>
+    <string name="main_api_token_description">يضيف البرنامج المساعد الرمز المميز لك. في Send Intent، الصقه بنفسك. إذا قمت بتغيير الرمز المميز، فاحفظ إجراءاتك مرة أخرى.</string>
+    <string name="main_generate_token">إنشاء رمز مميز جديد</string>
+    <string name="main_allow_unauthenticated">السماح بالأوامر بدون رمز مميز</string>
+    <string name="main_unauthenticated_warning">سيتمكن أي تطبيق من إرسال الأوامر وقراءة بيانات الأحداث. يمكن للتطبيقات الأخرى إرسال أحداث TAPPED مزيفة حتى مع إيقاف تشغيل هذا الخيار.</string>
+    <string name="main_allow_open_app">دع الجزيرة تفتح هذا التطبيق</string>
+    <string name="main_open_app_note">عند إيقاف تشغيل هذا الخيار، ترسل الإيماءة حدثًا إلى Tasker دون فتح التطبيق.</string>
+    <string name="main_manual_json_test">اختبار مع JSON</string>
+    <string name="main_paste_configuration">لصق JSON</string>
+    <string name="main_configuration_error">خطأ في التكوين: %1$s</string>
+    <string name="main_event_log">الأحداث الأخيرة</string>
+    <string name="main_no_events">لا توجد أحداث حتى الآن.</string>
+    <string name="main_gpl_notice">لا يوجد ضمان. يجوز لك إعادة توزيع هذا البرنامج وتعديله ضمن GPLv3.</string>
+    <string name="main_no_active_connection">غير متصل Essentials.</string>
+    <string name="main_connected_schema">متصل بـ Essentials · SDK %1$s</string>
+    <string name="main_host_supports_attachments">المرفقات الصوتية المتاحة.</string>
+    <string name="main_host_no_attachments">المرفقات الصوتية غير متوفرة في هذا الإصدار من Essentials.</string>
+    <string name="main_revoke_access">إبطال الوصول</string>
+    <string name="main_revoke_title">هل تريد قطع الاتصال بـ Essentials؟</string>
+    <string name="main_revoke_body">يؤدي هذا إلى إزالة عناصر الوظيفة الإضافية من الجزيرة. لإعادتها، قم بتمكين الوظيفة الإضافية في Essentials واسمح بالوصول مرة أخرى.</string>
+    <string name="warn_track_title_limit">Essentials يتحقق من أول 120 حرفًا من العنوان.</string>
+    <string name="warn_cell_text_limit">كل حقل شريط مدمج يناسب ما يصل إلى 32 حرفا.</string>
+    <string name="warn_switch_title_limit">يمكن أن تظهر أسماء المحولات حتى 48 حرفًا.</string>
+    <string name="preview_approximate">المعاينة التقريبية</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="zero">%1$d عنصر محفوظ</item>
+        <item quantity="one">%1$d عنصر محفوظ</item>
+        <item quantity="two">%1$d عنصر محفوظ</item>
+        <item quantity="few">%1$d عناصر محفوظة</item>
+        <item quantity="many">%1$d عنصر محفوظ</item>
+        <item quantity="other">%1$d عنصر محفوظ</item>
+    </plurals>
+    <string name="invalid_tasker_token">أعد فتح هذا الإجراء في تطبيق التشغيل الآلي الخاص بك واحفظه مرة أخرى.</string>
+    <string name="invalid_configuration">تحقق من إعدادات الإجراء واحفظها مرة أخرى.</string>
+    <string name="send_invalid_json">تم رفض الأمر. تحقق من التنسيق JSON.</string>
+    <string name="send_rejected">تم رفض الأمر: %1$s</string>
+    <string name="query_fork">استعلام متقاعد</string>
+    <string name="plugin_forkstate">دولة المتقاعدين</string>
+    <string name="variable_kind_description">نوع عنصر الجزيرة: item, brief, attach or option</string>
+    <string name="variable_key_description">معرف العنصر</string>
+    <string name="variable_gesture_description">الإجراء أو الإيماءة التي أدت إلى الحدث</string>
+    <string name="variable_id_description">معرف الزر أو التبديل</string>
+    <string name="variable_value_description">قيمة الزر أو النص المقدم أو رقم الصفحة أو حالة التبديل</string>
+    <string name="variable_data_description">بيانات اضافية من العنصر</string>
+    <string name="variable_installed_description">ما إذا كان Essentials مثبتًا</string>
+    <string name="variable_connected_description">ما إذا كان التطبيق متصلاً بـ Essentials</string>
+    <string name="variable_version_description">نسخة Essentials</string>
+    <string name="variable_fork_description">يُرجع هذا الاستعلام المتقاعد دائمًا false.</string>
+    <string name="variable_active_description">ما إذا كان العنصر محفوظًا ولم تنتهي صلاحيته</string>
+    <string name="variable_items_description">معرفات العناصر المحفوظة التي لم تنته صلاحيتها</string>
+    <string name="inline_provider_card_preview_sdk">معاينة البطاقة المخصصة</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">عرض الإيماءات والأحداث</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">عندما تتم إزالة التبديل</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">نسخة لـ Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">منقول. الصقها في الحقل الإضافي في Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON منقول.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">تصدير واختبار حذف الموقّت المتقاعد وعمليات الاسترجاعات السريعة. تبقى الإعدادات الأخرى في المسودة.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">معاينة (تقريبية)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">تغيير النوع؟</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">سيتم فقدان التغييرات غير المحفوظة.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">التغيير</string>
+    <string name="inline_cancel_369629f8" formatted="false">إلغاء</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">غير صالح JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">مسح النموذج؟</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">ستفقد القيم التي أدخلتها.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">واضح</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">خيارات المتقاعدين</string>
+    <string name="inline_view_preview_29c42fe5">عندما توسعت</string>
+    <string name="inline_warnings_1_s_ccf2942d">التحذيرات (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker يوفر هذه القيم</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">يؤدي هذا الإجراء إلى إغلاق الصفحة بمجرد فتحها.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">لا تأثير</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">مراجعة أمر الإجراء</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">أضف 1 إلى 23 عنصرًا صالحًا.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">اترك المعرف فارغًا لاستخدام \"default\".</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">بدون معرف، يستبدل العنصر الجديد العنصر بالمعرف \"default\".</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">أدخل التقدم من 0 إلى 100.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">أدخل مدة من 0 إلى 86400 ثانية.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">تمكين العرض الموسع لتعيين مؤقت.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">اضبط الارتفاع بين %1$s و %2$s dp.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">اضبط ارتفاع الصفحة بين 80 و640 dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">استخدم خلية واحدة أو اثنتين مع معرفات مختلفة. وإلا فإن الشريط المدمج يستخدم تخطيطه القياسي.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">يتم إغلاق الصفحة قبل أن تتمكن من استخدام الأزرار. اختر إظهار الصفحة لإبقائها مفتوحة.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">قم بتمكين العرض الموسع لفتح اللوحة.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">سيتم تغيير الإعدادات التي أدخلتها فقط.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: لون غير صالح \"%2$s\".</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">أضف من 1 إلى 8 صفحات بالمحتوى.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · تصغير حجم الصورة. الحد الأقصى للرسائل هو حوالي 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">يؤدي الضرب إلى إغلاق العرض ولكنه يبقي العنصر محفوظًا.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">تم إيقاف فتح التطبيق في الإعدادات. سيتم إخطار الإيماءة Tasker بدلاً من ذلك.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">الملف كبير جدًا</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">البيانات المنسوخة لا تتضمن الرمز المميز الخاص بك. اختر استيراد لتطبيق التغييرات التي تم لصقها.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">لصق</string>
+    <string name="inline_copy_9aafa61c" formatted="false">نسخ</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">افتح الملف</string>
+    <string name="inline_save_file_14bfef85" formatted="false">احفظ الملف</string>
+    <string name="inline_import_580ed47d" formatted="false">استيراد</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">يتم حفظ المشاريع على هذا الجهاز بدون الرمز المميز. إنقاذ المشروع لا يرسل شيئًا إلى الجزيرة.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">اسم المشروع</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">حفظ كجديد</string>
+    <string name="inline_update_42940a34" formatted="false">تحديث</string>
+    <string name="inline_search_a52581e4" formatted="false">بحث</string>
+    <string name="inline_all_b05db1a9" formatted="false">الكل</string>
+    <string name="inline_rename_3b70a9be" formatted="false">إعادة تسمية</string>
+    <string name="inline_duplicate_ae837577" formatted="false">مكررة</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">تأكيد الحذف</string>
+    <string name="inline_delete_df25eeee" formatted="false">حذف</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">عناصر الجزيرة المحفوظة</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">الإجراء المخصص:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">تجاهل</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">إخفاء خيارات الإجراء</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">جميع الإجراءات والنظام</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">توفير 1 إلى 23 عنصرًا في الإدخالات.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">تقوم المجموعة بحفظ العناصر فقط. إرسال الأوامر، مثل فتح لوحة، بشكل منفصل.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">عمل غير معروف: %1$s</string>
+    <string name="manage_token">إظهار أو تغيير الرمز المميز</string>
+    <string name="token_value">رمز مميز</string>
+    <string name="save_token">حفظ الرمز المميز</string>
+    <string name="change_token">تغيير الرمز؟</string>
+    <string name="token_warning">ستتوقف الإجراءات وملفات التعريف المحفوظة Tasker عن العمل حتى تقوم بحفظها مرة أخرى. قم بتحديث الرمز المميز في Send Intent أيضًا.</string>
+    <string name="licenses">التراخيص</string>
+    <string name="signature_detail">توقيع الشهادة بالبصمة\n%1$s</string>
+    <string name="portable_explanation">لا تتوفر هذه الخيارات المتوقفة في التكوينات الجديدة Essentials.</string>
+    <string name="no_matches">لا توجد عناصر مطابقة</string>
+    <string name="unsupported_target">اختر نوع آخر. لا يمكن استخدام هذا الأمر مع %1$s.</string>
+    <string name="variable_delivery_description">رمز حالة الأمر</string>
+    <string name="variable_feedback_description">نتيجة الأمر والتغييرات التي تم تخطيها</string>
+    <string name="delivery_sent">مرسل إلى Essentials. تحقق من الجزيرة للحصول على النتيجة.</string>
+    <string name="delivery_offline">لم يتم إرسالها. اتصل بـ Essentials أولاً.</string>
+    <string name="delivery_pending">في انتظار الإرسال.</string>
+    <string name="delivery_cancelled">لم يتم إرسالها. تم تغيير الاتصال أو العنصر. حاول ثانية.</string>
+    <string name="delivery_failed">لا يمكن تأكيد التسليم. تحقق من الاتصال بـ Essentials.</string>
+    <string name="delivery_blocked">السماح بفتح التطبيق في إعدادات التكامل.</string>
+    <string name="delivery_wrong_type">هذا الأمر يعمل فقط مع الحانات المدمجة.</string>
+    <string name="delivery_brief_inactive">افتح بطاقة النظرة العامة هذه وحاول مرة أخرى.</string>
+    <string name="delivery_missing">شريط مدمج لم يتم العثور عليه تحقق من الهوية أو احفظ الشريط المضغوط أولاً.</string>
+    <string name="delivery_no_line">لإظهار الخط، تمكين \"السماح الخط\" في الخيارات.</string>
+    <string name="delivery_no_view">تمكين العرض الموسع وإضافة المحتوى إلى الشريط المضغوط.</string>
+    <string name="delivery_saved">المحفوظة في التطبيق.</string>
+    <string name="delivery_no_match">لا يوجد عنصر مطابق لإزالته.</string>
+    <string name="delivery_removed">تمت الإزالة من التطبيق · %1$d.</string>
+    <string name="delivery_resync">سيتم تحديث القائمة عند إعادة الاتصال.</string>
+    <string name="delivery_follow_up">الطلب التالي</string>
+    <string name="delivery_no_audio">تم تخطي لوحة الصوت. تحقق مما إذا كان Essentials يدعم المرفقات الصوتية.</string>
+    <string name="delivery_no_extensions">تم تخطي إجراءات المؤقت أو التمرير السريع. تم الاحتفاظ بالإعدادات الأخرى.</string>
+    <string name="connection_approval">في Essentials، افتح تطبيقات Island → Island، وقم بتشغيل Tasker Island Integration واسمح بالوصول.</string>
+    <string name="connection_verify">لا يمكن التحقق من الوصول. تحقق من أين جاء Essentials . إذا كنت تثق به، فاسمح بالوصول مرة أخرى ضمن تطبيقات Island.</string>
+    <string name="connection_disconnected">تم منح الوصول. لإعادة الاتصال، تأكد من تشغيل الجزيرة وهذه الوظيفة الإضافية في Essentials.</string>
+    <string name="essentials_github">Essentials على GitHub</string>
+    <string name="settings_brief">إعدادات نظرة عامة</string>
+    <string name="settings_attach">إعدادات المرفقات</string>
+    <string name="settings_island">إعدادات الجزيرة</string>
+    <string name="settings_failed">لا يمكن فتح الإعدادات. افتح Essentials وحدد الجزيرة.</string>
+    <string name="help_brief">في Essentials ، افتح الجزيرة → نظرة عامة → الأقسام وتحقق من تمكين الوظيفة الإضافية.</string>
+    <string name="help_option">افتح الوظيفة الإضافية في تطبيقات Island للعثور على المفتاح.</string>
+    <string name="help_attach">قم بتوسيع المشغل والسماح بالمرفقات الصوتية في إعدادات الجزيرة.</string>
+    <string name="help_track">قم بتشغيل المسار المحدد وقم بتوسيع المشغل.</string>
+    <string name="help_pill">في تطبيقات Island، تأكد من أن هذه الوظيفة الإضافية مرئية.</string>
+    <string name="help_missing">لا يمكن رؤية العنصر؟</string>
+    <string name="help_hidden">قم بتشغيل \"إظهار شريط مدمج\" في المحرر وإرساله مرة أخرى.</string>
+    <string name="help_page">قم بتمكين صفحة البطاقة في خيارات لاستخدام الأزرار.</string>
+    <string name="help_unsupported">المرفقات الصوتية غير متوفرة. تحقق من وجود تحديث Essentials.</string>
+    <string name="help_view">إذا كانت اللوحة فارغة، فتحقق مما إذا كان Essentials يسمح بطرق عرض مخصصة لهذه الوظيفة الإضافية.</string>
+    <string name="impact_batch">يحفظ المجموعة. سيتم تحديث العناصر التي لها نفس النوع والمعرف.</string>
+    <string name="impact_new">سوف تقوم بإضافة عنصر.</string>
+    <string name="impact_merge">سيتم تغيير الحقول التي تملأها فقط.</string>
+    <string name="impact_replace">ستستبدل العنصر المحفوظ بهذا المعرف.</string>
+    <string name="impact_lost">لإفساح المجال، سيتم إزالة التطبيق</string>
+    <string name="impact_expand">بعد الإرسال، سيطلب التطبيق التوسيع.</string>
+    <string name="impact_peek">بعد الإرسال، سيطلب التطبيق الخط.</string>
+    <string name="impact_expiry">سيختفي العنصر بعد %1$s ثانية.</string>
+    <string name="impact_remove">العناصر المطلوب إزالتها من التطبيق وEssentials: %1$d. سيتم الاحتفاظ بالمشاريع والملفات الشخصية Tasker.</string>
+    <string name="impact_resend">يرسل القائمة الحالية إلى Essentials.</string>
+    <string name="impact_open">اطلب Essentials أن يفتح Tasker Island Integration.</string>
+    <string name="impact_line">يطلب إظهار الخط. انتظر 10 ثواني بين الطلبات.</string>
+    <string name="impact_view">يطلب توسيع العرض. انتظر 30 ثانية بين الطلبات.</string>
+    <string name="review_check">تحقق من التكوين</string>
+    <string name="review_invalid">لم يتم إرسالها. تحقق من النوع والمعرف وقيم الحقل.</string>
+    <string name="review_details">التفاصيل</string>
+    <string name="review_offline_remove">ستتم إزالة العناصر من التطبيق. Essentials يحصل على القائمة المحدثة عند إعادة الاتصال.</string>
+    <string name="review_offline">ستصل العناصر المحفوظة إلى Essentials عند إعادة الاتصال. لن يتم تشغيل الأوامر لمرة واحدة مثل Expand مرة أخرى.</string>
+    <string name="help_no_effect">لم يحدث شيء؟</string>
+    <string name="help_open">تحقق من الإذن بفتح التطبيقات من Island في Essentials.</string>
+    <string name="help_expand">انتظر 30 ثانية وتحقق من الوصول إلى العرض المخصص في Essentials.</string>
+    <string name="help_peek">اسمح لهذه الوظيفة الإضافية بإظهار خط وتشغيل \"نظرة خاطفة على الخط\" في Essentials. أغلق أي لوحة جزيرة مفتوحة وانتظر 10 ثوانٍ قبل إعادة المحاولة.</string>
+    <string name="review_save">حفظ في التطبيق</string>
+    <string name="review_send">إرسال الأمر</string>
+    <string name="warn_panel_only">يتم إيقاف تشغيل الشريط المدمج والخط. استخدم الأمر لفتح العرض الموسع إذا كان متاحًا.</string>
+    <string name="warn_hidden">قم بتشغيل \"إظهار شريط مدمج\" لرؤيته بواسطة الكاميرا.</string>
+    <string name="after_send_choose_one">بعد الإرسال، يمكنك إظهار الخط أو فتح العرض الموسع، وليس كليهما.</string>
+    <string name="warn_swipe">هذا الحدث لم يعد متوفرا.</string>
+    <string name="warn_long_press">إجراء الضغط الطويل المحدد في Essentials له الأولوية.</string>
+    <string name="warn_tone">Essentials يحدد لون النص الشريطي المضغوط.</string>
+    <string name="warn_brief_card_tap_replaces_page">في الإصدارات المدعومة من Essentials، تقوم البطاقة بتشغيل إجراء النقر الخاص بها بدلاً من فتح الصفحة.</string>
+    <string name="warn_brief_card_tap_unsupported">لا يدعم هذا الإصدار من Essentials إجراءات النقر المخصصة على بطاقات النظرة العامة.</string>
+    <string name="warn_emoji">قم بإزالة الصورة لإظهار الرموز التعبيرية.</string>
+    <string name="review_test">تحقق قبل الإضافة</string>
+    <string name="review_json">لا يمكن قراءة التكوين. تحقق من التنسيق JSON.</string>
+    <string name="warn_priority">امسح تجاوز الأولوية لاستخدام الأولوية العادية.</string>
+    <string name="builder_shape_empty_preview">عنوان البطاقة</string>
+    <string name="brief_shape_unsupported">يُظهر الإصدار Essentials الخاص بك فقط البطاقات العريضة ويستخدم تخطيطه الخاص.</string>
+    <string name="review_audio_unavailable">لتجربة هذا المرفق، اتصل بإصدار Essentials الذي يدعم المرفقات الصوتية.</string>
+    <string name="export_preview_tasker_values">Tasker يملأ المتغيرات عند تشغيل المهمة. قم بتعيين المتغيرات الخاصة بك قبل إجراء الوظيفة الإضافية.</string>
+    <string name="brief_shape_pair_hint">لخلط البطاقات المربعة والواسعة، أعط كل بطاقة معرفًا مختلفًا واختر شكلها هنا. الشكل الذي تم تعيينه لهذه الوظيفة الإضافية في Essentials يتجاوز الاختيارات الفردية.</string>
+    <string name="review_sample_value">مثال</string>
+    <string name="review_sample_warning">تستخدم هذه المعاينة بيانات نموذجية. لرؤية القيم الحقيقية، قم بتشغيل المهمة في Tasker.</string>
+    <string name="review_send_literal">إرسال على أي حال</string>
+    <string name="review_save_literal">حفظ على أي حال</string>
+    <string name="review_send_literal_warning">يستخدم الاختبار أسماء المتغيرات كما هو مكتوب، وليس قيم العينة.</string>
+    <string name="review_literal_unavailable">Tasker يحتاج إلى ملء حقول أخرى غير النص قبل أن يتم تشغيل هذا الاختبار. قم بتشغيل المهمة في Tasker.</string>
+    <string name="review_command_not_run">Tasker يملأ المتغيرات عند تشغيل المهمة. لن يتم تشغيل هذا الأمر في المعاينة.</string>
+    <string name="review_sent_short">تم الإرسال إلى Essentials</string>
+    <string name="review_saved_offline">المحفوظة في التطبيق. لم يتم إرسالها.</string>
+    <string name="review_audio_skipped">Essentials لم أتمكن من استخدام هذا المرفق</string>
+    <string name="review_extensions_short">يتم حذف الخيارات المتقاعدة عند التصدير لـ Essentials.</string>
+    <string name="review_follow_up_short">المعاينة أو الافتتاح: %1$s</string>
+    <string name="profile_offer_title">هل تريد حفظ ملف تعريف Tasker أيضًا؟</string>
+    <string name="profile_offer_description">القالب جاهز. يتضمن ملف التعريف مهمة ويخبر Tasker متى يتم تشغيلها.</string>
+    <string name="profile_offer_save">حفظ ملف التعريف</string>
+    <string name="profile_offer_skip">ليس الآن</string>
+    <string name="profile_intro">اختر ملفًا شخصيًا، واحفظ الملف، ثم قم باستيراده في Tasker.</string>
+    <string name="profile_battery">مستوى البطارية الحية</string>
+    <string name="profile_battery_desc">يقوم بتحديث الشريط المضغوط عندما يتغير مستوى البطارية.</string>
+    <string name="profile_charging_desc">يظهر عند توصيله. ويختفي عند فصله.</string>
+    <string name="profile_help">كيف يمكنني استيراد ملف تعريف؟</string>
+    <string name="profile_import_step">اضغط باستمرار على علامة التبويب \"ملفات التعريف\" في Tasker واختر \"استيراد\". لا تقم بالاستيراد من شريط المشروع.</string>
+    <string name="profile_setup_step">إذا قمت بالحفظ بدون رمز مميز، فافتح كل إجراء على الجزيرة في Tasker. اختر تصدير → حفظ في Tasker، ثم قم بتمكين ملف التعريف.</string>
+    <string name="profile_open_tasker">فتح Tasker</string>
+    <string name="profile_private_warning">يحتوي الملف الخاص على رمز الوصول الخاص بك. لا تشاركه. احذفه بعد استيراد ملف التعريف.</string>
+    <string name="profile_save_private">فقط بالنسبة لي</string>
+    <string name="profile_save_shareable">حفظ بدون رمز مميز</string>
+    <string name="profile_private_saved">تم حفظ الملف الخاص. في Tasker، اضغط مع الاستمرار على الملفات الشخصية واختر استيراد. احذف الملف بعد الاستيراد.</string>
+    <string name="profile_private_local_only">اختر مجلدًا على هذا الجهاز لملف يحتوي على الرمز المميز الخاص بك.</string>
+    <string name="profile_saved">تم حفظ الملف. في Tasker، اضغط مع الاستمرار على الملفات الشخصية واختر استيراد.</string>
+    <string name="profile_save_failed">لا يمكن حفظ ملف التعريف.</string>
+    <string name="image_size_title">الصورة كبيرة جدًا</string>
+    <string name="image_size_confirm">هذه الصورة كبيرة جدًا بالنسبة إلى Tasker. احفظ الباقي بدونها، أو ارجع واستخدم صورة أصغر.</string>
+    <string name="image_size_save_without">حفظ بدون صورة</string>
+    <string name="image_size_omitted">تم تخطي الصورة لأنها كانت كبيرة جدًا.</string>
+    <string name="tasker_size_title">التكوين كبير جدًا</string>
+    <string name="tasker_size_reduce">هناك الكثير من البيانات لإرسالها إلى Tasker. استخدم صورًا أصغر أو أقل وحاول مرة أخرى.</string>
+    <string name="line_preview_label">معاينة الخط</string>
+    <string name="pill_text_colors_from_essentials">Essentials يتحكم في لون نص الشريط المضغوط.</string>
+    <string name="pill_icon_chip_hint">بالنسبة للأيقونات التي تستخدم تمييز الجزيرة، يضع وضع الشريحة التمييز على الخلفية ويرسم الرمز باللون الأسود. قم بإيقاف تشغيل \"إظهار كشريحة\" لهذه الوظيفة الإضافية لاستخدام التمييز على الأيقونة.</string>
+    <string name="tone_follows_essentials">وهذا يتبع اللون الحالي للجزيرة. يمكن أن يتغير مع الموسيقى.</string>
+    <string name="export_save_does_not_run">يؤدي الحفظ هنا إلى تكوين الإجراء. قم بتشغيل المهمة في Tasker لإرسال العنصر.</string>
+    <string name="export_copy_does_not_send">النسخ لا يرسل أي شيء. لتجربته الآن، اختر اختبار.</string>
+    <string name="builder_line_tap_note">يؤدي النقر على الخط إلى فتح العرض الموسع إذا تم تمكينه. لا يقوم بتشغيل إجراء النقر على الشريط المضغوط.</string>
+    <string name="builder_document_failed">لا يمكن استخدام هذا JSON أو الملف. افتح استيراد JSON للمحاولة مرة أخرى.</string>
+    <string name="builder_document_saved">JSON تم حفظ الملف.</string>
+    <string name="builder_library_failed">لا يمكن تحديث المكتبة. افتحه للمحاولة مرة أخرى.</string>
+    <string name="builder_feedback_topic_line">السطر</string>
+    <string name="builder_feedback_topic_colors">ألوان الأيقونات</string>
+    <string name="builder_feedback_topic_id">معرف العنصر</string>
+    <string name="builder_feedback_topic_tasker">Tasker المتغيرات</string>
+    <string name="builder_feedback_topic_export">تصدير</string>
+    <string name="builder_feedback_topic_brief">بطاقة الملخص</string>
+    <string name="builder_feedback_topic_image">الصور</string>
+    <string name="builder_inline_full_preview_hint">قم بتوسيع المعاينة لرؤية العرض الكامل.</string>
+    <string name="builder_appearance_preview_note">جرب عناصر التحكم هنا. لا ترسل المعاينة شيئًا إلى Tasker أو Essentials.</string>
+    <string name="builder_feedback_open">انظر ردود الفعل</string>
+    <string name="main_navigation_tip">لفتات جديدة · انتقاد اليسار في أي مكان على الشاشة لفتح المحرر والتحرك من خلال الخطوات. مرر لليمين للعودة.</string>
+    <string name="appearance_reduce_motion">تقليل الحركة</string>
+    <string name="appearance_reduce_motion_description">إظهار الصفحات واللوحات بدون انتقالات. ردود الفعل تبقى مرئية.</string>
+    <string name="preview_interaction_note">اضغط أو امسك الشريط أو الخط المضغوط لرؤية عمله. لا شيء يتم إرساله</string>
+    <string name="preview_interaction_tap">جرب النقر</string>
+    <string name="preview_interaction_hold">حاول الضغط لفترة طويلة</string>
+    <string name="preview_interaction_tapped">نقرة</string>
+    <string name="preview_interaction_held">اضغط مع الاستمرار</string>
+    <string name="preview_interaction_host_default">Essentials يقرر</string>
+    <string name="preview_interaction_variable">Tasker يضبط الإجراء عند تشغيله</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">كبسولة</string>
+    <string name="preview_interaction_short_note">انقر أو اضغط مع الاستمرار. لم يتم إرسال أي شيء.</string>
+    <string name="preview_controls_note">جرب عناصر التحكم هنا. لم يتم إرسال أي شيء.</string>
+    <string name="preview_option_on">قم بالتشغيل</string>
+    <string name="preview_option_off">أطفئ</string>
+    <string name="preview_brief_tapped">اضغط على بطاقة نظرة عامة</string>
+    <string name="preview_panel_tapped">لوحة استغلالها</string>
+    <string name="preview_attachment_hide">إخفاء لوحة الصوت</string>
+    <string name="preview_attachment_show">إظهار لوحة الصوت</string>
+    <string name="preview_attachment_hidden">لوحة الصوت مخفية في المعاينة</string>
+    <string name="preview_attachment_shown">لوحة الصوت المعروضة في المعاينة</string>
+    <string name="preview_line_opens_view">يفتح العرض الموسع</string>
+    <string name="preview_line_no_view">لا يوجد عرض موسع لفتحه</string>
+    <string name="preview_brief_opened">نظرة عامة الصفحة المفتوحة</string>
+    <string name="unknown_tasker_variable">متغير Tasker غير معروف: %1$s</string>
+    <string name="invalid_tasker_query">اختر ما تريد تسجيله Tasker.</string>
+    <string name="app_language">لغة التطبيق</string>
+    <string name="language_no_results">لا توجد لغات مطابقة</string>
+    <string name="whats_new_language_body">البحث بالاسم أو رمز اللغة. يستخدم المحرر و Tasker المحررين اختيارك.</string>
+    <string name="whats_new_translation_body">استمر في الضغط على صف لترجمته أو مراجعة التصنيفات المفقودة في الإعدادات. يمكنك تصدير تغييراتك كـ XML. تركز خطوة التصدير الآن على التكوين الخاص بك.</string>
+    <string name="whats_new_hosts">تطبيقات الأتمتة</string>
+    <string name="whats_new_hosts_body">استخدم نفس البرنامج الإضافي في Tasker أو MacroDroid أو Automate. اختر إجراءً أو حدثًا أو شرطًا على الجزيرة.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">الإصدار %1$s</string>
+    <string name="whats_new_preview">شريط مدمج وخط في لمحة</string>
+    <string name="whats_new_preview_body">تُظهر المعاينة المثبتة الشريط المدمج الأوسع والخط معًا عندما يكون كلاهما مناسبين. اضغط أو مرر لأسفل للتوسع. قم بتشغيل الكبسولة لرؤية المظهر الملون.</string>
+    <string name="whats_new_test">معاينة أو اختبار على الجزيرة</string>
+    <string name="whats_new_test_body">جرب بطاقات النظرة العامة والمفاتيح والأزرار والصفحات في المعاينة دون إرسال أي شيء. اختر اختبار اختبار حقيقي في Essentials.</string>
+    <string name="whats_new_feedback">ردود الفعل في مكان واحد</string>
+    <string name="whats_new_feedback_body">تعرض التعليقات التحذيرات والأسباب التي قد تؤدي إلى إخفاء عنصر وآخر نتيجة اختبار.</string>
+    <string name="whats_new_navigation">خيارات وملاحة أكثر وضوحًا</string>
+    <string name="whats_new_navigation_body">اسحب لتغيير الخطوات أو الشاشات. لتقليل الرسوم المتحركة، افتح الإعدادات → المظهر → تقليل الحركة.</string>
+    <string name="whats_new_images">المزيد من الطرق لإضافة الصور</string>
+    <string name="whats_new_images_body">اختر صورة من ملفاتك، أو رابط الصورة، أو متغير Tasker. لا يتم حفظ الصور المرتبطة في التنزيلات.</string>
+    <string name="whats_new_fixes">منشئ أكثر ثباتا</string>
+    <string name="whats_new_fixes_body">لم يعد التمرير يغلق المعاينة عن طريق الخطأ. لم يعد الاختبار يظهر الشريط المدمج الافتراضي مرتين.</string>
+    <string name="whats_new_original">أصلي Essentials</string>
+    <string name="whats_new_original_body">تستخدم الوظيفة الإضافية الميزات التي يدعمها الإصدار الأصلي Essentials.</string>
+    <string name="whats_new_options">خيارات مدعومة أكثر وضوحًا</string>
+    <string name="whats_new_options_body">تقوم التكوينات الجديدة بحذف الموقتات المتقاعدة وإجراءات التمرير وتغييرات التطبيق. لا تزال القضبان المدمجة وبطاقات النظرة العامة والمرفقات والمفاتيح متوفرة.</string>
+    <string name="whats_new_profiles">الملفات الشخصية الموجودة</string>
+    <string name="whats_new_profiles_body">الملفات الشخصية الموجودة لا تزال مفتوحة. يحتفظ الإرسال والتصدير بالإعدادات المدعومة وتخطي الخيارات المتوقفة.</string>
+    <string name="whats_new_compact">لا توجد فجوات في الشريط المضغوط</string>
+    <string name="whats_new_compact_body">النص يأخذ مكان رمز مفقود. شريط مدمج فارغ لم يعد يضيف نقطة إلى الجزيرة.</string>
+    <string name="whats_new_fields">أشكال أكثر وضوحا</string>
+    <string name="whats_new_fields_body">الرسائل تشير إلى الحقول لإصلاح. تتطابق أسماء الإجراءات في المحرر و Tasker.</string>
+    <string name="whats_new_expiry">البطاقات المحفوظة وTasker المتغيرات</string>
+    <string name="whats_new_expiry_body">يتم التحقق من انتهاء الصلاحية مرة أخرى بعد إعادة التشغيل. تتوقف الإجراءات الجديدة إذا كان المتغير المستهدف فارغًا. لا يزال بإمكانك مسح نص العرض بقيمة فارغة.</string>
+</resources>

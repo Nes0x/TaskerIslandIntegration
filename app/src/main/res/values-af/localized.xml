@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - Wys</string>
+    <string name="profile_remove">%1$s - Verwyder</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">Stoor element</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">Programopdaterings</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">Wys inhoud van Tasker, MacroDroid of Automate op die eiland.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Kopieer vir Send Intent</string>
+    <string name="update_notification_title">Weergawe %1$s beskikbaar</string>
+    <string name="update_notification_text">Kyk wat verander het en kry die opdatering op GitHub.</string>
+    <string name="essentials_original">Oorspronklik Essentials</string>
+    <string name="essentials_unknown_publisher">Onherkenbare Essentials handtekening. Kontroleer waar die toepassing vandaan kom voordat u toegang verleen.</string>
+    <string name="essentials_not_found">Installeer Essentials om elemente op die eiland te wys.</string>
+    <string name="essentials_extended_supported">Essentials beheer vertoontyd en swiepgebare.</string>
+    <string name="essentials_extended_unsupported">Essentials ondersteun nie meer hierdie opsie nie. Kies ’n ander een.</string>
+    <string name="host_connected">Gekoppel aan Essentials.</string>
+    <string name="host_disconnected">Verbinding met Essentials verbreek.</string>
+    <string name="host_access_revoked">Toegang herroep: %1$s</string>
+    <string name="updates_heading">Geïnstalleerde weergawe %1$s</string>
+    <string name="updates_description">Kyk GitHub vir \'n nuwe stabiele weergawe omtrent een keer per dag.</string>
+    <string name="updates_notification_switch">Gaan daagliks na en stel my in kennis</string>
+    <string name="updates_allow_notifications">Laat kennisgewings toe</string>
+    <string name="updates_enable_again">Skakel tjeks weer aan om opdateringwaarskuwings te kry.</string>
+    <string name="updates_check_failed">Kon nie kyk vir opdaterings nie. Probeer later weer.</string>
+    <string name="updates_current">Jy is op datum.</string>
+    <string name="updates_checking">Kontroleer tans …</string>
+    <string name="updates_check">Soek opdaterings</string>
+    <string name="updates_settings_unavailable">Kon nie kennisgewinginstellings oopmaak nie.</string>
+    <string name="updates_no_browser">Kon nie die vrystellingbladsy oopmaak nie.</string>
+    <string name="updates_download">Bekyk weergawe %1$s op GitHub</string>
+    <string name="plugin_event_support">Die gekose eilandgebeurtenis begin jou taak. Beskikbare gebeurtenisse hang af van Essentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials stuur nie meer hierdie geleentheid nie.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">Eiland</string>
+    <string name="main_essentials_connected">Gekoppel aan Essentials</string>
+    <string name="main_connect_essentials">Koppel aan Essentials</string>
+    <string name="main_saved_items_empty">Stuur \'n element van die redakteur of Tasker om dit hier te sien.</string>
+    <string name="main_remove">Verwyder</string>
+    <string name="main_remove_all_items">Verwyder alle elemente</string>
+    <string name="main_appearance">Voorkoms</string>
+    <string name="main_appearance_summary">Tema en kleure</string>
+    <string name="main_host">Verbinding met Essentials</string>
+    <string name="main_host_summary">Verbindingstatus en toestemmings</string>
+    <string name="main_api">Toegang en integrasie</string>
+    <string name="main_api_summary">Wie kan die toepassing oopmaak en opdragte stuur</string>
+    <string name="main_diagnostics">Diagnostiek</string>
+    <string name="main_diagnostics_summary">Stuur \'n toets of hersien onlangse gebeure</string>
+    <string name="main_updates">Opdaterings</string>
+    <string name="main_updates_summary">Weergawe en kennisgewings</string>
+    <string name="main_about">Oor hierdie app</string>
+    <string name="main_about_summary">Lisensies en bron</string>
+    <string name="main_back_to_settings">Terug na instellings</string>
+    <string name="palette_custom_contrast">Die toepassing pas die gekose kleur aan om teks leesbaar te hou.</string>
+    <string name="appearance_palette">Kleurskema</string>
+    <string name="main_app_theme">App tema</string>
+    <string name="main_api_token">API teken</string>
+    <string name="main_api_token_description">Die inprop voeg die teken vir jou by. Plak dit self in Send Intent. As jy die teken verander, stoor jou handelinge weer.</string>
+    <string name="main_generate_token">Genereer \'n nuwe teken</string>
+    <string name="main_allow_unauthenticated">Laat opdragte toe sonder \'n teken</string>
+    <string name="main_unauthenticated_warning">Enige toepassing sal opdragte kan stuur en gebeurtenisdata kan lees. Ander programme kan vals TAPPED gebeurtenisse stuur selfs met hierdie opsie af.</string>
+    <string name="main_allow_open_app">Laat die eiland hierdie toepassing oopmaak</string>
+    <string name="main_open_app_note">Wanneer dit af is, stuur die gebaar \'n gebeurtenis na Tasker sonder om die toepassing oop te maak.</string>
+    <string name="main_manual_json_test">Toets met JSON</string>
+    <string name="main_paste_configuration">Plak JSON</string>
+    <string name="main_configuration_error">Konfigurasiefout: %1$s</string>
+    <string name="main_event_log">Onlangse gebeure</string>
+    <string name="main_no_events">Nog geen gebeure nie.</string>
+    <string name="main_gpl_notice">Geen waarborg nie. Jy kan hierdie program onder GPLv3 herverdeel en wysig.</string>
+    <string name="main_no_active_connection">Nie gekoppel aan Essentials nie.</string>
+    <string name="main_connected_schema">Gekoppel aan Essentials · SDK %1$s</string>
+    <string name="main_host_supports_attachments">Oudio-aanhangsels beskikbaar.</string>
+    <string name="main_host_no_attachments">Oudio-aanhegsels is nie in hierdie weergawe van Essentials beskikbaar nie.</string>
+    <string name="main_revoke_access">Herroep toegang</string>
+    <string name="main_revoke_title">Ontkoppel van Essentials?</string>
+    <string name="main_revoke_body">Dit verwyder die byvoeging se elemente van die eiland. Om hulle terug te bring, aktiveer die byvoeging in Essentials en laat weer toegang toe.</string>
+    <string name="warn_track_title_limit">Essentials kontroleer die eerste 120 karakters van die titel.</string>
+    <string name="warn_cell_text_limit">Elke kompakte staafveld pas tot 32 karakters.</string>
+    <string name="warn_switch_title_limit">Skakelname kan tot 48 karakters wys.</string>
+    <string name="preview_approximate">Geskatte voorskou</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d gestoorde element</item>
+        <item quantity="other">%1$d gestoorde elemente</item>
+    </plurals>
+    <string name="invalid_tasker_token">Heropen hierdie handeling in jou outomatiseringsprogram en stoor dit weer.</string>
+    <string name="invalid_configuration">Gaan die aksie-instellings na en stoor weer.</string>
+    <string name="send_invalid_json">Opdrag verwerp. Gaan die JSON-formaat na.</string>
+    <string name="send_rejected">Opdrag verwerp: %1$s</string>
+    <string name="query_fork">Afgetrede navraag</string>
+    <string name="plugin_forkstate">Afgetrede staat</string>
+    <string name="variable_kind_description">Eiland element tipe: item, brief, attach or option</string>
+    <string name="variable_key_description">Element-ID</string>
+    <string name="variable_gesture_description">Handeling of gebaar wat die gebeurtenis veroorsaak het</string>
+    <string name="variable_id_description">Knoppie of skakel-ID</string>
+    <string name="variable_value_description">Knoppiewaarde, ingestuurde teks, bladsynommer of skakeltoestand</string>
+    <string name="variable_data_description">Ekstra data van die element</string>
+    <string name="variable_installed_description">Of Essentials geïnstalleer is</string>
+    <string name="variable_connected_description">Of die toepassing gekoppel is aan Essentials</string>
+    <string name="variable_version_description">Weergawe van Essentials</string>
+    <string name="variable_fork_description">Hierdie afgetrede navraag gee altyd terug false.</string>
+    <string name="variable_active_description">Of die element gestoor is en nie verval het nie</string>
+    <string name="variable_items_description">ID\'s van gestoorde elemente wat nie verval het nie</string>
+    <string name="inline_provider_card_preview_sdk">Gepasmaakte kaartvoorskou</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Bekyk gebare en gebeure</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">Wanneer die skakelaar verwyder word</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Kopieer vir Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Gekopieer. Plak dit in die Ekstra-veld in Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON gekopieer.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Uitvoer en toets laat afgetrede tydteller weg en swiep terugbelopings. Ander instellings bly in die konsep.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">Voorskou (ongeveer)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">Verander die tipe?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">Ongestoorde veranderinge sal verlore gaan.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">Verander</string>
+    <string name="inline_cancel_369629f8" formatted="false">Kanselleer</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">Ongeldig JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">Vee die vorm uit?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Jy sal die waardes wat jy ingevoer het, verloor.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">Duidelik</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Afgetrede opsies</string>
+    <string name="inline_view_preview_29c42fe5">Wanneer uitgebrei</string>
+    <string name="inline_warnings_1_s_ccf2942d">Waarskuwings (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker verskaf hierdie waardes</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Hierdie aksie maak die bladsy toe sodra dit oopmaak.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">Geen effek nie</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">Hersien aksiebevel</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Voeg 1 tot 23 geldige elemente by.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Laat die ID leeg om \"default\" te gebruik.</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Sonder \'n ID vervang die nuwe element die een met die ID \"default\".</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Voer vordering van 0 tot 100 in.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Voer \'n duur van 0 tot 86400 sekondes in.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Aktiveer die uitgebreide aansig om \'n tydteller te stel.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">Stel die hoogte tussen %1$s en %2$s dp.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">Stel die bladsyhoogte tussen 80 en 640 dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">Gebruik een of twee selle met verskillende ID\'s. Andersins gebruik die kompakte staaf sy standaarduitleg.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">Die bladsy maak toe voordat jy die knoppies kan gebruik. Kies Wys bladsy om dit oop te hou.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">Aktiveer die uitgebreide aansig om die paneel oop te maak.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">Slegs die instellings wat jy ingevoer het, sal verander.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: ongeldige kleur “%2$s”.</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Voeg 1 tot 8 bladsye met inhoud by.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Verminder die beeldgrootte. Die boodskaplimiet is ongeveer 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Swiep maak die aansig toe, maar hou die element gestoor.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Die oopmaak van die toepassing is af in Instellings. Die gebaar sal eerder Tasker in kennis stel.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">Lêer te groot</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">Gekopieerde data sluit nie jou teken in nie. Kies Invoer om geplakte veranderinge toe te pas.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">Plak</string>
+    <string name="inline_copy_9aafa61c" formatted="false">Kopieer</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">Maak lêer oop</string>
+    <string name="inline_save_file_14bfef85" formatted="false">Stoor lêer</string>
+    <string name="inline_import_580ed47d" formatted="false">Invoer</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Projekte word sonder die teken op hierdie toestel gestoor. Om \'n projek te stoor, stuur niks na die eiland nie.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">Projek naam</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">Stoor as nuut</string>
+    <string name="inline_update_42940a34" formatted="false">Dateer op</string>
+    <string name="inline_search_a52581e4" formatted="false">Soek</string>
+    <string name="inline_all_b05db1a9" formatted="false">Almal</string>
+    <string name="inline_rename_3b70a9be" formatted="false">Hernoem</string>
+    <string name="inline_duplicate_ae837577" formatted="false">Duplikaat</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">Bevestig uitvee</string>
+    <string name="inline_delete_df25eeee" formatted="false">Vee uit</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">Gered eiland elemente</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">Gepasmaakte handeling:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">Ignoreer</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">Versteek aksie-opsies</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Alle aksies en orde</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Verskaf 1 tot 23 elemente in inskrywings.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">\'n Groep stoor slegs elemente. Stuur opdragte, soos om \'n paneel oop te maak, afsonderlik.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">Onbekende aksie: %1$s</string>
+    <string name="manage_token">Wys of verander teken</string>
+    <string name="token_value">Teken</string>
+    <string name="save_token">Stoor teken</string>
+    <string name="change_token">Verander die teken?</string>
+    <string name="token_warning">Gestoorde Tasker handelinge en profiele sal ophou werk totdat jy dit weer stoor. Dateer ook die teken in Send Intent op.</string>
+    <string name="licenses">Lisensies</string>
+    <string name="signature_detail">Ondertekening sertifikaat vingerafdruk\n%1$s</string>
+    <string name="portable_explanation">Hierdie afgetrede opsies is nie beskikbaar in nuwe Essentials konfigurasies nie.</string>
+    <string name="no_matches">Geen bypassende elemente nie</string>
+    <string name="unsupported_target">Kies \'n ander tipe. Hierdie opdrag kan nie met %1$s gebruik word nie.</string>
+    <string name="variable_delivery_description">Bevelstatuskode</string>
+    <string name="variable_feedback_description">Opdragresultaat en veranderinge wat oorgeslaan is</string>
+    <string name="delivery_sent">Gestuur aan Essentials. Gaan die eiland na vir die resultaat.</string>
+    <string name="delivery_offline">Nie gestuur nie. Koppel eers aan Essentials.</string>
+    <string name="delivery_pending">Wag om te stuur.</string>
+    <string name="delivery_cancelled">Nie gestuur nie. Die verbinding of element het verander. Probeer weer.</string>
+    <string name="delivery_failed">Kon nie aflewering bevestig nie. Kontroleer die verbinding met Essentials.</string>
+    <string name="delivery_blocked">Laat die program toe om in integrasie-instellings oop te maak.</string>
+    <string name="delivery_wrong_type">Hierdie opdrag werk slegs met kompakte stawe.</string>
+    <string name="delivery_brief_inactive">Maak hierdie oorsigkaart oop en probeer weer.</string>
+    <string name="delivery_missing">Kompakte bar nie gevind nie. Gaan eers die ID na of stoor die kompakte balk.</string>
+    <string name="delivery_no_line">Om die lyn te wys, aktiveer \"Laat lyn toe\" in Opsies.</string>
+    <string name="delivery_no_view">Aktiveer die uitgebreide aansig en voeg inhoud by die kompakte staaf.</string>
+    <string name="delivery_saved">Gestoor in die toepassing.</string>
+    <string name="delivery_no_match">Geen bypassende element om te verwyder nie.</string>
+    <string name="delivery_removed">Uit die toepassing verwyder · %1$d.</string>
+    <string name="delivery_resync">Die lys sal opdateer wanneer jy weer koppel.</string>
+    <string name="delivery_follow_up">Volgende versoek</string>
+    <string name="delivery_no_audio">Oudiopaneel oorgeslaan. Kyk of Essentials oudio-aanhegsels ondersteun.</string>
+    <string name="delivery_no_extensions">Aftrede afteller of swiep-handelinge is oorgeslaan. Ander instellings is behou.</string>
+    <string name="connection_approval">In Essentials, maak Eiland → Eiland-toepassings oop, skakel Tasker Island Integration aan en laat toegang toe.</string>
+    <string name="connection_verify">Kon nie toegang verifieer nie. Kyk waar Essentials vandaan kom. As jy dit vertrou, laat weer toegang toe onder Eiland-toepassings.</string>
+    <string name="connection_disconnected">Toegang verleen. Om weer te koppel, maak seker dat die eiland en hierdie byvoeging aan is in Essentials.</string>
+    <string name="essentials_github">Essentials op GitHub</string>
+    <string name="settings_brief">Oorsig instellings</string>
+    <string name="settings_attach">Aanhegselinstellings</string>
+    <string name="settings_island">Eiland instellings</string>
+    <string name="settings_failed">Kon nie instellings oopmaak nie. Maak Essentials oop en kies Eiland.</string>
+    <string name="help_brief">In Essentials, oop Island → Oorsig → Afdelings en kyk dat die byvoeging geaktiveer is.</string>
+    <string name="help_option">Maak die byvoeging in Eiland-toepassings oop om die skakelaar te vind.</string>
+    <string name="help_attach">Brei die speler uit en laat oudio-aanhegsels toe in die eilandinstellings.</string>
+    <string name="help_track">Speel die geselekteerde snit en brei die speler uit.</string>
+    <string name="help_pill">Maak seker dat hierdie byvoeging sigbaar is in Eiland-toepassings.</string>
+    <string name="help_missing">Kan jy nie die element sien nie?</string>
+    <string name="help_hidden">Skakel “Wys kompakte kroeg” in die redakteur aan en stuur dit weer.</string>
+    <string name="help_page">Aktiveer die kaartbladsy in Opsies om knoppies te gebruik.</string>
+    <string name="help_unsupported">Oudio-aanhegsels is nie beskikbaar nie. Kyk vir \'n Essentials opdatering.</string>
+    <string name="help_view">As die paneel leeg is, kyk of Essentials gepasmaakte aansigte vir hierdie byvoeging toelaat.</string>
+    <string name="impact_batch">Red die groep. Elemente met dieselfde tipe en ID sal opgedateer word.</string>
+    <string name="impact_new">Jy sal \'n element byvoeg.</string>
+    <string name="impact_merge">Slegs die velde wat jy invul sal verander.</string>
+    <string name="impact_replace">Jy sal die gestoorde element met hierdie ID vervang.</string>
+    <string name="impact_lost">Om plek te maak, sal die toepassing verwyder word</string>
+    <string name="impact_expand">Nadat dit gestuur is, sal die toepassing uitbreiding versoek.</string>
+    <string name="impact_peek">Nadat dit gestuur is, sal die toepassing die lyn aanvra.</string>
+    <string name="impact_expiry">Die element sal na %1$s s verdwyn.</string>
+    <string name="impact_remove">Elemente om uit die toepassing te verwyder en Essentials: %1$d. Projekte en Tasker profiele sal gehou word.</string>
+    <string name="impact_resend">Stuur die huidige lys na Essentials.</string>
+    <string name="impact_open">Vra Essentials om Tasker Island Integration oop te maak.</string>
+    <string name="impact_line">Vra om die lyn te wys. Wag 10 sekondes tussen versoeke.</string>
+    <string name="impact_view">Vra om die uitsig uit te brei. Wag 30 sekondes tussen versoeke.</string>
+    <string name="review_check">Gaan die konfigurasie na</string>
+    <string name="review_invalid">Nie gestuur nie. Gaan die tipe, ID en veldwaardes na.</string>
+    <string name="review_details">Besonderhede</string>
+    <string name="review_offline_remove">Elemente sal van die toepassing verwyder word. Essentials kry die opgedateerde lys wanneer dit weer koppel.</string>
+    <string name="review_offline">Gestoorde elemente sal Essentials bereik wanneer dit weer koppel. Eenmalige opdragte soos Expand sal nie weer loop nie.</string>
+    <string name="help_no_effect">Niks het gebeur nie?</string>
+    <string name="help_open">Gaan die toestemming na om programme vanaf Island oop te maak in Essentials.</string>
+    <string name="help_expand">Wag 30 sekondes en kontroleer toegang tot pasgemaakte aansig in Essentials.</string>
+    <string name="help_peek">Laat hierdie byvoeging toe om \'n reël te wys en skakel \"Reël loer\" in Essentials aan. Maak enige oop eilandpaneel toe en wag 10 sekondes voordat jy weer probeer.</string>
+    <string name="review_save">Stoor in app</string>
+    <string name="review_send">Stuur opdrag</string>
+    <string name="warn_panel_only">Die kompakte staaf en lyn is af. Gebruik \'n opdrag om die uitgebreide aansig oop te maak indien beskikbaar.</string>
+    <string name="warn_hidden">Skakel “Wys kompakte balk” aan om dit deur die kamera te sien.</string>
+    <string name="after_send_choose_one">Nadat u gestuur is, kan u die lyn wys of die uitgebreide aansig oopmaak, nie albei nie.</string>
+    <string name="warn_swipe">Hierdie geleentheid is nie meer beskikbaar nie.</string>
+    <string name="warn_long_press">\'n Langdruk-aksie wat in Essentials gestel word, geniet prioriteit.</string>
+    <string name="warn_tone">Essentials stel die kompakte staaftekskleur in.</string>
+    <string name="warn_brief_card_tap_replaces_page">Op ondersteunde weergawes van Essentials, voer die kaart sy tikaksie uit in plaas daarvan om die bladsy oop te maak.</string>
+    <string name="warn_brief_card_tap_unsupported">Hierdie weergawe van Essentials ondersteun nie pasgemaakte kraanaksies op oorsigkaarte nie.</string>
+    <string name="warn_emoji">Verwyder die prent om die emoji te wys.</string>
+    <string name="review_test">Kontroleer voor byvoeging</string>
+    <string name="review_json">Kon nie die opstelling lees nie. Gaan die JSON-formaat na.</string>
+    <string name="warn_priority">Vee die prioriteit ignoreer uit om die gewone prioriteit te gebruik.</string>
+    <string name="builder_shape_empty_preview">Kaart titel</string>
+    <string name="brief_shape_unsupported">Jou weergawe van Essentials wys net wye kaarte en gebruik sy eie uitleg.</string>
+    <string name="review_audio_unavailable">Om hierdie aanhegsel te probeer, koppel aan \'n weergawe van Essentials wat oudio-aanhegsels ondersteun.</string>
+    <string name="export_preview_tasker_values">Tasker vul veranderlikes in wanneer die taak loop. Stel jou eie veranderlikes voor die byvoegingsaksie.</string>
+    <string name="brief_shape_pair_hint">Om vierkantige en wye kaarte te meng, gee elke kaart \'n ander ID en kies sy vorm hier. \'n Vormstel vir hierdie byvoeging in Essentials ignoreer individuele keuses.</string>
+    <string name="review_sample_value">Voorbeeld</string>
+    <string name="review_sample_warning">Hierdie voorskou gebruik voorbeelddata. Om die werklike waardes te sien, voer die taak in Tasker uit.</string>
+    <string name="review_send_literal">Stuur in elk geval</string>
+    <string name="review_save_literal">Bespaar in elk geval</string>
+    <string name="review_send_literal_warning">Die toets gebruik die veranderlike name soos geskryf, nie die steekproefwaardes nie.</string>
+    <string name="review_literal_unavailable">Tasker moet velde anders as teks invul voordat hierdie toets kan loop. Begin die taak in Tasker.</string>
+    <string name="review_command_not_run">Tasker vul veranderlikes in wanneer die taak loop. Hierdie opdrag sal nie in die voorskou uitgevoer word nie.</string>
+    <string name="review_sent_short">Gestuur aan Essentials</string>
+    <string name="review_saved_offline">Gestoor in die toepassing. Nie gestuur nie.</string>
+    <string name="review_audio_skipped">Essentials kon nie hierdie aanhangsel gebruik nie</string>
+    <string name="review_extensions_short">Afgetrede opsies word weggelaat wanneer u uitvoer vir Essentials.</string>
+    <string name="review_follow_up_short">Voorskou of opening: %1$s</string>
+    <string name="profile_offer_title">Stoor ook \'n Tasker profiel?</string>
+    <string name="profile_offer_description">Die sjabloon is gereed. Die profiel sluit \'n taak in en vertel Tasker wanneer om dit uit te voer.</string>
+    <string name="profile_offer_save">Stoor profiellêer</string>
+    <string name="profile_offer_skip">Nie nou nie</string>
+    <string name="profile_intro">Kies \'n profiel, stoor die lêer en voer dit dan in Tasker in.</string>
+    <string name="profile_battery">Lewendige batteryvlak</string>
+    <string name="profile_battery_desc">Werk die kompakte balk op wanneer die batteryvlak verander.</string>
+    <string name="profile_charging_desc">Verskyn wanneer jy inprop. Verdwyn wanneer jy uitprop.</string>
+    <string name="profile_help">Hoe voer ek \'n profiel in?</string>
+    <string name="profile_import_step">Hou die Profiele-oortjie in Tasker en kies Invoer. Moenie vanaf die projekbalk invoer nie.</string>
+    <string name="profile_setup_step">As jy sonder \'n teken gestoor het, maak elke Eilandaksie oop in Tasker. Kies Uitvoer → Stoor in Tasker, aktiveer dan die profiel.</string>
+    <string name="profile_open_tasker">Maak oop Tasker</string>
+    <string name="profile_private_warning">Die privaat lêer bevat jou toegangsteken. Moenie dit deel nie. Vee dit uit nadat die profiel ingevoer is.</string>
+    <string name="profile_save_private">Net vir my</string>
+    <string name="profile_save_shareable">Stoor sonder teken</string>
+    <string name="profile_private_saved">Privaat lêer gestoor. In Tasker, hou Profiele in en kies Invoer. Vee die lêer uit na invoer.</string>
+    <string name="profile_private_local_only">Kies \'n vouer op hierdie toestel vir \'n lêer met jou token.</string>
+    <string name="profile_saved">Lêer gestoor. In Tasker, hou Profiele in en kies Invoer.</string>
+    <string name="profile_save_failed">Kon nie die profiellêer stoor nie.</string>
+    <string name="image_size_title">Prent te groot</string>
+    <string name="image_size_confirm">Hierdie prent is te groot vir Tasker. Stoor die res daarsonder, of gaan terug en gebruik \'n kleiner prent.</string>
+    <string name="image_size_save_without">Stoor sonder beeld</string>
+    <string name="image_size_omitted">Prent is oorgeslaan omdat dit te groot was.</string>
+    <string name="tasker_size_title">Opstelling te groot</string>
+    <string name="tasker_size_reduce">Daar is te veel data om na te stuur Tasker. Gebruik kleiner of minder prente en probeer weer.</string>
+    <string name="line_preview_label">Lynvoorskou</string>
+    <string name="pill_text_colors_from_essentials">Essentials beheer die kompakte staaftekskleur.</string>
+    <string name="pill_icon_chip_hint">Vir ikone wat die eiland-aksent gebruik, plaas skyfiemodus die aksent op die agtergrond en teken die ikoon swart. Skakel \"Wys as \'n skyfie\" af vir hierdie byvoeging om die aksent op die ikoon te gebruik.</string>
+    <string name="tone_follows_essentials">Dit volg die huidige kleur van die eiland. Dit kan verander met die musiek.</string>
+    <string name="export_save_does_not_run">As u hier stoor, konfigureer die aksie. Voer die taak in Tasker uit om die element te stuur.</string>
+    <string name="export_copy_does_not_send">Kopiëring stuur niks nie. Om dit nou te probeer, kies Toets.</string>
+    <string name="builder_line_tap_note">Om die lyn te tik, maak die uitgebreide aansig oop as dit geaktiveer is. Dit loop nie die kompakte kroeg se kraanaksie nie.</string>
+    <string name="builder_document_failed">Kon nie daardie JSON of lêer gebruik nie. Maak invoer JSON oop om weer te probeer.</string>
+    <string name="builder_document_saved">JSON lêer gestoor.</string>
+    <string name="builder_library_failed">Kon nie die biblioteek opdateer nie. Maak dit oop om weer te probeer.</string>
+    <string name="builder_feedback_topic_line">Reël van die teks</string>
+    <string name="builder_feedback_topic_colors">Ikoon kleure</string>
+    <string name="builder_feedback_topic_gestures">Gebare</string>
+    <string name="builder_feedback_topic_id">Element-ID</string>
+    <string name="builder_feedback_topic_tasker">Tasker veranderlikes</string>
+    <string name="builder_feedback_topic_export">Voer uit</string>
+    <string name="builder_feedback_topic_brief">Oorsig kaart</string>
+    <string name="builder_feedback_topic_image">Beelde</string>
+    <string name="builder_inline_full_preview_hint">Brei die voorskou uit om die volledige aansig te sien.</string>
+    <string name="builder_appearance_preview_note">Probeer die kontroles hier. Die voorskou stuur niks na Tasker of Essentials nie.</string>
+    <string name="builder_feedback_open">Sien terugvoer</string>
+    <string name="main_navigation_tip">Nuwe gebare · Swipe het oral op die skerm vertrek om die redakteur oop te maak en deur stappe te beweeg. Swiep reg om terug te gaan.</string>
+    <string name="appearance_reduce_motion">Verminder beweging</string>
+    <string name="appearance_reduce_motion_description">Wys bladsye en panele sonder oorgange. Terugvoer bly sigbaar.</string>
+    <string name="preview_interaction_note">Tik of hou die kompakte staaf of lyn om sy aksie te sien. Niks word gestuur nie.</string>
+    <string name="preview_interaction_tap">Probeer \'n kraan</string>
+    <string name="preview_interaction_hold">Probeer \'n lang druk</string>
+    <string name="preview_interaction_tapped">Tik</string>
+    <string name="preview_interaction_held">Druk en hou</string>
+    <string name="preview_interaction_host_default">Essentials besluit</string>
+    <string name="preview_interaction_variable">Tasker stel die aksie wanneer dit loop</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Kapsule</string>
+    <string name="preview_interaction_short_note">Tik of hou. Niks word gestuur nie.</string>
+    <string name="preview_controls_note">Probeer die kontroles hier. Niks word gestuur nie.</string>
+    <string name="preview_option_on">Skakel aan</string>
+    <string name="preview_option_off">Skakel af</string>
+    <string name="preview_brief_tapped">Tik op \'n oorsigkaart</string>
+    <string name="preview_panel_tapped">Paneel getik</string>
+    <string name="preview_attachment_hide">Versteek oudiopaneel</string>
+    <string name="preview_attachment_show">Wys oudiopaneel</string>
+    <string name="preview_attachment_hidden">Oudiopaneel versteek in voorskou</string>
+    <string name="preview_attachment_shown">Oudiopaneel gewys in voorskou</string>
+    <string name="preview_line_opens_view">Maak die uitgebreide aansig oop</string>
+    <string name="preview_line_no_view">Geen uitgebreide aansig om oop te maak nie</string>
+    <string name="preview_brief_opened">Oorsig bladsy oopgemaak</string>
+    <string name="unknown_tasker_variable">Onbekende Tasker veranderlike: %1$s</string>
+    <string name="invalid_tasker_query">Kies wat om in te meld Tasker.</string>
+    <string name="app_language">Programtaal</string>
+    <string name="language_no_results">Geen ooreenstemmende tale nie</string>
+    <string name="whats_new_language_body">Soek volgens naam of taalkode. Die redakteur en Tasker redakteurs gebruik u keuse.</string>
+    <string name="whats_new_translation_body">Hou \'n ry om dit te vertaal of hersien ontbrekende etikette in Instellings. Jy kan jou veranderinge uitvoer as XML. Die uitvoerstap fokus nou op jou konfigurasie.</string>
+    <string name="whats_new_hosts">Outomatiese toepassings</string>
+    <string name="whats_new_hosts_body">Gebruik dieselfde inprop in Tasker, MacroDroid of Automate. Kies \'n eilandaksie, gebeurtenis of toestand.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">Weergawe %1$s</string>
+    <string name="whats_new_preview">Kompakte staaf en lyn in \'n oogopslag</string>
+    <string name="whats_new_preview_body">Die vasgespelde voorskou toon die wyer kompakte balk en die lyn saam wanneer albei pas. Tik of vee af om uit te brei. Skakel Capsule aan om die gekleurde voorkoms te sien.</string>
+    <string name="whats_new_test">Voorskou of toets op die eiland</string>
+    <string name="whats_new_test_body">Probeer oorsigkaarte, skakelaars, knoppies en bladsye in die voorskou sonder om iets te stuur. Kies Toets vir \'n werklike toets in Essentials.</string>
+    <string name="whats_new_feedback">Terugvoer op een plek</string>
+    <string name="whats_new_feedback_body">Terugvoer toon waarskuwings, redes waarom \'n element versteek kan word en die jongste toetsuitslag.</string>
+    <string name="whats_new_navigation">Duideliker opsies en navigasie</string>
+    <string name="whats_new_navigation_body">Swiep om stappe of skerms te verander. Om animasies te verminder, maak Instellings → Voorkoms → Verminder beweging oop.</string>
+    <string name="whats_new_images">Meer maniere om beelde by te voeg</string>
+    <string name="whats_new_images_body">Kies \'n prent uit jou lêers, \'n prentskakel, of \'n Tasker veranderlike. Gekoppelde prente word nie na Aflaaie gestoor nie.</string>
+    <string name="whats_new_fixes">’n Stewiger bouer</string>
+    <string name="whats_new_fixes_body">Scrolling sluit nie meer die voorskou per abuis nie. \'N Toets toon nie meer die standaard kompakte balk twee keer nie.</string>
+    <string name="whats_new_original">Oorspronklik Essentials</string>
+    <string name="whats_new_original_body">Die byvoeging gebruik die kenmerke wat deur die oorspronklike Essentials ondersteun word.</string>
+    <string name="whats_new_options">Duideliker ondersteunde opsies</string>
+    <string name="whats_new_options_body">Nuwe konfigurasies laat afgetrede timers, swipe-aksies en app-variante weg. Kompakte stawe, oorsigkaarte, aanhangsels en skakelaars is nog beskikbaar.</string>
+    <string name="whats_new_profiles">Bestaande profiele</string>
+    <string name="whats_new_profiles_body">Bestaande profiele is nog oop. Stuur en uitvoer behou ondersteunde instellings en slaan afgetrede opsies oor.</string>
+    <string name="whats_new_compact">Geen leemtes in die kompakte kroeg nie</string>
+    <string name="whats_new_compact_body">Teks neem die plek van \'n vermiste ikoon. \'N Leë kompakte kroeg voeg nie meer \'n kolletjie by die eiland nie.</string>
+    <string name="whats_new_fields">Duideliker vorms</string>
+    <string name="whats_new_fields_body">Boodskappe wys op die velde om reg te stel. Aksie name ooreenstem in die redakteur en Tasker.</string>
+    <string name="whats_new_expiry">Gestoorde kaarte en Tasker veranderlikes</string>
+    <string name="whats_new_expiry_body">Vervaldatum word weer nagegaan na \'n herbegin. Nuwe aksies stop as \'n teikenveranderlike leeg is. Jy kan steeds vertoonteks met \'n leë waarde uitvee.</string>
+</resources>

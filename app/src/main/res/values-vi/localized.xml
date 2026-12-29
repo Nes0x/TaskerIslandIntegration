@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- profile_labels.xml -->
+    <string name="profile_name">Tasker Island - %1$s</string>
+    <string name="profile_show">%1$s - Hiện</string>
+    <string name="profile_remove">%1$s - Gỡ bỏ</string>
+    <string name="app_short_name">Tasker Island</string>
+    <string name="project_url">https://github.com/Nes0x/TaskerIslandIntegration</string>
+    <string name="log_save_element">Lưu phần tử</string>
+
+    <!-- strings.xml -->
+    <string name="update_channel_name">Cập nhật ứng dụng</string>
+    <string name="app_name">Tasker Island Integration</string>
+    <string name="island_label">@string/app_name</string>
+    <string name="island_description">Hiển thị nội dung từ Tasker, MacroDroid hoặc Automate trên đảo.</string>
+    <string name="builder_json_field_label">JSON / json:</string>
+    <string name="builder_send_intent_button">Sao chép cho Send Intent</string>
+    <string name="update_notification_title">Phiên bản %1$s có sẵn</string>
+    <string name="update_notification_text">Xem những gì đã thay đổi và nhận được bản cập nhật trên GitHub.</string>
+    <string name="essentials_original">Bản gốc Essentials</string>
+    <string name="essentials_unknown_publisher">Không được công nhận Essentials chữ ký. Kiểm tra xem ứng dụng đến từ đâu trước khi cấp quyền truy cập.</string>
+    <string name="essentials_not_found">Cài đặt Essentials để hiển thị các yếu tố trên đảo.</string>
+    <string name="essentials_extended_supported">Essentials điều khiển hiển thị thời gian và cử chỉ vuốt.</string>
+    <string name="essentials_extended_unsupported">Essentials không còn hỗ trợ tùy chọn này. Hãy chọn tùy chọn khác.</string>
+    <string name="host_connected">Đã kết nối với Essentials.</string>
+    <string name="host_disconnected">Đã ngắt kết nối với Essentials.</string>
+    <string name="host_access_revoked">Truy cập bị thu hồi: %1$s</string>
+    <string name="updates_heading">Phiên bản cài đặt %1$s</string>
+    <string name="updates_description">Kiểm tra GitHub cho một phiên bản ổn định mới khoảng một lần một ngày.</string>
+    <string name="updates_notification_switch">Kiểm tra hàng ngày và thông báo cho tôi</string>
+    <string name="updates_allow_notifications">Cho phép thông báo</string>
+    <string name="updates_enable_again">Bật lại kiểm tra để nhận cảnh báo cập nhật.</string>
+    <string name="updates_check_failed">Không thể kiểm tra các bản cập nhật. Thử lại sau nhé.</string>
+    <string name="updates_current">Anh đang cập nhật.</string>
+    <string name="updates_checking">Kiểm tra…</string>
+    <string name="updates_check">Kiểm tra bản cập nhật</string>
+    <string name="updates_settings_unavailable">Không thể mở cài đặt thông báo.</string>
+    <string name="updates_no_browser">Không thể mở trang phát hành.</string>
+    <string name="updates_download">Xem phiên bản %1$s trên GitHub</string>
+    <string name="plugin_event_support">Sự kiện Đảo được chọn bắt đầu nhiệm vụ của bạn. Các sự kiện có sẵn phụ thuộc vào Essentials.</string>
+    <string name="plugin_event_dismiss_description">Essentials không còn gửi sự kiện này nữa.</string>
+    <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
+    <string name="main_tab_island">Đảo</string>
+    <string name="main_essentials_connected">Đã kết nối với Essentials</string>
+    <string name="main_connect_essentials">Kết nối với Essentials</string>
+    <string name="main_saved_items_empty">Gửi một yếu tố từ trình soạn thảo hoặc Tasker để xem nó ở đây.</string>
+    <string name="main_remove">Gỡ bỏ</string>
+    <string name="main_remove_all_items">Loại bỏ tất cả các yếu tố</string>
+    <string name="main_appearance">Giao diện</string>
+    <string name="main_appearance_summary">Chủ đề và màu sắc</string>
+    <string name="main_host">Kết nối với Essentials</string>
+    <string name="main_host_summary">Trạng thái kết nối và quyền</string>
+    <string name="main_api">Truy cập và tích hợp</string>
+    <string name="main_api_summary">Ai có thể mở ứng dụng và gửi lệnh</string>
+    <string name="main_diagnostics">Chẩn đoán</string>
+    <string name="main_diagnostics_summary">Gửi một bài kiểm tra hoặc xem lại các sự kiện gần đây</string>
+    <string name="main_updates_summary">Phiên bản và thông báo</string>
+    <string name="main_about">Về ứng dụng này</string>
+    <string name="main_about_summary">Giấy phép và nguồn</string>
+    <string name="main_back_to_settings">Quay lại cài đặt</string>
+    <string name="palette_custom_contrast">Ứng dụng điều chỉnh màu đã chọn để giữ cho văn bản có thể đọc được.</string>
+    <string name="appearance_palette">Bảng màu</string>
+    <string name="main_app_theme">Chủ đề ứng dụng</string>
+    <string name="main_api_token">API mã thông báo</string>
+    <string name="main_api_token_description">Plugin bổ sung token cho bạn. Trong Send Intent, tự dán nó. Nếu bạn thay đổi mã thông báo, hãy lưu lại hành động của mình.</string>
+    <string name="main_generate_token">Tạo một token mới</string>
+    <string name="main_allow_unauthenticated">Cho phép các lệnh mà không cần mã thông báo</string>
+    <string name="main_unauthenticated_warning">Bất kỳ ứng dụng nào cũng có thể gửi lệnh và đọc dữ liệu sự kiện. Các ứng dụng khác có thể gửi sự kiện giả mạo TAPPED ngay cả khi tùy chọn này tắt.</string>
+    <string name="main_allow_open_app">Hãy để hòn đảo mở ứng dụng này</string>
+    <string name="main_open_app_note">Khi điều này được tắt, cử chỉ sẽ gửi một sự kiện đến Tasker mà không cần mở ứng dụng.</string>
+    <string name="main_manual_json_test">Thử nghiệm với JSON</string>
+    <string name="main_paste_configuration">Dán JSON</string>
+    <string name="main_configuration_error">Lỗi cấu hình: %1$s</string>
+    <string name="main_event_log">Sự kiện gần đây</string>
+    <string name="main_no_events">Chưa có sự kiện nào.</string>
+    <string name="main_gpl_notice">Không có bảo hành. Bạn có thể phân phối lại và sửa đổi chương trình này theo GPLv3.</string>
+    <string name="main_no_active_connection">Không kết nối với Essentials.</string>
+    <string name="main_connected_schema">Kết nối với Essentials · SDK %1$s</string>
+    <string name="main_host_supports_attachments">Tệp đính kèm âm thanh có sẵn.</string>
+    <string name="main_host_no_attachments">Tệp đính kèm âm thanh không khả dụng trong phiên bản Essentials này.</string>
+    <string name="main_revoke_access">Thu hồi quyền truy cập</string>
+    <string name="main_revoke_title">Ngắt kết nối với Essentials?</string>
+    <string name="main_revoke_body">Điều này loại bỏ các yếu tố của add-on khỏi đảo. Để mang chúng trở lại, hãy bật tiện ích bổ sung trong Essentials và cho phép truy cập lại.</string>
+    <string name="warn_track_title_limit">Essentials kiểm tra 120 ký tự đầu tiên của tiêu đề.</string>
+    <string name="warn_cell_text_limit">Mỗi trường thanh nhỏ gọn phù hợp với tối đa 32 ký tự.</string>
+    <string name="warn_switch_title_limit">Tên chuyển đổi có thể hiển thị lên đến 48 ký tự.</string>
+    <string name="preview_approximate">Xem trước gần đúng</string>
+    <string name="main_copyright">Copyright (c) 2026 Nes0x · GNU GPL v3</string>
+    <plurals name="saved_items_count">
+        <item quantity="one">%1$d yếu tố đã lưu</item>
+        <item quantity="other">%1$d các yếu tố đã lưu</item>
+    </plurals>
+    <string name="invalid_tasker_token">Mở lại hành động này trong ứng dụng tự động hóa của bạn và lưu lại.</string>
+    <string name="invalid_configuration">Kiểm tra các thiết lập hành động và lưu lại.</string>
+    <string name="send_invalid_json">Chỉ huy bị từ chối. Kiểm tra định dạng JSON</string>
+    <string name="send_rejected">Chỉ huy bị từ chối: %1$s</string>
+    <string name="query_fork">Truy vấn đã nghỉ hưu</string>
+    <string name="plugin_forkstate">Nhà nước đã nghỉ hưu</string>
+    <string name="variable_kind_description">Loại phần tử đảo: item, brief, attach or option</string>
+    <string name="variable_key_description">ID phần tử</string>
+    <string name="variable_gesture_description">Hành động hoặc cử chỉ kích hoạt sự kiện</string>
+    <string name="variable_id_description">Nút hoặc chuyển đổi ID</string>
+    <string name="variable_value_description">Giá trị nút, văn bản đã gửi, số trang hoặc trạng thái chuyển đổi</string>
+    <string name="variable_data_description">Thêm dữ liệu từ phần tử</string>
+    <string name="variable_installed_description">Cho dù Essentials được cài đặt</string>
+    <string name="variable_connected_description">Ứng dụng có được kết nối với Essentials</string>
+    <string name="variable_version_description">Phiên bản Essentials</string>
+    <string name="variable_fork_description">Truy vấn đã nghỉ hưu này luôn trả về false.</string>
+    <string name="variable_active_description">Cho dù phần tử được lưu và chưa hết hạn</string>
+    <string name="variable_items_description">ID của các yếu tố đã lưu chưa hết hạn</string>
+    <string name="inline_provider_card_preview_sdk">Xem trước thẻ tùy chỉnh</string>
+    <string name="inline_view_gestures_and_lifecycle_3603f4ee" formatted="false">Xem cử chỉ và sự kiện</string>
+    <string name="inline_option_expiry_5fe7e813" formatted="false">Khi công tắc được gỡ bỏ</string>
+    <string name="inline_copy_for_tasker_6c1fd501" formatted="false">Sao chép cho Tasker</string>
+    <string name="inline_tasker_extra_copied_7bd412db" formatted="false">Được sao chép. Dán nó vào trường Extra trong Send Intent.</string>
+    <string name="inline_json_copied_4e2e2521" formatted="false">JSON sao chép.</string>
+    <string name="inline_export_and_test_skip_unsuppo_911281cb" formatted="false">Xuất khẩu và kiểm tra bỏ qua hẹn giờ đã nghỉ hưu và swipe callbacks. Các thiết lập khác vẫn còn trong dự thảo.</string>
+    <string name="inline_live_preview_approximate_bcee1a01" formatted="false">Xem trước (xấp xỉ)</string>
+    <string name="inline_change_type_76b6f152" formatted="false">Đổi loại?</string>
+    <string name="inline_unsaved_changes_will_be_lost_b7b9e089" formatted="false">Những thay đổi chưa được cứu sẽ bị mất.</string>
+    <string name="inline_change_de2d4f3d" formatted="false">Thay đổi</string>
+    <string name="inline_cancel_369629f8" formatted="false">Hủy</string>
+    <string name="inline_invalid_json_959b6058" formatted="false">Không hợp lệ JSON</string>
+    <string name="inline_clear_the_form_a14da88f" formatted="false">Xóa hình thức?</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Bạn sẽ mất đi những giá trị mà bạn đã nhập.</string>
+    <string name="inline_clear_7c4091b8" formatted="false">Rõ ràng</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Tùy chọn đã nghỉ hưu</string>
+    <string name="inline_view_preview_29c42fe5">Khi mở rộng</string>
+    <string name="inline_warnings_1_s_ccf2942d">Cảnh báo (%1$s)</string>
+    <string name="inline_conditional_on_tasker_variab_a56aa58f" formatted="false">Tasker cung cấp các giá trị này</string>
+    <string name="inline_this_action_closes_the_page_8835fa87" formatted="false">Hành động này đóng trang ngay khi mở ra.</string>
+    <string name="inline_no_effect_a38d35e3" formatted="false">Không có hiệu lực</string>
+    <string name="inline_review_action_order_58d95e93" formatted="false">Xem lại lệnh hành động</string>
+    <string name="inline_entries_must_contain_1_to_23_5c6b8cb5" formatted="false">Thêm 1 đến 23 yếu tố hợp lệ.</string>
+    <string name="inline_without_key_the_action_targe_ecd5e264" formatted="false">Để trống ID để sử dụng “default”.</string>
+    <string name="inline_missing_key_each_new_item_wi_05645e4d" formatted="false">Nếu không có ID, phần tử mới thay thế phần tử có ID “default”.</string>
+    <string name="inline_exp_progress_will_be_limited_713fcb16" formatted="false">Nhập tiến trình từ 0 đến 100.</string>
+    <string name="inline_expanded_timeout_s_must_be_b_249a65b7" formatted="false">Nhập một khoảng thời gian từ 0 đến 86400 giây.</string>
+    <string name="inline_expanded_timeout_s_requires_84f3daa1" formatted="false">Bật chế độ xem mở rộng để đặt hẹn giờ.</string>
+    <string name="inline_exp_height_must_be_1_s_2_s_d_b54aa468">Đặt chiều cao giữa %1$s và %2$s dp.</string>
+    <string name="inline_page_height_will_be_limited_b86464b6" formatted="false">Đặt chiều cao trang giữa 80 và 640 dp.</string>
+    <string name="inline_compact_cells_requires_a_jso_a214bca0" formatted="false">Sử dụng một hoặc hai ô có ID khác nhau. Nếu không thì thanh compact sử dụng bố cục tiêu chuẩn của nó.</string>
+    <string name="inline_the_card_collapses_on_tap_fo_d6c58147" formatted="false">Trang đóng lại trước khi bạn có thể sử dụng các nút. Chọn Hiển thị trang để giữ cho nó mở.</string>
+    <string name="inline_expand_requires_an_expanded_90862851" formatted="false">Bật chế độ xem mở rộng để mở bảng điều khiển.</string>
+    <string name="inline_merge_updates_only_supplied_b342f200" formatted="false">Chỉ những cài đặt bạn đã nhập sẽ thay đổi.</string>
+    <string name="inline_1_s_invalid_color_2_s_ef67e49c">%1$s: màu sắc không hợp lệ “%2$s”.</string>
+    <string name="inline_exp_pages_requires_a_json_li_2f076d5e" formatted="false">Thêm 1 đến 8 trang với nội dung.</string>
+    <string name="inline_1_s_large_base64_data_reduce_793674a4">%1$s · Giảm kích thước hình ảnh. Giới hạn tin nhắn là khoảng 1 MB.</string>
+    <string name="inline_dismissible_swiping_keeps_th_d040e6d7" formatted="false">Vuốt đóng khung nhìn nhưng giữ nguyên phần tử được lưu.</string>
+    <string name="inline_open_app_falls_back_to_callb_cbf1e6f1" formatted="false">Mở ứng dụng tắt trong Cài đặt. Cử chỉ sẽ thông báo Tasker thay vào đó.</string>
+    <string name="inline_file_too_large_dc04ba32" formatted="false">Tập tin quá lớn</string>
+    <string name="inline_export_excludes_the_token_im_ca5153a6" formatted="false">Dữ liệu được sao chép không bao gồm mã thông báo của bạn. Chọn Nhập để áp dụng thay đổi dán.</string>
+    <string name="inline_paste_2e1acf23" formatted="false">Dán</string>
+    <string name="inline_copy_9aafa61c" formatted="false">Copy</string>
+    <string name="inline_open_file_18ec11d2" formatted="false">Mở file</string>
+    <string name="inline_save_file_14bfef85" formatted="false">Lưu tập tin</string>
+    <string name="inline_import_580ed47d" formatted="false">Nhập khẩu</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Các dự án được lưu trên thiết bị này mà không có mã thông báo. Cứu một dự án không gửi gì đến đảo.</string>
+    <string name="inline_project_name_4dfc9d1b" formatted="false">Tên dự án</string>
+    <string name="inline_save_as_new_b866dc44" formatted="false">Tiết kiệm như mới</string>
+    <string name="inline_update_42940a34" formatted="false">Cập nhật</string>
+    <string name="inline_search_a52581e4" formatted="false">Tìm kiếm</string>
+    <string name="inline_all_b05db1a9" formatted="false">Tất cả</string>
+    <string name="inline_rename_3b70a9be" formatted="false">Đổi tên</string>
+    <string name="inline_duplicate_ae837577" formatted="false">Nhân đôi</string>
+    <string name="inline_confirm_deletion_e53754be" formatted="false">Xác nhận xóa</string>
+    <string name="inline_delete_df25eeee" formatted="false">Xóa</string>
+    <string name="inline_saved_island_entries_0316348b" formatted="false">Các yếu tố đảo đã cứu</string>
+    <string name="inline_custom_action_c1beb7c4" formatted="false">Hành động tùy chỉnh:</string>
+    <string name="inline_send_event_967dab18" formatted="false">@string/builder_action_callback</string>
+    <string name="inline_ignore_6968b73c" formatted="false">Bỏ qua</string>
+    <string name="inline_hide_action_options_190deb30" formatted="false">Ẩn các tùy chọn</string>
+    <string name="inline_all_actions_and_order_8fe4c8b6" formatted="false">Mọi hành động và trật tự</string>
+    <string name="inline_provide_1_to_23_items_in_ent_543d4c5e" formatted="false">Cung cấp 1 đến 23 yếu tố trong các mục.</string>
+    <string name="inline_a_batch_updates_items_send_c_480f1bba" formatted="false">Một nhóm chỉ lưu các yếu tố. Gửi lệnh, chẳng hạn như mở một bảng điều khiển, riêng biệt.</string>
+    <string name="inline_unknown_action_1_s_d764d85a">Hành động không rõ: %1$s</string>
+    <string name="manage_token">Hiển thị hoặc thay đổi token</string>
+    <string name="token_value">Token</string>
+    <string name="save_token">Lưu token</string>
+    <string name="change_token">Thay đổi token?</string>
+    <string name="token_warning">Lưu Tasker hành động và hồ sơ sẽ ngừng hoạt động cho đến khi bạn lưu lại chúng. Cập nhật token trong Send Intent quá.</string>
+    <string name="licenses">Giấy phép</string>
+    <string name="signature_detail">Giấy chứng nhận ký tên vân tay\n%1$s</string>
+    <string name="portable_explanation">Các tùy chọn đã nghỉ hưu này không có sẵn trong các cấu hình mới Essentials.</string>
+    <string name="no_matches">Không có yếu tố phù hợp</string>
+    <string name="unsupported_target">Chọn loại khác. Lệnh này không thể được sử dụng với %1$s.</string>
+    <string name="variable_delivery_description">Mã trạng thái lệnh</string>
+    <string name="variable_feedback_description">Command kết quả và bỏ qua những thay đổi</string>
+    <string name="delivery_sent">Gửi đến Essentials. Kiểm tra đảo để biết kết quả.</string>
+    <string name="delivery_offline">Không được gửi. Kết nối với Essentials trước.</string>
+    <string name="delivery_pending">Chờ gửi đi.</string>
+    <string name="delivery_cancelled">Không được gửi. Kết nối hoặc phần tử đã thay đổi. Thử lại lần nữa đi.</string>
+    <string name="delivery_failed">Không thể xác nhận giao hàng. Kiểm tra kết nối đến Essentials.</string>
+    <string name="delivery_blocked">Cho phép ứng dụng mở trong cài đặt tích hợp.</string>
+    <string name="delivery_wrong_type">Lệnh này chỉ hoạt động với các thanh nhỏ gọn.</string>
+    <string name="delivery_brief_inactive">Mở thẻ tổng quan này và thử lại.</string>
+    <string name="delivery_missing">Thanh nhỏ gọn không tìm thấy. Kiểm tra ID hoặc lưu thanh nhỏ gọn trước.</string>
+    <string name="delivery_no_line">Để hiển thị dòng, hãy bật “Cho phép dòng” trong Tùy chọn.</string>
+    <string name="delivery_no_view">Kích hoạt chế độ xem mở rộng và thêm nội dung vào thanh nhỏ gọn.</string>
+    <string name="delivery_saved">Đã lưu trong ứng dụng.</string>
+    <string name="delivery_no_match">Không có phần tử phù hợp để loại bỏ.</string>
+    <string name="delivery_removed">Bị xóa khỏi ứng dụng · %1$d.</string>
+    <string name="delivery_resync">Danh sách sẽ cập nhật khi bạn kết nối lại.</string>
+    <string name="delivery_follow_up">Yêu cầu tiếp theo</string>
+    <string name="delivery_no_audio">Bảng điều khiển âm thanh bỏ qua. Kiểm tra xem Essentials có hỗ trợ tệp đính kèm âm thanh hay không.</string>
+    <string name="delivery_no_extensions">Thời gian nghỉ hưu hoặc các hành động vuốt đã được bỏ qua. Các cài đặt khác đã được giữ lại.</string>
+    <string name="connection_approval">Trong Essentials, Open Island → Các ứng dụng trên đảo, bật Tasker Island Integration và cho phép truy cập.</string>
+    <string name="connection_verify">Không thể xác minh quyền truy cập. Kiểm tra xem Essentials đến từ đâu. Nếu bạn tin tưởng nó, hãy cho phép truy cập lại dưới các ứng dụng Island.</string>
+    <string name="connection_disconnected">Truy cập được cấp. Để kết nối lại, hãy kiểm tra xem Đảo và tiện ích bổ sung này có bật trong Essentials không.</string>
+    <string name="essentials_github">Essentials trên GitHub</string>
+    <string name="settings_brief">Cài đặt tổng quan</string>
+    <string name="settings_attach">Cài đặt đính kèm</string>
+    <string name="settings_island">Cài đặt đảo</string>
+    <string name="settings_failed">Không thể mở cài đặt. Mở Essentials và chọn Đảo.</string>
+    <string name="help_brief">Trong Essentials, Open Island → Tổng quan → Phần và kiểm tra xem tiện ích bổ sung có được bật không.</string>
+    <string name="help_option">Mở tiện ích bổ sung trong các ứng dụng Island để tìm công tắc.</string>
+    <string name="help_attach">Mở rộng trình phát và cho phép tệp đính kèm âm thanh trong cài đặt Đảo.</string>
+    <string name="help_track">Chơi theo dõi được lựa chọn và mở rộng người chơi.</string>
+    <string name="help_pill">Trong các ứng dụng Island, hãy đảm bảo tiện ích bổ sung này hiển thị.</string>
+    <string name="help_missing">Không thể nhìn thấy yếu tố?</string>
+    <string name="help_hidden">Bật “Show compact bar” trong trình chỉnh sửa và gửi lại.</string>
+    <string name="help_page">Bật trang thẻ trong Tùy chọn để sử dụng các nút.</string>
+    <string name="help_unsupported">Tệp đính kèm âm thanh không khả dụng. Kiểm tra bản cập nhật Essentials.</string>
+    <string name="help_view">Nếu bảng điều khiển trống, hãy kiểm tra xem Essentials có cho phép xem tùy chỉnh cho tiện ích bổ sung này hay không.</string>
+    <string name="impact_batch">Cứu nhóm. Các yếu tố có cùng loại và ID sẽ được cập nhật.</string>
+    <string name="impact_new">Bạn sẽ thêm một phần tử.</string>
+    <string name="impact_merge">Chỉ những trường bạn điền vào sẽ thay đổi.</string>
+    <string name="impact_replace">Bạn sẽ thay thế phần tử đã lưu bằng ID này.</string>
+    <string name="impact_lost">Để nhường chỗ, ứng dụng sẽ loại bỏ</string>
+    <string name="impact_expand">Sau khi gửi, ứng dụng sẽ yêu cầu mở rộng.</string>
+    <string name="impact_peek">Sau khi gửi, ứng dụng sẽ yêu cầu dòng.</string>
+    <string name="impact_expiry">Nguyên tố sẽ biến mất sau %1$s s.</string>
+    <string name="impact_remove">Các yếu tố cần loại bỏ khỏi ứng dụng và Essentials: %1$d. Các dự án và hồ sơ Tasker sẽ được lưu giữ.</string>
+    <string name="impact_resend">Gửi danh sách hiện tại đến Essentials.</string>
+    <string name="impact_open">Yêu cầu Essentials mở Tasker Island Integration.</string>
+    <string name="impact_line">Yêu cầu hiển thị dòng. Đợi 10 giây giữa các yêu cầu.</string>
+    <string name="impact_view">Yêu cầu mở rộng tầm nhìn. Chờ 30 giây giữa các yêu cầu.</string>
+    <string name="review_check">Kiểm tra cấu hình</string>
+    <string name="review_invalid">Không được gửi. Kiểm tra các giá trị loại, ID và trường.</string>
+    <string name="review_details">Chi tiết</string>
+    <string name="review_offline_remove">Các yếu tố sẽ bị xóa khỏi ứng dụng. Essentials nhận được danh sách cập nhật khi nó kết nối lại.</string>
+    <string name="review_offline">Các yếu tố đã lưu sẽ đạt Essentials khi nó kết nối lại. Các lệnh một lần như Expand sẽ không chạy lại.</string>
+    <string name="help_no_effect">Không có chuyện gì sao?</string>
+    <string name="help_open">Kiểm tra quyền mở ứng dụng từ Island trong Essentials.</string>
+    <string name="help_expand">Chờ 30 giây và kiểm tra quyền truy cập xem tùy chỉnh trong Essentials.</string>
+    <string name="help_peek">Cho phép add-on này hiển thị một dòng và bật “Line peek” trong Essentials. Đóng bất kỳ bảng điều khiển Đảo mở nào và đợi 10 giây trước khi thử lại.</string>
+    <string name="review_save">Lưu trong ứng dụng</string>
+    <string name="review_send">Gửi lệnh</string>
+    <string name="warn_panel_only">Các thanh nhỏ gọn và dòng được tắt. Sử dụng lệnh để mở chế độ xem mở rộng nếu có.</string>
+    <string name="warn_hidden">Bật “Show compact bar” để xem bằng máy ảnh.</string>
+    <string name="after_send_choose_one">Sau khi gửi, bạn có thể hiển thị dòng hoặc mở chế độ xem mở rộng, không phải cả hai.</string>
+    <string name="warn_swipe">Sự kiện này không còn nữa.</string>
+    <string name="warn_long_press">Một hành động báo chí dài được đặt trong Essentials được ưu tiên.</string>
+    <string name="warn_tone">Essentials thiết lập màu văn bản thanh nhỏ gọn.</string>
+    <string name="warn_brief_card_tap_replaces_page">Trên các phiên bản được hỗ trợ của Essentials, thẻ chạy hành động chạm của nó thay vì mở trang.</string>
+    <string name="warn_brief_card_tap_unsupported">Phiên bản này của Essentials không hỗ trợ các hành động chạm tùy chỉnh trên thẻ tổng quan.</string>
+    <string name="warn_emoji">Xóa hình ảnh để hiển thị biểu tượng cảm xúc.</string>
+    <string name="review_test">Kiểm tra trước khi thêm</string>
+    <string name="review_json">Không thể đọc được cấu hình. Kiểm tra định dạng JSON</string>
+    <string name="warn_priority">Xóa ưu tiên ghi đè để sử dụng ưu tiên thường xuyên.</string>
+    <string name="builder_shape_empty_preview">Tiêu đề thẻ</string>
+    <string name="brief_shape_unsupported">Phiên bản Essentials của bạn chỉ hiển thị các thẻ rộng và sử dụng bố cục riêng của nó.</string>
+    <string name="review_audio_unavailable">Để thử phần đính kèm này, hãy kết nối với phiên bản Essentials hỗ trợ tệp đính kèm âm thanh.</string>
+    <string name="export_preview_tasker_values">Tasker điền vào các biến khi nhiệm vụ chạy. Đặt các biến của riêng bạn trước hành động add-on.</string>
+    <string name="brief_shape_pair_hint">Để trộn các thẻ vuông và rộng, hãy cung cấp cho mỗi thẻ một ID khác nhau và chọn hình dạng của nó ở đây. Một hình dạng được đặt cho tiện ích bổ sung này trong Essentials ghi đè các lựa chọn cá nhân.</string>
+    <string name="review_sample_value">Ví dụ</string>
+    <string name="review_sample_warning">Bản xem trước này sử dụng dữ liệu mẫu. Để xem các giá trị thực, hãy chạy nhiệm vụ trong Tasker.</string>
+    <string name="review_send_literal">Dù sao cũng gửi đi</string>
+    <string name="review_save_literal">Dù sao cũng tiết kiệm</string>
+    <string name="review_send_literal_warning">Bài kiểm tra sử dụng các tên biến như được viết chứ không phải các giá trị mẫu.</string>
+    <string name="review_literal_unavailable">Tasker cần điền vào các trường khác ngoài văn bản trước khi bài kiểm tra này có thể chạy. Chạy nhiệm vụ trong Tasker.</string>
+    <string name="review_command_not_run">Tasker điền vào các biến khi nhiệm vụ chạy. Lệnh này sẽ không chạy trong bản xem trước.</string>
+    <string name="review_sent_short">Gửi đến Essentials</string>
+    <string name="review_saved_offline">Đã lưu trong ứng dụng. Không được gửi.</string>
+    <string name="review_audio_skipped">Essentials không thể sử dụng sự gắn bó này</string>
+    <string name="review_extensions_short">Các lựa chọn đã nghỉ hưu được bỏ qua khi xuất khẩu cho Essentials.</string>
+    <string name="review_follow_up_short">Xem trước hoặc mở đầu: %1$s</string>
+    <string name="profile_offer_title">Lưu một hồ sơ Tasker quá?</string>
+    <string name="profile_offer_description">Template đã sẵn sàng. Hồ sơ bao gồm một nhiệm vụ và cho biết Tasker khi nào nên chạy nó.</string>
+    <string name="profile_offer_save">Lưu tập tin hồ sơ</string>
+    <string name="profile_offer_skip">Không phải bây giờ</string>
+    <string name="profile_intro">Chọn một hồ sơ, lưu các tập tin, sau đó nhập nó trong Tasker.</string>
+    <string name="profile_battery">Mức pin sống</string>
+    <string name="profile_battery_desc">Cập nhật thanh nhỏ gọn khi mức pin thay đổi.</string>
+    <string name="profile_charging_desc">Xuất hiện khi bạn cắm vào. Biến mất khi bạn rút phích cắm.</string>
+    <string name="profile_help">Làm thế nào để nhập hồ sơ?</string>
+    <string name="profile_import_step">Giữ tab Profiles trong Tasker và chọn Import. Không nhập khẩu từ thanh dự án.</string>
+    <string name="profile_setup_step">Nếu bạn đã lưu mà không có mã thông báo, hãy mở từng Hành động trên đảo trong Tasker. Chọn Xuất khẩu → Lưu trong Tasker, sau đó bật hồ sơ.</string>
+    <string name="profile_open_tasker">Mở Tasker</string>
+    <string name="profile_private_warning">Tệp riêng tư chứa mã truy cập của bạn. Đừng chia sẻ nó. Xóa nó sau khi nhập hồ sơ.</string>
+    <string name="profile_save_private">Chỉ dành cho tôi</string>
+    <string name="profile_save_shareable">Lưu mà không có mã thông báo</string>
+    <string name="profile_private_saved">Hồ sơ riêng tư được lưu. Trong Tasker, giữ Profiles và chọn Import. Xóa file sau khi nhập.</string>
+    <string name="profile_private_local_only">Chọn một thư mục trên thiết bị này cho một tập tin với mã thông báo của bạn.</string>
+    <string name="profile_saved">File lưu lại. Trong Tasker, giữ Profiles và chọn Import.</string>
+    <string name="profile_save_failed">Không thể lưu tệp hồ sơ.</string>
+    <string name="image_size_title">Hình ảnh quá lớn</string>
+    <string name="image_size_confirm">Hình ảnh này quá lớn so với Tasker. Lưu phần còn lại mà không có nó, hoặc quay trở lại và sử dụng một hình ảnh nhỏ hơn.</string>
+    <string name="image_size_save_without">Lưu mà không có hình ảnh</string>
+    <string name="image_size_omitted">Hình ảnh bị bỏ qua vì nó quá lớn.</string>
+    <string name="tasker_size_title">Cấu hình quá lớn</string>
+    <string name="tasker_size_reduce">Có quá nhiều dữ liệu để gửi đến Tasker. Sử dụng hình ảnh nhỏ hơn hoặc ít hơn và thử lại.</string>
+    <string name="line_preview_label">Bản xem trước dòng</string>
+    <string name="pill_text_colors_from_essentials">Essentials điều khiển màu văn bản thanh nhỏ gọn.</string>
+    <string name="pill_icon_chip_hint">Đối với các biểu tượng sử dụng điểm nhấn Island, chế độ chip đặt dấu trên nền và vẽ biểu tượng màu đen. Tắt \"Hiển thị dưới dạng chip\" để tiện ích này sử dụng dấu trên biểu tượng.</string>
+    <string name="tone_follows_essentials">Điều này theo màu sắc hiện tại của đảo. Nó có thể thay đổi theo âm nhạc.</string>
+    <string name="export_save_does_not_run">Lưu ở đây cấu hình hành động. Chạy nhiệm vụ trong Tasker để gửi phần tử.</string>
+    <string name="export_copy_does_not_send">Sao chép không gửi bất cứ thứ gì. Để thử ngay bây giờ, hãy chọn Test.</string>
+    <string name="builder_line_tap_note">Nhấn vào dòng sẽ mở ra chế độ xem mở rộng nếu nó được bật. Nó không chạy hành động chạm của thanh nhỏ gọn.</string>
+    <string name="builder_document_failed">Không thể sử dụng nó JSON hoặc tập tin. Mở Import JSON để thử lại.</string>
+    <string name="builder_document_saved">JSON file lưu lại.</string>
+    <string name="builder_library_failed">Không thể cập nhật thư viện. Mở nó ra để thử lại.</string>
+    <string name="builder_feedback_topic_line">Dòng văn bản</string>
+    <string name="builder_feedback_topic_colors">Màu sắc biểu tượng</string>
+    <string name="builder_feedback_topic_gestures">Cử chỉ</string>
+    <string name="builder_feedback_topic_id">ID phần tử</string>
+    <string name="builder_feedback_topic_tasker">Tasker các biến</string>
+    <string name="builder_feedback_topic_export">Xuất</string>
+    <string name="builder_feedback_topic_brief">Tổng quan thẻ</string>
+    <string name="builder_feedback_topic_image">Hình ảnh</string>
+    <string name="builder_inline_full_preview_hint">Mở rộng bản xem trước để xem toàn bộ chế độ xem.</string>
+    <string name="builder_appearance_preview_note">Hãy thử các điều khiển ở đây. Bản xem trước không gửi gì đến Tasker hoặc Essentials.</string>
+    <string name="builder_feedback_open">Xem phản hồi</string>
+    <string name="main_navigation_tip">Cử chỉ mới · Vuốt sang trái bất cứ nơi nào trên màn hình để mở trình chỉnh sửa và di chuyển qua các bước. Vuốt sang phải để quay lại.</string>
+    <string name="appearance_reduce_motion">Giảm chuyển động</string>
+    <string name="appearance_reduce_motion_description">Hiển thị các trang và bảng mà không cần chuyển tiếp. Phản hồi vẫn hiển thị.</string>
+    <string name="preview_interaction_note">Chạm hoặc giữ thanh hoặc đường nhỏ gọn để xem hành động của nó. Không có gì được gửi đến.</string>
+    <string name="preview_interaction_tap">Thử một vòi nước</string>
+    <string name="preview_interaction_hold">Hãy thử một báo chí dài</string>
+    <string name="preview_interaction_tapped">Nhấn</string>
+    <string name="preview_interaction_held">Nhấn và giữ</string>
+    <string name="preview_interaction_host_default">Essentials Quyết định</string>
+    <string name="preview_interaction_variable">Tasker đặt hành động khi nó chạy</string>
+    <string name="preview_interaction_summary">%1$s · %2$s: %3$s</string>
+    <string name="preview_capsule_toggle">Viên nang</string>
+    <string name="preview_interaction_short_note">Chạm hoặc giữ. Không có gì được gửi đến.</string>
+    <string name="preview_controls_note">Hãy thử các điều khiển ở đây. Không có gì được gửi đến.</string>
+    <string name="preview_option_on">Bật lên</string>
+    <string name="preview_option_off">Tắt đi</string>
+    <string name="preview_brief_tapped">Chạm vào thẻ tổng quan</string>
+    <string name="preview_panel_tapped">Bảng điều khiển khai thác</string>
+    <string name="preview_attachment_hide">Ẩn bảng điều khiển</string>
+    <string name="preview_attachment_show">Hiển thị bảng điều khiển âm thanh</string>
+    <string name="preview_attachment_hidden">Bảng điều khiển âm thanh ẩn trong bản xem trước</string>
+    <string name="preview_attachment_shown">Bảng âm thanh được hiển thị trong bản xem trước</string>
+    <string name="preview_line_opens_view">Mở ra cái nhìn mở rộng</string>
+    <string name="preview_line_no_view">Không có tầm nhìn mở rộng để mở</string>
+    <string name="preview_brief_opened">Trang tổng quan mở ra</string>
+    <string name="unknown_tasker_variable">Khuyết danh Tasker biến: %1$s</string>
+    <string name="invalid_tasker_query">Chọn những gì để kiểm tra trong Tasker.</string>
+    <string name="app_language">Ngôn ngữ ứng dụng</string>
+    <string name="language_no_results">Không có ngôn ngữ phù hợp</string>
+    <string name="whats_new_language_body">Tìm kiếm theo tên hoặc mã ngôn ngữ. Trình chỉnh sửa và Tasker biên tập viên sử dụng lựa chọn của bạn.</string>
+    <string name="whats_new_translation_body">Giữ một hàng để dịch nó hoặc xem xét các nhãn bị thiếu trong Cài đặt. Bạn có thể xuất khẩu các thay đổi của mình là XML. Bước xuất khẩu bây giờ tập trung vào cấu hình của bạn.</string>
+    <string name="whats_new_hosts">Ứng dụng tự động</string>
+    <string name="whats_new_hosts_body">Sử dụng cùng một plug-in trong Tasker, MacroDroid hoặc Automate. Chọn một hành động trên đảo, sự kiện hoặc điều kiện.</string>
+
+    <!-- whats_new_strings.xml -->
+    <string name="whats_new_version">Phiên bản %1$s</string>
+    <string name="whats_new_preview">Thanh nhỏ gọn và đường dây trong nháy mắt</string>
+    <string name="whats_new_preview_body">Bản xem trước được ghim cho thấy thanh nhỏ gọn rộng hơn và đường thẳng với nhau khi cả hai đều vừa vặn. Chạm hoặc vuốt xuống để mở rộng. Bật Capsule để xem cái nhìn màu sắc.</string>
+    <string name="whats_new_test">Xem trước hoặc thử nghiệm trên đảo</string>
+    <string name="whats_new_test_body">Hãy thử thẻ tổng quan, công tắc, nút và trang trong bản xem trước mà không cần gửi bất cứ thứ gì. Chọn thử nghiệm cho một bài kiểm tra thực tế trong Essentials.</string>
+    <string name="whats_new_feedback">Phản hồi ở một nơi</string>
+    <string name="whats_new_feedback_body">Phản hồi cho thấy cảnh báo, lý do một yếu tố có thể bị ẩn và kết quả thử nghiệm mới nhất.</string>
+    <string name="whats_new_navigation">Các tùy chọn và điều hướng rõ ràng hơn</string>
+    <string name="whats_new_navigation_body">Vuốt để thay đổi bước hoặc màn hình. Để giảm hình ảnh động, mở Settings → Appearance → Giảm chuyển động.</string>
+    <string name="whats_new_images">Thêm nhiều cách để thêm hình ảnh</string>
+    <string name="whats_new_images_body">Chọn một hình ảnh từ các tập tin của bạn, một liên kết hình ảnh, hoặc một Tasker biến. Hình ảnh được liên kết không được lưu vào Tải xuống.</string>
+    <string name="whats_new_fixes">Một người xây dựng ổn định hơn</string>
+    <string name="whats_new_fixes_body">Cuộn không còn đóng bản xem trước do nhầm lẫn. Một thử nghiệm không còn hiển thị thanh nhỏ gọn mặc định hai lần.</string>
+    <string name="whats_new_original">Bản gốc Essentials</string>
+    <string name="whats_new_original_body">Tiện ích bổ sung sử dụng các tính năng được hỗ trợ bởi bản gốc Essentials.</string>
+    <string name="whats_new_options">Clearer hỗ trợ các tùy chọn</string>
+    <string name="whats_new_options_body">Cấu hình mới bỏ qua bộ đếm thời gian đã nghỉ hưu, hành động vuốt và các biến thể ứng dụng. Các thanh nhỏ gọn, thẻ tổng quan, tệp đính kèm và công tắc vẫn có sẵn.</string>
+    <string name="whats_new_profiles">Hồ sơ hiện có</string>
+    <string name="whats_new_profiles_body">Hồ sơ hiện tại vẫn mở. Gửi và xuất giữ các cài đặt được hỗ trợ và bỏ qua các tùy chọn đã nghỉ hưu.</string>
+    <string name="whats_new_compact">Không có khoảng trống trong thanh nhỏ gọn</string>
+    <string name="whats_new_compact_body">Văn bản thay thế cho một biểu tượng bị thiếu. Một thanh nhỏ gọn trống rỗng không còn thêm một dấu chấm cho hòn đảo.</string>
+    <string name="whats_new_fields">Các hình thức rõ ràng hơn</string>
+    <string name="whats_new_fields_body">Tin nhắn trỏ đến các trường để sửa. Tên hành động khớp với trong trình soạn thảo và Tasker.</string>
+    <string name="whats_new_expiry">Đã lưu thẻ và Tasker biến</string>
+    <string name="whats_new_expiry_body">Hết hạn được kiểm tra lại sau khi khởi động lại. Hành động mới dừng lại nếu một biến mục tiêu là trống. Bạn vẫn có thể xóa văn bản hiển thị với một giá trị trống.</string>
+</resources>

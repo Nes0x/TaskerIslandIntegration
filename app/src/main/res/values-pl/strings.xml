@@ -16,17 +16,17 @@
     <string name="host_disconnected">Utracono połączenie z Essentials.</string>
     <string name="host_access_revoked">Cofnięto dostęp: %1$s</string>
     <string name="updates_heading">Zainstalowana wersja %1$s</string>
-    <string name="updates_description">Włącz sprawdzanie poniżej, aby aplikacja szukała nowych stabilnych wersji na GitHubie mniej więcej raz dziennie.</string>
+    <string name="updates_description">Mniej więcej raz dziennie sprawdzaj, czy na GitHubie jest nowa stabilna wersja.</string>
     <string name="updates_notification_switch">Sprawdzaj codziennie i powiadamiaj</string>
     <string name="updates_allow_notifications">Zezwól na powiadomienia</string>
-    <string name="updates_enable_again">Włącz sprawdzanie, żeby dostawać powiadomienia o nowych wersjach.</string>
+    <string name="updates_enable_again">Włącz ponownie sprawdzanie aktualizacji, aby dostawać powiadomienia.</string>
     <string name="updates_check_failed">Nie udało się sprawdzić aktualizacji. Spróbuj później.</string>
     <string name="updates_current">Masz aktualną wersję.</string>
     <string name="updates_checking">Sprawdzanie…</string>
     <string name="updates_check">Sprawdź aktualizacje</string>
     <string name="updates_settings_unavailable">Nie udało się otworzyć ustawień powiadomień.</string>
     <string name="updates_no_browser">Nie udało się otworzyć strony wydania.</string>
-    <string name="updates_download">Otwórz wydanie %1$s na GitHubie</string>
+    <string name="updates_download">Zobacz wersję %1$s na GitHubie</string>
     <string name="plugin_event_support">Wybrany event wyspy uruchamia zadanie. Dostępne eventy zależą od wersji Essentials.</string>
     <string name="plugin_event_dismiss_description">Essentials nie wysyła już tego eventu.</string>
     <string name="plugin_event_timeout_description">@string/plugin_event_dismiss_description</string>
@@ -34,15 +34,15 @@
     <string name="main_tab_settings">Ustawienia</string>
     <string name="main_essentials_connected">Połączono z Essentials</string>
     <string name="main_connect_essentials">Połącz z Essentials</string>
-    <string name="main_saved_items_empty">Element pojawi się tutaj, gdy wyślesz go z kreatora lub Taskera.</string>
+    <string name="main_saved_items_empty">Wyślij element z kreatora lub Taskera, a pojawi się tutaj.</string>
     <string name="main_remove">Usuń</string>
     <string name="main_remove_all_items">Usuń wszystkie elementy</string>
     <string name="main_appearance">Wygląd</string>
-    <string name="main_appearance_summary">Motyw i kolory aplikacji</string>
+    <string name="main_appearance_summary">Motyw i kolory</string>
     <string name="main_host">Połączenie z Essentials</string>
     <string name="main_host_summary">Stan połączenia i uprawnienia</string>
     <string name="main_api">Dostęp i integracja</string>
-    <string name="main_api_summary">Otwieranie aplikacji i dostęp do poleceń</string>
+    <string name="main_api_summary">Kto może otwierać aplikację i wysyłać polecenia</string>
     <string name="main_diagnostics">Diagnostyka</string>
     <string name="main_diagnostics_summary">Wyślij test lub sprawdź ostatnie eventy</string>
     <string name="main_updates">Aktualizacje</string>
@@ -54,17 +54,17 @@
     <string name="appearance_palette">Kolorystyka</string>
     <string name="main_app_theme">Motyw aplikacji</string>
     <string name="main_api_token">Token API</string>
-    <string name="main_api_token_description">Wtyczka dodaje token automatycznie. W Send Intent wklej go ręcznie. Po zmianie tokenu zapisz akcje ponownie.</string>
+    <string name="main_api_token_description">Wtyczka sama dodaje token. W Send Intent wklej go ręcznie. Po zmianie tokenu zapisz akcje ponownie.</string>
     <string name="main_generate_token">Wygeneruj nowy token</string>
     <string name="main_allow_unauthenticated">Zezwalaj na polecenia bez tokenu</string>
     <string name="main_unauthenticated_warning">Każda aplikacja będzie mogła wysyłać polecenia i odczytywać dane eventów. Inne aplikacje mogą wysyłać fałszywe komunikaty TAPPED nawet po wyłączeniu tej opcji.</string>
     <string name="main_allow_open_app">Zezwalaj na otwieranie aplikacji z wyspy</string>
     <string name="main_open_app_note">Po wyłączeniu tej opcji gest wyśle event do Taskera bez otwierania aplikacji.</string>
-    <string name="main_manual_json_test">Test z danych JSON</string>
+    <string name="main_manual_json_test">Test z danymi JSON</string>
     <string name="main_paste_configuration">Wklej JSON</string>
     <string name="main_configuration_error">Błąd konfiguracji: %1$s</string>
     <string name="main_event_log">Ostatnie eventy</string>
-    <string name="main_no_events">Nie ma jeszcze eventów.</string>
+    <string name="main_no_events">Brak eventów.</string>
     <string name="main_gpl_notice">Bez gwarancji. Możesz rozpowszechniać i modyfikować program na warunkach GPLv3.</string>
     <string name="main_no_active_connection">Brak połączenia z Essentials.</string>
     <string name="main_connected_schema">Połączono z Essentials · SDK %1$s</string>
@@ -117,7 +117,7 @@
     <string name="inline_cancel_369629f8" formatted="false">Anuluj</string>
     <string name="inline_invalid_json_959b6058" formatted="false">Błędny JSON</string>
     <string name="inline_clear_the_form_a14da88f" formatted="false">Wyczyścić formularz?</string>
-    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Wpisane dane w kreatorze zostaną usunięte.</string>
+    <string name="inline_this_will_discard_the_values_00fc9f66" formatted="false">Utracisz wpisane wartości.</string>
     <string name="inline_clear_7c4091b8" formatted="false">Wyczyść</string>
     <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Wycofane opcje</string>
     <string name="inline_view_preview_29c42fe5">Po rozwinięciu</string>
@@ -150,7 +150,7 @@
     <string name="inline_open_file_18ec11d2" formatted="false">Otwórz plik</string>
     <string name="inline_save_file_14bfef85" formatted="false">Zapisz plik</string>
     <string name="inline_import_580ed47d" formatted="false">Importuj</string>
-    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Projekty są zapisywane na tym urządzeniu bez tokenu. Zapis niczego nie wysyła na wyspę.</string>
+    <string name="inline_saved_locally_without_token_1ac3d92c" formatted="false">Projekty zapisują się na tym urządzeniu bez tokenu. Zapisanie projektu niczego nie wysyła na wyspę.</string>
     <string name="inline_project_name_4dfc9d1b" formatted="false">Nazwa projektu</string>
     <string name="inline_save_as_new_b866dc44" formatted="false">Zapisz jako nowy</string>
     <string name="inline_update_42940a34" formatted="false">Aktualizuj</string>
@@ -182,10 +182,10 @@
     <string name="variable_delivery_description">Kod wyniku polecenia</string>
     <string name="variable_feedback_description">Wynik polecenia i pominięte zmiany</string>
     <string name="delivery_sent">Wysłano do Essentials. Sprawdź wynik na wyspie.</string>
-    <string name="delivery_offline">Nie wysłano. Brak połączenia z Essentials.</string>
+    <string name="delivery_offline">Nie wysłano. Najpierw połącz się z Essentials.</string>
     <string name="delivery_pending">Oczekuje na wysłanie.</string>
     <string name="delivery_cancelled">Nie wysłano. Zmieniło się połączenie lub element. Spróbuj ponownie.</string>
-    <string name="delivery_failed">Nie udało się potwierdzić wysłania. Sprawdź połączenie z Essentials.</string>
+    <string name="delivery_failed">Nie udało się potwierdzić wysyłki. Sprawdź połączenie z Essentials.</string>
     <string name="delivery_blocked">W ustawieniach integracji zezwól na otwieranie aplikacji.</string>
     <string name="delivery_wrong_type">To polecenie działa tylko z pigułkami.</string>
     <string name="delivery_brief_inactive">Otwórz tę kartę w podsumowaniu i spróbuj ponownie.</string>
@@ -195,7 +195,7 @@
     <string name="delivery_saved">Zapisano w aplikacji.</string>
     <string name="delivery_no_match">Nie ma pasującego elementu do usunięcia.</string>
     <string name="delivery_removed">Usunięto z aplikacji · %1$d.</string>
-    <string name="delivery_resync">Lista zaktualizuje się po ponownym połączeniu.</string>
+    <string name="delivery_resync">Lista odświeży się po ponownym połączeniu.</string>
     <string name="delivery_follow_up">Kolejne polecenie</string>
     <string name="delivery_no_audio">Pominięto panel audio. Sprawdź, czy Essentials obsługuje dodatki audio.</string>
     <string name="delivery_no_extensions">Pominięto wycofane akcje po upływie czasu lub przesunięciu. Pozostałe ustawienia zachowano.</string>
@@ -235,7 +235,7 @@
     <string name="review_details">Szczegóły</string>
     <string name="review_offline_remove">Elementy zostaną usunięte z aplikacji. Essentials dostanie nową listę po połączeniu.</string>
     <string name="review_offline">Po ponownym połączeniu Essentials otrzyma zapisane elementy. Jednorazowe polecenia, np. „Rozwiń”, nie wykonają się ponownie.</string>
-    <string name="help_no_effect">Brak efektu?</string>
+    <string name="help_no_effect">Nic się nie stało?</string>
     <string name="help_open">Sprawdź w Essentials zgodę na otwieranie aplikacji z Wyspy.</string>
     <string name="help_expand">Odczekaj 30 s i sprawdź zgodę na własne widoki w Essentials.</string>
     <string name="help_peek">W Essentials zezwól dodatkowi na pokazywanie linii i włącz „Podgląd w jednym wierszu”. Zamknij otwarty panel wyspy i odczekaj 10 sekund przed kolejną próbą.</string>
