@@ -60,7 +60,7 @@
     <string name="main_unauthenticated_warning">Każda aplikacja będzie mogła wysyłać polecenia i odczytywać dane eventów. Inne aplikacje mogą wysyłać fałszywe komunikaty TAPPED nawet po wyłączeniu tej opcji.</string>
     <string name="main_allow_open_app">Zezwalaj na otwieranie aplikacji z wyspy</string>
     <string name="main_open_app_note">Po wyłączeniu tej opcji gest wyśle event do Taskera bez otwierania aplikacji.</string>
-    <string name="main_manual_json_test">Testuj z użyciem JSON</string>
+    <string name="main_manual_json_test">Test z danymi JSON</string>
     <string name="main_paste_configuration">Wklej JSON</string>
     <string name="main_configuration_error">Błąd konfiguracji: %1$s</string>
     <string name="main_event_log">Ostatnie eventy</string>

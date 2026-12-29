@@ -105,7 +105,7 @@ class MaterialUiTest {
     fun polishDiagnosticsExplainsWhereToPasteDataAndFindRecentEvents() {
         composeRule.onNodeWithText("Ustawienia").performClick()
         composeRule.onNodeWithText("Diagnostyka").performScrollTo().performClick()
-        composeRule.onNodeWithText("Test z danych JSON").assertExists()
+        composeRule.onNodeWithText("Test z danymi JSON").assertExists()
         composeRule.onNodeWithText("Wklej JSON").assertExists()
         composeRule.onNodeWithText("Ostatnie eventy").assertExists()
     }
