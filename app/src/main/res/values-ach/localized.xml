@@ -352,8 +352,8 @@
     <string name="invalid_tasker_query">Yer ngo ma imito neno Tasker.</string>
     <string name="app_language">Leb pa app</string>
     <string name="language_no_results">Pe tye leb ma rwate</string>
-    <string name="whats_new_language_body">Yeny ki nying nyo namba me leb. Lugedo ki Tasker ludiro tiyo ki gin ma iyero.</string>
-    <string name="whats_new_translation_body">Bed ki rwom me loko ne onyo nen gin ma tye ka rweny i yub. Itwero cwalo alokaloka ni calo XML. Tyelo tyelo me cwalo jami woko dong tye ka keto tam i kom yub ni.</string>
+    <string name="whats_new_language_body">I twero neno tera ki tam mapol i lebbi.</string>
+    <string name="whats_new_translation_body">Bed ki rwom me loko ne onyo nen gin ma tye ka rweny i yub. Itwero cwalo alokaloka ni calo JSON. Tyelo tyelo me cwalo jami woko dong tye ka keto tam i kom yub ni.</string>
     <string name="whats_new_hosts">Jami ma tiiyo piire kene</string>
     <string name="whats_new_hosts_body">Tii ki gin acel ma ki keto i Tasker, MacroDroid onyo Automate. Yer gin ma ibi timo i cula nam, gin ma otimme onyo kit ma tye kwede.</string>
 

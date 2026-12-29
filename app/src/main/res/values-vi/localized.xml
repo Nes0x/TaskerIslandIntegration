@@ -350,8 +350,8 @@
     <string name="invalid_tasker_query">Chọn những gì để kiểm tra trong Tasker.</string>
     <string name="app_language">Ngôn ngữ ứng dụng</string>
     <string name="language_no_results">Không có ngôn ngữ phù hợp</string>
-    <string name="whats_new_language_body">Tìm kiếm theo tên hoặc mã ngôn ngữ. Trình chỉnh sửa và Tasker biên tập viên sử dụng lựa chọn của bạn.</string>
-    <string name="whats_new_translation_body">Giữ một hàng để dịch nó hoặc xem xét các nhãn bị thiếu trong Cài đặt. Bạn có thể xuất khẩu các thay đổi của mình là XML. Bước xuất khẩu bây giờ tập trung vào cấu hình của bạn.</string>
+    <string name="whats_new_language_body">Nhiều menu, cài đặt và mẹo hiện có sẵn bằng ngôn ngữ của bạn.</string>
+    <string name="whats_new_translation_body">Giữ một hàng để dịch nó hoặc xem xét các nhãn bị thiếu trong Cài đặt. Bạn có thể xuất khẩu các thay đổi của mình là JSON. Bước xuất khẩu bây giờ tập trung vào cấu hình của bạn.</string>
     <string name="whats_new_hosts">Ứng dụng tự động</string>
     <string name="whats_new_hosts_body">Sử dụng cùng một plug-in trong Tasker, MacroDroid hoặc Automate. Chọn một hành động trên đảo, sự kiện hoặc điều kiện.</string>
 

@@ -353,8 +353,8 @@
     <string name="invalid_tasker_query">Escolha o que fazer o check-in Tasker.</string>
     <string name="app_language">Idioma da aplicação</string>
     <string name="language_no_results">Sem idiomas correspondentes</string>
-    <string name="whats_new_language_body">Pesquisar por nome ou código de idioma. O editor e os editores Tasker usam sua seleção.</string>
-    <string name="whats_new_translation_body">Mantenha uma linha para traduzi-lo ou revisar rótulos ausentes em Configurações. Você pode exportar suas alterações como XML. A etapa de exportação agora se concentra na sua configuração.</string>
+    <string name="whats_new_language_body">Agora há mais menus, definições e sugestões no seu idioma.</string>
+    <string name="whats_new_translation_body">Mantenha uma linha para traduzi-lo ou revisar rótulos ausentes em Configurações. Você pode exportar suas alterações como JSON. A etapa de exportação agora se concentra na sua configuração.</string>
     <string name="whats_new_hosts">Aplicativos de automação</string>
     <string name="whats_new_hosts_body">Utilize o mesmo plug-in em Tasker, MacroDroid ou Automate. Escolha uma ação, evento ou condição da Ilha.</string>
 

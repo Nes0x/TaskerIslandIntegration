@@ -352,8 +352,8 @@
     <string name="invalid_tasker_query">Piliin kung ano ang susuriin Tasker.</string>
     <string name="app_language">Wika ng app</string>
     <string name="language_no_results">Walang katugmang mga wika</string>
-    <string name="whats_new_language_body">Maghanap sa pamamagitan ng pangalan o code ng wika. Ginagamit ng editor at Tasker editor ang iyong pagpili.</string>
-    <string name="whats_new_translation_body">Hawakan ang isang hilera upang isalin ito o suriin ang mga nawawalang label sa Mga Setting. Maaari mong i-export ang iyong mga pagbabago bilang XML. Ang hakbang sa pag-export ngayon ay nakatuon sa iyong pagsasaayos.</string>
+    <string name="whats_new_language_body">Higit pang mga menu, mga setting at mga tip ay magagamit na ngayon sa iyong wika.</string>
+    <string name="whats_new_translation_body">Hawakan ang isang hilera upang isalin ito o suriin ang mga nawawalang label sa Mga Setting. Maaari mong i-export ang iyong mga pagbabago bilang JSON. Ang hakbang sa pag-export ngayon ay nakatuon sa iyong pagsasaayos.</string>
     <string name="whats_new_hosts">Mga app ng automation</string>
     <string name="whats_new_hosts_body">Gamitin ang parehong plug-in sa Tasker, MacroDroid o Automate. Pumili ng isang pagkilos, kaganapan o kondisyon ng Island.</string>
 

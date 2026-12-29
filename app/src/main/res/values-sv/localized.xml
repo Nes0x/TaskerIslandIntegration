@@ -351,8 +351,8 @@
     <string name="invalid_tasker_query">Välj vad du ska checka in Tasker.</string>
     <string name="app_language">Appspråk</string>
     <string name="language_no_results">Inga matchande språk</string>
-    <string name="whats_new_language_body">Sök efter namn eller språkkod. Redaktören och Tasker-redaktörerna använder ditt val.</string>
-    <string name="whats_new_translation_body">Håll en rad för att översätta den eller granska saknade etiketter i Inställningar. Du kan exportera dina ändringar som XML. Exportsteget fokuserar nu på din konfiguration.</string>
+    <string name="whats_new_language_body">Fler menyer, inställningar och tips finns nu tillgängliga på ditt språk.</string>
+    <string name="whats_new_translation_body">Håll en rad för att översätta den eller granska saknade etiketter i Inställningar. Du kan exportera dina ändringar som JSON. Exportsteget fokuserar nu på din konfiguration.</string>
     <string name="whats_new_hosts">Appar för automatisering</string>
     <string name="whats_new_hosts_body">Använd samma plugin i Tasker, MacroDroid eller Automate. Välj en resa till Island, händelse eller villkor.</string>
 

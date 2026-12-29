@@ -1,7 +1,11 @@
-# Tasker Island Integration 1.7.0
+# Tasker Island Integration 1.7.1
 
-- Configure Island actions, events and conditions from Tasker, MacroDroid and Automate through one plugin. The save button identifies the calling app.
-- Use the shared editor with a pinned preview, step navigation, drag ordering and language search. Hold a supported control to edit its translation locally.
-- Keep existing profiles, plugin components and the original Essentials pairing. Tasker profile XML and secure raw TAPPED broadcasts stay specific to Tasker.
+## Improvements
+- More menus, settings, setup tips and editor controls are available across all 41 supported languages.
+- Submit your edited text through a single GitHub pull request. The shared translation inbox routes app-specific and shared resources to the right repository.
+- English and Polish setup instructions are clearer.
 
-Requires Android 11 or later and an Essentials build with Island provider support. Use a constant value for the first test. Variable expansion and event handling depend on the automation app.
+## Bug Fixes
+- Regional language choices load their matching translations instead of falling back to English.
+
+Existing Tasker profiles, local translations and compatibility with the original Essentials are preserved. Requires Android 11 or later.

@@ -25,18 +25,18 @@ class WhatsNewUiTest {
         val activity = ui.activity
         ui.runOnIdle {
             activity.getSharedPreferences("whats_new", Context.MODE_PRIVATE).edit().clear().apply()
-            WhatsNewState.record(activity, WhatsNewVersion("1.6.0", 10L))
+            WhatsNewState.record(activity, WhatsNewVersion("1.7.0", 12L))
             val packageInfo = shadowOf(activity.packageManager).getInternalMutablePackageInfo(activity.packageName)
-            packageInfo.versionName = "1.7.0"
-            packageInfo.setLongVersionCode(11L)
+            packageInfo.versionName = "1.7.1"
+            packageInfo.setLongVersionCode(13L)
             packageInfo.firstInstallTime = 100L
             packageInfo.lastUpdateTime = 200L
         }
         ui.activityRule.scenario.recreate()
 
-        ui.onNodeWithText("Version 1.7.0").assertIsDisplayed()
-        ui.onNodeWithText("Clearer supported options").performScrollTo().assertIsDisplayed()
-        ui.onNodeWithText("Existing profiles").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("Version 1.7.1").assertIsDisplayed()
+        ui.onNodeWithText("App language").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("Contribute on GitHub").performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("Done").assertIsDisplayed().performClick()
         ui.activityRule.scenario.recreate()
         ui.onNodeWithText("What's new").assertDoesNotExist()
@@ -44,6 +44,6 @@ class WhatsNewUiTest {
         ui.onNodeWithText("Settings").performClick()
         ui.onNodeWithText("About").performScrollTo().performClick()
         ui.onNodeWithText("What's new").performScrollTo().performClick()
-        ui.onNodeWithText("Version 1.7.0").assertIsDisplayed()
+        ui.onNodeWithText("Version 1.7.1").assertIsDisplayed()
     }
 }

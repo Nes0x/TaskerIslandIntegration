@@ -348,8 +348,8 @@
     <string name="invalid_tasker_query">Қайсысын тексеруді таңдаңыз Tasker.</string>
     <string name="app_language">Қолданба тілі</string>
     <string name="language_no_results">Тілдердің сәйкес келмеуі</string>
-    <string name="whats_new_language_body">Аты-жөнімен немесе тілдік кодпен іздеу. Редактор және Tasker редакторлар сіздің таңдауыңызды пайдаланады.</string>
-    <string name="whats_new_translation_body">Анықтамаларды аудару үшін қатар ұстаңыз немесе \"Секциялар\" дегенді қойыңыз. Өзгерістеріңізді XML. ретінде экспорттай аласыз. Экспортқа шығару қадамдары енді сіздің конфигурацияңызға бағытталған.</string>
+    <string name="whats_new_language_body">Енді көбірек мәзір, параметр мен кеңес қазақ тілінде қолжетімді.</string>
+    <string name="whats_new_translation_body">Анықтамаларды аудару үшін қатар ұстаңыз немесе \"Секциялар\" дегенді қойыңыз. Өзгерістеріңізді JSON. ретінде экспорттай аласыз. Экспортқа шығару қадамдары енді сіздің конфигурацияңызға бағытталған.</string>
     <string name="whats_new_hosts">Автоматтандыру қолданбалары</string>
     <string name="whats_new_hosts_body">Tasker MacroDroid немесе Automate-де бірдей қойындыны пайдаланыңыз. Аралдың іс-әрекеті, оқиғасы немесе жағдайы.</string>
 

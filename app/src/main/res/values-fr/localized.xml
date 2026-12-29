@@ -350,8 +350,8 @@
     <string name="invalid_tasker_query">Choisissez ce que vous souhaitez enregistrer Tasker.</string>
     <string name="app_language">Langue de l’application</string>
     <string name="language_no_results">Aucune langue correspondante</string>
-    <string name="whats_new_language_body">Recherche par nom ou code de langue. Les éditeurs et Tasker utilisent votre sélection.</string>
-    <string name="whats_new_translation_body">Maintenez une ligne pour la traduire ou vérifiez les étiquettes manquantes dans Paramètres. Vous pouvez exporter vos modifications sous XML. L’étape d’export se concentre désormais sur votre configuration.</string>
+    <string name="whats_new_language_body">Plus de menus, de réglages et de conseils sont disponibles dans votre langue.</string>
+    <string name="whats_new_translation_body">Maintenez une ligne pour la traduire ou vérifiez les étiquettes manquantes dans Paramètres. Vous pouvez exporter vos modifications sous JSON. L’étape d’export se concentre désormais sur votre configuration.</string>
     <string name="whats_new_hosts">Applications d\'automatisation</string>
     <string name="whats_new_hosts_body">Utilisez le même plug-in dans Tasker, MacroDroid ou Automate. Choisissez une action, un événement ou une condition de l’îlot.</string>
 

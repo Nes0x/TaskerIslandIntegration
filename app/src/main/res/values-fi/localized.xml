@@ -351,8 +351,8 @@
     <string name="invalid_tasker_query">Valitse, mitä kirjaudu sisään Tasker.</string>
     <string name="app_language">Sovelluksen kieli</string>
     <string name="language_no_results">Ei yhteensopivia kieliä</string>
-    <string name="whats_new_language_body">Hae nimen tai kielikoodin perusteella. Toimittaja ja Tasker toimittajat käyttävät valintaasi.</string>
-    <string name="whats_new_translation_body">Pidä riviä painettuna, jos haluat kääntää sitä tai tarkastella puuttuvia tarroja asetuksissa. Voit viedä muutokset XML. Vientivaihe keskittyy nyt kokoonpanoosi.</string>
+    <string name="whats_new_language_body">Lisää valikoita, asetuksia ja vinkkejä on nyt saatavilla omalla kielelläsi.</string>
+    <string name="whats_new_translation_body">Pidä riviä painettuna, jos haluat kääntää sitä tai tarkastella puuttuvia tarroja asetuksissa. Voit viedä muutokset JSON. Vientivaihe keskittyy nyt kokoonpanoosi.</string>
     <string name="whats_new_hosts">Automaatiosovellukset</string>
     <string name="whats_new_hosts_body">Käytä samaa laajennusta Tasker, MacroDroid tai Automate. Valitse Saari-toiminto, tapahtuma tai ehto.</string>
 
